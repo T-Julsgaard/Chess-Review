@@ -34,29 +34,45 @@ test('uses the correct perspective when Black allows mate or loses evaluation', 
   assert.equal(mate.summary, 'This allows Queen h5, checkmate.');
   assert.equal(mate.threat.uci, 'd1h5');
   const cp = explainMove({...position('1. e4', 'e5'), beforeScore:{cp:20}, afterScore:{cp:220}});
-  assert.equal(cp.summary, 'This gives White a much stronger position.');
+  assert.equal(cp.summary, 'The game was level; now White is better.');
 });
 
 test('evaluation losses and alternatives distinguish your move from your opponent’s for either color', () => {
   for (const side of ['w', 'b']) {
     const input = side === 'w' ? {...position('', 'e4'), beforePv:'a2a3'}
       : {...position('1. e4', 'e5'), beforePv:'c7c5'};
-    const direction = side === 'w' ? -1 : 1;
+    const direction = side === 'w' ? -1 : 1, rival = side === 'w' ? 'Black' : 'White';
+    // White's a3 has no purpose to name; Black's c5 fights for d4.
+    const reason = side === 'w' ? 'Pawn a3.' : 'Pawn c5, fighting for d4.';
     for (const loss of [50, 250]) {
       const evidence = {...input, beforeScore:{cp:0}, afterScore:{cp:direction * loss}};
       const own = explainMove({...evidence, viewerSide:side});
       const enemy = explainMove({...evidence, viewerSide:side === 'w' ? 'b' : 'w'});
-      const strength = loss >= 200 ? 'much stronger' : 'better';
-      assert.equal(own.summary, `This gives your opponent a ${strength} position.`);
-      assert.equal(enemy.summary, `This gives you a ${strength} position.`);
-      assert.match(own.detail, /^Better was /);
-      assert.match(enemy.detail, /^Better was /);
+      const neutral = explainMove(evidence);
+      if (loss >= 200) {
+        // Crossing from level to better is said in words.
+        assert.equal(own.summary, 'The game was level; now your opponent is better.');
+        assert.equal(enemy.summary, 'The game was level; now you are better.');
+        assert.equal(neutral.summary, `The game was level; now ${rival} is better.`);
+        assert.equal(own.detail, 'Better was ' + reason);
+        assert.equal(enemy.detail, 'Their best was ' + reason);
+      } else if (side === 'w') {
+        assert.equal(own.summary, 'This gives your opponent a better position.');
+        assert.equal(enemy.summary, 'This gives you a better position.');
+        assert.equal(neutral.summary, `This gives ${rival} a better position.`);
+        assert.equal(own.detail, 'Better was ' + reason);
+        assert.equal(enemy.detail, 'Their best was ' + reason);
+      } else {
+        assert.equal(own.summary, 'Better was ' + reason);
+        assert.equal(enemy.summary, 'Their best was ' + reason);
+        assert.equal(neutral.summary, 'Better was ' + reason);
+      }
+      // The other player's better move is "theirs".
+      assert.ok(!/Their/.test(own.summary + own.detail));
       assert.deepEqual(enemy.detailParts.filter(part=>part.move), own.detailParts.filter(part=>part.move));
       assert.deepEqual(enemy.alternative, own.alternative);
       assert.deepEqual(enemy.evaluation, own.evaluation);
-      const neutral = explainMove(evidence);
-      assert.equal(neutral.summary, `This gives ${side === 'w' ? 'Black' : 'White'} a ${strength} position.`);
-      assert.doesNotMatch(neutral.summary + neutral.detail, /you|opponent/i);
+      assert.doesNotMatch(neutral.summary + neutral.detail, /you|opponent|their/i);
     }
   }
 });
@@ -67,21 +83,21 @@ test('reply tactics, best replies, missed chances and sound moves use the viewer
   assert.equal(explainMove({...tactic, viewerSide:'b'}).summary, 'This allows Bishop b5, pinning your knight on c6 to your king.');
   const quiet = {...position('1. e4', 'e5'), afterPv:'g1f3'};
   assert.equal(explainMove({...quiet, viewerSide:'w'}).detail, 'Your best reply is Knight f3.');
-  assert.equal(explainMove({...quiet, viewerSide:'b'}).detail, "Your opponent's best reply is Knight f3.");
+  assert.equal(explainMove({...quiet, viewerSide:'b'}).detail, 'Their best reply is Knight f3.');
   const miss = fromFen('r3k3/8/8/8/1n6/8/8/R3K3 b Qq - 0 1', 'Ke7',
     {category:'miss', beforePv:'b4c2', viewerSide:'w'});
-  assert.match(miss.summary, /^This misses Knight c2/);
+  assert.equal(miss.summary, 'They missed Knight c2, forking your king and your rook on a1.');
   const fork = fromFen('r3k3/8/8/8/1n6/8/8/R3K3 b Qq - 0 1', 'Nc2+', {category:'best', viewerSide:'w'});
-  assert.equal(fork.summary, 'This forks your king and your rook on a1.');
+  assert.equal(fork.summary, 'They fork your king and your rook on a1.');
 });
 
 test('forced mate explanations identify who benefits and address the correct player', () => {
   const evidence = {...position('1. f3 e5', 'g4'), beforeScore:{cp:0}, afterScore:{mate:-3}};
   assert.equal(explainMove({...evidence, viewerSide:'w'}).summary, 'This allows mate in 3 for your opponent.');
-  assert.equal(explainMove({...evidence, viewerSide:'b'}).summary, 'This allows mate in 3 for you.');
+  assert.equal(explainMove({...evidence, viewerSide:'b'}).summary, 'You now have a forced mate in 3.');
   const continuing = {...evidence, beforeScore:{mate:-4}};
   assert.equal(explainMove({...continuing, viewerSide:'w'}).summary, 'You are still facing a forced mate.');
-  assert.equal(explainMove({...continuing, viewerSide:'b'}).summary, 'Your opponent is still facing a forced mate.');
+  assert.equal(explainMove({...continuing, viewerSide:'b'}).summary, 'They are still facing a forced mate.');
 });
 
 test('rendered explanations follow the known player independently of board orientation and review mode', t => {
@@ -97,19 +113,18 @@ test('rendered explanations follow the known player independently of board orien
       S.flipped=flipped;
       const body=a.call('renderMoveComment');
       assert.equal(body.querySelector('.ip-assessment').textContent, "Your opponent's e5 is an inaccuracy.");
-      assert.equal(body.querySelector('.ip-text').textContent,
-        'This gives you a better position.' + (mode==='normal' ? ' Better was Pawn c5.' : ''));
-      assert.match(body.textContent, /Better was Pawn c5/);
+      assert.equal(body.querySelector('.ip-text').textContent, 'Their best was Pawn c5, fighting for d4.');
+      assert.match(body.textContent, /Their best was Pawn c5/);
     }
   }
   S.meSide='b';
   const own=a.call('renderMoveComment');
   assert.equal(own.querySelector('.ip-assessment').textContent, 'Your e5 is an inaccuracy.');
-  assert.equal(own.querySelector('.ip-text').textContent, 'This gives your opponent a better position.');
+  assert.equal(own.querySelector('.ip-text').textContent, 'Better was Pawn c5, fighting for d4.');
   S.playerKnown=false;
   const spectator=a.call('renderMoveComment');
   assert.equal(spectator.querySelector('.ip-assessment').textContent, 'e5 is an inaccuracy.');
-  assert.equal(spectator.querySelector('.ip-text').textContent, 'This gives White a better position.');
+  assert.equal(spectator.querySelector('.ip-text').textContent, 'Better was Pawn c5, fighting for d4.');
 });
 
 test('describes en passant at the captured pawn’s square and does not call an even trade a material win', () => {
@@ -184,10 +199,11 @@ test('names absolute and relative pins and skewers', () => {
 test('explains loose pieces, removed defenders and captures with a cheaper piece', () => {
   const removed = fromFen('4k3/8/4n3/8/3b4/8/8/3RK3 b - - 0 1', 'Nc5', {category:'blunder', afterPv:'d1d4'});
   // The move that took the last defender away is named as the cause.
-  assert.equal(removed.summary, 'This leaves the bishop on d4 hanging to Rook takes d4.');
+  assert.equal(removed.summary, 'Black leaves the bishop on d4 hanging to Rook takes d4.');
   assert.equal(removed.detail, '');
   const moved = explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Bc4', 'Nd4'), afterPv:'f3d4'});
-  assert.equal(moved.summary, 'This allows Knight takes d4, capturing the knight.');
+  // Taking back with the e-pawn leaves two pawns on the d-file.
+  assert.equal(moved.summary, 'This allows Knight takes d4, capturing the knight, so taking back doubles the pawns.');
   const cheap = explainMove({...position('1. e4 e5 2. Nf3', 'Nc6'), afterPv:'f3e5'});
   assert.match(cheap.summary, /Knight takes e5, capturing the pawn/);
   const pawnTakes = fromFen('4k3/8/8/3n4/4P3/8/8/4K3 b - - 0 1', 'Ke7', {category:'blunder', afterPv:'e4d5'});
@@ -195,7 +211,9 @@ test('explains loose pieces, removed defenders and captures with a cheaper piece
   assert.equal(pawnTakes.detail, '');
   // A piece moved to an unguarded square hangs.
   const hung = fromFen('4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1', 'Nd4', {category:'blunder', viewerSide:'w', afterPv:'e5d4'});
-  assert.equal(hung.summary, 'This hangs your knight on d4 to Pawn takes d4.');
+  assert.equal(hung.summary, 'You hang your knight on d4 to Pawn takes d4.');
+  const theirs = fromFen('4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1', 'Nd4', {category:'blunder', viewerSide:'b', afterPv:'e5d4'});
+  assert.equal(theirs.summary, 'They hang their knight on d4 to Pawn takes d4.');
 });
 
 test('a capture that also checks mentions both, and discovered and double checks are named', () => {
@@ -249,11 +267,11 @@ test('weak moves without scores still name the strongest reply instead of a vagu
 
 test('good moves describe what they do on the board', () => {
   const fork = fromFen('r3k3/8/8/8/1n6/8/8/R3K3 b Qq - 0 1', 'Nc2+', {category:'best'});
-  assert.equal(fork.summary, 'This forks the king and the rook on a1.');
+  assert.equal(fork.summary, 'Black forks the king and the rook on a1.');
   const skewer = fromFen('K7/8/7r/8/5k2/8/8/2B5 w - - 0 1', 'Bd2+', {category:'excellent'});
-  assert.equal(skewer.summary, 'This skewers the king and the rook on h6 behind it.');
+  assert.equal(skewer.summary, 'White skewers the king and the rook on h6 behind it.');
   const mate = fromFen('6k1/5ppp/8/8/8/8/5PPP/3QR1K1 w - - 0 1', 'Qd7', {category:'best', afterScore:{mate:1}, afterPv:'g8f8 d7e8'});
-  assert.equal(mate.summary, 'This forces mate next move.');
+  assert.equal(mate.summary, 'White forces mate next move.');
   assert.equal(mate.detail, '');
   const book = explainMove({...position('1. e4 e5 2. Nf3', 'Nc6'), category:'book'});
   assert.equal(book.detail, '');
@@ -262,7 +280,7 @@ test('good moves describe what they do on the board', () => {
 test('a brilliant sacrifice names the piece given up', () => {
   const result = explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5', 'Nxf7'),
     category:'brilliant', beforeScore:{cp:30}, afterScore:{cp:60}});
-  assert.equal(result.summary, 'This gives up the knight for a pawn.');
+  assert.equal(result.summary, 'White gives up the knight for a pawn.');
   assert.equal(result.detail, '');
 });
 
@@ -304,13 +322,13 @@ test('provisional lines cannot reappear through the root result fallback', t => 
 
 test('quiet explanations select a changed, concrete fact for either side', () => {
   const develop=explainMove({...position('1. e4 e5','Nf3'),category:'best'});
-  assert.match(develop.summary,/knight develops and controls d4 and e5/);
+  assert.equal(develop.summary,'White develops the knight, attacking the pawn on e5.');
   const black=explainMove({...position('1. e4 e5 2. Nf3','Nc6'),category:'excellent'});
-  assert.equal(black.summary,'This defends the pawn on e5, which was under attack.');
+  assert.equal(black.summary,'Black defends the hanging pawn on e5.');
   const opening=explainMove({...position('1. Nf3 Nf6','e3'),category:'best'});
-  assert.equal(opening.summary,'This opens a diagonal for the bishop on f1.');
+  assert.equal(opening.summary,'White opens a diagonal for the bishop on f1.');
   const castle=explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5','O-O'),category:'good'});
-  assert.match(castle.summary,/Castling/);
+  assert.equal(castle.summary,'White castles kingside, bringing the king to safety.');
   const file=fromFen('4k3/7p/8/8/8/8/7P/R3K3 w - - 0 1','Rc1',{category:'best'});
   assert.match(file.summary,/open c-file/);
   const blocked=fromFen('4k3/7p/8/8/2P5/8/7P/R3K3 w - - 0 1','Rc1',{category:'best'});
@@ -324,7 +342,7 @@ test('quiet explanations select a changed, concrete fact for either side', () =>
   const connect=fromFen('4k3/4p2p/8/8/8/8/7P/R2Q1RK1 w - - 0 1','Qd2',{category:'best'});
   assert.match(connect.summary,/connects the rooks/);
   const defend=fromFen('4k3/1b6/8/8/4P3/8/5P2/3QK3 w - - 0 1','f3',{category:'best'});
-  assert.match(defend.summary,/defends the pawn on e4/);
+  assert.match(defend.summary,/defends the hanging pawn on e4/);
 });
 
 test('weak moves prioritize the reply and name quiet alternatives without praising the bad move', () => {
@@ -333,7 +351,7 @@ test('weak moves prioritize the reply and name quiet alternatives without praisi
   assert.equal(result.detail,'Better was Pawn e3.');
   assert.doesNotMatch(result.summary+result.detail,/diagonal|develop/);
   const quiet=explainMove({...position('1. e4 e5','a3'),beforePv:'g1f3',category:'inacc'});
-  assert.equal(quiet.summary,'Better was Knight f3, developing the knight toward d4 and e5.');
+  assert.equal(quiet.summary,'Better was Knight f3, developing with an attack on the pawn on e5.');
   assert.equal(quiet.detail,'');
   // A matching played move is never offered as its own improvement.
   const same=explainMove({...position('1. e4 e5','Nf3'),beforePv:'g1f3',category:'inacc'});
@@ -391,12 +409,12 @@ test('readable move mentions retain legal prefixes and never turn board squares 
 test('a recapture is a trade, not a capture of an undefended piece', () => {
   // Bishop takes knight, pawn takes back: the bishop on c6 had no defender, but nothing was won.
   const pawn = explainMove({...game('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6', 'dxc6'), category:'best', afterPv:'b1c3 f7f6'});
-  assert.equal(pawn.summary, 'This recaptures the bishop on c6.');
+  assert.equal(pawn.summary, 'Black recaptures the bishop on c6, accepting doubled pawns.');
   const queen = explainMove({...game('1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3', 'Qxf3'), category:'best', afterPv:'d6e5 f3b3'});
-  assert.equal(queen.summary, 'This recaptures the bishop on f3.');
+  assert.equal(queen.summary, 'White recaptures the bishop on f3.');
   // A pawn won back two moves later is not called undefended either.
   const later = explainMove({...game('1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3', 'dxe5'), category:'best', afterPv:'f3b3 f8c5'});
-  assert.equal(later.summary, 'This captures the pawn on e5.');
+  assert.equal(later.summary, 'Black captures the pawn on e5.');
 });
 
 test('a reply is named by the material it wins once the exchange settles', () => {
@@ -408,7 +426,7 @@ test('a reply is named by the material it wins once the exchange settles', () =>
   // Counted from where the exchange began, the queen recaptured on d2 is not a queen won.
   const back = explainMove({...game('1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 5. cxd5 exd5 6. Nxd5 Nxd5 7. Bxd8 Bb4+ 8. Qd2', 'Bxd2+'),
     category:'best', afterPv:'e1d2 e8d8 e2e4'});
-  assert.equal(back.summary, 'This captures the queen on d2 with a bishop, giving check.');
+  assert.equal(back.summary, 'Black captures the queen on d2 with a bishop, giving check.');
   const knight = explainMove({...game('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Be7 5. O-O O-O 6. Re1 d6 7. c3 Be6 8. Bxe6 fxe6 9. Ng5 Qd7', 'Nxe6'),
     category:'blunder', afterPv:'d7e6 d1b3 e6b3 a2b3'});
   assert.equal(knight.summary, 'This allows Queen takes e6, winning a knight for a pawn.');
@@ -421,30 +439,30 @@ test('a piece taken while the other side takes one back is not called undefended
   assert.doesNotMatch(result.summary + result.detail, /undefended|winning/);
 });
 
-test('an even trade the reply offers falls back to the evaluation and the better move', () => {
+test('an even trade the reply offers falls back to the better move', () => {
   const result = explainMove({...game('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6', 'Be3'),
     category:'inacc', beforeScore:{cp:30}, afterScore:{cp:-20}, beforePv:'c2c3', afterPv:'c5e3 f2e3'});
-  assert.equal(result.summary, 'This gives Black a better position.');
-  assert.equal(result.detail, 'Better was Pawn c3.');
+  assert.equal(result.summary, 'Better was Pawn c3, fighting for d4.');
+  assert.equal(result.detail, '');
 });
 
 test('a move out of attack says what it escaped', () => {
   const result = explainMove({...game('1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5', 'Nb3'), category:'best'});
-  assert.equal(result.summary, 'The knight moves to safety from the pawn on e5.');
+  assert.equal(result.summary, 'White saves the knight from the pawn on e5.');
 });
 
 test('names trapped pieces, discovered attacks and new mate threats', () => {
   const trap = fromFen('6k1/6p1/7p/8/7B/6P1/8/6K1 b - - 0 1', 'g5', {category:'best'});
-  assert.equal(trap.summary, 'This traps the bishop on h4.');
+  assert.equal(trap.summary, 'Black traps the bishop on h4.');
   const allowed = fromFen('6k1/6p1/7p/8/7B/6P1/8/7K w - - 0 1', 'Kg2', {category:'mistake', viewerSide:'w', afterPv:'g7g5'});
   assert.equal(allowed.summary, 'This allows Pawn g5, trapping your bishop on h4.');
-  // A bishop with an open diagonal is attacked, not trapped.
+  // A bishop with an open diagonal is only chased away, not trapped.
   const free = fromFen('6k1/6p1/7p/8/7B/8/8/6K1 b - - 0 1', 'g5', {category:'best'});
-  assert.equal(free.summary, 'This attacks the bishop on h4.');
+  assert.equal(free.summary, 'Black kicks the bishop on h4 with a pawn.');
   const discovered = fromFen('4q1k1/8/8/8/4N3/8/8/4RK2 w - - 0 1', 'Nc3', {category:'best'});
-  assert.equal(discovered.summary, 'This opens a discovered attack on the queen on e8.');
+  assert.equal(discovered.summary, 'White opens a discovered attack on the queen on e8.');
   const mate = fromFen('6k1/1p3ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1', 'Rd2', {category:'best'});
-  assert.equal(mate.summary, 'This threatens mate on d8.');
+  assert.equal(mate.summary, 'White threatens mate on d8.');
   // A mate that was already on the board is not a new threat.
   const old = fromFen('6k1/5ppp/8/8/8/8/1R3PPP/6K1 w - - 0 1', 'Rd2', {category:'best'});
   assert.doesNotMatch(old.summary, /mate/);
@@ -452,38 +470,38 @@ test('names trapped pieces, discovered attacks and new mate threats', () => {
 
 test('weak quiet moves name what they gave up', () => {
   const king = explainMove({...position('1. e4 e5', 'Ke2'), category:'mistake'});
-  assert.equal(king.summary, 'The king move gives up the right to castle.');
+  assert.equal(king.summary, 'White gives up the right to castle.');
   const back = explainMove({...position('1. e4 e5 2. Nf3 Nc6', 'Ng1'), category:'mistake', beforePv:'f1c4'});
-  assert.equal(back.summary, 'The knight goes back to g1, undoing its development.');
+  assert.equal(back.summary, 'White moves the knight back to g1, undoing its development.');
   assert.match(back.detail, /^Better was Bishop c4/);
   const shield = fromFen('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', 'g4', {category:'inacc', viewerSide:'w'});
-  assert.equal(shield.summary, 'This loosens the pawns in front of your king.');
+  assert.equal(shield.summary, 'You loosen the pawns in front of your king.');
   const blocked = explainMove({...position('1. e4 e5 2. Nf3 Nc6', 'Bd3'), category:'inacc'});
   assert.equal(blocked.summary, 'The bishop on d3 blocks the pawn on d2.');
 });
 
 test('quiet good moves name outposts, escape squares, prophylaxis and the active king', () => {
   const outpost = fromFen('4k3/8/8/8/4P3/2N5/8/4K3 w - - 0 1', 'Nd5', {category:'best'});
-  assert.equal(outpost.summary, 'The knight settles on d5, where no pawn can chase it.');
+  assert.equal(outpost.summary, 'White plants the knight on d5, where no pawn can chase it.');
   const luft = fromFen('4r1k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', 'h3', {category:'best'});
-  assert.equal(luft.summary, 'This gives the king an escape square on h2.');
+  assert.equal(luft.summary, 'White gives the king an escape square on h2.');
   const keep = explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5', 'h3'), category:'best'});
-  assert.equal(keep.summary, 'This keeps the knight on f6 off g4.');
+  assert.equal(keep.summary, 'White keeps the knight on f6 off g4.');
   const king = fromFen('6k1/5p2/8/8/8/8/5P2/6K1 w - - 0 1', 'Kg2', {category:'best'});
-  assert.equal(king.summary, 'The king steps toward the center for the endgame.');
+  assert.equal(king.summary, 'White brings the king toward the center for the endgame.');
   const blockade = fromFen('4k3/8/8/8/3p4/8/8/1N2K3 w - - 0 1', 'Nd2', {category:'best'});
   assert.doesNotMatch(blockade.summary, /blocks/);
   const front = fromFen('4k3/8/8/8/3p4/8/8/2N1K3 w - - 0 1', 'Nd3', {category:'best'});
-  assert.equal(front.summary, 'This blocks the passed pawn on d4.');
+  assert.equal(front.summary, 'White blocks the passed pawn on d4.');
 });
 
 test('answering a check and near-best moves say something concrete', () => {
   const step = fromFen('4k3/8/8/8/8/8/8/r3K3 w - - 0 1', 'Ke2', {category:'best'});
-  assert.equal(step.summary, 'The king steps out of check.');
+  assert.equal(step.summary, 'White steps out of check.');
   const only = fromFen('4k3/8/8/8/8/8/6P1/r6K w - - 0 1', 'Kh2', {category:'best'});
   assert.equal(only.summary, 'The only legal move.');
   const block = fromFen('4k3/8/8/8/8/8/3N4/r3K3 w - - 0 1', 'Nb1', {category:'best'});
-  assert.equal(block.summary, 'This blocks the check.');
+  assert.equal(block.summary, 'White blocks the check.');
   const excellent = explainMove({...position('1. e4 e5', 'h3'), category:'excellent', beforePv:'g1f3'});
   assert.equal(excellent.summary, 'Stockfish slightly preferred Knight f3.');
   const good = explainMove({...position('1. e4 e5', 'h3'), category:'good', beforePv:'g1f3'});
@@ -499,4 +517,78 @@ test('long explanations shorten the better move before they outgrow two lines', 
     explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 Bc5', 'Kf1'), category:'inacc', beforePv:'e1g1'}),
   ];
   for (const result of corpus) assert.ok((result.summary + ' ' + result.detail).length <= 104, result.summary + ' ' + result.detail);
+});
+
+test('book moves explain what they do instead of only naming the opening book', () => {
+  const book = (pgn, played, viewerSide) => explainMove({...position(pgn, played), category:'book', viewerSide});
+  assert.match(book('', 'e4', 'w').summary, /^You (take|grab) the center, freeing your bishop on f1\.$/);
+  assert.equal(book('1. e4 e5 2. Nf3', 'Nc6', 'w').summary, 'They defend their hanging pawn on e5.');
+  assert.equal(book('1. e4 e5 2. Nf3 Nc6', 'Bb5', 'b').summary, 'They develop the bishop, pressuring your knight on c6, which guards e5.');
+  assert.equal(book('1. d4 d5', 'c4', 'w').summary, 'You challenge their pawn on d5.');
+  // A pawn that offers itself to strike at the center is still a challenge.
+  assert.equal(book('1. d4 d5 2. Nf3', 'c5', 'w').summary, 'They challenge your pawn on d4.');
+  assert.equal(book('1. d4 d5 2. c4', 'e6', 'w').summary, 'They support their pawn on d5.');
+  assert.equal(book('1. e4 e6 2. d4', 'd5', 'b').summary, 'You take space, challenging their pawn on e4.');
+  assert.equal(book('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6', 'd3', 'w').summary.replace('Good job defending', 'You step in to defend'),
+    'You step in to defend your pawn on e4.');
+  for (const result of [book('1. e4 e5', 'Nf3'), book('1. e4 e5 2. Nf3 Nc6', 'Bc4')]) {
+    assert.doesNotMatch(result.summary, /opening book|theory/);
+    assert.equal(result.detail, '');
+  }
+  // With nothing to point at, a short line still says it is known theory.
+  assert.match(book('', 'a3').summary, /opening|theory/);
+  // The Najdorf's a6 is not generic: it takes b5 away from the knight.
+  assert.equal(book('1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3', 'a6').summary, 'Black keeps the knight on d4 off b5.');
+});
+
+test('the user’s moves read “You”, the opponent’s “They”, and spectators see the color', () => {
+  const fork = fen => fromFen('r3k3/8/8/8/1n6/8/8/R3K3 b Qq - 0 1', 'Nc2+', {category:'best', viewerSide:fen});
+  assert.equal(fork('b').summary, 'You fork their king and their rook on a1.');
+  assert.equal(fork('w').summary, 'They fork your king and your rook on a1.');
+  assert.equal(fork(null).summary, 'Black forks the king and the rook on a1.');
+  const miss = side => fromFen('r3k3/8/8/8/1n6/8/8/R3K3 b Qq - 0 1', 'Ke7', {category:'miss', beforePv:'b4c2 e1d2 c2a1', viewerSide:side});
+  assert.equal(miss('b').summary, 'You missed Knight c2, forking their king and their rook on a1.');
+  assert.equal(miss('w').summary, 'They missed Knight c2, forking your king and your rook on a1.');
+  // The other player's better move is named as theirs.
+  const better = side => explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Nxe5', 'a6'), beforePv:'c6e5', viewerSide:side});
+  assert.match(better('b').summary, /^Better was Knight takes e5/);
+  assert.match(better('w').summary, /^Their best was Knight takes e5/);
+});
+
+test('castling says whether the kings stand on the same side', () => {
+  const same = fromFen('r4rk1/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1', 'O-O', {category:'best', viewerSide:'w'});
+  assert.equal(same.summary, 'You castle kingside, on the same side as their king: a solid choice.');
+  const opposite = fromFen('r4rk1/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1', 'O-O-O', {category:'best', viewerSide:'b'});
+  assert.equal(opposite.summary, 'They castle queenside, opposite your king, so both sides can attack.');
+  const first = fromFen('r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', 'O-O', {category:'best'});
+  assert.equal(first.summary, 'White castles kingside, bringing the king to safety.');
+});
+
+test('captures name doubled pawns, and attacks name kicks and tempo', () => {
+  const exchange = explainMove({...position('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6', 'Bxc6'), category:'best', viewerSide:'w'});
+  assert.equal(exchange.summary, 'You capture their knight on c6, so taking back doubles their pawns.');
+  const back = explainMove({...game('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6', 'dxc6'), category:'best', viewerSide:'b'});
+  assert.match(back.summary, /^(You recapture their bishop on c6, accepting doubled pawns|A straightforward recapture of the bishop)\.$/);
+  const tempo = fromFen('4k3/8/8/3q4/8/8/8/1N2K3 w - - 0 1', 'Nc3', {category:'best', viewerSide:'w'});
+  assert.match(tempo.summary, /^You attack their queen on d5/);
+});
+
+test('evaluation swings are said in words from the mover’s side', () => {
+  const swing = (before, after, viewerSide) => explainMove({...position('1. e4 e5', 'a3'), category:'mistake', viewerSide,
+    beforeScore:{cp:before}, afterScore:{cp:after}});
+  assert.equal(swing(150, 20, 'w').summary, 'You let your advantage slip; the game is level again.');
+  assert.equal(swing(150, 20, 'b').summary, 'They let their advantage slip; the game is level again.');
+  assert.equal(swing(150, -150, 'w').summary, 'This turns the game around: now your opponent is better.');
+  assert.equal(swing(0, -400, 'b').summary, 'The game was level; now you are winning.');
+  assert.equal(swing(500, 200, 'w').summary, 'You are still better, but no longer winning.');
+  assert.equal(swing(-150, -400, 'b').summary, 'Their position gets even harder.');
+  assert.equal(swing(0, -400, null).summary, 'The game was level; now Black is winning.');
+});
+
+test('varied lines are stable for one position and differ across positions', () => {
+  const line = (pgn, played) => explainMove({...position(pgn, played), category:'best', viewerSide:'w'}).summary;
+  assert.equal(line('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6', 'Ba4'), line('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6', 'Ba4'));
+  const quiet = ['a3', 'h3', 'a4', 'h4', 'b3', 'g3'].map(move => fromFen('4k3/8/8/8/8/8/PP4PP/4K3 w - - 0 1', move, {category:'best', viewerSide:'w'}).summary);
+  assert.ok(new Set(quiet).size > 1, quiet.join(' | '));
+  for (const text of quiet) assert.ok(text.length <= 45, text);
 });
