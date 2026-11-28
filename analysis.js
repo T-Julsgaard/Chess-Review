@@ -403,7 +403,7 @@ const DEFAULT_SETTINGS = {
   profileColor: "all", profileRatedOnly: false, profileSkipShort: false, profileExcludedOpponents: {},
   // Accuracy check that runs by itself after a profile is built: depth (off/fast/balanced/deep) and which games.
   profileDepth: "fast", profileSample: "all",
-  // Display the selected analysis lines unless the user adds or removes lines in the panel.
+  // Display the selected analysis lines; the panel's +/− changes that same selection.
   // Extra candidates are searched after scoring or on demand without re-analyzing the game.
   // Default SF18 searches match the published depth16/Hash16 quality model.
   engineLines: 2, engineDepth: 16, enginePath: "nnue", engineHash: 16, engineSkill: 20,
@@ -6264,7 +6264,8 @@ function focusedEnginePanel(content, {locked = false, playable = false} = {}) {
     'aria-label': delta > 0 ? 'Add another engine line' : 'Remove the last engine line',
     onclick: async e => {
       e.currentTarget.disabled = true;
-      await setEngineSetting('engineLines', Math.max(1, Math.min(enginePanelLineLimit(), enginePanelLineCount() + delta)));
+      // The panel's +/− and the Engine settings share one line count.
+      await setEngineSetting('classifyLines', Math.max(1, Math.min(enginePanelLineLimit(), enginePanelLineCount() + delta)));
       const target = UI.engine.querySelector(delta > 0 ? '.engine-minimal-add' : '.engine-minimal-remove')
         || UI.engine.querySelector('.engine-minimal-controls button');
       target?.focus({preventScroll: true});

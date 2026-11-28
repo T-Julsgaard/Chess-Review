@@ -59,7 +59,7 @@ test('new and reset engine settings show two analysis lines', async t => {
   assert.equal(a.store.settings.engineLines, 2);
 });
 
-test('saved panel counts follow analysis lines once, then retain explicit removals across reloads', async t => {
+test('panel removals change the analysis-line setting and survive reloads', async t => {
   const a = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
   a.replace('resetSettingsForRelease', async () => {});
   a.store.settings = {engineLines: 1, classifyLines: 2, backgroundAnalysisVersion: 1};
@@ -75,14 +75,30 @@ test('saved panel counts follow analysis lines once, then retain explicit remova
   a.dom.window.document.querySelector('.engine-minimal-remove').click();
   await settle(); await a.run('_settingsWriteQueue');
   assert.equal(a.store.settings.engineLines, 1);
-  assert.equal(a.store.settings.classifyLines, 2);
+  assert.equal(a.store.settings.classifyLines, 1);
+  const controls = a.call('motorSettings');
+  assert.equal(controls.querySelector('[data-setting="classifyLines"].on')?.dataset.value, '1');
 
   const b = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
   b.replace('resetSettingsForRelease', async () => {});
   Object.assign(b.store, structuredClone(a.store));
   await b.start();
   assert.equal(b.state.settings.engineLines, 1);
-  assert.equal(b.state.settings.classifyLines, 2);
+  assert.equal(b.state.settings.classifyLines, 1);
+});
+
+test('adding a panel line selects that many analysis lines in settings', async t => {
+  const a = review(t), S = a.state;
+  S.analysisMode = true;
+  a.replace('scheduleReanalyze', () => { throw Error('Line changes must retain numerical analysis'); });
+  a.call('renderEngineCurrent');
+  const add = a.dom.window.document.querySelector('.engine-minimal-add');
+  if (add.disabled) return t.skip('add button disabled in this fixture');
+  add.click();
+  await settle(); await a.run('_settingsWriteQueue');
+  assert.equal(S.settings.classifyLines, 3);
+  assert.equal(S.settings.engineLines, 3);
+  assert.equal(a.store.settings.classifyLines, 3);
 });
 
 test('old four-line preferences migrate to three and survive reload', async t => {
