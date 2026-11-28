@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../lib/chess.js';
 import {gamePhases, gameStatistics} from '../lib/game-statistics.js';
-import {sf19GameAccuracy} from '../lib/public-scoring.js';
+import {publicGameAccuracy} from '../lib/public-scoring.js';
 
 const opening = new Chess().fen();
 const middle = 'r2q1rk1/ppp2ppp/2nbpn2/3p4/3P4/2NBPN2/PPPQ1PPP/R4RK1 w - - 0 10';
@@ -37,10 +37,11 @@ test('a custom black-to-move FEN can begin in the endgame without fabricating ea
   assert.equal(stats.w.phases.opening.accuracy, null);
 });
 
-test('each phase uses its engine scorer and missing observations never become perfect scores', () => {
+test('both engines use the published game scorer and missing observations never become perfect scores', () => {
   const f = fixture('sf19lite');
   const stats = gameStatistics(f.positions, f.bests, f.calibrated);
-  assert.equal(stats.w.phases.endgame.accuracy, sf19GameAccuracy(f.calibrated.w.moves.slice(1)));
+  assert.equal(stats.w.phases.endgame.accuracy, publicGameAccuracy(f.calibrated.w.moves.slice(1)));
+  assert.equal(stats.w.phases.endgame.accuracy, 60);
   f.calibrated.w.complete = false; f.calibrated.w.moves.pop();
   const partial = gameStatistics(f.positions, f.bests, f.calibrated);
   assert.equal(partial.w.phases.opening.accuracy, 90);
@@ -226,5 +227,5 @@ test('samples list their decision plies in game order for the report to walk thr
   const bests = positions.slice(1).map(() => ({score: {cp: 0}}));
   const stats = gameStatistics(positions, bests, {w: {complete: true, moves: [...moves].reverse()}});
   assert.deepEqual(stats.w.insights.balanced.plies, [1, 3, 5, 9, 11]);
-  assert.equal(stats.w.insights.balanced.accuracy, sf19GameAccuracy(moves.filter(move => move.eligible)));
+  assert.equal(stats.w.insights.balanced.accuracy, publicGameAccuracy(moves.filter(move => move.eligible)));
 });

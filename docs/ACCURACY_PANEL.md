@@ -96,9 +96,8 @@ uses an independent, simpler divider inspired by the first two signals:
 This does not reproduce Lichess's divider exactly. Phase boundaries are
 heuristics, not official opening-book boundaries. Lichess also uses a different
 [whole-game aggregation](https://lichess.org/page/accuracy); this extension keeps
-its own scoring definitions. SF18 phase accuracy uses the existing arithmetic
-mean of calibrated decision quality. SF19 uses its existing mean of arithmetic
-and harmonic means. Forced moves are excluded from both. A phase requires every
+its own scoring definitions. Phase accuracy, for SF18 and SF19 alike, is the arithmetic mean of calibrated
+decision quality. Forced moves are excluded. A phase requires every
 played move for that side in the phase to have compatible scored evidence; an
 unreached phase, forced-only sample, missing observation or mixed-engine sample
 shows an em dash. Complete earlier phases can still be computed if later
@@ -187,7 +186,7 @@ Quality page and the five-decision window hardly varied between games.
   with "found of total" beneath it; no clear opponent error reads "No mistakes".
 - Bounce-back accuracy aggregates the player's next eligible decision after
   each of their own Inaccuracy, Mistake, Miss or Blunder moves, using the
-  engine-specific accuracy aggregator. A missing classification on a relevant
+  same accuracy aggregator as the overall score. A missing classification on a relevant
   move makes either reply figure unavailable rather than zero.
 - Only moves found counts eligible decisions whose multi-line annotation root
   (the same search that decides Great) has two lines with finite centipawn

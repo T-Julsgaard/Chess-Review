@@ -146,15 +146,12 @@ Rating searches use 20,000 nodes, Hash32, full skill, cold history and restricte
 played-root evaluations. Selecting moves-only for SF18 adds these separate
 observations; it never feeds depth16 WDL into a fixed-node regression. SF19 uses
 its own fixed-node WDL observations for rating; no SF18 coefficients
-are assigned to SF19. Its displayed accuracy is a separate estimate using the
-[Lichess public centipawn winning-chance curve](https://lichess.org/page/accuracy)
-and exponential move-accuracy transform, with the one-point search uncertainty
-bonus in its [implementation](https://github.com/lichess-org/lila/blob/master/modules/analyse/src/main/AccuracyPercent.scala).
-It averages the ordinary and harmonic means of nonforced move qualities
-to reduce dilution by easy moves. It compares best and played scores at the same
-root and does not use Lichess's volatility weights, so it does not reproduce
-official Lichess scores. This display estimate is not a fitted SF19 calibration
-or an input to either moves-only rating model. Displayed ratings are rounded to
+are assigned to SF19. Its displayed accuracy applies the SF18 move-quality model
+(outcome curve and choice temperature above) to SF19's fixed-node centipawn
+scores, with the same arithmetic mean over nonforced decisions. The model was not
+refitted on SF19 searches. Until 2026-11-28 SF19 used Lichess's winning-chance
+curve and move transform instead. Displayed accuracy is not an input to either moves-only rating model or to the
+SF19 contextual comparison. Displayed ratings are rounded to
 50, while model outputs retain full precision. Saved analyses include scoring evidence and versioned
 settings; incompatible saved observations are recomputed.
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {sf19MoveQuality, sf19GameAccuracy} from '../lib/public-scoring.js';
+import {sf19MoveQuality, sf19GameAccuracy, publicMoveQuality} from '../lib/public-scoring.js';
 import {calibratedReview} from '../lib/calibrated-review.js';
 import {app, loadGame} from './helpers/app.mjs';
 import {Engine, engineConfig} from '../tools/calibration/engine.mjs';
@@ -35,7 +35,7 @@ test('SF19 game accuracy gives catastrophic moves weight without penalizing perf
   assert.throws(() => sf19GameAccuracy([{eligible: true, quality: NaN}]), /Invalid move quality/);
 });
 
-test('SF19 production review penalizes both colors and keeps WDL rating independent of accuracy', t => {
+test('SF19 production review uses the published move-quality model and keeps WDL rating independent of accuracy', t => {
   const a = app(t), S = loadGame(a, '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 Nbd7 11. c4 c6 12. Nc3');
   const wdl = [300, 400, 300];
   S.bests = S.positions.slice(1).map(() => ({bestmove: 'different', score: {cp: 800, wdl}, playedScore: {cp: 500, wdl},
@@ -45,7 +45,10 @@ test('SF19 production review penalizes both colors and keeps WDL rating independ
   const first = calibratedReview(S.positions, S.bests, calibration);
   for (const color of ['w', 'b']) {
     assert.ok(first[color].complete);
-    assert.ok(Math.abs(first[color].accuracy - 68.47133037336374) < 1e-10);
+    // The same model as SF18, not the earlier Lichess-curve SF19 formula.
+    const expected = publicMoveQuality({cp: 800}, {cp: 500}, calibration.quality).quality;
+    assert.ok(Math.abs(first[color].accuracy - expected) < 1e-10);
+    assert.ok(Math.abs(first[color].accuracy - 68.47133037336374) > 1);
     assert.ok(Number.isFinite(first[color].rating));
     assert.equal(first[color].ratingMethod, 'moves');
     assert.ok(first[color].ratingMoves.every(move => move.loss === 0));
@@ -54,7 +57,7 @@ test('SF19 production review penalizes both colors and keeps WDL rating independ
   for (const root of S.bests) root.playedScore.cp = 799;
   const second = calibratedReview(S.positions, S.bests, calibration);
   for (const color of ['w', 'b']) {
-    assert.equal(second[color].accuracy, 100);
+    assert.ok(second[color].accuracy > 99 && second[color].accuracy > first[color].accuracy);
     assert.equal(second[color].rating, first[color].rating);
   }
 });
@@ -70,6 +73,7 @@ test('saved accuracy from the old scoring version cannot restore', t => {
 });
 
 test('real bundled SF19 missed win receives a low accuracy score from same-root observations', async t => {
+  const quality = (best, played) => publicMoveQuality(best, played, calibration.quality).quality;
   const budget = {kind: 'nodes', value: 20000};
   const config = await engineConfig('engine/stockfish-19-lite-single.js', budget);
   const engine = new Engine('engine/stockfish-19-lite-single.js');
@@ -80,5 +84,5 @@ test('real bundled SF19 missed win receives a low accuracy score from same-root 
   const best = await engine.search(history, null, budget), played = await engine.search(history, 'f6e8', budget);
   assert.notEqual(best.bestmove, 'f6e8');
   assert.ok(played.score.mate < 0);
-  assert.ok(sf19MoveQuality(best.score, played.score).quality < 5);
+  assert.ok(quality(best.score, played.score) < 5);
 });
