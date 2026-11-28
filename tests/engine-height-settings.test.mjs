@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {Chess} from '../lib/chess.js';
 import {app, loadGame, settle} from './helpers/app.mjs';
 
 async function review(t) {
@@ -43,6 +44,28 @@ test('Engine fits by default and fitting can be switched off and on live', async
   assert.equal(S._engineFit, 0);
   assert.equal(a.store.settings.engineAutoHeight, false);
 });
+
+test('changing analysis lines refits Engine to the rows it now shows', async t => {
+  const a = await review(t), S = a.state, doc = a.dom.window.document;
+  S.bests.forEach((root, i) => {
+    root.lines = new Chess(S.positions[i].fen).moves({verbose: true}).slice(0, 3).map((move, rank) => ({
+      score: {cp: 30 - rank * 10}, pv: move.lan, depth: 16, multipv: rank + 1, bound: 'exact'}));
+  });
+  a.replace('schedulePanelPrecalculation', () => {});
+  a.replace('scheduleReanalyze', () => { throw Error('Line changes must not reanalyze'); });
+  // Measure what is drawn, like the real measurement, so a stale panel gives a stale height.
+  const drawn = () => drawnEngineRows(doc);
+  a.replace('engineContentHeight', () => 40 + drawn() * 22);
+  for (const count of [3, 1, 2, 3, 1]) {
+    await a.call('setEngineSetting', 'classifyLines', count);
+    assert.equal(drawn(), count);
+    assert.equal(S._engineFit, 40 + count * 22, `fit after choosing ${count} lines`);
+  }
+});
+
+function drawnEngineRows(doc) {
+  return doc.querySelectorAll('.engine-body .engine-focus-candidate, .engine-body .engine-focus-pending, .engine-body .engine-line').length;
+}
 
 test('Tabs places default-on fitting last below Move list and visual reset restores it', async t => {
   const a = await review(t), doc = a.dom.window.document;

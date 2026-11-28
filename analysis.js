@@ -8005,6 +8005,9 @@ async function setEngineSetting(key, value) {
     stopPanelPrecalculation();
     S.panelToken++; S._panelRequest = null;
     if (!S.analysisMode) { S.liveEngine?.cancelPending(); S.liveEngine?.stop(); }
+    // Redraw Engine before the other panels: their layout passes measure Engine's
+    // height for "Resize to fit lines", and must see the new number of rows.
+    renderEngineCurrent();
     if (key === 'classifyLines') {
       computeDerived();
       if (S.analysisMode) classifyVariationMoves();
