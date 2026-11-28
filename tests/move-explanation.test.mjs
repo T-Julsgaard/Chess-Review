@@ -21,7 +21,7 @@ test('explains an immediate mating consequence with a legal, playable alternativ
   const result = explainMove({...position('1. f3 e5', 'g4'),
     beforeScore:{cp:-30}, afterScore:{mate:-1}, beforePv:'g2g3 d7d5', afterPv:'d8h4'});
   assert.equal(result.summary, 'This allows Queen h4, checkmate.');
-  assert.equal(result.detail, 'Better was Pawn g3.');
+  assert.equal(result.detail, 'Better was Pawn g3, stopping the mate.');
   assert.equal(result.threat.uci, 'd8h4');
   assert.equal(result.reply.san, '2… Qh4#');
   assert.equal(result.alternative.move, 'g3');
@@ -54,14 +54,15 @@ test('evaluation losses and alternatives distinguish your move from your opponen
         assert.equal(own.summary, 'The game was level; now your opponent is better.');
         assert.equal(enemy.summary, 'The game was level; now you are better.');
         assert.equal(neutral.summary, `The game was level; now ${rival} is better.`);
-        assert.equal(own.detail, 'Better was ' + reason);
-        assert.equal(enemy.detail, 'Their best was ' + reason);
+        assert.equal(own.detail, side === 'w' ? '' : 'Better was ' + reason);
+        assert.equal(enemy.detail, side === 'w' ? '' : 'Their best was ' + reason);
       } else if (side === 'w') {
         assert.equal(own.summary, 'This gives your opponent a better position.');
         assert.equal(enemy.summary, 'This gives you a better position.');
         assert.equal(neutral.summary, `This gives ${rival} a better position.`);
-        assert.equal(own.detail, 'Better was ' + reason);
-        assert.equal(enemy.detail, 'Their best was ' + reason);
+        // A better move with nothing to say for it is left to the board's arrow.
+        assert.equal(own.detail, '');
+        assert.equal(enemy.detail, '');
       } else {
         assert.equal(own.summary, 'Better was ' + reason);
         assert.equal(enemy.summary, 'Their best was ' + reason);
@@ -244,7 +245,7 @@ test('a forced mate names its distance without spelling out the mating moves', (
   assert.equal(wrongLength.detail, '');
   assert.equal(wrongLength.threat, null);
   const lost = fromFen('6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1', 'h3', {category:'blunder', beforeScore:{mate:1}, afterScore:{cp:300}, beforePv:'e1e8'});
-  assert.equal(lost.detail, 'Better was Rook e8.');
+  assert.equal(lost.detail, 'Better was Rook e8, delivering checkmate.');
 });
 
 test('a miss leads with the tactic that was available, and weak moves name a better tactic', () => {
@@ -348,7 +349,7 @@ test('quiet explanations select a changed, concrete fact for either side', () =>
 test('weak moves prioritize the reply and name quiet alternatives without praising the bad move', () => {
   const result=explainMove({...position('1. f3 e5','g4'),beforePv:'e2e3',afterPv:'d8h4',afterScore:{mate:-1}});
   assert.match(result.summary,/Queen h4/);
-  assert.equal(result.detail,'Better was Pawn e3.');
+  assert.equal(result.detail,'Better was Pawn e3, stopping the mate.');
   assert.doesNotMatch(result.summary+result.detail,/diagonal|develop/);
   const quiet=explainMove({...position('1. e4 e5','a3'),beforePv:'g1f3',category:'inacc'});
   assert.equal(quiet.summary,'Better was Knight f3, developing with an attack on the pawn on e5.');
@@ -412,9 +413,9 @@ test('a recapture is a trade, not a capture of an undefended piece', () => {
   assert.equal(pawn.summary, 'Black recaptures the bishop on c6, accepting doubled pawns.');
   const queen = explainMove({...game('1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3', 'Qxf3'), category:'best', afterPv:'d6e5 f3b3'});
   assert.equal(queen.summary, 'White recaptures the bishop on f3.');
-  // A pawn won back two moves later is not called undefended either.
+  // A pawn won back two moves later is not called undefended either: it is won back.
   const later = explainMove({...game('1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3', 'dxe5'), category:'best', afterPv:'f3b3 f8c5'});
-  assert.equal(later.summary, 'Black captures the pawn on e5.');
+  assert.equal(later.summary, 'Black wins back a pawn.');
 });
 
 test('a reply is named by the material it wins once the exchange settles', () => {
@@ -422,7 +423,8 @@ test('a reply is named by the material it wins once the exchange settles', () =>
     category:'blunder', viewerSide:'w', beforeScore:{cp:30}, afterScore:{cp:-350}, beforePv:'e2e3',
     afterPv:'f6d5 g5d8 f8b4 d1d2 b4d2 e1d2 e8d8 e2e4'});
   assert.equal(trap.summary, 'This allows Knight takes d5, winning a knight for a pawn.');
-  assert.equal(trap.detail, 'Better was Pawn e3.');
+  // Supporting d4 does not answer the tactic, so e3 is left to the board's arrow.
+  assert.equal(trap.detail, '');
   // Counted from where the exchange began, the queen recaptured on d2 is not a queen won.
   const back = explainMove({...game('1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 5. cxd5 exd5 6. Nxd5 Nxd5 7. Bxd8 Bb4+ 8. Qd2', 'Bxd2+'),
     category:'best', afterPv:'e1d2 e8d8 e2e4'});
@@ -503,12 +505,16 @@ test('answering a check and near-best moves say something concrete', () => {
   const block = fromFen('4k3/8/8/8/8/8/3N4/r3K3 w - - 0 1', 'Nb1', {category:'best'});
   assert.equal(block.summary, 'White blocks the check.');
   const excellent = explainMove({...position('1. e4 e5', 'h3'), category:'excellent', beforePv:'g1f3'});
-  assert.equal(excellent.summary, 'Stockfish slightly preferred Knight f3.');
+  assert.equal(excellent.summary, 'Stockfish slightly preferred Knight f3, developing with an attack on the pawn on e5.');
   const good = explainMove({...position('1. e4 e5', 'h3'), category:'good', beforePv:'g1f3'});
-  assert.equal(good.summary, 'Solid, but Knight f3 was stronger.');
+  assert.equal(good.summary, 'Solid, but Knight f3 was stronger, developing with an attack on the pawn on e5.');
   assert.equal(good.summaryParts.find(part => part.move).move.uci, 'g1f3');
   const developing = explainMove({...position('1. e4 e5', 'Nc3'), category:'good', beforePv:'g1f3'});
-  assert.equal(developing.detail, 'Knight f3 was stronger.');
+  // Naming Knight f3 and its reason would not fit in two lines next to the purpose.
+  assert.equal(developing.detail, '');
+  // A preferred move with nothing to say for it is not named.
+  const plain = explainMove({...position('1. e4 e5', 'a3'), category:'excellent', beforePv:'h2h3'});
+  assert.doesNotMatch(plain.summary + plain.detail, /Pawn h3|preferred|stronger/);
 });
 
 test('long explanations shorten the better move before they outgrow two lines', () => {
@@ -591,4 +597,20 @@ test('varied lines are stable for one position and differ across positions', () 
   const quiet = ['a3', 'h3', 'a4', 'h4', 'b3', 'g3'].map(move => fromFen('4k3/8/8/8/8/8/PP4PP/4K3 w - - 0 1', move, {category:'best', viewerSide:'w'}).summary);
   assert.ok(new Set(quiet).size > 1, quiet.join(' | '));
   for (const text of quiet) assert.ok(text.length <= 45, text);
+});
+
+test('a played capture wins material only through its own exchange, held to the end of the line', () => {
+  // The engine line has not taken the pawn back yet, but the exchange is still open.
+  const open = explainMove({...game('1. e4 e5 2. d4', 'exd4'), category:'book', afterPv:'g1f3 f8b4 b1d2 b8c6'});
+  assert.equal(open.summary, 'Black captures the pawn on d4.');
+  // A trade followed by a capture elsewhere does not turn the trade into a won pawn.
+  const trade = explainMove({...game('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6', 'Bxc6'), category:'best', afterPv:'d7c6 f3e5 d8d4'});
+  assert.doesNotMatch(trade.summary, /win/);
+  assert.match(trade.summary, /^White captures the knight on c6/);
+  // Taking back a pawn that was given up earlier is winning it back.
+  const back = explainMove({...game('1. d4 d5 2. c4 dxc4 3. e3 Nf6', 'Bxc4'), category:'best', afterPv:'e7e6'});
+  assert.equal(back.summary, 'White wins back a pawn.');
+  // A check that sets up a capture does win the pawn.
+  const check = fromFen('4k3/5b2/8/8/8/8/K5P1/8 b - - 0 1', 'Bd5+', {category:'best', earlierFens:[], afterPv:'a2b1 d5g2'});
+  assert.equal(check.summary, 'Black wins a pawn.');
 });

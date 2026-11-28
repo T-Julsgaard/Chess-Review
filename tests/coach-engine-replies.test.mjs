@@ -33,7 +33,7 @@ test('Coach offers concise Engine explanations with an assessment and unchanged 
   assert.equal(badge.src,a.call('gradeBadge','mistake',S.moveGrades[S.idx],'ip-badge').src);
   assert.equal(body.querySelector('.ip-assessment').textContent,'g4 is a mistake.');
   assert.equal(body.querySelector('.ip-assessment .ip-move-link'),null);
-  assert.equal(body.querySelector('.ip-text').textContent,'This allows Queen h4, checkmate. Better was Pawn g3.');
+  assert.equal(body.querySelector('.ip-text').textContent,'This allows Queen h4, checkmate. Better was Pawn g3, stopping the mate.');
   assert.equal(body.querySelector('.dopamine-line,.dopamine-evaluation,.dopamine-detail'),null);
   assert.equal(doc.querySelector('.dopamine-comment,.dopamine-effect'),null);
   assert.equal(snapshot(),unchanged);
@@ -225,7 +225,7 @@ test('explanations over two rendered lines keep the first sentence and refit on 
     return this.matches('.ip-text')?{width}:rect.call(this);
   };
   const summary='This allows Queen h4, checkmate.';
-  const full=summary+' Better was Pawn g3.';
+  const full=summary+' Better was Pawn g3, stopping the mate.';
   Object.defineProperty(win.HTMLElement.prototype,'scrollHeight',{get(){
     return this.textContent===full?fullLines*20:40;
   }});
