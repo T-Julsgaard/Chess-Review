@@ -151,8 +151,8 @@ function installButton({cls = 'profile-button primary web-install', store = prim
   return h('a', {class: cls, href: store.href, target: '_blank', rel: 'noopener', 'data-install': where},
     h('span', {class: 'web-install-icon', html: ICONS.external}), h('span', {}, storeLabel(store)));
 }
-/** This browser's store in green, the other beside it in plain. */
-const installButtons = where => [installButton({where}), installButton({cls: 'profile-button web-install web-install-other', store: otherStore(), where: where + '-other'})];
+/** Both stores in green, this browser's first. */
+const installButtons = where => [installButton({where}), installButton({store: otherStore(), where: where + '-other'})];
 let dialog = null, dialogReturn = null;
 function openInstall(account) {
   if (!dialog) {
