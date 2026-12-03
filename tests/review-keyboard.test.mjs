@@ -94,10 +94,10 @@ test('open settings lists and sliders keep their keyboard behavior while closed 
   await a.call('toggleSettings');
   [...doc.querySelectorAll('.set-sect-head')].find(node=>node.textContent==='Badges').click();
   const picker=doc.querySelector('[data-badge-picker="best"]');picker.focus();picker.click();
-  const star=doc.querySelector('[data-symbol-category="best"] .lib-dd-opt[data-symbol="star"]');star.focus();
-  star.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
-  assert.equal(a.state.idx,0);assert.equal(doc.activeElement,star);
-  star.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));
+  const crown=doc.querySelector('[data-symbol-category="best"] .lib-dd-opt[data-symbol="crown"]');crown.focus();
+  crown.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+  assert.equal(a.state.idx,0);assert.equal(doc.activeElement,crown);
+  crown.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));
   assert.equal(a.state.idx,0);assert.equal(doc.activeElement.dataset.symbol,'summit');
   doc.activeElement.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
   assert.equal(doc.activeElement,picker);

@@ -121,8 +121,9 @@ test('missing translations fall back to English and placeholders, context and wh
   assert.equal(zh.text('Great, score range 9.5 to 9.9'), 'Great，评分范围 9.5 至 9.9');
   assert.equal(zh.text('Best, score 9'), 'Best，评分 9');
   assert.equal(zh.text('Blunder badge: Check'), 'Blunder 徽标：将军');
-  assert.equal(zh.text('Blunder badge: Check', 'badge-symbol'), 'Blunder 徽标：对勾');
-  assert.equal(zh.text('Check', 'badge-symbol'), '对勾');
+  assert.equal(zh.text('Excellent badge: Double check', 'badge-symbol'), 'Excellent 徽标：双对勾');
+  assert.equal(zh.text('Double check', 'badge-symbol'), '双对勾');
+  assert.equal(zh.text('Double check'), 'Double check');
   assert.equal(zh.text('05 · Weighted Snap'), '05 · 厚重咔嗒');
   assert.equal(zh.text('Sound 04'), '音效 04');
   assert.equal(zh.text('+3 st'), '+3 半音');
@@ -131,7 +132,7 @@ test('missing translations fall back to English and placeholders, context and wh
   const fr = createTranslator('fr');
   assert.equal(fr.text('Move sound'), 'Son : Coup');
   assert.equal(fr.text('Check'), 'Échec');
-  assert.equal(fr.text('Check', 'badge-symbol'), 'Coche');
+  assert.equal(fr.text('Double check', 'badge-symbol'), 'Double coche');
   assert.equal(fr.text('Dark', 'board-squares'), 'Cases foncées');
 });
 
@@ -149,13 +150,13 @@ test('localize translates text and labels but leaves translate="no" content alon
   const a = app(t), doc = a.dom.window.document, zh = createTranslator('zh-Hans');
   const root = doc.createElement('div');
   root.innerHTML = '<button title="Reset layout" aria-label="Move sound">Reset layout</button>'
-    + '<span translate="no">Reset layout</span><span data-i18n-context="badge-symbol">Check</span><span>Check</span>';
+    + '<span translate="no">Reset layout</span><span data-i18n-context="badge-symbol">Double check</span><span>Check</span>';
   zh.localize(root);
   assert.equal(root.querySelector('button').textContent, '重置布局');
   assert.equal(root.querySelector('button').title, '重置布局');
   assert.equal(root.querySelector('button').getAttribute('aria-label'), '走子音效');
   assert.equal(root.querySelector('[translate="no"]').textContent, 'Reset layout');
-  assert.equal(root.querySelector('[data-i18n-context]').textContent, '对勾');
+  assert.equal(root.querySelector('[data-i18n-context]').textContent, '双对勾');
   assert.equal(root.lastElementChild.textContent, '将军');
   root.querySelector('button').textContent = 'Reset layout';
   createTranslator('en').localize(root);

@@ -54,11 +54,15 @@ test('symbols render only for their category and saved selections reject unrelat
     }
   }
   assert.deepEqual(cleanBadgeSymbols({good:'anchor',mistake:'star',best:'numbers',book:'book',other:'check'}), {good:'anchor'});
+  // Choices saved before the star, thumb, check and × were withdrawn fall back to numbers.
+  const withdrawn = {best:'star',excellent:'thumbSimple',good:'check',miss:'miss'};
+  assert.deepEqual(cleanBadgeSymbols(withdrawn), {});
+  for (const category of Object.keys(withdrawn)) assert.equal(categoryBadgeSymbol(category, {badgeSymbols:withdrawn}), 'numbers');
 });
 
 test('Badges exposes category-specific choices with numbers first and the primary symbol immediately below', t => {
   const a = review(t), doc = a.dom.window.document; openSettings(a);
-  const primary = {brilliant:'brilliant',great:'great',best:'star',excellent:'thumbSimple',good:'check',book:'book',inacc:'dubious',mistake:'mistake',miss:'miss',blunder:'blunder'};
+  const primary = {brilliant:'brilliant',great:'great',best:'crown',excellent:'doubleCheck',good:'leaf',book:'book',inacc:'dubious',mistake:'mistake',miss:'target',blunder:'blunder'};
   const exposed = new Set();
   assert.equal(doc.querySelectorAll('.badge-symbol-row[data-symbol-category]').length, 10);
   assert.equal(doc.querySelectorAll('.badge-preview-item').length, 10);
@@ -71,8 +75,9 @@ test('Badges exposes category-specific choices with numbers first and the primar
     for (const symbol of symbols) exposed.add(symbol);
   }
   assert.deepEqual([...exposed].sort(), Object.keys(CATEGORY_SYMBOLS).sort());
-  assert.deepEqual(Object.keys(CATEGORY_SYMBOLS).filter(id => id.startsWith('thumb')), ['thumbSimple']);
-  for (const removed of ['thumbDetailed','interesting','only']) assert.equal(Object.hasOwn(CATEGORY_SYMBOLS, removed), false);
+  assert.deepEqual(Object.keys(CATEGORY_SYMBOLS).filter(id => id.startsWith('thumb')), []);
+  // Notation is limited to the standard annotation glyphs; these shapes are not offered.
+  for (const removed of ['thumbDetailed','thumbSimple','interesting','only','star','check','miss']) assert.equal(Object.hasOwn(CATEGORY_SYMBOLS, removed), false);
   for (const {name} of Object.values(CATEGORY_SYMBOLS)) assert.doesNotMatch(name, /· (Brilliant|Great|Best|Excellent|Good|Book|Inaccuracy|Mistake|Miss|Blunder)$/);
 });
 
@@ -97,16 +102,16 @@ test('individual selections refresh mounted badges, preserve focus and persist w
   assert.equal(snapshot(a), before);
 });
 
-test('the thumb is selectable only for Excellent and persists through appearance changes', async t => {
+test('an Excellent emblem persists through appearance changes', async t => {
   const a = review(t), doc = a.dom.window.document;
   a.state.classif[1] = 'excellent'; a.state.moveGrades[1] = 8; a.call('renderAll'); openSettings(a);
-  doc.querySelector('[data-symbol-category="excellent"] .lib-dd-opt[data-symbol="thumbSimple"]').click(); await settle();
-  assert.equal(mark(doc.querySelector('.sq-badge')), 'thumbSimple');
-  assert.equal(a.store.settings.badgeSymbols.excellent, 'thumbSimple');
+  doc.querySelector('[data-symbol-category="excellent"] .lib-dd-opt[data-symbol="medal"]').click(); await settle();
+  assert.equal(mark(doc.querySelector('.sq-badge')), 'medal');
+  assert.equal(a.store.settings.badgeSymbols.excellent, 'medal');
   await a.call('setSetting','badgeAppearance','ink-mineral');
-  assert.equal(mark(doc.querySelector('.sq-badge')), 'thumbSimple');
+  assert.equal(mark(doc.querySelector('.sq-badge')), 'medal');
   await a.call('setSetting','badgeAppearance','solid');
-  assert.equal(mark(doc.querySelector('.sq-badge')), 'thumbSimple');
+  assert.equal(mark(doc.querySelector('.sq-badge')), 'medal');
   await a.call('setCategoryBadgeSymbol','excellent','numbers');
   assert.equal(doc.querySelector('.sq-badge text').textContent, '8.0');
 });
