@@ -329,6 +329,16 @@ test('Settings keeps the category chosen during a visit and opens on Visual agai
   assert.equal(categoryName(reloaded), 'Visual');
 });
 
+test('opening the language list closes an open Settings panel', async t => {
+  const a = startup(t, {savedLanguage: 'en'}), doc = a.dom.window.document;
+  await a.start();
+  a.call('toggleSettings');
+  assert.equal(doc.getElementById('settings').hidden, false);
+  languageButton(a).click();
+  assert.ok(doc.querySelector('.lang-menu'), 'The language list opens');
+  assert.equal(doc.getElementById('settings').hidden, true, 'Settings closes');
+});
+
 test('a saved language applies at startup without asking', async t => {
   for (const [id, settings, language] of [['zh-Hans', '设置', '外观'], ['de', 'Einstellungen', 'Darstellung'], ['ar', 'الإعدادات', 'المظهر']]) {
     const a = startup(t, {savedLanguage: id}), doc = a.dom.window.document;
@@ -427,7 +437,8 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'zh-Hans');
   assert.equal(button.querySelector('img').getAttribute('src'), 'flags/CN.svg', 'The flag shows the chosen language');
   assert.equal(button.getAttribute('aria-label'), '语言: 简体中文');
-  assert.equal(doc.getElementById('settings').hidden, false, 'Settings stay open');
+  assert.equal(doc.getElementById('settings').hidden, true, 'Opening the list closed Settings');
+  a.call('toggleSettings');
   assert.equal(doc.getElementById('settings').lang, 'zh-Hans');
   assert.equal(categoryName(a), '外观');
   assert.equal(doc.querySelector('.set-category .lib-dd-btn .set-category-copy').dataset.eyebrow, '设置', 'The CSS eyebrow label is translated too');
@@ -441,6 +452,7 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   choice('fr').click();
   await settle();
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'fr');
+  a.call('toggleSettings');
   assert.equal(categoryName(a), 'Apparence');
   button.click();
   assert.equal(choice('en').querySelector('.lang-option-alt').textContent, 'Anglais');

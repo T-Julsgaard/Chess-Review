@@ -7731,6 +7731,8 @@ function openLanguageMenu() {
   const button = document.querySelector("[data-language-toggle]");
   if (!button) return;
   closeLanguageMenu(); closeLanguageNotice(); closeDropdowns(); closeArrowColorPicker();
+  // Only one top-bar popover at a time: the language list replaces an open Settings panel.
+  if (UI.settings && !UI.settings.hidden) { UI.settings.hidden = true; learningWorkspace?.settingsLayoutChanged(); }
   const menu = languageMenu();
   (button.closest(".app") || document.body).append(menu);
   UI.languageMenu = menu;
