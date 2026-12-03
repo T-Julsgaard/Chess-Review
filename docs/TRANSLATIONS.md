@@ -28,6 +28,9 @@ Chess Review is in **English** by default. The other language choices are:
   and imports, Learn, Playstyle, and the extension's buttons on Chess.com
   and Lichess**. Untranslated source text, including parts of the coach
   phrase banks and lesson content, falls back to English.
+- **Engine explanations** (the move explanation under the coach in Insights)
+  are worded by a phrasebook for each language; see below. The coach's own
+  replies are not part of them.
 
 Some text inside Settings stays English on purpose:
 
@@ -74,7 +77,9 @@ Arabic uses the existing layout for Settings and the rest of the interface.
 | `lib/i18n/workspace.js` | Localizes workspace text and accessibility attributes in place, keeping the source for live language switches. |
 | `lib/i18n/site-labels.js` | Allowlist of translated labels sent to the in-page review buttons. |
 | `lib/i18n/index.js` | Loads catalogs and translates stable ids, settings copy and workspace copy. |
+| `lib/i18n/explanations/<id>.js` | The language's engine-explanation phrasebook, loaded with its catalog (`explanations` on the translator). `shared.js` documents the format. |
 | `tests/i18n.test.mjs` | Defaults, fallback, broken catalogs, settings switching, and a completeness check of every catalog. |
+| `tests/move-explanation-languages.test.mjs` | Every phrasebook words every explanation message; English is unchanged; a failing phrasebook falls back to English. |
 
 New interface text should use a stable identifier in `messages`. The existing
 settings panel is written with English literals in `analysis.js`, so it is
@@ -90,6 +95,31 @@ Workspace rows use `|` to separate columns. Keep placeholders in all columns.
 Captured values in workspace templates are inserted verbatim, so names, moves
 and ratings stay intact. Mark DOM containing standalone user text with
 `translate="no"`.
+
+## Engine explanations
+
+`lib/move-explanation.js` finds the facts about a move (what it captures, the
+tactic, what the reply wins, the better move) and asks the phrasebook to word
+them by message id. A phrasebook exports `label` (a move link's text), `say`
+(a sentence from a person and what they do), `list`, `check` (the suffix for a
+move that also gives check) and `m`, the messages. A fact message has an `ing`
+form (after a move: "Better was Knight f3, forking …"), an `act` form (after a
+subject) and sometimes a `line` (a whole sentence). Persons are `you`, `they`,
+`w` and `b`; pieces arrive with their owner and square, so each language does
+its own articles, cases and agreement.
+
+- **English is never a phrasebook.** Without one the original English code
+  runs, and any error in a phrasebook shows the English explanation instead.
+- **Two lines at most.** An explanation must fit two lines of the Insights panel,
+  about 100 characters (`length` lowers this for full-width scripts such as
+  Chinese). A better move that does not fit is left to the board's arrow, a
+  sentence that is still too long keeps only the move's first fact, and the
+  panel falls back to the first sentence.
+- Arabic sets `wrap` to isolate each sentence right to left. Chinese and Hindi
+  end sentences with their own full stops.
+
+A new language needs `lib/i18n/explanations/<id>.js` with the same message ids
+as the others; the test fails until every id is worded.
 
 ## Adding a language or a string
 

@@ -4191,7 +4191,8 @@ function fitMoveExplanation(node, text, options) {
   writeExplanation(node, text, options);
   const {lineHeight, lines} = insightTextLines(node);
   if (node.scrollHeight > lineHeight * lines + 1) {
-    const end = text.indexOf('.') + 1;
+    // Chinese and Hindi end a sentence with their own full stop.
+    const end = text.search(/[.。।]/) + 1;
     if (end > 0 && end < text.length) {
       let remaining = end;
       const parts = options.parts.flatMap(part => {
@@ -4979,6 +4980,7 @@ function renderMoveComment() {
     viewerSide: S.playerKnown === true ? S.meSide : null,
     beforeScore: S.evals[S.idx - 1], afterScore: S.evals[S.idx],
     beforePv: explanationPv(S.bests[S.idx - 1]), afterPv: explanationPv(S.bests[S.idx]),
+    language: i18n.explanations,
   }) : null;
   const ply = S.idx, positionFen = S.positions[ply].fen;
   const showMove = (move, owner) => {
@@ -7667,6 +7669,8 @@ function applyUiLanguage(id) {
     if (sectionRail) placeSectionRail();
   }
   document.querySelector("[data-settings-toggle]")?.setAttribute("aria-label", settingsText("Settings"));
+  // Engine explanations are worded in the language, so the shown one is written again.
+  if (UI.review && S.positions?.length) renderReview();
   hideQTip();
   if (UI.settings && !UI.settings.hidden) {
     renderSettings();
