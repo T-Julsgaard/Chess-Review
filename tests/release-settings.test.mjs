@@ -208,7 +208,7 @@ for (const updating of [false, true]) test(`${updating ? 'updating' : 'new'} use
   await a.call('applyGame', {pgn: '1. e4 e5 2. Nf3 Nc6', meta: {}, analysis: null});
   const wait = ms => new Promise(resolve => a.dom.window.setTimeout(resolve, ms));
   await wait(150);
-  assert.equal(doc.querySelector('.learning-announcement h2').textContent, 'Engine explanations');
+  assert.equal(doc.querySelector('.learning-announcement h2').textContent, updating ? '引擎解读' : 'Engine explanations');
   assert.equal(store.settings.coachEngineReplies, false, 'The switch stays off while the user finds it');
   // The card pauses, the switch slides on, then the coach falls before Got it is ready.
   for (let i = 0; i < 60 && doc.querySelector('.learning-announcement-dismiss').hasAttribute('aria-disabled'); i++) await wait(100);

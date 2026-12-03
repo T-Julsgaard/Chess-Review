@@ -154,6 +154,8 @@ try {
         ['uk', 'Аналіз у Chess Review'],
         ['ar', '\u2067حلّل في Chess Review\u2069'],
         ['hi', 'Chess Review में विश्लेषण'],
+        ['zh-Hans', '用 Chess Review 分析'],
+        ['da', 'Analysér med Chess Review'],
         ['en', 'Analyze with Chess Review'],
       ];
       const label = "document.querySelector('.chess-review-button-copy > :first-child').textContent";

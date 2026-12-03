@@ -149,10 +149,10 @@ test('move grade names are never translated', async () => {
 });
 
 test('all workspace languages cover the same UI and site labels with intact placeholders', async () => {
-  for (const id of ['en', 'da', 'unknown']) assert.deepEqual(workspaceMessages(id), {}, id);
+  for (const id of ['en', 'unknown']) assert.deepEqual(workspaceMessages(id), {}, id);
   const keys = Object.keys(workspaceMessages('tr'));
   const originalKeys = Object.keys(workspaceMessages('pt-BR'));
-  assert.deepEqual(WORKSPACE_LANGUAGES, ['pt-BR', 'es', 'ru', 'tr', 'id', 'fr', 'it', 'vi', 'de', 'pl', 'uk', 'ar', 'hi']);
+  assert.deepEqual(WORKSPACE_LANGUAGES, OTHERS.map(({id}) => id));
   for (const id of WORKSPACE_LANGUAGES) {
     assert.equal(await loadLanguage(id), true);
     const translator = createTranslator(id), messages = workspaceMessages(id);
@@ -167,7 +167,6 @@ test('all workspace languages cover the same UI and site labels with intact plac
     assert.match(messages['{0} played with {1} accuracy'], /\{1\}/);
   }
   assert.equal(createTranslator('en').hasWorkspace, false);
-  assert.equal(createTranslator('da').hasWorkspace, false);
   assert.equal(createTranslator('da').text('Interface presets'), 'Designprofiler');
 });
 
@@ -185,6 +184,8 @@ test('the workspace updates existing and newly rendered controls and restores th
     ['uk', 'Огляд', 'Посилання скопійовано'],
     ['ar', 'المراجعة', 'نُسخ الرابط'],
     ['hi', 'समीक्षा', 'लिंक कॉपी हो गया'],
+    ['zh-Hans', '复盘', '已复制分享链接'],
+    ['da', 'Gennemgang', 'Delingslink kopieret'],
   ];
   await Promise.all(['pt-BR', ...switches.map(([id]) => id)].map(id => loadLanguage(id)));
   const a = startup(t, {savedLanguage: 'pt-BR'}), doc = a.dom.window.document;
