@@ -72,13 +72,25 @@ test('all event volume sliders save independently, preview at their level and re
   for (const event of events) assert.equal(a.call('fxConfig', event).volume, 100);
 });
 
-test('all 45 move-event variants can be selected, saved and previewed', async t => {
+test('check offers Lichess and Sound 01–09 only; a former check candidate falls back to Lichess', async t => {
+  const a = app(t);
+  a.call('buildUI');a.call('toggleSettings');a.call('selectSettingsCategory','sound');
+  const doc = a.dom.window.document;
+  const labels = [...doc.querySelectorAll('[data-sound-event="check"] .lib-dd-opt')].map(option => option.textContent);
+  assert.deepEqual(labels, ['Lichess', ...Array.from({length: 9}, (_, i) => 'Sound 0' + (i + 1)), 'Off']);
+  assert.equal(a.run('EVENT_SOUNDS.check'), undefined);
+  a.state.settings.soundFx = {check: {snd: 'check-05-weighted-snap'}};
+  assert.equal(a.call('fxConfig', 'check').snd, 'default');
+  assert.equal(a.call('fxUrl', 'check'), 'https://extension.test/sounds/Check.mp3');
+});
+
+test('all 15 castling variants can be selected, saved and previewed, and check keeps the shared sounds', async t => {
   const a = app(t), played = [];
   a.replace('triggerAudio', (...args) => played.push(args));
   a.call('buildUI');a.call('toggleSettings');a.call('selectSettingsCategory','sound');
   const doc = a.dom.window.document;
-  for (const [event, expected] of [['check', 30], ['castle', 15]]) {
-    const choices = a.run(`EVENT_SOUNDS.${event}`);
+  for (const [event, expected] of [['check', 0], ['castle', 15]]) {
+    const choices = a.run(`EVENT_SOUNDS.${event} || []`);
     assert.equal(choices.length, expected);
     const controls = () => doc.querySelector(`[data-sound-event="${event}"]`);
     const options = () => [...controls().querySelectorAll('.lib-dd-opt')];
@@ -130,7 +142,7 @@ test('Lichess is the default check and castling sound and older explicit Lichess
   const doc = a.dom.window.document;
   for (const [event, file] of [['check', 'Check.mp3'], ['castle', 'Castling.mp3']]) {
     assert.ok(readFileSync(new URL('../sounds/' + file, import.meta.url)).length > 44);
-    await a.call('setFx', event, 'snd', event + (event === 'check' ? '-01-firm-tap' : '-02-quick-pair'));
+    await a.call('setFx', event, 'snd', event === 'check' ? '05' : 'castle-02-quick-pair');
     await a.call('setFx', event, 'pitch', -2);
     await a.call('setFx', event, 'speed', 1.2);
     await a.call('setFx', event, 'volume', 35);
@@ -163,7 +175,6 @@ test('new check cues contain one short impact with simultaneous layers and no la
   const hashes = new Set();
   for (const cue of cues) {
     assert.ok(cue.layers.every(layer => layer.at === 0), cue.name);
-    assert.ok(a.run('EVENT_SOUNDS.check').some(([, , file]) => file === cue.file));
     const wav = readFileSync(new URL('../' + cue.file, import.meta.url));
     const hash = createHash('sha256').update(wav).digest('hex');
     assert.equal(hash, cue.sha256);hashes.add(hash);

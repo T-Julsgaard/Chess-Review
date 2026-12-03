@@ -620,15 +620,9 @@ const FX_SOUNDS = [
   ["08", "Sound 08", "sounds/fx/chess_sound_08.wav"],
   ["09", "Sound 09", "sounds/fx/chess_sound_09.wav"],
 ];
+// Check offers only Lichess and the shared Sound 01–09; a saved choice of one of its
+// former candidates falls back to Lichess (see fxConfig).
 const EVENT_SOUND_FILES = {
-  check: [
-    "01-firm-tap", "02-bright-tap", "03-deep-tap", "04-dry-snap", "05-weighted-snap",
-    "06-tight-double", "07-rising-double", "08-heavy-answer", "09-clipped-double", "10-wide-warning",
-    "11-snap-and-tick", "12-body-and-tick", "13-close-tick", "14-low-knock-tick", "15-capture-tick",
-    "16-firm-alert", "17-bright-clack", "18-solid-strike", "19-dry-crack", "20-dense-snap",
-    "21-warm-knock", "22-deep-clack", "23-muted-thump", "24-heavy-tap", "25-rounded-strike",
-    "26-clear-accent", "27-sharp-knock", "28-crisp-impact", "29-light-snap", "30-bold-clack",
-  ],
   castle: [
     "01-classic-pair", "02-quick-pair", "03-weighted-rook", "04-soft-pair", "05-long-step",
     "06-close-lock", "07-capture-lock", "08-low-lock", "09-dry-lock", "10-reverse-weight",
