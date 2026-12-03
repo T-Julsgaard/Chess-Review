@@ -106,7 +106,7 @@ test('engine settings omit classification controls and preserve existing classif
   Object.assign(a.state.settings, {clsClearAdv: 3, clsMistakeLoss: 1.5, clsMissTol: 0.7});
   const before = JSON.stringify({settings: a.state.settings, classif: a.state.classif, grades: a.state.moveGrades});
   a.call('renderSettings');
-  assert.deepEqual([...a.dom.window.document.querySelectorAll('#settings .set-sect-head')].map(node => node.textContent), ['Search', 'Estimated rating', 'Engine']);
+  assert.deepEqual([...a.dom.window.document.querySelectorAll('#settings .set-sect-head')].map(node => node.textContent), ['Engine', 'Search', 'Estimated rating']);
   assert.equal(JSON.stringify({settings: a.state.settings, classif: a.state.classif, grades: a.state.moveGrades}), before);
 });
 

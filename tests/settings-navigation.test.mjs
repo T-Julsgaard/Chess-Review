@@ -13,7 +13,7 @@ test('category selection mounts only the intended controls without saving or cha
   const {a,doc,choose,trigger}=settings(t),before=structuredClone(a.state.settings),writes=a.writes.length;
   const sections=()=>[...doc.querySelectorAll('.set-sect-head > span:first-child')].map(n=>n.textContent);
   for(const [id,expected] of [
-    ['review',['Review experience','Coach']],['engine',['Search','Estimated rating','Engine']],
+    ['review',['Review experience','Coach']],['engine',['Engine','Search','Estimated rating']],
     ['sound',['General','Move','Capture','Check','Castle','Puzzle success','Incorrect puzzle','Puzzle intro']],['developer',['Developer debugger']],
   ]){
     trigger().click();choose(id);
