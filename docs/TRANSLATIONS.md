@@ -25,10 +25,11 @@ Chess Review is in **English** by default. The other language choices are:
 
 - **Settings**: every category, tooltip, colour popover and readout, plus Settings → Language.
 - **Brazilian Portuguese, Spanish, Russian, Turkish, Indonesian, French,
-  Italian, Vietnamese, German and Polish** also translate the toolbar popup,
-  review workspace, library and imports, Learn, Playstyle, and the extension's
-  buttons on Chess.com and Lichess. Untranslated source text, including parts of
-  the coach phrase banks and lesson content, falls back to English.
+  Italian, Vietnamese, German, Polish, Ukrainian, Arabic and Hindi** also
+  translate the toolbar popup, review workspace, library and imports, Learn,
+  Playstyle, and the extension's buttons on Chess.com and Lichess. Untranslated
+  source text, including parts of the coach phrase banks and lesson content,
+  falls back to English.
 
 Some text inside Settings stays English on purpose:
 
@@ -38,7 +39,7 @@ Some text inside Settings stays English on purpose:
 - **Names**: coach characters, piece sets, font families, Lichess and the Stockfish builds.
 - **Numbers with units** (px, ms, MB, %).
 
-Arabic text is shown in the normal left-to-right Settings layout; the panel is not mirrored.
+Arabic uses the existing layout for Settings and the rest of the interface.
 
 ## How the language is chosen
 

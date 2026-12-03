@@ -151,6 +151,9 @@ try {
         ['vi', 'Phân tích với Chess Review'],
         ['de', 'Mit Chess Review analysieren'],
         ['pl', 'Analizuj w Chess Review'],
+        ['uk', 'Аналіз у Chess Review'],
+        ['ar', '\u2067حلّل في Chess Review\u2069'],
+        ['hi', 'Chess Review में विश्लेषण'],
         ['en', 'Analyze with Chess Review'],
       ];
       const label = "document.querySelector('.chess-review-button-copy > :first-child').textContent";

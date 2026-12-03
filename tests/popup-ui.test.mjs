@@ -71,6 +71,9 @@ test('the popup uses the saved language for its buttons, import prompt and statu
     ['vi', 'Phân tích ván này', 'hoặc dán PGN', 'Dán URL hoặc PGN.'],
     ['de', 'Partie analysieren', 'oder PGN einfügen', 'Füge eine URL oder PGN ein.'],
     ['pl', 'Analizuj partię', 'lub wklej PGN', 'Wklej URL lub PGN.'],
+    ['uk', 'Аналізувати партію', 'або вставте PGN', 'Вставте URL або PGN.'],
+    ['ar', 'حلّل هذه المباراة', 'أو ألصق PGN', '\u2067ألصق رابطًا أو PGN.\u2069'],
+    ['hi', 'इस गेम का विश्लेषण करें', 'या PGN पेस्ट करें', 'URL या PGN पेस्ट करें।'],
   ];
   for (const [language, action, prompt, status] of cases) {
     await loadLanguage(language);

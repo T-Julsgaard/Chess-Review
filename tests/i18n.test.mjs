@@ -152,7 +152,7 @@ test('all workspace languages cover the same UI and site labels with intact plac
   for (const id of ['en', 'da', 'unknown']) assert.deepEqual(workspaceMessages(id), {}, id);
   const keys = Object.keys(workspaceMessages('tr'));
   const originalKeys = Object.keys(workspaceMessages('pt-BR'));
-  assert.deepEqual(WORKSPACE_LANGUAGES, ['pt-BR', 'es', 'ru', 'tr', 'id', 'fr', 'it', 'vi', 'de', 'pl']);
+  assert.deepEqual(WORKSPACE_LANGUAGES, ['pt-BR', 'es', 'ru', 'tr', 'id', 'fr', 'it', 'vi', 'de', 'pl', 'uk', 'ar', 'hi']);
   for (const id of WORKSPACE_LANGUAGES) {
     assert.equal(await loadLanguage(id), true);
     const translator = createTranslator(id), messages = workspaceMessages(id);
@@ -182,6 +182,9 @@ test('the workspace updates existing and newly rendered controls and restores th
     ['vi', 'Phân tích', 'Đã sao chép liên kết'],
     ['de', 'Analyse', 'Link kopiert'],
     ['pl', 'Analiza', 'Skopiowano link'],
+    ['uk', 'Огляд', 'Посилання скопійовано'],
+    ['ar', 'المراجعة', 'نُسخ الرابط'],
+    ['hi', 'समीक्षा', 'लिंक कॉपी हो गया'],
   ];
   await Promise.all(['pt-BR', ...switches.map(([id]) => id)].map(id => loadLanguage(id)));
   const a = startup(t, {savedLanguage: 'pt-BR'}), doc = a.dom.window.document;
