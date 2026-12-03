@@ -126,9 +126,16 @@ barely move between bullet, blitz and rapid; playing on in lost games does (78% 
 in rapid), so it keeps a middle value. A habit is shown when the player's rate is distinctive
 relative to the baseline and the sample is large enough; the template says the player's own rate.
 
-Archetype triggers are the weighted traits in `lib/profile/archetypes.js`, normalised against
-round reference values (for example sacrifice wins 30%, draws 15%, endgame share 50%, 110 plies
-per game, bullet share 60%). The reason shown is built from the three largest contributions
+Archetype triggers are the weighted traits in `lib/profile/archetypes.js`, each turned into a
+standard score against a rating-aware reference. The reference means are measured on the same
+Lichess games, per rating band (for example both knights out by move 4 in 22% of games below
+1000 and 14% above 2200, an endgame reached in 52% to 73%, a lead of three points converted in
+about 53% at every level), and the spreads between players are measured where the sample has
+enough repeat players. Bullet share, fast share, quick moves, flag wins and bouncing back after a
+loss depend on what a player chooses to play and stay assumptions. Lichess ratings run higher
+than Chess.com ratings, so a Chess.com player is compared with somewhat weaker Lichess players.
+The archetype calibrations come from a simulated population whose rates are tuned to these
+measurements (`tests/profile-twin-distribution.test.mjs`). The reason shown is built from the three largest contributions
 with the player's own figures. The three famous games (Morphy 1858, Anderssen 1851, Réti 1910)
 are public-domain move lists verified legal and mating by the test suite.
 

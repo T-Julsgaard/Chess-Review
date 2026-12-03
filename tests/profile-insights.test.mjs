@@ -175,7 +175,8 @@ test('archetypes: every roster entry is well formed, famous lines are legal, and
   const t = tendencies(rows);
   assert.ok(t.norm.e4 > 0.5 && t.raw.sicilian > 0.9);
   // A speed demon lands on Nakamura; a grinder who never loses material lands on Petrosian or Capablanca.
-  const speed = rows.map(r => ({...r, cls: 'bullet', snap: 19, thinkN: 20, term: r.res === 'w' ? 'time' : r.term}));
+  // Bullet games swing like real ones (the season's material never moves, which by itself reads as Petrosian).
+  const speed = rows.map(r => ({...r, cls: 'bullet', snap: 19, thinkN: 20, term: r.res === 'w' ? 'time' : r.term, swings: 2, matMin: Math.min(r.matMin, -3)}));
   assert.equal(classify(speed).winner.id, 'nakamura');
   const grinder = rows.map(r => ({...r, res: r.res === 'l' ? 'd' : r.res, matMin: 0, n: 140, endgame: 80, qtrade: 12, cls: 'rapid', snap: 0}));
   assert.ok(['petrosian', 'capablanca', 'carlsen'].includes(classify(grinder).winner.id), classify(grinder).winner.id);
