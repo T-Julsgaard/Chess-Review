@@ -405,4 +405,24 @@ test('Reset all Review & Coach settings restores defaults and reloads the coach'
   assert.equal(doc.documentElement.dataset.reviewMode, 'normal');
   assert.equal(doc.documentElement.style.getPropertyValue('--ip-font'), defaults.insightFont + 'px');
   assert.match(doc.querySelector('.coach-dropdown .lib-dd-cur').textContent, /Old Soviet/);
+  assert.equal(S.settings.coachEngineReplies, false, 'the reset leaves Engine explanations as they were');
+});
+
+test('Reset all Review & Coach settings keeps Engine explanations on', async t => {
+  for (const before of [{coachEngineReplies: true}, {coachEngineReplies: null, reviewMode: 'dopamine'}]) {
+    const a = app(t), S = loadGame(a, '1. e4 e5');
+    a.replace('loadCoach', async () => ({restored: true}));
+    a.call('computeDerived'); a.call('buildUI'); a.call('renderAll');
+    Object.assign(S.settings, {coachPlain: true, insightFont: 22}, before);
+    a.call('applySettings');
+    a.call('toggleSettings'); a.call('selectSettingsCategory', 'review');
+    const doc = a.dom.window.document;
+    doc.querySelector('#settingsCategoryContent').lastElementChild.click();
+    await settle(); await a.run('_settingsWriteQueue'); await settle();
+    assert.equal(S.settings.reviewMode, 'normal');
+    assert.equal(S.settings.coachEngineReplies, true, JSON.stringify(before));
+    assert.equal(a.store.settings.coachEngineReplies, true, JSON.stringify(before));
+    assert.equal(a.call('engineExplanationsEnabled'), true);
+    assert.equal(doc.querySelector('[data-setting="coachEngineReplies"][data-value="true"]').getAttribute('aria-pressed'), 'true');
+  }
 });

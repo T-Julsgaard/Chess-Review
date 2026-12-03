@@ -7347,10 +7347,15 @@ function previewReviewEffect(category) {
     category, square: learning ? null : activePos().to, flipped: S.flipped, motion: S.settings.uiAnim !== false,
   });
 }
-const REVIEW_SETTING_KEYS = ["reviewMode", "coach", "coachPlain", "coachEngineReplies", "insightFont"];
+const REVIEW_SETTING_KEYS = ["reviewMode", "coach", "coachPlain", "insightFont"];
 // Restore the Review & Coach defaults, then reload the coach and repaint everything they affect.
+// Engine explanations keep their current state: an unset choice follows the review mode, so it is
+// pinned before the mode goes back to Normal. The default plain replies never clash with them.
 async function resetReviewSettings() {
-  await resetSettingKeys(REVIEW_SETTING_KEYS);
+  const coachEngineReplies = engineExplanationsEnabled();
+  for (const key of REVIEW_SETTING_KEYS) S.settings[key] = structuredClone(DEFAULT_SETTINGS[key]);
+  S.settings.coachEngineReplies = coachEngineReplies;
+  await writeSettings({ ...Object.fromEntries(REVIEW_SETTING_KEYS.map(key => [key, S.settings[key]])), coachEngineReplies }, REVIEW_SETTING_KEYS);
   S.coach = S.settings.coachPlain ? null : await loadCoach(S.settings.coach);
   _ipSig = null;
   if (S.practice) S.practice.coachTyped = false;
@@ -7838,8 +7843,8 @@ function languageStorageChanged(changes, area) {
 // The language is chosen from the flag beside the Settings button (languageToggle).
 const SETTINGS_CATEGORIES = [
   {id:"visual", label:"Visual", description:"Make the workspace yours", icon:"palette", render:visualSettings},
-  {id:"review", label:"Review & Coach", description:"Commentary, character & reactions", icon:"chat", render:reviewSettings},
   {id:"engine", label:"Engine", description:"Analysis power & rating estimates", icon:"cpu", render:motorSettings},
+  {id:"review", label:"Review & Coach", description:"Commentary, character & reactions", icon:"chat", render:reviewSettings},
   {id:"sound", label:"Sound", description:"Every move, your sound", icon:"sound", render:soundSettings},
   {id:"developer", label:"Developer tools", description:"Screen previews & test data", icon:"code", render:developerSettings},
 ];
