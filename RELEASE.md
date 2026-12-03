@@ -1,7 +1,21 @@
-# Release 0.6.0
+# Release 0.6.1
 
-0.6.0 follows 0.5.1 (released November 9, 2026) and adds no new one-time settings
-step. Users updating from 0.5.1 keep all their settings. The 0.5.0 step below keeps
+0.6.1 follows 0.6.0 and adds no new one-time settings step. Users updating from
+0.6.0 keep all their settings, and its host permissions and content-script sites
+are unchanged, so the browsers update it silently.
+
+Updating users see no dialog on opening. The intro tour (Player profile, Learn,
+Engine explanations) is now for new installations only: the background page saves
+`introTour:newInstall` when the browser reports an install, and the tour, including
+an Engine explanations card still waiting from a 0.6.0 tour, needs that marker. A
+missed install event fails closed (no tour). The translations card appears only
+when someone picks a language other than English from the flag beside Settings,
+once per language.
+
+## Earlier one-time steps
+
+0.6.0 followed 0.5.1 (released November 9, 2026) and added no one-time settings
+step either. The 0.5.0 step below keeps
 0.5.0 as its minimum version and marker, so it still runs once for anyone updating
 from 0.4.0 or older, or from an early 0.5.0 build. It returns every tab style in
 **Settings → Visual → Tabs** to its default once (Evaluation, Engine, Accuracy
@@ -48,9 +62,9 @@ handler, before reading preferences or displaying the workspace. A missed or
 failed update is retried at startup. Preferences and completion are written
 together so a late update event cannot erase subsequent customisations.
 
-The independent developer note appears once for both upgrading and newly installed
-users, including installations of later releases. It highlights **Learn with Chess
-review** and **Solve Puzzles**. Dismissal never changes Modern or resets preferences;
+The independent developer note (now the intro tour) appears once, and since 0.6.1
+only for new installations; upgrading users never see it. It points at the Player
+profile, Learn and the Engine explanations switch in Insights. Dismissal never changes Modern or resets preferences;
 existing seen/opt-out markers are respected across updates and settings resets.
 
 ## Packages and verification
@@ -62,9 +76,9 @@ Compatibility** and remove any Android compatibility override on the currently
 listed version. A local manifest change does not edit an already published listing.
 
 Run `npm ci`, `npm test`, `npm run verify:engines`, and `npm run build`.
-Each build creates a new `web-ext-artifacts/release-0.6.0-<unique>/` directory.
-It preserves `chess-review-0.6.0-chrome.zip`, `chess-review-0.6.0-firefox.zip`, and
-`chess-review-0.6.0-source.zip`, alongside staged copies. Existing packages are
+Each build creates a new `web-ext-artifacts/release-0.6.1-<unique>/` directory.
+It preserves `chess-review-0.6.1-chrome.zip`, `chess-review-0.6.1-firefox.zip`, and
+`chess-review-0.6.1-source.zip`, alongside staged copies. Existing packages are
 never overwritten. `release-record.json` records SHA-256 checksums, source-file
 hashes, the Git HEAD and working-tree status, Node version, and build time.
 `web-ext-artifacts/latest-release.json` points to the newest completed record;
@@ -102,7 +116,8 @@ from the old full-19 preference to Lite. Results are saved in
 It also simulates the one-time 0.4.0 migration against real browser storage, checks
 that games/favorites/analyses survive, renders the default preferences, and
 reopens a review after customization to check that the migration does not repeat.
-It also checks Modern and the once-only developer note for a fresh installation.
+It also checks Modern and the once-only intro tour for a fresh installation, and
+that a simulated upgrade shows no tour.
 Run `node scripts/learning-browser.mjs --announcement` for note geometry/dismissal.
 The default audit (also available as `--puzzle-ui`) checks the current puzzle UI.
 The dedicated `--openings` and `--statistics` modes check those learning flows.
@@ -120,16 +135,16 @@ reviews with both engines.
 Validate the actual Firefox ZIP with:
 
 ```sh
-npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.0-<unique>/chess-review-0.6.0-firefox.zip
+npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.1-<unique>/chess-review-0.6.1-firefox.zip
 ```
 
 Chrome uses an MV3 module service worker. Firefox uses an MV3 module event page.
 Store packages omit the other browser's background declaration. The development
 manifest includes both so the project can be loaded directly in either browser.
 
-Before uploading, confirm 0.6.0 is greater than the latest uploaded version in both
+Before uploading, confirm 0.6.1 is greater than the latest uploaded version in both
 store dashboards. Upload through the existing Chrome and Firefox listings and keep
-the Firefox extension ID from `manifest.json`; 0.6.0 does not change it. Since 0.4.0
+the Firefox extension ID from `manifest.json`; 0.6.1 does not change it. Since 0.4.0
 the Chrome package adds the `offscreen` permission (Firefox does not need it), so the
 Chrome dashboard asks for a justification on the Privacy practices tab; see
 Reviewer notes. Keeping the existing extension identity preserves installed
@@ -149,8 +164,8 @@ evidence, not platform permission, independently validated move labels or rights
 to third-party assets. ATTRIBUTIONS.md records current asset provenance and limitations. Platform integration and applicable terms still need review;
 a generated ZIP is not legal clearance. The Chrome store download checked on
 October 3, 2026 was version 0.2.0; the Firefox public listing was unavailable at
-that check. The maintainer reports 0.5.1 is currently released (November 9, 2026).
-Version 0.6.0 is prepared for the maintainer's store upload.
+that check. The maintainer reports 0.6.0 is currently released.
+Version 0.6.1 is prepared for the maintainer's store upload.
 
 ## Reviewer notes
 
