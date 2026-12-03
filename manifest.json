@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "| CHESS REVIEW | The open-source alternative",
+  "name": "| CHESS REVIEW | Free open-source chess analysis",
   "version": "0.6.1",
   "description": "Free, open-source chess analysis, puzzles and opening lessons.",
   "minimum_chrome_version": "121",
