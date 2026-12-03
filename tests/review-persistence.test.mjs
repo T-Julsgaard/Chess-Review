@@ -11,10 +11,10 @@ test('failed save is visible and retries its immutable original review after nav
   assert.equal(a.store['analysis:original'].pgn,original);assert.equal(a.store['analysis:original'].evals[0].cp,0);assert.equal(a.state.meta.gameId,'different');assert.equal(starts,0);assert.equal(status.hidden,true);
 });
 test('cleanup failure does not hide a committed review and known cleanup retries safely',async t=>{
-  const a=review(t);a.state.meta={gameId:'new'};a.store.library=Array.from({length:300},(_,i)=>({id:String(i)}));a.store['analysis:299']={old:true};
+  const a=review(t);a.state.meta={gameId:'new'};a.store.library=Array.from({length:500},(_,i)=>({id:String(i)}));a.store['analysis:499']={old:true};
   const remove=a.context.browserAPI.storage.local.remove;let fail=true;a.context.console={...console,warn(){}};a.context.browserAPI.storage.local.remove=async keys=>{if(fail)throw Error('Cleanup unavailable');return remove(keys);};
-  assert.equal(await a.call('saveToLibrary'),true);assert.equal(a.state.library[0].id,'new');assert.equal(a.dom.window.document.querySelector('.review-save-status').hidden,true);assert.ok(a.store['analysis:299']);
-  fail=false;await a.call('saveToLibrary');assert.equal(a.store['analysis:299'],undefined);assert.ok(a.store['analysis:new']);
+  assert.equal(await a.call('saveToLibrary'),true);assert.equal(a.state.library[0].id,'new');assert.equal(a.dom.window.document.querySelector('.review-save-status').hidden,true);assert.ok(a.store['analysis:499']);
+  fail=false;await a.call('saveToLibrary');assert.equal(a.store['analysis:499'],undefined);assert.ok(a.store['analysis:new']);
 });
 test('short PGN hash collision retains both games, analysis, favorites and reopening identity',async t=>{
   const a=review(t),first='[Event "Aa"]\n[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 1-0',second=first.replace('[Event "Aa"]','[Event "B@"]');

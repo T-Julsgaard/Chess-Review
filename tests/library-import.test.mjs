@@ -4,6 +4,8 @@ import {app, loadGame, fakeEngine, deferred} from './helpers/app.mjs';
 import {formatDuration, approx, estimateMs, recordSpeed, workerMs, workerSpeed, guessWorkerMs, speedKey, createRate, recentGames,
   libraryIds, importPayload, suggestedAccount, pliesOf, rangeSince, rangeById, GAME_OVERHEAD_MS, SPEED_STORE_KEY, IMPORT_STORE_KEY} from '../lib/library-import.js';
 import {monthStart} from '../lib/review-archive-source.js';
+import {inferredPlayer, PLAYER_HISTORY_KEY} from '../lib/player-history.js';
+import {LIBRARY_LIMIT} from '../lib/library-capacity.js';
 
 const tick = () => new Promise(resolve => setImmediate(resolve));
 async function until(check, label, ms = 8000) {
@@ -88,7 +90,8 @@ test('payloads face the imported account and prefill prefers the last import', (
   const game = row(7, 1, '1. e4 e5', 'Opponent', 'River');
   const payload = importPayload(game, 'river');
   assert.equal(payload.meta.flip, true);
-  assert.deepEqual(payload.meta.perspective, {bottom: 'river', boardFlip: true});
+  assert.equal(payload.meta.imported, true);
+  assert.equal(payload.meta.perspective, undefined, 'the imported account is never read as the viewer');
   assert.equal(payload.meta.gameId, '7');
   assert.equal(pliesOf(game.pgn), 2);
   assert.deepEqual([...libraryIds([{id: 'a', meta: {gameId: '9'}}, {id: 'pgn:x'}])], ['a', '9', 'pgn:x']);
@@ -114,7 +117,7 @@ function review(t, {search} = {}) {
     await until(() => select('#libraryImport').dataset.state === 'form', 'the form');
     select('.li-input').value = account;
     select('.li-input').dispatchEvent(new a.dom.window.Event('input'));
-    await until(() => /^Import \d/.test(select('.li-go').textContent) || /No new/.test(select('.li-est-note').textContent), 'the count');
+    await until(() => /^Import \d/.test(select('.li-go').textContent) || /No new|full of/.test(select('.li-est-note').textContent), 'the count');
   };
   const choose = (label, option) => {
     const field = [...doc.querySelectorAll('.li-slot .lib-dd')].find(node => node.querySelector('.lib-dd-lbl').textContent === label);
@@ -184,6 +187,46 @@ test('a range with nothing new says so and cannot be imported', async t => {
   assert.equal(select('.li-est b').textContent, 'Up to date');
   assert.equal(select('.li-est-note').textContent, 'No new games in this range');
   assert.equal(select('.li-go').disabled, true);
+});
+
+test('a nearly full library warns which games an import pushes out', async t => {
+  const {a, S, select, open} = review(t);
+  a.store.library = S.library = Array.from({length: LIBRARY_LIMIT - 1}, (_, i) => ({id: 'old' + i, savedAt: 1}));
+  await open('River', [row(11, 2000), row(12, 1000)]);
+  assert.equal(select('.li-go').textContent, 'Import 2 games');
+  assert.equal(select('.li-warn').hidden, false);
+  assert.equal(select('.li-warn').textContent, 'Your library keeps 500 games, so this removes the game saved longest ago. Favorites stay.');
+});
+
+test('a library full of favorites cannot take an import', async t => {
+  const {a, S, select, open} = review(t);
+  a.store.library = S.library = Array.from({length: LIBRARY_LIMIT}, (_, i) => ({id: 'fav' + i, savedAt: 1, fav: true}));
+  await open('River', [row(11, 2000)]);
+  assert.equal(select('.li-est-note').textContent, 'The library is full of favorites');
+  assert.equal(select('.li-est b').textContent, '—');
+  assert.equal(select('.li-warn').textContent, 'Unstar some games to make room for new ones.');
+  assert.equal(select('.li-go').disabled, true);
+});
+
+test('importing someone else’s games keeps the user as "you" and shows the games from their side', async t => {
+  const {a, S, select, open} = review(t);
+  const own = id => ({id: 'own' + id, savedAt: 1, pgn: `[White "River"]
+[Black "Rival${id}"]
+
+1. e4 e5 1-0`,
+    meta: {gameId: 'own' + id, url: 'https://www.chess.com/game/live/90' + id}});
+  a.store.library = S.library = [1, 2, 3, 4].map(own);
+  assert.equal(inferredPlayer(a.store, 'chesscom'), 'River');
+  const long = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6';
+  await open('Star', [row(21, 3000, long, 'Star', 'Foe1'), row(22, 2000, long, 'Foe2', 'Star'), row(23, 1000, long, 'Star', 'Foe3')]);
+  select('.li-form').requestSubmit();
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
+  const saved = id => a.store.library.find(rec => rec.id === id);
+  assert.deepEqual(['21', '22', '23'].map(id => saved(id).meta.imported), [true, true, true]);
+  assert.equal(inferredPlayer(a.store, 'chesscom'), 'River', 'three games of Star do not outvote the user');
+  assert.equal(a.store[PLAYER_HISTORY_KEY], undefined, 'imports are not added to the game history');
+  assert.deepEqual([saved('22').meSide, saved('22').playerKnown, saved('22').myName], ['b', false, 'Star'], 'seen from Star’s side, not as "you"');
+  assert.deepEqual([saved('21').meSide, saved('21').playerKnown], ['w', false]);
 });
 
 test('imported games are reviewed one by one, followed on the board and saved to the library', async t => {

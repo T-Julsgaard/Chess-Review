@@ -2670,6 +2670,9 @@ button { font-family: inherit; cursor: pointer; }
   padding: 11px 13px; border-radius: 11px;
   background: var(--panel-2); border: 1px solid var(--line);
   transition: border-color .12s, background .12s, transform .08s;
+  /* A long library lays out only the cards in view. Cards keep their height (flex: none) and
+     the browser remembers each card's real height once seen, so the scrollbar stays true. */
+  flex: none; content-visibility: auto; contain-intrinsic-size: auto 66px;
 }
 .lib-card:hover { border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); background: var(--panel-3); }
 .lib-card:active { transform: scale(.99); }
@@ -2767,6 +2770,12 @@ button { font-family: inherit; cursor: pointer; }
 .li-est b { font-size: 21px; line-height: 1.2; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; transition: opacity .2s; }
 .li-est[data-loading="true"] b { opacity: .45; }
 .li-est-note { font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.li-warn {
+  margin: 0; padding: 7px 10px; border-radius: 8px; font-size: 11.5px; line-height: 1.4; font-weight: 600; text-wrap: pretty;
+  color: var(--ink-2); background: color-mix(in oklab, var(--q-inacc) 12%, var(--panel-2));
+  border: 1px solid color-mix(in oklab, var(--q-inacc) 38%, var(--line));
+}
+.li-warn[hidden] { display: none; }
 .li-go {
   width: 100%; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 9px; cursor: pointer;
   font: inherit; font-size: 13px; font-weight: 800; color: var(--accent-ink); background: var(--accent);

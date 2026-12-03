@@ -28,6 +28,12 @@ The bottom player only counts when the page rendered it. URL hints (`?flip=`, `?
 `/black`) and pasted links describe a perspective, not who is viewing, so they never establish
 identity.
 
+Games brought in by the library's Import (`meta.imported`) are someone's games, not evidence of
+who is using the browser: they are never added to the game history, layer 3 skips them in the
+library, and they carry no page perspective, so neither layer 1 nor layer 4 applies. An imported
+game is still shown from the imported player's side, but that player is "you" only when a
+remembered sign-in or the game history says so.
+
 ## Detection sources
 
 Each site's content script reads its sources in order and reports which one succeeded (`via`):

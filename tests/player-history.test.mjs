@@ -142,3 +142,14 @@ test('library reopening uses the newly inferred side when the original page had 
   await a.call('openLibraryGame',{...payload,id:'4',myName:'Friend',playerKnown:true,meSide:'w'});
   assert.equal(a.state.meSide,'b');assert.equal(a.state.flipped,true);
 });
+
+test('imported games never decide who the user is', async () => {
+  const own = [1,2,3,4].map(id => game(id, 'Owner', 'Rival' + id));
+  const imported = Array.from({length: 40}, (_, i) => ({...game(100 + i, 'Star', 'Foe' + i), meta: {...game(100 + i).meta, imported: true}}));
+  assert.equal(inferredPlayer({library: [...imported, ...own]}, 'chesscom'), 'Owner', 'imported library games are skipped');
+  assert.equal(inferredPlayer({library: imported.map(({meta: {imported: _, ...meta}, ...rec}) => ({...rec, meta}))}, 'chesscom'), 'Star', 'the same games opened by the user would count');
+  const s = storage({[PLAYER_HISTORY_KEY]: {chesscom: [historyGame(own[0])]}});
+  const before = structuredClone(s.store);
+  assert.equal(await rememberAnalyzedGame(imported[0], s), '');
+  assert.deepEqual(s.store, before, 'an imported game is not added to the history');
+});

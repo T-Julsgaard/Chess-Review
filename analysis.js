@@ -23,6 +23,7 @@ import { createOverviewReveal } from "./lib/overview-reveal.js";
 import { createAccuracyNavigation } from "./lib/accuracy-navigation.js";
 import { createReviewArchive } from "./lib/review-archive.js";
 import { createLibraryImport } from "./lib/library-import.js";
+import { trimLibrary } from "./lib/library-capacity.js";
 import { phasePerformance } from "./lib/phase-performance.js";
 import { analyseCalibratedPosition } from "./lib/calibrated-search.js";
 import { loadLearningWorkspace, presentationFor } from "./lib/learning-loader.js";
@@ -8598,8 +8599,7 @@ function updateLibrary(update, analysisWrites = {}) {
     const change = update(current);
     const next = Array.isArray(change) ? change : change.library;
     const writes = Array.isArray(change) ? analysisWrites : change.analysisWrites;
-    const dropped = next.slice(300);
-    const library = next.slice(0, 300);
+    const { library, dropped } = trimLibrary(next);
     await browserAPI.storage.local.set({ ...writes, library });
     S.library = library;
     renderLibrary();
@@ -9407,7 +9407,9 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   S.players = players;
   const flip = S.meta && S.meta.flip;
   const side = flip === true ? "b" : flip === false ? "w" : meSide;
-  S.meSide = meSide; S.playerKnown = playerKnown; S.flipped = side === "b"; S.idx = 0;
+  // An imported game is seen from the imported player's side, though only named "you" if it is you.
+  const viewSide = !playerKnown && S.meta?.imported === true && typeof flip === "boolean" ? side : meSide;
+  S.meSide = viewSide; S.playerKnown = playerKnown; S.flipped = side === "b"; S.idx = 0;
 
   const restored = canRestoreAnalysis(saved);
   S.restoredAnalysis = restored;
