@@ -473,8 +473,11 @@ test('choosing a language other than English shows the translations notice once 
   assert.equal(notice().querySelector('[data-notice-action="ok"]').textContent, 'Compris');
   assert.equal(notice().querySelector('[data-notice-action="english"]').textContent, 'Passer en anglais');
   assert.deepEqual(a.store.languageNoticeSeen, ['fr']);
+  assert.ok(doc.querySelector('.lang-menu'), 'The list stays open beside the card');
+  assert.equal(notice().querySelector('.lang-notice-flag').getAttribute('src'), 'flags/FR.svg', 'The card shows the new flag');
   notice().querySelector('[data-notice-action="ok"]').click();
   assert.equal(notice(), null);
+  assert.equal(doc.querySelector('.lang-menu'), null, 'Got it closes the list too');
   assert.equal(doc.activeElement, button, 'Focus returns to the flag');
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'fr', 'Got it keeps the language');
 
@@ -482,6 +485,7 @@ test('choosing a language other than English shows the translations notice once 
   assert.equal(notice().querySelector('.lang-notice-title').textContent, 'Die Übersetzungen sind neu');
   notice().dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
   assert.equal(notice(), null, 'Escape closes it');
+  assert.equal(doc.querySelector('.lang-menu'), null, 'and the list');
   assert.deepEqual(a.store.languageNoticeSeen, ['fr', 'de']);
 
   await choose('fr');
@@ -496,11 +500,16 @@ test('choosing a language other than English shows the translations notice once 
   await settle();
   assert.equal(notice(), null);
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'en', 'Use English switches back and saves it');
+  assert.equal(doc.querySelector('.lang-menu'), null);
   assert.equal(toggleLabel(a), 'Settings');
   assert.equal(button.getAttribute('aria-label'), 'Language: English');
 
-  // Opening the language list closes the card.
+  // Pressing the flag closes the list and leaves the card; opening the list again closes the card.
   await choose('es');
+  assert.ok(notice() && doc.querySelector('.lang-menu'));
+  button.click();
+  assert.equal(doc.querySelector('.lang-menu'), null);
+  assert.ok(notice(), 'The card waits to be answered');
   button.click();
   assert.equal(notice(), null);
   assert.ok(doc.querySelector('.lang-menu'));

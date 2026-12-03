@@ -1727,7 +1727,7 @@ function buildUI() {
   document.addEventListener("mousedown", (e) => {
     if (!libRail.contains(e.target)) setLibraryOpen(false);
     if (!e.target.closest(".lib-dd-field")) closeDropdowns();
-    if (UI.languageMenu && !e.target.closest(".lang-menu, [data-language-toggle]")) closeLanguageMenu();
+    if (UI.languageMenu && !e.target.closest(".lang-menu, .lang-notice, [data-language-toggle]")) closeLanguageMenu();
   });
 
   const saveStatus = el("div", {class:"review-save-status", hidden:true, "aria-live":"polite"});
@@ -7658,7 +7658,12 @@ function languageMenu() {
       "aria-checked": String(checked), tabindex: "-1", "data-language": language.id,
       // Pressing keeps focus where it was, so no language is ever focused for the arrow keys.
       onmousedown: event => event.preventDefault(),
-      onclick: event => { event.stopPropagation(); closeLanguageMenu(); document.activeElement?.blur(); chooseUiLanguage(language.id); } },
+      // The list stays open (showing the new choice) while the translations notice
+      // is up beside it; otherwise choosing closes it.
+      onclick: event => {
+        event.stopPropagation(); document.activeElement?.blur();
+        chooseUiLanguage(language.id).then(noticeShown => { if (!noticeShown) closeLanguageMenu(); });
+      } },
       el("img", { class: "lang-option-flag", src: "flags/" + language.flag + ".svg", alt: "", width: 24, height: 18, draggable: "false" }),
       el("span", { class: "lang-option-names" },
         el("span", { class: "lang-option-native", lang: language.id, translate: "no" }, language.nativeName),
@@ -7688,6 +7693,7 @@ function closeLanguageMenu({ focus = false } = {}) {
   const button = document.querySelector("[data-language-toggle]");
   button?.setAttribute("aria-expanded", "false");
   if (focus) button?.focus({ preventScroll: true });
+  positionLanguageNotice();
 }
 // The list hangs below the flag, its right edge on the flag's right edge, and
 // scrolls when the window is too short to show every language.
@@ -7743,59 +7749,78 @@ async function loadUiLanguage(id) {
   applyUiLanguage(loaded ? id : DEFAULT_LANGUAGE);
   return loaded;
 }
+// Resolves true when the translations notice was shown.
 async function chooseUiLanguage(id) {
-  if (!isSupportedLanguage(id)) return;
-  if (!await loadUiLanguage(id)) return;
+  if (!isSupportedLanguage(id)) return false;
+  if (!await loadUiLanguage(id)) return false;
   try { await browserAPI.storage.local.set({ [LANGUAGE_STORAGE_KEY]: id }); }
   catch (error) { console.warn("[Chess Review] language choice could not be saved:", error); }
-  if (id !== DEFAULT_LANGUAGE) await offerLanguageNotice(id);
+  return id !== DEFAULT_LANGUAGE && await offerLanguageNotice(id);
 }
-// The first time someone picks a language other than English, a small card under
-// the flag says the translations are new and asks for help with clumsy ones. Each
-// language shows it once (LANGUAGE_NOTICE_KEY); a language saved earlier, or one
-// followed from another tab, never shows it.
+// The first time someone picks a language other than English, a small card says
+// the translations are new and asks for help with clumsy ones. It sits left of the
+// still open language list (under the flag when there is no room, or once the list
+// closes), and dismissing it closes both. Each language shows it once
+// (LANGUAGE_NOTICE_KEY); a language saved earlier, or one followed from another
+// tab, never shows it.
 const LANGUAGE_NOTICE_KEY = "languageNoticeSeen";
 async function offerLanguageNotice(id) {
   let seen = [];
   try { seen = (await browserAPI.storage.local.get(LANGUAGE_NOTICE_KEY))?.[LANGUAGE_NOTICE_KEY] || []; } catch {}
   if (!Array.isArray(seen)) seen = [];
-  if (seen.includes(id) || i18n.language !== id) return;
+  if (seen.includes(id) || i18n.language !== id) return false;
   showLanguageNotice();
   try { await browserAPI.storage.local.set({ [LANGUAGE_NOTICE_KEY]: [...seen, id] }); }
   catch (error) { console.warn("[Chess Review] language notice could not be saved:", error); }
+  return Boolean(UI.languageNotice);
 }
 function showLanguageNotice() {
   const button = document.querySelector("[data-language-toggle]");
   if (!button) return;
   closeLanguageNotice();
-  const close = () => closeLanguageNotice({ focus: true });
+  const dismiss = () => closeLanguageNotice({ focus: true, menu: true });
   const notice = el("div", { class: "lang-notice", role: "dialog", "aria-labelledby": "languageNoticeTitle",
     "aria-describedby": "languageNoticeText", lang: i18n.language, translate: "no",
-    onkeydown: event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); } } },
+    onkeydown: event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); dismiss(); } } },
+    el("img", { class: "lang-notice-flag", src: "flags/" + currentLanguage().flag + ".svg", alt: "", width: 40, height: 30, draggable: "false" }),
     el("p", { class: "lang-notice-title", id: "languageNoticeTitle" }, i18n.t("language.notice.title")),
     el("p", { class: "lang-notice-text", id: "languageNoticeText" }, i18n.t("language.notice.body")),
     el("div", { class: "lang-notice-actions" },
       el("button", { type: "button", class: "lang-notice-english", "data-notice-action": "english",
-        onclick: () => { closeLanguageNotice({ focus: true }); chooseUiLanguage(DEFAULT_LANGUAGE); } }, i18n.t("language.notice.english")),
-      el("button", { type: "button", class: "lang-notice-ok", "data-notice-action": "ok", onclick: close }, i18n.t("language.notice.ok"))));
+        onclick: () => { dismiss(); chooseUiLanguage(DEFAULT_LANGUAGE); } }, i18n.t("language.notice.english")),
+      el("button", { type: "button", class: "lang-notice-ok", "data-notice-action": "ok", onclick: dismiss }, i18n.t("language.notice.ok"))));
   (button.closest(".app") || document.body).append(notice);
   UI.languageNotice = notice;
+  // Too narrow a window for the card beside the list: the list closes and the card hangs from the flag.
+  const menu = UI.languageMenu?.getBoundingClientRect();
+  if (menu?.width && menu.left - LANGUAGE_NOTICE_GAP - 8 < LANGUAGE_NOTICE_MIN_WIDTH) closeLanguageMenu();
   positionLanguageNotice();
   notice.querySelector(".lang-notice-ok").focus({ preventScroll: true });
 }
-function closeLanguageNotice({ focus = false } = {}) {
+// `menu` also closes the language list: the person is done with both.
+function closeLanguageNotice({ focus = false, menu = false } = {}) {
   if (!UI.languageNotice) return;
   const hadFocus = UI.languageNotice.contains(document.activeElement);
   UI.languageNotice.remove();
   UI.languageNotice = null;
+  if (menu) closeLanguageMenu();
   if (focus || hadFocus) document.querySelector("[data-language-toggle]")?.focus({ preventScroll: true });
 }
+const LANGUAGE_NOTICE_GAP = 10, LANGUAGE_NOTICE_MIN_WIDTH = 260;
 function positionLanguageNotice() {
   const notice = UI.languageNotice, button = document.querySelector("[data-language-toggle]");
   if (!notice || !button) return;
+  const menu = UI.languageMenu?.getBoundingClientRect();
+  if (menu) {
+    notice.style.top = menu.top + "px";
+    notice.style.right = window.innerWidth - menu.left + LANGUAGE_NOTICE_GAP + "px";
+    notice.style.maxWidth = Math.max(LANGUAGE_NOTICE_MIN_WIDTH, menu.left - LANGUAGE_NOTICE_GAP - 8) + "px";
+    return;
+  }
   const rect = button.getBoundingClientRect();
   notice.style.top = rect.bottom + 8 + "px";
   notice.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
+  notice.style.maxWidth = "";
 }
 // Another tab saved a language: follow it here.
 function languageStorageChanged(changes, area) {

@@ -1937,24 +1937,36 @@ button { font-family: inherit; cursor: pointer; }
 .lang-option-native { font-size: 13px; font-weight: 700; line-height: 1.25; }
 .lang-option-alt { font-size: 11px; color: var(--ink-3); line-height: 1.25; }
 .lang-option-check { text-align: center; color: var(--accent); font-weight: 800; }
-/* Shown under the flag the first time a language other than English is chosen. */
+/* Shown the first time a language other than English is chosen: left of the open
+   language list, or under the flag. Centred: the new flag, the title, the text, the buttons. */
 .lang-notice {
-  position: fixed; z-index: 70; width: 300px; max-width: calc(100vw - 16px); padding: 14px 16px;
-  display: grid; gap: 8px; color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  position: fixed; z-index: 70; box-sizing: border-box; width: 320px; max-width: calc(100vw - 16px);
+  padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; text-align: center;
+  color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 .lang-notice p { margin: 0; }
-.lang-notice-title { font-size: 14px; font-weight: 750; line-height: 1.3; }
-.lang-notice-text { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
-.lang-notice-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.lang-notice-flag {
+  display: block; width: 40px; height: 30px; margin-bottom: 14px; border-radius: 6px; object-fit: cover;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent), 0 4px 14px rgba(0,0,0,.28);
+}
+.lang-notice-title { font-size: 15px; font-weight: 750; line-height: 1.3; text-wrap: balance; }
+.lang-notice .lang-notice-text {
+  margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
+  overflow-wrap: anywhere; text-wrap: pretty;
+}
+/* Two equal buttons side by side; a label too long for half the width puts each on its own row. */
+.lang-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-self: stretch; margin-top: 18px; }
 .lang-notice-actions button {
-  min-height: 32px; padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 650;
-  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2); transition: border-color .14s, color .14s;
+  flex: 1 1 0; min-width: fit-content; min-height: 36px; padding: 7px 14px; border-radius: 10px;
+  font: inherit; font-size: 12.5px; font-weight: 650; line-height: 1.25; text-align: center; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+  transition: border-color .14s, color .14s, filter .14s;
 }
 .lang-notice-actions button:hover { color: var(--ink); border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); }
 .lang-notice-actions .lang-notice-ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .lang-notice-actions .lang-notice-ok:hover { color: var(--accent-ink); filter: brightness(1.06); }
-.lang-notice-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-notice-actions button:focus-visible { outline: 2px solid color-mix(in oklab, var(--accent) 45%, transparent); outline-offset: 2px; }
 
 /* ---------- CREDITS & ATTRIBUTIONS ---------- */
 .credits-overlay {
