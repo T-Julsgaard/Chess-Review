@@ -61,6 +61,9 @@
 }
 .archive-form .profile-input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent); }
 .archive-field { position: relative; flex: none; }
+.archive-input-wrap { flex: 1; }
+/* The suggestion list sits in the top layer (popover), placed under the box from script. */
+.archive-suggest.profile-suggest { position: fixed; inset: auto; right: auto; bottom: auto; margin: 0; box-sizing: border-box; color: var(--ink); }
 .archive-form .profile-setup-error { position: absolute; inset: 100% 0 auto; margin: 0; padding-top: 6px; font-size: 12px; line-height: 1.35; }
 .archive-submit, .archive-retry {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px;

@@ -9300,7 +9300,7 @@ function renderAll() {
 function setBlankWorkspace(blank) {
   S.blank=blank;
   if (blank) {
-    UI.archive ||= createReviewArchive({ui: UI, el, icon, openGame: applyGame, renderControls, settings: S.settings});
+    UI.archive ||= createReviewArchive({ui: UI, el, icon, openGame: applyGame, renderControls, settings: S.settings, storage: browserAPI?.storage?.local});
     UI.archive.mount();
   } else UI.archive?.unmount();
   for(const button of document.querySelectorAll('[data-game-action]'))button.hidden=blank;

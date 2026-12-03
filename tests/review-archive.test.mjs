@@ -236,3 +236,42 @@ test('both providers distinguish an unknown username from an empty month', async
     assert.equal(select('.archive-game'), null);
   }
 });
+
+test('the username box starts empty and offers earlier searches as suggestions', async t => {
+  const a = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
+  a.replace('resetSettingsForRelease', async () => {});
+  a.store['archiveAccounts:v1'] = {chesscom: ['Earlier', 'bad name!'], lichess: ['LiPlayer']};
+  await a.start();
+  const doc = a.dom.window.document, select = selector => doc.querySelector(selector);
+  a.state.settings.profileAccounts = {chesscom: 'Playstyler'};
+  const input = select('#archive-username'), options = () => [...doc.querySelectorAll('#archive-suggest li')].map(li => li.textContent);
+  await tick();
+  assert.equal(input.value, '', 'no name is filled in on launch');
+  input.dispatchEvent(new a.dom.window.Event('click'));
+  assert.deepEqual(options(), ['Earlier', 'Playstyler'], 'earlier searches, then the Playstyle account; the malformed one is dropped');
+  assert.equal(select('#archive-suggest').hidden, false);
+  assert.equal(input.getAttribute('aria-expanded'), 'true');
+  input.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowDown'}));
+  input.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Enter'}));
+  assert.equal(input.value, 'Earlier');
+  assert.equal(select('#archive-suggest').hidden, true);
+
+  // A name that turns out not to exist is not remembered; one the site knows is, newest first.
+  t.mock.method(globalThis, 'fetch', async url => /nobody/.test(url) ? new Response('', {status: 404}) : Response.json({games: [game('12345', 1700000000)]}));
+  const search = name => { input.value = name; input.dispatchEvent(new a.dom.window.Event('input')); select('.archive-form').requestSubmit(); };
+  search('Nobody'); await tick(); await tick();
+  search('River'); await tick(); await tick();
+  assert.deepEqual(a.store['archiveAccounts:v1'], {chesscom: ['River', 'Earlier'], lichess: ['LiPlayer']});
+  input.value = ''; input.dispatchEvent(new a.dom.window.Event('click'));
+  assert.deepEqual(options(), ['River', 'Earlier', 'Playstyler']);
+
+  // Clearing the box keeps it clear, and the other site has its own list.
+  input.value = ''; input.dispatchEvent(new a.dom.window.Event('input'));
+  select('.archive-sites [data-site="lichess"]').click();
+  assert.equal(input.value, '');
+  select('.archive-sites [data-site="chesscom"]').click();
+  assert.equal(input.value, '');
+  select('.archive-sites [data-site="lichess"]').click();
+  input.dispatchEvent(new a.dom.window.Event('click'));
+  assert.deepEqual(options(), ['LiPlayer']);
+});
