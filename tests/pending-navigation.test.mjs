@@ -72,6 +72,17 @@ test('following the recorded move on the board stays in the mainline before anal
   assert.equal(S.analysisMode, false); assert.equal(S.variation, null);
 });
 
+test('dragging the recorded move does not slide the piece back from its start square', t => {
+  const a = pendingReview(t), S = a.state; const slides = [];
+  S.settings.moveAnim = true;
+  a.replace('navFastScrub', () => false);
+  a.replace('animatePly', move => slides.push(move.san));
+  a.call('applyUserMove', 'e2', 'e4', false);
+  assert.equal(S.idx, 1); assert.deepEqual(slides, [], 'A dropped piece already stands on its square');
+  a.call('applyUserMove', 'd7', 'd5');
+  assert.equal(S.idx, 2); assert.deepEqual(slides, ['d5'], 'A click-to-move still slides');
+});
+
 test('autoplay crosses gaps, waits at the last result and resumes when that limit advances', t => {
   const a = pendingReview(t); let advance;
   a.context.setInterval = callback => {advance = callback; return 1;};

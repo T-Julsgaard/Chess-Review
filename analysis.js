@@ -3445,7 +3445,8 @@ function applyUserMove(from, to, animate = true, promotion = null) {
     const nextMain = S.positions[S.idx + 1];
     if (nextMain && nextMain.from === mv.from && nextMain.to === mv.to && (nextMain.promotion || "") === (mv.promotion || "")) {
       S.selectedSq = null;
-      if (S.idx < mainlineNavigationLimit()) go(S.idx + 1);
+      // A dragged piece already stands on its target square: don't slide it again.
+      if (S.idx < mainlineNavigationLimit()) go(S.idx + 1, { animate });
       else renderSelection();
       return;
     }
@@ -8962,7 +8963,7 @@ function mainlineNavigationLimit() {
   }
   return 0;
 }
-function go(to) {
+function go(to, { animate = true } = {}) {
   _categoryJump = null;
   _cancelPromotion?.();
   _cancelBoardDrag?.();
@@ -8978,7 +8979,7 @@ function go(to) {
   paintBoard();
   // Smooth animation on single-step navigation (forward OR backward) — but snap instead of sliding
   // when the user is scrubbing fast, so the board keeps up with the keys instead of lagging behind.
-  if (S.settings.moveAnim && Math.abs(S.idx - prev) === 1 && !navFastScrub()) {
+  if (animate && S.settings.moveAnim && Math.abs(S.idx - prev) === 1 && !navFastScrub()) {
     if (S.idx === prev + 1) animatePly(S.positions[S.idx], S.positions[prev].fen);
     else animatePly(S.positions[prev], S.positions[S.idx].fen, true);
   }
