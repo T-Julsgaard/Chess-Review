@@ -4958,13 +4958,15 @@ function renderMoveComment() {
   if (S.idx === 0) {
     if (head) head.classList.add("ip-head-spacer");
     if (engineReplies) body.append(el("div", { class: "ip-assessment-row", "aria-hidden": "true" }));
-    const sig = "start:" + (S.settings.coach || "");
+    const sig = "start:" + (S.settings.coach || "") + ":" + i18n.language;
     const fresh = sig !== _ipSig;
     if (fresh) {
       const line = S.coach && coachLine("non_move_states", "starting_position", {});
       const fallback = "Use ← and → to step through the game.";
-      _ipLines = line ? [...new Set([line, ...coachAlternates("non_move_states", "starting_position", {}, line), firstSentence(line), fallback])] : null;
-      _ipText = line || fallback; _ipSig = sig; _ipShown = null;
+      // Translated before typing: the page translator only recognises the complete sentence,
+      // so typing the English source would show English until the last character.
+      _ipLines = line ? [...new Set([line, ...coachAlternates("non_move_states", "starting_position", {}, line), firstSentence(line), fallback].map(text => i18n.workspace(text)))] : null;
+      _ipText = i18n.workspace(line || fallback); _ipSig = sig; _ipShown = null;
     }
     const txt = el("div", { class: "ip-text" });
     body.append(txt);
@@ -4994,10 +4996,8 @@ function renderMoveComment() {
       played: S.positions[ply], uci: move.uci, owner, onMove: playSanSound, hold: true, duration: animDuration(),
       motion: S.settings.moveAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
   };
-  const moveOwner = engineReplies && S.playerKnown === true
-    ? (sideToMove(S.positions[S.idx - 1].fen) === S.meSide ? 'Your ' : "Your opponent's ") : '';
   const assessment = el('div', {class: 'ip-assessment'},
-    moveOwner + categoryText(cfg && COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`));
+    categoryText(cfg && COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`));
   const assessmentRow = engineReplies ? el("div", { class: "ip-assessment-row" },
     cfg ? gradeBadge(cls, S.moveGrades[S.idx], "ip-badge") : null,
     assessment) : null;
@@ -5018,16 +5018,18 @@ function renderMoveComment() {
 
   // Pick the line once per (ply + coach): a fresh signature → choose + type; otherwise reuse the
   // shown text (so unrelated re-renders don't re-pick or re-animate, and a coach switch re-types).
-  const sig = "m:" + S.idx + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + JSON.stringify(explanation);
+  const sig = "m:" + S.idx + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
   const fresh = sig !== _ipSig;
   if (fresh) {
     const coachLines = !explanation?.summary && S.coach ? coachMoveLines(S.idx) : null;
     let sentence = explanation?.summary || coachLines?.[0] || null;
     if (!dopamine && explanation?.detail) sentence += " " + explanation.detail;
     // legacy generic line
-    const legacy = (cfg && COMMENT_PHRASE[cls]) ? categoryText(COMMENT_PHRASE[cls](san)) : `${san}.`;
+    // Typed lines are translated up front (see the starting position above).
+    const legacy = i18n.workspace((cfg && COMMENT_PHRASE[cls]) ? categoryText(COMMENT_PHRASE[cls](san)) : `${san}.`);
     if (sentence == null) sentence = legacy;
-    _ipLines = coachLines ? [...new Set([...coachLines, legacy])] : null;
+    else if (!explanation?.summary) sentence = i18n.workspace(sentence);
+    _ipLines = coachLines ? [...new Set([...coachLines.map(text => i18n.workspace(text)), legacy])] : null;
     _ipText = sentence; _ipSig = sig; _ipShown = null;
   }
   const txt = el("div", { class: "ip-text" });

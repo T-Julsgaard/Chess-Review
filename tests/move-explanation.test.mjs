@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {Chess} from '../lib/chess.js';
 import {explainMove, explanationPv} from '../lib/move-explanation.js';
 import {app, loadGame} from './helpers/app.mjs';
+import {loadLanguage} from '../lib/i18n/index.js';
 
 function position(pgn, played) {
   const board = new Chess(); board.loadPgn(pgn);
@@ -113,19 +114,35 @@ test('rendered explanations follow the known player independently of board orien
     for (const flipped of [false, true]) {
       S.flipped=flipped;
       const body=a.call('renderMoveComment');
-      assert.equal(body.querySelector('.ip-assessment').textContent, "Your opponent's e5 is an inaccuracy.");
+      // The heading names only the move; the explanation below says whose it was.
+      assert.equal(body.querySelector('.ip-assessment').textContent, 'e5 is an inaccuracy.');
       assert.equal(body.querySelector('.ip-text').textContent, 'Their best was Pawn c5, fighting for d4.');
       assert.match(body.textContent, /Their best was Pawn c5/);
     }
   }
   S.meSide='b';
   const own=a.call('renderMoveComment');
-  assert.equal(own.querySelector('.ip-assessment').textContent, 'Your e5 is an inaccuracy.');
+  assert.equal(own.querySelector('.ip-assessment').textContent, 'e5 is an inaccuracy.');
   assert.equal(own.querySelector('.ip-text').textContent, 'Better was Pawn c5, fighting for d4.');
   S.playerKnown=false;
   const spectator=a.call('renderMoveComment');
   assert.equal(spectator.querySelector('.ip-assessment').textContent, 'e5 is an inaccuracy.');
   assert.equal(spectator.querySelector('.ip-text').textContent, 'Better was Pawn c5, fighting for d4.');
+});
+
+test('the starting hint is typed in the interface language when stepping back to it', async t => {
+  const a = app(t), S = loadGame(a, '1. e4 e5');
+  a.call('computeDerived');
+  await loadLanguage('da');
+  a.call('applyUiLanguage', 'da');
+  t.after(() => a.call('applyUiLanguage', 'en'));
+  for (const replies of [false, true]) {
+    S.settings.coachEngineReplies = replies;
+    S.idx = 1; a.call('renderMoveComment');
+    S.idx = 0;
+    // Typing starts synchronously: its first characters must already be Danish ("Brug …").
+    assert.match(a.call('renderMoveComment').querySelector('.ip-text').textContent, /^Br/);
+  }
 });
 
 test('describes en passant at the captured pawn’s square and does not call an even trade a material win', () => {
