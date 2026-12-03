@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {app, loadGame, fakeEngine, deferred} from './helpers/app.mjs';
-import {formatDuration, approx, estimateMs, recordSpeed, workerMs, guessWorkerMs, speedKey, createRate, recentGames,
-  libraryIds, importPayload, suggestedAccount, pliesOf, GAME_OVERHEAD_MS, SPEED_STORE_KEY, IMPORT_STORE_KEY} from '../lib/library-import.js';
+import {formatDuration, approx, estimateMs, recordSpeed, workerMs, workerSpeed, guessWorkerMs, speedKey, createRate, recentGames,
+  libraryIds, importPayload, suggestedAccount, pliesOf, rangeSince, rangeById, GAME_OVERHEAD_MS, SPEED_STORE_KEY, IMPORT_STORE_KEY} from '../lib/library-import.js';
 import {monthStart} from '../lib/review-archive-source.js';
 
 const tick = () => new Promise(resolve => setImmediate(resolve));
@@ -39,7 +39,12 @@ test('measured speeds are kept per engine budget and smoothed between reviews', 
   assert.equal(workerMs(speeds, settings), 1000);
   speeds = recordSpeed(speeds, settings, {positions: 80, ms: 80000, workers: 2}, 2);
   assert.equal(workerMs(speeds, settings), 1400);
-  assert.equal(workerMs(speeds, {enginePath: 'nnue', engineDepth: 20}), guessWorkerMs({engineDepth: 20}));
+  assert.equal(workerMs(speeds, {enginePath: 'sf19lite'}), guessWorkerMs({enginePath: 'sf19lite'}));
+  // Another depth of the same engine scales from the nearest measured one.
+  speeds = recordSpeed(speeds, {enginePath: 'nnue', engineDepth: 12}, {positions: 80, ms: 16000, workers: 1}, 3);
+  assert.deepEqual(workerSpeed(speeds, {enginePath: 'nnue', engineDepth: 13}), {ms: Math.round(200 * 1.45), source: 'scaled'});
+  assert.deepEqual(workerSpeed(speeds, {enginePath: 'nnue', engineDepth: 16}), {ms: 1400, source: 'measured'});
+  assert.equal(workerSpeed({}, {engineDepth: 20}).source, 'guess');
   assert.equal(speedKey({enginePath: 'sf19lite', engineDepth: 8}), speedKey({enginePath: 'sf19lite', engineDepth: 22}));
 });
 
@@ -64,6 +69,19 @@ test('recent games are newest first across months and skip reviewed and repeated
   const few = await recentGames(loadMonth, {count: 10, now, maxEmpty: 2});
   assert.deepEqual(few.map(game => game.meta.gameId), ['3', '2', '1', '0']);
   assert.equal(asked.length, 2 + 4, 'two quiet months end the search');
+  // A period keeps only games since its start and reads no month that ended before it.
+  const day = Date.UTC(2026, 11, 2) / 1000, read = [];
+  const thisMonth = async (month, _signal, publish) => { read.push(month.getTime()); publish(month.getTime() === monthStart(now).getTime() ? [row(5, day + 60), row(4, day - 60), row(6, day + 9)] : []); };
+  const recent = await recentGames(thisMonth, {count: 301, since: day, now});
+  assert.deepEqual(recent.map(game => game.meta.gameId), ['5', '6']);
+  assert.deepEqual(read, [monthStart(now).getTime()], 'November ended before the period began');
+});
+
+test('periods start at their first day and the year at 1 January', () => {
+  const now = new Date(Date.UTC(2026, 11, 3, 12));
+  assert.equal(rangeSince(rangeById('last25'), now), 0);
+  assert.equal(rangeSince(rangeById('week'), now), now.getTime() / 1000 - 7 * 86400);
+  assert.equal(rangeSince(rangeById('year'), now), Date.UTC(2026, 0, 1) / 1000);
 });
 
 test('payloads face the imported account and prefill prefers the last import', () => {
@@ -96,32 +114,76 @@ function review(t, {search} = {}) {
     await until(() => select('#libraryImport').dataset.state === 'form', 'the form');
     select('.li-input').value = account;
     select('.li-input').dispatchEvent(new a.dom.window.Event('input'));
+    await until(() => /^Import \d/.test(select('.li-go').textContent) || /No new/.test(select('.li-est-note').textContent), 'the count');
   };
-  return {a, S, hooks, doc, select, open};
+  const choose = (label, option) => {
+    const field = [...doc.querySelectorAll('.li-slot .lib-dd')].find(node => node.querySelector('.lib-dd-lbl').textContent === label);
+    field.querySelector('.lib-dd-btn').click();
+    [...field.querySelectorAll('.lib-dd-opt')].find(node => node.textContent === option).click();
+  };
+  return {a, S, hooks, doc, select, open, choose};
 }
 
-test('the library header opens an import form with an estimate for this computer', async t => {
-  const {a, select} = review(t);
+test('a wide button under the header opens the import form with its estimate', async t => {
+  const {a, select, doc} = review(t);
   a.store[SPEED_STORE_KEY] = {'nnue:d4': {ms: 300, at: 1}};
-  const button = select('.lib-head .lib-import-btn');
-  assert.equal(button.textContent, 'Import');
-  assert.equal(select('.lib-head').nextElementSibling, select('#libraryImport'));
+  const button = select('.lib-import-btn');
+  assert.equal(button.textContent, 'Import games');
+  assert.equal(select('.lib-head').nextElementSibling, select('.lib-import-sec'));
+  assert.equal(select('.lib-head .lib-import-btn'), null);
   assert.equal(select('#libraryImport').inert, true);
   button.click();
   await until(() => select('#libraryImport').dataset.state === 'form', 'the form');
   assert.equal(button.getAttribute('aria-expanded'), 'true');
   assert.equal(select('#libraryImport').inert, false);
-  assert.deepEqual([...select('.li-counts').children].map(b => b.textContent), ['5', '10', '25', '50', '100']);
-  assert.equal(select('.li-counts [aria-checked="true"]').textContent, '10');
+  // Order: account, then what to import, then the time, then the button.
+  const order = [...select('.li-form').children].filter(node => !node.hidden).map(node => node.className.split(' ').at(-1));
+  assert.deepEqual(order, ['li-sites', 'li-input', 'li-range', 'li-depth', 'li-est', 'li-go']);
+  assert.deepEqual([...doc.querySelectorAll('.li-range .lib-dd-opt')].map(node => node.textContent),
+    ['Last 10 games', 'Last 25 games', 'Last 50 games', 'Last 100 games', 'Past 7 days', 'Past 30 days', 'Past 3 months', 'This year']);
+  assert.deepEqual([...doc.querySelectorAll('.li-depth .lib-dd-opt')].map(node => node.textContent),
+    ['4', '12 · Fast', '14', '16 · Recommended', '18', '20 · Deep'], 'the current setting is offered too');
+  assert.equal(select('.li-depth .lib-dd-cur').textContent, '4');
   const workers = a.call('engineWorkerCount', a.state.settings.engineWorkers);
-  const expected = estimateMs({games: 10, plies: 800, msPerWorker: 300, workers});
-  assert.equal(select('.li-est b').textContent, approx(expected));
+  // Without an account a number of games is estimated at a typical length.
+  assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 10, plies: 800, msPerWorker: 300, workers})));
+  assert.equal(select('.li-est-note').textContent, '10 games of typical length');
   assert.match(select('.li-est').title, /earlier reviews on this computer/);
-  select('.li-counts [data-count="100"]').click();
-  assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 100, plies: 8000, msPerWorker: 300, workers})));
   select('.li-form').requestSubmit();
   assert.equal(select('.li-input').getAttribute('aria-invalid'), 'true');
   assert.match(select('.li-error').textContent, /Enter a username/);
+});
+
+test('the games of a range are counted first and depth changes the time', async t => {
+  const {a, select, open, choose} = review(t);
+  a.store[SPEED_STORE_KEY] = {'nnue:d4': {ms: 300, at: 1}};
+  const now = Math.floor(Date.now() / 1000), long = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7';
+  await open('River', [row(41, now - 3600, long), row(42, now - 2 * 86400, long), row(43, now - 20 * 86400, long)]);
+  const workers = a.call('engineWorkerCount', a.state.settings.engineWorkers);
+  assert.equal(select('.li-go').textContent, 'Import 3 games');
+  assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 3, plies: 30, msPerWorker: 300, workers})));
+  assert.equal(select('.li-est-note').textContent, '3 new games at depth 4');
+  choose('Games', 'Past 7 days');
+  await until(() => select('.li-go').textContent === 'Import 2 games', 'the week');
+  assert.equal(select('.li-est-note').textContent, '2 new games at depth 4');
+  choose('Depth', '12 · Fast');
+  assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 2, plies: 20, msPerWorker: Math.round(300 * 1.45 ** 8), workers})));
+  assert.equal(select('.li-est-note').textContent, '2 new games at depth 12');
+  assert.match(select('.li-est').title, /another depth/);
+  select('.li-form').requestSubmit();
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
+  assert.equal(a.state.settings.engineDepth, 12, 'the import depth is the review depth');
+  assert.deepEqual(a.store.library.map(rec => rec.id), ['42', '41']);
+  assert.equal(a.store[IMPORT_STORE_KEY].range, 'week');
+});
+
+test('a range with nothing new says so and cannot be imported', async t => {
+  const {a, S, select, open} = review(t);
+  a.store.library = S.library = [{id: '11', meta: {gameId: '11'}, savedAt: 1}];
+  await open('River', [row(11, 2000)]);
+  assert.equal(select('.li-est b').textContent, 'Up to date');
+  assert.equal(select('.li-est-note').textContent, 'No new games in this range');
+  assert.equal(select('.li-go').disabled, true);
 });
 
 test('imported games are reviewed one by one, followed on the board and saved to the library', async t => {
@@ -139,7 +201,7 @@ test('imported games are reviewed one by one, followed on the board and saved to
   assert.ok(visited.some(([who, to]) => who === 'Opponent11' && to === 10));
   assert.equal(select('.li-head').textContent, '2 of 2 analyzed');
   assert.equal(select('.li-stop').hidden, true);
-  assert.deepEqual(a.store[IMPORT_STORE_KEY], {site: 'chesscom', count: 10, accounts: {chesscom: 'River'}});
+  assert.deepEqual(a.store[IMPORT_STORE_KEY], {site: 'chesscom', range: 'last10', accounts: {chesscom: 'River'}});
   assert.ok(a.store[SPEED_STORE_KEY]['nnue:d4'].ms >= 0, 'the run measured this computer');
 });
 

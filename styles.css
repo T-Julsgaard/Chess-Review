@@ -2579,7 +2579,7 @@ button { font-family: inherit; cursor: pointer; }
    Library — left hover-sidebar
    ============================================================ */
 .library-rail {
-  position: fixed; left: 0; top: var(--topbar-h); bottom: 0; z-index: 25;
+  position: fixed; left: 0; top: calc(var(--topbar-h) + var(--section-nav-h, 0px)); bottom: 0; z-index: 25;
   width: 13px;                      /* the thin "move to the left" trigger strip */
   display: flex; align-items: center;
   transform: translateX(0); visibility: visible;
@@ -2705,28 +2705,36 @@ button { font-family: inherit; cursor: pointer; }
 .lc-status.unsolved { color: color-mix(in oklab, var(--q-blunder) 65%, var(--ink-3)); }
 @media (prefers-reduced-motion: reduce) { .lib-panel { transition: none; } }
 
-/* Library import — a drawer under the header: pick an account and a number of games, then
-   watch them being reviewed one by one. */
+/* Library import — its own row under the header: a wide button that opens a drawer to pick an
+   account, a range and a depth, then shows the games being reviewed one by one. */
+.lib-import-sec { position: relative; z-index: 3; flex: none; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
 .lib-import-btn {
-  flex: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
-  padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
-  font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2);
-  transition: color .15s, border-color .15s, background .15s;
+  width: 100%; min-height: 36px; display: flex; align-items: center; gap: 9px; cursor: pointer;
+  padding: 7px 12px; border-radius: 9px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink);
+  background: color-mix(in oklab, var(--accent) 13%, var(--panel-2));
+  border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--line));
+  transition: background .15s, border-color .15s;
 }
 .lib-import-btn:hover, .lib-import-btn.on {
-  color: var(--ink); border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
-  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  background: color-mix(in oklab, var(--accent) 20%, var(--panel-2));
+  border-color: color-mix(in oklab, var(--accent) 60%, var(--line));
 }
-.lib-import-ico { display: flex; }
-.lib-import-ico svg { width: 12px; height: 12px; }
-.lib-import {
-  flex: none; display: grid; grid-template-rows: 0fr; border-bottom: 1px solid transparent;
-  transition: grid-template-rows .26s cubic-bezier(.4,0,.2,1), border-color .26s;
-}
-.lib-import:not([data-state="idle"]) { grid-template-rows: 1fr; border-bottom-color: var(--line-soft); }
+.lib-import-ico { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 6px;
+  color: var(--accent-ink); background: var(--accent); }
+.lib-import-ico svg { width: 13px; height: 13px; }
+.lib-import-txt { flex: 1; min-width: 0; text-align: left; }
+.lib-import-chev { display: flex; flex: none; color: var(--ink-3); transition: transform .2s; }
+.lib-import-chev svg { width: 13px; height: 13px; }
+.lib-import-btn.on .lib-import-chev { transform: rotate(180deg); }
+.lib-import-btn.busy .lib-import-chev { visibility: hidden; }
+.lib-import-btn.busy .lib-import-ico svg { animation: li-drop 1.2s ease-in-out infinite; }
+@keyframes li-drop { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
+.lib-import { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s cubic-bezier(.4,0,.2,1); }
+.lib-import:not([data-state="idle"]) { grid-template-rows: 1fr; }
 .li-inner { min-height: 0; overflow: hidden; }
+.lib-import.settled .li-inner { overflow: visible; }
 .lib-import[data-view="status"] .li-form, .lib-import[data-view="form"] .li-status, .lib-import [hidden] { display: none; }
-.li-form, .li-status { display: flex; flex-direction: column; gap: 9px; padding: 12px 16px 13px; }
+.li-form, .li-status { display: flex; flex-direction: column; gap: 9px; padding-top: 12px; }
 .li-sites {
   position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px;
   border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line);
@@ -2750,31 +2758,24 @@ button { font-family: inherit; cursor: pointer; }
 .li-input::placeholder { color: var(--ink-3); font-weight: 500; }
 .li-input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 .li-input.invalid { border-color: var(--q-blunder); }
-.li-row { display: flex; align-items: center; gap: 10px; }
-.li-lbl { width: 52px; flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.li-counts {
-  flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(5, 1fr);
-  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel-2);
+.li-slot .lib-dd-menu { max-height: min(280px, 45vh); overflow-y: auto; overscroll-behavior: contain; }
+.li-est {
+  display: flex; flex-direction: column; gap: 1px; margin-top: 3px; padding: 9px 12px 10px; border-radius: 9px; cursor: help;
+  background: var(--panel-2); border: 1px solid var(--line);
 }
-.li-counts button {
-  min-height: 28px; padding: 0; border: 0; border-left: 1px solid var(--line); background: transparent; cursor: pointer;
-  font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink-2); transition: background .12s, color .12s;
-}
-.li-counts button:first-child { border-left: 0; }
-.li-counts button:hover { color: var(--ink); background: color-mix(in oklab, var(--accent) 10%, var(--panel-2)); }
-.li-counts button[aria-checked="true"] { color: var(--ink); background: color-mix(in oklab, var(--accent) 22%, var(--panel-2)); }
-.li-foot { display: flex; align-items: center; gap: 10px; }
-.li-est { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; cursor: help; }
-.li-est small { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-.li-est b { font-size: 13px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.li-est small { font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.li-est b { font-size: 21px; line-height: 1.2; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; transition: opacity .2s; }
+.li-est[data-loading="true"] b { opacity: .45; }
+.li-est-note { font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 .li-go {
-  flex: none; min-height: 32px; padding: 5px 16px; border: 0; border-radius: 8px; cursor: pointer;
-  font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent-ink); background: var(--accent);
-  transition: filter .15s, transform .08s;
+  width: 100%; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 9px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 800; color: var(--accent-ink); background: var(--accent);
+  transition: filter .15s, transform .08s, opacity .15s;
 }
-.li-go:hover { filter: brightness(1.08); }
-.li-go:active { transform: scale(.97); }
-.li-error { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--q-blunder); }
+.li-go:hover:not(:disabled) { filter: brightness(1.08); }
+.li-go:active:not(:disabled) { transform: scale(.98); }
+.li-go:disabled { opacity: .45; cursor: default; }
+.li-error { margin: -3px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--q-blunder); }
 .li-line { display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: 12.5px; color: var(--ink-2); }
 .li-head { flex: 1; min-width: 0; }
 .li-head strong { font-family: var(--font-mono); font-weight: 800; color: var(--ink); }
@@ -2797,12 +2798,12 @@ button { font-family: inherit; cursor: pointer; }
 .li-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-3); }
 .li-game { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .li-left { flex: none; font-variant-numeric: tabular-nums; }
-:is(.lib-import-btn, .li-sites button, .li-counts button, .li-go, .li-stop, .li-dismiss):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+:is(.lib-import-btn, .li-sites button, .li-go, .li-stop, .li-dismiss):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lib-card.lib-arrive { animation: lib-arrive .45s cubic-bezier(.16,1,.3,1) both; }
 @keyframes lib-arrive { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) {
-  .lib-import, .li-sites::before, .li-bar i { transition: none; }
-  .li-bar.busy i, .lib-card.lib-arrive { animation: none; }
+  .lib-import, .li-sites::before, .li-bar i, .lib-import-chev { transition: none; }
+  .li-bar.busy i, .lib-card.lib-arrive, .lib-import-btn.busy .lib-import-ico svg { animation: none; }
 }
 
 /* Locally bundled SIL OFL number fonts; licenses are in fonts/. */
