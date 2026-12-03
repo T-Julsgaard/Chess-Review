@@ -145,7 +145,7 @@ try {
     const ratingSection=()=>[...doc.querySelectorAll('.set-section')].find(section=>section.textContent.includes('Estimated rating'));
     const labels=[...ratingSection().querySelectorAll('.lib-dd-opt')].map(button=>button.textContent);
     if(JSON.stringify(labels)!==JSON.stringify(['Use recorded rating','Moves only']))throw Error('Rating options missing for '+key);
-    if(JSON.stringify([...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-name')].map(tab=>tab.textContent))!==JSON.stringify(['Visual','Language','Review & Coach','Engine','Sound','Developer tools']))throw Error('Settings tabs changed');
+    if(JSON.stringify([...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-name')].map(tab=>tab.textContent))!==JSON.stringify(['Visual','Engine','Review & Coach','Sound','Developer tools']))throw Error('Settings tabs changed');
     if(doc.querySelector('#conceptsMount'))throw Error('Retired concept panel present');
     const calibration=await (await fetch('./data/calibration.json')).json();
     const chess=new Chess(),game=new Chess(),positions=[{fen:chess.fen()}];
@@ -340,7 +340,7 @@ try {
   if(retried.settings.boardTheme!=='maple'||retried.settings.soundVolume!==23||retried.settings.moveAnim!==false)throw Error('Review startup failed to recover the migration');
   if(!(await browserAPI.storage.local.get('library')).library.find(game=>game.id===library[0].id)?.fav)throw Error('Favorite flag lost after startup recovery');
   resetFrame.remove();
-  await report({step:'one-time-release-migration-040',preservedUsername:true,preservedGamesAndFavorites:true,preservedAnalyses:true,preservedPlayerHistory:true,preservedAudioAndMotion:true,modernPersisted:true,twoPanelLines:true,noteShownOnce:true,customizationsRetained:true,backgroundAndPageCoordination:true,startupRecovery:true});
+  await report({step:'one-time-release-migration-040',preservedUsername:true,preservedGamesAndFavorites:true,preservedAnalyses:true,preservedPlayerHistory:true,preservedAudioAndMotion:true,modernPersisted:true,twoPanelLines:true,noIntroForUpdate:true,customizationsRetained:true,backgroundAndPageCoordination:true,startupRecovery:true});
   await report({done:true,ok:true,results,learning:${!reviewOnly}});
 } catch(e){await report({done:true,ok:false,error:e.message,stack:e.stack});}
 `);
