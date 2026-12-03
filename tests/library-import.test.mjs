@@ -1,0 +1,212 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {app, loadGame, fakeEngine, deferred} from './helpers/app.mjs';
+import {formatDuration, approx, estimateMs, recordSpeed, workerMs, guessWorkerMs, speedKey, createRate, recentGames,
+  libraryIds, importPayload, suggestedAccount, pliesOf, GAME_OVERHEAD_MS, SPEED_STORE_KEY, IMPORT_STORE_KEY} from '../lib/library-import.js';
+import {monthStart} from '../lib/review-archive-source.js';
+
+const tick = () => new Promise(resolve => setImmediate(resolve));
+async function until(check, label, ms = 8000) {
+  for (const end = Date.now() + ms; Date.now() < end;) { if (check()) return; await tick(); }
+  assert.fail('Timed out waiting for ' + label);
+}
+const row = (id, date, moves = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6', white = 'River', black = 'Opponent' + id) => ({
+  pgn: `[White "${white}"]\n[Black "${black}"]\n[Result "1-0"]\n\n${moves} 1-0`, white, black, result: 'w', date, speed: 'blitz',
+  meta: {gameId: String(id), url: 'https://www.chess.com/game/live/' + id, timeClass: 'blitz', endTime: date}});
+
+test('durations read as whole minutes and hours', () => {
+  assert.equal(formatDuration(20000), 'under a minute');
+  assert.equal(formatDuration(4 * 60000 + 10000), '4 min');
+  assert.equal(formatDuration(60 * 60000), '1 h');
+  assert.equal(formatDuration(80 * 60000), '1 h 20 min');
+  assert.equal(approx(20000), '< 1 min');
+  assert.equal(approx(6 * 60000), '≈ 6 min');
+});
+
+test('the estimate covers every position, the engine pool and per-game loading', () => {
+  assert.equal(estimateMs({games: 0, plies: 0, msPerWorker: 1000, workers: 2}), 0);
+  // 2 games of 40 plies: 82 positions at 1 s over 2 workers, plus loading each game.
+  assert.equal(estimateMs({games: 2, plies: 80, msPerWorker: 1000, workers: 2}), 41000 + 2 * GAME_OVERHEAD_MS);
+  assert.ok(guessWorkerMs({engineDepth: 20}) > guessWorkerMs({engineDepth: 16}));
+  assert.ok(guessWorkerMs({enginePath: 'sf19lite', engineDepth: 30}) < guessWorkerMs({engineDepth: 16}));
+});
+
+test('measured speeds are kept per engine budget and smoothed between reviews', () => {
+  const settings = {enginePath: 'nnue', engineDepth: 16};
+  let speeds = recordSpeed({}, settings, {positions: 4, ms: 9000, workers: 1}, 1);
+  assert.deepEqual(speeds, {}, 'tiny runs are ignored');
+  speeds = recordSpeed(speeds, settings, {positions: 80, ms: 40000, workers: 2}, 1);
+  assert.equal(workerMs(speeds, settings), 1000);
+  speeds = recordSpeed(speeds, settings, {positions: 80, ms: 80000, workers: 2}, 2);
+  assert.equal(workerMs(speeds, settings), 1400);
+  assert.equal(workerMs(speeds, {enginePath: 'nnue', engineDepth: 20}), guessWorkerMs({engineDepth: 20}));
+  assert.equal(speedKey({enginePath: 'sf19lite', engineDepth: 8}), speedKey({enginePath: 'sf19lite', engineDepth: 22}));
+});
+
+test('the live rate starts from the guess and moves toward what this computer does', () => {
+  const rate = createRate(500);
+  assert.equal(rate.perPosition(), 500);
+  assert.equal(rate.perPosition(0, 5000), 500, 'engine start-up alone does not count');
+  rate.finish(80, 80 * 1500);
+  assert.ok(rate.perPosition() > 1000 && rate.perPosition() < 1500);
+});
+
+test('recent games are newest first across months and skip reviewed and repeated games', async () => {
+  const now = new Date(Date.UTC(2026, 11, 3)), asked = [];
+  const months = {
+    [monthStart(now).getTime()]: [row(3, 300), row(1, 100), row(2, 200)],
+    [monthStart(now, -1).getTime()]: [row(0, 50), row(3, 300)],
+  };
+  const loadMonth = async (month, _signal, publish) => { asked.push(month.getTime()); publish(months[month.getTime()] || []); };
+  const games = await recentGames(loadMonth, {count: 3, now, skip: game => game.meta.gameId === '2'});
+  assert.deepEqual(games.map(game => game.meta.gameId), ['3', '1', '0']);
+  assert.equal(asked.length, 2);
+  const few = await recentGames(loadMonth, {count: 10, now, maxEmpty: 2});
+  assert.deepEqual(few.map(game => game.meta.gameId), ['3', '2', '1', '0']);
+  assert.equal(asked.length, 2 + 4, 'two quiet months end the search');
+});
+
+test('payloads face the imported account and prefill prefers the last import', () => {
+  const game = row(7, 1, '1. e4 e5', 'Opponent', 'River');
+  const payload = importPayload(game, 'river');
+  assert.equal(payload.meta.flip, true);
+  assert.deepEqual(payload.meta.perspective, {bottom: 'river', boardFlip: true});
+  assert.equal(payload.meta.gameId, '7');
+  assert.equal(pliesOf(game.pgn), 2);
+  assert.deepEqual([...libraryIds([{id: 'a', meta: {gameId: '9'}}, {id: 'pgn:x'}])], ['a', '9', 'pgn:x']);
+  assert.equal(suggestedAccount('lichess', {prefs: {accounts: {lichess: 'Last'}}, settings: {profileAccounts: {lichess: 'Profile'}}}), 'Last');
+  assert.equal(suggestedAccount('lichess', {settings: {profileAccounts: {lichess: 'Profile'}}}), 'Profile');
+  assert.equal(suggestedAccount('chesscom', {prefs: {accounts: {chesscom: 'bad name!'}}}), '');
+});
+
+/* ---------------- In the review ---------------- */
+
+function review(t, {search} = {}) {
+  const a = app(t), S = loadGame(a, '1. d4 d5');
+  a.call('computeDerived'); a.call('buildUI'); a.call('renderAll');
+  a.replace('renderEngineCurrent', () => {});
+  a.replace('createEngine', async () => ({...fakeEngine(), buildKey: 'nnue'}));
+  a.replace('analyseCalibratedPosition', search || (async () => ({score: {cp: 0}, lines: [], bestmove: 'a1a1'})));
+  const hooks = a.run('libraryImportHooks');
+  hooks.gap = 0;
+  const doc = a.dom.window.document, select = selector => doc.querySelector(selector);
+  const open = async (account = 'River', games = [row(11, 2000), row(12, 1000)]) => {
+    hooks.archive = () => async (month, _signal, publish) => { if (month.getTime() === monthStart(new Date()).getTime()) publish(games); };
+    select('.lib-import-btn').click();
+    await until(() => select('#libraryImport').dataset.state === 'form', 'the form');
+    select('.li-input').value = account;
+    select('.li-input').dispatchEvent(new a.dom.window.Event('input'));
+  };
+  return {a, S, hooks, doc, select, open};
+}
+
+test('the library header opens an import form with an estimate for this computer', async t => {
+  const {a, select} = review(t);
+  a.store[SPEED_STORE_KEY] = {'nnue:d4': {ms: 300, at: 1}};
+  const button = select('.lib-head .lib-import-btn');
+  assert.equal(button.textContent, 'Import');
+  assert.equal(select('.lib-head').nextElementSibling, select('#libraryImport'));
+  assert.equal(select('#libraryImport').inert, true);
+  button.click();
+  await until(() => select('#libraryImport').dataset.state === 'form', 'the form');
+  assert.equal(button.getAttribute('aria-expanded'), 'true');
+  assert.equal(select('#libraryImport').inert, false);
+  assert.deepEqual([...select('.li-counts').children].map(b => b.textContent), ['5', '10', '25', '50', '100']);
+  assert.equal(select('.li-counts [aria-checked="true"]').textContent, '10');
+  const workers = a.call('engineWorkerCount', a.state.settings.engineWorkers);
+  const expected = estimateMs({games: 10, plies: 800, msPerWorker: 300, workers});
+  assert.equal(select('.li-est b').textContent, approx(expected));
+  assert.match(select('.li-est').title, /earlier reviews on this computer/);
+  select('.li-counts [data-count="100"]').click();
+  assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 100, plies: 8000, msPerWorker: 300, workers})));
+  select('.li-form').requestSubmit();
+  assert.equal(select('.li-input').getAttribute('aria-invalid'), 'true');
+  assert.match(select('.li-error').textContent, /Enter a username/);
+});
+
+test('imported games are reviewed one by one, followed on the board and saved to the library', async t => {
+  const {a, S, select, open} = review(t);
+  const visited = [];
+  const go = a.run('go');
+  a.replace('go', to => { visited.push([S.pgn.match(/Black "(\w+)"/)?.[1], to]); return go(to); });
+  const long = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7';
+  await open('River', [row(11, 2000, long), row(12, 1000, long)]);
+  select('.li-form').requestSubmit();
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
+  assert.deepEqual(a.store.library.map(rec => rec.id), ['12', '11'], 'each game is saved as it finishes');
+  assert.equal(S.meta.gameId, '12');
+  assert.equal(S.idx, S.total, 'the board ends on the last analyzed move');
+  assert.ok(visited.some(([who, to]) => who === 'Opponent11' && to === 10));
+  assert.equal(select('.li-head').textContent, '2 of 2 analyzed');
+  assert.equal(select('.li-stop').hidden, true);
+  assert.deepEqual(a.store[IMPORT_STORE_KEY], {site: 'chesscom', count: 10, accounts: {chesscom: 'River'}});
+  assert.ok(a.store[SPEED_STORE_KEY]['nnue:d4'].ms >= 0, 'the run measured this computer');
+});
+
+test('the library stays open while importing and games already in it are skipped', async t => {
+  const gate = deferred();
+  const {a, S, select, open, hooks} = review(t, {search: async () => { await gate.promise; return {score: {cp: 0}, lines: [], bestmove: 'a1a1'}; }});
+  a.store.library = S.library = [{id: '11', meta: {gameId: '11'}, savedAt: 1}];
+  await open();
+  select('.li-form').requestSubmit();
+  await until(() => select('#libraryImport').dataset.state === 'running' && S.meta.gameId === '12', 'the first game');
+  a.call('setLibraryOpen', false);
+  select('#libraryRail').dispatchEvent(new a.dom.window.Event('mouseleave'));
+  assert.equal(S.libraryOpen, true);
+  assert.equal(select('#libraryRail').classList.contains('open'), true);
+  assert.equal(select('.li-head').textContent, '0 of 1 analyzed');
+  assert.match(select('.li-game').textContent, /^vs Opponent12 · move 0\/3$/);
+  assert.match(select('.li-left').textContent, /left$/);
+  gate.resolve();
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
+  assert.deepEqual(a.store.library.map(rec => rec.id), ['12', '11']);
+  a.call('setLibraryOpen', false);
+  assert.equal(S.libraryOpen, false, 'a finished import no longer holds the library open');
+  hooks.archive = null;
+});
+
+test('stopping keeps the finished games and shows the last one', async t => {
+  const hang = deferred();
+  let a;
+  const {a: built, S, select, open} = review(t, {search: async () => (a.state.meta.gameId === '22' ? hang.promise : {score: {cp: 0}, lines: [], bestmove: 'a1a1'})});
+  a = built;
+  await open('River', [row(21, 3000), row(22, 2000), row(23, 1000)]);
+  select('.li-form').requestSubmit();
+  await until(() => a.store.library?.length === 1 && S.meta.gameId === '22', 'the second game to start');
+  assert.equal(select('.li-head').textContent, '1 of 3 analyzed');
+  select('.li-stop').click();
+  await until(() => select('#libraryImport').dataset.state === 'done' && S.meta.gameId === '21' && !S.analyzing, 'the stop');
+  assert.deepEqual(a.store.library.map(rec => rec.id), ['21']);
+  assert.equal(S.pgn, a.store.library[0].pgn, 'the last finished game is back on the board');
+  assert.equal(select('.li-game').textContent, 'Stopped.');
+  assert.equal(select('.li-dismiss').hidden, false);
+  select('.li-dismiss').click();
+  assert.equal(select('#libraryImport').dataset.state, 'idle');
+});
+
+test('opening another game ends the import and moving away pauses following', async t => {
+  const steps = [];
+  const {a, S, select, open} = review(t, {search: () => { const step = deferred(); steps.push(step); return step.promise; }});
+  a.state.settings.engineWorkers = 1;
+  await open('River', [row(31, 2000), row(32, 1000)]);
+  select('.li-form').requestSubmit();
+  await until(() => S.meta.gameId === '31' && steps.length === 1, 'the first search');
+  const answer = () => steps.at(-1).resolve({score: {cp: 0}, lines: [], bestmove: 'a1a1'});
+  answer(); await until(() => steps.length === 2, 'the second search');
+  answer(); await until(() => steps.length === 3, 'the third search');
+  a.call('flushProgress', S.batchGen);
+  assert.equal(S.idx, 1, 'the board follows the newest analyzed move');
+  a.call('go', 0);
+  answer(); await until(() => steps.length === 4, 'the fourth search');
+  a.call('flushProgress', S.batchGen);
+  assert.equal(S.idx, 0, 'a move the user chose is left alone');
+  a.call('go', 2);
+  answer(); await until(() => steps.length === 5, 'the fifth search');
+  a.call('flushProgress', S.batchGen);
+  assert.equal(S.idx, 3, 'following resumes once the user is back at the newest move');
+  await a.call('applyGame', {pgn: '1. c4 c5', meta: {gameId: 'mine'}, analysis: null});
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to end');
+  assert.equal(select('.li-game').textContent, 'Stopped because another game was opened.');
+  assert.equal(S.meta.gameId, 'mine');
+  assert.equal(a.store.library, undefined);
+});

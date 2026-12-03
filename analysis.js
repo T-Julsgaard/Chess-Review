@@ -22,6 +22,7 @@ import { UI_SETUPS, MODERN_LAYOUT } from "./lib/ui-setups.js";
 import { createOverviewReveal } from "./lib/overview-reveal.js";
 import { createAccuracyNavigation } from "./lib/accuracy-navigation.js";
 import { createReviewArchive } from "./lib/review-archive.js";
+import { createLibraryImport } from "./lib/library-import.js";
 import { phasePerformance } from "./lib/phase-performance.js";
 import { analyseCalibratedPosition } from "./lib/calibrated-search.js";
 import { loadLearningWorkspace, presentationFor } from "./lib/learning-loader.js";
@@ -835,8 +836,9 @@ function sanSound(san) {
   if (/^[O0]-[O0]/.test(san)) return "castle";
   return "move";
 }
+let _quietNav = false;   // the library import follows its analysis silently
 function playMoveSound(ply) {
-  if (!S.settings.sound || ply < 1 || !S.positions[ply]) return;
+  if (_quietNav || !S.settings.sound || ply < 1 || !S.positions[ply]) return;
   playEvent(sanSound(S.positions[ply].san));
 }
 // Puzzles and practice share the selected incorrect-puzzle effect and tuning.
@@ -1721,11 +1723,13 @@ function buildUI() {
   const libCount = el("span", { class: "count", id: "libCount" }, "0");
   const libControls = el("div", { class: "lib-controls", id: "libControls" });
   const libList = el("div", { class: "lib-list", id: "libList" });
+  libraryImport?.destroy();
+  libraryImport = createLibraryImport({el, doc: document, storage: browserAPI.storage.local, hooks: libraryImportHooks});
   const libRail = el("aside", { class: "library-rail", id: "libraryRail" },
     el("button", { type:"button", class: "lib-tab", tabindex:"-1", "aria-label":"Saved games", "aria-controls":"savedLibraryPanel", "aria-expanded":"false", onclick:()=>setLibraryOpen(!S.libraryOpen) }, icon("library"), el("span", { class: "lib-tab-txt" }, "Library")),
     el("div", { class: "lib-panel", id:"savedLibraryPanel" },
-      el("div", { class: "lib-head" }, el("h3", {}, "Your games"), libCount),
-      libControls, libList),
+      el("div", { class: "lib-head" }, el("h3", {}, "Your games"), libCount, libraryImport.button),
+      libraryImport.panel, libControls, libList),
   );
   libRail.addEventListener("mouseenter", () => setLibraryOpen(true));
   libRail.addEventListener("mouseleave", () => setLibraryOpen(false));
@@ -1733,7 +1737,7 @@ function buildUI() {
   libRail.addEventListener("focusout", () => {Promise.resolve().then(()=>{
     if(!libRail.contains(document.activeElement)&&!libRail.matches(":hover"))setLibraryOpen(false);
   });});
-  libRail.addEventListener("keydown", e => {if(e.key==="Escape"){e.preventDefault();e.stopPropagation();setLibraryOpen(false);libRail.querySelector(".lib-tab").focus();}});
+  libRail.addEventListener("keydown", e => {if(e.key==="Escape"){e.preventDefault();e.stopPropagation();setLibraryOpen(false,{force:true});libRail.querySelector(".lib-tab").focus();}});
   // Close any open library dropdown when clicking elsewhere.
   document.addEventListener("mousedown", (e) => {
     if (!libRail.contains(e.target)) setLibraryOpen(false);
@@ -8690,6 +8694,24 @@ function saveToLibrary() {
     return persistReviewSnapshot(snapshot);
   } catch (e) { console.warn("library save failed", e); }
 }
+// The library import drives the normal review: it opens each game and waits for it to be saved.
+let libraryImport = null;
+const libraryImportHooks = {
+  settings: () => S.settings,
+  workers: () => engineWorkerCount(S.settings.engineWorkers),
+  library: () => S.library,
+  openGame: payload => applyGame(payload),
+  progress: () => ({pgn: S.pgn, completed: S.completed, total: S.total, analyzing: S.analyzing,
+    error: S.analysisError, complete: !S.blank && !S.analysisError && completeAnalysis(S, S.total + 1)}),
+  save: () => Promise.resolve(saveToLibrary()).then(Boolean),
+  savedId: () => currentGameId(),
+  current: () => S.blank || !S.pgn ? null : {pgn: S.pgn, meta: {...S.meta}},
+  openSaved: id => { const rec = S.library.find(game => game.id === id); return rec ? openLibraryGame(rec) : null; },
+  restore: game => applyGame(game).catch(() => closeReviewGame()),
+  closeGame: () => closeReviewGame(),
+  setOpen: open => setLibraryOpen(open),
+  now: () => Date.now(),
+};
 let _librarySelection = 0;
 async function openLibraryGame(rec) {
   const selection = ++_librarySelection;
@@ -8821,7 +8843,9 @@ function ddField(value, options, onChange, renderOption = (_value, label) => lab
 function libDropdown(label, value, options, onChange) {
   return el("div", { class: "lib-dd" }, el("span", { class: "lib-dd-lbl" }, label), ddField(value, options, onChange));
 }
-function setLibraryOpen(open) {
+function setLibraryOpen(open, {force = false} = {}) {
+  // A running import keeps the library open so its games can be watched arriving.
+  if (!open && !force && libraryImport?.pinned()) open = true;
   S.libraryOpen = open;
   if (!UI.libRail) return;
   UI.libRail.classList.toggle("open", open);
@@ -8881,7 +8905,11 @@ function renderLibrary() {
   for (const rec of recs) {
     const key = JSON.stringify([rec.fav,rec.result,rec.opName,rec.type,rec.myAcc,rec.solved]);
     let entry = UI.libraryCards.get(rec.id);
-    if (!entry || entry.key !== key) { entry = {key,node:libCard(rec),rec}; UI.libraryCards.set(rec.id,entry); }
+    if (!entry || entry.key !== key) {
+      const arrived = !entry && libraryImport?.running();
+      entry = {key,node:libCard(rec),rec}; UI.libraryCards.set(rec.id,entry);
+      if (arrived) entry.node.classList.add("lib-arrive");
+    }
     else entry.rec = rec;
     entry.node.classList.toggle("active",rec.id === current);
     if (entry.node !== cursor) UI.libList.insertBefore(entry.node,cursor);
@@ -9059,8 +9087,17 @@ function flushProgress(gen) {
   _progLast = started;
   if (gen !== S.batchGen) return;
   computeDerived();
-  if (!S.analysisMode) { paintBoard(); renderEvalBar(); renderBestArrow(); renderEngineCurrent(); }
-  renderControls(); renderReview(); renderStats(); renderGraph(); renderMoves();
+  // A library import shows each move as soon as it and every move before it are analyzed.
+  const follow = S.analysisMode || S.practice ? null : libraryImport?.follow(S.idx, S.progress) ?? null;
+  if (follow != null && follow !== S.idx) {
+    _quietNav = true;
+    try { go(follow); } finally { _quietNav = false; }
+    renderBestArrow(); renderStats();
+  } else {
+    if (!S.analysisMode) { paintBoard(); renderEvalBar(); renderBestArrow(); renderEngineCurrent(); }
+    renderControls(); renderReview(); renderStats(); renderGraph(); renderMoves();
+  }
+  if (follow != null) libraryImport.followed(S.idx);
   _progCost = Date.now() - started;
 }
 function progressDelay(now = Date.now()) {
@@ -9120,7 +9157,9 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   catch (error) {
     if (gen !== S.batchGen) return;
     S.analyzing = false; S.analysisError = error.message;
-    computeDerived(); renderControls(); renderReview(); renderStats(); renderEngineCurrent(); return;
+    computeDerived(); renderControls(); renderReview(); renderStats(); renderEngineCurrent();
+    libraryImport?.analysisFailed({pgn: S.pgn, message: S.analysisError});
+    return;
   }
   if (gen !== S.batchGen) return;
 
@@ -9145,6 +9184,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
       ? failed.reason.message : "the engine could not be started in this browser.";
     S.verdict = "Engine unavailable — couldn't start Stockfish in this browser.";
     flushProgress(gen);
+    libraryImport?.analysisFailed({pgn: S.pgn, message: S.analysisError});
     return;
   }
   // A failed allocation in one worker need not prevent the others reviewing
@@ -9197,6 +9237,8 @@ async function startAnalysis({preserveCompleted = false} = {}) {
       requestProgress(gen);
     }
   }
+  // Timed for the library import's estimate of how fast this computer reviews a game.
+  const runPgn = S.pgn, runPositions = S.bests.filter(best => !best).length, runStarted = performance.now();
   try {
     await Promise.all(engines.map((e) => worker(e)));
   } catch (e) {
@@ -9211,6 +9253,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
     renderReview();
     renderStats();
     if (!S.analysisMode) renderEngineCurrent();
+    libraryImport?.analysisFailed({pgn: S.pgn, message: S.analysisError});
     return;
   }
   if (gen !== S.batchGen) return;            // a newer analysis took over
@@ -9222,7 +9265,9 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   renderReview();
   renderStats();
   if (!S.analysisMode) renderEngineCurrent();
-  saveToLibrary();   // the game is fully analyzed → keep it in the user's library
+  const saved = saveToLibrary();   // the game is fully analyzed → keep it in the user's library
+  libraryImport?.analysisDone({pgn: runPgn, positions: runPositions, ms: performance.now() - runStarted,
+    workers: engines.length, settings: scoringSettings, saved});
   schedulePanelPrecalculation();
 }
 
@@ -9380,6 +9425,7 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
 }
 
 function resetReviewGame() {
+  libraryImport?.gameReset();
   explanationPreview.cancel();
   _cancelPromotion?.();
   _cancelBoardDrag?.();
