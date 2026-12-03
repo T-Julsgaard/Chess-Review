@@ -15,6 +15,15 @@ test('completed worker-count changes keep all evidence and active engines intact
   assert.equal(scheduled,0);assert.equal(resets,0);assert.equal(S.bests,roots);assert.equal(S.activeEngineBuild,'nnue');
   S.analyzing=true;let preserve;a.replace('scheduleReanalyze',value=>{preserve=value;});await a.call('setEngineSetting','engineWorkers',3);assert.equal(preserve,true);
 });
+test('dragging the Workers slider keeps a finished review and resizes a running one',async t=>{
+  const a=review(t),S=a.state,doc=a.context.document;const calls=[];a.replace('scheduleReanalyze',value=>calls.push(value));
+  a.replace('resetLiveEngine',()=>calls.push('reset'));
+  S.settingsTab='engine';a.run('UI.settings.hidden = false');a.call('renderSettings');const slider=doc.querySelector('input[data-setting="engineWorkers"]');
+  const roots=S.bests;S.activeEngineBuild='nnue';S.analyzing=false;
+  slider.value='2';slider.dispatchEvent(new a.dom.window.Event('input'));
+  assert.deepEqual(calls,[]);assert.equal(S.settings.engineWorkers,2);assert.equal(S.bests,roots);assert.equal(S.activeEngineBuild,'nnue');
+  S.analyzing=true;slider.value='3';slider.dispatchEvent(new a.dom.window.Event('input'));assert.deepEqual(calls,[true]);
+});
 test('worker-pool resizing preserves completed roots and only searches unfinished positions',async t=>{
   const a=review(t),S=a.state;S.settings.engineWorkers=1;S.activeEngineBuild='nnue';S.analyzedSettingsKey=a.call('analysisSettingsKey');
   const completed=S.bests[0];S.bests.fill(null,1);S.evals.fill(null,1);const searched=[];

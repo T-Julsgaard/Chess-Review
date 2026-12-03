@@ -7090,6 +7090,9 @@ function engineSlider(label, key, min, max, step, opts = {}) {
         if (key === "engineDepth") return; // preview while dragging; confirm once on release
         S.settings[key] = v;
         writeSettings({ [key]: v });
+        // Workers only change how fast positions are searched, never the results: keep a finished
+        // review, and let a running one resize its pool without discarding completed positions.
+        if (key === "engineWorkers") { if (S.analyzing) scheduleReanalyze(true); return; }
         S.engineFallbackBuild = null; S.activeEngineBuild = null;
         resetLiveEngine();
         invalidateVariationEvals();
