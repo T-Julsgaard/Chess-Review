@@ -390,6 +390,8 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   assert.equal(categories[0], 'visual', 'Visual is listed first');
   assert.ok(!categories.includes('language'), 'Language is no longer a Settings category');
 
+  let steps = 0;
+  a.replace('navNext', () => { steps++; });
   const button = languageButton(a);
   button.click();
   const menu = doc.querySelector('.lang-menu');
@@ -397,7 +399,7 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   assert.equal(menu.getAttribute('aria-label'), 'Language');
   const choice = id => languageChoice(a, id);
   assert.equal(choice('en').getAttribute('aria-checked'), 'true');
-  assert.equal(doc.activeElement, choice('en'), 'The list opens on the language in use');
+  assert.ok(!menu.contains(doc.activeElement), 'The list never takes keyboard focus');
   assert.equal(choice('zh-Hans').querySelector('.lang-option-native').lang, 'zh-Hans');
   assert.equal(choice('zh-Hans').querySelector('img').getAttribute('src'), 'flags/CN.svg');
   assert.equal(choice('pt-BR').querySelector('img').getAttribute('src'), 'flags/BR.svg');
@@ -405,22 +407,23 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   assert.equal(choice('da').querySelector('.lang-option-alt').textContent, 'Danish');
   assert.doesNotMatch(menu.textContent, /still in English|saved in this browser/, 'No notes under the language list');
 
-  // Arrow keys move through the list without choosing or moving through the game.
-  choice('en').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
-  assert.equal(doc.activeElement, choice('pt-BR'));
-  choice('pt-BR').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true}));
-  assert.equal(doc.activeElement, choice('ru'));
-  choice('ru').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'End', bubbles: true}));
-  assert.equal(doc.activeElement, choice('da'));
+  // Only a press chooses: the arrow keys close the list and keep moving through the game.
+  doc.activeElement.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
+  assert.equal(doc.querySelector('.lang-menu'), null, 'An arrow key closes the list');
+  assert.equal(button.getAttribute('aria-expanded'), 'false');
+  assert.equal(steps, 1, 'The arrow key still moves through the game');
   await settle();
-  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'en', 'Moving through the list chooses nothing');
-  assert.equal(a.state.idx, idx, 'Arrow keys in the list do not move through the game');
+  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'en', 'Arrow keys choose no language');
+  button.click();
 
   choice('zh-Hans').click();
   await settle();
   assert.equal(doc.querySelector('.lang-menu'), null, 'Choosing closes the list');
   assert.equal(button.getAttribute('aria-expanded'), 'false');
-  assert.equal(doc.activeElement, button, 'Focus returns to the flag');
+  assert.ok(!doc.querySelector('.lang-menu, [data-language-toggle]')?.contains(doc.activeElement), 'Nothing about the language keeps focus');
+  doc.activeElement.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
+  await settle();
+  assert.equal(steps, 2, 'After choosing, the arrow keys move through the game');
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'zh-Hans');
   assert.equal(button.querySelector('img').getAttribute('src'), 'flags/CN.svg', 'The flag shows the chosen language');
   assert.equal(button.getAttribute('aria-label'), '语言: 简体中文');
@@ -445,7 +448,7 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   // Escape and a press elsewhere close the list without choosing.
   doc.activeElement.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
   assert.equal(doc.querySelector('.lang-menu'), null);
-  assert.equal(doc.activeElement, button);
+  assert.equal(button.getAttribute('aria-expanded'), 'false');
   button.click();
   doc.querySelector('.topbar .brand').dispatchEvent(new a.dom.window.MouseEvent('mousedown', {bubbles: true}));
   assert.equal(doc.querySelector('.lang-menu'), null);

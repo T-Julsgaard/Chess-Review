@@ -7656,7 +7656,9 @@ function languageMenu() {
     const checked = language.id === i18n.language, alt = i18n.t("language.name." + language.id);
     return el("button", { type: "button", class: "lang-option", role: "menuitemradio",
       "aria-checked": String(checked), tabindex: "-1", "data-language": language.id,
-      onclick: event => { event.stopPropagation(); closeLanguageMenu({ focus: true }); chooseUiLanguage(language.id); } },
+      // Pressing keeps focus where it was, so no language is ever focused for the arrow keys.
+      onmousedown: event => event.preventDefault(),
+      onclick: event => { event.stopPropagation(); closeLanguageMenu(); document.activeElement?.blur(); chooseUiLanguage(language.id); } },
       el("img", { class: "lang-option-flag", src: "flags/" + language.flag + ".svg", alt: "", width: 24, height: 18, draggable: "false" }),
       el("span", { class: "lang-option-names" },
         el("span", { class: "lang-option-native", lang: language.id, translate: "no" }, language.nativeName),
@@ -7664,8 +7666,10 @@ function languageMenu() {
       el("span", { class: "lang-option-check", "aria-hidden": "true" }, checked ? "✓" : ""));
   });
   return el("div", { class: "lang-menu", id: "languageMenu", role: "menu", lang: i18n.language,
-    "aria-label": i18n.t("language.settings.title"), onkeydown: languageMenuKey }, ...options);
+    "aria-label": i18n.t("language.settings.title") }, ...options);
 }
+// A language is chosen only by pressing it with the mouse. The list never takes
+// keyboard focus, so the arrow keys keep moving through the game (see languageMenuKey).
 function openLanguageMenu() {
   const button = document.querySelector("[data-language-toggle]");
   if (!button) return;
@@ -7675,37 +7679,34 @@ function openLanguageMenu() {
   UI.languageMenu = menu;
   button.setAttribute("aria-expanded", "true");
   positionLanguageMenu();
-  (menu.querySelector('[aria-checked="true"]') || menu.firstElementChild)?.focus({ preventScroll: true });
+  menu.querySelector('[aria-checked="true"]')?.scrollIntoView?.({ block: "nearest" });
 }
 function closeLanguageMenu({ focus = false } = {}) {
   if (!UI.languageMenu) return;
-  const hadFocus = UI.languageMenu.contains(document.activeElement);
   UI.languageMenu.remove();
   UI.languageMenu = null;
   const button = document.querySelector("[data-language-toggle]");
   button?.setAttribute("aria-expanded", "false");
-  if (focus || hadFocus) button?.focus({ preventScroll: true });
+  if (focus) button?.focus({ preventScroll: true });
 }
-// The menu hangs below the flag, its right edge on the flag's right edge.
+// The list hangs below the flag, its right edge on the flag's right edge, and
+// scrolls when the window is too short to show every language.
 function positionLanguageMenu() {
   const menu = UI.languageMenu, button = document.querySelector("[data-language-toggle]");
   if (!menu || !button) return;
   const rect = button.getBoundingClientRect();
   menu.style.top = rect.bottom + 8 + "px";
   menu.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
-  menu.style.maxHeight = Math.max(120, window.innerHeight - rect.bottom - 20) + "px";
+  menu.style.maxHeight = Math.max(120, window.innerHeight - rect.bottom - 16) + "px";
 }
+// While the list is open, Escape closes it and the game keys close it and then do
+// what they always do. Returns true when the key is used up here.
+const GAME_NAVIGATION_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
 function languageMenuKey(event) {
-  const items = [...UI.languageMenu.querySelectorAll(".lang-option")], index = items.indexOf(document.activeElement), last = items.length - 1;
-  if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeLanguageMenu({ focus: true }); return; }
-  if (event.key === "Tab") { closeLanguageMenu({ focus: true }); return; }
-  // Two columns: left/right step through neighbours, up/down jump a row.
-  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 }[event.key];
-  const next = event.key === "Home" ? 0 : event.key === "End" ? last
-    : step ? (index < 0 ? 0 : (index + step + items.length) % items.length) : null;
-  if (next === null) return;
-  event.preventDefault(); event.stopPropagation();
-  items[next]?.focus({ preventScroll: true });
+  if (!UI.languageMenu) return false;
+  if (event.key === "Escape") { event.preventDefault(); closeLanguageMenu(); return true; }
+  if (event.key === "Tab" || GAME_NAVIGATION_KEYS.includes(event.key)) closeLanguageMenu();
+  return false;
 }
 // Switch the interface language in place. Nothing is reloaded, so the current
 // game, analysis, layout and open panels stay exactly as they are. A language
@@ -7723,7 +7724,8 @@ function applyUiLanguage(id) {
   document.querySelector("[data-settings-toggle]")?.setAttribute("aria-label", settingsText("Settings"));
   updateLanguageToggle();
   closeLanguageNotice();
-  if (UI.languageMenu) { const focused = UI.languageMenu.contains(document.activeElement); closeLanguageMenu(); if (focused) openLanguageMenu(); }
+  // A list left open (a language followed from another tab) is written again in place.
+  if (UI.languageMenu) { const scroll = UI.languageMenu.scrollTop; openLanguageMenu(); if (UI.languageMenu) UI.languageMenu.scrollTop = scroll; }
   // Engine explanations are worded in the language, so the shown one is written again.
   if (UI.review && S.positions?.length) renderReview();
   hideQTip();
@@ -9215,6 +9217,7 @@ function toggleAuto() {
   renderControls();
 }
 document.addEventListener("keydown", (e) => {
+  if (languageMenuKey(e)) return;
   if (e.key === "Tab" && e.target?.closest?.(".ip-close-game,.review-entry-button")) return;
   if (learningWorkspace?.closing && e.target?.closest?.('.section-btn')
       && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
