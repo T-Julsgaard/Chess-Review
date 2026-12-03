@@ -225,13 +225,10 @@ class WebStoryWorkspace extends StoryWorkspace {
 }
 
 /* ---------- page ---------- */
-/** The top bar's two store links: this browser's store first and in green, the other beside it in plain. */
+/** The top bar's two store links, both in green, this browser's store first. */
 function syncStoreLinks() {
   const stores = $('stores'), mine = BROWSER === 'firefox' ? 'firefox' : 'chrome';
-  for (const link of stores.querySelectorAll('[data-store]')) {
-    link.href = STORE[link.dataset.store].href;
-    link.classList.toggle('is-other', link.dataset.store !== mine);
-  }
+  for (const link of stores.querySelectorAll('[data-store]')) link.href = STORE[link.dataset.store].href;
   stores.prepend(stores.querySelector(`[data-store="${mine}"]`));
 }
 function watchExtension() {
