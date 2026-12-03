@@ -180,6 +180,18 @@ test('the games of a range are counted first and depth changes the time', async 
   assert.equal(a.store[IMPORT_STORE_KEY].range, 'week');
 });
 
+test('picking another depth for an import does not ask about calibration', async t => {
+  const {a, select, open, choose} = review(t);
+  Object.assign(a.state.settings, {enginePath: 'nnue', engineDepth: 16});
+  await open('River', [row(51, 2000)]);
+  choose('Depth', '12 · Fast');
+  select('.li-form').requestSubmit();
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
+  assert.equal(select('.calibration-warning-overlay'), null, 'no calibration warning');
+  assert.equal(a.state.settings.engineDepth, 12);
+  assert.deepEqual(a.store.library.map(rec => rec.id), ['51']);
+});
+
 test('a range with nothing new says so and cannot be imported', async t => {
   const {a, S, select, open} = review(t);
   a.store.library = S.library = [{id: '11', meta: {gameId: '11'}, savedAt: 1}];

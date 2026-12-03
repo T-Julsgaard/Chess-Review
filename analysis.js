@@ -7991,7 +7991,8 @@ function calibrationWarning(title, message, remainLabel, recommended = false) {
   });
   return calibrationWarningPending;
 }
-async function setEngineSetting(key, value) {
+// `warn: false` skips the calibration warnings, for a depth the user picked where it is labeled.
+async function setEngineSetting(key, value, {warn = true} = {}) {
   if (key === 'engineLines' || key === 'classifyLines') value = normalizeEngineLineCount(value);
   const patch = {[key]: value};
   // Selecting analysis lines also selects the candidates shown in the evaluation panel.
@@ -8002,7 +8003,7 @@ async function setEngineSetting(key, value) {
       "Our accuracy and estimated-rating calibration is built primarily around Stockfish 18 NNUE. Stockfish 19 Lite has less validation behind its review scores, so switching may produce less reliable results. We recommend remaining on Stockfish 18 for the most consistent game reviews.", "Remain on Stockfish 18", true);
     if (!proceed) { if (S.settings.enginePath !== "nnue") await setEngineSetting("enginePath", "nnue"); return; }
   }
-  if (key === "engineDepth" && value !== 16 && S.settings.enginePath === "nnue" && S.settings.engineDepth === 16) {
+  if (warn && key === "engineDepth" && value !== 16 && S.settings.enginePath === "nnue" && S.settings.engineDepth === 16) {
     const proceed = await calibrationWarning("Change the calibrated depth?",
       "Our accuracy and estimated-rating calibration is built primarily around Stockfish 18 NNUE at depth 16. Other depths have less validation behind their review scores, so changing the depth may produce less reliable results. We recommend keeping depth 16 for the most consistent game reviews.", "Keep depth 16", true);
     if (!proceed) return;
@@ -8719,8 +8720,9 @@ const libraryImportHooks = {
   restore: game => applyGame(game).catch(() => closeReviewGame()),
   closeGame: () => closeReviewGame(),
   setOpen: open => setLibraryOpen(open),
-  // The import depth is the Engine depth setting (with its usual calibration warning).
-  setDepth: async depth => { await setEngineSetting("engineDepth", depth); return S.settings.engineDepth === depth; },
+  // The import depth is the Engine depth setting. Its picker labels 16 as recommended, so the
+  // calibration warning is not shown on top of it.
+  setDepth: async depth => { await setEngineSetting("engineDepth", depth, {warn: false}); return S.settings.engineDepth === depth; },
   dropdown: (label, value, options, onChange) => libDropdown(label, value, options, onChange),
   now: () => Date.now(),
 };
