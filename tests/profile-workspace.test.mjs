@@ -9,6 +9,7 @@ import {buildInsights} from '../lib/profile/insights.js';
 import {buildReport, buildDeck} from '../lib/profile/deck.js';
 import {ProfileWorkspace} from '../lib/profile/workspace.js';
 import {gameFeatures} from '../lib/profile/features.js';
+import {loadLanguage} from '../lib/i18n/index.js';
 
 function review(t) {
   const a = app(t); loadGame(a, '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5');
@@ -662,6 +663,11 @@ test('mate in one opens at the puzzle, replays the recorded game, and lets the p
 
   const hint = button('Hint');
   assert.ok(hint.matches('.learn-button.puzzle-hint'));
+  await loadLanguage('da');
+  a.call('applyUiLanguage', 'da');
+  assert.equal(button('Tip'), hint);
+  a.call('applyUiLanguage', 'en');
+  assert.equal(button('Hint'), hint);
   hint.click();
   assert.ok(square('h5').classList.contains('profile-hint'));
   assert.equal(hintArrow(), null, 'the first hint only highlights the piece');

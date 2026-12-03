@@ -34,6 +34,8 @@ function startup(t, {languages = ['en-US'], savedLanguage = null, url = 'https:/
 }
 const toggleLabel = a => a.dom.window.document.querySelector('[data-settings-toggle]').getAttribute('aria-label');
 const categoryName = a => a.dom.window.document.querySelector('.set-category-name').textContent;
+const languageButton = a => a.dom.window.document.querySelector('[data-language-toggle]');
+const languageChoice = (a, id) => a.dom.window.document.querySelector(`.lang-menu .lang-option[data-language="${id}"]`);
 
 test('English and the fifteen other languages each have a native name, a bundled flag and English fallbacks', async () => {
   assert.equal(DEFAULT_LANGUAGE, 'en');
@@ -285,7 +287,7 @@ test('Simplified Chinese settings are complete apart from names, move grades and
   }
 });
 
-test('first use is English with no prompt, whatever the browser language, and Settings opens on Visual with Language beneath it', async t => {
+test('first use is English with no prompt, whatever the browser language, and the flag beside Settings lists every language', async t => {
   for (const languages of [['zh-CN', 'en'], ['fr-FR'], ['de-DE', 'pt-BR'], ['en-US']]) {
     const a = startup(t, {languages}), doc = a.dom.window.document;
     await a.start(); await settle();
@@ -298,12 +300,17 @@ test('first use is English with no prompt, whatever the browser language, and Se
     a.call('toggleSettings');
     assert.equal(a.state.settingsTab, 'visual');
     assert.equal(categoryName(a), 'Visual');
-    assert.deepEqual([...doc.querySelectorAll('[data-category]')].slice(0, 2).map(option => option.dataset.category), ['visual', 'language']);
-    doc.querySelector('[data-category="language"]').click();
-    assert.equal(categoryName(a), 'Language');
-    assert.equal(doc.querySelector('.set-language .set-note'), null, 'No notes under the language list');
-    assert.equal(doc.querySelectorAll('.set-language-option').length, LANGUAGES.length);
-    assert.equal(doc.querySelector('.set-language-option[aria-checked="true"]').dataset.language, 'en');
+    assert.equal(doc.querySelector('[data-category="language"]'), null, 'Language is not a Settings category');
+    const button = languageButton(a);
+    assert.equal(button.previousElementSibling, doc.querySelector('[data-settings-toggle]'), 'The flag sits right of Settings');
+    assert.equal(button.querySelector('img').getAttribute('src'), 'flags/GB.svg');
+    assert.equal(button.getAttribute('aria-label'), 'Language: English');
+    assert.equal(doc.querySelector('.lang-menu'), null, 'The list is closed until the flag is pressed');
+    button.click();
+    assert.equal(button.getAttribute('aria-expanded'), 'true');
+    assert.equal(doc.querySelectorAll('.lang-menu .lang-option').length, LANGUAGES.length);
+    assert.equal(doc.querySelector('.lang-option[aria-checked="true"]').dataset.language, 'en');
+    assert.equal(doc.querySelector('.lang-menu .set-note'), null, 'No notes under the language list');
   }
 });
 
@@ -329,6 +336,7 @@ test('a saved language applies at startup without asking', async t => {
     assert.equal(doc.querySelector('.lang-overlay'), null);
     assert.equal(a.announcements, 1);
     assert.equal(toggleLabel(a), settings);
+    assert.equal(languageButton(a).querySelector('img').getAttribute('src'), `flags/${LANGUAGES.find(language => language.id === id).flag}.svg`);
     a.call('toggleSettings');
     assert.equal(doc.getElementById('settings').lang, id);
     assert.equal(categoryName(a), language);
@@ -349,13 +357,14 @@ test('an unknown saved value, or a catalog that fails to load, starts in English
   assert.equal(broken.state.pgn, '1. e4 e5 2. Nf3');
   broken.call('toggleSettings');
   assert.equal(categoryName(broken), 'Visual');
-  broken.dom.window.document.querySelector('[data-category="language"]').click();
-  assert.equal(categoryName(broken), 'Language');
+  assert.equal(languageButton(broken).querySelector('img').getAttribute('src'), 'flags/GB.svg', 'The flag shows the language in use');
   // Choosing a language whose catalog cannot load keeps English and saves nothing.
-  broken.dom.window.document.querySelector('.set-language-option[data-language="de"]').click();
+  languageButton(broken).click();
+  languageChoice(broken, 'de').click();
   await settle();
   assert.equal(broken.store[LANGUAGE_STORAGE_KEY], 'fr', 'The earlier choice is kept as it was');
-  assert.equal(categoryName(broken), 'Language');
+  assert.equal(categoryName(broken), 'Visual');
+  assert.equal(languageButton(broken).querySelector('img').getAttribute('src'), 'flags/GB.svg');
 });
 
 test('a choice saved in another tab applies here', async t => {
@@ -370,55 +379,79 @@ test('a choice saved in another tab applies here', async t => {
   assert.equal(toggleLabel(a), 'Ajustes');
 });
 
-test('Settings → Language switches immediately, keeps the game and remembers the choice', async t => {
+test('the flag beside Settings switches immediately, keeps the game and remembers the choice', async t => {
   const a = startup(t, {savedLanguage: 'en'}), doc = a.dom.window.document;
   await a.start();
   a.call('go', 2);
   const positions = a.state.positions, idx = a.state.idx;
   a.call('toggleSettings');
-  const menu = [...doc.querySelectorAll('.set-category .lib-dd-opt')];
-  assert.equal(menu[0].dataset.category, 'visual', 'Visual is listed first');
-  assert.equal(menu[1].dataset.category, 'language', 'Language is listed right beneath it');
-  assert.match(menu[1].textContent, /Language.*Choose your language/);
-  menu[1].click();
-  const list = doc.querySelector('.set-language-list');
-  assert.equal(list.getAttribute('role'), 'radiogroup');
-  const choice = id => doc.querySelector(`.set-language-option[data-language="${id}"]`);
+  const categories = [...doc.querySelectorAll('.set-category .lib-dd-opt')].map(option => option.dataset.category);
+  assert.equal(categories[0], 'visual', 'Visual is listed first');
+  assert.ok(!categories.includes('language'), 'Language is no longer a Settings category');
+
+  const button = languageButton(a);
+  button.click();
+  const menu = doc.querySelector('.lang-menu');
+  assert.equal(menu.getAttribute('role'), 'menu');
+  assert.equal(menu.getAttribute('aria-label'), 'Language');
+  const choice = id => languageChoice(a, id);
   assert.equal(choice('en').getAttribute('aria-checked'), 'true');
-  assert.equal(choice('zh-Hans').querySelector('.set-language-native').lang, 'zh-Hans');
+  assert.equal(doc.activeElement, choice('en'), 'The list opens on the language in use');
+  assert.equal(choice('zh-Hans').querySelector('.lang-option-native').lang, 'zh-Hans');
   assert.equal(choice('zh-Hans').querySelector('img').getAttribute('src'), 'flags/CN.svg');
   assert.equal(choice('pt-BR').querySelector('img').getAttribute('src'), 'flags/BR.svg');
-  assert.equal(choice('da').querySelector('.set-language-native').textContent, 'Dansk');
-  assert.equal(choice('da').querySelector('.set-language-alt').textContent, 'Danish');
-  assert.doesNotMatch(doc.querySelector('.set-language').textContent, /still in English|saved in this browser/, 'No notes under the language list');
+  assert.equal(choice('da').querySelector('.lang-option-native').textContent, 'Dansk');
+  assert.equal(choice('da').querySelector('.lang-option-alt').textContent, 'Danish');
+  assert.doesNotMatch(menu.textContent, /still in English|saved in this browser/, 'No notes under the language list');
 
-  choice('zh-Hans').focus(); choice('zh-Hans').click();
+  // Arrow keys move through the list without choosing or moving through the game.
+  choice('en').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true}));
+  assert.equal(doc.activeElement, choice('pt-BR'));
+  choice('pt-BR').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true}));
+  assert.equal(doc.activeElement, choice('ru'));
+  choice('ru').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'End', bubbles: true}));
+  assert.equal(doc.activeElement, choice('da'));
   await settle();
+  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'en', 'Moving through the list chooses nothing');
+  assert.equal(a.state.idx, idx, 'Arrow keys in the list do not move through the game');
+
+  choice('zh-Hans').click();
+  await settle();
+  assert.equal(doc.querySelector('.lang-menu'), null, 'Choosing closes the list');
+  assert.equal(button.getAttribute('aria-expanded'), 'false');
+  assert.equal(doc.activeElement, button, 'Focus returns to the flag');
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'zh-Hans');
+  assert.equal(button.querySelector('img').getAttribute('src'), 'flags/CN.svg', 'The flag shows the chosen language');
+  assert.equal(button.getAttribute('aria-label'), '语言: 简体中文');
   assert.equal(doc.getElementById('settings').hidden, false, 'Settings stay open');
   assert.equal(doc.getElementById('settings').lang, 'zh-Hans');
-  assert.equal(categoryName(a), '语言');
+  assert.equal(categoryName(a), '外观');
   assert.equal(doc.querySelector('.set-category .lib-dd-btn .set-category-copy').dataset.eyebrow, '设置', 'The CSS eyebrow label is translated too');
   assert.doesNotMatch(css, /content:\s*["'][A-Za-z]/, 'Visible CSS text must come from translatable markup');
-  assert.equal(choice('zh-Hans').getAttribute('aria-checked'), 'true');
-  assert.equal(choice('en').querySelector('.set-language-alt').textContent, '英语');
-  assert.equal(doc.activeElement, choice('zh-Hans'), 'Focus stays on the chosen language');
   assert.equal(a.state.positions, positions); assert.equal(a.state.idx, idx);
   assert.equal(a.state.settings.language, undefined, 'Kept apart from resettable settings');
 
+  button.click();
+  assert.equal(choice('zh-Hans').getAttribute('aria-checked'), 'true');
+  assert.equal(choice('en').querySelector('.lang-option-alt').textContent, '英语');
   choice('fr').click();
   await settle();
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'fr');
-  assert.equal(categoryName(a), 'Langue');
-  assert.equal(choice('en').querySelector('.set-language-alt').textContent, 'Anglais');
+  assert.equal(categoryName(a), 'Apparence');
+  button.click();
+  assert.equal(choice('en').querySelector('.lang-option-alt').textContent, 'Anglais');
 
-  choice('pt-BR').focus();
-  choice('pt-BR').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'ArrowUp', bubbles: true}));
+  // Escape and a press elsewhere close the list without choosing.
+  doc.activeElement.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+  assert.equal(doc.querySelector('.lang-menu'), null);
+  assert.equal(doc.activeElement, button);
+  button.click();
+  doc.querySelector('.topbar .brand').dispatchEvent(new a.dom.window.MouseEvent('mousedown', {bubbles: true}));
+  assert.equal(doc.querySelector('.lang-menu'), null);
+  button.click(); button.click();
+  assert.equal(doc.querySelector('.lang-menu'), null, 'Pressing the flag again closes the list');
   await settle();
-  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'en');
-  assert.equal(categoryName(a), 'Language');
-  assert.equal(doc.activeElement, choice('en'));
-  assert.equal(a.state.idx, idx, 'Arrow keys in the list do not move through the game');
+  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'fr');
 });
 
 test('resetting every settings category leaves the language choice alone', async t => {

@@ -49,7 +49,7 @@ review after play.
 
 Settings let you choose an engine, rating mode, board, pieces, sounds, coach and
 category-badge appearance. The interface is in English by default and can be
-switched to one of 15 other languages under Settings → Language; the choice covers
+switched to one of 15 other languages from the flag beside Settings; the choice covers
 Settings, the toolbar popup, the review workspace, Learn, Playstyle and the
 buttons on Chess.com and Lichess.
 Badge numbers describe move categories; they are separate from position evaluation

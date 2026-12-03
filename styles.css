@@ -1907,25 +1907,29 @@ button { font-family: inherit; cursor: pointer; }
 /* Chinese text keeps the Latin UI font for Latin runs and a CJK face for the rest. */
 /* Only elements that carry the attribute; descendants inherit it, and their own fonts (.mono, badge samples) still win. */
 [lang="zh-Hans"] { --font-ui: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; font-family: var(--font-ui); }
-/* Settings → Language: two columns of languages, each a radio. */
-.set-language-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 6px; }
-.set-language-option {
+/* Top bar flag (right of Settings): shows the language and opens the list of them. */
+.lang-toggle-flag { display: block; width: 22px; height: 16px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent); }
+.lang-toggle[aria-expanded="true"] { border-color: var(--accent); }
+.lang-menu {
+  position: fixed; z-index: 70; width: 340px; max-width: calc(100vw - 16px); overflow-y: auto;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.lang-option {
   display: flex; align-items: center; gap: 9px; width: 100%; min-height: 46px; padding: 7px 9px;
   border: 1px solid var(--line); border-radius: 11px; background: var(--panel-2); color: var(--ink);
   text-align: start; cursor: pointer; transition: border-color .14s, background .14s;
 }
-.set-language-option:hover { border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); }
-.set-language-option[aria-checked="true"] {
+.lang-option:hover { border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); }
+.lang-option[aria-checked="true"] {
   border-color: var(--accent); background: color-mix(in oklab, var(--accent) 14%, var(--panel-2));
 }
-.set-language-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.set-language-flag { flex: none; width: 24px; height: 18px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent); }
-.set-language-names { display: grid; gap: 1px; flex: 1; min-width: 0; }
-.set-language-native { font-size: 13px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
-.set-language-alt { font-size: 11px; color: var(--ink-3); line-height: 1.35; overflow-wrap: anywhere; }
-.set-language-check { flex: none; width: 14px; text-align: center; color: var(--accent); font-weight: 800; }
-.set-language { display: grid; gap: 10px; }
-.set-language .set-note { margin: 0; }
+.lang-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-option-flag { flex: none; width: 24px; height: 18px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent); }
+.lang-option-names { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.lang-option-native { font-size: 13px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
+.lang-option-alt { font-size: 11px; color: var(--ink-3); line-height: 1.35; overflow-wrap: anywhere; }
+.lang-option-check { flex: none; width: 14px; text-align: center; color: var(--accent); font-weight: 800; }
 
 /* ---------- CREDITS & ATTRIBUTIONS ---------- */
 .credits-overlay {

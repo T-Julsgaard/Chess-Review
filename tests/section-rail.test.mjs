@@ -21,7 +21,7 @@ test('section rail: Review, Learn and Playstyle in that order, Review current on
   assert.deepEqual(buttons.map(b => b.textContent), ['Review', 'Learn', 'Playstyle']);
   assert.equal(current(doc), 'review');
   assert.deepEqual([...doc.querySelectorAll('.topbar-right button')].map(b => b.getAttribute('aria-label')),
-    ['Flip board', 'Share game (copy link)', 'Credits & attributions', 'Settings']);
+    ['Flip board', 'Share game (copy link)', 'Credits & attributions', 'Settings', 'Language: English']);
 });
 
 test('section rail: each button opens its section and marks it current; Review returns', async t => {

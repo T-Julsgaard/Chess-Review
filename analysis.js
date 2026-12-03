@@ -503,7 +503,6 @@ const modMinW = (key) => MOD_MINW[key] ?? MINW;
 const modMinH = (key) => MOD_MINH[key] ?? MINH;
 
 const ICONS = {
-  globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>`,
   chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8 8 0 0 1-8 8H5l-3 3V11a9.5 9.5 0 0 1 19 0Z"/><path d="M8 9h8M8 13h5"/></svg>`,
   cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg>`,
   sound: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 4-5 4H3v8h3l5 4V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>`,
@@ -1657,6 +1656,7 @@ function buildUI() {
       el("button", { class: "icon-btn", "data-game-action":"", "aria-label": "Share game (copy link)", onclick: shareGame }, icon("share")),
       el("button", { class: "icon-btn", "aria-label": "Credits & attributions", onclick: openCredits }, icon("info")),
       el("button", { class: "icon-btn", "data-settings-toggle": "", "aria-label": settingsText("Settings"), onclick: toggleSettings }, icon("gear")),
+      languageToggle(),
     ),
   );
 
@@ -1727,6 +1727,7 @@ function buildUI() {
   document.addEventListener("mousedown", (e) => {
     if (!libRail.contains(e.target)) setLibraryOpen(false);
     if (!e.target.closest(".lib-dd-field")) closeDropdowns();
+    if (UI.languageMenu && !e.target.closest(".lang-menu, [data-language-toggle]")) closeLanguageMenu();
   });
 
   const saveStatus = el("div", {class:"review-save-status", hidden:true, "aria-live":"polite"});
@@ -1750,7 +1751,7 @@ function buildUI() {
   renderLibrary();
   setLibraryOpen(false);
   renderReviewSaveStatus();
-  window.addEventListener("resize", () => { fitEnginePanel({animate:false}); growCanvas(); alignPlayers(); positionSettings(); });
+  window.addEventListener("resize", () => { fitEnginePanel({animate:false}); growCanvas(); alignPlayers(); positionSettings(); positionLanguageMenu(); });
   if (window.ResizeObserver) {
     UI.boardObserver = new window.ResizeObserver(alignPlayers);
     UI.boardObserver.observe(boardWrap);
@@ -7628,31 +7629,81 @@ function badgeSettings() {
       el("div", { class: "set-lbl" }, "Number font"), badgeFontPicker()) : null,
     badgeLabelPicker());
 }
-// Settings → Language. Choosing applies at once, keeps the game and workspace as they
-// are, and saves the choice under its own key (see LANGUAGE_STORAGE_KEY).
-function languageSettings() {
+// The flag in the top bar, right of Settings, shows the interface language and opens
+// the list of languages. Choosing applies at once, keeps the game and workspace as
+// they are, and saves the choice under its own key (see LANGUAGE_STORAGE_KEY).
+function currentLanguage() {
+  return LANGUAGES.find(language => language.id === i18n.language) || LANGUAGES.find(language => language.id === DEFAULT_LANGUAGE);
+}
+function languageToggle() {
+  const button = el("button", { type: "button", class: "icon-btn lang-toggle", "data-language-toggle": "",
+    "aria-haspopup": "menu", "aria-expanded": "false", "aria-controls": "languageMenu", translate: "no",
+    onclick: event => { event.stopPropagation(); UI.languageMenu ? closeLanguageMenu() : openLanguageMenu(); } },
+    el("img", { class: "lang-toggle-flag", alt: "", width: 22, height: 16, draggable: "false" }));
+  updateLanguageToggle(button);
+  return button;
+}
+function updateLanguageToggle(button = document.querySelector("[data-language-toggle]")) {
+  if (!button) return;
+  const language = currentLanguage();
+  button.querySelector("img").setAttribute("src", "flags/" + language.flag + ".svg");
+  button.setAttribute("aria-label", i18n.t("language.settings.title") + ": " + language.nativeName);
+}
+function languageMenu() {
   const options = LANGUAGES.map(language => {
     const checked = language.id === i18n.language, alt = i18n.t("language.name." + language.id);
-    return el("button", { type: "button", class: "set-language-option" + (checked ? " on" : ""), role: "radio",
-      "aria-checked": String(checked), tabindex: checked ? "0" : "-1", "data-language": language.id,
-      onclick: () => chooseUiLanguage(language.id), onkeydown: languageOptionKey },
-      el("img", { class: "set-language-flag", src: "flags/" + language.flag + ".svg", alt: "", width: 24, height: 18, draggable: "false" }),
-      el("span", { class: "set-language-names" },
-        el("span", { class: "set-language-native", lang: language.id, translate: "no" }, language.nativeName),
-        alt !== language.nativeName ? el("span", { class: "set-language-alt", translate: "no" }, alt) : null),
-      el("span", { class: "set-language-check", "aria-hidden": "true" }, checked ? "✓" : ""));
+    return el("button", { type: "button", class: "lang-option", role: "menuitemradio",
+      "aria-checked": String(checked), tabindex: "-1", "data-language": language.id,
+      onclick: event => { event.stopPropagation(); closeLanguageMenu({ focus: true }); chooseUiLanguage(language.id); } },
+      el("img", { class: "lang-option-flag", src: "flags/" + language.flag + ".svg", alt: "", width: 24, height: 18, draggable: "false" }),
+      el("span", { class: "lang-option-names" },
+        el("span", { class: "lang-option-native", lang: language.id, translate: "no" }, language.nativeName),
+        alt !== language.nativeName ? el("span", { class: "lang-option-alt", translate: "no" }, alt) : null),
+      el("span", { class: "lang-option-check", "aria-hidden": "true" }, checked ? "✓" : ""));
   });
-  return el("div", { class: "set-language" },
-    el("div", { class: "set-language-list", role: "radiogroup", "aria-label": i18n.t("language.settings.title") }, ...options));
+  return el("div", { class: "lang-menu", id: "languageMenu", role: "menu", lang: i18n.language,
+    "aria-label": i18n.t("language.settings.title"), onkeydown: languageMenuKey }, ...options);
 }
-function languageOptionKey(event) {
-  const keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"];
-  if (!keys.includes(event.key)) return;
-  event.preventDefault(); event.stopPropagation();
-  const ids = LANGUAGES.map(language => language.id), current = ids.indexOf(event.currentTarget.dataset.language), last = ids.length - 1;
+function openLanguageMenu() {
+  const button = document.querySelector("[data-language-toggle]");
+  if (!button) return;
+  closeLanguageMenu(); closeDropdowns(); closeArrowColorPicker();
+  const menu = languageMenu();
+  (button.closest(".app") || document.body).append(menu);
+  UI.languageMenu = menu;
+  button.setAttribute("aria-expanded", "true");
+  positionLanguageMenu();
+  (menu.querySelector('[aria-checked="true"]') || menu.firstElementChild)?.focus({ preventScroll: true });
+}
+function closeLanguageMenu({ focus = false } = {}) {
+  if (!UI.languageMenu) return;
+  const hadFocus = UI.languageMenu.contains(document.activeElement);
+  UI.languageMenu.remove();
+  UI.languageMenu = null;
+  const button = document.querySelector("[data-language-toggle]");
+  button?.setAttribute("aria-expanded", "false");
+  if (focus || hadFocus) button?.focus({ preventScroll: true });
+}
+// The menu hangs below the flag, its right edge on the flag's right edge.
+function positionLanguageMenu() {
+  const menu = UI.languageMenu, button = document.querySelector("[data-language-toggle]");
+  if (!menu || !button) return;
+  const rect = button.getBoundingClientRect();
+  menu.style.top = rect.bottom + 8 + "px";
+  menu.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
+  menu.style.maxHeight = Math.max(120, window.innerHeight - rect.bottom - 20) + "px";
+}
+function languageMenuKey(event) {
+  const items = [...UI.languageMenu.querySelectorAll(".lang-option")], index = items.indexOf(document.activeElement), last = items.length - 1;
+  if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeLanguageMenu({ focus: true }); return; }
+  if (event.key === "Tab") { closeLanguageMenu({ focus: true }); return; }
+  // Two columns: left/right step through neighbours, up/down jump a row.
+  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 }[event.key];
   const next = event.key === "Home" ? 0 : event.key === "End" ? last
-    : ["ArrowDown", "ArrowRight"].includes(event.key) ? (current === last ? 0 : current + 1) : (current === 0 ? last : current - 1);
-  chooseUiLanguage(ids[next]);
+    : step ? (index < 0 ? 0 : (index + step + items.length) % items.length) : null;
+  if (next === null) return;
+  event.preventDefault(); event.stopPropagation();
+  items[next]?.focus({ preventScroll: true });
 }
 // Switch the interface language in place. Nothing is reloaded, so the current
 // game, analysis, layout and open panels stay exactly as they are. A language
@@ -7660,7 +7711,6 @@ function languageOptionKey(event) {
 function applyUiLanguage(id) {
   const next = isSupportedLanguage(id) ? createTranslator(id).language : DEFAULT_LANGUAGE;
   if (next === i18n.language) return false;
-  const focusedLanguage = document.activeElement?.closest?.(".set-language-option");
   i18n = createTranslator(next);
   if (i18n.hasWorkspace) workspaceLocalization ||= createWorkspaceLocalization(document.body);
   if (workspaceLocalization) {
@@ -7669,13 +7719,12 @@ function applyUiLanguage(id) {
     if (sectionRail) placeSectionRail();
   }
   document.querySelector("[data-settings-toggle]")?.setAttribute("aria-label", settingsText("Settings"));
+  updateLanguageToggle();
+  if (UI.languageMenu) { const focused = UI.languageMenu.contains(document.activeElement); closeLanguageMenu(); if (focused) openLanguageMenu(); }
   // Engine explanations are worded in the language, so the shown one is written again.
   if (UI.review && S.positions?.length) renderReview();
   hideQTip();
-  if (UI.settings && !UI.settings.hidden) {
-    renderSettings();
-    if (focusedLanguage) UI.settings.querySelector(`[data-language="${next}"]`)?.focus({ preventScroll: true });
-  }
+  if (UI.settings && !UI.settings.hidden) renderSettings();
   return true;
 }
 // Loads the catalog, then switches. Resolves false (and stays English) when the
@@ -7702,11 +7751,10 @@ function languageStorageChanged(changes, area) {
   if (!change || !isSupportedLanguage(change.newValue)) return;
   return loadUiLanguage(change.newValue);
 }
-// Visual comes first and is where Settings opens each time the workspace loads;
-// Language sits right beneath it.
+// Visual comes first and is where Settings opens each time the workspace loads.
+// The language is chosen from the flag beside the Settings button (languageToggle).
 const SETTINGS_CATEGORIES = [
   {id:"visual", label:"Visual", description:"Make the workspace yours", icon:"palette", render:visualSettings},
-  {id:"language", label:"Language", description:"Choose your language", icon:"globe", render:languageSettings},
   {id:"review", label:"Review & Coach", description:"Commentary, character & reactions", icon:"chat", render:reviewSettings},
   {id:"engine", label:"Engine", description:"Analysis power & rating estimates", icon:"cpu", render:motorSettings},
   {id:"sound", label:"Sound", description:"Every move, your sound", icon:"sound", render:soundSettings},
@@ -9646,7 +9694,7 @@ async function showReadyWorkspace() {
     const dataReady = blankLaunch&&!screenPreview ? Promise.resolve()
       : Promise.all([loadBook(), loadCalibration().catch(error => {console.warn(error);return null;})]);
     const [payload, store] = await Promise.all([loadJob(), browserAPI.storage.local.get(["settings", "username", "layout", "layoutMode", "layoutVersion", "library", LANGUAGE_STORAGE_KEY])]);
-    // English unless the person chose another language in Settings → Language.
+    // English unless the person chose another language from the flag beside Settings.
     // The browser's language is never used to guess one.
     const savedLanguage = isSupportedLanguage(store[LANGUAGE_STORAGE_KEY]) ? store[LANGUAGE_STORAGE_KEY] : null;
     if (savedLanguage && savedLanguage !== DEFAULT_LANGUAGE) await loadUiLanguage(savedLanguage);
