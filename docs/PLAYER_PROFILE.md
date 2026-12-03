@@ -113,13 +113,18 @@ player's games to apply filters.
 
 ## Documented assumptions
 
-Signature-move baselines are round assumptions about typical club play, not measurements: both
-knights out by move 4 in 35% of games, castled by move 8 in 45%, queenside castling in 12% of
-castled games, opposite-side castling in 15% where both castle, fianchetto 25%, queen trade by
-move 20 in 15%, early queen 12%, opening pawn investment 10%, kingside pawn storm 12%, bishop pair
-kept to move 25 in 30% of long games, endgame reached 30%, 2.2 checks per game, en passant 5%,
-underpromotion 0.5%. A habit is shown when the player's rate is distinctive relative to the
-baseline and the sample is large enough; the template says the player's own rate.
+Signature-move baselines (the "typical player" figures) are rounded rates measured with the
+profile's own feature extractor on 12,000 games from the D002 Lichess archive prefixes (24,000
+player-games, mostly bullet and blitz): both knights out by move 4 in 16% of games, castled by
+move 8 in 30%, no castling in 20% of games that last 15 moves, queenside castling in 16% of
+castled games, opposite-side castling in 23% where both castle, fianchetto 25%, same first move
+as White 60%, queen trade by move 20 in 19%, early queen 12%, opening pawn investment 8%,
+kingside pawn storm 24%, bishop pair kept to move 25 in 14% of long games, endgame reached 65%,
+34 moves per game, 30% of wins inside 25 moves, 8 captures and 2.5 checks per game, draws 4%,
+playing on in 50% of losses, a promotion in 7%, en passant 2%, underpromotion 0.2%. Most rates
+barely move between bullet, blitz and rapid; playing on in lost games does (78% in bullet, 44%
+in rapid), so it keeps a middle value. A habit is shown when the player's rate is distinctive
+relative to the baseline and the sample is large enough; the template says the player's own rate.
 
 Archetype triggers are the weighted traits in `lib/profile/archetypes.js`, normalised against
 round reference values (for example sacrifice wins 30%, draws 15%, endgame share 50%, 110 plies
