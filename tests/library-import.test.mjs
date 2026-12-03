@@ -93,6 +93,8 @@ test('payloads face the imported account and prefill prefers the last import', (
   assert.equal(payload.meta.imported, true);
   assert.equal(payload.meta.perspective, undefined, 'the imported account is never read as the viewer');
   assert.equal(payload.meta.gameId, '7');
+  assert.equal('depth' in payload, false, 'a review at the Engine depth setting carries no depth of its own');
+  assert.equal(importPayload(game, 'river', 12).depth, 12);
   assert.equal(pliesOf(game.pgn), 2);
   assert.deepEqual([...libraryIds([{id: 'a', meta: {gameId: '9'}}, {id: 'pgn:x'}])], ['a', '9', 'pgn:x']);
   assert.equal(suggestedAccount('lichess', {prefs: {accounts: {lichess: 'Last'}}, settings: {profileAccounts: {lichess: 'Profile'}}}), 'Last');
@@ -165,7 +167,8 @@ test('the Import pill in the library header opens a sheet with its estimate', as
 });
 
 test('the games of a range are counted first and depth changes the time', async t => {
-  const {a, select, open, choose} = review(t);
+  const depths = [];
+  const {a, select, open, choose} = review(t, {search: async (_engine, {settings}) => { depths.push(settings.engineDepth); return {score: {cp: 0}, lines: [], bestmove: 'a1a1'}; }});
   a.store[SPEED_STORE_KEY] = {'nnue:d4': {ms: 300, at: 1}};
   const now = Math.floor(Date.now() / 1000), long = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7';
   await open('River', [row(41, now - 3600, long), row(42, now - 2 * 86400, long), row(43, now - 20 * 86400, long)]);
@@ -183,8 +186,11 @@ test('the games of a range are counted first and depth changes the time', async 
   assert.match(select('.li-est').title, /another depth/);
   select('.li-form').requestSubmit();
   await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
-  assert.equal(a.state.settings.engineDepth, 12, 'the import depth is the review depth');
+  assert.ok(depths.length && depths.every(depth => depth === 12), 'the games are analyzed at the import depth');
+  assert.equal(a.state.settings.engineDepth, 4, 'the Engine depth setting is left as it was');
+  assert.equal(a.store.settings?.engineDepth ?? 4, 4, 'and so is the saved setting');
   assert.deepEqual(a.store.library.map(rec => rec.id), ['42', '41']);
+  assert.equal(a.store['analysis:41'].depth, 12, 'each review keeps the depth it was imported at');
   assert.equal(a.store[IMPORT_STORE_KEY].range, 'week');
 });
 
@@ -196,8 +202,34 @@ test('picking another depth for an import does not ask about calibration', async
   select('.li-form').requestSubmit();
   await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
   assert.equal(select('.calibration-warning-overlay'), null, 'no calibration warning');
-  assert.equal(a.state.settings.engineDepth, 12);
+  assert.equal(a.state.settings.engineDepth, 16, 'the Engine depth setting is unchanged');
   assert.deepEqual(a.store.library.map(rec => rec.id), ['51']);
+});
+
+test('an imported review reopens at its own depth without analyzing again', async t => {
+  let searches = 0;
+  const {a, S, select, open, choose} = review(t, {search: async () => { searches++; return {score: {cp: 0}, lines: [], bestmove: 'a1a1'}; }});
+  Object.assign(a.state.settings, {enginePath: 'nnue', engineDepth: 16});
+  a.replace('scoringEvidenceComplete', () => true);   // the stub search records no rating evidence
+  await open('River', [row(61, 2000), row(62, 1000)]);
+  choose('Depth', '12 Fast');
+  select('.li-form').requestSubmit();
+  await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
+  assert.equal(S.reviewDepth, 12, 'the last imported game is open at the import depth');
+  // Another game, then the imported one again: it is restored, not analyzed again.
+  await a.call('applyGame', {pgn: '1. e4 e5', meta: {}, source: 'pgn'});
+  assert.equal(S.reviewDepth, null, 'other games use the Engine depth setting');
+  await until(() => !S.analyzing, 'the other game');
+  searches = 0;
+  await a.call('openLibraryGame', S.library.find(rec => rec.id === '62'));
+  assert.equal(S.analyzing, false);
+  assert.equal(S.restoredAnalysis, true);
+  assert.equal(S.reviewDepth, 12);
+  assert.equal(searches, 0, 'no new search');
+  // Choosing a depth in Settings applies to the open review too.
+  await a.call('setEngineSetting', 'engineDepth', 18, {warn: false});
+  assert.equal(S.reviewDepth, null);
+  assert.equal(a.state.settings.engineDepth, 18);
 });
 
 test('a range with nothing new says so and cannot be imported', async t => {

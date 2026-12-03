@@ -844,7 +844,7 @@ const S = {
   // still running. `completed` is the total number of game plies already returned by
   // any worker. They differ when parallel workers finish out of order.
   analyzing: true, progress: 0, completed: 0, analysisError: null, userArrows: [], userMarks: [], qbreakExpanded: false, accuracyPage: 0, originalAccuracyExpanded: false,
-  restoredAnalysis: false, progressiveAccuracy: false,
+  restoredAnalysis: false, progressiveAccuracy: false, reviewDepth: null,
   // Collapsible settings sections: open/closed state, keyed by section title.
   setOpen: {},
   settings: { ...DEFAULT_SETTINGS },
@@ -3158,7 +3158,7 @@ async function renderThreatArrow() {
     if (token !== _threatToken || learningWorkspace?.embedded || profileOwnsBoard() || !S.settings.showThreat) return;
     eng.stop();
     const targetFen = threatFen(fen);
-    let res; try { res = await eng.analyse(targetFen, Math.min(14, S.settings.engineDepth), 1, targetFen === fen ? history : null); } catch { return; }
+    let res; try { res = await eng.analyse(targetFen, Math.min(14, reviewDepth()), 1, targetFen === fen ? history : null); } catch { return; }
     if (token !== _threatToken || learningWorkspace?.embedded || profileOwnsBoard() || !S.settings.showThreat) return;
     uci = res && res.bestmove ? res.bestmove : null;
     S.threatCache.set(cacheKey, uci);
@@ -3631,7 +3631,7 @@ async function requestLiveEval() {
       const node = v.positions[i];
       const terminal = variationTerminal(v, i);
       const res = terminal ? { score: terminal, bestmove: null, pv: "", lines: [] }
-        : await eng.analyse(node.fen, S.settings.engineDepth, count, variationSearchHistory(v, i), preview => {
+        : await eng.analyse(node.fen, reviewDepth(), count, variationSearchHistory(v, i), preview => {
           if (!valid()) return;
           node.searchPreview = preview; node.searchPreviewToken = token;
           refreshVariation();
@@ -6363,8 +6363,8 @@ function focusedEnginePanel(content, {locked = false, playable = false} = {}) {
   }, minimal ? (S.bestWalking ? '■' : '▶') : S.bestWalking ? '■ Stop' : '▶ Play best moves from here');
   const panel = el('div', {class: 'panel engine-focus' + (minimal ? ' engine-minimal' : ''), 'data-design': minimal ? 'minimal' : 'focus', 'aria-label': 'Engine'},
     el('div', {class: 'panel-head engine-focus-head'}, el('h3', {}, 'Engine'),
-      el('span', {class: 'count', title: locked ? 'Engine lines are hidden during practice' : name + ' · target search depth ' + S.settings.engineDepth},
-        locked ? 'Practice' : minimal ? 'Depth ' + S.settings.engineDepth : name + ' · depth ' + S.settings.engineDepth),
+      el('span', {class: 'count', title: locked ? 'Engine lines are hidden during practice' : name + ' · target search depth ' + reviewDepth()},
+        locked ? 'Practice' : minimal ? 'Depth ' + reviewDepth() : name + ' · depth ' + reviewDepth()),
       minimal ? play : null),
     el('div', {class: 'panel-body engine-body'}, content,
       minimal ? el('div', {class: 'engine-minimal-controls'},
@@ -6429,7 +6429,7 @@ const panelLineCache = new Map();
 function engineContextKey(fen, history) {
   return JSON.stringify([fen, history,
     S.settings.enginePath, S.engineFallbackBuild || S.activeEngineBuild || S.settings.enginePath,
-    S.settings.engineDepth, S.settings.engineHash, S.settings.engineSkill]);
+    reviewDepth(), S.settings.engineHash, S.settings.engineSkill]);
 }
 function panelContextKey(i = S.idx) {
   return engineContextKey(S.positions[i]?.fen, searchHistory(S.positions, i));
@@ -6480,7 +6480,7 @@ function backgroundAnalysisBusy() {
 function rememberAnnotationSearch(i, key, count, result) {
   const root = S.bests[i], top = result?.lines?.find(line => line.multipv === 1);
   if (S.settings.classifyLines <= 1 || !root || i >= S.total || count < 2
-    || key !== panelContextKey(i) || !top || !Number.isInteger(top.depth) || top.depth < S.settings.engineDepth
+    || key !== panelContextKey(i) || !top || !Number.isInteger(top.depth) || top.depth < reviewDepth()
     || result.bestmove !== (top.pv || '').split(' ')[0]) return false;
   const legal = new Set(new Chess(S.positions[i].fen).moves({verbose: true}).map(move => move.lan));
   const lines = result.lines.slice(0, Math.min(count, legal.size));
@@ -6548,7 +6548,7 @@ function schedulePanelPrecalculation() {
         job.idx = i;
         job.interrupted = false;
         const started = Date.now();
-        job.pending = job.engine.analyse(positions[i].fen, S.settings.engineDepth, count, searchHistory(positions, i));
+        job.pending = job.engine.analyse(positions[i].fen, reviewDepth(), count, searchHistory(positions, i));
         const result = await job.pending;
         if (job.cancelled || S.positions !== positions || panelContextKey(i) !== key) return;
         job.idx = null; job.pending = null;
@@ -6605,7 +6605,7 @@ async function requestPanelLines() {
     const eng = await ensureLiveEngine();
     if (token !== S.panelToken || S.analysisMode || panelContextKey() !== key) return;
     eng.cancelPending(); eng.stop();
-    const res = await eng.analyse(fen, S.settings.engineDepth, want, searchHistory(S.positions, i));
+    const res = await eng.analyse(fen, reviewDepth(), want, searchHistory(S.positions, i));
     if (token !== S.panelToken || S.idx !== i || S.analysisMode || panelContextKey() !== key) return;
     S._panelCache = rememberPanelLines(i, key, want, res.lines);
     rememberAnnotationSearch(i, key, want, res);
@@ -6716,7 +6716,7 @@ function renderEngine(lines, padFromCache = false) {
   const curFen = activePos().fen;
   const historyKey = JSON.stringify(activeSearchHistory());
   const configKey = JSON.stringify([S.settings.enginePath, S.activeEngineBuild, S.engineFallbackBuild,
-    S.settings.engineDepth, S.settings.engineHash, S.settings.engineSkill, S.settings.classifyLines]);
+    reviewDepth(), S.settings.engineHash, S.settings.engineSkill, S.settings.classifyLines]);
   const want = enginePanelLineCount();
   // The last full set of real lines we rendered, kept (with the fen they were computed for, so the
   // SAN stays correct) to fill slots that the new position hasn't searched yet — and to hold the
@@ -6798,7 +6798,7 @@ function renderEngine(lines, padFromCache = false) {
   }, S.bestWalking ? "■ Stop" : "▶ Play best moves from here");
   UI.engine.replaceChildren(el("div", { class: "panel" },
     el("div", { class: "panel-head" }, el("h3", {}, "Engine"),
-      el("span", { class: "count" }, `${activeEngineName()} · depth ${S.settings.engineDepth}`)),
+      el("span", { class: "count" }, `${activeEngineName()} · depth ${reviewDepth()}`)),
     el("div", { class: "panel-body engine-body" },
       el("div", { class: "engine-candidates", style: { minHeight: `calc(${want} * var(--engine-line-h, 46px))` } }, body), bestWalkBtn),
   ));
@@ -8083,6 +8083,8 @@ async function setEngineSetting(key, value, {warn = true} = {}) {
   }
   const previous = {pgn:S.pgn, settingsKey:analysisSettingsKey(), bests:S.bests, evals:S.evals,
     engineBuild:S.engineFallbackBuild || S.activeEngineBuild};
+  // A depth chosen in Settings replaces the open review's own depth, if it had one.
+  if (key === "engineDepth") S.reviewDepth = null;
   Object.assign(S.settings, patch);
   await writeSettings(patch);
   if (key === "engineWorkers") {
@@ -8579,8 +8581,16 @@ function currentGameId({pgn, meta} = S) {
   return (meta && (meta.gameId || meta.libraryId)) || ("pgn:" + simpleHash(pgn || ""));
 }
 
+// A review analyzed at a depth of its own (an import at another depth) keeps that depth: it is
+// scored, saved and reopened at it. Every other review uses the Engine depth setting.
+function validReviewDepth(depth) { return Number.isInteger(depth) && depth >= 1 && depth <= 40 ? depth : null; }
+function reviewDepth() { return S.reviewDepth ?? S.settings.engineDepth; }
 function scoringSettingsSnapshot() {
-  return {...S.settings, classifyLines: 1};
+  return {...S.settings, engineDepth: reviewDepth(), classifyLines: 1};
+}
+function analyzedSettings() {
+  const settings = {...S.settings, engineDepth: reviewDepth()};
+  return Object.fromEntries(["enginePath","engineDepth","engineHash","engineSkill","classifyLines"].map(key => [key,settings[key]]));
 }
 function analysisSettingsKey() {
   const settings = scoringSettingsSnapshot();
@@ -8728,6 +8738,7 @@ function openScreenSizePreview() {
     pgn:S.pgn,settingsKey:analysisSettingsKey(),engineBuild:S.activeEngineBuild,
     panelNeedsLive:!!S._panelNeedsLive,evals:S.evals,bests:S.bests,multipv:S.analyzedMultipv,
   };
+  if(job.analysis&&S.reviewDepth!=null)job.analysis.depth=S.reviewDepth;
   // window.open copies this tab's session storage synchronously. The preview
   // receives a snapshot without writing a handoff into persistent account data.
   const key="screen-size-preview",previous=window.sessionStorage.getItem(key);
@@ -8769,6 +8780,7 @@ function saveToLibrary() {
       panelNeedsLive: !!S._panelNeedsLive,
       evals: S.evals, bests: S.bests, multipv: S.analyzedMultipv,
     };
+    if (S.reviewDepth != null) analysis.depth = S.reviewDepth;
     // Before library collision resolution, distinct PGNs may share the short ID.
     const pendingKey = S.meta.gameId ? "game:" + id : "pgn:" + S.pgn;
     const snapshot = structuredClone({id, pendingKey, rec, analysis, noMistakes, failed:false});
@@ -8793,9 +8805,6 @@ const libraryImportHooks = {
   restore: game => applyGame(game).catch(() => closeReviewGame()),
   closeGame: () => closeReviewGame(),
   setOpen: open => setLibraryOpen(open),
-  // The import depth is the Engine depth setting. Its picker labels 16 as recommended, so the
-  // calibration warning is not shown on top of it.
-  setDepth: async depth => { await setEngineSetting("engineDepth", depth, {warn: false}); return S.settings.engineDepth === depth; },
   field: (value, options, onChange, render) => ddField(value, options, onChange, render),
   now: () => Date.now(),
 };
@@ -9216,7 +9225,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
     && !S.engineFallbackBuild && S.activeEngineBuild === S.settings.enginePath;
   const priorBuild = preserveCompleted ? S.activeEngineBuild : null;
   S.analyzedSettingsKey = analysisSettingsKey();
-  S.analyzedSettings = Object.fromEntries(["enginePath","engineDepth","engineHash","engineSkill","classifyLines"].map(key => [key,S.settings[key]]));
+  S.analyzedSettings = analyzedSettings();
   const gen = ++S.batchGen;
   // Freeze the scoring protocol for this run. Candidate preferences can change mid-search.
   const scoringSettings = scoringSettingsSnapshot();
@@ -9406,7 +9415,7 @@ function closeReviewGame() {
   Object.assign(S, {
     flipped: false, meSide: "w", playerKnown: false, clocks: [], searchPreviews: [],
     openingHeader: null, progress: 0, completed: 0, analysisError: null,
-    restoredAnalysis: false, progressiveAccuracy: false, _panelNeedsLive: false,
+    restoredAnalysis: false, progressiveAccuracy: false, _panelNeedsLive: false, reviewDepth: null,
     _sacCache: [], _forcedCache: [],
   });
   UI.evalbar.replaceChildren();
@@ -9486,6 +9495,8 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   const viewSide = !playerKnown && S.meta?.imported === true && typeof flip === "boolean" ? side : meSide;
   S.meSide = viewSide; S.playerKnown = playerKnown; S.flipped = side === "b"; S.idx = 0;
 
+  // An imported review brings its depth; a saved one reopens at the depth it was analyzed at.
+  S.reviewDepth = validReviewDepth(payload.depth) ?? (saved?.pgn === payload.pgn ? validReviewDepth(saved.depth) : null);
   const restored = canRestoreAnalysis(saved);
   S.restoredAnalysis = restored;
   S.progressiveAccuracy = false;
@@ -9493,7 +9504,7 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   if (restored) {
     const oldSettings = JSON.parse(saved.settingsKey), currentSettings = JSON.parse(analysisSettingsKey());
     S._panelNeedsLive = !!saved.panelNeedsLive || [5,7,8].some(i => oldSettings[i] !== currentSettings[i]);
-    S.analyzedSettings = Object.fromEntries(["enginePath","engineDepth","engineHash","engineSkill","classifyLines"].map(key => [key,S.settings[key]]));
+    S.analyzedSettings = analyzedSettings();
     S.evals = saved.evals;
     S.bests = saved.bests;
     S.analyzedMultipv = saved.multipv || null;
