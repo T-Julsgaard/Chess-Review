@@ -24,8 +24,8 @@ test('a solved practice move explains why the answer works when Engine explanati
   assert.equal(coach(a).querySelector('.ip-good').textContent, '✓ Correct — last one. Well done!');
   assert.equal(text.textContent, 'You grab the center, freeing your bishop on f1.');
   assert.equal(coach(a).querySelector('.practice-mistake'), null, 'the answer has its own reason');
-  assert.ok(coach(a).querySelector('.practice-read-timer'));
-  assert.ok(a.state.practice.explained.delay >= 4000, 'at least a few seconds to read');
+  const timer = coach(a).querySelector('.practice-read-timer');
+  assert.equal(timer.style.getPropertyValue('--practice-read'), `${a.state.practice.explained.delay}ms`);
 });
 
 test('practice waits for the reading time before moving to the next mistake', t => {
@@ -45,15 +45,17 @@ test('practice waits for the reading time before moving to the next mistake', t 
   assert.equal(coach(a).querySelector('.practice-explanation'), null, 'the roll to the next mistake drops it');
 });
 
-test('longer explanations wait longer, within 4 to 8 seconds', t => {
+test('reading time scales with explanation length within 3 to 10 seconds', t => {
   const a = practice(t);
   const delay = text => {
     a.replace('explainMove', () => ({summary: text, detail: '', summaryParts: [{text}], detailParts: [], generic: false}));
     return a.call('practiceExplanation', 0, a.state.positions[1].fen).delay;
   };
-  assert.equal(delay('Short.'), 4000);
-  assert.ok(delay('x'.repeat(100)) > delay('x'.repeat(70)));
-  assert.equal(delay('x'.repeat(400)), 8000);
+  assert.equal(delay('Short.'), 3000);
+  assert.equal(delay('x'.repeat(20)), 3500);
+  assert.equal(delay('x'.repeat(50)), 5750);
+  assert.equal(delay('x'.repeat(100)), 9500);
+  assert.equal(delay('x'.repeat(400)), 10000);
 });
 
 test('with Engine explanations off practice keeps its short pause and plain message', t => {

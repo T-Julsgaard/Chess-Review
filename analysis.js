@@ -8675,7 +8675,8 @@ function renderPracticeHint() {
 }
 // After a correct answer: the plain pause before the next mistake, and the reading time an
 // explanation gets instead (longer text waits longer, within these bounds).
-const PRACTICE_ADVANCE_MS = 1300, PRACTICE_READ_MIN_MS = 4000, PRACTICE_READ_MAX_MS = 8000, PRACTICE_READ_MS_PER_CHAR = 45;
+const PRACTICE_ADVANCE_MS = 1300;
+const PRACTICE_READ_BASE_MS = 2000, PRACTICE_READ_MIN_MS = 3000, PRACTICE_READ_MAX_MS = 10000, PRACTICE_READ_MS_PER_CHAR = 75;
 const PRACTICE_EXPLANATION_CHARS = 104;   // the explanations' own two-line budget
 // Why the practice answer works, from Engine explanations (null while they are off). The answer's
 // own reason comes first; when the engine can only rate it ("Stockfish's top move"), the
@@ -8709,7 +8710,7 @@ function practiceExplanation(solvePos, afterFen) {
   const cls = S.classif[spot], san = S.positions[spot].san || "";
   const assessment = mistake ? categoryText(COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`) : "";
   const delay = Math.min(PRACTICE_READ_MAX_MS, Math.max(PRACTICE_READ_MIN_MS,
-    PRACTICE_ADVANCE_MS + PRACTICE_READ_MS_PER_CHAR * (text.length + assessment.length)));
+    PRACTICE_READ_BASE_MS + PRACTICE_READ_MS_PER_CHAR * (text.length + assessment.length)));
   return { key: "practice:" + spot + ":" + text, spot, mistake, assessment, text, parts, delay,
     started: performance.now(), written: false };
 }
