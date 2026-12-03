@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {app, deferred} from './helpers/app.mjs';
 import {Chess} from '../lib/chess.js';
 import {monthStart, playerArchive} from '../lib/review-archive-source.js';
+import {ownAccount} from '../lib/review-archive.js';
 
 const pgn = '[White "Opponent"]\n[Black "River"]\n[Result "0-1"]\n\n1. e4 e5 2. Nf3 Nc6 0-1';
 const game = (id, end_time) => ({pgn, end_time, time_class: 'rapid', rules: 'chess',
@@ -274,4 +275,63 @@ test('the username box starts empty and offers earlier searches as suggestions',
   select('.archive-sites [data-site="lichess"]').click();
   input.dispatchEvent(new a.dom.window.Event('click'));
   assert.deepEqual(options(), ['LiPlayer']);
+});
+
+const signedIn = (site, ...names) => ({chesscom: {accounts: []}, lichess: {accounts: []},
+  [site]: {accounts: names.map((name, i) => ({name, seenAt: Date.now() - i * 1000}))}});
+const history = (site, me, opponents) => opponents.map((opponent, i) => ({site, id: 'g' + i, white: me, black: opponent}));
+
+test('the own account is used only when the identity layers are sure of it', () => {
+  assert.equal(ownAccount({}, 'chesscom'), '');
+  assert.equal(ownAccount({'identity:v1': signedIn('chesscom', 'Me')}, 'chesscom'), 'Me');
+  assert.equal(ownAccount({'identity:v1': signedIn('chesscom', 'Me')}, 'lichess'), '');
+  // Two remembered sign-ins are ambiguous until the game history picks one of them.
+  assert.equal(ownAccount({'identity:v1': signedIn('chesscom', 'Newer', 'Older')}, 'chesscom'), '');
+  const games = {'playerHistory:v1': {chesscom: history('chesscom', 'Older', ['Ann', 'Bob', 'Cid'])}};
+  assert.equal(ownAccount({...games, 'identity:v1': signedIn('chesscom', 'Newer', 'Older')}, 'chesscom'), 'Older');
+  assert.equal(ownAccount(games, 'chesscom'), 'Older');
+  // One friend played over and over is not enough to say who you are.
+  assert.equal(ownAccount({'playerHistory:v1': {chesscom: history('chesscom', 'Me', ['Friend', 'Friend', 'Friend'])}}, 'chesscom'), '');
+});
+
+test('the username box starts with the own account, and never overwrites what was typed', async t => {
+  const a = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
+  a.replace('resetSettingsForRelease', async () => {});
+  a.store['identity:v1'] = signedIn('chesscom', 'Me');
+  a.store['archiveAccounts:v1'] = {chesscom: ['Friend']};
+  await a.start(); await tick();
+  const doc = a.dom.window.document, input = doc.querySelector('#archive-username');
+  assert.equal(input.value, 'Me', 'not the earlier search');
+  doc.querySelector('.archive-sites [data-site="lichess"]').click();
+  assert.equal(input.value, '', 'no Lichess account is known');
+  doc.querySelector('.archive-sites [data-site="chesscom"]').click();
+  assert.equal(input.value, 'Me');
+  input.value = ''; input.dispatchEvent(new a.dom.window.Event('input'));
+  doc.querySelector('.archive-sites [data-site="lichess"]').click();
+  doc.querySelector('.archive-sites [data-site="chesscom"]').click();
+  assert.equal(input.value, '', 'a cleared box stays clear');
+
+  const b = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
+  b.replace('resetSettingsForRelease', async () => {});
+  b.store['identity:v1'] = signedIn('chesscom', 'Me');
+  const read = b.context.browserAPI.storage.local.get, late = deferred();
+  b.context.browserAPI.storage.local.get = keys => Array.isArray(keys) && keys.includes('identity:v1') ? late.promise.then(() => read(keys)) : read(keys);
+  await b.start();
+  const typed = b.dom.window.document.querySelector('#archive-username');
+  typed.value = 'Someone'; typed.dispatchEvent(new b.dom.window.Event('input'));
+  late.resolve(); await tick(); await tick();
+  assert.equal(typed.value, 'Someone');
+});
+
+test('a user known only on Lichess starts on Lichess unless a site was chosen before', async t => {
+  for (const [profileSite, expected] of [[undefined, 'lichess'], ['chesscom', 'chesscom']]) {
+    const a = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
+    a.replace('resetSettingsForRelease', async () => {});
+    a.store['identity:v1'] = signedIn('lichess', 'LiMe');
+    if (profileSite) a.store.settings = {...a.store.settings, profileSite};
+    await a.start(); await tick();
+    const doc = a.dom.window.document;
+    assert.equal(doc.querySelector('.archive-sites').dataset.site, expected);
+    assert.equal(doc.querySelector('#archive-username').value, expected === 'lichess' ? 'LiMe' : '');
+  }
 });
