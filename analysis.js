@@ -7697,13 +7697,18 @@ function closeLanguageMenu({ focus = false } = {}) {
 }
 // The list hangs below the flag, its right edge on the flag's right edge, and
 // scrolls when the window is too short to show every language.
+// The language list and notice open 12 px under the top bar, the same gap as the
+// Settings panel (top: 64px under the 52 px bar).
+function languagePopupTop(button) {
+  return (button.closest(".topbar") || button).getBoundingClientRect().bottom + 12;
+}
 function positionLanguageMenu() {
   const menu = UI.languageMenu, button = document.querySelector("[data-language-toggle]");
   if (!menu || !button) return;
-  const rect = button.getBoundingClientRect();
-  menu.style.top = rect.bottom + 8 + "px";
+  const rect = button.getBoundingClientRect(), top = languagePopupTop(button);
+  menu.style.top = top + "px";
   menu.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
-  menu.style.maxHeight = Math.max(120, window.innerHeight - rect.bottom - 16) + "px";
+  menu.style.maxHeight = Math.max(120, window.innerHeight - top - 8) + "px";
 }
 // While the list is open, Escape closes it and the game keys close it and then do
 // what they always do. Returns true when the key is used up here.
@@ -7818,7 +7823,7 @@ function positionLanguageNotice() {
     return;
   }
   const rect = button.getBoundingClientRect();
-  notice.style.top = rect.bottom + 8 + "px";
+  notice.style.top = languagePopupTop(button) + "px";
   notice.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
   notice.style.maxWidth = "";
 }
