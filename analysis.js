@@ -376,7 +376,7 @@ const DEFAULT_SETTINGS = {
   puzzleIncorrectSound: "default",
   // Custom board colours (used when boardTheme === "custom" — the colour-picker chip, shown first).
   boardCustomLight: "#f9f9f9", boardCustomDark: "#e1a652",
-  // Per-event sound mapping + knobs (see FX_SOUNDS / EVENT_SOUNDS / SOUND_EVENTS).
+  // Per-event sound mapping + knobs (see FX_SOUNDS / SOUND_EVENTS).
   // snd is a choice id, "default" or "none"; pitch in semitones; speed multiplier; volume 0–100.
   soundFx: {
     move:    { snd: "default", pitch: 0, speed: 1, volume: 100 },
@@ -607,7 +607,8 @@ function shareGame(ev) {
 
 /* ---------------- Sound ---------------- */
 const _url = (p) => (browserAPI?.runtime?.getURL ? browserAPI.runtime.getURL(p) : p);
-// Shared effects remain available alongside each event's dedicated candidates.
+// Every board event offers its Lichess default, these shared effects and Off. A saved
+// choice that is no longer offered falls back to the default (see fxConfig).
 // [id, label, file]; pitch, speed and volume are applied live to the chosen source.
 const FX_SOUNDS = [
   ["01", "Sound 01", "sounds/fx/chess_sound_01.wav"],
@@ -620,20 +621,6 @@ const FX_SOUNDS = [
   ["08", "Sound 08", "sounds/fx/chess_sound_08.wav"],
   ["09", "Sound 09", "sounds/fx/chess_sound_09.wav"],
 ];
-// Check offers only Lichess and the shared Sound 01–09; a saved choice of one of its
-// former candidates falls back to Lichess (see fxConfig).
-const EVENT_SOUND_FILES = {
-  castle: [
-    "01-classic-pair", "02-quick-pair", "03-weighted-rook", "04-soft-pair", "05-long-step",
-    "06-close-lock", "07-capture-lock", "08-low-lock", "09-dry-lock", "10-reverse-weight",
-    "11-settle-pair", "12-brushed-pair", "13-compact-settle", "14-deep-settle", "15-firm-settle",
-  ],
-};
-const EVENT_SOUNDS = Object.fromEntries(Object.entries(EVENT_SOUND_FILES).map(([event, names]) => [event,
-  names.map(name => [event + "-" + name,
-    name.slice(0, 2) + " · " + name.slice(3).split("-").map(word => word[0].toUpperCase() + word.slice(1)).join(" "),
-    `sounds/${event}/${name}.wav`]),
-]));
 // Check and castling default to the Lichess recordings; "lichess" was their explicit id before
 // they became the default and still resolves to the same file.
 const LICHESS_SOUNDS = {
@@ -664,7 +651,7 @@ const SOUND_EVENTS = [
   ["check", "Check", "sounds/Check.mp3"],
   ["castle", "Castle", "sounds/Castling.mp3"],
 ];
-const _fxFileById = (id, ev) => ([...(EVENT_SOUNDS[ev] || []), ...(LICHESS_SOUNDS[ev] || []), ...FX_SOUNDS].find(([x]) => x === id) || [])[2] || null;
+const _fxFileById = (id, ev) => ([...(LICHESS_SOUNDS[ev] || []), ...FX_SOUNDS].find(([x]) => x === id) || [])[2] || null;
 const _eventDef = (ev) => SOUND_EVENTS.find(([k]) => k === ev) || SOUND_EVENTS[0];
 // Per-event config { snd, pitch, speed, volume }, with safe fallbacks for old/missing stored settings.
 function fxConfig(ev) {
@@ -7382,10 +7369,7 @@ function coachPicker() {
 // the sliders save + preview live without a rebuild (so the drag isn't interrupted).
 function fxEventControls(ev, label) {
   const cfg = fxConfig(ev);
-  const dedicated = EVENT_SOUNDS[ev] || [];
-  let opts = [["default", dedicated.find(([id]) => id === "default")?.[1] || "Lichess"],
-    ...dedicated.filter(([id]) => id !== "default").map(([id, label]) => [id, label]),
-    ...FX_SOUNDS.map(([id, label]) => [id, label]), ["none", "Off"]];
+  let opts = [["default", "Lichess"], ...FX_SOUNDS.map(([id, label]) => [id, label]), ["none", "Off"]];
   if (ev === "puzzleSuccess") opts = [...PUZZLE_SUCCESS_SOUNDS.map(([id, label]) => [id, label]), ["none", "Off"]];
   else if (ev === "puzzleIncorrect") opts = [...PUZZLE_INCORRECT_SOUNDS.map(([id, label]) => [id, label]), ["none", "Off"]];
   const cls = ev === "puzzleSuccess" ? " set-puzzle-success" : ev === "puzzleIncorrect" ? " set-puzzle-incorrect" : "";

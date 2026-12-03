@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+import {existsSync, readFileSync} from 'node:fs';
 import {app, settle} from './helpers/app.mjs';
 
 test('incorrect choices contain only four dedicated cues and Off, and each choice persists and previews', async t => {
@@ -72,43 +71,38 @@ test('all event volume sliders save independently, preview at their level and re
   for (const event of events) assert.equal(a.call('fxConfig', event).volume, 100);
 });
 
-test('check offers Lichess and Sound 01–09 only; a former check candidate falls back to Lichess', async t => {
+test('check and castling offer Lichess, Sound 01–09 and Off; former candidates fall back to Lichess', async t => {
   const a = app(t);
   a.call('buildUI');a.call('toggleSettings');a.call('selectSettingsCategory','sound');
   const doc = a.dom.window.document;
-  const labels = [...doc.querySelectorAll('[data-sound-event="check"] .lib-dd-opt')].map(option => option.textContent);
-  assert.deepEqual(labels, ['Lichess', ...Array.from({length: 9}, (_, i) => 'Sound 0' + (i + 1)), 'Off']);
-  assert.equal(a.run('EVENT_SOUNDS.check'), undefined);
-  a.state.settings.soundFx = {check: {snd: 'check-05-weighted-snap'}};
-  assert.equal(a.call('fxConfig', 'check').snd, 'default');
-  assert.equal(a.call('fxUrl', 'check'), 'https://extension.test/sounds/Check.mp3');
+  const expected = ['Lichess', ...Array.from({length: 9}, (_, i) => 'Sound 0' + (i + 1)), 'Off'];
+  for (const [event, legacy, file] of [['check', 'check-05-weighted-snap', 'Check.mp3'], ['castle', 'castle-02-quick-pair', 'Castling.mp3']]) {
+    const labels = [...doc.querySelectorAll(`[data-sound-event="${event}"] .lib-dd-opt`)].map(option => option.textContent);
+    assert.deepEqual(labels, expected);
+    a.state.settings.soundFx = {[event]: {snd: legacy}};
+    assert.equal(a.call('fxConfig', event).snd, 'default');
+    assert.equal(a.call('fxUrl', event), 'https://extension.test/sounds/' + file);
+    assert.equal(existsSync(new URL(`../sounds/${event}`, import.meta.url)), false);
+  }
 });
 
-test('all 15 castling variants can be selected, saved and previewed, and check keeps the shared sounds', async t => {
+test('check and castling shared sounds can be selected, saved and previewed', async t => {
   const a = app(t), played = [];
   a.replace('triggerAudio', (...args) => played.push(args));
   a.call('buildUI');a.call('toggleSettings');a.call('selectSettingsCategory','sound');
   const doc = a.dom.window.document;
-  for (const [event, expected] of [['check', 0], ['castle', 15]]) {
-    const choices = a.run(`EVENT_SOUNDS.${event} || []`);
-    assert.equal(choices.length, expected);
+  for (const event of ['check', 'castle']) {
     const controls = () => doc.querySelector(`[data-sound-event="${event}"]`);
     const options = () => [...controls().querySelectorAll('.lib-dd-opt')];
-    for (const [id, label, file] of choices) {
-      assert.ok(readFileSync(new URL('../' + file, import.meta.url)).length > 44);
-      options().find(option => option.textContent === label).click();
-      await settle();await a.run('_settingsWriteQueue');await settle();
-      assert.equal(a.store.settings.soundFx[event].snd, id);
-      assert.equal(played.at(-1)[0], 'https://extension.test/' + file);
-      assert.equal(controls().querySelector('.lib-dd-cur').textContent, label);
-    }
-    // Persisted tuning survives a sound change, including a legacy shared FX.
+    // Persisted tuning survives a sound change.
     await a.call('setFx', event, 'pitch', -2);
     await a.call('setFx', event, 'speed', 1.2);
     await a.call('setFx', event, 'volume', 35);
     options().find(option => option.textContent === 'Sound 02').click();
     await settle();await a.run('_settingsWriteQueue');await settle();
     assert.deepEqual(played.at(-1), ['https://extension.test/sounds/fx/chess_sound_02.wav', -2, 1.2, .35]);
+    assert.equal(a.store.settings.soundFx[event].snd, '02');
+    assert.equal(controls().querySelector('.lib-dd-cur').textContent, 'Sound 02');
     options().find(option => option.textContent === 'Off').click();
     await settle();await a.run('_settingsWriteQueue');await settle();
     const count = played.length;
@@ -142,7 +136,7 @@ test('Lichess is the default check and castling sound and older explicit Lichess
   const doc = a.dom.window.document;
   for (const [event, file] of [['check', 'Check.mp3'], ['castle', 'Castling.mp3']]) {
     assert.ok(readFileSync(new URL('../sounds/' + file, import.meta.url)).length > 44);
-    await a.call('setFx', event, 'snd', event === 'check' ? '05' : 'castle-02-quick-pair');
+    await a.call('setFx', event, 'snd', event === 'check' ? '05' : '02');
     await a.call('setFx', event, 'pitch', -2);
     await a.call('setFx', event, 'speed', 1.2);
     await a.call('setFx', event, 'volume', 35);
@@ -165,41 +159,6 @@ test('Lichess is the default check and castling sound and older explicit Lichess
     assert.equal(played.length, count + 1);
     assert.equal(played.at(-1)[0], 'https://extension.test/sounds/' + file);
   }
-});
-
-test('new check cues contain one short impact with simultaneous layers and no late hit', t => {
-  const a = app(t);
-  const manifest = JSON.parse(readFileSync(new URL('../sounds/move-event-candidates.json', import.meta.url)));
-  const cues = manifest.candidates.filter(cue => cue.event === 'check' && Number(cue.name.slice(0, 2)) >= 16);
-  assert.equal(cues.length, 15);
-  const hashes = new Set();
-  for (const cue of cues) {
-    assert.ok(cue.layers.every(layer => layer.at === 0), cue.name);
-    const wav = readFileSync(new URL('../' + cue.file, import.meta.url));
-    const hash = createHash('sha256').update(wav).digest('hex');
-    assert.equal(hash, cue.sha256);hashes.add(hash);
-    assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
-    assert.equal(wav.toString('ascii', 8, 16), 'WAVEfmt ');
-    assert.equal(wav.readUInt32LE(4), wav.length - 8);
-    assert.equal(wav.readUInt16LE(20), 1);assert.equal(wav.readUInt16LE(22), 1);
-    assert.equal(wav.readUInt32LE(24), 48000);assert.equal(wav.readUInt16LE(34), 16);
-    assert.equal(wav.readUInt32LE(40), wav.length - 44);
-    const length = (wav.length - 44) / 2;
-    assert.ok(length / 48000 >= .045 && length / 48000 <= .13, cue.name);
-    let peak = 0, peakAt = 0, energy = 0, lateEnergy = 0;
-    for (let i = 0; i < length; i++) {
-      const sample = wav.readInt16LE(44 + i * 2);
-      if (Math.abs(sample) > peak) {peak = Math.abs(sample);peakAt = i;}
-      energy += sample * sample;
-      if (i >= .03 * 48000) lateEnergy += sample * sample;
-    }
-    assert.ok(peak > 16000 && peak <= .881 * 32767, cue.name);
-    assert.ok(peakAt < .01 * 48000, `${cue.name}: impact in the first 10 ms`);
-    assert.ok(lateEnergy / energy < .05, `${cue.name}: no second hit after 30 ms`);
-    assert.equal(wav.readInt16LE(44), 0);assert.equal(wav.readInt16LE(wav.length - 2), 0);
-  }
-  assert.equal(hashes.size, 15);
-  assert.equal(a.call('fxUrl', 'check'), 'https://extension.test/sounds/Check.mp3');
 });
 
 test('playback multiplies event and master levels, preserves Soft Retro calibration and mutes events independently', async t => {

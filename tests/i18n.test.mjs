@@ -124,7 +124,7 @@ test('missing translations fall back to English and placeholders, context and wh
   assert.equal(zh.text('Excellent badge: Double check', 'badge-symbol'), 'Excellent 徽标：双对勾');
   assert.equal(zh.text('Double check', 'badge-symbol'), '双对勾');
   assert.equal(zh.text('Double check'), 'Double check');
-  assert.equal(zh.text('05 · Weighted Snap'), '05 · 厚重咔嗒');
+  assert.equal(zh.text('?! · Dubious'), '?! · 存疑');
   assert.equal(zh.text('Sound 04'), '音效 04');
   assert.equal(zh.text('+3 st'), '+3 半音');
   assert.equal(zh.format('Preview {0} effect', 'Brilliant'), '预览 Brilliant 特效');
