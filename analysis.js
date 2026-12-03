@@ -4178,14 +4178,18 @@ const _moveExplanationFits = new WeakMap();
 let _moveExplanationObserver = null;
 // Measure the complete, laid-out explanation, including its inline move links.
 // Keep the first sentence when it exceeds two lines or the panel's space.
+// Insights text gets at most two lines (one line break), fewer when the panel is shorter.
+function insightTextLines(node) {
+  const lineHeight = parseFloat(getComputedStyle(node).lineHeight);
+  const body = node.parentElement;
+  const available = body.clientHeight - node.offsetTop - (parseFloat(getComputedStyle(body).paddingBottom) || 0);
+  return {lineHeight, lines: available > 0 ? Math.max(1, Math.min(2, Math.floor((available + 1) / lineHeight))) : 2};
+}
 function fitMoveExplanation(node, text, options) {
   if (!node.isConnected || !node.getBoundingClientRect().width) return;
   node.classList.remove('ip-explanation-limited');
   writeExplanation(node, text, options);
-  const lineHeight = parseFloat(getComputedStyle(node).lineHeight);
-  const body = node.parentElement;
-  const available = body.clientHeight - node.offsetTop - (parseFloat(getComputedStyle(body).paddingBottom) || 0);
-  const lines = available > 0 ? Math.max(1, Math.min(2, Math.floor((available + 1) / lineHeight))) : 2;
+  const {lineHeight, lines} = insightTextLines(node);
   if (node.scrollHeight > lineHeight * lines + 1) {
     const end = text.indexOf('.') + 1;
     if (end > 0 && end < text.length) {
@@ -4202,6 +4206,28 @@ function fitMoveExplanation(node, text, options) {
   // A single sentence may itself exceed the visible space in a fixed panel.
   node.style.setProperty('--ip-explanation-lines', lines);
   node.classList.add('ip-explanation-limited');
+}
+// Special replies follow the same two-line rule: show the first of the coach's lines (_ipLines,
+// preferred first) that fits as laid out, clamping the last when none does. A line already being
+// typed keeps typing; a refit on resize swaps the text in place.
+let _ipLines = null, _ipShown = null;
+function fitCoachLine(node, typing) {
+  if (!_ipLines || !node.isConnected || !node.getBoundingClientRect().width) return;
+  const shown = node.textContent;
+  node.classList.remove('ip-explanation-limited');
+  const {lineHeight, lines} = insightTextLines(node);
+  const fits = text => { node.textContent = text; return node.scrollHeight <= lineHeight * lines + 1; };
+  const text = _ipLines.find(fits) || _ipLines.at(-1);
+  node.style.setProperty('--ip-explanation-lines', lines);
+  node.classList.add('ip-explanation-limited');
+  const first = _ipShown == null, previous = _ipShown ?? _ipText;
+  _ipShown = text;
+  if (text === previous) node.textContent = shown;
+  else if (typing && first) typeWrite(node, text);
+  else { clearTimeout(_typeT); coachTalk(false); node.textContent = text; }
+}
+function firstSentence(text) {
+  return text.match(/^.*?[.!?…](?=\s|$)/)?.[0] || text;
 }
 function openingStrip() {
   const o = (S.analysisMode && S.variation ? variationOpening() : S.opening);
@@ -4260,8 +4286,8 @@ async function setCoach(id) {
   renderReview();
   if (UI.settings && !UI.settings.hidden) renderSettings();
 }
-// Toggle the coach's special replies without changing who's on screen. The avatar (and its board
-// reactions) stay; only the narration switches between the coach's own voice and neutral plain lines.
+// Toggle the coach's special replies. Like Engine explanations, the coach's own voice takes the
+// portrait's room in Insights, so the portrait leaves while special replies are on.
 async function setCoachPlain(plain) {
   S.settings.coachPlain = plain;
   const patch = { coachPlain: plain };
@@ -4270,7 +4296,7 @@ async function setCoachPlain(plain) {
   S.coach = plain ? null : await loadCoach(S.settings.coach);
   _ipSig = null;                                   // re-pick + re-type in the new voice
   if (S.practice) S.practice.coachTyped = false;
-  renderCoachAvatar();
+  renderCoachAvatar({ animate: true });
   renderThreatArrow();
   renderReview();
   if (UI.settings && !UI.settings.hidden) renderSettings();
@@ -4278,6 +4304,9 @@ async function setCoachPlain(plain) {
 
 function engineExplanationsEnabled() {
   return S.settings.coachEngineReplies ?? (S.settings.reviewMode === "dopamine");
+}
+function specialRepliesEnabled() {
+  return !!S.settings.coach && !S.settings.coachPlain && !engineExplanationsEnabled();
 }
 async function setCoachEngineReplies(enabled) {
   S.settings.coachEngineReplies = enabled;
@@ -4506,7 +4535,8 @@ function bindCoachPointer() {
 function renderCoachAvatar({ animate = false } = {}) {
   if (!UI || !UI.coach) return;
   const id = S.settings.coach || "";
-  const rig = S.blank || engineExplanationsEnabled() ? null : COACH_RIGS[id];
+  // Engine explanations and special replies both use the portrait's room for their text.
+  const rig = S.blank || engineExplanationsEnabled() || specialRepliesEnabled() ? null : COACH_RIGS[id];
   const mod = UI.coach.closest(".mod");
   UI.canvas.classList.toggle("has-coach", !!rig);   // the insight text leaves room for the portrait
   if (!rig) {                                   // "Off" or no rig built yet → hide the module entirely
@@ -4793,24 +4823,39 @@ function coachTokens(idx, extra) {
   else { const bl = S.bests[idx - 1] && S.bests[idx - 1].lines && S.bests[idx - 1].lines[0]; if (bl && bl.score && bl.score.mate) tok.mate_n = String(Math.abs(bl.score.mate)); }
   return Object.assign(tok, extra || {});
 }
-// The coach's sentence for the played move at ply idx (null → caller uses the legacy line).
-function coachMoveSentence(idx) {
+// The bank's other variants for an event, filled, in bank order after the one already chosen —
+// so a line too long for the panel gives way to the next variant, not always the same one.
+function coachAlternates(section, key, tok, chosen) {
+  const all = coachArr(section, key);
+  if (!Array.isArray(all)) return [];
+  const lines = all.map((v) => coachFill(v, tok)).filter((line) => line.length <= COACH_MAX_LEN);
+  const at = lines.indexOf(chosen);
+  return [...lines.slice(at + 1), ...lines.slice(0, Math.max(0, at))];
+}
+// The coach's lines for the played move at ply idx, preferred first: the picked line (with the
+// best-move suffix when it applies), then the event's other variants and the first sentence.
+// Insights shows the first that fits two lines (null → caller uses the legacy line).
+function coachMoveLines(idx) {
   if (!S.coach) return null;
   const ev = coachMoveEvent(idx);
   const tok = coachTokens(idx, ev.n != null ? { n: String(ev.n) } : null);
-  let line = coachLine(ev.section, ev.key, tok);
-  if (line == null) {  // graceful fallback inside the bank
-    let cls = S.classif[idx]; if (cls === "inacc") cls = "inaccuracy";
-    line = (cls && coachLine("move_quality", cls, tok)) || coachLine("move_fallback", null, tok);
-  }
-  if (line == null) return null;
-  // weak-move suffix, same rule as the legacy line (good / inacc / mistake / miss / blunder)
   let cls = S.classif[idx]; if (cls === "inacc") cls = "inaccuracy";
-  if (ev.section === "move_quality" && ["good", "inaccuracy", "mistake", "miss", "blunder"].includes(ev.key)) {
-    const bs = bestSanBefore(idx);
-    if (bs && bs !== (S.positions[idx].san || "")) { const suf = coachLine("weak_move_suffix", null, tok); if (suf && (line + "  " + suf).length <= COACH_MAX_LEN) line += "  " + suf; }
+  // graceful fallback inside the bank: the event, then the move's quality, then a generic line
+  for (const [section, key] of [[ev.section, ev.key], [cls && "move_quality", cls], ["move_fallback", null]]) {
+    const line = section && coachLine(section, key, tok);
+    if (!line) continue;
+    const lines = [line, ...coachAlternates(section, key, tok, line), firstSentence(line)];
+    // weak-move suffix, same rule as the legacy line (good / inacc / mistake / miss / blunder)
+    if (ev.section === "move_quality" && ["good", "inaccuracy", "mistake", "miss", "blunder"].includes(ev.key)) {
+      const bs = bestSanBefore(idx);
+      if (bs && bs !== (S.positions[idx].san || "")) {
+        const suf = coachLine("weak_move_suffix", null, tok);
+        if (suf && (line + "  " + suf).length <= COACH_MAX_LEN) lines.unshift(line + "  " + suf);
+      }
+    }
+    return lines;
   }
-  return line;
+  return null;
 }
 function analysisProgressText() {
   // The initial position is searched too, but is not a played ply; keep the displayed
@@ -4913,10 +4958,16 @@ function renderMoveComment() {
     if (engineReplies) body.append(el("div", { class: "ip-assessment-row", "aria-hidden": "true" }));
     const sig = "start:" + (S.settings.coach || "");
     const fresh = sig !== _ipSig;
-    if (fresh) { _ipText = (S.coach && coachLine("non_move_states", "starting_position", {})) || "Use ← and → to step through the game."; _ipSig = sig; }
+    if (fresh) {
+      const line = S.coach && coachLine("non_move_states", "starting_position", {});
+      const fallback = "Use ← and → to step through the game.";
+      _ipLines = line ? [...new Set([line, ...coachAlternates("non_move_states", "starting_position", {}, line), firstSentence(line), fallback])] : null;
+      _ipText = line || fallback; _ipSig = sig; _ipShown = null;
+    }
     const txt = el("div", { class: "ip-text" });
     body.append(txt);
-    if (fresh) { coachReactPly(0); typeWrite(txt, _ipText); } else txt.textContent = _ipText;
+    if (fresh) { coachReactPly(0); typeWrite(txt, _ipText); } else txt.textContent = _ipShown || _ipText;
+    if (_ipLines) _moveExplanationFits.set(txt, () => fitCoachLine(txt, fresh));
     return body;
   }
   const cls = S.classif[S.idx];
@@ -4967,12 +5018,14 @@ function renderMoveComment() {
   const sig = "m:" + S.idx + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + JSON.stringify(explanation);
   const fresh = sig !== _ipSig;
   if (fresh) {
-    let sentence = explanation?.summary || (S.coach ? coachMoveSentence(S.idx) : null);
+    const coachLines = !explanation?.summary && S.coach ? coachMoveLines(S.idx) : null;
+    let sentence = explanation?.summary || coachLines?.[0] || null;
     if (!dopamine && explanation?.detail) sentence += " " + explanation.detail;
-    if (sentence == null) {   // legacy generic line
-      sentence = (cfg && COMMENT_PHRASE[cls]) ? categoryText(COMMENT_PHRASE[cls](san)) : `${san}.`;
-    }
-    _ipText = sentence; _ipSig = sig;
+    // legacy generic line
+    const legacy = (cfg && COMMENT_PHRASE[cls]) ? categoryText(COMMENT_PHRASE[cls](san)) : `${san}.`;
+    if (sentence == null) sentence = legacy;
+    _ipLines = coachLines ? [...new Set([...coachLines, legacy])] : null;
+    _ipText = sentence; _ipSig = sig; _ipShown = null;
   }
   const txt = el("div", { class: "ip-text" });
   body.append(txt);
@@ -4988,7 +5041,8 @@ function renderMoveComment() {
       _moveExplanationFits.set(txt, () => fitMoveExplanation(txt, text, options));
     }
   } else if (fresh && !dopamine) typeWrite(txt, _ipText);
-  else { clearTimeout(_typeT); coachTalk(false); txt.textContent = _ipText; }
+  else { clearTimeout(_typeT); coachTalk(false); txt.textContent = _ipShown || _ipText; }
+  if (_ipLines) _moveExplanationFits.set(txt, () => fitCoachLine(txt, fresh && !dopamine));
   if (dopamine && explanation?.detail) {
     const detail = el("p", { class: "engine-explanation-detail" });
     writeExplanation(detail, explanation.detail, {key: sig, offset: _ipText.length + 1, length: writingLength,
@@ -7300,7 +7354,7 @@ async function resetReviewSettings() {
   if (UI.settings && !UI.settings.hidden) renderSettings();
 }
 function reviewSettings() {
-  const specialReplies = !S.settings.coachPlain && !engineExplanationsEnabled();
+  const specialReplies = specialRepliesEnabled();
   return el("div", {},
     section("Review experience",
       seg("Review experience", "reviewMode", ["normal", "dopamine"], null, value => value === "dopamine" ? "Dopamine" : "Normal"),
@@ -7311,7 +7365,7 @@ function reviewSettings() {
     section("Coach",
       coachPicker(),
       S.settings.coach ? el("div", { class: "set-row" },
-        setLabel("Special replies", "The coach narrates in their own voice. Turning this on switches off Engine explanations and restores the coach portrait."),
+        setLabel("Special replies", "The coach narrates in their own voice. Hides the coach portrait to make room for the reply. Turning this on switches off Engine explanations."),
         el("div", { class: "set-seg", role: "group", "aria-label": "Special replies" },
           el("button", { type: "button", "data-setting": "coachPlain", "data-value": "false", "aria-pressed": String(specialReplies), class: specialReplies ? "on" : "", onclick: () => setCoachPlain(false) }, "On"),
           el("button", { type: "button", "data-setting": "coachPlain", "data-value": "true", "aria-pressed": String(!specialReplies), class: !specialReplies ? "on" : "", onclick: () => setCoachPlain(true) }, "Off"),

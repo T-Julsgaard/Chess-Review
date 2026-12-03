@@ -141,8 +141,8 @@ test('coach changes, resize and reduced motion settle or cancel presence animati
 
 test('No coach removes the character, saves the choice and keeps plain commentary', async t => {
   const a = app(t), S = loadGame(a, '1. e4 e5'), ui = coachUI(a);
-  S.settings.coach = 'old_soviet'; S.settings.coachPlain = false;
-  S.idx = 1; S.classif[1] = 'inacc'; S.coach = {move_quality:{inacc:['A special reply.']}};
+  S.settings.coach = 'old_soviet'; S.settings.coachPlain = true;
+  S.idx = 1; S.classif[1] = 'inacc';
   a.replace('renderReview', () => {});
   a.call('renderCoachAvatar');
   assert.ok(ui.coach.querySelector('iframe'));
@@ -168,7 +168,7 @@ test('No coach removes the character, saves the choice and keeps plain commentar
   assert.ok(ui.coach.querySelector('iframe').src.endsWith('animated_mentor_rig.html'));
   assert.equal(ui.coach.closest('.mod').hidden, false);
   assert.equal(ui.canvas.classList.contains('has-coach'), true);
-  assert.equal(S.coach.restored, true);
+  assert.equal(S.coach, null, 'plain replies keep the portrait and load no reply bank');
 });
 
 test('rapid move navigation reacts only to the final move and holds each expression', t => {

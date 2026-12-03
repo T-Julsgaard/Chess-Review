@@ -122,6 +122,58 @@ test('Insights switch persists, restores the portrait and keeps keyboard focus',
   assert.ok(a.run('_coachFrame'));
 });
 
+test('Special replies hide the coach portrait the same way Engine explanations do',async t=>{
+  const a=review(t),S=a.state;
+  a.replace('loadCoach',async()=>({move_quality:{mistake:['A special reply.']}}));
+  await a.call('setCoach','old_soviet');
+  const canvas=a.run('UI.canvas'),mod=a.run('UI.coach.closest(".mod")');
+  const shown=()=>[mod.hidden,canvas.classList.contains('has-coach'),!!a.run('_coachFrame')];
+  assert.deepEqual(shown(),[false,true,true]);
+  await a.call('setCoachPlain',false);
+  assert.deepEqual(shown(),[true,false,false]);
+  assert.equal(S.settings.coach,'old_soviet');
+  assert.equal(a.run('_ipText'),'A special reply.');
+  await a.call('setCoachEngineReplies',true);
+  assert.deepEqual(shown(),[true,false,false]);
+  await a.call('setCoachPlain',false);
+  assert.deepEqual(shown(),[true,false,false]);
+  await a.call('setCoachPlain',true);
+  assert.deepEqual(shown(),[false,true,true],'Plain replies bring the portrait back');
+});
+
+test('special replies over two rendered lines give way to a shorter line and refit on resize',async t=>{
+  const a=review(t),win=a.dom.window,doc=win.document;
+  const long='A long special reply that runs past two lines. It keeps going.';
+  a.replace('loadCoach',async()=>({move_quality:{mistake:[long,'A short reply.']}}));
+  await a.call('setCoach','old_soviet');
+  const observers=[];
+  win.ResizeObserver=class {
+    constructor(callback){this.callback=callback;observers.push(this);}
+    observe(){}
+    disconnect(){}
+  };
+  const style=a.context.getComputedStyle;
+  a.context.getComputedStyle=node=>node.matches('.ip-text')?{lineHeight:'20px'}:style(node);
+  const rect=win.HTMLElement.prototype.getBoundingClientRect;
+  win.HTMLElement.prototype.getBoundingClientRect=function(){
+    return this.matches('.ip-text')?{width:300}:rect.call(this);
+  };
+  let narrow=true;
+  Object.defineProperty(win.HTMLElement.prototype,'scrollHeight',{configurable:true,get(){
+    return narrow&&this.textContent.length>40?60:40;
+  }});
+  await a.call('setCoachPlain',false);
+  const text=()=>doc.querySelector('.insight-panel .ip-text');
+  assert.equal(a.run('_ipLines').includes(long),true);
+  assert.equal(a.run('_ipShown'),'A short reply.');
+  assert.ok(text().classList.contains('ip-explanation-limited'));
+  assert.equal(text().style.getPropertyValue('--ip-explanation-lines'),'2');
+  narrow=false;observers.at(-1).callback();
+  assert.equal(text().textContent,a.run('_ipLines[0]'),'Room for two lines restores the preferred line');
+  a.call('renderReview');
+  assert.equal(text().textContent,a.run('_ipLines[0]'),'Repaints keep the fitted line without re-picking');
+});
+
 test('Show threat previews the saved reply for either player without a search or score changes',async t=>{
   const a=review(t),S=a.state,doc=a.dom.window.document;
   await a.call('setCoachEngineReplies',true);
