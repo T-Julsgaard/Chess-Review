@@ -21,6 +21,17 @@ export function positionCommand(fen, history = null) {
   return `position fen ${initial}` + (moves.length ? ` moves ${moves.join(" ")}` : "");
 }
 
+// Chess960 castling is written as the king taking its own rook, and Stockfish reads and
+// writes it that way only with UCI_Chess960 on. A position needs it when its castling field
+// names rook files (Shredder-FEN, as chess.js writes Chess960 boards) or when chess.js reads
+// its KQkq as X-FEN because a king or castling rook is off its standard square.
+export function commandNeedsChess960(command) {
+  const match = /^position fen (\S+ [wb] (\S+) \S+ \d+ \d+)/.exec(command || "");
+  if (!match || match[2] === "-") return false;
+  if (/[A-Ha-h]/.test(match[2])) return true;
+  try { return new Chess(match[1]).isChess960(); } catch { return false; }
+}
+
 // Each engine revisits a root for best/played/rating searches. Cache only an exact
 // immutable context, after its first successful legal replay. Limit retained text
 // as well as entry count so unusually long imported games cannot grow this cache.
@@ -89,6 +100,7 @@ export class Engine {
     this.positionCommands = new PositionCommandCache();
     this.current = null;
     this.multipv = 1;
+    this.chess960 = false; // Stockfish's default
     const unsupported = engineCapabilityError();
     if (unsupported) {
       this.dead = true;
@@ -149,6 +161,7 @@ export class Engine {
     await this._ready;
     for (const [name, value] of Object.entries(opts)) {
       if (value == null) continue;
+      if (name === "UCI_Chess960") this.chess960 = value === true || value === "true";
       this._send(`setoption name ${name} value ${value}`);
     }
   }
@@ -288,6 +301,12 @@ export class Engine {
   }
 
   _beginSearch(job) {
+    // Set per search: one engine can review a standard game and then a Chess960 one.
+    const chess960 = commandNeedsChess960(job.positionCommand);
+    if (chess960 !== this.chess960) {
+      this.chess960 = chess960;
+      this._send(`setoption name UCI_Chess960 value ${chess960}`);
+    }
     this._send(job.positionCommand);
     const budget = job.budget || { kind: "depth", value: job.depth };
     this._send(`go ${budget.kind} ${budget.value}` + (job.searchMove ? ` searchmoves ${job.searchMove}` : ""));

@@ -36,6 +36,7 @@ import { loadProfileWorkspace, loadProfileStory } from "./lib/profile-loader.js"
 import { createReviewEffects } from "./lib/review-effects.js";
 import { createSectionRail } from "./lib/section-rail.js";
 import { explainMove, explanationPv } from "./lib/move-explanation.js";
+import { assertReviewableVariant, variantByName } from "./lib/variant.js";
 import { createMovePreview } from "./lib/move-preview.js";
 import { createTranslator, loadLanguage, LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, isSupportedLanguage } from "./lib/i18n/index.js";
 
@@ -1013,6 +1014,8 @@ function activeSearchHistory() {
   return S.analysisMode && S.variation ? variationSearchHistory(S.variation, S.variation.idx) : searchHistory(S.positions, S.idx);
 }
 function deriveOpening(h) {
+  // Opening names describe the standard start, yet Chess.com still tags Chess960 games with one.
+  if (variantByName(h.Variant).key === "chess960") return null;
   const eco = h.ECO || "";
   let name = h.Opening || "";
   if (!name && h.ECOUrl) {
@@ -2816,7 +2819,8 @@ function paintBoard({restoring=false}={}) {
   const solvePly = S.practice ? S.practice.spots[S.practice.i] - 1 : -1;
   const clean = !!S.practice && S.idx === solvePly;
   const showCat = !S.practice || S.idx === solvePly + 1;
-  const hl = clean ? new Set() : new Set([pos.from, pos.to].filter(Boolean));
+  const landed = landingSquare(pos);
+  const hl = clean ? new Set() : new Set([pos.from, landed].filter(Boolean));
   // Get classification for the current position (mainline or variation)
   let cls = null;
   if (showCat) {
@@ -2837,7 +2841,7 @@ function paintBoard({restoring=false}={}) {
   const mated = matedSquare(pos.fen);
   for (const [name, sq] of Object.entries(sqByName)) {
     const oldBadge = sq.querySelector(".sq-badge");
-    const keepBadge = oldBadge && name === pos.to && cls && oldBadge.dataset.category === cls
+    const keepBadge = oldBadge && name === landed && cls && oldBadge.dataset.category === cls
       && oldBadge.dataset.move === pos.fen;
     const ch = occ[name];
     const code = ch ? (ch === ch.toUpperCase() ? "w" : "b") + ch.toUpperCase() : null;
@@ -2850,11 +2854,11 @@ function paintBoard({restoring=false}={}) {
     if (oldBadge && !keepBadge) oldBadge.remove();
     const isHl = hl.has(name);
     sq.classList.toggle("hl", isHl);
-    sq.classList.toggle("has-badge", name === pos.to && !!(cls && QUALITY[cls]));
+    sq.classList.toggle("has-badge", name === landed && !!(cls && QUALITY[cls]));
     if (isHl && tint) sq.style.setProperty("--hl-color", tint);
     else sq.style.removeProperty("--hl-color");
     if (ch && !keepPiece) sq.append(makePiece(ch.toUpperCase(), ch === ch.toUpperCase() ? "w" : "b"));
-    if (name === pos.to && cls && QUALITY[cls]) {
+    if (name === landed && cls && QUALITY[cls]) {
       if (keepBadge) updateGradeBadge(oldBadge, cls, activeMoveGrade());
       else {
         const badge = makeBoardBadge(cls, activeMoveGrade());
@@ -2866,7 +2870,7 @@ function paintBoard({restoring=false}={}) {
   if (boardEl) mateMark(boardEl, sqByName[mated], mated, S.flipped, S.settings);
   reviewEffects.update(boardEl, {
     key: JSON.stringify([S.pgn, S.idx, S.analysisMode, S.variation?.idx, pos.fen]),
-    category: cls, square: pos.to, flipped: S.flipped,
+    category: cls, square: landed, flipped: S.flipped,
     enabled: S.settings.reviewMode === "dopamine" && !learningWorkspace && !S.practice && !S.reorganize && !S.blank,
     motion: S.settings.uiAnim !== false,
   });
@@ -3216,8 +3220,10 @@ function pieceOn(fen, sq) { try { return new Chess(fen).get(sq) || null; } catch
 function legalTargets(fen, sq) {
   try { return new Chess(fen).moves({ square: sq, verbose: true }); } catch { return []; }
 }
+// A Chess960 castle is played by moving the king onto its rook (its recorded `to`) or, as
+// chess.js also accepts, onto the square it ends on.
 function isLegalTarget(fen, from, to) {
-  return legalTargets(fen, from).some((m) => m.to === to);
+  return legalTargets(fen, from).some((m) => m.to === to || m.kingTo === to);
 }
 // Draw the selected piece + legal target squares (dot / capture ring).
 function renderSelection() {
@@ -3228,6 +3234,7 @@ function renderSelection() {
   for (const m of legalTargets(activePos().fen, from)) {
     const t = sqByName[m.to]; if (!t) continue;
     t.classList.add(m.captured || m.flags.includes("e") ? "legal-cap" : "legal");
+    if (m.kingTo && m.kingTo !== m.to && m.kingTo !== from) sqByName[m.kingTo]?.classList.add("legal");
   }
 }
 
@@ -3449,7 +3456,7 @@ function applyUserMove(from, to, animate = true, promotion = null) {
     // Following the recorded game stays on the mainline, including pending gaps
     // before a later completed evaluation. Never turn a locked move into a variation.
     const nextMain = S.positions[S.idx + 1];
-    if (nextMain && nextMain.from === from && nextMain.to === to && (nextMain.promotion || "") === (mv.promotion || "")) {
+    if (nextMain && nextMain.from === mv.from && nextMain.to === mv.to && (nextMain.promotion || "") === (mv.promotion || "")) {
       S.selectedSq = null;
       if (S.idx < mainlineNavigationLimit()) go(S.idx + 1);
       else renderSelection();
@@ -3477,7 +3484,7 @@ function applyUserMove(from, to, animate = true, promotion = null) {
   paintBoard();
   // On drag the piece is already where you released it — so no slide animation
   // (otherwise it "jumps" back to the start square and slides forward again).
-  if (animate && S.settings.moveAnim) animateMove(from, to);
+  if (animate && S.settings.moveAnim) animatePly(mv, fen);
   renderEvalBar(); renderPlayers(); renderControls(); renderReview(); renderEngineCurrent();
   requestLiveEval();
 }
@@ -3756,6 +3763,27 @@ function exitAnalysis(mainIdx,{render=true}={}) {
    drawn the final position) — we offset it back to the start square and let it
    slide into place via a transform transition. animSpeed 1..10 → duration 400..40 ms. */
 function animDuration() { return moveAnimationDuration(S.settings); }
+// The slides that play a recorded move. A castle moves its rook too. A Chess960 castle
+// (Shredder-FEN castling rights before it) is recorded king-to-rook, so its `to` is the rook.
+function plySlides(m, beforeFen) {
+  if (!m?.from || !m.to) return [];
+  const castle = /^O-O(-O)?/.exec(m.san || "");
+  if (!castle) return [[m.from, m.to]];
+  const rank = m.from[1], long = !!castle[1];
+  const chess960 = /[A-Ha-h]/.test(String(beforeFen || "").split(" ")[2] || "");
+  return [[m.from, (long ? "c" : "g") + rank], [chess960 ? m.to : (long ? "a" : "h") + rank, (long ? "d" : "f") + rank]];
+}
+// Where the moved piece came to rest: a Chess960 castle is recorded king-to-rook.
+function landingSquare(pos) {
+  const castle = /^O-O(-O)?/.exec(pos?.san || "");
+  return castle && pos.from ? (castle[1] ? "c" : "g") + pos.from[1] : pos?.to;
+}
+// Slide a recorded move into place, or back out of it when stepping backward.
+function animatePly(m, beforeFen, backward = false) {
+  for (const [from, to] of plySlides(m, beforeFen)) {
+    if (backward) animateMove(to, from); else animateMove(from, to);
+  }
+}
 function animateMove(fromName, toName, ms) {
   if (profileOwnsBoard()) return;
   const fromSq = sqByName[fromName], toSq = sqByName[toName];
@@ -8303,7 +8331,7 @@ function practiceDemo(solvePos) {
     if (!S.practice) return;
     S.idx = spot;                          // show the position after the wrong move (badge + tint)
     paintBoard(); renderEvalBar(); renderMoves(); renderGraph(); renderControls(); renderReview();
-    if (S.settings.moveAnim) animateMove(mv.from, mv.to);
+    if (S.settings.moveAnim) animatePly(mv, S.positions[solvePos].fen);
     p.demoT.push(setTimeout(() => {
       if (!S.practice) return;
       flashSquares([mv.from, mv.to], "bad");   // signal it was a mistake
@@ -8418,31 +8446,29 @@ async function practiceAttempt(from, to, promotion = "q") {
     S.selectedSq = null; renderSelection();
     // Visually play the correct move so the piece lands on its square and STAYS there for a beat
     // — confirming the answer instead of snapping straight back.
-    const fromSq = sqByName[mv.from], toSq = sqByName[mv.to];
+    // A Chess960 castle is recorded king-to-rook; the king itself lands on kingTo.
+    const kingTo = mv.kingTo || mv.to;
+    const fromSq = sqByName[mv.from], toSq = sqByName[kingTo];
     if (fromSq && toSq) {
-      const pieceEl = fromSq.querySelector(".piece, .piece-svg, .piece-img");
+      const pieceAt = sq => sq.querySelector(".piece, .piece-svg, .piece-img");
+      // Castling: the rook must move too — slide both so the full castle plays out instead of
+      // leaving the rook stranded. Pick both up first: in Chess960 one may land where the other stood.
+      const rfSq = mv.rookFrom && sqByName[mv.rookFrom], rtSq = mv.rookTo && sqByName[mv.rookTo];
+      const pieceEl = pieceAt(fromSq), rookEl = rfSq && rtSq ? pieceAt(rfSq) : null;
+      pieceEl?.remove(); rookEl?.remove();
       toSq.querySelectorAll(".piece, .piece-svg, .piece-img, .sq-badge").forEach((n) => n.remove());
-      if (mv.promotion) {pieceEl?.remove();toSq.append(makePiece(mv.promotion,mv.color));}
+      if (mv.promotion) toSq.append(makePiece(mv.promotion,mv.color));
       else if (pieceEl) toSq.append(pieceEl);
-      // Castling: the king lands on its square above, but the rook must move too — slide both so
-      // the full castle plays out instead of leaving the rook stranded.
-      const isCastle = /[kq]/.test(mv.flags || "") || /^[O0]-[O0]/.test(mv.san);
-      if (isCastle) {
-        const rank = mv.to[1], kingside = mv.to[0] === "g";
-        const rookFrom = (kingside ? "h" : "a") + rank, rookTo = (kingside ? "f" : "d") + rank;
-        const rfSq = sqByName[rookFrom], rtSq = sqByName[rookTo];
-        if (rfSq && rtSq) {
-          const rookEl = rfSq.querySelector(".piece, .piece-svg, .piece-img");
-          rtSq.querySelectorAll(".piece, .piece-svg, .piece-img").forEach((n) => n.remove());
-          if (rookEl) rtSq.append(rookEl);
-          if (S.settings.moveAnim) { animateMove(mv.from, mv.to); animateMove(rookFrom, rookTo); }
-        }
+      if (rookEl) {
+        rtSq.querySelectorAll(".piece, .piece-svg, .piece-img").forEach((n) => n.remove());
+        rtSq.append(rookEl);
+        if (S.settings.moveAnim) { animateMove(mv.from, kingTo); animateMove(mv.rookFrom, mv.rookTo); }
       }
       // Confirm the puzzle outcome without assigning an engine review grade.
       toSq.classList.add("has-badge");
       toSq.append(puzzleResultBadge(document, "correct"));
     }
-    flashSquares([mv.from, mv.to], "good");
+    flashSquares([mv.from, kingTo], "good");
     playSanSound(mv.san);
     playPuzzleSuccess();
     renderControls(); renderReview();
@@ -8945,8 +8971,8 @@ function go(to) {
   // Smooth animation on single-step navigation (forward OR backward) — but snap instead of sliding
   // when the user is scrubbing fast, so the board keeps up with the keys instead of lagging behind.
   if (S.settings.moveAnim && Math.abs(S.idx - prev) === 1 && !navFastScrub()) {
-    if (S.idx === prev + 1) { const m = S.positions[S.idx]; if (m.from && m.to) animateMove(m.from, m.to); }
-    else { const m = S.positions[prev]; if (m.from && m.to) animateMove(m.to, m.from); }
+    if (S.idx === prev + 1) animatePly(S.positions[S.idx], S.positions[prev].fen);
+    else animatePly(S.positions[prev], S.positions[S.idx].fen, true);
   }
   renderEvalBar();
   renderPlayers();
@@ -8986,8 +9012,8 @@ function variationStep(delta) {
   playSanSound((delta > 0 ? v.positions[v.idx] : v.positions[v.idx + 1])?.san);
   if (S.settings.moveAnim && !navFastScrub()) {
     const cur = v.positions[v.idx];
-    if (delta > 0 && cur.from && cur.to) animateMove(cur.from, cur.to);
-    else if (delta < 0) { const m = v.positions[v.idx + 1]; if (m && m.from && m.to) animateMove(m.to, m.from); }
+    if (delta > 0) animatePly(cur, v.positions[v.idx - 1]?.fen);
+    else if (delta < 0) animatePly(v.positions[v.idx + 1], cur.fen, true);
   }
   renderEvalBar(); renderPlayers(); renderControls(); renderReview(); renderEngineCurrent();
   requestLiveEval();
@@ -9334,6 +9360,7 @@ function closeReviewGame() {
    and for switching to another library game in place — no page reload, so there's no black flash
    between games; only the panels' data and the board orientation change. */
 async function applyGame(payload) {
+  assertReviewableVariant({pgn: payload.pgn});
   const positions = buildPositions(payload.pgn);
   if (positions.length < 2) throw new Error("Load a game with moves to review. Standalone positions are not supported.");
   const wasBlank=S.blank, selection=++_librarySelection;

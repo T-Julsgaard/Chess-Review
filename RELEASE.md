@@ -198,7 +198,8 @@ official npm package:
 
 The initial bundled file matches that distribution after normalizing line endings.
 Local changes replace every PGN comment brace and remove a no-op newline masking
-helper while preserving regular-expression separators. The modified readable
+helper while preserving regular-expression separators, and add Chess960 castling
+(X-FEN and Shredder-FEN rights, castles written king-to-rook). The modified readable
 JavaScript is included in the submitted source and copied without compilation or
 minification during the extension build. Its BSD 2-Clause license notice is retained.
 All other asset credits are in ATTRIBUTIONS.md.

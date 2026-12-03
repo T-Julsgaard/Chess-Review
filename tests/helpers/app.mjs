@@ -35,6 +35,7 @@ import {createReviewEffects} from '../../lib/review-effects.js';
 import {createSectionRail} from '../../lib/section-rail.js';
 import {explainMove, explanationPv} from '../../lib/move-explanation.js';
 import {createMovePreview} from '../../lib/move-preview.js';
+import {assertReviewableVariant, variantByName} from '../../lib/variant.js';
 import {createTranslator, loadLanguage, LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, isSupportedLanguage} from '../../lib/i18n/index.js';
 
 // Execute the real application in a DOM, stubbing only browser/engine boundaries.
@@ -80,7 +81,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     loadProfileWorkspace:async () => ({ProfileWorkspace}),
     loadProfileStory:async () => ({StoryWorkspace}),
     createReviewEffects, createSectionRail, createReviewArchive, createLibraryImport,
-    explainMove, explanationPv, createMovePreview,
+    explainMove, explanationPv, createMovePreview, assertReviewableVariant, variantByName,
     BADGE_APPEARANCES, BADGE_FONTS, MOVE_GRADE_CONFIG, moveGrade, gradeText, gradeLabel, gradeSvg, puzzleResultBadge, CHECKMATE_BADGES, checkmateBadgeSvg, matedKingSquare, mateMark,
     CATEGORY_SYMBOLS, CATEGORY_SYMBOL_OPTIONS, categoryBadgeSymbol, cleanBadgeSymbols,
     moveAnimationDuration, MOVE_ANIMATION_EASING,

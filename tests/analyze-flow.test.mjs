@@ -307,3 +307,23 @@ test('canceling a blank launch removes its late tab without touching any game jo
   await assert.rejects(opening,error=>error.name==='AbortError');pending.resolve({id:25});await settle();
   assert.deepEqual(removed,[25]);assert.equal(s.store['job:keep'].pgn,'1. e4 e5');
 });
+
+test('a Lichess game in a variant the engine cannot play is refused before a tab opens', async t => {
+  const s = setup(t, 'https://lichess.org/AAAAAAAA');
+  t.mock.method(globalThis, 'fetch', async () => ({ok: true, text: async () => '[Variant "Crazyhouse"]\n[Result "1-0"]\n\n1. d4 e6 2. Bf4 Nc6 3. e3 P@h3 1-0'}));
+  await assert.rejects(analyzeActiveTab('saved-user'), error => error.code === 'UNSUPPORTED_VARIANT' && /^Crazyhouse games can't be reviewed/.test(error.message));
+  assert.equal(s.opened.length, 0);
+});
+
+test('Chess.com Variants pages say why they cannot be imported, while Chess960 archive games open', async t => {
+  const s = setup(t, 'https://www.chess.com/variants/king-of-the-hill/game/12345678');
+  await assert.rejects(analyzeActiveTab('saved-user'), /^Error: King of the Hill games can't be reviewed/);
+  await assert.rejects(analyzeChesscomUrl('https://www.chess.com/variants/king-of-the-hill/game/12345678'), /King of the Hill/);
+  assert.equal(s.opened.length, 0);
+  s.tabs.set(1, {id: 1, url: 'https://www.chess.com/game/live/12345678', index: 1, windowId: 10});
+  const pgn = '[Variant "Chess960"]\n[SetUp "1"]\n[FEN "bbrnqnkr/pppppppp/8/8/8/8/PPPPPPPP/BBRNQNKR w HChc - 0 1"]\n[Result "1-0"]\n\n1. b3 Nc6 1-0';
+  t.mock.method(globalThis, 'fetch', async () => ({ok: true, json: async () => ({games: [{url: 'https://www.chess.com/game/live/12345678', rules: 'chess960', pgn}]})}));
+  await analyzeActiveTab('saved-user');
+  assert.equal(s.opened.length, 1);
+  assert.equal(s.payload().pgn, pgn);
+});

@@ -8,6 +8,17 @@ import {createImportRequest, checkImport, importDelay, waitImport} from "./lib/i
 import {archivePlayers} from "./lib/player-history.js";
 import {cleanPerspective} from "./lib/identity.js";
 import {getCachedGame} from "./gamecache.js";
+import {assertReviewableVariant, chesscomVariantsPage, unsupportedVariantMessage} from "./lib/variant.js";
+
+// Chess.com serves its Variants games (/variants/<name>/game/<id>) outside the public
+// archive. Say so instead of searching archives that can't hold them.
+function variantsPageError(variant) {
+  const error = new Error(variant.supported
+    ? "Chess.com doesn't publish Variants games in its public game archive. Copy the game's PGN on Chess.com and paste it instead."
+    : unsupportedVariantMessage(variant));
+  error.code = "UNSUPPORTED_VARIANT";
+  return error;
+}
 
 /** Save the analysis payload and open analysis.html in a new tab. */
 export async function openAnalysisTab(payload, {signal, sourceTabId} = {}) {
@@ -175,6 +186,8 @@ async function loadTabGamePayload(tab, username, signal) {
   // the full PGN directly from a game id — no username/archive search needed.
   const isLichess = (info && info.site === "lichess") || /:\/\/(www\.)?lichess\.org\//i.test(tab.url || "");
   if (isLichess) return analyzeLichessTab(info, tab, signal);
+  const variantsPage = chesscomVariantsPage(info.url || tab.url);
+  if (variantsPage && !variantsPage.supported) throw variantsPageError(variantsPage);
 
   // Game id: prefer the content script's real-time location.pathname (authoritative for SPA navigation
   // where tab.url may lag behind history.pushState), then fall back to the tab URL. The content script
@@ -232,6 +245,7 @@ async function loadTabGamePayload(tab, username, signal) {
       if (hit && hit.pgn) { game = hit; break; }
     } catch (error) {checkImport(signal);lookupError ||= error;}
   }
+  if ((!game || !game.pgn) && variantsPage) throw variantsPageError(variantsPage);
   if (!game || !game.pgn) {
     if(lookupError)throw new Error("Some game archives could not be loaded. Retry or paste the PGN.", {cause:lookupError});
     throw new Error(
@@ -240,6 +254,7 @@ async function loadTabGamePayload(tab, username, signal) {
   }
 
   checkImport(signal);
+  assertReviewableVariant({pgn: game.pgn, rules: game.rules});
   // Explicit URL flip, then the displayed board, then the link's named player. A fresh
   // install has no identity history, so links with only ?username= must resolve here.
   const flip = parseFlip(tab.url) ?? info.flip ?? gameFlip(game, tab.url);
@@ -260,6 +275,8 @@ export async function analyzeChesscomUrl(url, {signal} = {}) {
     signal = request.signal;
     const parsed = parseGameId(url);
     if (!parsed) throw new Error("Couldn't read a game ID from the URL.");
+    const variantsPage = chesscomVariantsPage(url);
+    if (variantsPage && !variantsPage.supported) throw variantsPageError(variantsPage);
     let game = await waitImport(getCachedGame("chesscom", parsed.id), signal);
     if (!game?.pgn) {
       const candidates = await waitImport(archivePlayers(browserAPI.storage.local, parseUsername(url)), signal);
@@ -269,8 +286,10 @@ export async function analyzeChesscomUrl(url, {signal} = {}) {
         try { game = await findGameById(name, parsed.id, {monthsBack:18, signal});if (game?.pgn) break; }
         catch (error) {checkImport(signal);lookupError ||= error;}
       }
+      if (!game?.pgn && variantsPage) throw variantsPageError(variantsPage);
       if (!game?.pgn) throw new Error("Couldn't find this game in the known players' archives. Open it on Chess.com and choose Analyze this game, or paste its PGN.", {cause:lookupError});
     }
+    assertReviewableVariant({pgn: game.pgn, rules: game.rules});
     await openAnalysisTab({pgn:game.pgn, meta:{...gameMeta(game),flip:gameFlip(game,url)},source:"url"}, {signal});
   } finally {request.dispose();}
 }
@@ -317,6 +336,7 @@ async function analyzeLichessTab(info, tab, signal) {
     if (fallback) pgn = fallback;
     else throw new Error("Couldn't fetch this game from Lichess (try again in a moment, or paste the PGN).");
   }
+  assertReviewableVariant({pgn});
   // Perspective for Lichess: the stored handle is usually the chess.com one, so it won't match the
   // Lichess players — which is exactly why opening a game you played as Black used to seat the
   // opponent at the bottom. Take the board orientation the content script read (chessground's

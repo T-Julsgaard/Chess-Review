@@ -149,7 +149,9 @@ Distributed by Lichess (lila); high-quality vector SVGs.
 - **Verification:** The initial bundled file matches the official 1.0.0 distribution
   after normalizing line endings; the current file differs only by the local changes below.
 - **Local maintenance:** Replace every PGN comment brace and remove a no-op newline
-  masking helper while preserving regular-expression separators. The original license notice is retained.
+  masking helper while preserving regular-expression separators. Add Chess960 castling: X-FEN and
+  Shredder-FEN castling rights, castles written as the king taking its own rook, and rook-aware
+  castling-right updates. The original license notice is retained.
 
 ## Adapted move classifier
 - **File:** `analysis.js` (move classification, including attacker/defender and
