@@ -148,16 +148,30 @@ try {
         ['id', 'Analisis dengan Chess Review'],
         ['fr', 'Analyser avec Chess Review'],
         ['it', 'Analizza con Chess Review'],
+        ['vi', 'Phân tích với Chess Review'],
+        ['de', 'Mit Chess Review analysieren'],
+        ['pl', 'Analizuj w Chess Review'],
         ['en', 'Analyze with Chess Review'],
       ];
       const label = "document.querySelector('.chess-review-button-copy > :first-child').textContent";
       const score = "document.querySelector('.chess-review-button-accuracy').textContent";
       const accuracy = await evaluate(t, score);
+      await evaluate(t, "document.querySelector('.fixture').style.setProperty('--width','220px');dispatchEvent(new Event('resize'))");
       for (const [language, expected] of languages) {
         await evaluate(audit, `api.storage.local.set(${JSON.stringify({language})})`);
         await wait(t, `${label} === ${JSON.stringify(expected)}`, `${name} button language ${language}`);
         assert.equal(await evaluate(t, score), accuracy);
+        const fits = await evaluate(t, `(()=>{
+          const button=document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review');
+          const bounds=button.getBoundingClientRect();
+          return [...button.querySelector('.chess-review-button-copy').children].every(element=>{
+            const rect=element.getBoundingClientRect();
+            return rect.right<=bounds.right && rect.bottom<=bounds.bottom;
+          }) && button.scrollWidth<=button.clientWidth+1;
+        })()`);
+        assert.ok(fits, `${name} button fits at 220px in ${language}`);
       }
+      await evaluate(t, `document.querySelector('.fixture').style.setProperty('--width','${widths.at(-1)}px');dispatchEvent(new Event('resize'))`);
     }
     results.push({browser:'chrome',fixture:name,elapsedMs,text,widths});
     if(name==='profile')clickTab=t;else await call('Target.closeTarget',{targetId:t.targetId});

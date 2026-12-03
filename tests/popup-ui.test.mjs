@@ -66,15 +66,23 @@ function popup(t,{supported=false,preview=false,language,open=async()=>{},curren
 }
 
 test('the popup uses the saved language for its buttons, import prompt and status', async t => {
-  await loadLanguage('ru');
-  const p = popup(t, {language: 'ru'});
-  await settle();
-  assert.equal(p.doc.documentElement.lang, 'ru');
-  assert.equal(p.doc.querySelector('#analyzeCurrent strong').textContent, 'Анализировать партию');
-  assert.match(p.doc.getElementById('manualInput').placeholder, /или вставьте PGN/);
-  p.doc.getElementById('analyzeManual').click();
-  await settle();
-  assert.equal(p.doc.getElementById('status').textContent, 'Вставьте URL или PGN.');
+  const cases = [
+    ['ru', 'Анализировать партию', 'или вставьте PGN', 'Вставьте URL или PGN.'],
+    ['vi', 'Phân tích ván này', 'hoặc dán PGN', 'Dán URL hoặc PGN.'],
+    ['de', 'Partie analysieren', 'oder PGN einfügen', 'Füge eine URL oder PGN ein.'],
+    ['pl', 'Analizuj partię', 'lub wklej PGN', 'Wklej URL lub PGN.'],
+  ];
+  for (const [language, action, prompt, status] of cases) {
+    await loadLanguage(language);
+    const p = popup(t, {language});
+    await settle();
+    assert.equal(p.doc.documentElement.lang, language);
+    assert.equal(p.doc.querySelector('#analyzeCurrent strong').textContent, action);
+    assert.ok(p.doc.getElementById('manualInput').placeholder.includes(prompt), language);
+    p.doc.getElementById('analyzeManual').click();
+    await settle();
+    assert.equal(p.doc.getElementById('status').textContent, status);
+  }
 });
 
 test('a supported chess page keeps both actions available until the user chooses',async t=>{

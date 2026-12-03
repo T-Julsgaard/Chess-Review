@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {app, loadGame, settle} from './helpers/app.mjs';
 import {settingsStrings} from './helpers/settings-text.mjs';
-import {LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, createTranslator, loadLanguage, isLanguageLoaded} from '../lib/i18n/index.js';
+import {LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, WORKSPACE_LANGUAGES, createTranslator, loadLanguage, isLanguageLoaded} from '../lib/i18n/index.js';
 import en from '../lib/i18n/messages/en.js';
 import zhHans from '../lib/i18n/messages/zh-Hans.js';
 import {MOVE_GRADE_CONFIG} from '../move-grades.js';
@@ -152,7 +152,8 @@ test('all workspace languages cover the same UI and site labels with intact plac
   for (const id of ['en', 'da', 'unknown']) assert.deepEqual(workspaceMessages(id), {}, id);
   const keys = Object.keys(workspaceMessages('tr'));
   const originalKeys = Object.keys(workspaceMessages('pt-BR'));
-  for (const id of ['pt-BR', 'es', 'ru', 'tr', 'id', 'fr', 'it']) {
+  assert.deepEqual(WORKSPACE_LANGUAGES, ['pt-BR', 'es', 'ru', 'tr', 'id', 'fr', 'it', 'vi', 'de', 'pl']);
+  for (const id of WORKSPACE_LANGUAGES) {
     assert.equal(await loadLanguage(id), true);
     const translator = createTranslator(id), messages = workspaceMessages(id);
     assert.equal(translator.hasWorkspace, true);
@@ -178,6 +179,9 @@ test('the workspace updates existing and newly rendered controls and restores th
     ['id', 'Ulasan', 'Tautan disalin'],
     ['fr', 'Analyse', 'Lien copié'],
     ['it', 'Analisi', 'Link copiato'],
+    ['vi', 'Phân tích', 'Đã sao chép liên kết'],
+    ['de', 'Analyse', 'Link kopiert'],
+    ['pl', 'Analiza', 'Skopiowano link'],
   ];
   await Promise.all(['pt-BR', ...switches.map(([id]) => id)].map(id => loadLanguage(id)));
   const a = startup(t, {savedLanguage: 'pt-BR'}), doc = a.dom.window.document;
