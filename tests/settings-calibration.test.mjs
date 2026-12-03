@@ -72,14 +72,17 @@ for (const engine of ['nnue', 'sf19lite']) {
     a.call('renderSettings');
     const section = () => [...a.dom.window.document.querySelectorAll('.set-section')].find(node => node.textContent.includes('Estimated rating'));
     assert.deepEqual([...section().querySelectorAll('.lib-dd-opt')].map(node => node.textContent), ['Use recorded rating', 'Moves only']);
-    assert.match(section().textContent, /Moves only estimates a blitz rating from your moves alone/);
-    assert.doesNotMatch(section().textContent, /If no rating is saved/);
-    for (const [mode, label] of [['moves', 'Moves only'], ['context', 'Use recorded rating']]) {
+    assert.match(section().textContent, /Compares your play with players near the rating recorded/);
+    assert.doesNotMatch(section().textContent, /blitz rating|Custom search settings/);
+    for (const [mode, label, shown, hidden] of [['moves', 'Moves only', /Estimates a blitz rating from your moves alone/, /Compares your play/],
+      ['context', 'Use recorded rating', /Compares your play/, /blitz rating/]]) {
       [...section().querySelectorAll('.lib-dd-opt')].find(node => node.textContent === label).click();
       await settle();
       assert.equal(a.state.settings.ratingMode, mode);
       assert.equal(a.store.settings.ratingMode, mode);
       assert.equal(section().querySelector('.lib-dd-opt.sel').textContent, label);
+      assert.match(section().textContent, shown);
+      assert.doesNotMatch(section().textContent, hidden);
     }
     assert.equal(a.searches(), 2);
   });

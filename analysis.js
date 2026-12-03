@@ -191,7 +191,7 @@ const settingsText = (text, context) => i18n.text(text, context);
 const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 // Explanations for the accuracy and elo numbers (shown as a tooltip like the categories).
 const ACCURACY_INFO = "Both engines use the published public-data move-quality model, calibrated with SF18 at depth 16, hash 16 MB and maximum strength. SF19 Lite applies the same model to its fixed-node evaluations. Custom settings still produce accuracy estimates, with less validation. Forced moves are excluded and opening moves are included. Annotations do not alter accuracy. Scores are estimates, not official platform scores.";
-const ELO_INFO = "Both engines support both rating modes using their own models. Use recorded rating compares this game's performance with players around the rating saved in the game. Stockfish 18 uses its accuracy model, with less validation at custom search settings; Stockfish 19 uses its own expected-point losses, separately from displayed accuracy. Moves only ignores the saved rating and estimates a blitz rating level from the moves themselves; it needs at least 10 moves with more than one legal choice. Neither estimate changes your account rating.";
+const ELO_INFO = "Use recorded rating compares your play with players near the rating recorded in the game; games without one use Moves only. Moves only estimates a blitz rating from your moves alone and needs at least 10 non-forced moves. Neither changes your account rating.";
 // Explanations for the engine settings (shown on hover, same tooltip as the accuracy panel).
 const ENGINE_INFO = {
   classifyLines: "How many candidate moves the engine analyzes and shows in the panel. You can remove displayed lines in the panel. Results appear after the first analysis line. Additional lines run in the background to check move categories, including Great. Background work uses one worker, pauses between positions and yields while you interact. Accuracy and rating scores stay unchanged.",
@@ -7458,12 +7458,10 @@ function motorSettings() {
     section("Estimated rating",
       el("div", { class: "set-row" }, setLabel("Rating mode", ELO_INFO),
         ddField(S.settings.ratingMode || "context", [["context", "Use recorded rating"], ["moves", "Moves only"]], value => setEngineSetting("ratingMode", value))),
-      el("div", { class: "set-row hint" }, el("span", { class: "set-note" },
-        "Use recorded rating compares your play with players near the rating shown in the game.")),
-      el("div", { class: "set-row hint" }, el("span", { class: "set-note" },
-        "Moves only estimates a blitz rating from your moves alone and needs at least 10 non-forced moves.")),
-      (S.settings.enginePath === "nnue" && (S.settings.engineDepth !== 16 || S.settings.engineHash !== 16 || S.settings.engineSkill !== 20))
-        ? el("div", { class: "set-row hint" }, el("span", { class: "set-note" }, "Custom search settings still show estimated accuracy and ratings. Use depth 16, hash 16 MB and maximum strength for calibrated SF18 numerical scores.")) : null,
+      // Explain only the mode that is selected.
+      el("div", { class: "set-row hint" }, el("span", { class: "set-note" }, S.settings.ratingMode === "moves"
+        ? "Estimates a blitz rating from your moves alone. Needs at least 10 non-forced moves."
+        : "Compares your play with players near the rating recorded in the game. Games without a rating use Moves only.")),
     ),
     el("button", { class: "set-reset", onclick: resetEngineSettings }, "Reset all engine settings"),
   );
