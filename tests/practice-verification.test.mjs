@@ -99,11 +99,11 @@ test('repeated incorrect attempts replay the full board shake and red flashes al
   t.mock.timers.tick(320);assert.equal(board.querySelector('.puzzle-result-badge'),null);
 });
 
-test('the Hint button sits beside Exit and works before any attempt; the coach asks for a stronger move',t=>{
+test('the Hint button works beside Exit without a generic prompt in Insights',t=>{
   const a=practice(t),doc=a.dom.window.document;
   a.call('renderControls');a.call('renderReview');
   const coach=doc.querySelector('.practice-coach');
-  assert.equal(a.state.practice.coachLine,'Find a stronger move');
+  assert.equal(coach.querySelector('.ip-text'),null);
   assert.equal(coach.querySelector('button'),null,'no hint button inside the insights panel');
   const hint=doc.querySelector('#controls .practice-hint');
   assert.ok(hint.nextElementSibling.classList.contains('exit-analysis'));
@@ -113,7 +113,7 @@ test('the Hint button sits beside Exit and works before any attempt; the coach a
   assert.equal(doc.querySelectorAll('.sq.hint-from').length,1);
   assert.ok(hint.classList.contains('on'));
   a.call('practiceAttempt','g1','f3');
-  assert.equal(doc.querySelector('.practice-coach .ip-text').textContent,'Find a stronger move');
+  assert.equal(doc.querySelector('.practice-coach .ip-text'),null);
   a.call('practiceAttempt','e2','e4');
   assert.equal(hint.classList.contains('on'),false);
   a.call('practiceEnterSolve');

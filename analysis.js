@@ -2298,6 +2298,21 @@ function accuracyLayoutExpanded() {
 function applyLayoutMode() {
   applyLayout(); growCanvas();
 }
+function fitPracticeFeedback(layout) {
+  const feedback = S.practice && UI.review.querySelector('.practice-feedback');
+  if (!feedback?.offsetHeight) return;
+  const panel = feedback.closest('.insight-panel');
+  const body = feedback.parentElement;
+  const {review, graph, moves, accuracy} = layout;
+  const needed = (panel.offsetHeight - body.clientHeight + feedback.offsetHeight) * panelScale(review);
+  // Keep the board and controls fixed. Take space from the two scrollable panels below Insights.
+  const available = Math.min(moves.h - 48 * panelScale(moves), accuracy.h - 48 * panelScale(accuracy));
+  const extra = Math.max(0, Math.min(available, Math.ceil(needed - review.h)));
+  review.h += extra;
+  if (graph.y < moves.y) graph.y += extra;
+  moves.y += extra; moves.h -= extra;
+  accuracy.y += extra; accuracy.h -= extra;
+}
 function applyLayout() {
   UI.canvas.classList.add("no-concepts");
   UI.canvas.classList.remove("desktop-layout");
@@ -2310,6 +2325,7 @@ function applyLayout() {
   UI.canvas.style.setProperty('--reference-factor',reference?reference.review.scale/(DEFAULT_LAYOUT.review.scale*.87):1);
   UI.canvas.closest('.app').style.setProperty('--reference-chrome-scale',reference?Math.max(1,reference.review.scale/(DEFAULT_LAYOUT.review.scale*.87)):1);
   const boxes=custom?S.layout:reference;
+  if (!custom && reference) fitPracticeFeedback(reference);
   for (const mod of UI.canvas.querySelectorAll(".mod")) applyPanelBox(mod,boxes?.[mod.dataset.mod]);
   fitEnginePanel({animate:false});
   scheduleAccuracyFit();
@@ -4176,7 +4192,7 @@ function writeExplanation(node, text, {key, fresh = false, offset = 0, length = 
   }));
 }
 const _moveExplanationFits = new WeakMap();
-let _moveExplanationObserver = null;
+let _insightsLayoutObserver = null;
 // Measure the complete, laid-out explanation, including its inline move links.
 // Keep the first sentence when it exceeds two lines or the panel's space.
 // Insights text gets at most two lines (one line break), fewer when the panel is shorter.
@@ -4867,7 +4883,9 @@ function analysisProgressText() {
 }
 function renderReview() {
   explanationPreview.cancel();
-  _moveExplanationObserver?.disconnect();
+  _insightsLayoutObserver?.disconnect();
+  const hadPracticeFeedback = !!UI.review.querySelector('.practice-feedback');
+  if (hadPracticeFeedback && !S.practice && UI.canvas.classList.contains('full-hd-reference')) applyLayout();
   let entry = UI.reviewEntry.firstElementChild;
   if (!entry?.matches(".practice-btn")) {
     entry = reviewEntryButton("practice-btn", "Practice your mistakes", "first", startPractice);
@@ -4911,7 +4929,24 @@ function renderReview() {
     return;
   }
 
-  if (S.practice) { _ipSig = null; panel.append(renderPracticeCoach()); UI.review.replaceChildren(panel); return; }
+  if (S.practice) {
+    _ipSig = null;
+    panel.append(renderPracticeCoach());
+    UI.review.replaceChildren(panel);
+    const feedback = panel.querySelector('.practice-feedback');
+    if ((feedback || hadPracticeFeedback) && UI.canvas.classList.contains('full-hd-reference')) applyLayout();
+    if (feedback && window.ResizeObserver) {
+      let height = feedback.offsetHeight;
+      _insightsLayoutObserver = new window.ResizeObserver(() => {
+        const nextHeight = feedback.offsetHeight;
+        if (height === nextHeight) return;
+        height = nextHeight;
+        if (UI.canvas.classList.contains('full-hd-reference')) applyLayout();
+      });
+      _insightsLayoutObserver.observe(feedback);
+    }
+    return;
+  }
 
   if (S.analysisMode && S.variation) {
     _ipSig = null;
@@ -4941,9 +4976,9 @@ function renderReview() {
   if (fit) {
     fit();
     if (window.ResizeObserver) {
-      _moveExplanationObserver = new window.ResizeObserver(fit);
-      _moveExplanationObserver.observe(txt);
-      _moveExplanationObserver.observe(txt.parentElement);
+      _insightsLayoutObserver = new window.ResizeObserver(fit);
+      _insightsLayoutObserver.observe(txt);
+      _insightsLayoutObserver.observe(txt.parentElement);
     }
   }
 }
@@ -5087,8 +5122,8 @@ function renderMoveComment() {
 function renderPracticeCoach() {
   const p = S.practice;
   const body = el("div", { class: "ip-body practice-coach" });
-  body.append(el("div", { class: "ip-head" },
-    el("span", { class: "ip-tag practice" }, "Practice")));
+  const head = el("div", { class: "ip-head" }, el("span", { class: "ip-tag practice" }, "Practice"));
+  body.append(head);
 
   // Coach phrase (or null) → otherwise the built-in default for each practice state.
   const cl = (key, tok) => S.coach ? coachLine("practice", key, tok) : null;
@@ -5102,15 +5137,19 @@ function renderPracticeCoach() {
   }
   if (!p.solving && !p.demoing) {
     const last = p.i >= p.spots.length - 1;   // just solved the final mistake → nothing to move on to
-    body.append(el("div", { class: "ip-text ip-good" },
+    const correct = el("div", { class: "ip-text ip-good" },
       last ? (cl("correct_final", {}) || "✓ Correct — last one. Well done!")
-           : (cl("correct_continue", {}) || "✓ Correct! Moving on…")));
-    if (p.explained) body.append(...renderPracticeExplanation(p.explained));
+           : (cl("correct_continue", {}) || "✓ Correct! Moving on…"));
+    if (p.explained) {
+      head.append(correct);
+      body.append(el("div", { class: "practice-feedback" }, head, ...renderPracticeExplanation(p.explained)));
+    } else body.append(correct);
     return body;
   }
   // Demo replay OR solving — the SAME message, picked + typed once when we land on the spot so the
   // demo and the solve phase don't show two different lines back to back. (The Hint button lives
   // in the controls bar, beside Exit.)
+  if (!S.coach) return body;
   const spot = p.spots[p.i];
   const badSan = S.positions[spot].san || "your move";
   const badCls = S.classif[spot];
@@ -5119,9 +5158,9 @@ function renderPracticeCoach() {
     const tok = { move: badSan, label };
     // After a hint has been surfaced, switch to the coach's after-hint line if it has one.
     p.coachLine = (p.hinted && cl("after_hint", tok))
-      || cl("prompt_find_better", tok)
-      || "Find a stronger move";
+      || cl("prompt_find_better", tok);
   }
+  if (!p.coachLine) return body;
   const txt = el("div", { class: "ip-text" });
   body.append(txt);
   if (p.coachTyped) txt.textContent = p.coachLine;

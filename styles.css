@@ -2403,6 +2403,9 @@ button { font-family: inherit; cursor: pointer; }
     grid-template-rows:var(--review-h) minmax(100px,1fr) auto auto auto auto;
     grid-template-areas:"eval board review" "eval board moves" "eval board controls" "graph graph graph" "acc acc engine" "learn learn learn";
   }
+  .stage.auto:not(.full-hd-reference):has(.practice-feedback) {
+    grid-template-rows:minmax(var(--review-h),auto) minmax(100px,1fr) auto auto auto auto;
+  }
   .stage.auto .mod[data-mod="moves"] { contain:size; align-self:stretch; }
   .stage.auto .mod[data-mod="accuracy"] { max-height:430px; }
   .stage.auto .mod[data-mod="engine"] { height:auto; min-height:180px; align-self:stretch; }
@@ -2567,8 +2570,12 @@ button { font-family: inherit; cursor: pointer; }
 .ip-text { font-family: var(--font-mono); font-size: var(--ip-font, 13px); line-height: 1.5; color: var(--ink); min-height: 1.5em; text-wrap: pretty; }
 .ip-text.ip-good { color: var(--q-best); }
 /* Practice: why the answer works, and how long until the next mistake. */
-.practice-coach .practice-explanation { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.practice-coach .ip-assessment-row.practice-mistake .ip-badge { flex: none; }
+.stage .ip-body.practice-coach:has(.practice-feedback) { padding: 0; }
+.practice-feedback { display: flex; flex: none; flex-direction: column; gap: 4px; padding: 4px var(--pad) 6px; }
+.practice-feedback .ip-head { flex-wrap: wrap; gap: 4px 9px; }
+.practice-feedback :is(.ip-head, .practice-explanation) { overflow-wrap: anywhere; }
+.stage.auto:not(.full-hd-reference) .mod[data-mod="review"]:has(.practice-feedback),
+.stage.auto:not(.full-hd-reference) .insight-panel:has(.practice-feedback) { height: auto; min-height: var(--review-h); }
 .practice-read-timer { flex: none; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
 .practice-read-timer::before { content: ""; display: block; height: 100%; background: var(--q-best);
   transform-origin: left; animation: practice-read var(--practice-read, 4s) linear both;
