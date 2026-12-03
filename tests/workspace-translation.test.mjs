@@ -32,10 +32,14 @@ test('concept rows, puzzle modes, practice controls and credits localize in all 
   const localization = createWorkspaceLocalization(doc.body);
   for (const id of WORKSPACE_LANGUAGES) {
     await loadLanguage(id);
-    localization.setLanguage(createTranslator(id));
+    const translator = createTranslator(id);
+    localization.setLanguage(translator);
     translated.forEach((node, i) => assert.notEqual(node.textContent, english[i], `${id}: ${english[i]}`));
     assert.notEqual(disclaimer.data, englishDisclaimer, id);
     assert.match(practice.textContent, /1\/7/, id);
+    for (const label of ['Knockout. Go!', 'Knockout progress']) {
+      assert.ok(translator.workspaceExact(label), `${id}: ${label}`);
+    }
   }
   assert.equal(loosePieces.textContent, 'Find ubeskyttede brikker');
   assert.equal(metadata[0].textContent, '2 øvelser · Introduktion');
@@ -44,6 +48,7 @@ test('concept rows, puzzle modes, practice controls and credits localize in all 
   assert.equal(practice.textContent, 'Øvelse 1/7');
   assert.equal(hint.textContent, 'Tip');
   assert.match(disclaimer.data, /^Chess Review er et uafhængigt, uofficielt værktøj\./);
+  assert.equal(createTranslator('da').workspace('Knockout. Go!'), 'Eliminering. Start!');
 
   a.state.practice.i = 1;
   a.call('renderControls');
