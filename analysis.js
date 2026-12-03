@@ -1991,7 +1991,7 @@ async function openProfile({shared = null, handoff = false} = {}) {
   profileWorkspace = new StoryWorkspace({document, storage:browserAPI.storage.local, storageEvents:browserAPI.storage.onChanged,
     sendMessage:message=>browserAPI.runtime.sendMessage(message), stage:UI.canvas, boardWrap:UI.boardWrap, makePiece, flipped:S.flipped,
     settings:()=>S.settings, writeSettings:patch=>{Object.assign(S.settings,patch);return writeSettings(patch);}, identity, shared, toast,
-    icon:name=>ICONS[name]||"", flag, url:_url, uiScale:profileUiScale,
+    icon:name=>ICONS[name]||"", flag, url:_url, uiScale:profileUiScale, translate:source=>i18n.workspace(source),
     playGameMove:move=>{if(move)playEvent(sanSound(move.san));}, playPuzzleWrong:playWrongSound, drawBestArrow,
     renderGamePlayer:(side,player,fen)=>playerStrip(side,capturedInfo(fen),{player,fen}),
     renderGameEvaluation:(bar,score,flipped)=>{
@@ -7663,6 +7663,7 @@ function applyUiLanguage(id) {
   if (i18n.hasWorkspace) workspaceLocalization ||= createWorkspaceLocalization(document.body);
   if (workspaceLocalization) {
     workspaceLocalization.setLanguage(i18n);
+    profileWorkspace?.refreshLanguage();
     if (sectionRail) placeSectionRail();
   }
   document.querySelector("[data-settings-toggle]")?.setAttribute("aria-label", settingsText("Settings"));

@@ -11,6 +11,7 @@ import {SIGNATURES} from '../lib/profile/insights.js';
 import {seasonStats, seasonSlide} from '../lib/profile/designs/season.js';
 import {Chess, DEFAULT_POSITION} from '../lib/chess.js';
 import {squareNames} from '../lib/profile/board.js';
+import {loadLanguage} from '../lib/i18n/index.js';
 
 function review(t) {
   const a = app(t); loadGame(a, '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5');
@@ -32,6 +33,47 @@ async function openDeck(a) {
   return a.run('profileWorkspace');
 }
 const key = (a, k) => a.dom.window.document.querySelector('.profile-shell').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: k, bubbles: true}));
+
+test('Playstyle switches its story, dates and chart labels in place and restores the English copy', async t => {
+  await Promise.all(['de', 'da', 'zh-Hans'].map(language => loadLanguage(language)));
+  const a = review(t), doc = a.dom.window.document;
+  a.state.settings.uiAnim = false;
+  // An account whose name is also a translatable UI label.
+  seed(a, 'Review');
+  const w = await openDeck(a);
+  const hero = () => doc.querySelector('.pv-story-figure');
+  assert.equal(hero().textContent, 'Review');
+  a.call('applyUiLanguage', 'de');
+  assert.equal(hero().textContent, 'Review');
+  assert.equal(doc.querySelector('.profile-head-title').textContent, 'Review');
+  const go = async id => { w.go(w.deck.findIndex(slide => slide.id === id)); await settle(); };
+  await go('season');
+  const chapter = hero(), title = w.currentSlide().title;
+  const column = doc.querySelector('.pv-layer .pv-col-value[title]');
+  assert.match(chapter.textContent, /^Dein aktivster Monat: /);
+  assert.match(column.title, /Partien/);
+  a.call('applyUiLanguage', 'zh-Hans');
+  assert.equal(hero(), chapter, 'Switching keeps the chapter and its DOM');
+  assert.match(chapter.textContent, /^对局最多的月份：[一二三四五六七八九十]+月$/);
+  assert.match(column.title, /月.+盘/);
+  a.call('applyUiLanguage', 'en');
+  assert.equal(chapter.textContent, title);
+  assert.match(column.title, /games/);
+
+  await go('rival');
+  const rival = doc.querySelector('.pv-story-lead'), english = rival.textContent;
+  a.call('applyUiLanguage', 'da');
+  assert.match(rival.textContent, /^Du spillede .+ partier mod /);
+  assert.ok(rival.textContent.includes(w.currentSlide().title));
+  a.call('applyUiLanguage', 'en');
+  assert.equal(rival.textContent, english);
+
+  await go('share');
+  a.call('applyUiLanguage', 'de');
+  await settle();
+  assert.match(doc.querySelector('.profile-type-sr').textContent, /ich bin der Entwickler/);
+  assert.doesNotMatch(doc.querySelector('.profile-type-sr').textContent, /word of mouth/);
+});
 
 function animationClock(w) {
   let now = 0, id = 0;

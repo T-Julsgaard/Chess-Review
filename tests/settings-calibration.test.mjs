@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {app, loadGame, settle} from './helpers/app.mjs';
+import {loadLanguage} from '../lib/i18n/index.js';
 
 function settings(t) {
   const a = app(t); loadGame(a, '1. e4 e5');
@@ -124,4 +125,26 @@ test('warning traps keyboard focus and Escape reverts without navigating the gam
   assert.equal(a.state.idx, before);
   doc.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
   await pending; assert.equal(a.state.settings.enginePath, 'nnue');
+});
+
+test('engine calibration dialogs follow the language selected in Settings', async t => {
+  await loadLanguage('da');
+  const a = settings(t);
+  const doc = a.dom.window.document;
+  a.call('applyUiLanguage', 'da');
+  for (const [setting, value, heading, button, detail] of [
+    ['enginePath', 'sf19lite', 'Skift til Stockfish 19 Lite?', 'Behold Stockfish 18', /testet mindre grundigt/],
+    ['engineDepth', 18, 'Skift den kalibrerede dybde?', 'Behold dybde 16', /kalibreret med Stockfish 18 NNUE ved dybde 16/],
+  ]) {
+    const pending = a.call('setEngineSetting', setting, value);
+    await settle();
+    const dialog = doc.querySelector('[role="alertdialog"]');
+    assert.equal(dialog.querySelector('h3').textContent, 'Advarsel');
+    assert.equal(dialog.querySelector('h4').textContent, heading);
+    assert.match(dialog.querySelector('p').textContent, detail);
+    assert.equal(dialog.querySelector('.calibration-warning-choice-label').textContent, button);
+    assert.doesNotMatch(dialog.textContent, /Recommended|Continue/);
+    doc.dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+    await pending;
+  }
 });
