@@ -180,6 +180,27 @@ test('profile designs: the season counts months, fills gaps and finds the longes
   assert.equal(slide.board.scene.type, 'columns');
   assert.equal(slide.board.scene.columns.length, 3);
   assert.equal(seasonSlide(seasonStats(rows.slice(0, 2))), null, 'one month is not a season');
+  assert.equal(slide.title, 'January was your busiest month');
+  assert.equal(slide.eyebrow, 'Month by month');
+});
+
+test('profile designs: the season headline names the period the chart shows, a quarter or a year', () => {
+  const day = (y, m, d = 10) => new Date(y, m - 1, d, 18).getTime() / 1000;
+  const games = (y, m, n, res = 'w') => Array.from({length: n}, (_, i) => ({t: day(y, m, 1 + (i % 27)), res}));
+  // Ten years: one column per year. December 2016 is the busiest month but 2017 the busiest year.
+  const years = seasonStats([...games(2016, 12, 30), ...games(2017, 3, 20, 'l'), ...games(2017, 6, 20, 'l'), ...games(2020, 4, 12), ...games(2026, 2, 5)]);
+  assert.equal(years.busiest.key, '2016-12');
+  const yearly = seasonSlide(years);
+  assert.equal(yearly.title, '2017 was your busiest year');
+  assert.equal(yearly.eyebrow, 'Year by year');
+  assert.ok(yearly.board.scene.columns.every(c => /^\d{4}$/.test(c.label)));
+  assert.deepEqual(yearly.stats.find(s => s.label === 'Best year')?.value, '2016');
+  assert.ok(!yearly.stats.some(s => s.label === 'Best month'));
+  assert.deepEqual(yearly.busiest, {unit: 'year', name: '2017', games: 40});
+  // Two and a half years: quarters.
+  const quarterly = seasonSlide(seasonStats([...games(2024, 1, 5), ...games(2025, 5, 15), ...games(2026, 6, 3)]));
+  assert.equal(quarterly.title, 'Q2 2025 was your busiest quarter');
+  assert.equal(quarterly.eyebrow, 'Quarter by quarter');
 });
 
 test('profile designs: a shared link brings the season back through JSON, and drops one that does not hold together', async () => {
@@ -1097,6 +1118,8 @@ test('the rating chart shows round ratings and calendar ticks for longer histori
   assert.deepEqual(timeTicks(at(2026, 0), at(2026, 3)).map(t => t.label), ['Feb', 'Mar', 'Apr'], 'every month of a short line');
   const years = timeTicks(at(2019, 4), at(2026, 9));
   assert.ok(years.length >= 2 && years.length <= 7 && years.every(t => /^\d{4}$/.test(t.label)), 'years only: ' + years.map(t => t.label));
+  assert.deepEqual(timeTicks(at(2016, 7), at(2026, 10)).map(t => t.label), ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+    'ten years name every year; the axis thins them only when they do not fit');
 });
 
 test('the rating chart labels both ends when fewer than two calendar ticks fit', async () => {
