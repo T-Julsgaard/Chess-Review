@@ -5,11 +5,22 @@ import { parseLichessGameId, parseLichessFlip, fetchGamePgn as fetchLichessPgn }
 import { browserAPI } from "./browser-compat.js";
 import {mountFluidActions} from "./lib/fluid-actions.js";
 import {createImportRequest} from "./lib/import-request.js";
+import {createTranslator, loadLanguage, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY} from "./lib/i18n/index.js";
+import {createWorkspaceLocalization} from "./lib/i18n/workspace.js";
 
 const $ = (id) => document.getElementById(id);
 const screenPreview = new window.URLSearchParams(window.location.search).has('screen-preview');
 const statusEl = $("status");
 let activeImport = null;
+let localization, languageRequest = 0;
+async function setPopupLanguage(id) {
+  const request = ++languageRequest;
+  const loaded = id && id !== DEFAULT_LANGUAGE && await loadLanguage(id);
+  if (request !== languageRequest || (!loaded && !localization)) return;
+  const translator = createTranslator(loaded ? id : DEFAULT_LANGUAGE);
+  if (translator.hasWorkspace) localization ||= createWorkspaceLocalization(document.body);
+  localization?.setLanguage(translator);
+}
 const disposeFluidActions=mountFluidActions(document.querySelector(".popup-actions"));
 window.addEventListener("pagehide",disposeFluidActions,{once:true});
 function beginImport() {
@@ -79,7 +90,9 @@ async function init() {
   // If a background flow (keyboard shortcut / in-page button) just failed, surface that reason and
   // open the paste box instead of auto-retrying.
   try {
-    const { pendingError } = await browserAPI.storage.local.get("pendingError");
+    const stored = await browserAPI.storage.local.get(["pendingError", LANGUAGE_STORAGE_KEY]);
+    if (stored[LANGUAGE_STORAGE_KEY]) await setPopupLanguage(stored[LANGUAGE_STORAGE_KEY]);
+    const {pendingError} = stored;
     if (pendingError) {
       await browserAPI.storage.local.remove("pendingError");
       setStatus(pendingError, true);
@@ -151,4 +164,7 @@ $("analyzeManual").addEventListener("click", async () => {
   }
 });
 
+browserAPI.storage.onChanged?.addListener((changes, area) => {
+  if (area === "local" && changes[LANGUAGE_STORAGE_KEY]) void setPopupLanguage(changes[LANGUAGE_STORAGE_KEY].newValue);
+});
 init();

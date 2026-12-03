@@ -18,6 +18,26 @@ import {createProfileEngineHost} from './lib/profile/engine-sample.js';
 import {createProfileStore} from './lib/profile/store.js';
 import {loadProfilePgn} from './lib/profile/pgn-source.js';
 import {decodeProfile} from './lib/profile/share.js';
+import {createTranslator, loadLanguage, LANGUAGE_STORAGE_KEY} from './lib/i18n/index.js';
+import {SITE_LABELS} from './lib/i18n/site-labels.js';
+
+const toolbarTitle = "Chess Review — click to analyze this game";
+let titleRequest = 0;
+async function localizeToolbar(id) {
+  const request = ++titleRequest;
+  await loadLanguage(id);
+  if (request === titleRequest) await browserAPI.action?.setTitle?.({title: createTranslator(id).workspace(toolbarTitle)});
+}
+browserAPI.storage?.onChanged?.addListener((changes, area) => {
+  if (area === 'local' && changes[LANGUAGE_STORAGE_KEY]) {
+    localizeToolbar(changes[LANGUAGE_STORAGE_KEY].newValue).catch(() => {});
+  }
+});
+browserAPI.runtime.onStartup?.addListener(() => {
+  browserAPI.storage.local.get(LANGUAGE_STORAGE_KEY).then(stored => {
+    if (stored[LANGUAGE_STORAGE_KEY]) return localizeToolbar(stored[LANGUAGE_STORAGE_KEY]);
+  }).catch(() => {});
+});
 
 // Player profile engine jobs share the offscreen document with review-button previews on
 // Chrome; Firefox runs them in this background page. The document stays open while a job runs.
@@ -80,6 +100,16 @@ browserAPI.runtime.onInstalled.addListener(details => {
 // Shared game (from a share link caught by content.js) → open the analysis.
 // "Free game review" button injected into the chess.com game-over modal → same flow as the popup.
 browserAPI.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type === 'reviewButtonLanguage') {
+    if (sender.frameId !== 0 || !sender.tab || !siteForUrl(sender.url || sender.tab.url)) return;
+    browserAPI.storage.local.get(LANGUAGE_STORAGE_KEY).then(async stored => {
+      const id = stored[LANGUAGE_STORAGE_KEY];
+      await loadLanguage(id);
+      const translator = createTranslator(id);
+      return translator.hasWorkspace ? Object.fromEntries(SITE_LABELS.map(label => [label, translator.workspace(label)])) : {};
+    }).then(sendResponse, () => sendResponse({}));
+    return true;
+  }
   if (msg?.type === 'buttonPreview' || msg?.type === 'cancelButtonPreview') {
     if (sender.frameId !== 0 || !sender.tab || !isSupportedChessUrl(sender.url || sender.tab.url)) return;
     if (msg.type === 'cancelButtonPreview') {buttonPreviews.cancel(sender.tab.id,msg.key); return;}

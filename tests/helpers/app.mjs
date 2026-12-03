@@ -38,6 +38,7 @@ import {explainMove, explanationPv} from '../../lib/move-explanation.js';
 import {createMovePreview} from '../../lib/move-preview.js';
 import {assertReviewableVariant, variantByName} from '../../lib/variant.js';
 import {createTranslator, loadLanguage, LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, isSupportedLanguage} from '../../lib/i18n/index.js';
+import {createWorkspaceLocalization, uiSource} from '../../lib/i18n/workspace.js';
 
 // Execute the real application in a DOM, stubbing only browser/engine boundaries.
 // Automatic startup and imports are omitted; production needs no test exports.
@@ -70,7 +71,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     } },
   };
   const context = vm.createContext({
-    createTranslator, loadLanguage, LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, isSupportedLanguage,
+    createTranslator, loadLanguage, LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, isSupportedLanguage, createWorkspaceLocalization, uiSource,
     window: dom.window, document: dom.window.document, navigator: dom.window.navigator, LearningWorkspace,
     loadLearningWorkspace:async () => ({LearningWorkspace}), presentationFor, mountLearningAnnouncement,
     panelScale,panelGroupBounds,scalePanelGroup,movePanelGroup,fullHdReferenceLayout,viewportGrowth,sectionRailFitsBeside,SECTION_ROW_HEIGHT,UI_SETUPS,MODERN_LAYOUT,

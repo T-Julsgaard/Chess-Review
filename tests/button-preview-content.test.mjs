@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
+import {workspaceMessages} from '../lib/i18n/workspace-messages.js';
 
 const controller=readFileSync(new URL('../button-preview-content.js',import.meta.url),'utf8');
 const chess=readFileSync(new URL('../content.js',import.meta.url),'utf8');
@@ -36,6 +37,26 @@ function page(t,html,{site='chess',path,reply,prepare}={}) {
   };
 }
 const result=(key='chesscom:12345678')=>({ok:true,key,estimated:true,accuracy:{w:91.24,b:72.06},players:{w:'Alice',b:'Bob'},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:3}}});
+
+test('site buttons follow the chosen language without replacing the game or accuracy markup', async t => {
+  const p = page(t, modal, {reply: () => ({...result(), me: 'w'})});
+  await p.flush();
+  const [button] = p.buttons();
+  const label = button.querySelector('.chess-analyzer-free-review-label');
+  const summary = button.querySelector('.chess-review-button-summary');
+  p.changes[0]({language:{newValue:'es'}}, 'local');
+  const request = p.pending.find(entry => entry.message.type === 'reviewButtonLanguage');
+  request.resolve(workspaceMessages('es'));
+  await p.flush();
+  assert.equal(p.buttons()[0], button);
+  assert.equal(label.textContent, 'Analizar con Chess Review');
+  assert.equal(summary.textContent, 'Tú · Precisión del ~91.2%');
+  assert.equal(summary.querySelector('strong').textContent, '~91.2%');
+  p.changes[0]({language:{newValue:'en'}}, 'local');
+  assert.equal(label.textContent, 'Analyze with Chess Review');
+  assert.equal(summary.textContent, 'You played with ~91.2% accuracy');
+  assert.equal(p.sent.filter(msg => msg.type === 'buttonPreview').length, 1);
+});
 
 test('all Chess.com placements share one local Manrope load and register font bytes rather than a page font URL',async t=>{
   const requests=[],faces=[];const bytes=new ArrayBuffer(8);

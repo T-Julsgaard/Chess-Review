@@ -7,6 +7,9 @@ import {LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, createTranslator, loa
 import en from '../lib/i18n/messages/en.js';
 import zhHans from '../lib/i18n/messages/zh-Hans.js';
 import {MOVE_GRADE_CONFIG} from '../move-grades.js';
+import {workspaceMessages} from '../lib/i18n/workspace-messages.js';
+import {SITE_LABELS} from '../lib/i18n/site-labels.js';
+import {createWorkspaceLocalization} from '../lib/i18n/workspace.js';
 
 const html = fs.readFileSync(new URL('../analysis.html', import.meta.url), 'utf8');
 const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
@@ -143,6 +146,82 @@ test('move grade names are never translated', async () => {
     const translator = createTranslator(id);
     for (const name of names) assert.equal(translator.text(name), name, `${id} ${name}`);
   }
+});
+
+test('all workspace languages cover the same UI and site labels with intact placeholders', async () => {
+  for (const id of ['pt-BR', 'es', 'ru']) {
+    assert.equal(await loadLanguage(id), true);
+    const translator = createTranslator(id), messages = workspaceMessages(id);
+    assert.equal(translator.hasWorkspace, true);
+    for (const [source, value] of Object.entries(messages)) {
+      assert.ok(value?.trim(), `${id}: ${source}`);
+      assert.equal(placeholders(source), placeholders(value), `${id}: ${source}`);
+    }
+    for (const key of SITE_LABELS) assert.ok(messages[key], `${id}: ${key}`);
+    assert.match(messages['{0} played with {1} accuracy'], /\{1\}/);
+  }
+  assert.equal(createTranslator('en').hasWorkspace, false);
+  assert.equal(createTranslator('da').hasWorkspace, false);
+  assert.equal(createTranslator('da').text('Interface presets'), 'Designprofiler');
+});
+
+test('the workspace updates existing and newly rendered controls and restores their English source', async t => {
+  await Promise.all(['pt-BR', 'es', 'ru'].map(id => loadLanguage(id)));
+  const a = startup(t, {savedLanguage: 'pt-BR'}), doc = a.dom.window.document;
+  a.store['job:test-game'].pgn = '[White "Review"]\n[Black "Playstyle"]\n\n1. e4 e5 2. Nf3 *';
+  await a.start(); await settle();
+  const railLabel = doc.querySelector('[data-section="review"] .section-btn-label');
+  const flip = doc.querySelector('[data-game-action]');
+  assert.equal(doc.documentElement.lang, 'pt-BR');
+  assert.equal(railLabel.textContent, 'Revisão');
+  assert.equal(flip.getAttribute('aria-label'), 'Virar tabuleiro');
+  a.state.analyzing = false;
+  a.state.evals[2] = {cp: 25};
+  a.call('go', 2);
+  const positions = a.state.positions;
+
+  a.call('applyUiLanguage', 'es');
+  a.call('toast', 'Share link copied');
+  await settle();
+  assert.equal(doc.querySelector('.toast').textContent, 'Enlace copiado');
+  assert.equal(railLabel.textContent, 'Revisión');
+
+  a.call('applyUiLanguage', 'ru');
+  assert.equal(doc.querySelector('.toast').textContent, 'Ссылка скопирована');
+  assert.equal(railLabel.textContent, 'Разбор');
+  for (const selector of ['.player-strip .name', '.acc-name']) {
+    assert.deepEqual([...doc.querySelectorAll(selector)].map(node => node.textContent).sort(), ['Playstyle', 'Review']);
+  }
+  assert.equal(a.state.positions, positions);
+  assert.equal(a.state.idx, 2);
+
+  a.call('applyUiLanguage', 'en');
+  assert.equal(doc.documentElement.lang, 'en');
+  assert.equal(railLabel.textContent, 'Review');
+  assert.equal(flip.getAttribute('aria-label'), 'Flip board');
+  assert.equal(doc.querySelector('.toast').textContent, 'Share link copied');
+});
+
+test('localizing retained DOM preserves user content, native select values and detached panels', async t => {
+  await loadLanguage('es');
+  const a = app(t), doc = a.dom.window.document;
+  doc.body.innerHTML = '<div id="panel" title="Review"><span>Review</span><strong translate="no">Review</strong>'
+    + '<input placeholder="Find games"><select><option>Review</option><option value="review">Review</option></select></div>';
+  const localization = createWorkspaceLocalization(doc.body);
+  localization.setLanguage(createTranslator('es'));
+  const panel = doc.querySelector('#panel');
+  assert.equal(panel.title, 'Revisión');
+  assert.equal(panel.querySelector('span').textContent, 'Revisión');
+  assert.equal(panel.querySelector('strong').textContent, 'Review');
+  assert.equal(panel.querySelector('input').placeholder, 'Buscar partidas');
+  assert.equal(panel.querySelector('select').value, 'Review');
+  assert.equal(panel.querySelector('[value="review"]').textContent, 'Revisión');
+  panel.remove();
+  await settle();
+  localization.setLanguage(createTranslator('en'));
+  doc.body.append(panel);
+  assert.equal(panel.title, 'Review');
+  assert.equal(panel.querySelector('span').textContent, 'Review');
 });
 
 test('localize translates text and labels but leaves translate="no" content alone', async t => {

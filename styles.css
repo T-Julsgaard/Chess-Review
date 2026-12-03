@@ -2051,6 +2051,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .set-sect-head:hover { color: var(--ink-2); }
 .set-sect-head > span:first-child { white-space: nowrap; text-align: left; }
+.settings-pop[lang]:not(:lang(en)) .set-sect-head > span:first-child { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .set-sect-head > span:last-child { flex: none; }
 .set-sect-head svg { width: 15px; height: 15px; transform: rotate(-90deg); transition: transform .2s ease; opacity: .8; }
 .set-section.open .set-sect-head svg { transform: rotate(0deg); }

@@ -5,6 +5,32 @@
   const failures = new Map();
   let fontPromise = null;
   let current = null, generation = 0, timer = null, retryTimer = null, api = null, storageListener = false, motion = true;
+  let labels = {}, languageRequest = 0;
+  const labelSources = new WeakMap(), titleSources = new WeakMap();
+  const text = source => Object.hasOwn(labels, source) ? labels[source] : source;
+  function setLabel(label, source) {
+    labelSources.set(label, source);
+    label.textContent = text(source);
+  }
+  function setTitle(button, source) {
+    titleSources.set(button, source);
+    if (source) button.title = text(source);
+    else button.removeAttribute('title');
+  }
+  async function setLanguage(id) {
+    const request = ++languageRequest;
+    let next;
+    if (id && id !== 'en') {
+      try {next = await api.runtime.sendMessage({type:'reviewButtonLanguage'});} catch {}
+    }
+    if (request !== languageRequest) return;
+    labels = next || {};
+    for (const {label, button} of entries) {
+      setLabel(label, labelSources.get(label));
+      if (titleSources.has(button)) setTitle(button, titleSources.get(button));
+    }
+    refresh();
+  }
   function loadButtonFont() {
     // Lichess buttons use the page's own Noto Sans, so only Chess.com needs a bundled font.
     if (fontPromise || /(^|\.)lichess\.org$/i.test(location.hostname) || typeof FontFace !== 'function' || !document.fonts) return;
@@ -42,11 +68,11 @@
     button.setAttribute('aria-busy',button.disabled ? 'true' : 'false');
     if (!button.disabled) button.classList.remove('is-opening');
     summary.removeAttribute('title');
-    if (!context?.key) {button.dataset.preview = 'idle'; setSummary(entry,'Open your full game review'); return;}
+    if (!context?.key) {button.dataset.preview = 'idle'; setSummary(entry,text('Open your full game review')); return;}
     const result = current?.key === context.key ? current.result : null;
     if (!result?.ok) {
       button.dataset.preview = current?.done ? 'unavailable' : 'pending';
-      setSummary(entry,current?.done ? 'Accuracy preview unavailable' : 'Estimating your game’s accuracy…');
+      setSummary(entry,text(current?.done ? 'Accuracy preview unavailable' : 'Estimating your game’s accuracy…'));
       return;
     }
     button.dataset.preview = 'ready';
@@ -55,13 +81,17 @@
     const side = own || (context.flip === true ? 'b' : context.flip === false ? 'w' : null);
     const prefix = result.estimated ? '~' : '';
     if (!side) {
-      setSummary(entry,['w','b'].map(color => (color === 'w' ? 'White ' : 'Black ') + (number(result.accuracy?.[color]) ? prefix + number(result.accuracy[color]) : '—')).join(' · '));
+      setSummary(entry,['w','b'].map(color => text(color === 'w' ? 'White' : 'Black') + ' ' + (number(result.accuracy?.[color]) ? prefix + number(result.accuracy[color]) : '—')).join(' · '));
     } else {
       const score = number(result.accuracy?.[side]);
-      const player = own ? 'You' : result.players?.[side] || (side === 'w' ? 'White' : 'Black');
-      setSummary(entry,player + (score ? ' played with ' : ' · No scored decisions'),score ? prefix + score : '',score ? ' accuracy' : '');
+      const player = own ? text('You') : result.players?.[side] || text(side === 'w' ? 'White' : 'Black');
+      if (score) {
+        const [before, after] = text('{0} played with {1} accuracy').split('{1}');
+        const withPlayer = part => part.replace('{0}', () => player);
+        setSummary(entry,withPlayer(before),prefix + score,withPlayer(after));
+      } else setSummary(entry,text('{0} · No scored decisions').replace('{0}', () => player));
     }
-    summary.title = result.estimated ? 'Estimated locally at depth 8. The full review may give a different score.' : 'From your saved full review.';
+    summary.title = text(result.estimated ? 'Estimated locally at depth 8. The full review may give a different score.' : 'From your saved full review.');
   }
   function refresh(force = false) {
     for (const entry of entries) if (!entry.button.isConnected) entries.delete(entry);
@@ -101,10 +131,11 @@
     loadButtonFont();
     const copy = document.createElement('span'); copy.className = 'chess-review-button-copy';
     const summary = document.createElement('span'); summary.className = 'chess-review-button-summary';
-    summary.setAttribute('aria-live','polite'); summary.setAttribute('aria-atomic','true'); summary.textContent = 'Estimating your game’s accuracy…';
+    summary.setAttribute('aria-live','polite'); summary.setAttribute('aria-atomic','true'); summary.textContent = text('Estimating your game’s accuracy…');
+    setLabel(label, label.textContent);
     label.replaceWith(copy); copy.append(label,summary);
     button.dataset.motion = motion ? 'on' : 'off';
-    entries.add({button,summary,getContext});
+    entries.add({button,label,summary,getContext});
     button.addEventListener('click',() => {summary.hidden = true; button.classList.add('is-opening'); button.setAttribute('aria-busy','true');});
     startPolling();
     if (!storageListener && api.storage?.onChanged) {
@@ -112,9 +143,13 @@
       api.storage.onChanged.addListener((changes,area) => {
         if (area !== 'local') return;
         if (changes.settings) setMotion(changes.settings.newValue);
+        if (changes.language) void setLanguage(changes.language.newValue);
         if (changes.library) refresh(true);
       });
       try {Promise.resolve(api.storage.local?.get('settings')).then(stored => {if (stored) setMotion(stored.settings);}).catch(() => {});} catch {}
+      try {Promise.resolve(api.storage.local?.get('language')).then(stored => {
+        if (stored?.language && !languageRequest) void setLanguage(stored.language);
+      }).catch(() => {});} catch {}
     }
   }
   // Refreshes are event-driven: the site adapters call refresh() whenever they re-check their
@@ -126,5 +161,5 @@
   addEventListener('pageshow',() => {if (entries.size) startPolling(); refresh();});
   addEventListener('popstate',() => refresh());
   document.addEventListener('visibilitychange',() => refresh());
-  globalThis.ChessReviewButtonPreview = {register,refresh};
+  globalThis.ChessReviewButtonPreview = {register,refresh,setLabel,setTitle};
 })();

@@ -339,6 +339,11 @@ setTimeout(handleShareFragment, 1200);
 // Whatever happens to the DOM, the toolbar icon and Ctrl+Shift+Y still run the exact same analysis —
 // the buttons are only a convenience layer over that.
 const FREE_REVIEW_LABEL = "Analyze with Chess Review";
+function setReviewLabel(label, source) {
+  const preview = globalThis.ChessReviewButtonPreview;
+  if (preview?.setLabel) preview.setLabel(label, source);
+  else label.textContent = source;
+}
 
 const CC = {
   // Game-over modal.
@@ -381,7 +386,7 @@ function warnMarkupChanged(key, what) {
 
 function resetFreeReviewButton(btn, label) {
   btn.disabled = false;
-  label.textContent = FREE_REVIEW_LABEL;
+  setReviewLabel(label, FREE_REVIEW_LABEL);
   globalThis.ChessReviewButtonPreview?.refresh();
 }
 
@@ -410,7 +415,7 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
   mark.append(logo);
   const label = document.createElement("span");
   label.className = "chess-analyzer-free-review-label";
-  label.textContent = FREE_REVIEW_LABEL;
+  setReviewLabel(label, FREE_REVIEW_LABEL);
   btn.append(mark, label);
   globalThis.ChessReviewButtonPreview?.register(btn,label,reviewPreviewContext,browserAPI);
 
@@ -418,20 +423,20 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
     event.stopPropagation();
     btn.disabled = true;
     // Stay busy until the bounded background operation settles.
-    label.textContent = "Opening review…";
+    setReviewLabel(label, "Opening review…");
     try {
       // After an extension reload the old content script loses its context — sendMessage throws
       // (Chrome) or rejects (Firefox), depending on when the context is invalidated.
       browserAPI.runtime.sendMessage({ type: "freeGameReview", gameKey: location.origin + location.pathname + location.search }).then((result) => {
         if (result?.ok) resetFreeReviewButton(btn, label);
-        else {btn.disabled = false; label.textContent = "Couldn't open review — retry";}
+        else {btn.disabled = false; setReviewLabel(label, "Couldn't open review — retry");}
       }).catch(() => {
         btn.disabled = false;
-        label.textContent = "Reload the page ↻";
+        setReviewLabel(label, "Reload the page ↻");
       }).finally(() => globalThis.ChessReviewButtonPreview?.refresh());
     } catch (e) {
       btn.disabled = false;
-      label.textContent = "Reload the page ↻";
+      setReviewLabel(label, "Reload the page ↻");
       // An existing content script is detached when the extension is reloaded. It cannot
       // reconnect itself; the tab must load once more to receive the new script.
       console.info("[Chess Analyzer] The extension was updated. Reload this tab to reconnect the review button.");

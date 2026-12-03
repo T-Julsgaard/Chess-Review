@@ -40,6 +40,7 @@ import { explainMove, explanationPv } from "./lib/move-explanation.js";
 import { assertReviewableVariant, variantByName } from "./lib/variant.js";
 import { createMovePreview } from "./lib/move-preview.js";
 import { createTranslator, loadLanguage, LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, isSupportedLanguage } from "./lib/i18n/index.js";
+import { createWorkspaceLocalization, uiSource } from "./lib/i18n/workspace.js";
 
 const reviewEffects = createReviewEffects(document);
 const explanationPreview = createMovePreview();
@@ -183,10 +184,9 @@ const QUALITY_DESC = {
   miss:      "Missed chance: the opponent erred and you failed to punish it — or you let a forced mate slip.",
   blunder:   "A loss of at least 20 percentage points in estimated winning chances, or a severe forced-mate error. Special cases such as a missed opportunity can receive another label.",
 };
-// Interface language (Settings → Language). Only the settings panel and the language
-// picker are translated so far; the rest of the workspace stays English. English is
-// used until the user confirms a choice, which is saved under its own storage key.
+// The language choice is stored separately from review settings.
 let i18n = createTranslator(DEFAULT_LANGUAGE);
+let workspaceLocalization;
 const settingsText = (text, context) => i18n.text(text, context);
 const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 // Explanations for the accuracy and elo numbers (shown as a tooltip like the categories).
@@ -2058,7 +2058,7 @@ async function openLearning() {
   // Learning snapshots the board's children for restoration. Transient review
   // reactions must not become part of that saved board.
   reviewEffects.clear();
-  learningWorkspace = new LearningWorkspace({document, storage:browserAPI.storage.local, makePiece, url:_url,
+  learningWorkspace = new LearningWorkspace({document, storage:browserAPI.storage.local, makePiece, url:_url, translate:text=>i18n.workspace(text),
     settings:()=>S.settings, flipped:S.flipped, book:()=>BOOK || {}, startDrag, onPuzzleWrong:playWrongSound, onPuzzleMove:playSanSound, onPuzzlePremove:playPremoveSound, onOpeningMove:playSanSound, onFreeMove:playSanSound, onPuzzleSuccess:playPuzzleSuccess,
     createAnalysisEngine:()=>createEngine({Hash:S.settings.engineHash, "Skill Level":S.settings.engineSkill}),
     navigationButton:sectionRail?.buttons.get("review"),
@@ -3934,8 +3934,18 @@ function capturedInfo(fen = activePos().fen) {
   for (const t in value) diff += ((cnt.w[t] || 0) - (cnt.b[t] || 0)) * value[t];
   return { capturedBy, diff };
 }
+function namedPlayer(side, name) {
+  const defaultName = side === "w" ? "White" : "Black";
+  return name !== defaultName
+    || S.headers?.[defaultName] || S.meta?.[defaultName.toLowerCase()]?.user;
+}
+function accuracyPlayerName(side) {
+  const {name} = S.players[side];
+  return el("span", {class: "acc-name", translate: namedPlayer(side, name) ? "no" : null}, name);
+}
 function playerStrip(side, material = capturedInfo(), context = null) {
   const p = context?.player || S.players[side];
+  const named = context || namedPlayer(side, p.name);
   const toMove = (context?.fen || activePos().fen).split(" ")[1] === side;
   const clock = context ? '' : clockFor(side);
   const { capturedBy, diff } = material;
@@ -3966,7 +3976,7 @@ function playerStrip(side, material = capturedInfo(), context = null) {
     "data-capture-key": caps.join(",") + "|" + advText },
     avatar,
     el("div", { class: "who" },
-      el("span", { class: "name" }, p.name, p.rating ? el("span", { class: "elo" }, ` (${p.rating})`) : null),
+      el("span", { class: "name", translate: named ? "no" : null }, p.name, p.rating ? el("span", { class: "elo" }, ` (${p.rating})`) : null),
       captured,
     ),
     clock ? el("span", { class: "clock tnum" }, clock) : null,
@@ -4079,7 +4089,7 @@ function renderControls() {
   const playing = !!S.autoTimer;
   refs.center.disabled = S.blank;
   const label = playing ? "Pause" : "Play";
-  if (refs.center.getAttribute("aria-label") !== label) {
+  if (uiSource(refs.center, "aria-label") !== label) {
     refs.center.setAttribute("aria-label", label);
     refs.center.replaceChildren(icon(playing ? "pause" : "play"));
   }
@@ -5064,6 +5074,7 @@ function tipEl() {
 }
 // Position the tooltip (preferably to the left of the anchor, otherwise to the right), within the screen.
 function positionTip(tip, target) {
+  workspaceLocalization?.translate(tip);
   tip.style.visibility = "hidden";
   tip.classList.add("show");
   const r = target.getBoundingClientRect();
@@ -5522,7 +5533,7 @@ function renderStats() {
     phaseReport2 && page === 0 ? el('span', {'aria-hidden': 'true'}) : null,
     ...sides.map(side => el('div', {class: 'acc-player'},
     page === 0 || phaseModern ? null : el('span', {class: 'acc-side ' + side, 'aria-label': side === 'w' ? 'White' : 'Black'}),
-    el('span', {class: 'acc-name'}, S.players[side].name)))]);
+    accuracyPlayerName(side)))]);
   const rows = {};
   let content;
   if (page === 0 && phaseReport2) {
@@ -5775,7 +5786,7 @@ function renderOriginalStats() {
     el("div", { class: "panel-body" },
       el("div", { class: "acc-row" },
         el("div", { class: "acc-cell" },
-          el("span", { class: "acc-name" }, S.players[S.meSide].name),
+          accuracyPlayerName(S.meSide),
           S.analyzing
             ? loaderNode("acc-val", "var(--accent)")
             : el("span", { class: "acc-val", style: { color: "var(--accent)" }, onmouseenter: (e) => showInfoTip(e.currentTarget, "Accuracy", ACCURACY_INFO), onmouseleave: hideQTip }, meAcc == null ? "—" : meAcc.toFixed(1)),
@@ -5783,7 +5794,7 @@ function renderOriginalStats() {
           el("span", { class: "est-rating", onmouseenter: (e) => showInfoTip(e.currentTarget, "Estimated Elo", ELO_INFO), onmouseleave: hideQTip }, S.analyzing ? accuracyPendingValue() : "≈ " + (estimateElo(meEloAcc, meRating, S.meSide) ?? "—") + " elo")),
         el("span", { class: "acc-vs" }, "VS"),
         el("div", { class: "acc-cell right" },
-          el("span", { class: "acc-name" }, S.players[opSide].name),
+          accuracyPlayerName(opSide),
           S.analyzing
             ? loaderNode("acc-val", "var(--accent)")
             : el("span", { class: "acc-val", style: { color: "var(--ink-2)" }, onmouseenter: (e) => showInfoTip(e.currentTarget, "Accuracy", ACCURACY_INFO), onmouseleave: hideQTip }, opAcc == null ? "—" : opAcc.toFixed(1)),
@@ -5822,7 +5833,7 @@ function renderPagedStats() {
     note ? el('p', {class: 'acc-note'}, note) : null);
   const players = pair('acc-players', sides.map(side => el('div', {class: 'acc-player'},
     page === 0 ? null : el('span', {class: 'acc-side ' + side, 'aria-label': side === 'w' ? 'White' : 'Black'}),
-    el('span', {class: 'acc-name'}, S.players[side].name))));
+    accuracyPlayerName(side))));
   const rows = {};
   let content;
   if (page === 0) {
@@ -7596,6 +7607,11 @@ function applyUiLanguage(id) {
   if (next === i18n.language) return false;
   const focusedLanguage = document.activeElement?.closest?.(".set-language-option");
   i18n = createTranslator(next);
+  if (i18n.hasWorkspace) workspaceLocalization ||= createWorkspaceLocalization(document.body);
+  if (workspaceLocalization) {
+    workspaceLocalization.setLanguage(i18n);
+    if (sectionRail) placeSectionRail();
+  }
   document.querySelector("[data-settings-toggle]")?.setAttribute("aria-label", settingsText("Settings"));
   hideQTip();
   if (UI.settings && !UI.settings.hidden) {
@@ -7611,7 +7627,8 @@ let uiLanguageRequest = 0;
 async function loadUiLanguage(id) {
   const request = ++uiLanguageRequest;
   const loaded = isSupportedLanguage(id) && await loadLanguage(id);
-  if (request === uiLanguageRequest) applyUiLanguage(loaded ? id : DEFAULT_LANGUAGE);
+  if (request !== uiLanguageRequest) return false;
+  applyUiLanguage(loaded ? id : DEFAULT_LANGUAGE);
   return loaded;
 }
 async function chooseUiLanguage(id) {
@@ -8891,7 +8908,7 @@ function renderLibrary() {
     if (focusedCard) {
       const card = [...UI.libList.querySelectorAll(".lib-card")].find(node => node.dataset.gameId === focusedCard.dataset.gameId);
       (card?.querySelector(active.classList.contains("lc-fav") ? ".lc-fav" : ".lc-open") || UI.libControls.querySelector("button"))?.focus({preventScroll:true});
-    } else if (focusedFilter) [...UI.libControls.querySelectorAll(".lib-dd")].find(node => node.querySelector(".lib-dd-lbl").textContent === focusedFilter.querySelector(".lib-dd-lbl").textContent)?.querySelector("button")?.focus({preventScroll:true});
+    } else if (focusedFilter) [...UI.libControls.querySelectorAll(".lib-dd")].find(node => uiSource(node.querySelector(".lib-dd-lbl").firstChild) === uiSource(focusedFilter.querySelector(".lib-dd-lbl").firstChild))?.querySelector("button")?.focus({preventScroll:true});
   };
   const recs = libRecords();
   if (UI.libCount) UI.libCount.textContent = String(S.library.length);
@@ -8913,7 +8930,7 @@ function renderLibrary() {
 
   if (!recs.length) {
     const message = S.library.length ? "No games match these filters." : "Analyzed games are saved here automatically. Analyze a game to start your library.";
-    if (UI.libList.firstChild?.textContent !== message) UI.libList.replaceChildren(el("div", { class: "lib-empty" },message));
+    if (uiSource(UI.libList.firstChild?.firstChild) !== message) UI.libList.replaceChildren(el("div", { class: "lib-empty" },message));
     restore();
     return;
   }

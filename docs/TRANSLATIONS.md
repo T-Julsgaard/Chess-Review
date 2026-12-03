@@ -1,7 +1,6 @@
 # Interface languages
 
-Chess Review is in **English** by default. Settings can also be shown in 15 other
-languages:
+Chess Review is in **English** by default. The other language choices are:
 
 | Language | id | Flag |
 | --- | --- | --- |
@@ -25,13 +24,15 @@ languages:
 ## What is translated
 
 - **Settings**: every category, tooltip, colour popover and readout, plus Settings → Language.
-- **Everything else** (popup, review panels, coach commentary, Learn/puzzles, player
-  profile, toasts outside Settings, the in-page review buttons) is English for now.
+- **Brazilian Portuguese, Spanish and Russian** also translate the toolbar popup,
+  review workspace, library and imports, Learn, Playstyle, and the extension's
+  buttons on Chess.com and Lichess. Untranslated source text, including parts
+  of the coach phrase banks and lesson content, falls back to English.
 
 Some text inside Settings stays English on purpose:
 
 - **Move grades** (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake,
-  Miss, Blunder). They appear across the untranslated review panels.
+  Miss, Blunder). These names match the review badges.
   `tests/i18n.test.mjs` fails if one is added to a catalog.
 - **Names**: coach characters, piece sets, font families, Lichess and the Stockfish builds.
 - **Numbers with units** (px, ms, MB, %).
@@ -67,7 +68,10 @@ Arabic text is shown in the normal left-to-right Settings layout; the panel is n
 | `lib/i18n/languages.js` | Supported languages: id, native name and flag (`flags/<code>.svg`). |
 | `lib/i18n/messages/en.js` | English source for strings with **stable identifiers** (`language.settings.title`, `language.name.<id>`, …). |
 | `lib/i18n/messages/<id>.js` | A catalog: `messages` (stable ids), `text` (settings text keyed by its English source) and `context`. |
-| `lib/i18n/index.js` | `loadLanguage(id)` and `createTranslator(id)` with `t`, `text`, `format` and `localize`. |
+| `lib/i18n/workspace-messages.js` | Workspace and popup copy, keyed by English source with one column for each workspace language. |
+| `lib/i18n/workspace.js` | Localizes workspace text and accessibility attributes in place, keeping the source for live language switches. |
+| `lib/i18n/site-labels.js` | Allowlist of translated labels sent to the in-page review buttons. |
+| `lib/i18n/index.js` | Loads catalogs and translates stable ids, settings copy and workspace copy. |
 | `tests/i18n.test.mjs` | Defaults, fallback, broken catalogs, settings switching, and a completeness check of every catalog. |
 
 New interface text should use a stable identifier in `messages`. The existing
@@ -79,6 +83,11 @@ When the same English has two meanings, add it under `context` and put
 `data-i18n-context="<name>"` on an ancestor element (badge symbols use it for
 "Check", the check mark, as opposed to the chess check). Elements with
 `translate="no"` are never translated.
+
+Workspace rows use `|` to separate columns. Keep placeholders in all columns.
+Captured values in workspace templates are inserted verbatim, so names, moves
+and ratings stay intact. Mark DOM containing standalone user text with
+`translate="no"`.
 
 ## Adding a language or a string
 
