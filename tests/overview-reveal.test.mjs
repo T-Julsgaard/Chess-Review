@@ -58,6 +58,15 @@ test('reveal plays once per game/results key, while new results and a different 
   f.reveal.stop();
 });
 
+test('a review reveals once even when its values are refined later', t => {
+  const f = fixture(t);
+  f.reveal.mount(f.panel, {...f, once: 'run:1'}); f.frames.tick(0); f.frames.tick(OVERVIEW_REVEAL_DURATION);
+  f.reveal.mount(f.panel, {...f, key: 'review:1b', once: 'run:1'}); assert.equal(f.frames.size, 0);
+  assert.equal(f.panel.dataset.revealing, undefined);
+  f.reveal.mount(f.panel, {...f, key: 'review:2', once: 'run:2'}); assert.equal(f.frames.size, 1);
+  f.reveal.stop();
+});
+
 test('stopping or removing the panel restores exact values and cancels pending work', t => {
   const f = fixture(t), before = f.panel.innerHTML;
   f.reveal.mount(f.panel, f); assert.equal(f.reveal.matches(f.panel, f.game, f.key), true);
@@ -113,6 +122,10 @@ test('rerenders preserve a running overview and page changes do not replay it or
   assert.equal(panel.querySelector('.acc-navigation [aria-selected="true"]').textContent, 'Accuracy');
   a.call('renderStats'); assert.equal(a.dom.window.document.querySelector('.accuracy-reveal'), panel);
   frames.tick(0); frames.tick(1200);
+  // Background searches refine statistics after the review; totals must not count up again.
+  a.state.gameStats = {...a.state.gameStats, refined: true}; a.state.acc = {w: 94.6, b: 82};
+  a.call('renderStats'); assert.equal(a.dom.window.document.querySelector('[data-revealing]'), null);
+  a.state.acc = {w: 94.5, b: 82};
   a.call('setAccuracyPage', 1); a.call('setAccuracyPage', 0);
   assert.equal(a.dom.window.document.querySelector('[data-revealing]'), null);
   assert.equal(JSON.stringify({acc: a.state.acc, evals: a.state.evals, bests: a.state.bests, idx: a.state.idx}), before);

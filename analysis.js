@@ -5551,6 +5551,9 @@ function renderStats() {
   const phaseModern = MODERN_ACCURACY_DESIGNS.includes(design);
   const phaseReport = design === 'phases' || phaseReport2 || phaseModern;
   const reveal = design === 'reveal' || phaseReport;
+  // Background multi-line searches refine statistics after a review finishes;
+  // those updates must not count the totals up again (revealOnce).
+  const revealOnce = JSON.stringify([design, S.batchGen, S.meSide]);
   const revealKey = JSON.stringify([design, S.batchGen, S.meSide, S.acc, S.calibrated?.w.rating, S.calibrated?.b.rating, S.gameStats]);
   const animate = S.settings.uiAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (reveal && !S.analyzing && !S.accuracyPage && animate
@@ -5642,7 +5645,7 @@ function renderStats() {
   // Saved reviews open with their full results. Live reviews have already shown
   // their phases, so finishing must not count those scores up from zero again.
   if (reveal && page === 0 && !busy && !S.blank && !S.restoredAnalysis && Object.values(S.acc).some(Number.isFinite)) {
-    overviewReveal.mount(UI.stats.firstChild, {game: S.positions, key: revealKey, enabled: animate, includePhases: !S.progressiveAccuracy});
+    overviewReveal.mount(UI.stats.firstChild, {game: S.positions, key: revealKey, once: revealOnce, enabled: animate, includePhases: !S.progressiveAccuracy});
   }
 }
 
