@@ -194,12 +194,12 @@ function trapFocus(event) {
 }
 
 /* ---------- the extension's Story deck, with the web's last chapter ---------- */
-/** The developer's note for visitors: most have not installed Chess Review yet, so it says what drew this profile. */
+/** The developer's note for visitors: most have not installed Chess Review yet, so it says what they would get. */
 const WEB_DEV_NOTE = [
   "Hi, I'm the dev.",
-  "I made Chess Review, the free extension\nthat drew this profile on the board.",
-  "It's open source, and it grows\nby word of mouth.",
-  "Build your own from any Chess.com or\nLichess account, then pass it on."
+  "This profile was made with Chess Review,\na free browser extension.",
+  "Install it to discover your playstyle,\nplus free game reviews and puzzles.",
+  "Pick your browser below to try it."
 ];
 class WebStoryWorkspace extends StoryWorkspace {
   /**
