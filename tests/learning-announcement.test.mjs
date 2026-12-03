@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {claimLearningAnnouncement, mountLearningAnnouncement, INTRO_STEPS,
-  INTRO_TOUR_SEEN as seen, INTRO_EXPLANATIONS_PENDING as pending} from '../lib/learning-announcement.js';
+import {claimLearningAnnouncement, claimDeferredExplanations, mountLearningAnnouncement, INTRO_STEPS,
+  INTRO_TOUR_SEEN as seen, INTRO_EXPLANATIONS_PENDING as pending, INTRO_NEW_INSTALL as newInstall} from '../lib/learning-announcement.js';
 const legacy = ['learningAnnouncement:puzzles:seen', 'learningAnnouncement:puzzles:disabled'];
 import {app, loadGame, settle} from './helpers/app.mjs';
 
-function persistence() {
-  const data = {}, backup = new Map();
+// A new installation unless `installed` is false (the background page sets the marker on install).
+function persistence({installed = true} = {}) {
+  const data = installed ? {[newInstall]: true} : {}, backup = new Map();
   let pending = Promise.resolve();
   const storage = {
     async get(keys) { return Object.fromEntries(keys.map(key => [key, data[key]])); },
@@ -44,14 +45,31 @@ test('the independent local backup suppresses a lost extension marker', async ()
   assert.equal(await claimLearningAnnouncement(p), false);
 });
 
-test('users updating past the earlier puzzles note (seen or opted out) still get the intro once', async () => {
-  for (const key of legacy) for (const backend of ['extension', 'backup']) {
-    const p = persistence();
-    if (backend === 'extension') p.data[key] = true; else p.backup.set(key, 'true');
-    assert.equal(await claimLearningAnnouncement(p), true, `${key} in ${backend}`);
-    assert.equal(p.data[seen], true);
-    assert.equal(await claimLearningAnnouncement(p), false);
+test('updating users, without the new-install marker, never claim the intro', async () => {
+  for (const marker of [undefined, ...legacy]) {
+    const p = persistence({installed: false});
+    if (marker) p.data[marker] = true;
+    assert.equal(await claimLearningAnnouncement(p), false, marker || 'no marker');
+    assert.equal(p.data[seen], undefined); assert.equal(p.backup.get(seen), undefined);
   }
+  const p = persistence({installed: false}); p.data[newInstall] = 'true';
+  assert.equal(await claimLearningAnnouncement(p), false, 'Only a saved true counts');
+});
+
+test('an engine card left waiting from an earlier tour is dropped for updating users', async () => {
+  const updating = persistence({installed: false}); updating.data[pending] = true;
+  assert.equal(await claimDeferredExplanations(updating), 'done');
+  assert.equal(updating.data[pending], true, 'Nothing is written');
+  const fresh = persistence(); fresh.data[pending] = true;
+  assert.equal(await claimDeferredExplanations(fresh), 'show');
+  assert.equal(fresh.data[pending], false);
+});
+
+test('a page mounted for an updating user shows nothing and stores nothing', async t => {
+  const p = setup(t, {shared: persistence({installed: false})}), controller = p.mount();
+  await controller.ready; await settle();
+  assert.equal(p.card(), null); assert.equal(p.data[seen], undefined);
+  assert.deepEqual(p.settingsChanges, []);
 });
 
 for (const failure of ['read', 'write', 'readback', 'missing-write', 'local-read', 'lock', 'missing-lock']) {

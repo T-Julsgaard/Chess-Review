@@ -57,12 +57,15 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
     assert.ok(Math.hypot(g.end.x - g.expectedEnd.x, g.end.y - g.expectedEnd.y) < 1.5, 'The arrow reaches the button: ' + label);
     assert.ok(Math.min(Math.abs(g.start.y - (g.top - 5)), Math.abs(g.start.y - (g.bottom + 5))) < 1.5, 'The arrow leaves the card edge: ' + label);
   };
-  const fresh = async ({legacy} = {}) => {
-    // Reset only this disposable audit profile to exercise another first open.
-    await run(`chrome.storage.local.remove(${KEYS}).then(()=>{${KEYS}.forEach(k=>localStorage.removeItem(k));${legacy ? `return chrome.storage.local.set({'${legacy}':true});` : ''}})`);
+  // Reset only this disposable audit profile to exercise another first open: a new
+  // installation (the install marker), or an updating user who saw the old note.
+  const fresh = async ({updating = false} = {}) => {
+    const marker = updating ? "{'learningAnnouncement:puzzles:seen':true,'introTour:newInstall':false}" : "{'introTour:newInstall':true}";
+    await run(`chrome.storage.local.remove(${KEYS}).then(()=>{${KEYS}.forEach(k=>localStorage.removeItem(k));return chrome.storage.local.set(${marker});})`);
     await call('Page.reload', {}, review.sessionId);
     await waitFor(review, "!!document.querySelector('.section-btn[data-section=playstyle]')", 'Reloaded review');
-    await waitFor(review, "!!document.querySelector('.learning-announcement')", 'Fresh intro'); await sleep(500);
+    if (updating) await sleep(1200);
+    else { await waitFor(review, "!!document.querySelector('.learning-announcement')", 'Fresh intro'); await sleep(500); }
   };
   const reloadShowsNothing = async message => {
     await call('Page.reload', {}, review.sessionId); await sleep(1200);
@@ -156,10 +159,9 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   assert.equal(await run(absent), true, 'Opening the profile ends the tour');
   await reloadShowsNothing('Using a button must not show the tour again');
 
-  await fresh({legacy: 'learningAnnouncement:puzzles:seen'});
-  assert.equal(await run('!!document.querySelector(".learning-announcement")'), true, 'Users who saw the old note get the tour too');
-  await run("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))");
-  await reloadShowsNothing('The tour shows only once for users who saw the old note');
+  await fresh({updating: true});
+  assert.equal(await run(absent), true, 'Updating users never get the tour');
+  await reloadShowsNothing('Updating users never get the tour, even after a reload');
 
   await call('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]}, review.sessionId);
   await fresh();
@@ -175,5 +177,5 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   assert.equal(await run("document.querySelector('.ip-explanations-toggle').getAttribute('aria-checked')"), 'true');
   assert.equal(await run(`document.querySelector('.learning-announcement-dismiss').click();${absent}`), true, 'Reduced motion dismisses immediately');
   await reloadShowsNothing('Reduced-motion tour must not show again');
-  console.log('Intro tour: all three steps, coach exit, saved explanations, morph, arrows, viewports, dismissal, legacy users and reduced motion passed. Screenshots: ' + out);
+  console.log('Intro tour: all three steps, coach exit, saved explanations, morph, arrows, viewports, dismissal, no tour for updating users and reduced motion passed. Screenshots: ' + out);
 }

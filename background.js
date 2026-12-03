@@ -10,6 +10,7 @@
 import { analyzeActiveTab, openAnalysisTab, reloadActiveAndAnalyze, loadGameFromTab, isSupportedChessUrl } from "./analyze-flow.js";
 import { browserAPI } from "./browser-compat.js";
 import { resetSettingsForRelease } from "./release-settings.js";
+import { INTRO_NEW_INSTALL } from "./lib/learning-announcement.js";
 import {createImportRequest, checkImport} from "./lib/import-request.js";
 import {createButtonPreviewService} from './lib/button-preview-service.js';
 import {createPreviewRunner} from './lib/preview-runner.js';
@@ -87,13 +88,19 @@ function reviewForTab(tabId, gameKey) {
 // queued practice scores; learning progress and statistics are untouched.
 const RETIRED_LEADERBOARD_KEYS = ["leaderboard:v1", "leaderboard:practice:v1", "leaderboardPreferences:v1", "leaderboardCountry:v1"];
 
+// Keep this the only onInstalled listener (tests/release-settings.test.mjs keeps the last one).
 browserAPI.runtime.onInstalled.addListener(details => {
   if (details?.reason === "update") Promise.resolve(browserAPI.storage.local.remove?.(RETIRED_LEADERBOARD_KEYS)).catch(err => {
     console.warn("[Chess Review] retired leaderboard data could not be removed:", err);
   });
-  return resetSettingsForRelease(details).catch(err => {
+  // Only a new installation gets the intro tour; updates leave it off.
+  const newInstall = details?.reason === "install"
+    ? Promise.resolve(browserAPI.storage.local.set({ [INTRO_NEW_INSTALL]: true })).catch(err => {
+      console.warn("[Chess Review] new-install marker could not be saved:", err);
+    }) : null;
+  return Promise.all([newInstall, resetSettingsForRelease(details).catch(err => {
     console.error("[Chess Review] release settings reset failed:", err);
-  });
+  })]);
 });
 
 // Shared game (from a share link caught by content.js) → open the analysis.

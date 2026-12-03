@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { UI_SETUPS, MODERN_LAYOUT } from '../lib/ui-setups.js';
-import { INTRO_TOUR_SEEN as seen, INTRO_EXPLANATIONS_PENDING as pending } from '../lib/learning-announcement.js';
+import { INTRO_TOUR_SEEN as seen, INTRO_EXPLANATIONS_PENDING as pending, INTRO_NEW_INSTALL as newInstall } from '../lib/learning-announcement.js';
 const legacy = ['learningAnnouncement:puzzles:seen', 'learningAnnouncement:puzzles:disabled'];
 
 let installed;
@@ -154,7 +154,7 @@ for (const version of ['0.4.0', '0.4.1', '1.0.0']) {
     const { store } = setup(version);
     for (const key of Object.keys(store)) delete store[key];
     await installed({ reason: 'install' });
-    assertModern(store.settings); assert.equal(store[seen], undefined);
+    assertModern(store.settings); assert.equal(store[seen], undefined); assert.equal(store[newInstall], true);
     const first = await workspace(t);
     // A new installation starts in English with no language prompt; the intro tour shows straight away.
     await settle(); await first.run('learningAnnouncement?.ready');
@@ -172,15 +172,26 @@ for (const version of ['0.4.0', '0.4.1', '1.0.0']) {
   });
 }
 
-test('an existing 0.3.0 user sees the intro tour after migration without losing Modern on dismissal', async t => {
+test('an updating user gets the migration but never the intro tour', async t => {
   const { store } = setup();
+  await installed({ reason: 'update', previousVersion: '0.6.0' });
+  assert.equal(store[newInstall], undefined);
   const first = await workspace(t);
   assertModern(first.state.settings);
-  assert.ok(first.dom.window.document.querySelector('.learning-announcement'));
-  first.dom.window.document.querySelector('.learning-announcement-dismiss').click();
-  const reopened = await workspace(t);
-  assertModern(reopened.state.settings); assert.equal(store[seen], true);
-  assert.equal(reopened.dom.window.document.querySelector('.learning-announcement'), null);
+  assert.equal(first.dom.window.document.querySelector('.learning-announcement'), null);
+  assert.equal(store[seen], undefined);
+});
+
+test('a 0.6.0 user whose engine card was still waiting never gets it after updating', async t => {
+  const { store } = setup();
+  Object.assign(store, { [seen]: true, [pending]: true, settingsResetFor040: true, tabStylesResetFor050: true });
+  await installed({ reason: 'update', previousVersion: '0.6.0' });
+  const a = await workspace(t), doc = a.dom.window.document;
+  await a.call('applyGame', {pgn: '1. e4 e5 2. Nf3 Nc6', meta: {}, analysis: null});
+  await new Promise(resolve => a.dom.window.setTimeout(resolve, 300)); await settle();
+  assert.equal(doc.querySelector('.learning-announcement'), null);
+  assert.notEqual(a.state.settings.coachEngineReplies, true);
+  assert.notEqual(store.settings.coachEngineReplies, true, 'The coach is left as it was');
 });
 
 test('migration respects an existing intro tour marker', async t => {
@@ -190,10 +201,11 @@ test('migration respects an existing intro tour marker', async t => {
   assert.equal(a.dom.window.document.querySelector('.learning-announcement'), null);
 });
 
-for (const updating of [false, true]) test(`${updating ? 'updating' : 'new'} users finish the three-step intro with explanations saved on`, async t => {
+for (const language of ['en', 'zh-Hans']) test(`new users (${language}) finish the three-step intro with explanations saved on`, async t => {
   const {store} = setup();
-  if (updating) store[legacy[0]] = true;
-  else for (const key of Object.keys(store)) delete store[key];
+  for (const key of Object.keys(store)) delete store[key];
+  await installed({ reason: 'install' });
+  if (language !== 'en') store.language = language;
   const a = await workspace(t), doc = a.dom.window.document;
   const next = () => doc.querySelector('.learning-announcement-dismiss').click();
   assert.equal(a.state.settings.coachEngineReplies, false);
@@ -208,7 +220,7 @@ for (const updating of [false, true]) test(`${updating ? 'updating' : 'new'} use
   await a.call('applyGame', {pgn: '1. e4 e5 2. Nf3 Nc6', meta: {}, analysis: null});
   const wait = ms => new Promise(resolve => a.dom.window.setTimeout(resolve, ms));
   await wait(150);
-  assert.equal(doc.querySelector('.learning-announcement h2').textContent, updating ? '引擎解读' : 'Engine explanations');
+  assert.equal(doc.querySelector('.learning-announcement h2').textContent, language === 'en' ? 'Engine explanations' : '引擎解读');
   assert.equal(store.settings.coachEngineReplies, false, 'The switch stays off while the user finds it');
   // The card pauses, the switch slides on, then the coach falls before Got it is ready.
   for (let i = 0; i < 60 && doc.querySelector('.learning-announcement-dismiss').hasAttribute('aria-disabled'); i++) await wait(100);
@@ -225,15 +237,12 @@ for (const updating of [false, true]) test(`${updating ? 'updating' : 'new'} use
 });
 
 for (const marker of legacy) {
-  test(`an updating user with the old ${marker} marker still sees the intro tour once`, async t => {
+  test(`an updating user with the old ${marker} marker does not see the intro tour`, async t => {
     const { store } = setup(); store[marker] = true;
     const a = await workspace(t);
     assertModern(a.state.settings);
-    assert.ok(a.dom.window.document.querySelector('.learning-announcement'));
-    assert.equal(store[seen], true);
-    a.dom.window.document.querySelector('.learning-announcement-dismiss').click();
-    const reopened = await workspace(t);
-    assert.equal(reopened.dom.window.document.querySelector('.learning-announcement'), null);
+    assert.equal(a.dom.window.document.querySelector('.learning-announcement'), null);
+    assert.equal(store[seen], undefined);
   });
 }
 

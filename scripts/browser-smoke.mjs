@@ -280,8 +280,9 @@ try {
     frame.remove();
   }
   // Simulate upgrading a 0.3.0 user to 0.4.0 against real browser storage and render the
-  // resulting defaults. Existing engine tests above also populate saved games.
-  await browserAPI.storage.local.remove(['settingsResetFor040','introTour:seen','introTour:explanationsPending','learningAnnouncement:puzzles:seen','learningAnnouncement:puzzles:disabled']);
+  // resulting defaults. Existing engine tests above also populate saved games. Without the
+  // new-install marker this is an updating user, who never gets the intro tour.
+  await browserAPI.storage.local.remove(['settingsResetFor040','introTour:seen','introTour:explanationsPending','introTour:newInstall','learningAnnouncement:puzzles:seen','learningAnnouncement:puzzles:disabled']);
   localStorage.removeItem('introTour:seen');localStorage.removeItem('learningAnnouncement:puzzles:seen');localStorage.removeItem('learningAnnouncement:puzzles:disabled');
   const resetJob={pgn:'1. e4 e5 *',meta:{gameId:'reset-smoke'},source:'pgn'};
   const library=(await browserAPI.storage.local.get('library')).library;
@@ -312,8 +313,8 @@ try {
     previousWorkspace=resetFrame.contentDocument;return result;
   };
   const defaults=await preferences();
-  assertModern(defaults);await waitNote(resetFrame);
-  resetFrame.contentDocument.querySelector('.learning-announcement-dismiss').click();
+  assertModern(defaults);await wait(1000);
+  if(resetFrame.contentDocument.querySelector('.learning-announcement'))throw Error('An updating user got the intro tour');
   for(const [key,value] of Object.entries({boardTheme:'maple',pieceStyle:'image',coach:'old_soviet',sound:false,soundVolume:0,moveAnim:false,animSpeed:3,enginePath:'nnue'})) {
     if(defaults.settings[key]!==value)throw Error('Reset default incorrect: '+key);
   }
@@ -325,7 +326,7 @@ try {
   resetFrame.src='analysis.html#reset-smoke';
   const reopened=await preferences();
   assertModern(reopened);await wait(300);
-  if(resetFrame.contentDocument.querySelector('.learning-announcement'))throw Error('Upgrade note repeated');
+  if(resetFrame.contentDocument.querySelector('.learning-announcement'))throw Error('An updating user got the intro tour after reopening');
   if(reopened.settings.boardTheme!=='coral'||reopened.settings.soundVolume!==23)throw Error('Release reset repeated after customization');
   if(!(await browserAPI.storage.local.get('library')).library.find(game=>game.id===library[0].id)?.fav)throw Error('Favorite flag lost after reopening');
   // Exercise recovery when the install/update handler never completed: actual
