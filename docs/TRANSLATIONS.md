@@ -24,10 +24,11 @@ Chess Review is in **English** by default. The other language choices are:
 ## What is translated
 
 - **Settings**: every category, tooltip, colour popover and readout, plus Settings → Language.
-- **Brazilian Portuguese, Spanish and Russian** also translate the toolbar popup,
-  review workspace, library and imports, Learn, Playstyle, and the extension's
-  buttons on Chess.com and Lichess. Untranslated source text, including parts
-  of the coach phrase banks and lesson content, falls back to English.
+- **Brazilian Portuguese, Spanish, Russian, Turkish, Indonesian, French and
+  Italian** also translate the toolbar popup, review workspace, library and
+  imports, Learn, Playstyle, and the extension's buttons on Chess.com and
+  Lichess. Untranslated source text, including parts of the coach phrase banks
+  and lesson content, falls back to English.
 
 Some text inside Settings stays English on purpose:
 
@@ -54,12 +55,14 @@ Arabic text is shown in the normal left-to-right Settings layout; the panel is n
 ## Why a translation can never break English
 
 - English is built in (`lib/i18n/messages/en.js`) and never loads a catalog.
-- Every other catalog is a separate file, imported only when someone chooses that
+- Each settings catalog is a separate file, imported when someone chooses that
   language (`loadLanguage`). A catalog that is missing, has a syntax error or has the
   wrong shape makes `loadLanguage` resolve `false`: the interface stays English, the
   choice is not saved, and startup carries on.
 - Entries that are not non-empty strings are dropped, and any error while translating
   shows the English text. Anything missing from a catalog shows in English.
+- The background worker reads the toolbar and site labels from the bundled workspace
+  table, so it can resolve them without loading a settings catalog.
 
 ## Files
 

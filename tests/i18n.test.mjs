@@ -149,10 +149,15 @@ test('move grade names are never translated', async () => {
 });
 
 test('all workspace languages cover the same UI and site labels with intact placeholders', async () => {
-  for (const id of ['pt-BR', 'es', 'ru']) {
+  for (const id of ['en', 'da', 'unknown']) assert.deepEqual(workspaceMessages(id), {}, id);
+  const keys = Object.keys(workspaceMessages('tr'));
+  const originalKeys = Object.keys(workspaceMessages('pt-BR'));
+  for (const id of ['pt-BR', 'es', 'ru', 'tr', 'id', 'fr', 'it']) {
     assert.equal(await loadLanguage(id), true);
     const translator = createTranslator(id), messages = workspaceMessages(id);
     assert.equal(translator.hasWorkspace, true);
+    assert.deepEqual(Object.keys(messages), ['pt-BR', 'es', 'ru'].includes(id) ? originalKeys : keys, id);
+    for (const source of originalKeys) assert.ok(messages[source], `${id}: ${source}`);
     for (const [source, value] of Object.entries(messages)) {
       assert.ok(value?.trim(), `${id}: ${source}`);
       assert.equal(placeholders(source), placeholders(value), `${id}: ${source}`);
@@ -166,7 +171,15 @@ test('all workspace languages cover the same UI and site labels with intact plac
 });
 
 test('the workspace updates existing and newly rendered controls and restores their English source', async t => {
-  await Promise.all(['pt-BR', 'es', 'ru'].map(id => loadLanguage(id)));
+  const switches = [
+    ['es', 'Revisión', 'Enlace copiado'],
+    ['ru', 'Разбор', 'Ссылка скопирована'],
+    ['tr', 'İnceleme', 'Bağlantı kopyalandı'],
+    ['id', 'Ulasan', 'Tautan disalin'],
+    ['fr', 'Analyse', 'Lien copié'],
+    ['it', 'Analisi', 'Link copiato'],
+  ];
+  await Promise.all(['pt-BR', ...switches.map(([id]) => id)].map(id => loadLanguage(id)));
   const a = startup(t, {savedLanguage: 'pt-BR'}), doc = a.dom.window.document;
   a.store['job:test-game'].pgn = '[White "Review"]\n[Black "Playstyle"]\n\n1. e4 e5 2. Nf3 *';
   await a.start(); await settle();
@@ -180,20 +193,19 @@ test('the workspace updates existing and newly rendered controls and restores th
   a.call('go', 2);
   const positions = a.state.positions;
 
-  a.call('applyUiLanguage', 'es');
-  a.call('toast', 'Share link copied');
-  await settle();
-  assert.equal(doc.querySelector('.toast').textContent, 'Enlace copiado');
-  assert.equal(railLabel.textContent, 'Revisión');
-
-  a.call('applyUiLanguage', 'ru');
-  assert.equal(doc.querySelector('.toast').textContent, 'Ссылка скопирована');
-  assert.equal(railLabel.textContent, 'Разбор');
-  for (const selector of ['.player-strip .name', '.acc-name']) {
-    assert.deepEqual([...doc.querySelectorAll(selector)].map(node => node.textContent).sort(), ['Playstyle', 'Review']);
+  for (const [id, review, copied] of switches) {
+    a.call('applyUiLanguage', id);
+    a.call('toast', 'Share link copied');
+    await settle();
+    assert.equal(doc.documentElement.lang, id);
+    assert.equal(doc.querySelector('.toast').textContent, copied);
+    assert.equal(railLabel.textContent, review);
+    for (const selector of ['.player-strip .name', '.acc-name']) {
+      assert.deepEqual([...doc.querySelectorAll(selector)].map(node => node.textContent).sort(), ['Playstyle', 'Review']);
+    }
+    assert.equal(a.state.positions, positions);
+    assert.equal(a.state.idx, 2);
   }
-  assert.equal(a.state.positions, positions);
-  assert.equal(a.state.idx, 2);
 
   a.call('applyUiLanguage', 'en');
   assert.equal(doc.documentElement.lang, 'en');

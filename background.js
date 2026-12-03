@@ -18,15 +18,14 @@ import {createProfileEngineHost} from './lib/profile/engine-sample.js';
 import {createProfileStore} from './lib/profile/store.js';
 import {loadProfilePgn} from './lib/profile/pgn-source.js';
 import {decodeProfile} from './lib/profile/share.js';
-import {createTranslator, loadLanguage, LANGUAGE_STORAGE_KEY} from './lib/i18n/index.js';
+import {LANGUAGE_STORAGE_KEY} from './lib/i18n/languages.js';
 import {SITE_LABELS} from './lib/i18n/site-labels.js';
+// Extension service workers support static imports only.
+import {workspaceMessages} from './lib/i18n/workspace-messages.js';
 
 const toolbarTitle = "Chess Review — click to analyze this game";
-let titleRequest = 0;
 async function localizeToolbar(id) {
-  const request = ++titleRequest;
-  await loadLanguage(id);
-  if (request === titleRequest) await browserAPI.action?.setTitle?.({title: createTranslator(id).workspace(toolbarTitle)});
+  await browserAPI.action?.setTitle?.({title: workspaceMessages(id)[toolbarTitle] ?? toolbarTitle});
 }
 browserAPI.storage?.onChanged?.addListener((changes, area) => {
   if (area === 'local' && changes[LANGUAGE_STORAGE_KEY]) {
@@ -102,11 +101,10 @@ browserAPI.runtime.onInstalled.addListener(details => {
 browserAPI.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg?.type === 'reviewButtonLanguage') {
     if (sender.frameId !== 0 || !sender.tab || !siteForUrl(sender.url || sender.tab.url)) return;
-    browserAPI.storage.local.get(LANGUAGE_STORAGE_KEY).then(async stored => {
-      const id = stored[LANGUAGE_STORAGE_KEY];
-      await loadLanguage(id);
-      const translator = createTranslator(id);
-      return translator.hasWorkspace ? Object.fromEntries(SITE_LABELS.map(label => [label, translator.workspace(label)])) : {};
+    browserAPI.storage.local.get(LANGUAGE_STORAGE_KEY).then(stored => {
+      const translations = workspaceMessages(stored[LANGUAGE_STORAGE_KEY]);
+      return Object.fromEntries(SITE_LABELS.filter(label => Object.hasOwn(translations, label))
+        .map(label => [label, translations[label]]));
     }).then(sendResponse, () => sendResponse({}));
     return true;
   }

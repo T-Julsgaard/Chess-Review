@@ -104,7 +104,8 @@ try {
     await wait(t,"/\\d+\\.\\d% accuracy/.test(document.querySelector('.chess-review-button-summary').textContent)",name+' engine preview');
     const elapsedMs=Date.now()-started;
     const text=await evaluate(t,"document.querySelector('.chess-review-button-summary').textContent");
-    assert.match(text,isLi?/Bob played with ~/ : /Alice played with ~/);
+    // The test may have inferred the viewer's account after opening another fixture.
+    assert.match(text,isLi?/(?:Bob|You) played with ~/ : /(?:Alice|You) played with ~/);
     await sleep(350); // Let the one-shot accuracy reveal settle before measuring.
     const widths=name==='completed-emphasis'?[220,288,585]:[220,288,360];
     for(const width of widths) {
@@ -139,6 +140,25 @@ try {
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')).transitionDuration"),'0s');
     await call('Emulation.setEmulatedMedia',{features:[]},t.sessionId);
     await call('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]},t.sessionId);
+    if (name === 'profile' || name === 'lichess') {
+      // Exercise the real service worker. It cannot dynamically import a locale.
+      const languages = [
+        ['pt-BR', 'Analisar no Chess Review'],
+        ['tr', 'Chess Review ile analiz et'],
+        ['id', 'Analisis dengan Chess Review'],
+        ['fr', 'Analyser avec Chess Review'],
+        ['it', 'Analizza con Chess Review'],
+        ['en', 'Analyze with Chess Review'],
+      ];
+      const label = "document.querySelector('.chess-review-button-copy > :first-child').textContent";
+      const score = "document.querySelector('.chess-review-button-accuracy').textContent";
+      const accuracy = await evaluate(t, score);
+      for (const [language, expected] of languages) {
+        await evaluate(audit, `api.storage.local.set(${JSON.stringify({language})})`);
+        await wait(t, `${label} === ${JSON.stringify(expected)}`, `${name} button language ${language}`);
+        assert.equal(await evaluate(t, score), accuracy);
+      }
+    }
     results.push({browser:'chrome',fixture:name,elapsedMs,text,widths});
     if(name==='profile')clickTab=t;else await call('Target.closeTarget',{targetId:t.targetId});
   }
@@ -160,7 +180,7 @@ try {
   await call('Target.closeTarget',{targetId:opened.targetId});
   // Legacy saved counts must be ignored: only the completed accuracy is displayed.
   await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:1,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:0}}}}]})`);
-  await wait(clickTab,"document.querySelector('.chess-review-button-summary').textContent==='Alice played with 98.1% accuracy'",'Saved review refresh');
+  await wait(clickTab,"/^(Alice|You) played with 98\\.1% accuracy$/.test(document.querySelector('.chess-review-button-summary').textContent)",'Saved review refresh');
   for(const width of [220,360]) {
     await evaluate(clickTab,`document.querySelector('.fixture').style.setProperty('--width','${width}px');dispatchEvent(new Event('resize'))`);await sleep(60);
     assert.ok(await evaluate(clickTab,"(()=>{const b=document.querySelector('.chess-analyzer-free-review'),s=b.querySelector('.chess-review-button-summary'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return sr.bottom<=r.bottom&&b.scrollWidth<=b.clientWidth+1;})()"));
