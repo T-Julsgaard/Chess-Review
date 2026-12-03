@@ -145,6 +145,8 @@ test('special replies over two rendered lines give way to a shorter line and ref
   const a=review(t),win=a.dom.window,doc=win.document;
   const long='A long special reply that runs past two lines. It keeps going.';
   a.replace('loadCoach',async()=>({move_quality:{mistake:[long,'A short reply.']}}));
+  // The coach picks a variant at random; this test needs the long one preferred.
+  a.replace('coachPick',arr=>arr?.[0]??null);
   await a.call('setCoach','old_soviet');
   const observers=[];
   win.ResizeObserver=class {
