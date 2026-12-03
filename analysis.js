@@ -1713,8 +1713,8 @@ function buildUI() {
   const libRail = el("aside", { class: "library-rail", id: "libraryRail" },
     el("button", { type:"button", class: "lib-tab", tabindex:"-1", "aria-label":"Saved games", "aria-controls":"savedLibraryPanel", "aria-expanded":"false", onclick:()=>setLibraryOpen(!S.libraryOpen) }, icon("library"), el("span", { class: "lib-tab-txt" }, "Library")),
     el("div", { class: "lib-panel", id:"savedLibraryPanel" },
-      el("div", { class: "lib-head" }, el("h3", {}, "Your games"), libCount),
-      libraryImport.element, libControls, libList),
+      el("div", { class: "lib-head" }, el("h3", {}, "Your games"), libCount, libraryImport.button),
+      libraryImport.panel, libControls, libList),
   );
   libRail.addEventListener("mouseenter", () => setLibraryOpen(true));
   libRail.addEventListener("mouseleave", () => setLibraryOpen(false));
@@ -8726,7 +8726,7 @@ const libraryImportHooks = {
   // The import depth is the Engine depth setting. Its picker labels 16 as recommended, so the
   // calibration warning is not shown on top of it.
   setDepth: async depth => { await setEngineSetting("engineDepth", depth, {warn: false}); return S.settings.engineDepth === depth; },
-  dropdown: (label, value, options, onChange) => libDropdown(label, value, options, onChange),
+  field: (value, options, onChange, render) => ddField(value, options, onChange, render),
   now: () => Date.now(),
 };
 let _librarySelection = 0;

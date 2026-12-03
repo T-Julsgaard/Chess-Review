@@ -119,38 +119,45 @@ function review(t, {search} = {}) {
     select('.li-input').dispatchEvent(new a.dom.window.Event('input'));
     await until(() => /^Import \d/.test(select('.li-go').textContent) || /No new|full of/.test(select('.li-est-note').textContent), 'the count');
   };
+  // Options read as shown: a depth option is its number and name ("12 Fast").
+  const shown = node => [...(node.querySelector('.li-depth-opt') || node).childNodes]
+    .filter(kid => !kid.classList?.contains('li-k')).map(kid => kid.textContent).join(' ');
   const choose = (label, option) => {
-    const field = [...doc.querySelectorAll('.li-slot .lib-dd')].find(node => node.querySelector('.lib-dd-lbl').textContent === label);
+    const field = select(label === 'Depth' ? '.li-depth' : '.li-range');
     field.querySelector('.lib-dd-btn').click();
-    [...field.querySelectorAll('.lib-dd-opt')].find(node => node.textContent === option).click();
+    [...field.querySelectorAll('.lib-dd-opt')].find(node => shown(node) === option).click();
   };
-  return {a, S, hooks, doc, select, open, choose};
+  return {a, S, hooks, doc, select, open, choose, shown};
 }
 
-test('a wide button under the header opens the import form with its estimate', async t => {
-  const {a, select, doc} = review(t);
+test('the Import pill in the library header opens a sheet with its estimate', async t => {
+  const {a, select, doc, shown} = review(t);
   a.store[SPEED_STORE_KEY] = {'nnue:d4': {ms: 300, at: 1}};
   const button = select('.lib-import-btn');
-  assert.equal(button.textContent, 'Import games');
-  assert.equal(select('.lib-head').nextElementSibling, select('.lib-import-sec'));
-  assert.equal(select('.lib-head .lib-import-btn'), null);
+  assert.equal(button.textContent, 'Import');
+  assert.equal(button.parentElement, select('.lib-head'));
+  assert.equal(select('.lib-head').nextElementSibling, select('#libraryImport'), 'the sheet opens right under the header');
   assert.equal(select('#libraryImport').inert, true);
   button.click();
   await until(() => select('#libraryImport').dataset.state === 'form', 'the form');
   assert.equal(button.getAttribute('aria-expanded'), 'true');
   assert.equal(select('#libraryImport').inert, false);
-  // Order: account, then what to import, then the time, then the button.
-  const order = [...select('.li-form').children].filter(node => !node.hidden).map(node => node.className.split(' ').at(-1));
-  assert.deepEqual(order, ['li-sites', 'li-input', 'li-range', 'li-depth', 'li-est', 'li-go']);
-  assert.deepEqual([...doc.querySelectorAll('.li-range .lib-dd-opt')].map(node => node.textContent),
+  // Order: the account, then which games and how deep, then what that adds up to and the button.
+  const visible = node => [...node.children].filter(kid => !kid.hidden).map(kid => kid.className.split(' ').at(-1));
+  assert.deepEqual(visible(select('.li-form')), ['li-group', 'li-picks', 'li-sum']);
+  assert.deepEqual(visible(select('.li-group')), ['li-sites', 'li-input']);
+  assert.deepEqual(visible(select('.li-picks')), ['li-range', 'li-depth']);
+  assert.deepEqual(visible(select('.li-sum')), ['li-est', 'li-go']);
+  assert.deepEqual([...doc.querySelectorAll('.li-range .lib-dd-opt')].map(shown),
     ['Last 10 games', 'Last 25 games', 'Last 50 games', 'Last 100 games', 'Past 7 days', 'Past 30 days', 'Past 3 months', 'This year']);
-  assert.deepEqual([...doc.querySelectorAll('.li-depth .lib-dd-opt')].map(node => node.textContent),
-    ['4', '12 · Fast', '14', '16 · Recommended', '18', '20 · Deep'], 'the current setting is offered too');
-  assert.equal(select('.li-depth .lib-dd-cur').textContent, '4');
+  assert.deepEqual([...doc.querySelectorAll('.li-depth .lib-dd-opt')].map(shown),
+    ['4', '12 Fast', '14', '16 Recommended', '18', '20 Deep'], 'the current setting is offered too');
+  assert.equal(select('.li-depth .lib-dd-cur').textContent, 'Depth 4');
   const workers = a.call('engineWorkerCount', a.state.settings.engineWorkers);
   // Without an account a number of games is estimated at a typical length.
   assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 10, plies: 800, msPerWorker: 300, workers})));
-  assert.equal(select('.li-est-note').textContent, '10 games of typical length');
+  assert.equal(select('.li-est-note').textContent, 'For 10 games of typical length');
+  assert.equal(select('.li-unit').hidden, false);
   assert.match(select('.li-est').title, /earlier reviews on this computer/);
   select('.li-form').requestSubmit();
   assert.equal(select('.li-input').getAttribute('aria-invalid'), 'true');
@@ -165,13 +172,14 @@ test('the games of a range are counted first and depth changes the time', async 
   const workers = a.call('engineWorkerCount', a.state.settings.engineWorkers);
   assert.equal(select('.li-go').textContent, 'Import 3 games');
   assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 3, plies: 30, msPerWorker: 300, workers})));
-  assert.equal(select('.li-est-note').textContent, '3 new games at depth 4');
+  assert.equal(select('.li-est-note').textContent, '3 new games');
   choose('Games', 'Past 7 days');
   await until(() => select('.li-go').textContent === 'Import 2 games', 'the week');
-  assert.equal(select('.li-est-note').textContent, '2 new games at depth 4');
-  choose('Depth', '12 · Fast');
+  assert.equal(select('.li-est-note').textContent, '2 new games');
+  choose('Depth', '12 Fast');
   assert.equal(select('.li-est b').textContent, approx(estimateMs({games: 2, plies: 20, msPerWorker: Math.round(300 * 1.45 ** 8), workers})));
-  assert.equal(select('.li-est-note').textContent, '2 new games at depth 12');
+  const closed = [...select('.li-depth .li-depth-opt').childNodes].filter(kid => kid.tagName !== 'SMALL').map(kid => kid.textContent).join('');
+  assert.equal(closed, 'Depth 12', 'the closed field leaves the depth’s name to its menu');
   assert.match(select('.li-est').title, /another depth/);
   select('.li-form').requestSubmit();
   await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
@@ -184,7 +192,7 @@ test('picking another depth for an import does not ask about calibration', async
   const {a, select, open, choose} = review(t);
   Object.assign(a.state.settings, {enginePath: 'nnue', engineDepth: 16});
   await open('River', [row(51, 2000)]);
-  choose('Depth', '12 · Fast');
+  choose('Depth', '12 Fast');
   select('.li-form').requestSubmit();
   await until(() => select('#libraryImport').dataset.state === 'done', 'the import to finish');
   assert.equal(select('.calibration-warning-overlay'), null, 'no calibration warning');
@@ -197,6 +205,7 @@ test('a range with nothing new says so and cannot be imported', async t => {
   a.store.library = S.library = [{id: '11', meta: {gameId: '11'}, savedAt: 1}];
   await open('River', [row(11, 2000)]);
   assert.equal(select('.li-est b').textContent, 'Up to date');
+  assert.equal(select('.li-unit').hidden, true, 'no "on this computer" without a time');
   assert.equal(select('.li-est-note').textContent, 'No new games in this range');
   assert.equal(select('.li-go').disabled, true);
 });
