@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {fullHdReferenceLayout,fitEngineToContent,FULL_HD_SCALE} from '../lib/full-hd-layout.js';
+import {fullHdReferenceLayout,fitEngineToContent,FULL_HD_SCALE,sectionRailFitsBeside,SECTION_ROW_HEIGHT} from '../lib/full-hd-layout.js';
 import {MODERN_LAYOUT} from '../lib/ui-setups.js';
 
 const reference=JSON.parse(fs.readFileSync(new URL('./fixtures/default-panel-layout.json',import.meta.url)));
@@ -124,4 +124,20 @@ test('the Engine fit applies only to Modern, and only when Accuracy sits directl
   assert.deepEqual(fitEngineToContent(structuredClone(apart),20),apart,'Side-by-side panels are left alone');
   const below={engine:{x:0,y:0,w:100,h:100},accuracy:{x:0,y:120,w:100,h:100}};
   assert.deepEqual(fitEngineToContent(structuredClone(below),20),below,'Accuracy below Engine is left alone');
+});
+
+test('a layout with no room for the section rail beside it fits under the rail row instead',()=>{
+  // Tall laptops (1920x1200 in a maximized browser) are too wide for the rail beside the panels.
+  for(const [width,height]of [[1920,1070],[1920,1080],[2560,1390]]){
+    const full=fullHdReferenceLayout(reference.layout,width,height,false);
+    assert.equal(sectionRailFitsBeside(full,width),false,`${width}x${height} has no room beside`);
+    const fitted=fullHdReferenceLayout(reference.layout,width,height-SECTION_ROW_HEIGHT,false);
+    assert.ok(fitted.board.y+fitted.board.h<=height-SECTION_ROW_HEIGHT-52.2+.5,`${width}x${height} fits under the row`);
+  }
+  // Where the rail fits beside, nothing changes; a rail that is a row now asks for its extra margin.
+  for(const [width,height]of [[1280,590],[1366,638],[1536,734],[1920,950]])
+    assert.equal(sectionRailFitsBeside(fullHdReferenceLayout(reference.layout,width,height,false),width),true,`${width}x${height}`);
+  const scaled=fullHdReferenceLayout(reference.layout,1440,770,false);
+  assert.equal(sectionRailFitsBeside(scaled,1440),true);
+  assert.equal(sectionRailFitsBeside(scaled,1440,{row:true}),false);
 });

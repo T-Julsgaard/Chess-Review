@@ -28,7 +28,7 @@ import { analyseCalibratedPosition } from "./lib/calibrated-search.js";
 import { loadLearningWorkspace, presentationFor } from "./lib/learning-loader.js";
 import { mountLearningAnnouncement } from "./lib/learning-announcement.js";
 import { panelScale, panelGroupBounds, scalePanelGroup, movePanelGroup } from "./lib/panel-layout.js";
-import { fullHdReferenceLayout, viewportGrowth } from "./lib/full-hd-layout.js";
+import { fullHdReferenceLayout, viewportGrowth, sectionRailFitsBeside, SECTION_ROW_HEIGHT } from "./lib/full-hd-layout.js";
 import { createScreenPreviewContext, loadScreenPreviewController } from "./lib/screen-previews.js";
 import { rememberAnalyzedGame, historyGame, inferredPlayer, inferredPlayerProfile, PLAYER_HISTORY_KEY } from "./lib/player-history.js";
 import { identityForGame, knownAccounts, IDENTITY_KEY } from "./lib/identity.js";
@@ -2171,8 +2171,13 @@ function isResponsiveModern() {
 }
 function referenceLayout() {
   const modern = isResponsiveModern();
-  const layout = fullHdReferenceLayout(modern ? MODERN_LAYOUT : DEFAULT_LAYOUT,
-    window.innerWidth, window.innerHeight, accuracyLayoutExpanded(), modern, modern && S.settings.engineAutoHeight === true ? S._engineFit : 0);
+  const build = height => fullHdReferenceLayout(modern ? MODERN_LAYOUT : DEFAULT_LAYOUT,
+    window.innerWidth, height, accuracyLayoutExpanded(), modern, modern && S.settings.engineAutoHeight === true ? S._engineFit : 0);
+  let layout = build(window.innerHeight);
+  // With no room beside the panels (a tall laptop), the section rail becomes a row
+  // under the header: the layout then leaves it that height, so nothing runs off the bottom.
+  const row = !!sectionRail?.element.matches(".is-compact:not([hidden])");
+  if (layout && !sectionRailFitsBeside(layout, window.innerWidth, {row})) layout = build(window.innerHeight - SECTION_ROW_HEIGHT) || layout;
   if (layout && modern && S.settings.reviewMode === "dopamine") {
     // Give explanations room in the default arrangement, without saving over
     // the user's Normal layout or changing a manually arranged canvas.

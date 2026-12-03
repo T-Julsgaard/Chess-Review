@@ -92,11 +92,15 @@ html:has(body.has-profile), body.has-profile { overflow: hidden; }
 /* Same size as the review's own name strips, which the review always leaves room for. */
 .profile-game-player .player-strip { height: var(--strip-h, 48px); padding: 4px 0; gap: 8px; box-sizing: border-box; min-width: 0; }
 .profile-game-player .avatar { width: calc(34px * var(--pv-s, 1)); height: calc(34px * var(--pv-s, 1)); border-radius: calc(8px * var(--pv-s, 1)); }
-.profile-game-player .player-strip .name { font-size: calc(14px * var(--pv-s, 1)); overflow: hidden; text-overflow: ellipsis; }
+/* A long name (or a full capture tray) ends in an ellipsis short of the move controls, never under them. */
+.profile-game-player .player-strip .name { display: block; font-size: calc(14px * var(--pv-s, 1)); overflow: hidden; text-overflow: ellipsis; }
+.profile-game-player .player-strip .who { flex: 1 1 auto; overflow-x: clip; }
 .profile-game-player-bottom { padding-right: calc(var(--dock-w, 0px) + 10px); }
-.profile-game-dock { position: absolute; top: 100%; right: 0; height: var(--strip-h, 48px); display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+.profile-game-dock { position: absolute; top: 100%; right: 0; height: var(--strip-h, 48px); display: flex; align-items: center; gap: calc(10px * var(--pv-s, 1)); pointer-events: auto; }
 .profile-game-center { position: absolute; top: 100%; left: 50%; translate: -50% 0; height: var(--strip-h, 48px); display: flex; align-items: center; pointer-events: auto; }
 .profile-game-center:empty { display: none; }
+/* On 1440p and 4K what sits in the strip grows with the review, as the caption under the board does. */
+.profile-game-center > *, .profile-game-dock > * { zoom: var(--pv-s, 1); }
 .profile-game-player-top { bottom: 100%; }
 .profile-game-player-bottom { top: 100%; }
 /* The rail ends at the board's left edge and clips there: the bar slides out from under the board. */
