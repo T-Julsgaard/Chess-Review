@@ -1751,7 +1751,7 @@ function buildUI() {
   renderLibrary();
   setLibraryOpen(false);
   renderReviewSaveStatus();
-  window.addEventListener("resize", () => { fitEnginePanel({animate:false}); growCanvas(); alignPlayers(); positionSettings(); positionLanguageMenu(); });
+  window.addEventListener("resize", () => { fitEnginePanel({animate:false}); growCanvas(); alignPlayers(); positionSettings(); positionLanguageMenu(); positionLanguageNotice(); });
   if (window.ResizeObserver) {
     UI.boardObserver = new window.ResizeObserver(alignPlayers);
     UI.boardObserver.observe(boardWrap);
@@ -7669,7 +7669,7 @@ function languageMenu() {
 function openLanguageMenu() {
   const button = document.querySelector("[data-language-toggle]");
   if (!button) return;
-  closeLanguageMenu(); closeDropdowns(); closeArrowColorPicker();
+  closeLanguageMenu(); closeLanguageNotice(); closeDropdowns(); closeArrowColorPicker();
   const menu = languageMenu();
   (button.closest(".app") || document.body).append(menu);
   UI.languageMenu = menu;
@@ -7722,6 +7722,7 @@ function applyUiLanguage(id) {
   }
   document.querySelector("[data-settings-toggle]")?.setAttribute("aria-label", settingsText("Settings"));
   updateLanguageToggle();
+  closeLanguageNotice();
   if (UI.languageMenu) { const focused = UI.languageMenu.contains(document.activeElement); closeLanguageMenu(); if (focused) openLanguageMenu(); }
   // Engine explanations are worded in the language, so the shown one is written again.
   if (UI.review && S.positions?.length) renderReview();
@@ -7745,6 +7746,54 @@ async function chooseUiLanguage(id) {
   if (!await loadUiLanguage(id)) return;
   try { await browserAPI.storage.local.set({ [LANGUAGE_STORAGE_KEY]: id }); }
   catch (error) { console.warn("[Chess Review] language choice could not be saved:", error); }
+  if (id !== DEFAULT_LANGUAGE) await offerLanguageNotice(id);
+}
+// The first time someone picks a language other than English, a small card under
+// the flag says the translations are new and asks for help with clumsy ones. Each
+// language shows it once (LANGUAGE_NOTICE_KEY); a language saved earlier, or one
+// followed from another tab, never shows it.
+const LANGUAGE_NOTICE_KEY = "languageNoticeSeen";
+async function offerLanguageNotice(id) {
+  let seen = [];
+  try { seen = (await browserAPI.storage.local.get(LANGUAGE_NOTICE_KEY))?.[LANGUAGE_NOTICE_KEY] || []; } catch {}
+  if (!Array.isArray(seen)) seen = [];
+  if (seen.includes(id) || i18n.language !== id) return;
+  showLanguageNotice();
+  try { await browserAPI.storage.local.set({ [LANGUAGE_NOTICE_KEY]: [...seen, id] }); }
+  catch (error) { console.warn("[Chess Review] language notice could not be saved:", error); }
+}
+function showLanguageNotice() {
+  const button = document.querySelector("[data-language-toggle]");
+  if (!button) return;
+  closeLanguageNotice();
+  const close = () => closeLanguageNotice({ focus: true });
+  const notice = el("div", { class: "lang-notice", role: "dialog", "aria-labelledby": "languageNoticeTitle",
+    "aria-describedby": "languageNoticeText", lang: i18n.language, translate: "no",
+    onkeydown: event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); } } },
+    el("p", { class: "lang-notice-title", id: "languageNoticeTitle" }, i18n.t("language.notice.title")),
+    el("p", { class: "lang-notice-text", id: "languageNoticeText" }, i18n.t("language.notice.body")),
+    el("div", { class: "lang-notice-actions" },
+      el("button", { type: "button", class: "lang-notice-english", "data-notice-action": "english",
+        onclick: () => { closeLanguageNotice({ focus: true }); chooseUiLanguage(DEFAULT_LANGUAGE); } }, i18n.t("language.notice.english")),
+      el("button", { type: "button", class: "lang-notice-ok", "data-notice-action": "ok", onclick: close }, i18n.t("language.notice.ok"))));
+  (button.closest(".app") || document.body).append(notice);
+  UI.languageNotice = notice;
+  positionLanguageNotice();
+  notice.querySelector(".lang-notice-ok").focus({ preventScroll: true });
+}
+function closeLanguageNotice({ focus = false } = {}) {
+  if (!UI.languageNotice) return;
+  const hadFocus = UI.languageNotice.contains(document.activeElement);
+  UI.languageNotice.remove();
+  UI.languageNotice = null;
+  if (focus || hadFocus) document.querySelector("[data-language-toggle]")?.focus({ preventScroll: true });
+}
+function positionLanguageNotice() {
+  const notice = UI.languageNotice, button = document.querySelector("[data-language-toggle]");
+  if (!notice || !button) return;
+  const rect = button.getBoundingClientRect();
+  notice.style.top = rect.bottom + 8 + "px";
+  notice.style.right = Math.max(8, window.innerWidth - rect.right) + "px";
 }
 // Another tab saved a language: follow it here.
 function languageStorageChanged(changes, area) {

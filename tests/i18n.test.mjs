@@ -381,6 +381,7 @@ test('a choice saved in another tab applies here', async t => {
 
 test('the flag beside Settings switches immediately, keeps the game and remembers the choice', async t => {
   const a = startup(t, {savedLanguage: 'en'}), doc = a.dom.window.document;
+  a.store.languageNoticeSeen = LANGUAGES.map(language => language.id); // the notice has its own test
   await a.start();
   a.call('go', 2);
   const positions = a.state.positions, idx = a.state.idx;
@@ -452,6 +453,64 @@ test('the flag beside Settings switches immediately, keeps the game and remember
   assert.equal(doc.querySelector('.lang-menu'), null, 'Pressing the flag again closes the list');
   await settle();
   assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'fr');
+});
+
+test('choosing a language other than English shows the translations notice once per language', async t => {
+  const a = startup(t, {savedLanguage: 'en'}), doc = a.dom.window.document;
+  await a.start();
+  const button = languageButton(a), notice = () => doc.querySelector('.lang-notice');
+  const choose = async id => { button.click(); languageChoice(a, id).click(); await settle(); };
+
+  await choose('fr');
+  assert.equal(notice().getAttribute('role'), 'dialog');
+  assert.equal(notice().lang, 'fr', 'Written in the chosen language');
+  assert.equal(notice().querySelector('.lang-notice-title').textContent, 'Les traductions sont récentes');
+  assert.match(notice().querySelector('.lang-notice-text').textContent, /maladroite \? Signalez-la-nous via Avis\.$/);
+  assert.equal(doc.activeElement, notice().querySelector('[data-notice-action="ok"]'));
+  assert.equal(notice().querySelector('[data-notice-action="ok"]').textContent, 'Compris');
+  assert.equal(notice().querySelector('[data-notice-action="english"]').textContent, 'Passer en anglais');
+  assert.deepEqual(a.store.languageNoticeSeen, ['fr']);
+  notice().querySelector('[data-notice-action="ok"]').click();
+  assert.equal(notice(), null);
+  assert.equal(doc.activeElement, button, 'Focus returns to the flag');
+  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'fr', 'Got it keeps the language');
+
+  await choose('de');
+  assert.equal(notice().querySelector('.lang-notice-title').textContent, 'Die Übersetzungen sind neu');
+  notice().dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+  assert.equal(notice(), null, 'Escape closes it');
+  assert.deepEqual(a.store.languageNoticeSeen, ['fr', 'de']);
+
+  await choose('fr');
+  assert.equal(notice(), null, 'Each language shows it once');
+  await choose('en');
+  assert.equal(notice(), null, 'Never for English');
+
+  await choose('da');
+  assert.equal(notice().querySelector('.lang-notice-text').textContent,
+    'Chess Review er skrevet på engelsk. Det meste er oversat, men nogle dele vises stadig på engelsk. Har du set en klodset oversættelse? Fortæl os det via Feedback.');
+  notice().querySelector('[data-notice-action="english"]').click();
+  await settle();
+  assert.equal(notice(), null);
+  assert.equal(a.store[LANGUAGE_STORAGE_KEY], 'en', 'Use English switches back and saves it');
+  assert.equal(toggleLabel(a), 'Settings');
+  assert.equal(button.getAttribute('aria-label'), 'Language: English');
+
+  // Opening the language list closes the card.
+  await choose('es');
+  button.click();
+  assert.equal(notice(), null);
+  assert.ok(doc.querySelector('.lang-menu'));
+});
+
+test('a language saved earlier or chosen in another tab shows no translations notice', async t => {
+  const a = startup(t, {savedLanguage: 'de'}), doc = a.dom.window.document;
+  await a.start(); await settle();
+  assert.equal(doc.querySelector('.lang-notice'), null);
+  await a.call('languageStorageChanged', {[LANGUAGE_STORAGE_KEY]: {newValue: 'it'}}, 'local');
+  await settle();
+  assert.equal(doc.querySelector('.lang-notice'), null);
+  assert.equal(a.store.languageNoticeSeen, undefined);
 });
 
 test('resetting every settings category leaves the language choice alone', async t => {
