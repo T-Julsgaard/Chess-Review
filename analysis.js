@@ -7889,11 +7889,11 @@ function languageStorageChanged(changes, area) {
 // Visual comes first and is where Settings opens each time the workspace loads.
 // The language is chosen from the flag beside the Settings button (languageToggle).
 const SETTINGS_CATEGORIES = [
-  {id:"visual", label:"Visual", description:"Make the workspace yours", icon:"palette", render:visualSettings},
-  {id:"engine", label:"Engine", description:"Analysis power & rating estimates", icon:"cpu", render:motorSettings},
-  {id:"review", label:"Review & Coach", description:"Commentary, character & reactions", icon:"chat", render:reviewSettings},
-  {id:"sound", label:"Sound", description:"Every move, your sound", icon:"sound", render:soundSettings},
-  {id:"developer", label:"Developer tools", description:"Screen previews & test data", icon:"code", render:developerSettings},
+  {id:"visual", label:"Visual", icon:"palette", render:visualSettings},
+  {id:"engine", label:"Engine", icon:"cpu", render:motorSettings},
+  {id:"review", label:"Review & Coach", icon:"chat", render:reviewSettings},
+  {id:"sound", label:"Sound", icon:"sound", render:soundSettings},
+  {id:"developer", label:"Developer tools", icon:"code", render:developerSettings},
 ];
 const settingsScroll = new Map();
 function selectSettingsCategory(id) {
@@ -7912,8 +7912,7 @@ function settingsCategoryPicker() {
       const category = SETTINGS_CATEGORIES.find(item => item.id === id);
       return el("span", {class:"set-category-choice"},
         el("span", {class:"set-category-icon", "aria-hidden":"true"}, icon(category.icon)),
-        el("span", {class:"set-category-copy"}, el("span", {class:"set-category-name"}, label),
-          el("span", {class:"set-category-description"}, category.description)));
+        el("span", {class:"set-category-copy"}, el("span", {class:"set-category-name"}, label)));
     });
   field.classList.add('set-category');
   field.dataset.motion = S.settings.uiAnim === false ? 'off' : 'on';

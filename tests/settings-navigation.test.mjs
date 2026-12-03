@@ -11,6 +11,8 @@ function settings(t) {
 
 test('category selection mounts only the intended controls without saving or changing review state',t=>{
   const {a,doc,choose,trigger}=settings(t),before=structuredClone(a.state.settings),writes=a.writes.length;
+  assert.deepEqual([...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-choice')].map(choice=>choice.textContent),
+    ['Visual','Engine','Review & Coach','Sound','Developer tools']);
   const sections=()=>[...doc.querySelectorAll('.set-sect-head > span:first-child')].map(n=>n.textContent);
   for(const [id,expected] of [
     ['review',['Review experience','Coach']],['engine',['Engine','Search','Estimated rating']],

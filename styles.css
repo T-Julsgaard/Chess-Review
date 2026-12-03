@@ -2048,23 +2048,24 @@ button { font-family: inherit; cursor: pointer; }
 .set-category-icon svg { width: 17px; height: 17px; }
 .set-category-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .set-category-name { font-size: 12px; font-weight: 750; line-height: 1.25; color: var(--ink); }
-.set-category-description { font-size: 10px; font-weight: 450; line-height: 1.35; color: var(--ink-3); white-space: normal; }
 .set-category > .lib-dd-btn .set-category-copy::before {
   content: attr(data-eyebrow); font-size: 8px; line-height: 1; font-weight: 700; letter-spacing: .13em;
   text-transform: uppercase; color: var(--ink-3);
 }
-.set-category > .lib-dd-btn .set-category-description { display: none; }
 /* A top-layer overlay leaves the panel and its settings in place. */
 .set-category > .lib-dd-menu {
   position: fixed; inset: auto; margin: 0; padding: 5px; gap: 3px; border-radius: 11px;
   max-height: min(360px, 50dvh); overflow-y: auto; overscroll-behavior: contain;
   box-shadow: 0 8px 20px #0002; background: var(--panel-2);
 }
-.set-category .lib-dd-opt { display: flex; align-items: center; gap: 5px; padding: 8px 6px; border-radius: 7px; }
+.set-category .lib-dd-opt {
+  display: flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 7px 8px; border-radius: 7px;
+}
 .set-category .lib-dd-opt > .set-category-choice { flex: 1; }
+.set-category .lib-dd-opt .set-category-name { font-size: 13px; overflow-wrap: anywhere; }
 .set-category .lib-dd-opt.sel { background: color-mix(in oklab, var(--accent) 11%, var(--panel)); }
-.set-category-check { flex: none; width: 12px; font-size: 12px; color: var(--accent); }
-.set-category .lib-dd-opt[data-category="developer"] { border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; margin-top: 3px; padding-top: 11px; }
+.set-category-check { flex: none; width: 12px; font-size: 12px; text-align: center; color: var(--accent); }
+.set-category .lib-dd-opt[data-category="developer"] { border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; margin-top: 3px; }
 .set-category .lib-dd-opt[data-category="developer"] .set-category-icon { color: var(--ink-3); background: var(--panel); border-color: var(--line); }
 .set-category :is(.lib-dd-btn,.lib-dd-opt):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .set-category[data-motion="off"] .lib-dd-chev { transition: none; }
