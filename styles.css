@@ -2566,6 +2566,16 @@ button { font-family: inherit; cursor: pointer; }
 .practice-coach .ip-head .ip-move { margin-left: auto; font-size: 13px; color: var(--ink-2); font-weight: 700; }
 .ip-text { font-family: var(--font-mono); font-size: var(--ip-font, 13px); line-height: 1.5; color: var(--ink); min-height: 1.5em; text-wrap: pretty; }
 .ip-text.ip-good { color: var(--q-best); }
+/* Practice: why the answer works, and how long until the next mistake. */
+.practice-coach .practice-explanation { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.practice-coach .ip-assessment-row.practice-mistake .ip-badge { flex: none; }
+.practice-read-timer { flex: none; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.practice-read-timer::before { content: ""; display: block; height: 100%; background: var(--q-best);
+  transform-origin: left; animation: practice-read var(--practice-read, 4s) linear both;
+  animation-delay: var(--practice-read-elapsed, 0ms); }
+@keyframes practice-read { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .practice-read-timer::before { animation: none; } }
+[data-archive-motion="off"] .practice-read-timer::before { animation: none; }
 .ip-explanation-limited { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ip-explanation-lines, 3); overflow: hidden; }
 /* Step at the start so fractional end-time rounding cannot leave letters hidden. */
 .ip-written-char { animation: explanation-type 1ms steps(1, start) both; animation-delay: var(--ink-delay); }

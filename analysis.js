@@ -4947,6 +4947,17 @@ function renderReview() {
     }
   }
 }
+// Engine explanation of the move played at mainline ply `ply` (static: no extra search).
+function playedMoveExplanation(ply) {
+  return explainMove({
+    beforeFen: S.positions[ply - 1].fen, afterFen: S.positions[ply].fen, category: S.classif[ply],
+    earlierFens: S.positions.slice(Math.max(0, ply - 13), ply - 1).map(position => position.fen),
+    viewerSide: S.playerKnown === true ? S.meSide : null,
+    beforeScore: S.evals[ply - 1], afterScore: S.evals[ply],
+    beforePv: explanationPv(S.bests[ply - 1]), afterPv: explanationPv(S.bests[ply]),
+    language: i18n.explanations,
+  });
+}
 // Commentary for the move on the mainline at S.idx.
 function renderMoveComment() {
   const dopamine = S.settings.reviewMode === "dopamine";
@@ -4977,14 +4988,7 @@ function renderMoveComment() {
   const cls = S.classif[S.idx];
   const san = S.positions[S.idx].san || "";
   const cfg = cls && QUALITY[cls];
-  const explanation = engineReplies ? explainMove({
-    beforeFen: S.positions[S.idx - 1].fen, afterFen: S.positions[S.idx].fen, category: cls,
-    earlierFens: S.positions.slice(Math.max(0, S.idx - 13), S.idx - 1).map(position => position.fen),
-    viewerSide: S.playerKnown === true ? S.meSide : null,
-    beforeScore: S.evals[S.idx - 1], afterScore: S.evals[S.idx],
-    beforePv: explanationPv(S.bests[S.idx - 1]), afterPv: explanationPv(S.bests[S.idx]),
-    language: i18n.explanations,
-  }) : null;
+  const explanation = engineReplies ? playedMoveExplanation(S.idx) : null;
   const ply = S.idx, positionFen = S.positions[ply].fen;
   const showMove = (move, owner) => {
     if (S.idx !== ply || S.positions[ply]?.fen !== positionFen || S.analysisMode || S.practice
@@ -5101,6 +5105,7 @@ function renderPracticeCoach() {
     body.append(el("div", { class: "ip-text ip-good" },
       last ? (cl("correct_final", {}) || "✓ Correct — last one. Well done!")
            : (cl("correct_continue", {}) || "✓ Correct! Moving on…")));
+    if (p.explained) body.append(...renderPracticeExplanation(p.explained));
     return body;
   }
   // Demo replay OR solving — the SAME message, picked + typed once when we land on the spot so the
@@ -8517,6 +8522,7 @@ function practiceEnterSolve() {
   clearDemoTimers(); removeMoveCallout();
   S.idx = solvePos;
   p.solving = false; p.busy = false; p.fails = 0; p.hinted = false; p.coachTyped = false; p.advancing = false; p.demoing = true;
+  p.explained = null;
   p.demoT = [];
   S.selectedSq = null;
   S.practiceHint = null;
@@ -8628,6 +8634,64 @@ function renderPracticeHint() {
   const h = S.practiceHint; if (!h) return;
   if (sqByName[h.from]) sqByName[h.from].classList.add("hint-from");
 }
+// After a correct answer: the plain pause before the next mistake, and the reading time an
+// explanation gets instead (longer text waits longer, within these bounds).
+const PRACTICE_ADVANCE_MS = 1300, PRACTICE_READ_MIN_MS = 4000, PRACTICE_READ_MAX_MS = 8000, PRACTICE_READ_MS_PER_CHAR = 45;
+const PRACTICE_EXPLANATION_CHARS = 104;   // the explanations' own two-line budget
+// Why the practice answer works, from Engine explanations (null while they are off). The answer's
+// own reason comes first; when the engine can only rate it ("Stockfish's top move"), the
+// explanation of the original mistake says why a better move was needed. Static, no search.
+function practiceExplanation(solvePos, afterFen) {
+  if (!engineExplanationsEnabled()) return null;
+  const spot = solvePos + 1, beforeFen = S.positions[solvePos].fen;
+  const pv = explanationPv(S.bests[solvePos]);
+  const line = String(pv || "").trim().split(/\s+/);
+  const before = S.evals[solvePos], mover = beforeFen.split(" ")[1];
+  // The answer keeps the position's evaluation; a mate it delivers comes one move closer.
+  const after = Number.isFinite(before?.mate) && before.mate !== 0 && (before.mate > 0) === (mover === "w")
+    ? { mate: before.mate - Math.sign(before.mate) } : before;
+  let explanation = explainMove({
+    beforeFen, afterFen, category: "best",
+    earlierFens: S.positions.slice(Math.max(0, solvePos - 12), solvePos).map(position => position.fen),
+    viewerSide: S.playerKnown === true ? S.meSide : null,
+    beforeScore: before, afterScore: after,
+    beforePv: pv, afterPv: line[0] === S.bests[solvePos]?.bestmove ? line.slice(1).join(" ") || null : null,
+    language: i18n.explanations,
+  }), mistake = false;
+  if (!explanation || explanation.generic) {
+    const why = playedMoveExplanation(spot);
+    if (why?.summary) { explanation = why; mistake = true; }
+  }
+  if (!explanation?.summary) return null;
+  const withDetail = explanation.detail && explanation.summary.length + 1 + explanation.detail.length <= PRACTICE_EXPLANATION_CHARS;
+  const parts = [...explanation.summaryParts, ...(withDetail ? [{ text: " " }, ...explanation.detailParts] : [])]
+    .map(part => ({ text: part.text }));
+  const text = parts.map(part => part.text).join("");
+  const cls = S.classif[spot], san = S.positions[spot].san || "";
+  const assessment = mistake ? categoryText(COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`) : "";
+  const delay = Math.min(PRACTICE_READ_MAX_MS, Math.max(PRACTICE_READ_MIN_MS,
+    PRACTICE_ADVANCE_MS + PRACTICE_READ_MS_PER_CHAR * (text.length + assessment.length)));
+  return { key: "practice:" + spot + ":" + text, spot, mistake, assessment, text, parts, delay,
+    started: performance.now(), written: false };
+}
+// The explanation under "✓ Correct!", plus a thin bar that runs out when practice moves on.
+// A re-render keeps the bar's place instead of restarting it.
+function renderPracticeExplanation(why) {
+  const nodes = [];
+  if (why.mistake) {
+    const cls = S.classif[why.spot];
+    nodes.push(el("div", { class: "ip-assessment-row practice-mistake" },
+      QUALITY[cls] ? gradeBadge(cls, S.moveGrades[why.spot], "ip-badge") : null,
+      el("div", { class: "ip-assessment" }, why.assessment)));
+  }
+  const text = el("div", { class: "ip-text practice-explanation" });
+  writeExplanation(text, why.text, { key: why.key, fresh: !why.written, parts: why.parts });
+  why.written = true;
+  const elapsed = Math.min(why.delay, performance.now() - why.started);
+  nodes.push(text, el("div", { class: "practice-read-timer", "aria-hidden": "true",
+    style: { "--practice-read": why.delay + "ms", "--practice-read-elapsed": -elapsed + "ms" } }));
+  return nodes;
+}
 // Compare the complete move, including promotion, with the stored answer.
 function judgePass(solvePos, userUci) {
   return S.bests[solvePos]?.bestmove === userUci;
@@ -8675,8 +8739,11 @@ async function practiceAttempt(from, to, promotion = "q") {
     flashSquares([mv.from, kingTo], "good");
     playSanSound(mv.san);
     playPuzzleSuccess();
+    // With Engine explanations on, Insights says why the answer works and the next mistake
+    // waits until there has been time to read it.
+    p.explained = practiceExplanation(solvePos, c.fen());
     renderControls(); renderReview();
-    setTimeout(() => { if (S.practice === p) practiceAdvance(); }, 1300);
+    setTimeout(() => { if (S.practice === p) practiceAdvance(); }, p.explained ? p.explained.delay : PRACTICE_ADVANCE_MS);
   } else {
     const result = p.resultBadge = {solvePos, square:mv.from, status:"incorrect"};
     setTimeout(() => {
