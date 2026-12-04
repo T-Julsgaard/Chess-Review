@@ -31,7 +31,12 @@ Click the image below to watch the introduction video.
 - **Recoverable analysis errors** with a Retry button; unfinished reviews are not
   saved as completed games.
 - **Analysis runs on your machine** — game lookup requests go directly to the chess platforms; no developer backend or analytics.
-- **Player profile** — open **Playstyle** for a shareable recap of your games: results, hours, rating journey, openings, your historical twin, signature moves, rival, streaks, comebacks, habits by hour and weekday, clock habits and how your games end, each drawn on the board. Built from the public game archive in seconds; an optional 2–30 minute local engine check adds accuracy figures. Share as a link or a card.
+- **Engine explanations** — a short reason for each move, from the same local analysis.
+- **Playstyle** — a shareable recap of your games: openings, rating journey, rivals,
+  streaks, habits and more. Share it as a link or a card.
+- **Learn** — 50,000 offline puzzles with Time attack and Knockout modes, 23 concept
+  lessons and 36 opening courses.
+- **16 languages**, picked from the flag beside Settings.
 
 ## Usage
 
