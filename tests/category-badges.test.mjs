@@ -54,15 +54,15 @@ test('symbols render only for their category and saved selections reject unrelat
     }
   }
   assert.deepEqual(cleanBadgeSymbols({good:'anchor',mistake:'star',best:'numbers',book:'book',other:'check'}), {good:'anchor'});
-  // Choices saved before the star, thumb, check and × were withdrawn fall back to numbers.
-  const withdrawn = {best:'star',excellent:'thumbSimple',good:'check',miss:'miss'};
+  // Choices saved before the star, thumb, check, × and notation glyphs were withdrawn fall back to numbers.
+  const withdrawn = {best:'star',excellent:'thumbSimple',good:'check',miss:'miss',brilliant:'brilliant',great:'great',inacc:'dubious',mistake:'mistake',blunder:'blunder'};
   assert.deepEqual(cleanBadgeSymbols(withdrawn), {});
   for (const category of Object.keys(withdrawn)) assert.equal(categoryBadgeSymbol(category, {badgeSymbols:withdrawn}), 'numbers');
 });
 
 test('Badges exposes category-specific choices with numbers first and the primary symbol immediately below', t => {
   const a = review(t), doc = a.dom.window.document; openSettings(a);
-  const primary = {brilliant:'brilliant',great:'great',best:'crown',excellent:'doubleCheck',good:'leaf',book:'book',inacc:'dubious',mistake:'mistake',miss:'target',blunder:'blunder'};
+  const primary = {brilliant:'comet',great:'bolt',best:'crown',excellent:'doubleCheck',good:'leaf',book:'book',inacc:'wave',mistake:'drop',miss:'target',blunder:'fracture'};
   const exposed = new Set();
   assert.equal(doc.querySelectorAll('.badge-symbol-row[data-symbol-category]').length, 10);
   assert.equal(doc.querySelectorAll('.badge-preview-item').length, 10);
@@ -76,8 +76,8 @@ test('Badges exposes category-specific choices with numbers first and the primar
   }
   assert.deepEqual([...exposed].sort(), Object.keys(CATEGORY_SYMBOLS).sort());
   assert.deepEqual(Object.keys(CATEGORY_SYMBOLS).filter(id => id.startsWith('thumb')), []);
-  // Notation is limited to the standard annotation glyphs; these shapes are not offered.
-  for (const removed of ['thumbDetailed','thumbSimple','interesting','only','star','check','miss']) assert.equal(Object.hasOwn(CATEGORY_SYMBOLS, removed), false);
+  // These shapes, including the annotation glyphs, are not offered.
+  for (const removed of ['thumbDetailed','thumbSimple','interesting','only','star','check','miss','brilliant','great','dubious','mistake','blunder']) assert.equal(Object.hasOwn(CATEGORY_SYMBOLS, removed), false);
   for (const {name} of Object.values(CATEGORY_SYMBOLS)) assert.doesNotMatch(name, /· (Brilliant|Great|Best|Excellent|Good|Book|Inaccuracy|Mistake|Miss|Blunder)$/);
 });
 
@@ -147,7 +147,7 @@ test('number fonts remain available for mixed selections and symbols can be chos
   for (const [category, symbol] of Object.entries(symbols)) assert.equal(mark(doc.querySelector(`.badge-preview-item[data-badge-category="${category}"]`)), symbol);
   await a.call('setCategoryBadgeSymbol','good','numbers');
   assert.ok(doc.querySelector('.badge-font-dropdown'));
-  assert.equal(a.store.settings.badgeSymbols.mistake, 'mistake');
+  assert.equal(a.store.settings.badgeSymbols.mistake, 'drop');
 });
 
 test('navigation, variations, later categories and puzzle feedback retain their independent behavior', async t => {
