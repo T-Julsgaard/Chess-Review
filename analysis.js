@@ -24,6 +24,8 @@ import { createAccuracyNavigation } from "./lib/accuracy-navigation.js";
 import { createReviewArchive } from "./lib/review-archive.js";
 import { createLibraryImport } from "./lib/library-import.js";
 import { trimLibrary } from "./lib/library-capacity.js";
+import { brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, imageFileName } from "./lib/brilliant-moves.js";
+import { renderBrilliantImage, canvasPng } from "./lib/brilliant-image.js";
 import { phasePerformance } from "./lib/phase-performance.js";
 import { analyseCalibratedPosition } from "./lib/calibrated-search.js";
 import { loadLearningWorkspace, presentationFor } from "./lib/learning-loader.js";
@@ -510,6 +512,7 @@ const ICONS = {
   sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>`,
   moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>`,
   flip: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M21 7H7M7 21l-4-4 4-4M3 17h14"/></svg>`,
+  image: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-4.5-4.5-8.5 8"/></svg>`,
   share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`,
   gear: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`,
   first: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM19 5l-9 7 9 7z"/></svg>`,
@@ -866,7 +869,7 @@ const S = {
   // Practice hint squares (the engine's best move) — available after the first failed attempt.
   practiceHint: null,
   // Library (left hover-sidebar): the saved games + the active sort/filter selection.
-  library: [], libSort: "history", libResult: "all", libType: "all",
+  library: [], libSort: "history", libResult: "all", libType: "all", libView: "games",
   // Reorganize mode (drag/resize panels) — off by default each load; the layout itself persists.
   reorganize: false,
 };
@@ -1707,14 +1710,25 @@ function buildUI() {
   // so it overlays the board cluster without disturbing the movable-module layout.
   const libCount = el("span", { class: "count", id: "libCount" }, "0");
   const libControls = el("div", { class: "lib-controls", id: "libControls" });
-  const libList = el("div", { class: "lib-list", id: "libList" });
+  const libList = el("div", { class: "lib-list", id: "libList", role: "tabpanel" });
+  // The library's two views: the saved games, and the brilliant moves played in them.
+  const libViews = el("div", { class: "lib-views", role: "tablist", "aria-label": "Library view" },
+    el("button", { type: "button", role: "tab", "data-view": "games", "aria-controls": "libList", onclick: () => setLibraryView("games") }, "Games"),
+    el("button", { type: "button", role: "tab", "data-view": "brilliant", "aria-controls": "libBrilliant", onclick: () => setLibraryView("brilliant") }, "Brilliant moves"));
+  libViews.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault(); event.stopPropagation();
+    setLibraryView(S.libView === "games" ? "brilliant" : "games");
+    libViews.querySelector('[aria-selected="true"]')?.focus();
+  });
+  const libBrilliant = el("div", { class: "lib-list bm-list", id: "libBrilliant", role: "tabpanel", hidden: true });
   libraryImport?.destroy();
   libraryImport = createLibraryImport({el, doc: document, storage: browserAPI.storage.local, hooks: libraryImportHooks});
   const libRail = el("aside", { class: "library-rail", id: "libraryRail" },
     el("button", { type:"button", class: "lib-tab", tabindex:"-1", "aria-label":"Saved games", "aria-controls":"savedLibraryPanel", "aria-expanded":"false", onclick:()=>setLibraryOpen(!S.libraryOpen) }, icon("library"), el("span", { class: "lib-tab-txt" }, "Library")),
     el("div", { class: "lib-panel", id:"savedLibraryPanel" },
       el("div", { class: "lib-head" }, el("h3", {}, "Your games"), libCount, libraryImport.button),
-      libraryImport.panel, libControls, libList),
+      libraryImport.panel, libViews, libControls, libList, libBrilliant),
   );
   libRail.addEventListener("mouseenter", () => setLibraryOpen(true));
   libRail.addEventListener("mouseleave", () => setLibraryOpen(false));
@@ -1741,13 +1755,14 @@ function buildUI() {
     playerTop, playerBot, controls, coach: coachMount, evalbar: evalbarMount,
     review: reviewMount, reviewEntry, movesBody,
     graph: graphMount, stats: statsMount, engine: engineMount,
-    libRail, libControls, libList, libCount, libPanel:libRail.querySelector(".lib-panel"), saveStatus,
+    libRail, libControls, libList, libViews, libBrilliant, libCount, libPanel:libRail.querySelector(".lib-panel"), saveStatus,
   };
 
   applyLayoutMode();
   if (!accuracyLayoutExpanded()) reflowAccuracy(false);
   initBoardInput();
   if(!S.blank)renderCoachAvatar(); // no unused animated portrait in the blank workspace
+  renderLibraryView();
   renderLibrary();
   setLibraryOpen(false);
   renderReviewSaveStatus();
@@ -9024,6 +9039,7 @@ function saveToLibrary() {
       eco: S.opening ? S.opening.eco : "", opening: S.opening ? S.opening.name : "",
       date: S.headers.UTCDate || S.headers.Date || "",
       url: (S.meta && S.meta.url) || "",
+      brilliants: brilliantMoves(S.positions, S.classif),
     };
     // The heavy analysis (evals + engine lines) is stored under its own key so the library list
     // stays light, and so re-opening a saved game can render instantly WITHOUT re-analyzing.
@@ -9217,6 +9233,7 @@ function libCard(r) {
 }
 function renderLibrary() {
   if (!UI.libList) return;
+  renderBrilliantList();
   const active = document.activeElement, focusedCard = active.closest(".lib-card"), focusedFilter = active.closest(".lib-dd");
   const restore = () => {
     if (focusedCard) {
@@ -9265,6 +9282,166 @@ function renderLibrary() {
   }
   while (cursor) { const next = cursor.nextSibling; cursor.remove(); cursor = next; }
   restore();
+}
+
+/* ---------------- Brilliant moves (library tab) ----------------
+   The library's second tab lists the brilliant moves of every saved game, by the side each game
+   was saved for. A move opens its game at that move, or becomes a shareable image
+   (lib/brilliant-image.js). Games saved before moves were recorded get theirs from their saved
+   analysis the first time the tab opens. */
+let _brilliantFill = null;
+const _brilliantTried = new Set();
+let _closeBrilliantImage = null;
+function setLibraryView(view) {
+  S.libView = view === "brilliant" ? "brilliant" : "games";
+  renderLibraryView();
+  if (S.libView === "brilliant") fillLibraryBrilliants();
+}
+function renderLibraryView() {
+  if (!UI.libViews) return;
+  const brilliant = S.libView === "brilliant";
+  for (const tab of UI.libViews.querySelectorAll("[data-view]")) {
+    const on = tab.dataset.view === S.libView;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = -1;   // like every control in the library rail
+  }
+  UI.libControls.hidden = brilliant;
+  UI.libList.hidden = brilliant;
+  UI.libBrilliant.hidden = !brilliant;
+  renderBrilliantList();
+}
+function brilliantCard(entry) {
+  const {rec, move} = entry;
+  const details = [entry.platform?.name, pgnDate(entry.date)].filter(Boolean).join(" · ");
+  return el("div", { class: "lib-card bm-card" + (rec.id === currentGameId() ? " active" : ""), "data-entry": entry.id },
+    el("button", { type: "button", class: "bm-share", tabindex: "-1", title: "Make an image of this move", "aria-label": "Make an image of this move",
+      onclick: event => { event.stopPropagation(); openBrilliantImage(entry); } }, icon("image")),
+    el("button", { type: "button", class: "lc-open", tabindex: "-1", onclick: () => openBrilliantMove(entry) },
+      el("div", { class: "lc-top" },
+        el("span", { class: "bm-badge", "aria-hidden": "true" }, "!!"),
+        el("span", { class: "bm-move", translate: "no" }, moveLabel(move))),
+      el("div", { class: "lc-bot" },
+        el("span", { class: "bm-opp" }, "vs " + (entry.opponent || "?")),
+        details ? el("span", { class: "bm-details", translate: "no" }, details) : null)));
+}
+function renderBrilliantList() {
+  if (!UI.libBrilliant || S.libView !== "brilliant") return;
+  const entries = brilliantEntries(S.library), current = currentGameId(), busy = !!_brilliantFill;
+  const key = JSON.stringify([busy, current, entries.map(entry => entry.id)]);
+  if (UI.libBrilliant.dataset.key === key) return;
+  UI.libBrilliant.dataset.key = key;
+  const searching = busy ? el("div", { class: "lib-empty" }, "Looking for brilliant moves in your saved games …") : null;
+  if (!entries.length) {
+    UI.libBrilliant.replaceChildren(searching || el("div", { class: "lib-empty" }, "Your brilliant moves from analyzed games appear here."));
+    return;
+  }
+  UI.libBrilliant.replaceChildren(...entries.map(brilliantCard), ...(searching ? [searching] : []));
+}
+async function openBrilliantMove(entry) {
+  const rec = S.library.find(game => game.id === entry.rec.id) || entry.rec;
+  await openLibraryGame(rec);
+  if (currentGameId() === rec.id && S.positions[entry.move.ply]?.san === entry.move.san) go(entry.move.ply);
+}
+// The brilliant moves of a saved game, from its saved analysis; null when it has none to read.
+async function savedBrilliants(rec) {
+  try {
+    const key = "analysis:" + rec.id;
+    const analysis = (await browserAPI.storage.local.get(key))[key];
+    if (!analysis || analysis.pgn !== rec.pgn) return null;
+    const positions = buildPositions(rec.pgn);
+    if (!completeAnalysis(analysis, positions.length)) return null;
+    const state = { positions, evals: analysis.evals, bests: analysis.bests, settings: S.settings,
+      players: { w: {}, b: {} }, openingHeader: null, total: positions.length - 1 };
+    classifyLine(state);
+    return brilliantMoves(positions, state.classif);
+  } catch (error) {
+    console.warn("Brilliant moves could not be read from a saved game", error);
+    return null;
+  }
+}
+function fillLibraryBrilliants() {
+  if (_brilliantFill) return _brilliantFill;
+  const todo = S.library.filter(rec => needsBrilliants(rec) && !_brilliantTried.has(String(rec.id)));
+  if (!todo.length) return Promise.resolve();
+  _brilliantFill = (async () => {
+    // Classifying needs the opening book and the calibration, which a blank workspace has not loaded.
+    await Promise.all([loadBook(), loadCalibration().catch(() => null)]);
+    if (!validCalibration(CALIB)) return;
+    const found = new Map();
+    for (const rec of todo) {
+      _brilliantTried.add(String(rec.id));
+      const moves = await savedBrilliants(rec);
+      if (moves) found.set(String(rec.id), moves);
+      await new Promise(resolve => setTimeout(resolve, 0));   // keep the page responsive
+    }
+    if (found.size) await updateLibrary(library => library.map(rec =>
+      found.has(String(rec.id)) && needsBrilliants(rec) ? { ...rec, brilliants: found.get(String(rec.id)) } : rec));
+  })().finally(() => { _brilliantFill = null; renderBrilliantList(); });
+  renderBrilliantList();
+  return _brilliantFill;
+}
+// The board colours and piece set the review board uses, for the image.
+function boardColors() {
+  const [light, dark] = S.settings.boardTheme === "custom" ? customBoardColors() : (BOARD_THEMES[S.settings.boardTheme] || BOARD_THEMES.maple);
+  return { light, dark };
+}
+async function openBrilliantImage(entry) {
+  _closeBrilliantImage?.();
+  const previousFocus = document.activeElement, app = document.querySelector(".app"), previousInert = !!app.inert;
+  let url = null, blob = null;
+  const close = () => {
+    overlay.remove(); document.removeEventListener("keydown", onKey, true); app.inert = previousInert;
+    if (url) URL.revokeObjectURL(url);
+    _closeBrilliantImage = null;
+    if (previousFocus?.isConnected) previousFocus.focus();
+  };
+  const onKey = event => {
+    if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); close(); }
+    else if (event.key === "Tab") {
+      const nodes = [...card.querySelectorAll("button:not([disabled])")], first = nodes[0], last = nodes[nodes.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !card.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    } else if (event.key.startsWith("Arrow") || ["Home", "End", "f"].includes(event.key)) event.stopImmediatePropagation();
+  };
+  const preview = el("div", { class: "bm-preview", "aria-busy": "true" }, el("span", { class: "bm-status" }, "Making the image …"));
+  const download = el("button", { type: "button", class: "bm-action primary", disabled: true, onclick: () => {
+    const link = el("a", { href: url, download: imageFileName(entry) });
+    document.body.append(link); link.click(); link.remove();
+  } }, icon("image"), el("span", {}, "Download image"));
+  const canCopy = !!navigator.clipboard?.write && typeof ClipboardItem !== "undefined";
+  const copy = canCopy ? el("button", { type: "button", class: "bm-action", disabled: true, onclick: async () => {
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); toast("Image copied."); }
+    catch (error) { console.warn("The image could not be copied", error); toast("The image could not be copied."); }
+  } }, "Copy image") : null;
+  const card = el("div", { class: "bm-dialog", role: "dialog", "aria-modal": "true", "aria-label": "Share your brilliant move" },
+    el("div", { class: "credits-head" },
+      el("h3", {}, "Share your brilliant move"),
+      el("button", { type: "button", class: "icon-btn", "aria-label": "Close", onclick: close }, icon("close"))),
+    preview,
+    el("div", { class: "bm-actions" }, copy, download));
+  const overlay = el("div", { class: "credits-overlay", onclick: event => { if (event.target === overlay) close(); } }, card);
+  document.body.append(overlay);
+  app.inert = true;
+  document.addEventListener("keydown", onKey, true);
+  _closeBrilliantImage = close;
+  card.querySelector(".icon-btn").focus();
+  try {
+    const pieceSet = BUNDLED_PIECE_SETS[S.settings.pieceStyle] || BUNDLED_PIECE_SETS.image;
+    const canvas = await renderBrilliantImage({ document, entry, board: boardColors(), scale: 2,
+      pieceUrl: code => _url(`pieces-img/${pieceSet}/${code}.svg`) });
+    blob = await canvasPng(canvas);
+    if (!overlay.isConnected) return;
+    url = URL.createObjectURL(blob);
+    preview.replaceChildren(el("img", { src: url, alt: moveLabel(entry.move) }));
+    preview.removeAttribute("aria-busy");
+    download.disabled = false;
+    if (copy) copy.disabled = false;
+  } catch (error) {
+    console.warn("The brilliant move image could not be made", error);
+    if (!overlay.isConnected) return;
+    preview.removeAttribute("aria-busy");
+    preview.replaceChildren(el("span", { class: "bm-status" }, "The image could not be made."));
+  }
 }
 
 /* ---------------- Navigation ---------------- */

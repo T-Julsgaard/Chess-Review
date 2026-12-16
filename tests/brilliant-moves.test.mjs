@@ -1,0 +1,137 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { app, loadGame, settle } from './helpers/app.mjs';
+import { brilliantMoves, needsBrilliants, platformOf, moveLabel, brilliantEntries, pgnDate, imageFileName } from '../lib/brilliant-moves.js';
+import { fenPieces } from '../lib/brilliant-image.js';
+import { Chess } from '../lib/chess.js';
+
+const PGN = '1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 Qg5';
+const positions = (pgn = PGN) => {
+  const chess = new Chess(); chess.loadPgn(pgn);
+  const moves = chess.history({verbose: true});
+  return [{fen: moves[0].before, san: null}, ...moves.map(m => ({fen: m.after, san: m.san, from: m.from, to: m.to, color: m.color}))];
+};
+const game = (id, savedAt, extra = {}) => ({id, savedAt, pgn: PGN, meSide: 'w', myName: 'me', opName: 'them', date: '2026.11.03',
+  meta: {url: 'https://lichess.org/abcdEFGH'}, brilliants: [], ...extra});
+
+test('a classified game gives its brilliant moves with their move numbers and sides', () => {
+  const classif = [null, null, null, null, null, null, 'brilliant', 'best', 'brilliant'];
+  assert.deepEqual(brilliantMoves(positions(), classif).map(({ply, san, moveNo, side, from, to}) => ({ply, san, moveNo, side, from, to})), [
+    {ply: 6, san: 'Nd4', moveNo: 3, side: 'b', from: 'c6', to: 'd4'},
+    {ply: 8, san: 'Qg5', moveNo: 4, side: 'b', from: 'd8', to: 'g5'},
+  ]);
+  assert.deepEqual(brilliantMoves(positions(), []), []);
+});
+
+test('moves are labelled with the move number and "!!", and Black moves with an ellipsis', () => {
+  assert.equal(moveLabel({moveNo: 23, side: 'w', san: 'Rxf7+'}), '23. Rxf7+!!');
+  assert.equal(moveLabel({moveNo: 15, side: 'b', san: 'Nxe4'}), '15… Nxe4!!');
+});
+
+test('the site comes from the game URL or its PGN headers', () => {
+  assert.deepEqual(platformOf({meta: {url: 'https://www.chess.com/game/live/1'}}), {id: 'chesscom', name: 'Chess.com'});
+  assert.deepEqual(platformOf({pgn: '[Site "https://lichess.org/abcdEFGH"]\n\n1. e4'}), {id: 'lichess', name: 'Lichess'});
+  assert.deepEqual(platformOf({pgn: '[Site "Chess.com"]\n\n1. e4'}), {id: 'chesscom', name: 'Chess.com'});
+  assert.equal(platformOf({pgn: '[Site "Berlin"]\n\n1. e4'}), null);
+  assert.equal(platformOf({meta: {url: 'https://notchess.com.example.org/'}}), null);
+});
+
+test('the collection lists the saved side\'s brilliant moves, newest game first', () => {
+  const move = (ply, side) => ({ply, san: 'Nd4', from: 'c6', to: 'd4', fen: '8/8/8/8/8/8/8/8 w - - 0 1', moveNo: 3, side});
+  const entries = brilliantEntries([
+    game('old', 1, {brilliants: [move(6, 'w'), move(5, 'b')]}),
+    game('new', 2, {meSide: 'b', myRating: 1500, brilliants: [move(6, 'b'), move(8, 'b'), move(7, 'w')]}),
+    game('none', 3, {brilliants: undefined}),
+  ]);
+  assert.deepEqual(entries.map(entry => entry.id), ['new:6', 'new:8', 'old:6']);
+  assert.equal(entries[0].flipped, true);
+  assert.equal(entries[0].rating, 1500);
+  assert.equal(entries[2].flipped, false);
+  assert.deepEqual(entries[2].platform, {id: 'lichess', name: 'Lichess'});
+});
+
+test('games saved before brilliant moves were recorded are the ones still to fill', () => {
+  assert.equal(needsBrilliants({pgn: PGN}), true);
+  assert.equal(needsBrilliants({pgn: PGN, brilliants: []}), false);
+  assert.equal(needsBrilliants({}), false);
+});
+
+test('dates and file names', () => {
+  assert.equal(pgnDate('2026.11.03'), '2026-11-03');
+  assert.equal(pgnDate('2026.11.??'), '2026-11');
+  assert.equal(pgnDate('????.??.??'), '');
+  assert.equal(imageFileName({player: 'Unai Z', move: {san: 'Rxf7+'}, date: '2026.11.03'}), 'brilliant-Unai-Z-Rxf7-2026-11-03.png');
+  assert.equal(imageFileName({player: '', move: {san: 'O-O'}, date: ''}), 'brilliant-O-O.png');
+});
+
+test('the image board reads every piece of the FEN', () => {
+  const pieces = fenPieces('4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1');
+  assert.deepEqual(pieces, [{code: 'bK', file: 4, rank: 7}, {code: 'wR', file: 0, rank: 0}, {code: 'wK', file: 4, rank: 0}, {code: 'wR', file: 7, rank: 0}]);
+});
+
+function libraryApp(t) {
+  const a = app(t);
+  loadGame(a, PGN); a.call('computeDerived');
+  return a;
+}
+
+test('saving a reviewed game records its brilliant moves', async t => {
+  const a = libraryApp(t);
+  a.state.meta = {gameId: 'g1'};
+  a.state.classif[6] = 'brilliant';
+  await a.call('saveToLibrary');
+  const [saved] = a.store.library;
+  assert.deepEqual(saved.brilliants.map(move => [move.ply, move.san, move.side]), [[6, 'Nd4', 'b']]);
+});
+
+test('the Brilliant moves tab lists the moves and switches back to the games', async t => {
+  const a = libraryApp(t), doc = a.dom.window.document;
+  a.call('buildUI');
+  const fen = positions()[6].fen;
+  a.state.library = [game('g1', 2, {meSide: 'b', opName: 'Rival', brilliants: [{ply: 6, san: 'Nd4', from: 'c6', to: 'd4', fen, moveNo: 3, side: 'b'}]})];
+  a.call('renderLibrary');
+  assert.equal(doc.querySelector('#libBrilliant').hidden, true);
+  doc.querySelector('[data-view="brilliant"]').click();
+  await settle();
+  assert.equal(doc.querySelector('#libList').hidden, true);
+  assert.equal(doc.querySelector('#libControls').hidden, true);
+  const cards = doc.querySelectorAll('#libBrilliant .bm-card');
+  assert.equal(cards.length, 1);
+  assert.equal(doc.querySelector('#libBrilliant').textContent.includes('null'), false);
+  assert.equal(cards[0].querySelector('.bm-move').textContent, '3… Nd4!!');
+  assert.equal(cards[0].querySelector('.bm-opp').textContent, 'vs Rival');
+  assert.match(cards[0].querySelector('.bm-details').textContent, /Lichess · 2026-11-03/);
+  assert.equal(doc.querySelector('[data-view="brilliant"]').getAttribute('aria-selected'), 'true');
+  doc.querySelector('[data-view="games"]').click();
+  assert.equal(doc.querySelector('#libList').hidden, false);
+  assert.equal(doc.querySelector('#libBrilliant').hidden, true);
+});
+
+test('an empty collection says where brilliant moves come from', async t => {
+  const a = libraryApp(t), doc = a.dom.window.document;
+  a.call('buildUI');
+  a.state.library = [game('g1', 1)];
+  a.call('setLibraryView', 'brilliant');
+  await settle();
+  assert.match(doc.querySelector('#libBrilliant').textContent, /appear here/);
+});
+
+test('games saved earlier get their brilliant moves from their saved analysis, once', async t => {
+  const a = libraryApp(t);
+  const count = positions().length;
+  const analysis = {pgn: PGN, evals: Array.from({length: count}, () => ({cp: 0})), bests: Array.from({length: count}, () => ({bestmove: 'a1a1', score: {cp: 0}, lines: []}))};
+  a.store.library = [game('done', 3), game('old', 2, {brilliants: undefined}), game('lost', 1, {brilliants: undefined})];
+  a.store['analysis:old'] = analysis;
+  a.state.library = structuredClone(a.store.library);
+  for (const name of ['loadBook', 'loadCalibration']) a.replace(name, async () => null);
+  let classified = 0;
+  a.replace('classifyLine', state => { classified++; state.classif = new Array(state.total + 1).fill(null); state.classif[8] = 'brilliant'; });
+  await a.call('fillLibraryBrilliants');
+  assert.equal(classified, 1, 'only the game with a saved analysis is classified');
+  const byId = Object.fromEntries(a.store.library.map(rec => [rec.id, rec]));
+  assert.deepEqual(byId.old.brilliants.map(move => move.san), ['Qg5']);
+  assert.equal(byId.lost.brilliants, undefined, 'a game without analysis waits for its next review');
+  assert.deepEqual(byId.done.brilliants, []);
+  await a.call('fillLibraryBrilliants');
+  assert.equal(classified, 1, 'a game is not read again in the same visit');
+});
