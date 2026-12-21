@@ -2811,9 +2811,17 @@ button { font-family: inherit; cursor: pointer; }
 .bm-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* The image dialog: the picture, then Copy and Download. */
 .bm-dialog {
-  width: min(760px, 100%); max-height: calc(100vh - 48px); overflow-y: auto;
+  width: min(760px, 100%); min-width: 0; max-height: calc(100vh - 48px); overflow-y: auto;
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-  box-shadow: var(--shadow); padding: 18px 18px 16px; animation: credits-rise .16s ease;
+  box-shadow: var(--shadow); padding: 18px; animation: credits-rise .16s ease;
+}
+.bm-dialog .credits-head {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 8px;
+  margin-bottom: 8px;
+}
+.bm-dialog .credits-head h3 {
+  grid-column: 2; text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+  font-size: clamp(17px, 4vw, 20px); line-height: 1.25; letter-spacing: -.015em;
 }
 .bm-preview {
   display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
@@ -2821,13 +2829,17 @@ button { font-family: inherit; cursor: pointer; }
 }
 .bm-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .bm-status { color: #9aa5b1; font-size: 13px; }
-.bm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.bm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 .bm-action {
-  display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 1 168px;
+  gap: 7px; padding: 10px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere;
   font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line);
   transition: border-color .12s, background .12s, filter .12s;
 }
 .bm-action svg { width: 15px; height: 15px; }
+@media (max-width: 470px) {
+  .bm-action { flex-basis: 145px; padding-inline: 8px; }
+}
 .bm-action:hover:not(:disabled) { border-color: color-mix(in oklab, var(--accent) 55%, var(--line)); }
 .bm-action.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .bm-action.primary:hover:not(:disabled) { filter: brightness(1.06); }
