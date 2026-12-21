@@ -87,6 +87,13 @@ for (const browser of ['chrome', 'firefox']) {
   const zip = path.join(releaseDir, filename);
   results.push({ browser, sourceDir, zip, sha256: await sha256(zip), unpackedBytes: await size(sourceDir), zipBytes: (await stat(zip)).size, puzzleLibrary });
 }
+// Edge Add-ons uses the same MV3 service worker and assets as Chrome.
+// Keep both uploads byte-identical and test them against the same staged files.
+const chromium = results.find(pkg => pkg.browser === 'chrome');
+const edgeZip = path.join(releaseDir, `chess-review-${manifest.version}-edge.zip`);
+await cp(chromium.zip, edgeZip, { force: false, errorOnExist: true });
+if (await sha256(edgeZip) !== chromium.sha256) throw new Error('Edge package differs from Chrome');
+results.push({ ...chromium, browser: 'edge', zip: edgeZip });
 await writeFile(path.join(releaseDir, 'release-sizes.json'), JSON.stringify(results, null, 2) + '\n');
 const record = {
   version: manifest.version, createdAt: new Date().toISOString(), git,

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chess Review — Free chess analysis",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Open-source game review, puzzles and opening lessons.",
   "minimum_chrome_version": "121",
   "icons": {

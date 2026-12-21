@@ -1,4 +1,11 @@
-# Release 0.6.1
+# Release 0.6.2
+
+0.6.2 adds Brilliant moves to the Library Sort menu and lets players share
+brilliant moves as images. It also includes a Microsoft Edge Add-ons package.
+The extension permissions, content-script sites and settings migrations are
+unchanged from 0.6.1.
+
+## Changes in 0.6.1
 
 0.6.1 follows 0.6.0 and adds no new one-time settings step. Users updating from
 0.6.0 keep all their settings, and its host permissions and content-script sites
@@ -76,10 +83,11 @@ Compatibility** and remove any Android compatibility override on the currently
 listed version. A local manifest change does not edit an already published listing.
 
 Run `npm ci`, `npm test`, `npm run verify:engines`, and `npm run build`.
-Each build creates a new `web-ext-artifacts/release-0.6.1-<unique>/` directory.
-It preserves `chess-review-0.6.1-chrome.zip`, `chess-review-0.6.1-firefox.zip`, and
-`chess-review-0.6.1-source.zip`, alongside staged copies. Existing packages are
-never overwritten. `release-record.json` records SHA-256 checksums, source-file
+Each build creates a new `web-ext-artifacts/release-0.6.2-<unique>/` directory.
+It preserves `chess-review-0.6.2-chrome.zip`, `chess-review-0.6.2-edge.zip`,
+`chess-review-0.6.2-firefox.zip` and `chess-review-0.6.2-source.zip` alongside
+staged copies. Existing packages are never overwritten.
+`release-record.json` records SHA-256 checksums, source-file
 hashes, the Git HEAD and working-tree status, Node version, and build time.
 `web-ext-artifacts/latest-release.json` points to the newest completed record;
 older records remain in their original directories. `release-sizes.json` is also
@@ -106,9 +114,16 @@ the source dataset hash and hashes of every generated part. This allows the actu
 Firefox ZIP to pass the validator's 5 MiB per-file parsing limit without excluding
 the puzzle library from validation.
 
-Then run `node scripts/browser-smoke.mjs --review-only` for real engine startup and
-completed reviews in headless Chrome and Firefox. The script defaults to their standard Windows install
-paths; override with CHROME_PATH and FIREFOX_PATH where needed. It uses isolated
+For Microsoft Edge Add-ons, upload **`chess-review-0.6.2-edge.zip`** in
+[Partner Center](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension).
+Edge and Chrome share the staged Chromium directory and identical ZIP contents.
+The build checks both ZIP hashes before recording the release.
+
+Run `node scripts/browser-smoke.mjs --review-only edge` for Edge alone or
+`node scripts/browser-smoke.mjs --review-only chrome firefox edge` for all three.
+With no browser names the script tests Chrome and Firefox. It checks real engine
+startup and completed reviews in headless browsers. Override the Windows install
+paths with EDGE_PATH, CHROME_PATH and FIREFOX_PATH where needed. It uses isolated
 profiles and test-only extension copies with a loopback reporting endpoint; the
 store ZIPs are never modified. It checks a fresh default-18 review and migration
 from the old full-19 preference to Lite. Results are saved in
@@ -135,21 +150,20 @@ reviews with both engines.
 Validate the actual Firefox ZIP with:
 
 ```sh
-npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.1-<unique>/chess-review-0.6.1-firefox.zip
+npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.2-<unique>/chess-review-0.6.2-firefox.zip
 ```
 
-Chrome uses an MV3 module service worker. Firefox uses an MV3 module event page.
-Store packages omit the other browser's background declaration. The development
-manifest includes both so the project can be loaded directly in either browser.
+Chrome and Edge use an MV3 module service worker. Firefox uses an MV3 module event page.
+Each store package includes only the appropriate background declaration. The
+development manifest includes both for direct loading across browsers.
 
-Before uploading, confirm 0.6.1 is greater than the latest uploaded version in both
-store dashboards. Upload through the existing Chrome and Firefox listings and keep
-the Firefox extension ID from `manifest.json`; 0.6.1 does not change it. Since 0.4.0
-the Chrome package adds the `offscreen` permission (Firefox does not need it), so the
-Chrome dashboard asks for a justification on the Privacy practices tab; see
-Reviewer notes. Keeping the existing extension identity preserves installed
+Before updating an existing listing, confirm 0.6.2 is greater than the latest
+uploaded version in that store dashboard. Keep the Firefox extension ID from
+`manifest.json`. Chrome and Edge use the `offscreen` permission for the local
+engine preview. See Reviewer notes for the permission justification.
+Keeping the existing extension identity preserves installed
 users' storage across updates. This repository does not authenticate to or publish
-to either store during build. Check that current screenshots match the two engine
+to any store during build. Check that current screenshots match the two engine
 choices, and use PRIVACY.md as the basis for the hosted privacy-policy URL.
 [marketing/STORE_LISTING.md](marketing/STORE_LISTING.md) contains prepared
 listing copy. It has not been submitted to either store. Update the
@@ -164,8 +178,8 @@ evidence, not platform permission, independently validated move labels or rights
 to third-party assets. ATTRIBUTIONS.md records current asset provenance and limitations. Platform integration and applicable terms still need review;
 a generated ZIP is not legal clearance. The Chrome store download checked on
 October 3, 2026 was version 0.2.0; the Firefox public listing was unavailable at
-that check. The maintainer reports 0.6.0 is currently released.
-Version 0.6.1 is prepared for the maintainer's store upload.
+that check.
+Version 0.6.2 is prepared for the maintainer's store upload.
 
 ## Reviewer notes
 
@@ -179,7 +193,7 @@ claiming Android support in the listing.
 
 Permissions: storage and unlimitedStorage hold settings and game/analysis caches;
 activeTab reads the selected game URL; host permissions add the review controls
-and fetch public games. offscreen (Chrome only) opens a hidden extension page,
+and fetch public games. offscreen (Chrome and Edge) opens a hidden extension page,
 preview.html, with the WORKERS reason to run the bundled engine for the accuracy
 preview on the review button of a finished game. A Chrome service worker cannot
 start that WebAssembly worker itself. The page shows nothing, sends nothing, and
