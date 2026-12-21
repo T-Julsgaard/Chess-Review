@@ -8089,6 +8089,7 @@ const CONTRIBUTORS = [
   { name: "lautpuspa", username: "lautpuspa", role: "Contributor" },
   { name: "lightskip", username: "lightskip", role: "Contributor" },
   { name: "titiyi", username: "titiyi", role: "Contributor" },
+  { name: "UnaiZelaia", username: "UnaiZelaia", role: "Contributor" },
   { name: "T-Julsgaard", username: "T-Julsgaard", role: "Creator & lead developer" },
 ];
 const REPO_URL = "https://github.com/T-Julsgaard/Chess-Review";
@@ -9077,9 +9078,13 @@ const libraryImportHooks = {
   now: () => Date.now(),
 };
 let _librarySelection = 0;
-async function openLibraryGame(rec) {
+async function openLibraryGame(rec, brilliantMove = null) {
   const selection = ++_librarySelection;
-  if (rec.id === currentGameId()) return;   // already open
+  _pendingBrilliantPly = null;
+  if (rec.id === currentGameId()) {
+    if (brilliantMove) jumpToBrilliant(brilliantMove);
+    return;
+  }
   // Pull the stored analysis so the re-opened game shows up already analyzed (no re-run).
   let analysis = null;
   try { const s = await browserAPI.storage.local.get("analysis:" + rec.id); analysis = s["analysis:" + rec.id] || null; } catch {}
@@ -9091,7 +9096,7 @@ async function openLibraryGame(rec) {
   const flip = (rec.meta && rec.meta.flip != null) ? rec.meta.flip : historyGame(rec) ? null : (rec.meSide === "b");
   const known = rec.playerKnown === true || (rec.playerKnown == null && !!rec.myName && (rec.meSide === "b" || rec.myName.toLowerCase() === S.username.toLowerCase()));
   const meta = {...(rec.meta || {}), libraryId:rec.id, flip, playerKnown:known, myName:known ? rec.myName : ""};
-  return applyGame({ pgn: rec.pgn, meta, source: "library", analysis });
+  return applyGame({ pgn: rec.pgn, meta, source: "library", analysis, brilliantMove });
 }
 // Toggle a game's favorite flag and persist it.
 function toggleFav(id) {
@@ -9290,6 +9295,7 @@ function renderLibrary() {
    (lib/brilliant-image.js). Games saved before moves were recorded get theirs from their saved
    analysis the first time the tab opens. */
 let _brilliantFill = null;
+let _pendingBrilliantPly = null;
 const _brilliantTried = new Set();
 let _closeBrilliantImage = null;
 function setLibraryView(view) {
@@ -9316,7 +9322,8 @@ function brilliantCard(entry) {
   return el("div", { class: "lib-card bm-card" + (rec.id === currentGameId() ? " active" : ""), "data-entry": entry.id },
     el("button", { type: "button", class: "bm-share", tabindex: "-1", title: "Make an image of this move", "aria-label": "Make an image of this move",
       onclick: event => { event.stopPropagation(); openBrilliantImage(entry); } }, icon("image")),
-    el("button", { type: "button", class: "lc-open", tabindex: "-1", onclick: () => openBrilliantMove(entry) },
+    el("button", { type: "button", class: "lc-open", tabindex: "-1",
+      onclick: () => openLibraryGame(S.library.find(game => game.id === rec.id) || rec, move) },
       el("div", { class: "lc-top" },
         el("span", { class: "bm-badge", "aria-hidden": "true" }, "!!"),
         el("span", { class: "bm-move", translate: "no" }, moveLabel(move))),
@@ -9327,9 +9334,9 @@ function brilliantCard(entry) {
 function renderBrilliantList() {
   if (!UI.libBrilliant || S.libView !== "brilliant") return;
   const entries = brilliantEntries(S.library), current = currentGameId(), busy = !!_brilliantFill;
-  const key = JSON.stringify([busy, current, entries.map(entry => entry.id)]);
-  if (UI.libBrilliant.dataset.key === key) return;
-  UI.libBrilliant.dataset.key = key;
+  const key = JSON.stringify([busy, current, entries.map(({rec, ...details}) => details)]);
+  if (UI.brilliantListKey === key) return;
+  UI.brilliantListKey = key;
   const searching = busy ? el("div", { class: "lib-empty" }, "Looking for brilliant moves in your saved games …") : null;
   if (!entries.length) {
     UI.libBrilliant.replaceChildren(searching || el("div", { class: "lib-empty" }, "Your brilliant moves from analyzed games appear here."));
@@ -9337,10 +9344,15 @@ function renderBrilliantList() {
   }
   UI.libBrilliant.replaceChildren(...entries.map(brilliantCard), ...(searching ? [searching] : []));
 }
-async function openBrilliantMove(entry) {
-  const rec = S.library.find(game => game.id === entry.rec.id) || entry.rec;
-  await openLibraryGame(rec);
-  if (currentGameId() === rec.id && S.positions[entry.move.ply]?.san === entry.move.san) go(entry.move.ply);
+function jumpToBrilliant(move) {
+  const position = S.positions[move.ply];
+  if (!position || position.san !== move.san || position.fen !== move.fen) return;
+  if (S.autoTimer) toggleAuto();
+  exitPractice();
+  exitAnalysis();
+  // An incompatible saved review starts a fresh search. Wait for navigation to unlock.
+  if (move.ply > mainlineNavigationLimit()) _pendingBrilliantPly = move.ply;
+  else go(move.ply);
 }
 // The brilliant moves of a saved game, from its saved analysis; null when it has none to read.
 async function savedBrilliants(rec) {
@@ -9371,11 +9383,15 @@ function fillLibraryBrilliants() {
     for (const rec of todo) {
       _brilliantTried.add(String(rec.id));
       const moves = await savedBrilliants(rec);
-      if (moves) found.set(String(rec.id), moves);
+      if (moves) found.set(String(rec.id), {pgn: rec.pgn, moves});
       await new Promise(resolve => setTimeout(resolve, 0));   // keep the page responsive
     }
-    if (found.size) await updateLibrary(library => library.map(rec =>
-      found.has(String(rec.id)) && needsBrilliants(rec) ? { ...rec, brilliants: found.get(String(rec.id)) } : rec));
+    if (!found.size) return;
+    const saved = await updateLibrary(library => library.map(rec => {
+      const result = found.get(String(rec.id));
+      return result && result.pgn === rec.pgn && needsBrilliants(rec) ? { ...rec, brilliants: result.moves } : rec;
+    }));
+    if (!saved) for (const id of found.keys()) _brilliantTried.delete(id);
   })().finally(() => { _brilliantFill = null; renderBrilliantList(); });
   renderBrilliantList();
   return _brilliantFill;
@@ -9454,6 +9470,7 @@ function mainlineNavigationLimit() {
   return 0;
 }
 function go(to, { animate = true } = {}) {
+  _pendingBrilliantPly = null;
   _categoryJump = null;
   _cancelPromotion?.();
   _cancelBoardDrag?.();
@@ -9613,9 +9630,13 @@ function flushProgress(gen) {
   _progLast = started;
   if (gen !== S.batchGen) return;
   computeDerived();
+  if (S.analysisMode || S.practice) _pendingBrilliantPly = null;
   // A library import shows each move as soon as it and every move before it are analyzed.
   const follow = S.analysisMode || S.practice ? null : libraryImport?.follow(S.idx, S.progress) ?? null;
-  if (follow != null && follow !== S.idx) {
+  if (_pendingBrilliantPly != null && _pendingBrilliantPly <= mainlineNavigationLimit()) {
+    go(_pendingBrilliantPly);
+    renderBestArrow(); renderStats();
+  } else if (follow != null && follow !== S.idx) {
     _quietNav = true;
     try { go(follow); } finally { _quietNav = false; }
     renderBestArrow(); renderStats();
@@ -9892,6 +9913,7 @@ async function applyGame(payload) {
     if (selection !== _librarySelection) return;
   }
   mountReviewGame(payload, positions, saved, wasBlank);
+  if (payload.brilliantMove) jumpToBrilliant(payload.brilliantMove);
   if (wasBlank && payload.source === "archive") revealLoadedMoves();
 }
 
@@ -9956,6 +9978,7 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
 }
 
 function resetReviewGame() {
+  _pendingBrilliantPly = null;
   libraryImport?.gameReset();
   explanationPreview.cancel();
   _cancelPromotion?.();

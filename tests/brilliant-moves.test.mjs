@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { app, loadGame, settle } from './helpers/app.mjs';
+import { app, branch, loadGame, settle } from './helpers/app.mjs';
 import { brilliantMoves, needsBrilliants, platformOf, moveLabel, brilliantEntries, pgnDate, imageFileName } from '../lib/brilliant-moves.js';
 import { fenPieces } from '../lib/brilliant-image.js';
 import { Chess } from '../lib/chess.js';
@@ -114,6 +114,77 @@ test('an empty collection says where brilliant moves come from', async t => {
   a.call('setLibraryView', 'brilliant');
   await settle();
   assert.match(doc.querySelector('#libBrilliant').textContent, /appear here/);
+});
+
+function brilliantReview(t) {
+  const a = libraryApp(t);
+  const [move] = brilliantMoves(a.state.positions, {6: 'brilliant'});
+  const rec = game('saved', 1, {meSide: 'b', brilliants: [move]});
+  a.state.library = [rec];
+  a.call('buildUI');
+  a.call('renderAll');
+  a.call('setLibraryView', 'brilliant');
+  a.replace('startAnalysis', () => {});
+  return {a, rec, move};
+}
+
+test('a brilliant card waits for reanalysis to unlock the move, then jumps once', async t => {
+  const {a, rec, move} = brilliantReview(t);
+  a.dom.window.document.querySelector('.bm-card .lc-open').click();
+  await settle();
+  assert.equal(a.call('currentGameId'), rec.id);
+  assert.equal(a.state.restoredAnalysis, false);
+  a.state.evals[2] = {cp: 0};
+  a.call('flushProgress', a.state.batchGen);
+  assert.equal(a.state.idx, 0);
+  a.state.evals[move.ply] = {cp: 0};
+  a.call('flushProgress', a.state.batchGen);
+  assert.equal(a.state.idx, move.ply);
+  a.call('go', 1);
+  a.call('flushProgress', a.state.batchGen);
+  assert.equal(a.state.idx, 1);
+});
+
+test('manual navigation cancels a pending brilliant move', async t => {
+  const {a, rec, move} = brilliantReview(t);
+  await a.call('openLibraryGame', rec, move);
+  a.state.evals[2] = {cp: 0};
+  a.call('go', 2);
+  a.state.evals[move.ply] = {cp: 0};
+  a.call('flushProgress', a.state.batchGen);
+  assert.equal(a.state.idx, 2);
+});
+
+test('opening a brilliant move in the current game leaves the variation', async t => {
+  const {a, rec, move} = brilliantReview(t);
+  a.state.meta = {gameId: rec.id};
+  branch(a);
+  await a.call('openLibraryGame', rec, move);
+  assert.equal(a.state.analysisMode, false);
+  assert.equal(a.state.variation, null);
+  assert.equal(a.state.idx, move.ply);
+});
+
+test('a saved move refreshes its card when player details change', t => {
+  const {a, rec} = brilliantReview(t);
+  a.state.library = [{...rec, opName: 'Updated'}];
+  a.call('renderLibrary');
+  assert.equal(a.dom.window.document.querySelector('.bm-opp').textContent, 'vs Updated');
+});
+
+test('a failed backfill can retry and cannot attach moves to a replacement game', async t => {
+  const a = libraryApp(t);
+  const old = game('old', 1, {brilliants: undefined});
+  a.state.library = [old];
+  a.replace('savedBrilliants', async () => brilliantMoves(a.state.positions, {6: 'brilliant'}));
+  const updateLibrary = a.run('updateLibrary');
+  a.replace('updateLibrary', async () => false);
+  await a.call('fillLibraryBrilliants');
+  a.replace('updateLibrary', updateLibrary);
+  a.store.library = [{...old, pgn: '1. d4 d5'}];
+  await a.call('fillLibraryBrilliants');
+  assert.equal(a.state.library[0].pgn, '1. d4 d5');
+  assert.equal(a.store.library[0].brilliants, undefined);
 });
 
 test('games saved earlier get their brilliant moves from their saved analysis, once', async t => {
