@@ -869,7 +869,7 @@ const S = {
   // Practice hint squares (the engine's best move) — available after the first failed attempt.
   practiceHint: null,
   // Library (left hover-sidebar): the saved games + the active sort/filter selection.
-  library: [], libSort: "history", libResult: "all", libType: "all", libView: "games",
+  library: [], libSort: "history", libResult: "all", libType: "all",
   // Reorganize mode (drag/resize panels) — off by default each load; the layout itself persists.
   reorganize: false,
 };
@@ -1710,25 +1710,14 @@ function buildUI() {
   // so it overlays the board cluster without disturbing the movable-module layout.
   const libCount = el("span", { class: "count", id: "libCount" }, "0");
   const libControls = el("div", { class: "lib-controls", id: "libControls" });
-  const libList = el("div", { class: "lib-list", id: "libList", role: "tabpanel" });
-  // The library's two views: the saved games, and the brilliant moves played in them.
-  const libViews = el("div", { class: "lib-views", role: "tablist", "aria-label": "Library view" },
-    el("button", { type: "button", role: "tab", "data-view": "games", "aria-controls": "libList", onclick: () => setLibraryView("games") }, "Games"),
-    el("button", { type: "button", role: "tab", "data-view": "brilliant", "aria-controls": "libBrilliant", onclick: () => setLibraryView("brilliant") }, "Brilliant moves"));
-  libViews.addEventListener("keydown", event => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    event.preventDefault(); event.stopPropagation();
-    setLibraryView(S.libView === "games" ? "brilliant" : "games");
-    libViews.querySelector('[aria-selected="true"]')?.focus();
-  });
-  const libBrilliant = el("div", { class: "lib-list bm-list", id: "libBrilliant", role: "tabpanel", hidden: true });
+  const libList = el("div", { class: "lib-list", id: "libList" });
   libraryImport?.destroy();
   libraryImport = createLibraryImport({el, doc: document, storage: browserAPI.storage.local, hooks: libraryImportHooks});
   const libRail = el("aside", { class: "library-rail", id: "libraryRail" },
     el("button", { type:"button", class: "lib-tab", tabindex:"-1", "aria-label":"Saved games", "aria-controls":"savedLibraryPanel", "aria-expanded":"false", onclick:()=>setLibraryOpen(!S.libraryOpen) }, icon("library"), el("span", { class: "lib-tab-txt" }, "Library")),
     el("div", { class: "lib-panel", id:"savedLibraryPanel" },
       el("div", { class: "lib-head" }, el("h3", {}, "Your games"), libCount, libraryImport.button),
-      libraryImport.panel, libViews, libControls, libList, libBrilliant),
+      libraryImport.panel, libControls, libList),
   );
   libRail.addEventListener("mouseenter", () => setLibraryOpen(true));
   libRail.addEventListener("mouseleave", () => setLibraryOpen(false));
@@ -1755,14 +1744,13 @@ function buildUI() {
     playerTop, playerBot, controls, coach: coachMount, evalbar: evalbarMount,
     review: reviewMount, reviewEntry, movesBody,
     graph: graphMount, stats: statsMount, engine: engineMount,
-    libRail, libControls, libList, libViews, libBrilliant, libCount, libPanel:libRail.querySelector(".lib-panel"), saveStatus,
+    libRail, libControls, libList, libCount, libPanel:libRail.querySelector(".lib-panel"), saveStatus,
   };
 
   applyLayoutMode();
   if (!accuracyLayoutExpanded()) reflowAccuracy(false);
   initBoardInput();
   if(!S.blank)renderCoachAvatar(); // no unused animated portrait in the blank workspace
-  renderLibraryView();
   renderLibrary();
   setLibraryOpen(false);
   renderReviewSaveStatus();
@@ -9107,6 +9095,7 @@ function libRecords() {
   let recs = S.library.slice();
   if (S.libResult !== "all") recs = recs.filter((r) => r.result === S.libResult);
   if (S.libType !== "all") recs = recs.filter((r) => r.type === S.libType);
+  if (S.libSort === "brilliant") return recs; // brilliantEntries orders the filtered games.
   // "Unsolved" and "Favorites" live in the Sort dropdown — they filter, then fall back to recency order.
   if (S.libSort === "unsolved") recs = recs.filter((r) => !r.solved);
   else if (S.libSort === "favorite") recs = recs.filter((r) => r.fav);
@@ -9238,24 +9227,29 @@ function libCard(r) {
 }
 function renderLibrary() {
   if (!UI.libList) return;
-  renderBrilliantList();
   const active = document.activeElement, focusedCard = active.closest(".lib-card"), focusedFilter = active.closest(".lib-dd");
   const restore = () => {
     if (focusedCard) {
-      const card = [...UI.libList.querySelectorAll(".lib-card")].find(node => node.dataset.gameId === focusedCard.dataset.gameId);
-      (card?.querySelector(active.classList.contains("lc-fav") ? ".lc-fav" : ".lc-open") || UI.libControls.querySelector("button"))?.focus({preventScroll:true});
+      const key = focusedCard.dataset.entry ? "entry" : "gameId";
+      const card = [...UI.libList.querySelectorAll(".lib-card")].find(node => node.dataset[key] === focusedCard.dataset[key]);
+      const action = active.matches(".bm-share") ? ".bm-share" : active.matches(".lc-fav") ? ".lc-fav" : ".lc-open";
+      (card?.querySelector(action) || UI.libControls.querySelector("button"))?.focus({preventScroll:true});
     } else if (focusedFilter) [...UI.libControls.querySelectorAll(".lib-dd")].find(node => uiSource(node.querySelector(".lib-dd-lbl").firstChild) === uiSource(focusedFilter.querySelector(".lib-dd-lbl").firstChild))?.querySelector("button")?.focus({preventScroll:true});
   };
   const recs = libRecords();
   if (UI.libCount) UI.libCount.textContent = String(S.library.length);
 
-  const setSort = (v) => { S.libSort = v; renderLibrary(); };
+  const setSort = (value) => {
+    S.libSort = value;
+    if (value === "brilliant") fillLibraryBrilliants();
+    renderLibrary();
+  };
   const setRes  = (v) => { S.libResult = v; renderLibrary(); };
   const setType = (v) => { S.libType = v; renderLibrary(); };
   const types = Array.from(new Set(S.library.map((r) => r.type).filter(Boolean)));
   const controlsKey = JSON.stringify([S.libSort,S.libResult,S.libType,types]);
   if (UI.libraryControlsKey !== controlsKey) UI.libControls.replaceChildren(
-    libDropdown("Sort", S.libSort, [["history", "Most recent"], ["accuracy", "Highest accuracy"], ["rating", "Highest rating"], ["unsolved", "Unsolved"], ["favorite", "Favorites"]], setSort),
+    libDropdown("Sort", S.libSort, [["history", "Most recent"], ["accuracy", "Highest accuracy"], ["rating", "Highest rating"], ["unsolved", "Unsolved"], ["favorite", "Favorites"], ["brilliant", "Brilliant moves"]], setSort),
     libDropdown("Result", S.libResult, [["all", "All results"], ["win", "Wins"], ["loss", "Losses"], ["draw", "Draws"]], setRes),
     libDropdown("Type", S.libType, [["all", "All types"], ...types.map((t) => [t, t])], setType),
   );
@@ -9264,6 +9258,12 @@ function renderLibrary() {
   const ids = new Set(S.library.map(rec=>rec.id));
   for (const id of UI.libraryCards.keys()) if (!ids.has(id)) UI.libraryCards.delete(id);
 
+  if (S.libSort === "brilliant") {
+    renderBrilliantList(recs);
+    restore();
+    return;
+  }
+  UI.brilliantListKey = null;
   if (!recs.length) {
     const message = S.library.length ? "No games match these filters." : "Analyzed games are saved here automatically. Analyze a game to start your library.";
     if (uiSource(UI.libList.firstChild?.firstChild) !== message) UI.libList.replaceChildren(el("div", { class: "lib-empty" },message));
@@ -9289,33 +9289,13 @@ function renderLibrary() {
   restore();
 }
 
-/* ---------------- Brilliant moves (library tab) ----------------
-   The library's second tab lists the brilliant moves of every saved game, by the side each game
-   was saved for. A move opens its game at that move, or becomes a shareable image
-   (lib/brilliant-image.js). Games saved before moves were recorded get theirs from their saved
-   analysis the first time the tab opens. */
+/* ---------------- Brilliant moves (library sort) ----------------
+   Show moves for the saved side of each matching game. Recover moves from older
+   saved analyses the first time this sort is selected. */
 let _brilliantFill = null;
 let _pendingBrilliantPly = null;
 const _brilliantTried = new Set();
 let _closeBrilliantImage = null;
-function setLibraryView(view) {
-  S.libView = view === "brilliant" ? "brilliant" : "games";
-  renderLibraryView();
-  if (S.libView === "brilliant") fillLibraryBrilliants();
-}
-function renderLibraryView() {
-  if (!UI.libViews) return;
-  const brilliant = S.libView === "brilliant";
-  for (const tab of UI.libViews.querySelectorAll("[data-view]")) {
-    const on = tab.dataset.view === S.libView;
-    tab.setAttribute("aria-selected", String(on));
-    tab.tabIndex = -1;   // like every control in the library rail
-  }
-  UI.libControls.hidden = brilliant;
-  UI.libList.hidden = brilliant;
-  UI.libBrilliant.hidden = !brilliant;
-  renderBrilliantList();
-}
 function brilliantCard(entry) {
   const {rec, move} = entry;
   const details = [entry.platform?.name, pgnDate(entry.date)].filter(Boolean).join(" · ");
@@ -9331,18 +9311,19 @@ function brilliantCard(entry) {
         el("span", { class: "bm-opp" }, "vs " + (entry.opponent || "?")),
         details ? el("span", { class: "bm-details", translate: "no" }, details) : null)));
 }
-function renderBrilliantList() {
-  if (!UI.libBrilliant || S.libView !== "brilliant") return;
-  const entries = brilliantEntries(S.library), current = currentGameId(), busy = !!_brilliantFill;
-  const key = JSON.stringify([busy, current, entries.map(({rec, ...details}) => details)]);
+function renderBrilliantList(records) {
+  const entries = brilliantEntries(records), current = currentGameId(), busy = !!_brilliantFill;
+  const noMatches = !records.length && S.library.length > 0;
+  const key = JSON.stringify([busy, current, noMatches, entries.map(({rec, ...details}) => details)]);
   if (UI.brilliantListKey === key) return;
   UI.brilliantListKey = key;
   const searching = busy ? el("div", { class: "lib-empty" }, "Looking for brilliant moves in your saved games …") : null;
   if (!entries.length) {
-    UI.libBrilliant.replaceChildren(searching || el("div", { class: "lib-empty" }, "Your brilliant moves from analyzed games appear here."));
+    const message = noMatches ? "No games match these filters." : "Your brilliant moves from analyzed games appear here.";
+    UI.libList.replaceChildren(searching || el("div", { class: "lib-empty" }, message));
     return;
   }
-  UI.libBrilliant.replaceChildren(...entries.map(brilliantCard), ...(searching ? [searching] : []));
+  UI.libList.replaceChildren(...entries.map(brilliantCard), ...(searching ? [searching] : []));
 }
 function jumpToBrilliant(move) {
   const position = S.positions[move.ply];
@@ -9392,8 +9373,10 @@ function fillLibraryBrilliants() {
       return result && result.pgn === rec.pgn && needsBrilliants(rec) ? { ...rec, brilliants: result.moves } : rec;
     }));
     if (!saved) for (const id of found.keys()) _brilliantTried.delete(id);
-  })().finally(() => { _brilliantFill = null; renderBrilliantList(); });
-  renderBrilliantList();
+  })().finally(() => {
+    _brilliantFill = null;
+    if (S.libSort === "brilliant") renderLibrary();
+  });
   return _brilliantFill;
 }
 // The board colours and piece set the review board uses, for the image.

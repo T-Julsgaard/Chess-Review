@@ -84,36 +84,55 @@ test('saving a reviewed game records its brilliant moves', async t => {
   assert.deepEqual(saved.brilliants.map(move => [move.ply, move.san, move.side]), [[6, 'Nd4', 'b']]);
 });
 
-test('the Brilliant moves tab lists the moves and switches back to the games', async t => {
+function chooseLibraryOption(doc, label, option) {
+  const field = [...doc.querySelectorAll('#libControls .lib-dd')].find(node => node.querySelector('.lib-dd-lbl').textContent === label);
+  field.querySelector('.lib-dd-btn').click();
+  const choice = [...field.querySelectorAll('.lib-dd-opt')].find(button => button.textContent === option);
+  assert.ok(choice, `Missing ${option} in ${label}`);
+  choice.click();
+}
+
+test('the Brilliant moves sort respects both filters and switches back to games', async t => {
   const a = libraryApp(t), doc = a.dom.window.document;
   a.call('buildUI');
   const fen = positions()[6].fen;
-  a.state.library = [game('g1', 2, {meSide: 'b', opName: 'Rival', brilliants: [{ply: 6, san: 'Nd4', from: 'c6', to: 'd4', fen, moveNo: 3, side: 'b'}]})];
+  const brilliants = [{ply: 6, san: 'Nd4', from: 'c6', to: 'd4', fen, moveNo: 3, side: 'b'}];
+  a.state.library = [
+    game('g1', 2, {meSide: 'b', opName: 'Rival', result: 'win', type: 'Blitz', brilliants}),
+    game('g2', 1, {meSide: 'b', result: 'loss', type: 'Rapid', brilliants}),
+  ];
   a.call('renderLibrary');
-  assert.equal(doc.querySelector('#libBrilliant').hidden, true);
-  doc.querySelector('[data-view="brilliant"]').click();
+  assert.equal(doc.querySelector('#libraryRail .lib-views'), null);
+  assert.equal(doc.querySelectorAll('#libList .lib-card').length, 2);
+  chooseLibraryOption(doc, 'Sort', 'Brilliant moves');
   await settle();
-  assert.equal(doc.querySelector('#libList').hidden, true);
-  assert.equal(doc.querySelector('#libControls').hidden, true);
-  const cards = doc.querySelectorAll('#libBrilliant .bm-card');
+  assert.equal(doc.querySelector('#libControls .lib-dd-cur').textContent, 'Brilliant moves');
+  assert.equal(doc.querySelectorAll('#libList .bm-card').length, 2);
+  chooseLibraryOption(doc, 'Result', 'Wins');
+  const cards = doc.querySelectorAll('#libList .bm-card');
   assert.equal(cards.length, 1);
-  assert.equal(doc.querySelector('#libBrilliant').textContent.includes('null'), false);
+  assert.equal(doc.querySelector('#libList').textContent.includes('null'), false);
   assert.equal(cards[0].querySelector('.bm-move').textContent, '3… Nd4!!');
   assert.equal(cards[0].querySelector('.bm-opp').textContent, 'vs Rival');
   assert.match(cards[0].querySelector('.bm-details').textContent, /Lichess · 2026-11-03/);
-  assert.equal(doc.querySelector('[data-view="brilliant"]').getAttribute('aria-selected'), 'true');
-  doc.querySelector('[data-view="games"]').click();
-  assert.equal(doc.querySelector('#libList').hidden, false);
-  assert.equal(doc.querySelector('#libBrilliant').hidden, true);
+  chooseLibraryOption(doc, 'Type', 'Rapid');
+  assert.match(doc.querySelector('#libList').textContent, /No games match/);
+  chooseLibraryOption(doc, 'Type', 'Blitz');
+  assert.equal(doc.querySelectorAll('#libList .bm-card').length, 1);
+  chooseLibraryOption(doc, 'Sort', 'Most recent');
+  assert.equal(doc.querySelector('#libList .bm-card'), null);
+  assert.equal(doc.querySelectorAll('#libList .lib-card').length, 1);
+  chooseLibraryOption(doc, 'Sort', 'Brilliant moves');
+  assert.equal(doc.querySelector('#libList .bm-opp').textContent, 'vs Rival');
 });
 
 test('an empty collection says where brilliant moves come from', async t => {
   const a = libraryApp(t), doc = a.dom.window.document;
   a.call('buildUI');
   a.state.library = [game('g1', 1)];
-  a.call('setLibraryView', 'brilliant');
+  chooseLibraryOption(doc, 'Sort', 'Brilliant moves');
   await settle();
-  assert.match(doc.querySelector('#libBrilliant').textContent, /appear here/);
+  assert.match(doc.querySelector('#libList').textContent, /appear here/);
 });
 
 function brilliantReview(t) {
@@ -123,7 +142,7 @@ function brilliantReview(t) {
   a.state.library = [rec];
   a.call('buildUI');
   a.call('renderAll');
-  a.call('setLibraryView', 'brilliant');
+  chooseLibraryOption(a.dom.window.document, 'Sort', 'Brilliant moves');
   a.replace('startAnalysis', () => {});
   return {a, rec, move};
 }

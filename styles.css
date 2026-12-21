@@ -2775,28 +2775,11 @@ button { font-family: inherit; cursor: pointer; }
 .lc-status.unsolved { color: color-mix(in oklab, var(--q-blunder) 65%, var(--ink-3)); }
 @media (prefers-reduced-motion: reduce) { .lib-panel { transition: none; } }
 
-/* Library views — "Games" and "Brilliant moves", a two-part switch under the header. */
-.lib-views {
-  display: flex; gap: 3px; flex: none;
-  margin: 10px 16px 0; padding: 3px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--line);
-}
-.lib-views button {
-  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-  padding: 5px 8px; border: 0; border-radius: 6px; background: transparent; cursor: pointer;
-  font: inherit; font-size: 12px; font-weight: 700; color: var(--ink-3); white-space: nowrap;
-  transition: background .12s, color .12s;
-}
-.lib-views button:hover { color: var(--ink); }
-.lib-views button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px #0003; }
-.lib-views button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.lib-views + .lib-controls { padding-top: 10px; }
-.lib-controls[hidden], .lib-list[hidden] { display: none; }
 /* The Brilliant mark: a teal disc with "!!", as in the shared image. */
 .bm-badge {
   flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
   background: #26c2a3; color: #fff; font: 800 10px/1 var(--font-ui); letter-spacing: -.04em;
 }
-.bm-list { padding-top: 12px; }
 .bm-card .lc-top { padding-right: 26px; }
 .bm-move { font-family: var(--font-mono); font-weight: 800; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .bm-opp { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
