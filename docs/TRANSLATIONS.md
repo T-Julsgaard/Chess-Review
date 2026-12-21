@@ -21,6 +21,17 @@ Chess Review is in **English** by default. The other language choices are:
 | 简体中文 | `zh-Hans` | CN |
 | Dansk | `da` | DK |
 
+## Browser and store languages
+
+Chrome, Firefox and Edge read the extension name and short description from
+`_locales/<locale>/messages.json` through the message keys in `manifest.json`.
+The browser chooses this metadata using its locale, with English as the fallback.
+Chess Review still uses its own saved language for the interface.
+
+When adding an interface language, add both messages to its browser catalog.
+Use `pt_BR` for `pt-BR` and `zh_CN` for Simplified Chinese (`zh-Hans`).
+Run `node --test tests/manifest-locales.test.mjs` to check package coverage.
+
 ## What is translated
 
 - **Settings**: every category, tooltip, colour popover and readout, plus the language list behind the flag beside Settings.
