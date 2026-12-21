@@ -85,13 +85,13 @@ test('the learning board marks a mate played on the free board', async t => {
   assert.ok(marked.querySelector('.mate-glow')); assert.equal(marked.classList.contains('has-badge'), false);
   assert.ok(doc.querySelector('.learn-board > .mate-badge-layer .mate-badge'));
   assert.equal(doc.querySelector('.learn-board .mate-badge svg').dataset.checkmateStyle,'slab');
-  await a.call('setSetting','checkmateBadge','rounded');
-  assert.equal(doc.querySelector('.learn-board .mate-badge svg').dataset.checkmateStyle,'rounded');
+  await a.call('setSetting','checkmateBadge','upright');
+  assert.equal(doc.querySelector('.learn-board .mate-badge svg').dataset.checkmateStyle,'upright');
   w.render();
-  assert.equal(doc.querySelector('.learn-board .mate-badge svg').dataset.checkmateStyle,'rounded');
+  assert.equal(doc.querySelector('.learn-board .mate-badge svg').dataset.checkmateStyle,'upright');
 });
 
-test('all four checkmate options are self-contained round hash badges in both appearances', () => {
+test('all three checkmate options are self-contained round hash badges in both appearances', () => {
   const paths = new Set();
   for (const [style, glyph] of Object.entries(CHECKMATE_BADGES)) {
     paths.add(glyph.path);
@@ -106,7 +106,7 @@ test('all four checkmate options are self-contained round hash badges in both ap
       dom.window.close();
     }
   }
-  assert.equal(paths.size,4);
+  assert.equal(paths.size,3);
   assert.match(checkmateBadgeSvg({checkmateBadge:'constructor'}),/data-checkmate-style="slab"/);
   assert.match(checkmateBadgeSvg(),/data-checkmate-style="slab"/);
   assert.equal(Object.keys(CHECKMATE_BADGES)[0],'slab');
@@ -118,7 +118,8 @@ test('checkmate picker saves designs, updates mounted marks and retains them thr
   a.state.idx = a.state.total; a.call('paintBoard');
   a.call('toggleSettings');
   [...doc.querySelectorAll('.set-sect-head')].find(node=>node.textContent==='Badges').click();
-  assert.equal(doc.querySelectorAll('[data-checkmate-picker] .lib-dd-opt').length,4);
+  const options = [...doc.querySelectorAll('[data-checkmate-picker] .lib-dd-opt')];
+  assert.deepEqual(options.map(option => option.dataset.value), ['slab','upright','slanted']);
   const layer=doc.querySelector('.mate-badge-layer');
   for(const style of Object.keys(CHECKMATE_BADGES)) {
     doc.querySelector(`.lib-dd-opt[data-setting="checkmateBadge"][data-value="${style}"]`).click(); await settle();
@@ -137,6 +138,8 @@ test('checkmate picker saves designs, updates mounted marks and retains them thr
   assert.equal(doc.querySelector('.mate-badge svg').dataset.checkmateStyle,'slanted');
   await a.call('setSetting','checkmateBadge','<svg>');
   assert.equal(a.store.settings.checkmateBadge,'slab');
+  a.state.settings.checkmateBadge='rounded'; a.call('migrateVisualAssetSettings',a.state.settings);
+  assert.equal(a.state.settings.checkmateBadge,'slab');
   a.state.settings.checkmateBadge='constructor'; a.call('migrateVisualAssetSettings',a.state.settings);
   assert.equal(a.state.settings.checkmateBadge,'slab');
 });

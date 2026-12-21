@@ -18,7 +18,7 @@ test('Enamel keeps ink contrast above 4.5:1 for every category and checkmate', (
   }
 });
 
-test('Enamel renders numbers, every matching symbol and all four checkmate hashes', () => {
+test('Enamel renders numbers, every matching symbol and all checkmate hashes', () => {
   const verify = (svg, category) => {
     const dom = new JSDOM(svg,{contentType:'image/svg+xml'}), doc = dom.window.document;
     const {rim,ink,face} = ENAMEL_PALETTE[category];

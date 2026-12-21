@@ -60,14 +60,27 @@ test('symbols render only for their category and saved selections reject unrelat
   for (const category of Object.keys(withdrawn)) assert.equal(categoryBadgeSymbol(category, {badgeSymbols:withdrawn}), 'numbers');
 });
 
+test('retired Excellent and Miss symbols fall back to number notation', () => {
+  for (const [category, symbols] of Object.entries({excellent:['laurel','diamond','medal'], miss:['hourglass','bypass']})) {
+    for (const symbol of symbols) {
+      const badgeSymbols = {[category]:symbol};
+      assert.equal(categoryBadgeSymbol(category, {badgeSymbols}), 'numbers');
+      assert.deepEqual(cleanBadgeSymbols(badgeSymbols), {});
+    }
+  }
+});
+
 test('Badges exposes category-specific choices with numbers first and the primary symbol immediately below', t => {
   const a = review(t), doc = a.dom.window.document; openSettings(a);
   const primary = {brilliant:'comet',great:'bolt',best:'crown',excellent:'doubleCheck',good:'leaf',book:'book',inacc:'wave',mistake:'drop',miss:'target',blunder:'fracture'};
+  assert.deepEqual(CATEGORY_SYMBOL_OPTIONS.excellent, ['doubleCheck', 'spark']);
+  assert.deepEqual(CATEGORY_SYMBOL_OPTIONS.miss, ['target', 'crossedBang']);
   const exposed = new Set();
   assert.equal(doc.querySelectorAll('.badge-symbol-row[data-symbol-category]').length, 10);
   assert.equal(doc.querySelectorAll('.badge-preview-item').length, 10);
   for (const [category, symbols] of Object.entries(CATEGORY_SYMBOL_OPTIONS)) {
     const choices = [...doc.querySelectorAll(`[data-symbol-category="${category}"] .lib-dd-opt`)];
+    assert.ok(choices.length <= 3, category + ' has more than three badge options');
     assert.deepEqual(choices.map(node => node.dataset.symbol), [...(category === 'book' ? [] : ['numbers']), ...symbols]);
     assert.equal(choices[category === 'book' ? 0 : 1].dataset.symbol, primary[category]);
     assert.equal(choices[0].getAttribute('aria-selected'), 'true');
@@ -105,13 +118,13 @@ test('individual selections refresh mounted badges, preserve focus and persist w
 test('an Excellent emblem persists through appearance changes', async t => {
   const a = review(t), doc = a.dom.window.document;
   a.state.classif[1] = 'excellent'; a.state.moveGrades[1] = 8; a.call('renderAll'); openSettings(a);
-  doc.querySelector('[data-symbol-category="excellent"] .lib-dd-opt[data-symbol="medal"]').click(); await settle();
-  assert.equal(mark(doc.querySelector('.sq-badge')), 'medal');
-  assert.equal(a.store.settings.badgeSymbols.excellent, 'medal');
+  doc.querySelector('[data-symbol-category="excellent"] .lib-dd-opt[data-symbol="spark"]').click(); await settle();
+  assert.equal(mark(doc.querySelector('.sq-badge')), 'spark');
+  assert.equal(a.store.settings.badgeSymbols.excellent, 'spark');
   await a.call('setSetting','badgeAppearance','ink-mineral');
-  assert.equal(mark(doc.querySelector('.sq-badge')), 'medal');
+  assert.equal(mark(doc.querySelector('.sq-badge')), 'spark');
   await a.call('setSetting','badgeAppearance','solid');
-  assert.equal(mark(doc.querySelector('.sq-badge')), 'medal');
+  assert.equal(mark(doc.querySelector('.sq-badge')), 'spark');
   await a.call('setCategoryBadgeSymbol','excellent','numbers');
   assert.equal(doc.querySelector('.sq-badge text').textContent, '8.0');
 });
@@ -190,8 +203,8 @@ test('independent edits from stale reviews merge without losing other categories
     view.context.browserAPI.storage.local = storage;
     Object.defineProperty(view.dom.window.navigator,'locks',{value:locks});
   }
-  await Promise.all([a.call('setCategoryBadgeSymbol','good','anchor'),b.call('setCategoryBadgeSymbol','miss','hourglass')]);
-  assert.deepEqual(data.settings.badgeSymbols,{good:'anchor',miss:'hourglass'});
+  await Promise.all([a.call('setCategoryBadgeSymbol','good','anchor'),b.call('setCategoryBadgeSymbol','miss','target')]);
+  assert.deepEqual(data.settings.badgeSymbols,{good:'anchor',miss:'target'});
   await a.call('setCategoryBadgeSymbol','good','numbers');
-  assert.deepEqual(data.settings.badgeSymbols,{miss:'hourglass'});
+  assert.deepEqual(data.settings.badgeSymbols,{miss:'target'});
 });

@@ -240,15 +240,15 @@ above; no font loading is needed to display these SVG symbols.
 The Simple and Detailed thumbs-up variants in `lib/category-badges.js` are original SVG artwork
 created for this project.
 
-The Rounded, Upright, Slanted and Slab checkmate hash badges in `lib/mate-mark.js`
+The Upright, Slanted and Slab checkmate hash badges in `lib/mate-mark.js`
 are original SVG artwork created for this project and distributed under GPL-3.0.
 
-The ten Emblems symbols in `lib/category-badges.js` (comet, bolt, crown, laurel,
-leaf, reference book, wave, drop, bypass and fractured shield) are original SVG
+The eight Emblems symbols in `lib/category-badges.js` (comet, bolt, crown,
+leaf, reference book, wave, drop and fractured shield) are original SVG
 artwork created for this project and distributed under GPL-3.0.
 
-The ten Tokens symbols in `lib/category-badges.js` (flame, key, summit, medal,
-anchor, scroll, offset, steps, hourglass and fallen king) are original SVG artwork
+The eight Tokens symbols in `lib/category-badges.js` (flame, key, summit,
+anchor, scroll, offset, steps and fallen king) are original SVG artwork
 created for this project and distributed under GPL-3.0.
 
 
