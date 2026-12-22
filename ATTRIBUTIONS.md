@@ -16,7 +16,6 @@ redistribution permission.
 - **[lightskip](https://github.com/lightskip)** — Contributor
 - **[titiyi](https://github.com/titiyi)** — Contributor
 - **[UnaiZelaia](https://github.com/UnaiZelaia)** — Contributor
-- **[R23RENNER](https://github.com/R23RENNER)** — Contributor who reported and investigated [delayed Chess.com game imports](https://github.com/T-Julsgaard/Chess-Review/issues/54)
 - **[T-Julsgaard](https://github.com/T-Julsgaard)** — Creator & lead developer
 
 ## Chess pieces (bundled SVG sets)
