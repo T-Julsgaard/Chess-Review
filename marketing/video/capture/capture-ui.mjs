@@ -404,8 +404,7 @@ try {
     console.log('popup');
   }
 } finally {
-  await closeSession(browser).catch(() => {});
-  await sleep(1500);
+  await closeSession(browser, session);
   fs.rmSync(workDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
 }
 console.log('done ->', OUT);

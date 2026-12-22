@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {season} from '../tests/helpers/profile-season.mjs';
-import {rowsKey} from '../lib/profile/store.js';
+import {seedProfileRows} from './profile-audit-helpers.mjs';
 
 // Laptop and desktop fit: every common viewport, at 100%, 125% and 150% display
 // scaling, keeps Accuracy, Quality and Engine free of scroll bars for 1–3 lines,
@@ -126,8 +126,7 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   }
   // Playstyle
   if (only === 'review') return finish();
-  const rows = season();
-  await run(`import('./browser-compat.js').then(({browserAPI})=>browserAPI.storage.local.set(${JSON.stringify({[rowsKey('chesscom', 'tester')]: {rows, months: [], since: 0, updatedAt: Date.now()}})}))`);
+  await seedProfileRows(review, call, season());
   await size(1920, 945, 1);
   await run(`import('./analysis.js').then(async m=>{m.S.settings.profileDepth='off';await m.openProfile();window.w=m.profileWorkspace;w.account='tester';await w.load();})`);
   await waitFor(review, "document.querySelector('.pv-story')?.dataset.slide==='cover'", 'Story cover');

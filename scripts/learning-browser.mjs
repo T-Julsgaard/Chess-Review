@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {files} from './package-inputs.mjs';
+import {loadUnpacked} from './load-unpacked.mjs';
 
 // Real packaged Chrome extension, isolated profile; test exports and screenshots
 // are written to disposable copies and never enter store packages.
@@ -40,7 +41,8 @@ const chrome=spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\
   '--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',
   // Exercise monitor presets on a host with non-default display scaling.
   ...(process.argv.includes('--viewport-preview')?['--force-device-scale-factor=1.5']:[]),
-  '--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],{windowsHide:true,stdio:'ignore'});
+  '--remote-debugging-pipe','--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],
+  {windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let ws;const keepAlive=setInterval(()=>{},1000);
 try {
@@ -50,8 +52,8 @@ try {
   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CDP timed out')),10000);ws.onopen=()=>{clearTimeout(timer);resolve();};ws.onerror=()=>{clearTimeout(timer);reject(Error('CDP failed'));};});
   let seq=0;const pending=new Map();
   ws.onmessage=event=>{const m=JSON.parse(event.data),p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}};
-  const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'));},method==='Extensions.loadUnpacked'?60000:20000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params,sessionId}));});
-  const loaded=await call('Extensions.loadUnpacked',{path:source});
+  const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'));},20000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params,sessionId}));});
+  const loaded={id:await loadUnpacked(chrome,source)};
   const tab=async url=>{const {targetId}=await call('Target.createTarget',{url});const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});return {targetId,sessionId};};
   const evaluate=async(t,expression)=>{const result=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},t.sessionId).catch(error=>{throw Error(error.message+' while evaluating: '+expression,{cause:error});});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
   const waitFor=async(t,expression,label)=>{for(let i=0;i<250;i++){if(await evaluate(t,expression))return;await sleep(100);}throw Error(label+' did not become ready');};

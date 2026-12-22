@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {season} from '../tests/helpers/profile-season.mjs';
-import {rowsKey} from '../lib/profile/store.js';
+import {seedProfileRows} from './profile-audit-helpers.mjs';
 
 export async function auditLearning({review, call, evaluate, waitFor, sleep, out, settingsOnly = false, motionOnly = false}) {
   const run = code => evaluate(review, code);
@@ -10,12 +10,12 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
     ...(motionOnly ? {m1: 2, m1Missed: row.cls === 'bullet' ? 2 : 0, think: row.cls === 'bullet' ? 2 : 75,
       myRating: row.cls === 'bullet' ? 1700 - i : 1200 + i, oppRating: row.cls === 'bullet' ? 1800 : 1400} : {})}));
   await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
-  await run(`import('./browser-compat.js').then(({browserAPI})=>browserAPI.storage.local.set(${JSON.stringify({[rowsKey('chesscom', 'tester')]: {rows, months: [], since: 0, updatedAt: Date.now()}})}))`);
+  await seedProfileRows(review, call, rows);
   await run(`import('./analysis.js').then(async m=>{m.S.settings.profileDepth='off';m.S.settings.uiAnim=true;await m.openProfile();window.w=m.profileWorkspace;w.account='tester';await w.load();})`);
   await waitFor(review, "document.querySelector('.pv-story')?.dataset.slide==='cover'", 'Story cover');
   await sleep(800);
   await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
-  if (settingsOnly) return auditSettings({review, call, run, sleep, out});
+  if (settingsOnly) return auditSettings({review, call, run, out});
   if (motionOnly) {
     await call('Page.bringToFront', {}, review.sessionId);
     await auditPanelMotion({run, sleep, waitFor: expression => waitFor(review, expression, 'Panel motion')});
@@ -270,12 +270,12 @@ async function auditPanelMotion({run, sleep, waitFor}) {
   console.log('Playstyle motion: all seven headline counters, opening meters/counts, stable comparison rows and comeback wrapping passed.');
 }
 
-async function auditSettings({review, call, run, sleep, out}) {
+async function auditSettings({review, call, run, out}) {
   const settingsLayout = [];
   for (const [width, height] of [[1920, 1080], [600, 800]]) {
     await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false}, review.sessionId);
     await run("document.querySelector('.pv-settings').click()");
-    await sleep(250);
+    await run("Promise.all(document.querySelector('.pv-settings-menu').getAnimations().map(a => a.finished)).then(() => true)");
     const measure = () => run(`(() => {
       const menu = document.querySelector('.pv-settings-menu');
       const pixel = document.createElement('canvas').getContext('2d');

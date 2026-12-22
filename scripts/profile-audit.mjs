@@ -2,37 +2,21 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {season} from '../tests/helpers/profile-season.mjs';
-import {rowsKey} from '../lib/profile/store.js';
+import {invokeInReview, seedProfileRows} from './profile-audit-helpers.mjs';
 
 export async function auditLearning({review, call, evaluate, waitFor, sleep, out}) {
   const run = code => evaluate(review, code);
-  // Keep fixture values separate from executable source, including quotes and markup.
-  const invoke = async (fn, ...values) => {
-    const {result, exceptionDetails} = await call('Runtime.evaluate', {expression: 'globalThis'}, review.sessionId);
-    if (exceptionDetails) throw Error(JSON.stringify(exceptionDetails));
-    try {
-      const response = await call('Runtime.callFunctionOn', {
-        objectId: result.objectId, functionDeclaration: fn.toString(),
-        arguments: values.map(value => ({value})), awaitPromise: true, returnByValue: true,
-      }, review.sessionId);
-      if (response.exceptionDetails) throw Error(JSON.stringify(response.exceptionDetails));
-      return response.result.value;
-    } finally { await call('Runtime.releaseObject', {objectId: result.objectId}, review.sessionId); }
-  };
   const rows = season();
-  await invoke(async function(items) {
-    const {browserAPI} = await import('./browser-compat.js');
-    await browserAPI.storage.local.set(items);
-  }, {[rowsKey('chesscom', 'tester')]: {rows, months: [], since: 0, updatedAt: Date.now()}});
+  await seedProfileRows(review, call, rows);
   await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
   // Exercise the real review-tab -> background -> offscreen -> Stockfish route.
   // A cached archived game keeps this check deterministic and offline.
   const engineGame = rows[0];
-  await invoke(async function(game) {
+  await invokeInReview(review, call, async function(game) {
     const [cache, source] = await Promise.all([import('./gamecache.js'), import('./lib/profile/pgn-source.js')]);
     await cache.setCachedMonth(source.monthUrl('tester', game.t), [{url: game.url, pgn: '[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 1-0'}]);
   }, {t: engineGame.t, url: engineGame.url});
-  const started = await invoke(async function(row) {
+  const started = await invokeInReview(review, call, async function(row) {
     const {browserAPI} = await import('./browser-compat.js');
     return browserAPI.runtime.sendMessage({type: 'profileEngine', action: 'start', job: {
       site: 'chesscom', account: 'tester', budget: 'quick', workers: 1, rows: [row],
