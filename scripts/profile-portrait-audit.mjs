@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {season} from '../tests/helpers/profile-season.mjs';
-import {rowsKey} from '../lib/profile/store.js';
+import {seedProfileRows} from './profile-audit-helpers.mjs';
 
 // Run with: node scripts/learning-browser.mjs --working-tree --profile-portrait
 export async function auditLearning({review, call, evaluate, waitFor, sleep, out}) {
@@ -12,8 +12,7 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
     await fs.writeFile(path.join(out, name + '.png'), Buffer.from(data, 'base64'));
   };
   assert.equal(await run("!!document.querySelector('.lang-overlay')"), false, 'No first-use language prompt');
-  const rows = season();
-  await run(`import('./browser-compat.js').then(({browserAPI})=>browserAPI.storage.local.set(${JSON.stringify({[rowsKey('chesscom', 'tester')]: {rows, months: [], since: 0, updatedAt: Date.now()}})}))`);
+  await seedProfileRows(review, call, season());
   await run(`import('./analysis.js').then(async m=>{m.S.settings.uiAnim=true;m.S.settings.pieceStyle='merida';m.S.settings.profileDepth='off';m.S.settings.profilePortraitStyle='assemble';document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await m.openProfile();const w=m.profileWorkspace;w.account='tester';w.renderHead();await w.load();w.go(w.deck.findIndex(s=>s.id==='twin'));})`);
   await waitFor(review, "!!document.querySelector('.profile-portrait-pieces')", 'Portrait mounted');
   const opening = await run("[...document.querySelectorAll('.profile-board > .sq')].map(sq=>sq.querySelector('.profile-piece')?.dataset.piece||null)");

@@ -8,13 +8,28 @@ whether a problem still occurs.
 
 ## Development dependency alerts
 
-All three packages below are transitive development dependencies of `web-ext`
-and are excluded from the browser store ZIPs. Checked on 2026-10-27:
+The root project uses npm for extension development and tests. The separate
+`marketing/video` project uses it for video production. Neither dependency
+tree is included in the browser store ZIPs. Dependabot monitors both lockfiles.
+Run `npm audit` and `npm audit --prefix marketing/video` to check them independently.
+
+The root overrides keep the following dependencies on patched releases.
+Remove each override when all of its consumers accept a fixed version.
+
+- `cheerio-select` and `css-select` request `css-what` 6. The override selects
+  [8.1.0 or later](https://github.com/advisories/GHSA-4x64-245j-54h4).
+- Cheerio and its parser adapters request `parse5` 7. Use
+  [8.1.1 or later](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+  across both the linter and jsdom.
+- `addons-linter@10.14.0` pins `semver` 7.8.5. Use
+  [7.8.6 or later](https://github.com/advisories/GHSA-rfgr-cjwv-66j6).
+- `fx-runner` pins an older `shell-quote` release. Keep the tested 1.12.x
+  fixes available to the extension development tools.
+
+### Previous development updates
 
 - Dependabot #10, [shell-quote command injection](https://github.com/advisories/GHSA-pqg4-j6r4-53mv):
-  upgraded from 1.10.0 to 1.12.0 (fixed in 1.11.0). An npm override is needed
-  because `fx-runner@1.6.0` pins 1.10.0. Remove the override once its dependency
-  accepts a fixed version.
+  upgraded from 1.10.0 to 1.12.0 (fixed in 1.11.0).
 - Dependabot #9, [source-map-js denial of service](https://github.com/advisories/GHSA-68fv-2mgg-jv7q):
   upgraded from 1.2.1 to the patched 1.2.2 within `css-tree`'s existing range.
 - Dependabot #8, [node-forge RSA signature verification](https://github.com/advisories/GHSA-86w9-cpqp-85rv):
@@ -41,20 +56,11 @@ AlgorithmIdentifiers with or without NULL. The disposable test key uses a
 
 ### Video-production dependencies
 
-Dependabot #11 affects `zod` in the separate `marketing/video` project, which is
-excluded from the browser store ZIPs. An npm override upgrades its declared
-transitive dependency from 4.5.4 to 4.6.7; the
+Remotion 4.0.551 uses Zod 4.6.7 in both its dependency declarations and
+the compiled `@remotion/studio-protocol` bundle. This resolves the
 [oversized-collection validation advisory](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
-is fixed in 4.6.6. Remotion 4.0.532 pins the older version, so retain the override
-until its dependency declarations accept a fixed release. Dependabot monitors
-both npm projects on the same weekly schedule.
-
-The override does not rewrite dependencies embedded in published bundles.
-`@remotion/studio-protocol@4.0.532` also embeds Zod 4.5.4 in its compiled output;
-this copy still requires an upstream rebuild (the current 4.0.539 release also
-declares 4.5.4). Its Studio HTTP protocol handlers enforce request-body size
-limits before parsing. A clean npm audit covers the declared dependency tree,
-not this embedded copy.
+without the former npm override. Keep the CLI and Remotion versions aligned
+when updating. Check embedded dependencies separately from the lockfile.
 
 ## Report a vulnerability privately
 

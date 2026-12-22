@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {season} from '../tests/helpers/profile-season.mjs';
-import {rowsKey} from '../lib/profile/store.js';
+import {seedProfileRows} from './profile-audit-helpers.mjs';
 
 export async function auditLearning({review, call, evaluate, waitFor, sleep, out, settingsOnly = false, motionOnly = false}) {
   const run = code => evaluate(review, code);
@@ -10,7 +10,7 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
     ...(motionOnly ? {m1: 2, m1Missed: row.cls === 'bullet' ? 2 : 0, think: row.cls === 'bullet' ? 2 : 75,
       myRating: row.cls === 'bullet' ? 1700 - i : 1200 + i, oppRating: row.cls === 'bullet' ? 1800 : 1400} : {})}));
   await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
-  await run(`import('./browser-compat.js').then(({browserAPI})=>browserAPI.storage.local.set(${JSON.stringify({[rowsKey('chesscom', 'tester')]: {rows, months: [], since: 0, updatedAt: Date.now()}})}))`);
+  await seedProfileRows(review, call, rows);
   await run(`import('./analysis.js').then(async m=>{m.S.settings.profileDepth='off';m.S.settings.uiAnim=true;await m.openProfile();window.w=m.profileWorkspace;w.account='tester';await w.load();})`);
   await waitFor(review, "document.querySelector('.pv-story')?.dataset.slide==='cover'", 'Story cover');
   await sleep(800);
