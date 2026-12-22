@@ -94,7 +94,7 @@ async function init() {
     if (stored[LANGUAGE_STORAGE_KEY]) await setPopupLanguage(stored[LANGUAGE_STORAGE_KEY]);
     const {pendingError} = stored;
     if (pendingError) {
-      await browserAPI.storage.local.remove("pendingError");
+      await browserAPI.storage.local.remove(["pendingError", "pendingErrorTab"]);
       setStatus(pendingError, true);
       $("manual").open = true;
       $("manualInput").focus();

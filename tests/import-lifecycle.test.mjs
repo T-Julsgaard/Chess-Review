@@ -68,6 +68,35 @@ test('background joins same-game requests, cancels replaced games, and acknowled
   shares[0].work.resolve();assert.equal((await share).ok,true);
 });
 
+test('a pending review blocks competing previews and a successful retry clears only its own popup error',async()=>{
+  let listener, previews = 0, review = deferred();
+  const storage = {}, sender = {frameId:0,tab:{id:7,url:'https://www.chess.com/game/12345678'}};
+  const context = vm.createContext({console, createImportRequest, checkImport:signal=>signal.throwIfAborted(),
+    browserAPI:{runtime:{onInstalled:{addListener(){}},onMessage:{addListener(fn){listener=fn;}}},commands:{onCommand:{addListener(){}}},
+      storage:{local:{async get(){return {...storage};},async set(value){Object.assign(storage,value);},async remove(keys){for(const key of keys) delete storage[key];}}}},
+    createButtonPreviewService:()=>({cancel(){},get:async()=>{previews++;return {ok:true};}}),
+    createPreviewRunner:()=>()=>{},loadGameFromTab:()=>{},isSupportedChessUrl:()=>true,
+    analyzeActiveTab:()=>review.promise,
+  });
+  vm.runInContext(fs.readFileSync(new URL('../background.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,''),context);
+  const send = type => new Promise(resolve => listener({type,key:'chesscom:12345678'},sender,resolve));
+  const first = send('freeGameReview');
+  assert.equal((await send('buttonPreview')).ok, false);
+  assert.equal(previews, 0);
+  review.reject(Object.assign(Error('Missing'), {code:'ARCHIVE_MISS'}));
+  assert.equal((await first).code, 'ARCHIVE_MISS');
+  assert.equal(storage.pendingError, 'Missing');
+  review = deferred();
+  review.resolve();
+  sender.tab.id = 8;
+  await send('freeGameReview');
+  assert.equal(storage.pendingError, 'Missing');
+  sender.tab.id = 7;
+  assert.equal((await send('freeGameReview')).ok, true);
+  assert.equal(storage.pendingError, undefined);
+  assert.equal((await send('buttonPreview')).ok, true);
+});
+
 test('preview messages require a supported top-level page, including Lichess metadata fallback routes',async()=>{
   let listener;const calls=[];
   const context=vm.createContext({console,

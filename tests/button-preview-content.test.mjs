@@ -38,6 +38,22 @@ function page(t,html,{site='chess',path,reply,prepare}={}) {
 }
 const result=(key='chesscom:12345678')=>({ok:true,key,estimated:true,accuracy:{w:91.24,b:72.06},players:{w:'Alice',b:'Bob'},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:3}}});
 
+test('a Chess.com archive miss explains the delay and leaves the button ready to retry', async t => {
+  const p = page(t, modal);
+  await p.flush();
+  const [button] = p.buttons();
+  button.click();
+  const error = 'Game missing from Chess.com’s public archives. If it just ended, retry in a few minutes or paste the PGN now.';
+  p.pending.find(entry => entry.message.type === 'freeGameReview').resolve({ok:false, code:'ARCHIVE_MISS', error});
+  await p.flush();
+  assert.equal(button.disabled, false);
+  assert.match(button.textContent, /Not in archive — retry/);
+  assert.equal(button.title, error);
+  button.click();
+  assert.equal(button.title, '');
+  assert.equal(p.sent.filter(msg => msg.type === 'freeGameReview').length, 2);
+});
+
 test('site buttons follow the chosen language without replacing the game or accuracy markup', async t => {
   const p = page(t, modal, {reply: () => ({...result(), me: 'w'})});
   await p.flush();

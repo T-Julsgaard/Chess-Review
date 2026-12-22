@@ -1,6 +1,6 @@
 # Privacy Policy — Chess Review
 
-_Last updated: 2026-11-09_
+_Last updated: 2026-12-22_
 
 Chess Review is a browser extension that reviews the chess games you play on
 **Chess.com** and **Lichess**. This policy explains exactly what the extension
@@ -28,9 +28,13 @@ services, as described below. Their own privacy notices explain that processing.
   **public Chess.com and Lichess APIs** (for example to retrieve the PGN by its id, or the
   games of players detected on the page or in local game history). These requests go directly from your
   browser to those chess platforms — the same services you are already using.
-- The content scripts read game identifiers, public player information, board
-  orientation and available moves from Chess.com/Lichess pages to support
-  review controls and game detection. This page access is separate from API requests.
+  If a finished Chess.com game is missing from the monthly archives, a review you
+  start can also check one public archive by time control for the exact game ID.
+  Automatic previews skip that extra lookup.
+- On Chess.com and Lichess, the extension reads game identifiers, player information
+  and board orientation from the page to detect games and display review controls.
+  On Lichess it also reads the available replay PGN and moves as a fallback if the
+  export fails. On Chess.com it does not read the page's move list.
 - Lookup requests disclose the requested username/game identifier to the relevant
   platform, which also receives normal network information such as your IP address.
 - Searching by username from an empty review requests the selected month's public games
@@ -38,7 +42,9 @@ services, as described below. Their own privacy notices explain that processing.
 - **Player profile** (opened with **Playstyle**) builds a recap of a player's
   games. It fetches that player's public game archive (Chess.com monthly archives, or the
   Lichess game export) directly from the platform, replays the games locally and keeps a
-  compact per-game summary on your device. Finished months are never fetched twice. The
+  compact per-game summary on your device. It reuses cached archives and can recheck
+  a recently ended month while late games appear. It can also include games already
+  retrieved on this device for that player through the public Chess.com API. The
   optional **engine check** analyses a sample of those games with the bundled Stockfish at
   depth 8, only when you start it, in the same hidden extension document (Chrome) or
   background page (Firefox) used for previews. You can build a profile for any public username;

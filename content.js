@@ -1,6 +1,5 @@
-// content.js — runs on chess.com pages. Reads game IDs, public player information,
-// orientation for popup/background requests, with move-list text
-// as an explicit fallback. Adds extension-owned review controls to post-game UI.
+// content.js — runs on chess.com pages. Reports game IDs, player information
+// and board orientation. Adds review controls to the post-game UI.
 
 // Load banner: confirms the content script is actually running on this page.
 console.log("[Chess Analyzer] content script active on", location.href);
@@ -13,7 +12,7 @@ const browserAPI = typeof browser !== "undefined" ? browser : chrome;
 // script and can't import the module). The type segment is optional and may be any word, so a bare
 // /game/<id>, /game/live|daily/<id>, the review URL (/analysis/game/live/<id>/review), and a future
 // new type word all resolve. Matching keys on the numeric id everywhere downstream.
-const GAME_ID_RE = /\/game\/(?:([a-z][a-z-]*)\/)?(\d{4,})/i;
+const GAME_ID_RE = /\/game\/(?:([a-z][a-z-]*)\/)?(\d{4,})(?=[/?#]|$)/i;
 function parseGameId(path) {
   const m = String(path).match(GAME_ID_RE);
   return m ? { type: (m[1] || "live").toLowerCase(), id: m[2] } : null;
@@ -28,31 +27,6 @@ function detectFlip() {
     if (/^(false|0|no|off)$/.test(v)) return false;
   } catch {}
   return detectBoardFlip();
-}
-
-// Best-effort: try to collect SAN moves from the DOM move list if the API
-// doesn't have the game yet. Returns a string of move text or null.
-// The selectors are heuristic and may change — hence fallback only.
-function readMoveListText() {
-  const selectors = [
-    "[data-ply] .node-highlight-content",
-    ".main-line-row .node",
-    ".move-list-component .node",
-    "wc-simple-move-list .node",
-    ".node",
-  ];
-  for (const sel of selectors) {
-    const nodes = document.querySelectorAll(sel);
-    if (nodes.length >= 2) {
-      const tokens = [];
-      nodes.forEach((n) => {
-        const t = (n.textContent || "").trim();
-        if (t) tokens.push(t);
-      });
-      if (tokens.length >= 2) return tokens.join(" ");
-    }
-  }
-  return null;
 }
 
 // ---- Username detection: find whose perspective the board is shown from (POV).
@@ -423,13 +397,19 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
     event.stopPropagation();
     btn.disabled = true;
     // Stay busy until the bounded background operation settles.
+    globalThis.ChessReviewButtonPreview?.setTitle?.(btn, "");
     setReviewLabel(label, "Opening review…");
     try {
       // After an extension reload the old content script loses its context — sendMessage throws
       // (Chrome) or rejects (Firefox), depending on when the context is invalidated.
       browserAPI.runtime.sendMessage({ type: "freeGameReview", gameKey: location.origin + location.pathname + location.search }).then((result) => {
         if (result?.ok) resetFreeReviewButton(btn, label);
-        else {btn.disabled = false; setReviewLabel(label, "Couldn't open review — retry");}
+        else {
+          btn.disabled = false;
+          const missing = result?.code === "ARCHIVE_MISS";
+          setReviewLabel(label, missing ? "Not in archive — retry" : "Couldn't open review — retry");
+          if (missing) globalThis.ChessReviewButtonPreview?.setTitle?.(btn, result.error);
+        }
       }).catch(() => {
         btn.disabled = false;
         setReviewLabel(label, "Reload the page ↻");
@@ -620,12 +600,7 @@ browserAPI.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       countries: detectCountries(), // { usernameLower: countryId } scraped from the player flags
       flip: detectFlip(),         // explicit URL hint or displayed board (true=Black at bottom)
       perspective: detectPerspective(), // signed-in account + bottom player, for identity
-      moveListText: parsed ? null : null, // only filled on explicit fallback below
     });
-    return true;
-  }
-  if (msg && msg.type === "getDomMoves") {
-    sendResponse({ ok: true, moveListText: readMoveListText() });
     return true;
   }
 });

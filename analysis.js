@@ -8078,6 +8078,7 @@ const CONTRIBUTORS = [
   { name: "lightskip", username: "lightskip", role: "Contributor" },
   { name: "titiyi", username: "titiyi", role: "Contributor" },
   { name: "UnaiZelaia", username: "UnaiZelaia", role: "Contributor" },
+  { name: "R23RENNER", username: "R23RENNER", role: "Contributor" },
   { name: "T-Julsgaard", username: "T-Julsgaard", role: "Creator & lead developer" },
 ];
 const REPO_URL = "https://github.com/T-Julsgaard/Chess-Review";

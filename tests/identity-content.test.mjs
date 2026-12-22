@@ -22,8 +22,24 @@ function page(t, {site, html, path, htmlClass = '', bodyAttrs = ''}) {
   w.eval(site === 'chess' ? chess : lichess);
   return {w, sent, warnings, runTimers:() => timers.splice(0).forEach(fn => fn()),
     accounts:() => JSON.parse(JSON.stringify(sent.filter(m => m.type === 'accountSeen'))),
-    info() {let reply; listeners[0]({type:'getGameInfo'}, {}, value => {reply = value;}); return reply;}};
+    info(type = 'getGameInfo') {let reply; listeners[0]({type}, {}, value => {reply = value;}); return reply;}};
 }
+
+test('Chess.com reports game metadata only, even when a move list is present', t => {
+  const p = page(t, {site:'chess', path:'/game/live/12345678',
+    html:'<div class="move-list-component"><span class="node">d4</span><span class="node">d5</span></div>'});
+  const info = p.info();
+  assert.equal(info.gameId, '12345678');
+  for (const key of ['moveListText', 'movetext', 'pgn']) assert.ok(!(key in info));
+  assert.equal(p.info('getDomMoves'), undefined);
+});
+
+test('Lichess still provides its replay PGN for offline fallback', t => {
+  const pgn = '[Event "Test"]\n[Result "1-0"]\n\n1. d4 d5 1-0';
+  const p = page(t, {site:'lichess', path:'/abcdefgh',
+    html:'<div class="analyse__underboard"><pre class="pgn">' + pgn + '</pre></div>'});
+  assert.equal(p.info().pgn, pgn);
+});
 
 test('Lichess reports the signed-in account from the page body once', t => {
   const p = page(t, {site:'lichess', path:'/abcdefgh', bodyAttrs:'data-user="alice" data-username="Alice"', html:'<button id="user_tag">Alice</button>'});

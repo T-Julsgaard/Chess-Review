@@ -76,7 +76,17 @@ function reviewForTab(tabId, gameKey) {
   if (previous?.gameKey === gameKey) return previous.promise;
   previous?.request.cancel();
   const entry = {gameKey, request:createImportRequest()};
-  entry.promise = runAnalyze(stashError, tabId, entry.request.signal).finally(() => {
+  entry.promise = runAnalyze(error => stashError(error, tabId), tabId, entry.request.signal).then(async result => {
+    // A successful retry resolves the previous message for this tab. Don't
+    // show it later when the player opens the popup on an unrelated game.
+    if (result.ok && tabId != null) {
+      try {
+        const {pendingErrorTab} = await browserAPI.storage.local.get("pendingErrorTab");
+        if (pendingErrorTab === tabId) await browserAPI.storage.local.remove(["pendingError", "pendingErrorTab"]);
+      } catch {}
+    }
+    return result;
+  }).finally(() => {
     entry.request.dispose();
     if(pendingReviews.get(tabId) === entry)pendingReviews.delete(tabId);
   });
@@ -118,6 +128,9 @@ browserAPI.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg?.type === 'buttonPreview' || msg?.type === 'cancelButtonPreview') {
     if (sender.frameId !== 0 || !sender.tab || !isSupportedChessUrl(sender.url || sender.tab.url)) return;
     if (msg.type === 'cancelButtonPreview') {buttonPreviews.cancel(sender.tab.id,msg.key); return;}
+    // The preview has its own retry timer. It must not start another
+    // archive search while the user's review is waiting for publication.
+    if (pendingReviews.has(sender.tab.id)) {sendResponse({ok:false, key:msg.key}); return true;}
     buttonPreviews.get(sender.tab.id,msg.key).then(sendResponse);
     return true;
   }
@@ -185,21 +198,21 @@ async function runAnalyze(onFail, tabId = null, signal) {
   } catch (err) {
     // Only a "can't see the game on the page" failure is worth a reload (the SPA hasn't exposed
     // the finished game yet). Username/archive/network errors won't be fixed by reloading.
-    if (err.code !== "NO_GAME") { if(!request.signal.aborted)onFail(err); return {ok:false,error:err.message}; }
+    if (err.code !== "NO_GAME") { if(!request.signal.aborted)onFail(err); return {ok:false,error:err.message,code:err.code}; }
     try {
       await reloadActiveAndAnalyze(undefined, err.tabId, {signal:request.signal});
       return {ok:true};
     } catch (err2) {
       console.warn("[Chess Analyzer] couldn't analyze active game:", (err2 && err2.message) || err.message);
       if(!request.signal.aborted)onFail(err2 || err);
-      return {ok:false,error:(err2 || err).message};
+      return {ok:false,error:(err2 || err).message,code:(err2 || err).code};
     }
   } finally {request.dispose();}
 }
 
 // Stash the failure reason so the popup can surface it (with the paste box open) next time it opens.
-function stashError(err) {
-  try { browserAPI.storage.local.set({ pendingError: (err && err.message) || "" }); } catch {}
+async function stashError(err, tabId = null) {
+  try { await browserAPI.storage.local.set({ pendingError: (err && err.message) || "", pendingErrorTab: tabId }); } catch {}
 }
 
 function showBadgeError() {

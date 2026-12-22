@@ -1,7 +1,5 @@
-// lichess-content.js — runs on lichess.org pages. Same message interface as content.js
-// (getGameInfo / getDomMoves) but adapted to Lichess's DOM. Reads the game id
-// from the page and, best-effort, the move list and board orientation. The PGN
-// itself is fetched from Lichess's public API by analyze-flow (this script only reports the id).
+// lichess-content.js — reports the game ID, player information and board orientation.
+// The replay PGN and moves provide a fallback if the Lichess export fails.
 
 console.log("[Chess Analyzer] lichess content script active on", location.href);
 

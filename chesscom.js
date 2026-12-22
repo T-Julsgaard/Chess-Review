@@ -4,9 +4,10 @@
 // Public API (no key/login required):
 //   https://api.chess.com/pub/player/{user}/games/archives
 //   https://api.chess.com/pub/player/{user}/games/{YYYY}/{MM}
+//   https://api.chess.com/pub/player/{user}/games/live/{baseSeconds}/{incrementSeconds}
 // Each game has, among other fields, { url, pgn, white, black, end_time, time_class, ... }
 
-import { getCachedGame, setCachedGame, getCachedMonth, setCachedMonth } from "./gamecache.js";
+import { getCachedGame, setCachedGame, getCachedMonth, setCachedMonth, recentCachedGames } from "./gamecache.js";
 import {fetchImport, checkImport, importDelay} from "./lib/import-request.js";
 
 const API = "https://api.chess.com/pub";
@@ -21,7 +22,7 @@ const API = "https://api.chess.com/pub";
 // "rapid" or a renamed segment still resolves):
 //   /game/live/123        /game/daily/123        /game/123 (bare, just-finished)
 //   /analysis/game/live/123/review        …/game/rapid/123 (hypothetical future word)
-export const GAME_ID_RE = /\/game\/(?:([a-z][a-z-]*)\/)?(\d{4,})/i;
+export const GAME_ID_RE = /\/game\/(?:([a-z][a-z-]*)\/)?(\d{4,})(?=[/?#]|$)/i;
 
 /** Parse a chess.com game ID + type from a URL/pathname. Returns { type, id } or null. */
 export function parseGameId(urlOrPath) {
@@ -69,8 +70,7 @@ export function gameFlip(game, urlOrPath) {
 
 // chess.com's public API is heavily CDN-cached and their guidance is to keep requests serial; when
 // you do hit the rate limit it answers 429 (often with Retry-After). We honour that with a short
-// backoff + a couple of retries so a transient throttle doesn't turn a findable game into "not found"
-// (the deep search treats a thrown month as empty). 404/empty months still throw straight through.
+// backoff + a couple of retries. An incomplete search still reports its first error on a miss.
 
 // Shared fetch with retry for 429/5xx. Returns parsed JSON or throws on permanent error.
 // 404 is treated as a permanent error here (unlike month fetches where 404 = empty).
@@ -80,10 +80,14 @@ async function fetchWithRetry(url, { retries = 2, treat404asError = true, signal
     const res = await fetchImport(url, { headers: { Accept: "application/json" }, signal });
     if (res.ok) return res.json();
     if (res.status === 429 && attempt < retries) {
-      const ra = parseInt(res.headers.get("Retry-After") || "", 10);
-      const waitMs = Number.isFinite(ra) ? ra * 1000 : 1000 * (attempt + 1);
-      await importDelay(Math.min(waitMs, 8000), signal);
-      continue;
+      const ra = res.headers.get("Retry-After")?.trim() || "";
+      const delay = /^\d+$/.test(ra) ? Number(ra) * 1000 : Date.parse(ra) - Date.now();
+      const waitMs = Number.isFinite(delay) ? Math.max(0, delay) : 1000 * (attempt + 1);
+      // Stop rather than retrying before a longer server-requested cooldown.
+      if (waitMs <= 8000) {
+        await importDelay(waitMs, signal);
+        continue;
+      }
     }
     if (res.status >= 500 && res.status < 600 && attempt < retries) {
       await importDelay(1000 * (attempt + 1), signal);
@@ -109,107 +113,153 @@ export async function fetchMonthGames(archiveUrl, {signal} = {}) {
 const slug = (username) => encodeURIComponent(String(username).toLowerCase());
 // The monthly-archive URL is fully deterministic (…/games/YYYY/MM, by UTC month), so we can hit a
 // month directly without first downloading the archives index.
-function monthArchiveUrl(username, date) {
+export function monthArchiveUrl(username, date) {
   const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
   return `${API}/player/${slug(username)}/games/${date.getUTCFullYear()}/${mm}`;
 }
 
-/**
- * Find a specific game by its game ID. Tuned for snappy "analyze the game I'm on":
- *   1) Fast path — a just-finished game lives in the current (or previous) UTC-month archive, whose
- *      URL is deterministic. Use cached previous-month matches, then fetch months serially.
- *   2) Slow path — only if that misses (an older game, opened from its review URL) do we pull the
- *      archives index and page back, newest → oldest, serially until the game is found.
- * Returns the game object (incl. .pgn) or null.
- */
-export async function findGameById(username, gameId, opts = {}) {
+// A game fetched through the opponent may be missing from this player's archive.
+// Only supplement recent results with completed API games for this exact account.
+export async function recentChesscomGames(username, now = new Date()) {
+  const name = String(username || "").trim().toLowerCase();
+  if (!name) return [];
+  const end = now.getTime() / 1000;
+  const games = await recentCachedGames("chesscom");
+  return games.filter(game => game && usableGame(game, parseGameId(game.url)?.id)
+    && game.end_time >= end - 86400 && game.end_time <= end
+    && [game.white, game.black].some(side => side?.username?.toLowerCase() === name));
+}
+
+function usableGame(game, want) {
+  return !!want && parseGameId(game?.url)?.id === want && typeof game.pgn === "string"
+    && !!game.pgn.trim() && !/^\s*<|^\[Result\s+"\*"\]|\*\s*$/m.test(game.pgn);
+}
+
+export async function cachedChesscomGame(id) {
+  const game = await getCachedGame("chesscom", id);
+  return usableGame(game, String(id)) ? game : null;
+}
+
+/** Look up one exact game across one or more players' public archives, serially. */
+export async function findGameById(players, gameId, opts = {}) {
   checkImport(opts.signal);
   const want = String(gameId);
-  // Cache first: a game's PGN is immutable, so if we've fetched this id before (from either player's
-  // archive, in any session) we return it with zero API calls.
-  const cached = await getCachedGame("chesscom", want);
+  const cached = await cachedChesscomGame(want);
   checkImport(opts.signal);
-  if (cached && cached.pgn) return cached;
+  if (cached?.pgn) return cached;
 
-  const game = await searchGameById(username, want, opts);
-  if (game && game.pgn) setCachedGame("chesscom", want, game); // fire-and-forget; never blocks the result
+  const names = Array.isArray(players) ? players : [players];
+  const game = await searchGameById(names, want, opts);
+  if (game) void setCachedGame("chesscom", want, game);
   return game;
 }
 
-// The actual archive search behind findGameById's cache.
-async function searchGameById(username, want, { monthsBack = 18, signal } = {}) {
-  const matchIn = (games) => (games || []).find((g) => { const p = parseGameId(g.url); return p && p.id === want; }) || null;
+// A game URL carries no clock settings. Use the player's last live control as
+// a search hint only. The PubAPI returns monthly games oldest to newest.
+function liveArchiveHint(name, games) {
+  const last = games.findLast(game => parseGameId(game?.url)?.type === "live" && game.time_class !== "daily");
+  const control = /^(\d{1,5})(?:\+(\d{1,4}))?$/.exec(last?.time_control);
+  if (!control) return null;
+  return `${API}/player/${slug(name)}/games/live/${control[1]}/${control[2] || "0"}`;
+}
 
-  // Fetch a month with proper error handling: retry 429/5xx, rethrow other errors.
-  // Returns { games: [], error: null } on success, or throws on permanent failure.
-  async function fetchMonthWithRetry(url) {
-    for (let attempt = 0; ; attempt++) {
-      checkImport(signal);
-      const res = await fetchImport(url, { headers: { Accept: "application/json" }, signal });
-      if (res.ok) return { games: (await res.json()).games || [], error: null };
-      if (res.status === 429 && attempt < 2) {
-        const ra = parseInt(res.headers.get("Retry-After") || "", 10);
-        const waitMs = Number.isFinite(ra) ? ra * 1000 : 1000 * (attempt + 1);
-        await importDelay(Math.min(waitMs, 8000), signal);
-        continue;
-      }
-      if (res.status >= 500 && res.status < 600 && attempt < 2) {
-        await importDelay(1000 * (attempt + 1), signal);
-        continue;
-      }
-      // 404 = empty month, treat as no games (not an error)
-      if (res.status === 404) return { games: [], error: null };
-      // Other 4xx = permanent error (bad username, etc.), propagate
-      throw new Error(`HTTP ${res.status} at ${url}`);
-    }
-  }
-
-  // 1) Fast path: current + previous UTC month, SERIALLY (chess.com asks for serial requests).
-  //    The just-finished game is almost always here. The previous month IS immutable, so we
-  //    opportunistically cache it for a future deep search.
+async function searchGameById(names, want, { monthsBack = 18, signal, retryCurrent = false, liveFallback = false } = {}) {
+  const match = games => games?.find(game => usableGame(game, want));
   const now = new Date();
   const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
-  const curUrl = monthArchiveUrl(username, now);
-  const prevUrl = monthArchiveUrl(username, prev);
-  const cachedPrev = await getCachedMonth(prevUrl);
-  checkImport(signal);
-  const cachedHit = matchIn(cachedPrev);
-  if (cachedHit) return cachedHit;
-  const errors = [];
-  
-  // Fetch current month first
-  let curResult;
-  try { curResult = await fetchMonthWithRetry(curUrl); } catch (error) { checkImport(signal); errors.push(error); curResult = {games:[]}; }
-  let hit = matchIn(curResult.games);
-  if (hit) return hit;
-  
-  // Then fetch previous month
-  let prevResult;
-  try { prevResult = cachedPrev?.length ? {games:cachedPrev} : await fetchMonthWithRetry(prevUrl); } catch (error) { checkImport(signal); errors.push(error); prevResult = {games:[]}; }
-  if (prevResult.games.length) setCachedMonth(prevUrl, prevResult.games); // immutable → safe; fire-and-forget
-  hit = matchIn(prevResult.games);
-  if (hit) return hit;
-
-  // 2) Deep path: page back through the archive index newest → oldest, SERIALLY.
-  //    Every month here is OLDER than the current one, hence immutable — so we read the
-  //    month cache first (a hit costs no API call) and cache any month we do fetch.
-  let archives;
-  try { archives = await fetchArchives(username, {signal}); } catch (error) { checkImport(signal); throw errors[0] || error; }
-  const done = new Set([curUrl, prevUrl]);
-  const toSearch = archives.slice(-Math.max(1, monthsBack)).reverse().filter((u) => !done.has(u));
-  for (const url of toSearch) {
+  const players = names.map(name => ({
+    name, current: monthArchiveUrl(name, now), previous: monthArchiveUrl(name, prev),
+  }));
+  let firstError, liveUrl, retryAt;
+  const recheck = [];
+  function recordError(error) {
     checkImport(signal);
-    let games = await getCachedMonth(url);
-    if (games == null) {
-      let result;
-      try { result = await fetchMonthWithRetry(url); } catch (error) { checkImport(signal); errors.push(error); continue; }
-      games = result.games;
-      if (games.length) setCachedMonth(url, games); // immutable past month → cache forever
-    }
-    const m = matchIn(games);
-    if (m) return m;
+    if (error.status === 429) throw error;
+    firstError ||= error;
   }
-  if (errors.length) throw errors[0];
+  async function searchMonth(url, past, player) {
+    try {
+      checkImport(signal);
+      const games = await fetchMonthGames(url, {signal});
+      if (past && games.length) void setCachedMonth(url, games);
+      const hit = match(games);
+      if (!hit && player) {
+        if (retryCurrent && recheck.length < 2) {
+          recheck.push(url);
+          retryAt = Date.now() + 5000;
+        }
+        if (liveFallback && !liveUrl) liveUrl = liveArchiveHint(player, games);
+      }
+      return hit;
+    } catch (error) {
+      recordError(error);
+      return null;
+    }
+  }
+
+  // A 200 response may still be missing a game. Give the first two
+  // successful monthly lookups one retry, even if an old archive failed.
+  async function recheckCurrent() {
+    for (const url of recheck.splice(0)) {
+      const hit = await searchMonth(url, false);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  // A just-finished game may be published for one player before the other.
+  // Check both current months before downloading anyone's older history.
+  const uncachedPrevious = [];
+  for (const {current, previous, name} of players) {
+    const cached = await getCachedMonth(previous);
+    checkImport(signal);
+    if (!cached?.length) uncachedPrevious.push(previous);
+    const hit = match(cached) || await searchMonth(current, false, name);
+    if (hit) return hit;
+  }
+  for (const previous of uncachedPrevious) {
+    const hit = await searchMonth(previous, true);
+    if (hit) return hit;
+  }
+  for (const {name, current, previous} of players) {
+    if (recheck.length && Date.now() >= retryAt) {
+      const hit = await recheckCurrent();
+      if (hit) return hit;
+    }
+    let archives;
+    try { archives = await fetchArchives(name, {signal}); }
+    catch (error) { recordError(error); continue; }
+    for (const url of archives.slice(-Math.max(1, monthsBack)).reverse()) {
+      if (url === current || url === previous) continue;
+      const cached = await getCachedMonth(url);
+      checkImport(signal);
+      if (!cached && recheck.length && Date.now() >= retryAt) {
+        const recent = await recheckCurrent();
+        if (recent) return recent;
+      }
+      const hit = cached ? match(cached) : await searchMonth(url, true);
+      if (hit) return hit;
+    }
+  }
+
+  if (recheck.length) {
+    const remaining = retryAt - Date.now();
+    if (remaining > 0) await importDelay(remaining, signal);
+    const hit = await recheckCurrent();
+    if (hit) return hit;
+  }
+  // The documented time-control archive can contain thousands of games.
+  // Make at most one request after the normal lookup, never for previews.
+  if (liveUrl) {
+    try {
+      const data = await fetchWithRetry(liveUrl, {signal, retries:0, treat404asError:false});
+      const hit = match(data.games);
+      if (hit) return hit;
+    } catch (error) {
+      recordError(error);
+    }
+  }
+  if (firstError) throw firstError;
   return null;
 }
 

@@ -1,13 +1,12 @@
 // analyze-flow.js — shared flow used by both the popup (click) and background
 // (shortcut): find the game from the active chess tab and open the analysis beside it.
 
-import { findGameById, gameMeta, parseFlip, parseGameId, parseUsername, gameFlip } from "./chesscom.js";
+import { cachedChesscomGame, findGameById, gameMeta, parseFlip, parseGameId, parseUsername, gameFlip } from "./chesscom.js";
 import { parseLichessGameId, parseLichessFlip, fetchGamePgn as fetchLichessPgn } from "./lichess.js";
 import { browserAPI } from "./browser-compat.js";
 import {createImportRequest, checkImport, importDelay, waitImport} from "./lib/import-request.js";
 import {archivePlayers} from "./lib/player-history.js";
 import {cleanPerspective} from "./lib/identity.js";
-import {getCachedGame} from "./gamecache.js";
 import {assertReviewableVariant, chesscomVariantsPage, unsupportedVariantMessage} from "./lib/variant.js";
 
 // Chess.com serves its Variants games (/variants/<name>/game/<id>) outside the public
@@ -159,7 +158,7 @@ export async function analyzeActiveTab(username, tabId = null, {signal} = {}) {
     const tab = await waitImport(tabId == null ? getActiveTab() : browserAPI.tabs.get(tabId), request.signal);
     if (!tab) throw new Error("Could not find the active tab.");
     try {
-      const payload = await waitImport(loadTabGamePayload(tab, username, request.signal), request.signal);
+      const payload = await waitImport(loadTabGamePayload(tab, username, request.signal, {retryCurrent:true}), request.signal);
       await openAnalysisTab(payload, {signal:request.signal, sourceTabId:tab.id});
     } catch (err) {
       // Keep retries attached to this game even if the user changes the active tab.
@@ -178,7 +177,26 @@ export async function loadGameFromTab(tabId, {signal} = {}) {
   return loadTabGamePayload(tab, undefined, signal);
 }
 
-async function loadTabGamePayload(tab, username, signal) {
+async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType) {
+  let game;
+  try {
+    const retry = retryCurrent && !variantsPage;
+    game = await findGameById(candidates, gameId, {
+      signal, retryCurrent:retry, liveFallback:retry && gameType === "live",
+    });
+  } catch (error) {
+    checkImport(signal);
+    if (variantsPage) throw variantsPageError(variantsPage);
+    throw new Error("Some game archives could not be loaded. Retry or paste the PGN.", {cause:error});
+  }
+  if (game?.pgn) return game;
+  if (variantsPage) throw variantsPageError(variantsPage);
+  const error = new Error("Game missing from Chess.com’s public archives. If it just ended, retry in a few minutes or paste the PGN now.");
+  error.code = "ARCHIVE_MISS";
+  throw error;
+}
+
+async function loadTabGamePayload(tab, username, signal, {retryCurrent = false} = {}) {
   checkImport(signal);
   const info = (await getGameInfoFromTab(tab.id, signal)) || {};
 
@@ -225,32 +243,13 @@ async function loadTabGamePayload(tab, username, signal) {
   // Bound the archive lookups: on a busy page the sweep may surface a few extra handles, but the
   // linked player + two detected players + stored handle fit in four candidates.
   candidates.length = Math.min(candidates.length, 4);
-  let game = await waitImport(getCachedGame("chesscom", gameId), signal);
-  if (!candidates.length && !game?.pgn) {
+  const game = candidates.length
+    ? await lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, info.gameType || parseGameId(info.url || tab.url)?.type)
+    : await waitImport(cachedChesscomGame(gameId), signal);
+  if (!game?.pgn) {
     const e = new Error("Couldn't read the players on this page. Open the finished game on Chess.com and try again, or paste its PGN.");
     e.code = "NO_USERNAME";
     throw e;
-  }
-
-  // Try each candidate's archive; the first one that actually contains the game wins. A bad handle
-  // (404) or transient network error on one candidate just falls through to the next. findGameById is
-  // cache-first (a previously fetched game costs no request) then fast-then-deep: the current/prev
-  // month checks resolve a just-finished game in ~one hop, and only an older game opened from a
-  // review URL falls through to the serial page-back.
-  let lookupError = null;
-  for (const user of candidates) {
-    if (game?.pgn) break;
-    try {
-      const hit = await findGameById(user, gameId, {signal});
-      if (hit && hit.pgn) { game = hit; break; }
-    } catch (error) {checkImport(signal);lookupError ||= error;}
-  }
-  if ((!game || !game.pgn) && variantsPage) throw variantsPageError(variantsPage);
-  if (!game || !game.pgn) {
-    if(lookupError)throw new Error("Some game archives could not be loaded. Retry or paste the PGN.", {cause:lookupError});
-    throw new Error(
-      "Couldn't find this game in either player's public archive (a game that just finished can take a few seconds to appear). Try again, or paste the PGN."
-    );
   }
 
   checkImport(signal);
@@ -277,17 +276,11 @@ export async function analyzeChesscomUrl(url, {signal} = {}) {
     if (!parsed) throw new Error("Couldn't read a game ID from the URL.");
     const variantsPage = chesscomVariantsPage(url);
     if (variantsPage && !variantsPage.supported) throw variantsPageError(variantsPage);
-    let game = await waitImport(getCachedGame("chesscom", parsed.id), signal);
+    let game = await waitImport(cachedChesscomGame(parsed.id), signal);
     if (!game?.pgn) {
       const candidates = await waitImport(archivePlayers(browserAPI.storage.local, parseUsername(url)), signal);
       if (!candidates.length) throw new Error("Open this game on Chess.com and choose Analyze this game, or paste its PGN.");
-      let lookupError;
-      for (const name of candidates) {
-        try { game = await findGameById(name, parsed.id, {monthsBack:18, signal});if (game?.pgn) break; }
-        catch (error) {checkImport(signal);lookupError ||= error;}
-      }
-      if (!game?.pgn && variantsPage) throw variantsPageError(variantsPage);
-      if (!game?.pgn) throw new Error("Couldn't find this game in the known players' archives. Open it on Chess.com and choose Analyze this game, or paste its PGN.", {cause:lookupError});
+      game = await lookupChessGame(candidates, parsed.id, variantsPage, signal, true, parsed.type);
     }
     assertReviewableVariant({pgn: game.pgn, rules: game.rules});
     await openAnalysisTab({pgn:game.pgn, meta:{...gameMeta(game),flip:gameFlip(game,url)},source:"url"}, {signal});

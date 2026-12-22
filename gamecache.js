@@ -37,6 +37,20 @@ export async function getCachedGame(site, id) {
   }
 }
 
+/** Read a bounded set of recent single-game imports without loading whole monthly archives. */
+export async function recentCachedGames(site) {
+  if (!hasStorage()) return [];
+  try {
+    const storage = browserAPI.storage.local;
+    const index = (await storage.get(INDEX_KEY))[INDEX_KEY];
+    if (!Array.isArray(index)) return [];
+    const keys = index.filter(key => key.startsWith(keyFor(site, ""))).slice(-32);
+    if (!keys.length) return [];
+    const entries = await storage.get(keys);
+    return keys.map(key => entries[key]?.data).filter(Boolean);
+  } catch { return []; }
+}
+
 /** Store a game's payload and keep the cache bounded by evicting the oldest entries over the cap. */
 export async function setCachedGame(site, id, data) {
   if (!hasStorage() || !id || data == null) return;
@@ -68,13 +82,21 @@ const MONTH_PREFIX = "gamecache:month:";
 const MONTH_INDEX_KEY = "gamecache:monthindex"; // array of month keys, oldest → newest (eviction order)
 const MAX_MONTHS = 60;                           // a busy month is a few hundred KB; 60 stays modest
 
+// Games ending just before midnight UTC can arrive after the month rolls
+// over. Allow a day for publication before treating that month as final.
+export function monthStillUpdating(url, at = Date.now()) {
+  const m = /\/(\d{4})\/(\d{2})\/?$/.exec(url);
+  return !!m && at < Date.UTC(Number(m[1]), Number(m[2]), 2);
+}
+
 /** Cached array of games for a monthly archive URL, or null if not cached. */
 export async function getCachedMonth(archiveUrl) {
   if (!hasStorage() || !archiveUrl) return null;
   const k = MONTH_PREFIX + archiveUrl;
   try {
     const got = await browserAPI.storage.local.get(k);
-    return got[k] && Array.isArray(got[k].games) ? got[k].games : null;
+    const entry = got[k];
+    return Array.isArray(entry?.games) && !monthStillUpdating(archiveUrl, entry.t) ? entry.games : null;
   } catch {
     return null;
   }
@@ -82,7 +104,7 @@ export async function getCachedMonth(archiveUrl) {
 
 /** Store a month's games (caller guarantees the month is immutable) and bound the month cache. */
 export async function setCachedMonth(archiveUrl, games) {
-  if (!hasStorage() || !archiveUrl || !Array.isArray(games) || !games.length) return;
+  if (!hasStorage() || !archiveUrl || !Array.isArray(games) || !games.length || monthStillUpdating(archiveUrl)) return;
   const k = MONTH_PREFIX + archiveUrl;
   try {
     await withCacheLock(MONTH_INDEX_KEY, async () => {
