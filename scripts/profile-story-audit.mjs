@@ -15,7 +15,7 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   await waitFor(review, "document.querySelector('.pv-story')?.dataset.slide==='cover'", 'Story cover');
   await sleep(800);
   await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
-  if (settingsOnly) return auditSettings({review, call, run, sleep, out});
+  if (settingsOnly) return auditSettings({review, call, run, out});
   if (motionOnly) {
     await call('Page.bringToFront', {}, review.sessionId);
     await auditPanelMotion({run, sleep, waitFor: expression => waitFor(review, expression, 'Panel motion')});
@@ -270,12 +270,12 @@ async function auditPanelMotion({run, sleep, waitFor}) {
   console.log('Playstyle motion: all seven headline counters, opening meters/counts, stable comparison rows and comeback wrapping passed.');
 }
 
-async function auditSettings({review, call, run, sleep, out}) {
+async function auditSettings({review, call, run, out}) {
   const settingsLayout = [];
   for (const [width, height] of [[1920, 1080], [600, 800]]) {
     await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false}, review.sessionId);
     await run("document.querySelector('.pv-settings').click()");
-    await sleep(250);
+    await run("Promise.all(document.querySelector('.pv-settings-menu').getAnimations().map(a => a.finished)).then(() => true)");
     const measure = () => run(`(() => {
       const menu = document.querySelector('.pv-settings-menu');
       const pixel = document.createElement('canvas').getContext('2d');

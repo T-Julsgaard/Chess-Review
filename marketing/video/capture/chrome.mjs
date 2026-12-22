@@ -2,6 +2,7 @@
 // Branded Chrome ignores --load-extension, so the copy is loaded over the DevTools
 // protocol, as scripts/browser-smoke.mjs does.
 import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -58,16 +59,27 @@ export async function startSession({ workDir, ...opts }) {
   try {
     const extId = await loadUnpacked(proc, extDir);
     const browser = await connect(port);
-    return { browser, session: { pid: proc.pid, port, extId, extDir, workDir } };
+    return { browser, session: { proc, port, extId, extDir, workDir } };
   } catch (error) {
     proc.kill();
     throw error;
   }
 }
 
-export async function closeSession(browser) {
-  const cdp = await browser.newBrowserCDPSession();
-  await cdp.send('Browser.close').catch(() => {});
+export async function closeSession(browser, { proc }) {
+  // Windows keeps profile files locked until the browser has actually exited.
+  if (proc.exitCode !== null || proc.signalCode !== null) return;
+  const exited = once(proc, 'exit');
+  const timeout = setTimeout(() => proc.kill(), 15000);
+  try {
+    const cdp = await browser.newBrowserCDPSession();
+    await cdp.send('Browser.close').catch(() => {});
+  } catch {
+    proc.kill();
+  } finally {
+    await exited;
+    clearTimeout(timeout);
+  }
 }
 
 export const tmpWorkDir = () => fs.mkdtemp(path.join(os.tmpdir(), 'chess-review-capture-'));
