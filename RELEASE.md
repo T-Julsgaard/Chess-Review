@@ -1,4 +1,14 @@
-# Release 0.6.3
+# Release 0.6.4
+
+Chess Review now checks both players' public archives sooner when a recently
+finished Chess.com game is missing. A manual review can also look up the exact
+game in a public archive by time control. If the game is still unavailable,
+the review button explains when to retry or how to use a PGN.
+
+Library and Playstyle can include recently reviewed games while the player's
+archive catches up. This update keeps the existing permissions and settings.
+
+## Changes in 0.6.3
 
 0.6.3 includes localized extension names and short descriptions for all 16
 interface languages in the Chrome, Edge and Firefox packages. English remains
@@ -90,9 +100,9 @@ Compatibility** and remove any Android compatibility override on the currently
 listed version. A local manifest change does not edit an already published listing.
 
 Run `npm ci`, `npm test`, `npm run verify:engines`, and `npm run build`.
-Each build creates a new `web-ext-artifacts/release-0.6.3-<unique>/` directory.
-It preserves `chess-review-0.6.3-chrome.zip`, `chess-review-0.6.3-edge.zip`,
-`chess-review-0.6.3-firefox.zip` and `chess-review-0.6.3-source.zip` alongside
+Each build creates a new `web-ext-artifacts/release-0.6.4-<unique>/` directory.
+It preserves `chess-review-0.6.4-chrome.zip`, `chess-review-0.6.4-edge.zip`,
+`chess-review-0.6.4-firefox.zip` and `chess-review-0.6.4-source.zip` alongside
 staged copies. Existing packages are never overwritten.
 `release-record.json` records SHA-256 checksums, source-file
 hashes, the Git HEAD and working-tree status, Node version, and build time.
@@ -121,7 +131,7 @@ the source dataset hash and hashes of every generated part. This allows the actu
 Firefox ZIP to pass the validator's 5 MiB per-file parsing limit without excluding
 the puzzle library from validation.
 
-For Microsoft Edge Add-ons, upload **`chess-review-0.6.3-edge.zip`** in
+For Microsoft Edge Add-ons, upload **`chess-review-0.6.4-edge.zip`** in
 [Partner Center](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension).
 Edge and Chrome share the staged Chromium directory and identical ZIP contents.
 The build checks both ZIP hashes before recording the release.
@@ -159,14 +169,14 @@ reviews with both engines.
 Validate the actual Firefox ZIP with:
 
 ```sh
-npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.3-<unique>/chess-review-0.6.3-firefox.zip
+npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.4-<unique>/chess-review-0.6.4-firefox.zip
 ```
 
 Chrome and Edge use an MV3 module service worker. Firefox uses an MV3 module event page.
 Each store package includes only the appropriate background declaration. The
 development manifest includes both for direct loading across browsers.
 
-Before updating an existing listing, confirm 0.6.3 is greater than the latest
+Before updating an existing listing, confirm 0.6.4 is greater than the latest
 uploaded version in that store dashboard. Keep the Firefox extension ID from
 `manifest.json`. Chrome and Edge use the `offscreen` permission for the local
 engine preview. See Reviewer notes for the permission justification.
@@ -188,7 +198,7 @@ to third-party assets. ATTRIBUTIONS.md records current asset provenance and limi
 a generated ZIP is not legal clearance. The Chrome store download checked on
 October 3, 2026 was version 0.2.0; the Firefox public listing was unavailable at
 that check.
-Version 0.6.3 is prepared for the maintainer's store upload.
+Version 0.6.4 is prepared for the maintainer's store upload.
 
 ## Reviewer notes
 
