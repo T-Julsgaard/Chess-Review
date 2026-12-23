@@ -12,6 +12,7 @@ import {files,directories} from './package-inputs.mjs';
 
 const root=process.cwd(), out=await fs.mkdtemp(path.join(root,'scratch/button-browser-'));
 const packaged=process.argv.includes('--packaged');
+const localArchive=process.argv.includes('--archive-only') && !packaged;
 const record=packaged ? JSON.parse(await fs.readFile(JSON.parse(await fs.readFile(
   path.join(root,'web-ext-artifacts/latest-release.json'),'utf8')).recordPath,'utf8')) : null;
 async function prepare(browser) {
@@ -20,6 +21,7 @@ async function prepare(browser) {
   await fs.mkdir(source);
   for(const name of [...files,...directories]) await fs.cp(path.join(input,name),path.join(source,name),{recursive:true});
   const manifest=JSON.parse(await fs.readFile(path.join(input,'manifest.json')));
+  if(packaged) assert.match(await fs.readFile(path.join(source,'lib/direct-game.js'),'utf8'),/fetchDirectGame = null/);
   return {source,manifest};
 }
 const pgn='[Event "Button regression"]\n[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0';
@@ -51,6 +53,12 @@ function delayedArchive(pgn) {
   const older={...game,url:'https://www.chess.com/game/live/87654320'};
   globalThis.fetch=async (input,opts)=>{
     const url=String(input);
+    if(url.startsWith('https://www.chess.com/callback/')){
+      await chrome.storage.local.set({directRequested:true});
+      if(!url.endsWith('/98765432'))return new Response(null,{status:404});
+      return Response.json({game:{id:98765432,isFinished:true,typeName:'Standard Chess',moveList:'nv0KoE7F',
+        pgnHeaders:{White:'Alice',Black:'Bob',Result:'0-1',Site:'Chess.com'}}});
+    }
     if(!url.startsWith('https://api.chess.com/'))return originalFetch(input,opts);
     if(url.endsWith('/archives'))return Response.json({archives:[]});
     if(url.endsWith('/live/180/0')){
@@ -68,6 +76,10 @@ let chrome,ws,firefox;
 try {
   const {source,manifest}=await prepare('chrome');
   if(!packaged){delete manifest.background.scripts;delete manifest.browser_specific_settings;}
+  if(localArchive) {
+    await fs.mkdir(path.join(source,'scratch'));
+    await fs.writeFile(path.join(source,'scratch/direct-review.txt'),'local-test');
+  }
   await fs.writeFile(path.join(source,'manifest.json'),JSON.stringify(manifest));
   await fs.writeFile(path.join(source,'audit.html'),'<!doctype html><script type="module" src="audit.js"></script>');
   await fs.writeFile(path.join(source,'audit.js'),"import {browserAPI} from './browser-compat.js';globalThis.api=browserAPI;");
@@ -93,6 +105,9 @@ try {
   console.log('Loaded Chrome extension:',id);
   const audit=await tab(true);await call('Page.navigate',{url:`chrome-extension://${id}/audit.html`},audit.sessionId);await wait(audit,'!!globalThis.api','Audit');
   await wait(audit,"api.storage.local.get('settingsResetFor040').then(x=>x.settingsResetFor040===true)",'Install migration');
+  // The install tab finishes migrating workspace preferences before showing the
+  // tour. Seed the preview settings only after that independent write completes.
+  await wait(audit,"api.storage.local.get('introTour:seen').then(x=>!!x['introTour:seen'])",'Welcome tour');
   await evaluate(audit,`api.storage.local.set(${JSON.stringify(seed)})`);
   const native='<a class="cc-button-component" href="/analysis/game/live/12345678?tab=review">Game Review</a>';
   const row='<div class="game-review-buttons-component">'+native+'</div>';
@@ -282,7 +297,7 @@ try {
     '<div class="player-top"><a href="/member/Bob">Bob</a></div>'+fixtures.find(([name])=>name==='modal')[1].replace('12345678','87654321');
   events.set(delayed.sessionId,m=>{
     if(m.method==='Fetch.requestPaused')void call('Fetch.fulfillRequest',{requestId:m.params.requestId,responseCode:200,
-      responseHeaders:[{name:'Content-Type',value:'text/html'}],body:Buffer.from(markup).toString('base64')},delayed.sessionId);
+      responseHeaders:[{name:'Content-Type',value:'text/html'}],body:Buffer.from(markup.replace('87654321',new URL(m.params.request.url).pathname.split('/').at(-1))).toString('base64')},delayed.sessionId);
   });
   await call('Fetch.enable',{patterns:[{urlPattern:'*',resourceType:'Document'}]},delayed.sessionId);
   await call('Page.navigate',{url:'https://www.chess.com/game/87654321'},delayed.sessionId);
@@ -301,11 +316,36 @@ try {
   await wait(audit,"api.storage.local.get('gamecache:chesscom:87654321').then(x=>!!x['gamecache:chesscom:87654321'])",'Recovered game cache');
   const recovered=await state();
   assert.equal(recovered.lookups,4);
+  if(packaged)assert.equal(await evaluate(audit,"api.storage.local.get('directRequested').then(x=>!!x.directRequested)"),false);
   assert.ok(!recovered.pendingError);
   assert.equal(recovered['gamecache:chesscom:87654321'].data.url,'https://www.chess.com/game/live/87654321');
   assert.equal(recovered['gamecache:chesscom:87654321'].data.pgn,pgn);
   assert.equal((await call('Target.getTargets')).targetInfos.filter(x=>x.url.includes(id+'/analysis.html#')).length,1);
   results.push({browser:'chrome',fixture:'delayed-archive'});
+  if(localArchive){
+    const lastSource=()=>evaluate(audit,"api.storage.session.get('lastReviewLookup').then(x=>x.lastReviewLookup)");
+    assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/);
+    console.log('Checking Chrome fixture: direct finished game');
+    await call('Page.navigate',{url:'https://www.chess.com/game/98765432'},delayed.sessionId);
+    await call('Page.bringToFront',{},delayed.sessionId);
+    await wait(delayed,'!!'+button+' && location.pathname.endsWith("98765432")','New review button');
+    await wait(delayed,button+".dataset.preview==='ready'",'Direct game accuracy');
+    const preview=await evaluate(delayed,button+".querySelector('.chess-review-button-summary').innerText");
+    assert.match(preview,/(?:Alice|You) played with ~\d+\.\d% accuracy/);
+    assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/,'Preview leaves click diagnostic intact');
+    results.push({browser:'chrome',fixture:'direct-game-preview',preview});
+    await evaluate(delayed,button+'.click()');
+    await wait(delayed,'!'+button+'.disabled && !'+button+'.title','Direct review');
+    await wait(audit,"api.storage.local.get('gamecache:chesscom:98765432').then(x=>x['gamecache:chesscom:98765432']?.data.pgn.includes('Qh4#'))",'Direct PGN cached');
+    assert.equal((await call('Target.getTargets')).targetInfos.filter(x=>x.url.includes(id+'/analysis.html#')).length,2);
+    assert.equal((await state()).lookups,4);
+    assert.match(await lastSource(),/^Cache \(direct\)/);
+    await evaluate(delayed,button+'.click()');
+    await wait(delayed,'!'+button+'.disabled','Cached review');
+    assert.match(await lastSource(),/^Cache \(direct\)/);
+    assert.equal((await state()).lookups,4);
+    results.push({browser:'chrome',fixture:'direct-game'});
+  }
   ws.close();ws=null;chrome.kill();chrome=null;
 
   if(!process.argv.includes('--chrome-only') && !process.argv.includes('--archive-only')){
@@ -317,13 +357,13 @@ try {
   ff.web_accessible_resources[0].matches.push('http://127.0.0.1/*');
   ff.content_scripts.push({matches:['http://127.0.0.1/*'],js:['button-preview-content.js','lichess-content.js','font-audit.js'],css:['content-button.css'],run_at:'document_idle'});
   await fs.writeFile(path.join(source,'manifest.json'),JSON.stringify(ff));
-  await fs.appendFile(path.join(source,'background.js'),`\nbrowserAPI.runtime.onInstalled.addListener(()=>browserAPI.tabs.create({url:browserAPI.runtime.getURL('firefox-audit.html')}));
+  await fs.appendFile(path.join(source,'background.js'),`\nbrowserAPI.runtime.onInstalled.addListener(()=>browserAPI.tabs.create({active:false,url:browserAPI.runtime.getURL('firefox-audit.html')}));
 browserAPI.runtime.onMessage.addListener((m,s,reply)=>{if(m?.type!=='preview-native-audit')return;createPreviewRunner(browserAPI)(m.pgn).then(summary=>reply({ok:true,summary}),e=>reply({ok:false,error:e.message}));return true;});\n`);
   await fs.appendFile(path.join(source,'background.js'),`\nbrowserAPI.runtime.onMessage.addListener((m,s,reply)=>{if(m?.type!=='preview-font-audit')return;fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({kind:'font',...m.report})}).then(()=>reply({ok:true}));return true;});\n`);
   await fs.writeFile(path.join(source,'font-audit.js'),`(async()=>{for(let i=0;i<200;i++){const loaded=[...document.fonts].some(f=>f.family==='Chess Review Manrope'&&f.status==='loaded');if(loaded){await browserAPI.runtime.sendMessage({type:'preview-font-audit',report:{ok:true,font:getComputedStyle(document.querySelector('.chess-review-button-summary')).fontFamily}});return;}await new Promise(r=>setTimeout(r,50));}await browserAPI.runtime.sendMessage({type:'preview-font-audit',report:{ok:false,error:'Manrope did not load under strict page CSP'}});})();`);
   await fs.writeFile(path.join(source,'firefox-audit.html'),'<!doctype html><script type="module" src="firefox-audit.js"></script>');
   await fs.writeFile(path.join(source,'firefox-audit.js'),`import {browserAPI as api} from './browser-compat.js';
-try{for(let i=0;i<200;i++){if((await api.storage.local.get('settingsResetFor040')).settingsResetFor040)break;await new Promise(r=>setTimeout(r,25));}await api.storage.local.set(${JSON.stringify({settingsResetFor040:true,settings})});const start=performance.now();const result=await api.runtime.sendMessage({type:'preview-native-audit',pgn:${JSON.stringify(pgn)}});const after=await api.storage.local.get('settings');await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({...result,browser:'firefox',elapsedMs:performance.now()-start,settings:after.settings})});}catch(e){await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({ok:false,error:e.message})});}`);
+try{for(let i=0;i<200;i++){if((await api.storage.local.get('introTour:seen'))['introTour:seen'])break;await new Promise(r=>setTimeout(r,25));}await api.storage.local.set(${JSON.stringify({settingsResetFor040:true,settings})});const start=performance.now();const result=await api.runtime.sendMessage({type:'preview-native-audit',pgn:${JSON.stringify(pgn)}});const after=await api.storage.local.get('settings');await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({...result,browser:'firefox',elapsedMs:performance.now()-start,settings:after.settings})});}catch(e){await fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({ok:false,error:e.message})});}`);
   firefox=await cmd.run({sourceDir:source,artifactsDir:out,firefox:process.env.FIREFOX_PATH||'C:\\Program Files\\Mozilla Firefox\\firefox.exe',
     firefoxProfile:await fs.mkdtemp(path.join(out,'firefox-profile-')),keepProfileChanges:true,target:['firefox-desktop'],args:['-headless'],noReload:true,noInput:true,startUrl:[endpoint+'/abcdefgh']});
   for(let i=0;i<300&&(!firefoxReport||!firefoxFontReport);i++)await sleep(100);

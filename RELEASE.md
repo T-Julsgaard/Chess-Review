@@ -1,9 +1,11 @@
 # Release 0.6.5
 
-Recent Chess.com games can use both
+The first install opens the review workspace and guides the player through
+finding a game. Updates skip the tour. Recent Chess.com games can use both
 players' public archives for the accuracy preview. If a review still cannot
 find the game, the button explains how to retry or import a PGN.
-The browser packages keep the existing permissions.
+The browser packages keep the existing permissions and exclude the local
+experimental lookup.
 
 ## Changes in 0.6.4
 

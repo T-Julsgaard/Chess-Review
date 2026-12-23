@@ -139,7 +139,7 @@ export async function cachedChesscomGame(id, onSource) {
   let origin;
   const game = await getCachedGame("chesscom", id, value => {origin = value;});
   if (!usableGame(game, String(id))) return null;
-  onSource?.(origin === "public" ? "Cache (public API)" : "Cache");
+  onSource?.(origin === "direct" ? "Cache (direct)" : origin === "public" ? "Cache (public API)" : "Cache");
   return game;
 }
 

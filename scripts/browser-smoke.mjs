@@ -66,7 +66,14 @@ globalThis.__smokePendingNavigation=action=>{
   return {idx:S.idx,total:S.total,limit:mainlineNavigationLimit(),progress:S.progress,analyzing:S.analyzing,pending:S.evals[S.idx]==null};
 };
 `);
-    await fs.appendFile(path.join(sourceDir,'background.js'), '\nbrowserAPI.runtime.onInstalled.addListener(() => browserAPI.tabs.create({url:browserAPI.runtime.getURL("smoke.html")}));\n');
+    // Run the audit in place of the welcome tab. Its first iframe loads the real
+    // blank workspace, so a second tab cannot claim the one-time tour first.
+    const backgroundPath=path.join(sourceDir,'background.js');
+    const background=await fs.readFile(backgroundPath,'utf8');
+    const welcome='ready.then(() => openBlankWorkspaceTab())';
+    if(!background.includes(welcome))throw Error('Missing install handoff for smoke test');
+    await fs.writeFile(backgroundPath,background.replace(welcome,
+      'ready.then(() => browserAPI.tabs.create({url:browserAPI.runtime.getURL("smoke.html")}))'));
     await fs.appendFile(path.join(sourceDir,'background.js'), '\nbrowserAPI.runtime.onMessage.addListener((message,sender,reply)=>{if(message.type!=="smokeReleaseReset")return;resetSettingsForRelease({reason:"update",previousVersion:"0.3.0"}).then(()=>reply({ok:true}),error=>reply({error:error.message}));return true;});\n');
     await fs.writeFile(path.join(sourceDir,'smoke.html'),'<!doctype html><script type="module" src="smoke-client.js"></script>');
     await fs.writeFile(path.join(sourceDir,'smoke-client.js'), `
@@ -79,6 +86,7 @@ import {UI_SETUPS,MODERN_LAYOUT} from './lib/ui-setups.js';
 const report=data=>fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({browser:${JSON.stringify(release.browser)},...data})});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 try {
+  await report({step:'install-handoff'});
   const waitWorkspace=async(frame,previousDocument)=>{
     for(let i=0;i<150;i++){
       await wait(100);

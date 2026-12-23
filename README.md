@@ -56,6 +56,19 @@ If a game is still missing, copy its PGN from **Share** on Chess.com or the
 Lichess export panel. Paste it in **Manual setup** in the Chess Review popup
 and choose **Analyze pasted game**. Chess Review is intended for review after play.
 
+For local testing only, `node scripts/build-local.mjs` prints a separate unpacked
+Chrome directory. For an existing unpacked checkout, `node scripts/build-local.mjs --enable-here`
+enables the same experiment locally. Remove `scratch/direct-review.txt` to disable it.
+Reload the extension and refresh the game page after either change. The popup
+shows **Local direct lookup** when enabled. After an explicit live-game lookup,
+**Last live lookup** shows the winning source, elapsed time and any direct
+request failure. A preview can put the game in the cache before you click.
+For post-game accuracy previews and full live-game reviews, the local test
+build tries Chess.com’s undocumented game endpoint without cookies before
+using the public archives. A click can reuse the preview's game download.
+Chess.com’s [extension rules](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it)
+restrict extensions to published endpoints. Keep this experiment out of releases.
+
 Settings let you choose an engine, rating mode, board, pieces, sounds, coach and
 category-badge appearance. The interface is in English by default and can be
 switched to one of 15 other languages from the flag beside Settings; the choice covers

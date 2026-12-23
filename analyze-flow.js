@@ -7,6 +7,8 @@ import { browserAPI } from "./browser-compat.js";
 import {createImportRequest, checkImport, importDelay, waitImport} from "./lib/import-request.js";
 import {archivePlayers} from "./lib/player-history.js";
 import {cleanPerspective} from "./lib/identity.js";
+import {fetchDirectGame, localLookupEnabled} from "./lib/direct-game.js";
+import {setCachedGame} from "./gamecache.js";
 import {assertReviewableVariant, chesscomVariantsPage, unsupportedVariantMessage} from "./lib/variant.js";
 
 // Chess.com serves its Variants games (/variants/<name>/game/<id>) outside the public
@@ -182,14 +184,14 @@ export async function loadGameFromTab(tabId, {signal, previewKey} = {}) {
   return loadTabGamePayload(tab, undefined, signal, {previewKey});
 }
 
-async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType, justFinished = false) {
+async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType, justFinished = false, onSource) {
   let game;
   // Keep stalled downloads and HTTP retries from holding the game-over button.
   const deadline = justFinished ? createImportRequest(signal, 12000) : null;
   try {
     const retry = retryCurrent && !variantsPage;
     game = await findGameById(candidates, gameId, {
-      signal:deadline?.signal ?? signal, retryCurrent:retry, liveFallback:retry && gameType === "live", justFinished,
+      signal:deadline?.signal ?? signal, retryCurrent:retry, liveFallback:retry && gameType === "live", justFinished, onSource,
     });
   } catch (error) {
     checkImport(signal);
@@ -240,6 +242,40 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false, 
   const gameType = info.gameType || parseGameId(info.url || tab.url)?.type;
   // Reject a preview that belongs to a previous game before any network work.
   if (previewKey && previewKey !== "chesscom:" + gameId) throw Error("Game changed during lookup");
+  const local = (retryCurrent || !!previewKey) && !variantsPage && gameType === "live" &&
+    /^https:\/\/(?:www\.)?chess\.com\//i.test(tab.url) && await localLookupEnabled();
+  // A preview can warm the cache. Only a click can update the popup diagnostic.
+  const diagnose = local && retryCurrent;
+  const started = Date.now();
+  let source = "No game loaded", direct;
+  const onSource = diagnose ? value => {source = value;} : undefined;
+  try {
+    return await loadChesscomTab({tab, info, pageInfo, gameType, gameId, username, variantsPage, signal,
+      retryCurrent, onSource, useDirect:local && info.postGame === true, onDirect:value => {direct = value;}});
+  } finally {
+    if (diagnose && !signal?.aborted) {
+      const detail = direct && direct !== "Game loaded" ? " · Direct " + direct : "";
+      const lastReviewLookup = source + " (" + (Date.now() - started) + " ms)" + detail;
+      try { void browserAPI.storage.session.set({lastReviewLookup}).catch(() => {}); } catch {}
+    }
+  }
+}
+
+async function loadChesscomTab({tab, info, pageInfo, gameType, gameId, username, variantsPage, signal,
+  retryCurrent, onSource, useDirect, onDirect}) {
+  if (useDirect) {
+    const cached = await waitImport(cachedChesscomGame(gameId, onSource), signal);
+    if (cached) return chessTabPayload(cached, tab, info);
+    const game = await fetchDirectGame(gameId, signal, onDirect);
+    checkImport(signal);
+    if (game?.unfinished) throw new Error("This game is still in progress.");
+    if (game?.pgn) {
+      onSource?.("Direct");
+      void setCachedGame("chesscom", gameId, game, "direct");
+      return chessTabPayload(game, tab, info);
+    }
+  }
+
   // Build the list of usernames whose archive might hold this game, best → worst:
   // the link's named player, the player(s) read off the page, then any provided/stored handle. A game lives in BOTH
   // players' archives, so trying each in turn means a wrong or own stored username (e.g. when you
@@ -264,8 +300,8 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false, 
   // linked player + two detected players + stored handle fit in four candidates.
   candidates.length = Math.min(candidates.length, justFinished ? 2 : 4);
   const game = candidates.length
-    ? await lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType, justFinished)
-    : await waitImport(cachedChesscomGame(gameId), signal);
+    ? await lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType, justFinished, onSource)
+    : await waitImport(cachedChesscomGame(gameId, onSource), signal);
   if (!game?.pgn) {
     const e = new Error("Couldn't read the players on this page. Open the finished game on Chess.com and try again, or paste its PGN.");
     e.code = "NO_USERNAME";
@@ -276,6 +312,10 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false, 
   }
 
   checkImport(signal);
+  return chessTabPayload(game, tab, info);
+}
+
+function chessTabPayload(game, tab, info) {
   assertReviewableVariant({pgn: game.pgn, rules: game.rules});
   // Explicit URL flip, then the displayed board, then the link's named player. A fresh
   // install has no identity history, so links with only ?username= must resolve here.

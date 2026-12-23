@@ -376,6 +376,7 @@ function reviewPreviewContext(btn) {
 
 // Appearance and placement-specific sizing come from the extension's content-button.css.
 // Platform class names are used only for locating insertion points, never for styling our button.
+const postGameButtons = new WeakSet();
 let lastFinishedId;
 function buildReviewButton(placement, mt = 16, mb = 3) {
   const btn = document.createElement("button");
@@ -407,6 +408,7 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
     setReviewLabel(label, FREE_REVIEW_LABEL);
   });
 
+  postGameButtons.add(btn);
   btn.addEventListener("click", event => {
     event.stopPropagation();
     if (btn.disabled) return;
@@ -656,6 +658,7 @@ browserAPI.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       url: location.href,
       gameId: parsed?.id || null,
       gameType: parsed?.type || null,
+      postGame: postGameButtons.has(document.querySelector(".chess-analyzer-free-review")),
       justFinished: !!parsed && parsed.id === lastFinishedId,
       username: detectUsername(), // POV/bottom player (or null) — kept for back-compat
       usernames: detectUsernames(), // every readable player, best → worst archive to search

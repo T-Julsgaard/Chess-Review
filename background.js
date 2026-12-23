@@ -7,7 +7,7 @@
 // from there. (openPopup() can't anchor a popup for an unpinned action, which is why we don't drive
 // the click from here anymore.)
 
-import { analyzeActiveTab, openAnalysisTab, reloadActiveAndAnalyze, loadGameFromTab, isSupportedChessUrl } from "./analyze-flow.js";
+import { analyzeActiveTab, openAnalysisTab, reloadActiveAndAnalyze, loadGameFromTab, isSupportedChessUrl, openBlankWorkspaceTab } from "./analyze-flow.js";
 import { browserAPI } from "./browser-compat.js";
 import { resetSettingsForRelease } from "./release-settings.js";
 import { INTRO_NEW_INSTALL } from "./lib/learning-announcement.js";
@@ -115,9 +115,14 @@ browserAPI.runtime.onInstalled.addListener(details => {
     ? Promise.resolve(browserAPI.storage.local.set({ [INTRO_NEW_INSTALL]: true })).catch(err => {
       console.warn("[Chess Review] new-install marker could not be saved:", err);
     }) : null;
-  return Promise.all([newInstall, resetSettingsForRelease(details).catch(err => {
+  const ready = Promise.all([newInstall, resetSettingsForRelease(details).catch(err => {
     console.error("[Chess Review] release settings reset failed:", err);
   })]);
+  if (details?.reason !== "install") return ready;
+  // Show a new user where to start. Wait for the marker above, so the intro tour appears.
+  return ready.then(() => openBlankWorkspaceTab()).catch(err => {
+    console.warn("[Chess Review] welcome tab could not be opened:", err);
+  });
 });
 
 // Shared game (from a share link caught by content.js) → open the analysis.

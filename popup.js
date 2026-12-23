@@ -1,5 +1,6 @@
 // popup.js — UI logic. A module, so we can import the shared helper functions.
 import { openAnalysisTab, analyzeActiveTab, reloadActiveAndAnalyze, isSupportedChessUrl, openBlankWorkspaceTab, analyzeChesscomUrl } from "./analyze-flow.js";
+import {localLookupEnabled} from "./lib/direct-game.js";
 import { parseGameId } from "./chesscom.js";
 import { parseLichessGameId, parseLichessFlip, fetchGamePgn as fetchLichessPgn } from "./lichess.js";
 import { browserAPI } from "./browser-compat.js";
@@ -90,6 +91,19 @@ async function runCurrentAnalysis() {
     finishImport(operation);
   }
 }
+
+async function showLocalLookup() {
+  if (screenPreview || !await localLookupEnabled()) return;
+  const note = document.createElement("small");
+  note.className = "hint";
+  const show = value => { note.textContent = value ? "Last live lookup \u00b7 " + value : "Local direct lookup \u00b7 enabled"; };
+  show((await browserAPI.storage.session.get("lastReviewLookup")).lastReviewLookup);
+  browserAPI.storage.onChanged.addListener((changes, area) => {
+    if (area === "session" && changes.lastReviewLookup) show(changes.lastReviewLookup.newValue);
+  });
+  statusEl.after(note);
+}
+void showLocalLookup().catch(() => {});
 
 async function init() {
   if(screenPreview){

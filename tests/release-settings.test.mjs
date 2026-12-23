@@ -174,6 +174,30 @@ for (const version of ['0.4.0', '0.4.1', '1.0.0']) {
   });
 }
 
+test('a new installation opens an empty Chess Review once its settings are saved; updates open nothing', async t => {
+  const { store } = setup();
+  for (const key of Object.keys(store)) delete store[key];
+  const opened = [];
+  chrome.runtime.getURL = path => `chrome-extension://test/${path}`;
+  chrome.tabs = { async create({ url }) { opened.push({ url, marker: store[newInstall], settings: !!store.settings }); return { id: 1 }; } };
+  t.after(() => { delete chrome.tabs; delete chrome.runtime.getURL; });
+  await installed({ reason: 'install' });
+  assert.deepEqual(opened, [{ url: 'chrome-extension://test/analysis.html?workspace=blank', marker: true, settings: true }]);
+  for (const reason of ['update', 'chrome_update', 'browser_update', 'shared_module_update']) await installed({ reason });
+  await installed();
+  assert.equal(opened.length, 1);
+});
+
+test('a welcome tab that cannot open leaves the installation intact', async t => {
+  const { store } = setup();
+  for (const key of Object.keys(store)) delete store[key];
+  chrome.runtime.getURL = path => `chrome-extension://test/${path}`;
+  chrome.tabs = { async create() { throw Error('No window'); } };
+  t.after(() => { delete chrome.tabs; delete chrome.runtime.getURL; });
+  await installed({ reason: 'install' });
+  assertModern(store.settings); assert.equal(store[newInstall], true);
+});
+
 test('an updating user gets the migration but never the intro tour', async t => {
   const { store } = setup();
   await installed({ reason: 'update', previousVersion: '0.6.0' });

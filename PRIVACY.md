@@ -33,6 +33,12 @@ services, as described below. Their own privacy notices explain that processing.
   start can also check up to two public archives by time control and recheck the current
   month for up to two players. Archive matches require the exact game ID.
   Automatic previews skip these extra lookups.
+- An explicitly enabled local test build also sends the numeric game ID to Chess.com’s
+  website without cookies for automatic post-game accuracy previews and explicit
+  live-game reviews. They can share a single download. To help diagnose
+  delays, the local test popup shows the last live lookup's source, status and
+  elapsed time for this browser session. This diagnostic contains no game ID, moves or
+  player names. Store builds omit the experimental request and diagnostic.
 - On Chess.com and Lichess, the extension reads game identifiers, player information
   and board orientation from the page to detect games and display review controls.
   On Lichess it also reads the available replay PGN and moves as a fallback if the
