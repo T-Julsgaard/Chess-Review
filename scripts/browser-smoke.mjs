@@ -90,7 +90,7 @@ try {
   };
   const assertModern=preferences=>{
     const settings=preferences.settings;
-    if(settings.uiSetup!=='modern'||settings.uiSetupBase!=='modern'||settings.engineLines!==2||settings.classifyLines!==2||preferences.layoutMode!=='custom')throw Error('Modern defaults missing');
+    if(settings.uiSetup!=='modern'||settings.uiSetupBase!=='modern'||settings.engineLines!==1||settings.classifyLines!==1||preferences.layoutMode!=='custom')throw Error('Modern defaults missing');
     for(const [key,value]of Object.entries(UI_SETUPS.modern.designs))if(settings[key]!==value)throw Error('Modern design missing: '+key);
     for(const [key,box]of Object.entries(MODERN_LAYOUT))for(const [property,value]of Object.entries(box)){
       if(!(Math.abs(preferences.layout[key]?.[property]-value)<=1e-6))throw Error('Modern layout mismatch: '+key+'.'+property+' '+preferences.layout[key]?.[property]+' instead of '+value);

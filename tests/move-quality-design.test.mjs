@@ -36,6 +36,73 @@ test('Move quality has one design: Old and a saved Original choice show the dist
   assert.ok(restored.dom.window.document.querySelector('.quality-distribution'));
 });
 
+for (const design of ['phases-modern', 'pages', 'original']) {
+  test(design + ': unavailable Great counts explain the line requirement and react to live changes', async t => {
+    const a = review(t), S = a.state, doc = a.dom.window.document;
+    S.settings.accuracyDesign = design;
+    S.analyzing = true;
+    a.call('renderStats');
+    const row = () => doc.querySelector('.qbreak [data-category="great"]').closest('.qbreak-row');
+    const values = () => [...row().querySelectorAll('.ct')].map(button => button.textContent);
+    const tip = () => doc.querySelector('.q-tip.show .q-tip-body');
+    assert.deepEqual(values(), ['—', '—']);
+    assert.equal(row().tagName, 'BUTTON');
+    assert.equal(row().querySelector('button'), null);
+    row().dispatchEvent(new a.dom.window.MouseEvent('mouseenter'));
+    assert.match(tip().textContent, /add a second analysis line/);
+    row().dispatchEvent(new a.dom.window.MouseEvent('mouseleave'));
+    assert.equal(tip(), null);
+    row().focus();
+    assert.ok(tip().textContent.startsWith(row().getAttribute('aria-description')));
+    a.call('renderStats');
+    assert.deepEqual(values(), ['—', '—']);
+    for (const lines of [2, 3]) {
+      await a.call('setEngineSetting', 'classifyLines', lines);
+      assert.equal(tip(), null);
+      assert.deepEqual(values(), ['0', '0']);
+      S.counts.b.great = 1;
+      a.call('renderStats');
+      assert.deepEqual(values(), ['1', '0']);
+      assert.equal(row().querySelector('.ct.left').disabled, false);
+    }
+    await a.call('setEngineSetting', 'classifyLines', 1);
+    assert.deepEqual(values(), ['—', '—']);
+  });
+}
+
+test('the Great shortcut saves exactly two lines and returns to ordinary move navigation', async t => {
+  const a = review(t), S = a.state, doc = a.dom.window.document;
+  a.replace('schedulePanelPrecalculation', () => {});
+  a.replace('requestPanelLines', () => {});
+  a.replace('scheduleReanalyze', () => { throw Error('Must retain the scoring pass'); });
+  const great = () => doc.querySelector('.qbreak [data-category="great"]');
+  const shortcut = great().closest('button');
+  a.run('UI.engine.replaceChildren(el("button", {class: "engine-minimal-add"}))');
+  shortcut.focus();
+  assert.equal(doc.querySelector('.q-tip.show .q-tip-body').textContent,
+    'Click here to add a second analysis line and detect Great moves.');
+  shortcut.querySelector('.ct.left').click();
+  shortcut.click();
+  await a.run('_settingsWriteQueue');
+  assert.equal(S.settings.classifyLines, 2);
+  assert.equal(a.store.settings.engineLines, 2);
+  assert.equal(a.store.settings.classifyLines, 2);
+  assert.equal(great().closest('button'), null);
+  assert.equal(doc.activeElement, great());
+  great().click();
+  S.counts.b.great = 1;
+  S.classif[2] = 'great';
+  a.call('renderStats');
+  let ply; a.replace('gotoMainline', value => { ply = value; });
+  great().closest('.qbreak-row').querySelector('.ct.left').click();
+  assert.equal(ply, 2);
+  assert.equal(S.settings.classifyLines, 2);
+  await a.call('setEngineSetting', 'classifyLines', 3);
+  shortcut.click();
+  great().click();
+  assert.equal(S.settings.classifyLines, 3);
+});
+
 test('distribution uses each player’s classified total and preserves category navigation', t => {
   const a = review(t), doc = a.dom.window.document;
   assert.equal(doc.querySelector('.acc-quality').dataset.qualityDesign, 'distribution');
@@ -93,7 +160,7 @@ test('empty distributions show zero totals and no fabricated category shares', t
   a.call('renderStats');
   assert.deepEqual([...doc.querySelectorAll('[data-quality-total]')].map(node => node.textContent), ['0', '0']);
   assert.ok([...doc.querySelectorAll('.quality-spectrum i')].every(node => node.style.width === '0%'));
-  assert.ok([...doc.querySelectorAll('.qbreak-row .ct')].every(node => node.disabled));
+  assert.ok([...doc.querySelectorAll('.qbreak-row button.ct')].every(node => node.disabled));
 });
 
 test('Modern distribution omits the summary and retains live shares, counts and category links', async t => {

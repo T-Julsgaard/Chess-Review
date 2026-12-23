@@ -4,9 +4,9 @@ import {app, loadGame, fakeEngine, deferred, settle} from './helpers/app.mjs';
 import {Chess} from '../lib/chess.js';
 import {analyseCalibratedPosition} from '../lib/calibrated-search.js';
 
-function review(t) {
+function review(t, settings = {classifyLines: 2}) {
   const a = app(t), S = loadGame(a, '1. e4 e5 2. Nf3', [0, 0, 400, 400].map(cp => ({cp})));
-  Object.assign(S.settings, {engineLines: 1, engineWorkers: 8});
+  Object.assign(S.settings, {engineWorkers: 8}, settings);
   const c = a.context.__publicCalibration;
   S.players.w.rating = S.players.b.rating = 1500;
   S.activeEngineBuild = 'nnue';
@@ -38,18 +38,24 @@ function fastBackground(a) {
   a.replace('backgroundAnalysisBusy', () => false);
 }
 
-test('two lines are the default, the Engine tab keeps its explanation in the tooltip, and the old default migrates once', t => {
-  const a = review(t), S = a.state;
-  assert.equal(S.settings.classifyLines, 2);
+test('one line is selected by default and skips the background pass', t => {
+  const a = review(t, {}), S = a.state;
+  assert.equal(S.settings.classifyLines, 1);
+  assert.equal(S.settings.engineLines, 1);
+  a.call('schedulePanelPrecalculation');
+  assert.equal(a.run('panelWarmJob'), null);
   S.settingsTab = 'engine'; a.run('UI.settings.hidden = false'); a.call('renderSettings');
   const doc = a.dom.window.document;
-  assert.equal(doc.querySelector('[data-setting="classifyLines"].on').dataset.value, '2');
+  assert.equal(doc.querySelector('[data-setting="classifyLines"].on').dataset.value, '1');
   assert.doesNotMatch(doc.querySelector('#settings').textContent, /Results appear after the first/);
   assert.match(a.run('ENGINE_INFO.classifyLines'), /Results appear after the first analysis line/);
   assert.doesNotMatch(doc.querySelector('#settings').textContent, /require 1 analysis line/);
-  const legacy = {enginePath: 'nnue', classifyLines: 1};
-  a.call('migrateEngineSettings', legacy); assert.equal(legacy.classifyLines, 2);
-  legacy.classifyLines = 1; a.call('migrateEngineSettings', legacy); assert.equal(legacy.classifyLines, 1);
+  for (const count of [1, 2, 3]) {
+    const legacy = {enginePath: 'nnue', classifyLines: count};
+    a.call('migrateEngineSettings', legacy);
+    assert.equal(legacy.classifyLines, count);
+    assert.equal(legacy.engineLines, count);
+  }
 });
 
 for (const count of [2, 3]) test(`the scoring pass still requests one line with ${count} annotation lines selected`, async t => {

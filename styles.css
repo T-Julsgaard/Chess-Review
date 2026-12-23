@@ -1707,6 +1707,13 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 6px; padding: 2px; background: transparent; color: var(--ink); cursor: pointer; }
 .qbreak-row .ct:not(:disabled):hover { color: var(--accent); background: var(--panel-3); }
 .qbreak-row .ct.zero { color: var(--ink-3); opacity: .55; cursor: default; }
+button.qbreak-row { border: 0; padding: 0; background: transparent; color: inherit; }
+button.qbreak-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.stage .accuracy-panel .qbreak-row.unavailable .qlabel { cursor: pointer; }
+.stage .accuracy-panel .qbreak-row.unavailable .ct { display: grid; align-items: center; color: var(--ink-3); pointer-events: none; }
+.qbreak-row.unavailable .qsym { opacity: .6; }
+.qbreak-row.unavailable .qlabel .nm { color: var(--ink-3); }
+.qbreak-row.unavailable:is(:hover, :focus-visible) .nm { color: var(--accent); }
 .acc-advanced .acc-comparison:first-child { padding-top: 0; }
 .acc-advanced .acc-comparison { padding-bottom: 9px; }
 .acc-stat-value { font: 750 26px/1.2 var(--font-mono); letter-spacing: -.8px; }

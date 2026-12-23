@@ -16,11 +16,9 @@ test('line controls add up to three candidates, remove back to one, and save wit
   a.call('renderEngineCurrent');
   assert.equal(doc.querySelector('.engine-focus-play').hasAttribute('title'),false);
   const before=JSON.stringify({positions:a.state.positions,evals:a.state.evals,bests:a.state.bests,idx:a.state.idx,layout:a.state.layout});
-  assert.equal(doc.querySelectorAll('.engine-focus-candidate').length,2);
-  assert.equal(doc.querySelector('.engine-minimal-controls').previousElementSibling.className,'engine-candidates');
-  assert.ok(doc.querySelector('.engine-minimal-remove'));
-  doc.querySelector('.engine-minimal-remove').click();await settle();await a.run('_settingsWriteQueue');
   assert.equal(doc.querySelectorAll('.engine-focus-candidate').length,1);
+  assert.equal(doc.querySelector('.engine-minimal-controls').previousElementSibling.className,'engine-candidates');
+  assert.equal(doc.querySelector('.engine-minimal-remove'),null);
   for(const count of [2,3]) {
     doc.querySelector('.engine-minimal-add').click();await settle();await a.run('_settingsWriteQueue');
     assert.equal(doc.querySelectorAll('.engine-focus-candidate').length,count);
@@ -71,7 +69,7 @@ test('Add line cannot reveal answers during practice or act on loading, final an
   a.call('renderEnginePractice');
   assert.equal(doc.querySelector('.engine-minimal-add').disabled,true);
   doc.querySelector('.engine-minimal-add').click();
-  assert.equal(a.state.settings.engineLines,2);
+  assert.equal(a.state.settings.engineLines,1);
   a.state.settings.engineLines=3;a.call('renderEnginePractice');
   assert.equal(doc.querySelector('.engine-minimal-remove').disabled,true);
   doc.querySelector('.engine-minimal-remove').click();

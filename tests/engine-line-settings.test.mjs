@@ -45,18 +45,18 @@ for (const design of ['original', 'focus', 'minimal']) {
   });
 }
 
-test('new and reset engine settings show two analysis lines', async t => {
+test('new and reset engine settings show one analysis line', async t => {
   const a = review(t);
-  assert.equal(a.state.settings.classifyLines, 2);
-  assert.equal(a.state.settings.engineLines, 2);
-  assert.equal(rowCount(a), 2);
+  assert.equal(a.state.settings.classifyLines, 1);
+  assert.equal(a.state.settings.engineLines, 1);
+  assert.equal(rowCount(a), 1);
   await a.call('setEngineSetting', 'classifyLines', 3);
   a.replace('applySettings', () => {});
   a.replace('scheduleReanalyze', () => {});
   await a.call('resetEngineSettings');
-  assert.equal(a.state.settings.classifyLines, 2);
-  assert.equal(a.state.settings.engineLines, 2);
-  assert.equal(a.store.settings.engineLines, 2);
+  assert.equal(a.state.settings.classifyLines, 1);
+  assert.equal(a.state.settings.engineLines, 1);
+  assert.equal(a.store.settings.engineLines, 1);
 });
 
 test('panel removals change the analysis-line setting and survive reloads', async t => {
@@ -87,6 +87,26 @@ test('panel removals change the analysis-line setting and survive reloads', asyn
   assert.equal(b.state.settings.classifyLines, 1);
 });
 
+test('the next review remembers both enabling and disabling extra analysis lines', async t => {
+  let current = review(t);
+  for (const count of [2, 1]) {
+    await current.call('setEngineSetting', 'classifyLines', count);
+    const next = app(t, {url: 'https://extension.test/analysis.html?workspace=blank'});
+    next.replace('resetSettingsForRelease', async () => {});
+    next.store.settings = structuredClone(current.store.settings);
+    await next.start();
+    loadGame(next, '1. d4 d5 2. c4');
+    next.state.blank = false;
+    next.call('computeDerived');
+    next.call('setAccuracyPage', 1);
+    assert.equal(next.state.settings.classifyLines, count);
+    assert.equal(next.state.settings.engineLines, count);
+    const row = next.dom.window.document.querySelector('[data-category="great"]').closest('.qbreak-row');
+    assert.equal(row.querySelector('.ct').textContent, count === 1 ? '—' : '0');
+    current = next;
+  }
+});
+
 test('adding a panel line selects that many analysis lines in settings', async t => {
   const a = review(t), S = a.state;
   S.analysisMode = true;
@@ -96,9 +116,9 @@ test('adding a panel line selects that many analysis lines in settings', async t
   if (add.disabled) return t.skip('add button disabled in this fixture');
   add.click();
   await settle(); await a.run('_settingsWriteQueue');
-  assert.equal(S.settings.classifyLines, 3);
-  assert.equal(S.settings.engineLines, 3);
-  assert.equal(a.store.settings.classifyLines, 3);
+  assert.equal(S.settings.classifyLines, 2);
+  assert.equal(S.settings.engineLines, 2);
+  assert.equal(a.store.settings.classifyLines, 2);
 });
 
 test('old four-line preferences migrate to three and survive reload', async t => {

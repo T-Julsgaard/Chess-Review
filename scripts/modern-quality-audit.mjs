@@ -6,20 +6,59 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   const run = expression => evaluate(review, expression);
   const resize = async (width, height) => {
     await call('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false}, review.sessionId);
-    await sleep(180);
+    // Let viewport fitting and the Engine panel's height transition settle before measuring.
+    await sleep(750);
   };
   const shot = async name => {
     const clip = await run(`(()=>{const r=document.querySelector('.accuracy-panel').getBoundingClientRect();
-      return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:2}})()`);
+      const tip=document.querySelector('.q-tip.show')?.getBoundingClientRect() || r;
+      const left=Math.min(r.left,tip.left), right=Math.max(r.right,tip.right);
+      return {x:left+scrollX,y:r.y+scrollY,width:right-left,height:r.height,scale:tip===r?2:1}})()`);
     const image = await call('Page.captureScreenshot', {format:'png', clip, captureBeyondViewport:true}, review.sessionId);
     await fs.writeFile(path.join(out, name + '.png'), Buffer.from(image.data, 'base64'));
   };
+  async function checkGreatHint() {
+    // Both unavailable counts should reveal the same explanation as the label.
+    for (const selector of ['.ct.left', '.qlabel', '.ct:not(.left)']) {
+      const point = await run(`(()=>{const row=document.querySelector('[data-category="great"]').closest('.qbreak-row');
+        const r=row.querySelector('${selector}').getBoundingClientRect();
+        return {x:r.left+r.width/2,y:r.top+r.height/2,values:[...row.querySelectorAll('.ct')].map(n=>n.textContent)}})()`);
+      assert.deepEqual(point.values,['—','—']);
+      await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:point.x,y:point.y},review.sessionId);
+      await waitFor(review, "Array.from(document.querySelectorAll('.q-tip.show')).some(tip => getComputedStyle(tip).opacity === '1')", 'Great tooltip');
+      assert.match(await run("document.querySelector('.q-tip.show .q-tip-body')?.textContent"),/add a second analysis line/);
+      if (selector === '.qlabel') await shot('modern-quality-great');
+      await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0},review.sessionId);
+      await sleep(220);
+      assert.equal(await run("!!document.querySelector('.q-tip.show')"),false);
+    }
+  }
   const header = () => run(`(()=>{const p=document.querySelector('.accuracy-panel'),b=p.getBoundingClientRect();
     return [...p.querySelectorAll('.acc-player,.acc-name')].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);
       return {x:r.x-b.x,y:r.y-b.y,width:r.width,height:r.height,font:s.font,bg:s.backgroundColor,border:s.border,text:n.textContent}})})()`);
-  await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
+  await call('Page.bringToFront', {}, review.sessionId);
   await waitFor(review, "!document.querySelector('#startup')", 'Review ready');
+  await run("document.querySelector('.learning-announcement')&&document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
   await run("import('./analysis.js').then(async m=>{await m.applyUiSetup('modern');m.S.settings.moveAnim=false;m.renderStats()})");
+  if (process.argv.includes('--great-shortcut')) {
+    await resize(1920,1080);
+    await run("import('./analysis.js').then(m=>m.setAccuracyPage(1))");
+    await waitFor(review, "!document.querySelector('.acc-turn-leaf') && !!document.querySelector('.engine-minimal-add:enabled')", 'Great shortcut');
+    await checkGreatHint();
+    const point = await run(`(()=>{const r=document.querySelector('[data-category="great"]').getBoundingClientRect();
+      return {x:r.left+r.width/2,y:r.top+r.height/2}})()`);
+    for (const clickCount of [1,2]) {
+      for (const type of ['mousePressed','mouseReleased']) {
+        await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount},review.sessionId);
+      }
+    }
+    await waitFor(review, "!!document.querySelector('.engine-minimal-remove') && !document.querySelector('.qbreak-row.unavailable')", 'Two analysis lines');
+    const {settings} = await run("chrome.storage.local.get('settings')");
+    assert.equal(settings.engineLines,2);
+    assert.equal(settings.classifyLines,2);
+    console.log('Great shortcut enabled and saved exactly two lines. Screenshots: '+out);
+    return;
+  }
   const original = await run("import('./analysis.js').then(m=>JSON.stringify({acc:m.S.acc,stats:m.S.gameStats,idx:m.S.idx,counts:m.S.counts,layout:m.S.layout}))");
   const evidence = [];
   for (const design of ['distribution']) {
@@ -27,9 +66,11 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
     for (const [width,height] of [[1920,1080],[1920,919],[1366,768],[1280,600],[1100,480],[820,900],[1366,657],[1280,590]]) {
       await resize(width,height);
       await run("import('./analysis.js').then(m=>m.setAccuracyPage(0))");
+      await waitFor(review, "!document.querySelector('.acc-turn-leaf')", 'Overview transition');
       const overview = await header();
       const panel = await run("document.querySelector('.accuracy-panel').getBoundingClientRect().toJSON()");
       await run("import('./analysis.js').then(m=>m.setAccuracyPage(1))");
+      await waitFor(review, "!document.querySelector('.acc-turn-leaf')", 'Quality transition');
       assert.equal(await run("!!document.querySelector('.quality-summary')"),false);
       assert.deepEqual(await header(),overview,'Names match overview style and coordinates at '+width+'x'+height);
       assert.deepEqual(await run("document.querySelector('.accuracy-panel').getBoundingClientRect().toJSON()"),panel);
@@ -52,6 +93,7 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
             return Math.abs((Math.min(...badges.map(r=>r.left))+Math.max(...texts.map(r=>r.right)))/2
               -(left.left+left.width/2+right.left+right.width/2)/2)<1})()};})()`);
       await shot('modern-quality-'+design+'-'+width+'x'+height);
+      if (width === 1920 && height === 1080) await checkGreatHint();
       assert.equal(fit.rows,10); assert.equal(fit.centered,true,JSON.stringify(fit));
       assert.equal(fit.aligned,true,'Badges and text align in shared columns');
       assert.equal(fit.bars,false);

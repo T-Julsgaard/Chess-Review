@@ -411,14 +411,14 @@ const DEFAULT_SETTINGS = {
   // Display the selected analysis lines; the panel's +/− changes that same selection.
   // Extra candidates are searched after scoring or on demand without re-analyzing the game.
   // Default SF18 searches match the published depth16/Hash16 quality model.
-  engineLines: 2, engineDepth: 16, enginePath: "nnue", engineHash: 16, engineSkill: 20,
+  engineLines: 1, engineDepth: 16, enginePath: "nnue", engineHash: 16, engineSkill: 20,
   // Parallel analysis workers: independent single-threaded Stockfish instances that pull
   // positions from a shared queue. Each position is still searched identically (cold, same
   // depth/lines), so results are unchanged — only the wall-clock is parallelized. Default ≈
   // (CPU cores − 1), capped at 4. Manual selections are respected.
   engineWorkers: engineWorkerCount(),
   // Extra lines serve annotation and candidate inspection. Calibrated SF18 scores use one line.
-  classifyLines: 2,
+  classifyLines: 1,
   // Fast analysis: kept for backwards compatibility, but now a no-op for line count — the batch
   // already searches a single line, so there are no extra lines to drop.
   fastAnalysis: false, fastLines: 3,
@@ -449,11 +449,6 @@ function migrateEngineSettings(settings) {
   if (!Object.hasOwn(ENGINE_BUILDS, settings.enginePath)) settings.enginePath = DEFAULT_SETTINGS.enginePath;
   for (const key of ['engineLines', 'classifyLines']) {
     if (settings[key] != null) settings[key] = normalizeEngineLineCount(settings[key]);
-  }
-  // Upgrade the former single-line default once; subsequent explicit choices stick.
-  if (!settings.backgroundAnalysisVersion) {
-    if (settings.classifyLines === 1 || settings.classifyLines == null) settings.classifyLines = 2;
-    settings.backgroundAnalysisVersion = 1;
   }
   // Replace the former independent panel preference with the analysis count once.
   // Later additions or removals in the panel remain saved across reloads.
@@ -5194,7 +5189,7 @@ function positionTip(tip, target) {
   tip.style.top = top + "px";
   tip.style.visibility = "";
 }
-function showQTip(target, cls) {
+function showQTip(target, cls, description = categoryText(QUALITY_DESC[cls] || "")) {
   const cfg = QUALITY[cls];
   if (!cfg) return;
   const tip = tipEl();
@@ -5202,7 +5197,7 @@ function showQTip(target, cls) {
     el("div", { class: "q-tip-head" },
       gradeBadge(cls, null, "q-tip-ic", {}, true),
       el("span", { class: "q-tip-nm", style: { color: cfg.color } }, categoryName(cls))),
-    el("div", { class: "q-tip-body" }, categoryText(QUALITY_DESC[cls] || "")),
+    el("div", { class: "q-tip-body" }, description),
   );
   positionTip(tip, target);
 }
@@ -5268,10 +5263,25 @@ function setCategoryName(cls, value) {
   });
   renderMoves(); buildBoard(); renderReview();
 }
+const GREAT_LINES_HINT = 'Click here to add a second analysis line and detect Great moves.';
+function greatUnavailable(cls) {
+  return cls === 'great' && S.settings.classifyLines === 1;
+}
+function showGreatLinesHint(event) {
+  showQTip(event.currentTarget, 'great', GREAT_LINES_HINT);
+}
+async function enableGreatMoves(event) {
+  if (!greatUnavailable('great')) return;
+  const keyboard = event.detail === 0;
+  hideQTip();
+  await setEngineSetting('classifyLines', 2);
+  if (keyboard) UI.stats.querySelector('.qbreak [data-category="great"]')?.focus({preventScroll: true});
+}
 function categoryLabel(cls) {
-  const explain = panelDesign('accuracy', S.settings) === 'original';
+  const unavailable = greatUnavailable(cls);
+  const explain = !unavailable && panelDesign('accuracy', S.settings) === 'original';
   return el("span", {
-    class: "qlabel", "data-category": cls, tabindex: 0,
+    class: "qlabel", "data-category": cls, tabindex: unavailable ? null : 0,
     onmouseenter: explain ? e => showQTip(e.currentTarget, cls) : undefined,
     onmouseleave: explain ? hideQTip : undefined,
     onfocus: explain ? e => showQTip(e.currentTarget, cls) : undefined,
@@ -5368,6 +5378,27 @@ function updateQualityDistribution(root, sides) {
     }
   });
 }
+function qualityRow(k, sides, rows) {
+  // Only numeric counters participate in live updates. At one line the entire
+  // Great row is a single action, including the two unavailable counts.
+  if (greatUnavailable(k)) {
+    return el('button', {type: 'button', class: 'qbreak-row unavailable', 'aria-description': GREAT_LINES_HINT,
+      onmouseenter: showGreatLinesHint, onmouseleave: hideQTip, onfocus: showGreatLinesHint, onblur: hideQTip,
+      onclick: enableGreatMoves},
+      el('span', {class: 'ct left', 'aria-hidden': 'true'}, '—'), categoryLabel(k),
+      el('span', {class: 'ct', 'aria-hidden': 'true'}, '—'));
+  }
+  const counts = sides.map((side, i) => {
+    const count = S.counts[side][k] || 0;
+    const sideClass = i === 0 ? 'ct left' : 'ct';
+    return el('button', {type: 'button', class: sideClass + (count ? '' : ' zero'),
+      disabled: !count, 'aria-label': S.players[side].name + ': ' + count + ' ' + categoryName(k) + ' moves. Cycle through moves.',
+      onclick: event => { if (event.detail) event.currentTarget.blur(); jumpToCategory(side, k); }}, count);
+  });
+  rows[k] = counts;
+  return el('div', {class: 'qbreak-row', style: {'--quality-color': QUALITY[k].color}},
+    counts[0], categoryLabel(k), counts[1]);
+}
 function renderMoveQuality(sides, rows) {
   // Move quality has one design, the category distribution. (The Original overview
   // keeps Old's compact breakdown on its single page.)
@@ -5382,33 +5413,15 @@ function renderMoveQuality(sides, rows) {
       el('div', {class: 'quality-spectrums', 'aria-hidden': 'true'}, ...sides.map(side =>
         el('div', {class: 'quality-spectrum'}, ...QBREAK_FULL.map(k =>
           el('i', {'data-quality-segment': side + '-' + k, style: {background: QUALITY[k].color}})))))) : null,
-    el('div', {class: 'qbreak'}, ...QBREAK_FULL.map(k => {
-      const counts = sides.map((side, i) => {
-        const count = S.counts[side][k] || 0;
-        return el('button', {type: 'button', class: 'ct ' + (i === 0 ? 'left ' : '') + (count ? '' : 'zero'),
-          disabled: !count, 'aria-label': S.players[side].name + ': ' + count + ' ' + categoryName(k) + ' moves. Cycle through moves.',
-          onclick: event => { if (event.detail) event.currentTarget.blur(); jumpToCategory(side, k); }}, count);
-      });
-      rows[k] = counts;
-      return el('div', {class: 'qbreak-row', style: {'--quality-color': QUALITY[k].color}},
-        counts[0], categoryLabel(k), counts[1]);
-    })));
+    el('div', {class: 'qbreak'}, ...QBREAK_FULL.map(k => qualityRow(k, sides, rows))));
   updateQualityDistribution(content, sides);
   return content;
 }
 // Old's compact breakdown and category order, used by the Original overview.
 function originalQualityBreakdown(sides, rows, expanded, onToggle) {
   const keys = expanded ? QBREAK_FULL : QBREAK_SUMMARY;
-  return el('div', {class: 'qbreak'}, ...keys.map(k => {
-    const counts = sides.map((side, i) => {
-      const count = S.counts[side][k] || 0;
-      return el('button', {type: 'button', class: 'ct ' + (i === 0 ? 'left ' : '') + (count ? '' : 'zero'),
-        disabled: !count, 'aria-label': S.players[side].name + ': ' + count + ' ' + categoryName(k) + ' moves. Cycle through moves.',
-        onclick: event => { if (event.detail) event.currentTarget.blur(); jumpToCategory(side, k); }}, count);
-    });
-    rows[k] = counts;
-    return el('div', {class: 'qbreak-row'}, counts[0], categoryLabel(k), counts[1]);
-  }), el('button', {type: 'button', class: 'qbreak-toggle' + (expanded ? ' open' : ''),
+  return el('div', {class: 'qbreak'}, ...keys.map(k => qualityRow(k, sides, rows)),
+    el('button', {type: 'button', class: 'qbreak-toggle' + (expanded ? ' open' : ''),
     title: expanded ? 'Show fewer categories' : 'Show all categories',
     'aria-expanded': String(expanded), onclick: onToggle}, icon('chevron')));
 }
@@ -8294,6 +8307,8 @@ async function setEngineSetting(key, value, {warn = true} = {}) {
     // height for "Resize to fit lines", and must see the new number of rows.
     renderEngineCurrent();
     if (key === 'classifyLines') {
+      statsRefs = null;
+      hideQTip();
       computeDerived();
       if (S.analysisMode) classifyVariationMoves();
       paintBoard(); renderReview(); renderStats(); renderGraph(); renderMoves();

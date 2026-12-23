@@ -72,7 +72,7 @@ export async function resetSettingsForRelease(details) {
       .map(key => [key, stored.settings[key]]));
     const reset = {
       settings: { ...preserved, ...UI_SETUPS.modern.designs,
-        uiSetup: "modern", uiSetupBase: "modern", engineLines: 2, classifyLines: 2 },
+        uiSetup: "modern", uiSetupBase: "modern", engineLines: 1, classifyLines: 1 },
       layout: null,
       layoutMode: UI_SETUPS.modern.layoutMode,
       // Invalidate old layouts and let startup restore the browser's default zoom.

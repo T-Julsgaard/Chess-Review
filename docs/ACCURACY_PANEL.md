@@ -57,9 +57,10 @@ analysis they show a neutral pending state. Custom category names apply when the
 overview renders. Accessible card labels include player, phase, exact percentage,
 category and the number of scored decisions.
 
-Engine settings default to two analysis lines. The first line finishes the scoring
-pass and makes the review available; extra lines run afterward in one background
-worker with a 16 MB hash. Searches retain the selected depth and full game history.
+Engine settings default to one analysis line. The review uses that line for
+scoring and skips the background search for alternatives. Selecting two or three
+lines enables Great detection and the Only moves found statistic. One background worker
+with a 16 MB hash searches at the selected depth with the full game history.
 The worker rests for at least three times each search duration, yields on keyboard,
 pointer and scroll input, and pauses while hidden or while foreground analysis or
 practice is active. Only completed, exact alternatives at a common depth can
@@ -118,6 +119,10 @@ All ten existing categories appear, including Excellent, Good and Book. The
 left column is the selected player's side, regardless of board orientation;
 player names and color dots identify both columns. A nonzero count jumps to
 that player's first original-game move in the category. Zero counts are disabled.
+
+With one analysis line, both Great counts show a muted dash. Click the row or
+focus it and press Enter or Space to enable a second line. With two or three
+lines, the counts navigate to moves as usual. The choice carries over to the next review.
 
 ## Advanced
 

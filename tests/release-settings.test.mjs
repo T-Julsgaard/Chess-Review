@@ -72,8 +72,8 @@ async function workspace(t) {
 function assertModern(settings) {
   assert.equal(settings.uiSetup, 'modern');
   assert.equal(settings.uiSetupBase, 'modern');
-  assert.equal(settings.engineLines, 2);
-  assert.equal(settings.classifyLines, 2);
+  assert.equal(settings.engineLines, 1);
+  assert.equal(settings.classifyLines, 1);
   for (const [key, value] of Object.entries(UI_SETUPS.modern.designs)) assert.equal(settings[key], value);
 }
 
@@ -117,12 +117,13 @@ test('old and custom 0.3.0 layouts both open Modern and later deliberate changes
     const again = await workspace(t); assertModern(again.state.settings);
     assert.deepEqual(structuredClone(again.call('layoutForSave')), MODERN_LAYOUT);
     await again.call('applyUiSetup', 'old');
-    await again.call('setEngineSetting', 'engineLines', 1);
+    await again.call('setEngineSetting', 'classifyLines', 2);
     await again.call('saveLayout', true);
     await installed({ reason: 'update', previousVersion: '0.4.0' });
     const edited = await workspace(t);
     assert.equal(edited.state.settings.uiSetup, 'old');
-    assert.equal(edited.state.settings.engineLines, 1);
+    assert.equal(edited.state.settings.engineLines, 2);
+    assert.equal(edited.state.settings.classifyLines, 2);
     assert.equal(edited.state.layoutMode, 'auto');
   }
 });

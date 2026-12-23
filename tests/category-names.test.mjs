@@ -12,6 +12,7 @@ function review(t) {
 
 test('category labels are read-only across overview designs and preserve count navigation', t => {
   const a = review(t), doc = a.dom.window.document;
+  a.state.settings.classifyLines = 2; // The one-line Great row is a shortcut to enable detection.
   const before = JSON.stringify({classif:a.state.classif,acc:a.state.acc,counts:a.state.counts});
   for (const design of ['original','pages','dials','reveal','phases','phases2','phases-modern']) {
     a.state.settings.accuracyDesign = design; a.state.qbreakExpanded = true; a.call('renderStats');
