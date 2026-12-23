@@ -335,6 +335,27 @@ test('explanations over two rendered lines keep the first sentence and refit on 
   assert.equal(observer.disconnected,true,'Repaints stop observing the replaced node');
   await a.call('setSetting','reviewMode','dopamine');
   assert.equal(text().classList.contains('ip-explanation-limited'),false,'Rich exploration remains scrollable');
+  const detail=doc.querySelector('.engine-explanation-detail');
+  Object.defineProperty(text(),'scrollHeight',{configurable:true,value:40});
+  observers.at(-1).callback();
+  assert.equal(detail.hidden,true,'A two-line summary leaves no space for a separate paragraph');
+});
+
+test('Normal keeps a complete tactical explanation with a working preview on a narrow panel', t=>{
+  const a=app(t), S=loadGame(a, '1. e4 e5 2. Nf3 d6 3. d4 Nc6');
+  a.call('computeDerived');
+  S.idx=6; S.classif[6]='mistake'; S.bests[6]={pv:'f1b5'};
+  S.settings.coachEngineReplies=true;
+  a.call('buildUI');a.call('renderAll');
+  const text=a.dom.window.document.querySelector('.move-comment .ip-text');
+  const style=a.context.getComputedStyle;
+  a.context.getComputedStyle=node=>node===text?{lineHeight:'20px'}:style(node);
+  text.getBoundingClientRect=()=>({width:245});
+  Object.defineProperty(text,'scrollHeight',{get(){return Math.ceil(text.textContent.length/23)*20;}});
+  a.run('_moveExplanationFits').get(text)();
+  assert.equal(text.textContent,'Bishop b5 pins the knight to the king.');
+  text.querySelector('.ip-move-link').dispatchEvent(new a.dom.window.Event('pointerenter'));
+  assert.ok(a.dom.window.document.querySelector('.move-preview'));
 });
 
 test('explanation moves preview only on hover with their category badge; assessment headings retain plain SAN',async t=>{

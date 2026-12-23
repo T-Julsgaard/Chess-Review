@@ -6,7 +6,9 @@ import path from 'node:path';
 // node scripts/learning-browser.mjs --working-tree --engine-explanations
 export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   const run=code=>evaluate(review,code),results=[];
+  await call('Page.bringToFront',{},review.sessionId);
   const shot=async name=>{
+    if(process.argv.includes('--no-screenshots'))return;
     const result=await call('Page.captureScreenshot',{format:'png'},review.sessionId);
     await fs.writeFile(path.join(out,name+'.png'),Buffer.from(result.data,'base64'));
   };
@@ -21,6 +23,10 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
     await m.setCoachEngineReplies(false);await m.setCoach('old_soviet');m.go(3);
   })`);
   await run("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
+  if (process.argv.includes('--layout-only')) {
+    await run("import('./analysis.js').then(m=>{m.S.settings.uiAnim=false;return m.setCoachEngineReplies(true);})");
+    return auditWrapping({run,call,review,sleep,shot,waitFor,out});
+  }
   for(const [width,height] of [[1920,1080],[1366,768],[390,844]]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false},review.sessionId);
     await sleep(150);
@@ -117,6 +123,9 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
       assert.deepEqual(slide,{ended:true,checked:String(on)},'Switch slides, analyzing: '+analyzing);
     }
   }
+  // Both move links must fit for the hover checks below.
+  await call('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false},review.sessionId);
+  await sleep(200);
   await run("import('./analysis.js').then(async m=>{m.S.settings.uiAnim=true;await m.setCoachEngineReplies(true);m.go(2);m.go(3);})");
   const writing=await run(`(()=>{
     const node=document.querySelector('.insight-panel .ip-text'),r=node.getBoundingClientRect();
@@ -124,8 +133,16 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
       hidden:[...node.querySelectorAll('.ip-written-char')].some(n=>+getComputedStyle(n).opacity<1)};
   })()`);
   assert.equal(writing.hidden,true,'Explanation should write out progressively');
-  await sleep(200);
-  const ink=await run("[...document.querySelectorAll('.ip-text .ip-written-char')].map(n=>+getComputedStyle(n).opacity)");
+  // Sample rendered frames instead of assuming Chrome has painted after 200ms.
+  const ink=await run(`new Promise(resolve=>{
+    const start=performance.now();
+    function sample(){
+      const opacity=[...document.querySelectorAll('.ip-text .ip-written-char')].map(n=>+getComputedStyle(n).opacity);
+      if(opacity.includes(1)||performance.now()-start>2000)resolve(opacity);
+      else requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  })`);
   assert.ok(ink.includes(0)&&ink.includes(1),'Text should be partway through typing');
   assert.ok(ink.every(opacity=>opacity===0||opacity===1),'Characters appear crisply, without fading');
   await shot('typing-explanation');
@@ -133,7 +150,7 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   assert.equal(await run("parseFloat(document.querySelector('.ip-written-char').style.getPropertyValue('--ink-delay'))<0"),true);
   // Wait for Chrome's actual animation timeline after the repaint, rather than
   // assuming wall-clock sleep also guarantees all delayed animations have run.
-  await run("Promise.all(document.querySelector('.insight-panel .ip-text').getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{}))).then(()=>true)");
+  await waitFor(review,"[...document.querySelectorAll('.insight-panel .ip-written-char')].every(n=>+getComputedStyle(n).opacity===1)",'Visible explanation after refitting');
   const finished=await run(`(()=>{
     const node=document.querySelector('.insight-panel .ip-text'),r=node.getBoundingClientRect();
     return {text:node.textContent,rect:{x:r.x,y:r.y,width:r.width,height:r.height},
@@ -216,21 +233,26 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await sleep(1300);
   assert.equal(await run("!!document.querySelector('.move-preview')"),false);
   assert.equal(await run("import('./analysis.js').then(m=>m.S.idx)"),2);
-  // Count natural wrapping for an actual generated explanation, including the
-  // previous SAN wording, to answer whether two line breaks were already possible.
+  await auditWrapping({run,call,review,sleep,shot,waitFor,out});
+  await fs.writeFile(path.join(out,'engine-explanations.json'),JSON.stringify(results,null,2));
+  console.log(JSON.stringify({out,cases:results.length,keyboard:'passed',moveLinks:'passed'}));
+}
+
+async function auditWrapping({run,call,review,sleep,shot,waitFor,out}) {
+  // An absolute pin with a consequence long enough to wrap on a narrow board.
   await run(`import('./analysis.js').then(async m=>{
     m.exitAnalysis();const {Chess}=await import('./lib/chess.js'),board=new Chess(),positions=[{fen:board.fen()}];
-    for(const san of ['e4','e5','Nf3','d6','Bc4','Be7']){const move=board.move(san);positions.push({...move,fen:board.fen()});}
+    for(const san of ['e4','e5','Nf3','d6','d4','Nc6']){const move=board.move(san);positions.push({...move,fen:board.fen()});}
     Object.assign(m.S,{positions,total:6,idx:6,evals:positions.map(()=>({cp:0})),classif:positions.map(()=>null),
       bests:positions.map(()=>null)});
-    m.S.classif[6]='mistake';m.S.bests[5]={pv:'g8f6'};m.S.bests[6]={pv:'c4f7 e8f7'};m.go(6);
+    m.S.classif[6]='mistake';m.S.bests[6]={pv:'f1b5'};m.go(6);
   })`);
   const wrapping=[];
   for(const [width,height] of [[1920,1080],[1366,768],[390,844]]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false},review.sessionId);await sleep(100);
     wrapping.push(await run(`(async()=>{
       const {S}=await import('./analysis.js'),{explainMove}=await import('./lib/move-explanation.js');
-      const result=explainMove({beforeFen:S.positions[5].fen,afterFen:S.positions[6].fen,category:'mistake',beforePv:'g8f6',afterPv:'c4f7 e8f7'});
+      const result=explainMove({beforeFen:S.positions[5].fen,afterFen:S.positions[6].fen,category:'mistake',afterPv:'f1b5'});
       const text=document.querySelector('.insight-panel .ip-text'),r=text.getBoundingClientRect(),scale=r.width/text.offsetWidth;
       const lineHeight=parseFloat(getComputedStyle(text).lineHeight)*scale;
       const previous=document.createElement('div');previous.className='ip-text';
@@ -243,7 +265,7 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
     await shot(`natural-wrapping-${width}`);
   }
   assert.ok(wrapping.some(row=>row.previousSanLines>=3),'Existing explanations can naturally wrap beyond two lines');
-  assert.equal(wrapping.find(row=>row.width===390).fullyVisible,true,'Narrow layout must show all three lines without an inner scrollbar');
+  for (const row of wrapping) assert.ok(row.readableLines <= 2 && row.fullyVisible, JSON.stringify(row));
   assert.equal(wrapping.find(row=>row.width===390).movesBelow,true,'The following panel must move down with the taller explanation');
   // Force an actual explanation beyond the limit, then resize without a repaint.
   // Use the same move evidence and links as the natural-wrapping case above.
@@ -256,21 +278,21 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
       const {explainMove}=await import('./lib/move-explanation.js'),S=m.S;
       const result=explainMove({beforeFen:S.positions[5].fen,afterFen:S.positions[6].fen,
         category:S.classif[6],beforeScore:S.evals[5],afterScore:S.evals[6],
-        beforePv:'g8f6',afterPv:'c4f7 e8f7',viewerSide:S.playerKnown===true?S.meSide:null});
-      return {summary:result.summary,full:result.summary+' '+result.detail};
+        afterPv:'f1b5',viewerSide:S.playerKnown===true?S.meSide:null});
+      return {compact:result.shorter.at(-1).map(part=>part.text).join(''),full:result.summary+' '+result.detail};
     })`);
     await waitFor(review,`document.querySelector('.insight-panel .ip-text').textContent===${JSON.stringify(expected.full)}`,'Wide explanation restores detail');
-    await run("document.querySelector('.insight-panel .ip-text').style.width='200px'");
-    await waitFor(review,`document.querySelector('.insight-panel .ip-text').textContent===${JSON.stringify(expected.summary)}`,'Overflow keeps first sentence');
+    await run("document.querySelector('.insight-panel .ip-text').style.width='245px'");
+    await waitFor(review,`document.querySelector('.insight-panel .ip-text').textContent===${JSON.stringify(expected.compact)}`,'Overflow keeps the pin and both targets');
     const limited=await run(`(()=>{
       const text=document.querySelector('.insight-panel .ip-text'),style=getComputedStyle(text);
-      return {lines:text.clientHeight/parseFloat(style.lineHeight),clamp:style.webkitLineClamp,
+      return {lines:text.scrollHeight/parseFloat(style.lineHeight),clamp:style.webkitLineClamp,
         visible:text.getBoundingClientRect().bottom<=text.parentElement.getBoundingClientRect().bottom+1,
         moves:[...text.querySelectorAll('.ip-move-link')].map(node=>node.textContent)};
     })()`);
-    assert.ok(limited.lines<=3.05,JSON.stringify({width,...limited}));
+    assert.ok(limited.lines<=2.05,JSON.stringify({width,...limited}));
     assert.equal(limited.visible,true,'The limited explanation stays inside its panel');
-    assert.ok(+limited.clamp>=1&&+limited.clamp<=3);assert.deepEqual(limited.moves,['Bishop f7']);
+    assert.ok(+limited.clamp>=1&&+limited.clamp<=2);assert.deepEqual(limited.moves,['Bishop b5']);
     // Show the unclipped full text in a clone for a before screenshot.
     await run(`(()=>{
       const text=document.querySelector('.insight-panel .ip-text'),clone=text.cloneNode(true);
@@ -282,9 +304,8 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
     await sleep(100);await shot(`explanation-overflow-after-${width}`);
     await run("document.querySelector('.insight-panel .ip-text').style.width='1000px'");
     await waitFor(review,`document.querySelector('.insight-panel .ip-text').textContent===${JSON.stringify(expected.full)}`,'Resize restores detail and links');
-    assert.equal(await run("document.querySelectorAll('.insight-panel .ip-text .ip-move-link').length"),2);
+    assert.equal(await run("document.querySelectorAll('.insight-panel .ip-text .ip-move-link').length"),1);
   }
   await fs.writeFile(path.join(out,'explanation-wrapping.json'),JSON.stringify(wrapping,null,2));
-  await fs.writeFile(path.join(out,'engine-explanations.json'),JSON.stringify(results,null,2));
-  console.log(JSON.stringify({out,cases:results.length,keyboard:'passed',moveLinks:'passed',wrapping}));
+  console.log(JSON.stringify({out,wrapping}));
 }

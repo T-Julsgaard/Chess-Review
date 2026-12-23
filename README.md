@@ -31,7 +31,7 @@ Click the image below to watch the introduction video.
 - **Recoverable analysis errors** with a Retry button; unfinished reviews are not
   saved as completed games.
 - **Analysis runs on your machine** — game lookup requests go directly to the chess platforms; no developer backend or analytics.
-- **Engine explanations** — a short reason for each move, from the same local analysis.
+- **Engine explanations** — see why a move works or falls short in the recorded game and in variations you explore, using the same local analysis.
 - **Playstyle** — a shareable recap of your games: openings, rating journey, rivals,
   streaks, habits and more. Share it as a link or a card.
 - **Learn** — 50,000 offline puzzles with Time attack and Knockout modes, 23 concept

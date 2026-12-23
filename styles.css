@@ -2591,7 +2591,7 @@ button.qbreak-row:focus-visible { outline: 2px solid var(--accent); outline-offs
 @keyframes practice-read { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .practice-read-timer::before { animation: none; } }
 [data-archive-motion="off"] .practice-read-timer::before { animation: none; }
-.ip-explanation-limited { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ip-explanation-lines, 3); overflow: hidden; }
+.ip-explanation-limited { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ip-explanation-lines, 2); overflow: hidden; }
 /* Step at the start so fractional end-time rounding cannot leave letters hidden. */
 .ip-written-char { animation: explanation-type 1ms steps(1, start) both; animation-delay: var(--ink-delay); }
 @keyframes explanation-type { from { opacity: 0; } to { opacity: 1; } }
@@ -2612,7 +2612,8 @@ button.qbreak-row:focus-visible { outline: 2px solid var(--accent); outline-offs
     height: auto; min-height: var(--review-h);
   }
 }
-.engine-explanation-detail { margin: 0; font: var(--ip-font, 13px)/1.45 var(--font-mono); color: var(--ink-2); }
+.dopamine-comment > .ip-text { flex-shrink: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.engine-explanation-detail { flex-shrink: 0; margin: 0; font: var(--ip-font, 13px)/1.45 var(--font-mono); color: var(--ink-2); }
 .ip-move-link { display: inline; padding: 0; border: 0; border-radius: 0; background: none;
   color: inherit; font: inherit; line-height: inherit; white-space: nowrap; cursor: default;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

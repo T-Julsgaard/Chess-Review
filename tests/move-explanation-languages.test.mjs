@@ -82,7 +82,8 @@ test('explanations are translated in the chosen language and English is unchange
     assert.notEqual(local.summary, english.summary, id);
     assert.ok(!/allows|Better was|checkmate/.test(local.summary + local.detail), `${id}: ${local.summary} ${local.detail}`);
     // Move links stay links: the threat and the better move are still pointed at.
-    assert.deepEqual(local.summaryParts.filter(part => part.ref).map(part => part.ref.uci), english.summaryParts.filter(part => part.ref).map(part => part.ref.uci), id);
+    const links = explanation => [...explanation.summaryParts, ...explanation.detailParts].filter(part => part.move).map(part => part.move.uci);
+    assert.deepEqual(links(local), links(english), id);
     assert.equal(local.threat.uci, 'd8h4');
   }
   assert.deepEqual(explainMove(MATE), english, 'a translated explanation leaves the next English one alone');

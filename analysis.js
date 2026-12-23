@@ -959,15 +959,6 @@ function buildPositions(pgn) {
   const pos = [];
   const replay = new Chess(startFen);
   
-  function getDrawType(chess) {
-    if (chess.isCheckmate()) return "checkmate";
-    if (chess.isStalemate()) return "stalemate";
-    if (chess.isDrawByFiftyMoves()) return "fifty-move";
-    if (chess.isInsufficientMaterial()) return "insufficient-material";
-    if (chess.isThreefoldRepetition()) return "threefold";
-    return null;
-  }
-  
   // Initial position
   const startDraw = getDrawType(replay);
   pos.push({ fen: startFen, san: null, draw: startDraw });
@@ -980,6 +971,14 @@ function buildPositions(pgn) {
     pos.push({ fen, san: mv.san, from: mv.from, to: mv.to, color: mv.color, promotion: mv.promotion || "", captured: mv.captured || "", draw });
   }
   return pos;
+}
+function getDrawType(chess) {
+  if (chess.isCheckmate()) return "checkmate";
+  if (chess.isStalemate()) return "stalemate";
+  if (chess.isDrawByFiftyMoves()) return "fifty-move";
+  if (chess.isInsufficientMaterial()) return "insufficient-material";
+  if (chess.isThreefoldRepetition()) return "threefold";
+  return null;
 }
 function searchHistory(positions, idx = positions.length - 1) {
   if (!Number.isInteger(idx) || idx < 0 || idx >= positions.length) throw new Error("Invalid search position");
@@ -3181,10 +3180,10 @@ async function renderThreatArrow() {
   if (!board) return;
   let svg = board.querySelector("svg.threat-arrow");
   const clear = () => { if (svg) svg.remove(); };
-  if (_reviewThreat && (!engineExplanationsEnabled() || S.analysisMode || S.analyzing || S.practice
-    || S.lineWalking || S.idx !== _reviewThreat.ply || activePos().fen !== _reviewThreat.fen)) _reviewThreat = null;
-  // Off, mid-analysis, during a line walk or practice → no threat arrow.
-  if ((!S.settings.showThreat && !_reviewThreat) || S.analyzing || S.lineWalking || S.practice) { clear(); return; }
+  if (_reviewThreat && (!engineExplanationsEnabled() || (S.analyzing && !S.analysisMode) || S.practice
+    || S.lineWalking || activePos() !== _reviewThreat.position)) _reviewThreat = null;
+  // During batch analysis only a saved variation reply can be shown.
+  if ((!_reviewThreat && (!S.settings.showThreat || S.analyzing)) || S.lineWalking || S.practice) { clear(); return; }
   const fen = activePos().fen;
   if (terminalScore(fen)) { clear(); return; }
   const history = activeSearchHistory(), historyKey = JSON.stringify(history), cacheKey = fen + historyKey;
@@ -3648,6 +3647,7 @@ async function requestLiveEval() {
   const valid = () => token === S.liveToken && S.analysisMode && S.variation === v
     && v.idx === idx && v.positions[idx] === pos;
   for (const node of v.positions) node.searchPreview = null;
+  _reviewThreat = null; // A new search can change the reply even on the same board.
   S.liveError = null;
   S.liveEngine?.cancelPending();
   S.liveEngine?.stop();
@@ -3707,6 +3707,7 @@ function reuseVariationAnalysis(v, idx) {
       && JSON.stringify(variationSearchHistory(v, idx)) === JSON.stringify(searchHistory(S.positions, mainIdx))) {
     node.best = S.bests[mainIdx] || null;
     node.eval = S.evals[mainIdx] || null;
+    node.draw = S.positions[mainIdx].draw;
   }
   const cached = panelLineCache.get(variationContextKey(v, idx));
   if (!cached) return;
@@ -3768,8 +3769,10 @@ function variationTerminal(v, idx) {
   const chess = new Chess(S.positions[0].fen);
   const positions = [...S.positions.slice(1, v.branchIdx + 1), ...v.positions.slice(1, idx + 1)];
   for (const p of positions) chess.move({ from: p.from, to: p.to, promotion: p.promotion || undefined });
-  if (chess.isCheckmate()) return { mate: chess.turn() === "w" ? -1 : 1 };
-  return chess.isDraw() ? { cp: 0 } : null;
+  const reason = getDrawType(chess);
+  v.positions[idx].draw = reason;
+  if (reason === "checkmate") return { mate: chess.turn() === "w" ? -1 : 1 };
+  return reason ? { cp: 0 } : null;
 }
 // Exit analysis mode. With mainIdx: jump to that mainline position; otherwise stay put.
 // (Analysis mode is indicated/closed via the Exit button in the controls bar.)
@@ -4213,12 +4216,14 @@ function writeExplanation(node, text, {key, fresh = false, offset = 0, length = 
 const _moveExplanationFits = new WeakMap();
 let _insightsLayoutObserver = null;
 // Measure the complete, laid-out explanation, including its inline move links.
-// Keep the first sentence when it exceeds two lines or the panel's space.
+// Prefer a complete reason over a clipped second sentence. Use the actual
+// phrase boundaries so punctuation in a translated move label stays intact.
 // Insights text gets at most two lines (one line break), fewer when the panel is shorter.
 function insightTextLines(node) {
   const lineHeight = parseFloat(getComputedStyle(node).lineHeight);
   const body = node.parentElement;
-  const available = body.clientHeight - node.offsetTop - (parseFloat(getComputedStyle(body).paddingBottom) || 0);
+  const available = body.matches('.practice-feedback') ? Infinity
+    : body.clientHeight - node.offsetTop - (parseFloat(getComputedStyle(body).paddingBottom) || 0);
   return {lineHeight, lines: available > 0 ? Math.max(1, Math.min(2, Math.floor((available + 1) / lineHeight))) : 2};
 }
 function fitMoveExplanation(node, text, options) {
@@ -4226,23 +4231,26 @@ function fitMoveExplanation(node, text, options) {
   node.classList.remove('ip-explanation-limited');
   writeExplanation(node, text, options);
   const {lineHeight, lines} = insightTextLines(node);
-  if (node.scrollHeight > lineHeight * lines + 1) {
-    // Chinese and Hindi end a sentence with their own full stop.
-    const end = text.search(/[.。।]/) + 1;
-    if (end > 0 && end < text.length) {
-      let remaining = end;
-      const parts = options.parts.flatMap(part => {
-        if (remaining <= 0) return [];
-        const text = part.text.slice(0, remaining);
-        remaining -= text.length;
-        return [{...part, text}];
-      });
-      writeExplanation(node, text.slice(0, end), {...options, parts});
-    }
+  for (const parts of options.shorter) {
+    if (node.scrollHeight <= lineHeight * lines + 1) break;
+    writeExplanation(node, parts.map(part => part.text).join(''), {...options, parts});
   }
   // A single sentence may itself exceed the visible space in a fixed panel.
   node.style.setProperty('--ip-explanation-lines', lines);
   node.classList.add('ip-explanation-limited');
+}
+function writeFittedExplanation(node, text, {fresh, ...options}) {
+  node.classList.add('ip-explanation-limited');
+  writeExplanation(node, text, {...options, fresh});
+  _moveExplanationFits.set(node, () => fitMoveExplanation(node, text, options));
+}
+// Dopamine keeps the second sentence in its own paragraph. It can only
+// appear when both paragraphs fit on one line each.
+function fitDopamineDetail(summary, detail) {
+  if (!summary.isConnected || !summary.getBoundingClientRect().width) return;
+  const oneLine = node => node.scrollHeight <= parseFloat(getComputedStyle(node).lineHeight) + 1;
+  detail.hidden = false;
+  detail.hidden = !oneLine(summary) || !oneLine(detail);
 }
 // Special replies follow the same two-line rule: show the first of the coach's lines (_ipLines,
 // preferred first) that fits as laid out, clamping the last when none does. A line already being
@@ -4954,14 +4962,15 @@ function renderReview() {
     return;
   }
   entry.disabled = S.analyzing || !!S.analysisError || !!S.practice;
+  const variation = S.analysisMode ? S.variation : null;
+  const explainVariation = variation?.idx > 0 && engineExplanationsEnabled();
   // In-place progress text during analysis (so the loader animation doesn't restart each move).
-  if (S.analyzing && revRefs) {
-    revRefs.head.textContent = analysisProgressText();
-    syncExplanationsToggle();
-    return;
-  }
-
-  if (S.analyzing) {
+  if (S.analyzing && !explainVariation) {
+    if (revRefs) {
+      revRefs.head.textContent = analysisProgressText();
+      syncExplanationsToggle();
+      return;
+    }
     const headEl = el("span", {}, analysisProgressText());
     showInsight(el("div", { class: "ip-body" }, el("div", { class: "ip-analyzing" }, loaderNode("", "var(--accent)"), headEl)));
     revRefs = { head: headEl };
@@ -4983,10 +4992,13 @@ function renderReview() {
     _ipSig = null;
     const panel = showInsight(renderPracticeCoach());
     const feedback = panel.querySelector('.practice-feedback');
+    const fit = _moveExplanationFits.get(feedback?.querySelector('.practice-explanation'));
+    fit?.();
     if ((feedback || hadPracticeFeedback) && UI.canvas.classList.contains('full-hd-reference')) applyLayout();
     if (feedback && window.ResizeObserver) {
       let height = feedback.offsetHeight;
       _insightsLayoutObserver = new window.ResizeObserver(() => {
+        fit?.();
         const nextHeight = feedback.offsetHeight;
         if (height === nextHeight) return;
         height = nextHeight;
@@ -4997,26 +5009,28 @@ function renderReview() {
     return;
   }
 
-  if (S.analysisMode && S.variation) {
-    _ipSig = null;
+  if (variation) {
     if (S.liveError) {
+      _ipSig = null;
       showInsight(el("div", { class: "ip-body" },
         el("div", { class: "ip-text" }, S.liveError),
         el("button", { class: "engine-bestwalk", onclick: () => requestLiveEval() }, "Retry analysis")));
       return;
     }
-    // Exploring an engine sideline is not part of the played game, so the coach stays quiet here —
-    // we show a plain, neutral note instead of a coach line (the eval still updates live below).
-    // Mirror a move comment's layout exactly (empty .ip-head for the same top spacing + the note in
-    // .ip-text) so the font, colour and vertical position match the mainline commentary.
-    const body = el("div", { class: "ip-body" });
-    body.append(el("div", { class: "ip-head" }));
-    body.append(el("div", { class: "ip-text" }, "Exploring a variation."));
-    showInsight(body);
-    return;
+    // Board grades can use a streaming preview. Wait for both searches to finish
+    // before describing a tactic or offering a reply from their saved lines.
+    const before = variation.positions[variation.idx - 1], after = activePos();
+    const pending = explainVariation && [before, after].some(p => !p.eval || !p.best || p.searchPreview);
+    if (!explainVariation || pending || !after.classif) {
+      _ipSig = null;
+      showInsight(el("div", { class: "ip-body" },
+        el("div", { class: "ip-head" }),
+        el("div", { class: "ip-text" }, explainVariation ? "" : "Exploring a variation.")));
+      return;
+    }
   }
 
-  const panel = showInsight(renderMoveComment());
+  const panel = showInsight(renderMoveComment(variation));
   const txt = panel.querySelector('.move-comment > .ip-text');
   const fit = _moveExplanationFits.get(txt);
   if (fit) {
@@ -5028,26 +5042,41 @@ function renderReview() {
     }
   }
 }
-// Engine explanation of the move played at mainline ply `ply` (static: no extra search).
-function playedMoveExplanation(ply) {
+// Ply is local to the selected line. Practice always uses the recorded game.
+function playedMoveExplanation(ply, variation = null) {
+  const positions = variation?.positions ?? S.positions;
+  const before = positions[ply - 1], after = positions[ply];
+  const start = Math.max(0, ply - 13);
+  const earlier = positions.slice(start, ply - 1);
+  const earlierScores = variation ? earlier.map(position => position.eval) : S.evals.slice(start, ply - 1);
+  // The variation includes its root. Only borrow history strictly before the fork.
+  if (variation && earlier.length < 12) {
+    const end = variation.branchIdx, from = Math.max(0, end - (12 - earlier.length));
+    earlier.unshift(...S.positions.slice(from, end));
+    earlierScores.unshift(...S.evals.slice(from, end));
+  }
   return explainMove({
-    beforeFen: S.positions[ply - 1].fen, afterFen: S.positions[ply].fen, category: S.classif[ply],
-    earlierFens: S.positions.slice(Math.max(0, ply - 13), ply - 1).map(position => position.fen),
+    beforeFen: before.fen, afterFen: after.fen, category: variation ? after.classif : S.classif[ply],
+    earlierFens: earlier.map(position => position.fen), earlierScores,
     viewerSide: S.playerKnown === true ? S.meSide : null,
-    beforeScore: S.evals[ply - 1], afterScore: S.evals[ply],
-    beforePv: explanationPv(S.bests[ply - 1]), afterPv: explanationPv(S.bests[ply]),
-    language: i18n.explanations,
+    beforeScore: variation ? before.eval : S.evals[ply - 1], afterScore: variation ? after.eval : S.evals[ply],
+    beforePv: explanationPv(variation ? before.best : S.bests[ply - 1]),
+    afterPv: explanationPv(variation ? after.best : S.bests[ply]),
+    draw: after.draw, workspace: i18n.workspace, language: i18n.explanations,
   });
 }
-// Commentary for the move on the mainline at S.idx.
-function renderMoveComment() {
+function renderMoveComment(variation = null) {
+  const ply = variation ? variation.idx : S.idx;
+  const positions = variation?.positions ?? S.positions, position = positions[ply];
+  const cls = variation ? position.classif : S.classif[ply];
+  const grade = variation ? position.moveGrade : S.moveGrades[ply];
   const dopamine = S.settings.reviewMode === "dopamine";
   const engineReplies = engineExplanationsEnabled();
   const body = el("div", { class: "ip-body move-comment" + (dopamine ? " dopamine-comment" : "") });
-  if (dopamine) body.dataset.moveCategory = S.classif[S.idx] || "";
+  if (dopamine) body.dataset.moveCategory = cls || "";
   const head = engineReplies ? null : el("div", { class: "ip-head" });
   if (head) body.append(head);
-  if (S.idx === 0) {
+  if (ply === 0) {
     if (head) head.classList.add("ip-head-spacer");
     if (engineReplies) body.append(el("div", { class: "ip-assessment-row", "aria-hidden": "true" }));
     const sig = "start:" + (S.settings.coach || "") + ":" + i18n.language;
@@ -5066,34 +5095,32 @@ function renderMoveComment() {
     if (_ipLines) _moveExplanationFits.set(txt, () => fitCoachLine(txt, fresh));
     return body;
   }
-  const cls = S.classif[S.idx];
-  const san = S.positions[S.idx].san || "";
+  const san = position.san || "";
   const cfg = cls && QUALITY[cls];
-  const explanation = engineReplies ? playedMoveExplanation(S.idx) : null;
-  const ply = S.idx, positionFen = S.positions[ply].fen;
+  const explanation = engineReplies ? playedMoveExplanation(ply, variation) : null;
+  const isCurrent = () => !S.practice && activePos() === position && engineExplanationsEnabled();
   const showMove = (move, owner) => {
-    if (S.idx !== ply || S.positions[ply]?.fen !== positionFen || S.analysisMode || S.practice
-        || S.analyzing || S.autoTimer || S.reorganize || learningWorkspace || profileOwnsBoard()) return;
+    if (!isCurrent() || (S.analyzing && !variation) || S.autoTimer || S.reorganize || learningWorkspace || profileOwnsBoard()) return;
     explanationPreview.show({board: UI.boardWrap.querySelector('.board'), squares: sqByName, makePiece,
       makeBadge: () => gradeBadge(move.category,
-        move.origin === 'played' ? S.moveGrades[ply] : moveGrade(move.category, 0), 'sq-badge'),
-      currentFen: positionFen, baseFen: S.positions[ply + move.plyOffset]?.fen,
-      played: S.positions[ply], uci: move.uci, owner, onMove: playSanSound, hold: true, duration: animDuration(),
+        move.origin === 'played' ? grade : moveGrade(move.category, 0), 'sq-badge'),
+      currentFen: position.fen, baseFen: positions[ply + move.plyOffset]?.fen,
+      played: position, uci: move.uci, owner, onMove: playSanSound, hold: true, duration: animDuration(),
       motion: S.settings.moveAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
   };
   const assessment = el('div', {class: 'ip-assessment'},
     categoryText(cfg && COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`));
   const assessmentRow = engineReplies ? el("div", { class: "ip-assessment-row" },
-    cfg ? gradeBadge(cls, S.moveGrades[S.idx], "ip-badge") : null,
+    cfg ? gradeBadge(cls, grade, "ip-badge") : null,
     assessment) : null;
   if (assessmentRow) body.append(assessmentRow);
   // Modern already shows the evaluation in its evaluation panel.
-  const ev = S.evals[S.idx];
+  const ev = variation ? position.eval : S.evals[ply];
   const evCp = ev ? scoreToCp(ev) : null;
   const evTxt = ev ? evalText(ev) : "";
 
   if (head) {
-    if (cfg) head.append(gradeBadge(cls, S.moveGrades[S.idx], "ip-badge"));
+    if (cfg) head.append(gradeBadge(cls, grade, "ip-badge"));
     // Special coach phrasing can omit the category, so name it beside the move.
     const sanDisplay = dopamine && cfg ? `${san} · ${categoryName(cls)}`
       : S.settings.coach && !S.settings.coachPlain && cfg ? `${san} ${categoryName(cls)}` : san;
@@ -5103,10 +5130,11 @@ function renderMoveComment() {
 
   // Pick the line once per (ply + coach): a fresh signature → choose + type; otherwise reuse the
   // shown text (so unrelated re-renders don't re-pick or re-animate, and a coach switch re-types).
-  const sig = "m:" + S.idx + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
+  const key = variation ? "v:" + position.fen : "m:" + ply;
+  const sig = key + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
   const fresh = sig !== _ipSig;
   if (fresh) {
-    const coachLines = !explanation?.summary && S.coach ? coachMoveLines(S.idx) : null;
+    const coachLines = !variation && !explanation?.summary && S.coach ? coachMoveLines(ply) : null;
     let sentence = explanation?.summary || coachLines?.[0] || null;
     if (!dopamine && explanation?.detail) sentence += " " + explanation.detail;
     // legacy generic line
@@ -5119,46 +5147,54 @@ function renderMoveComment() {
   }
   const txt = el("div", { class: "ip-text" });
   body.append(txt);
-  if (fresh) coachReactPly(S.idx);
-  const writingLength = _ipText.length + (dopamine && explanation?.detail ? explanation.detail.length + 1 : 0);
+  if (fresh && !variation) coachReactPly(ply);
   if (explanation) {
     clearTimeout(_typeT); coachTalk(false);
     const parts = [...explanation.summaryParts];
-    if (!dopamine && explanation.detail) parts.push({text: ' '}, ...explanation.detailParts);
-    writeExplanation(txt, _ipText, {key: sig, fresh, length: writingLength, parts, onMove: showMove});
-    if (!dopamine) {
-      const text = _ipText, options = {key: sig, length: writingLength, parts, onMove: showMove};
-      _moveExplanationFits.set(txt, () => fitMoveExplanation(txt, text, options));
+    if (dopamine) {
+      const length = _ipText.length + (explanation.detail ? explanation.detail.length + 1 : 0);
+      writeExplanation(txt, _ipText, {key: sig, fresh, length, parts, onMove: showMove});
+      if (explanation.detail) {
+        const detail = el("p", { class: "engine-explanation-detail" });
+        writeExplanation(detail, explanation.detail, {key: sig, offset: _ipText.length + 1, length,
+          parts: explanation.detailParts, onMove: showMove});
+        body.append(detail);
+        _moveExplanationFits.set(txt, () => fitDopamineDetail(txt, detail));
+      }
+    } else {
+      if (explanation.detail) parts.push({text: ' '}, ...explanation.detailParts);
+      writeFittedExplanation(txt, _ipText, {key: sig, fresh, parts, shorter: explanation.shorter, onMove: showMove});
     }
   } else if (fresh && !dopamine) typeWrite(txt, _ipText);
   else { clearTimeout(_typeT); coachTalk(false); txt.textContent = _ipShown || _ipText; }
   if (_ipLines) _moveExplanationFits.set(txt, () => fitCoachLine(txt, fresh && !dopamine));
-  if (dopamine && explanation?.detail) {
-    const detail = el("p", { class: "engine-explanation-detail" });
-    writeExplanation(detail, explanation.detail, {key: sig, offset: _ipText.length + 1, length: writingLength,
-      parts: explanation.detailParts, onMove: showMove});
-    body.append(detail);
-  }
   if (explanation?.threat) {
-    const ply = S.idx, fen = S.positions[ply].fen, uci = explanation.threat.uci;
-    const showing = _reviewThreat?.ply === ply && _reviewThreat.fen === fen && _reviewThreat.uci === uci;
+    const uci = explanation.threat.uci;
+    const showing = _reviewThreat?.position === position && _reviewThreat.uci === uci;
     assessmentRow.append(el("button", { type: "button", class: "ip-show-threat", "aria-pressed": String(showing),
       onclick: () => {
-        if (S.idx !== ply || S.positions[ply]?.fen !== fen || S.analysisMode || S.practice) return;
-        _reviewThreat = {ply, fen, uci: showing ? null : uci};
+        if (!isCurrent()) return;
+        _reviewThreat = {position, uci: showing ? null : uci};
         renderThreatArrow(); renderReview();
         UI.review.querySelector(".ip-show-threat")?.focus();
       } }, settingsText(showing ? "Hide threat" : "Show threat")));
   }
   if (dopamine && explanation) {
     if (explanation.evaluation) body.append(el("span", { class: "dopamine-evaluation" }, "Evaluation · " + explanation.evaluation + " · White’s perspective"));
-    const ply = S.idx;
+    const explore = (start, pv) => {
+      if (!isCurrent()) return;
+      // playLine keeps the prefix through the selected position, then replaces
+      // the continuation. Avoid starting a live search for the intermediate step.
+      if (variation) variation.idx = start;
+      else gotoMainline(start);
+      playLine(pv);
+    };
     const lines = el("div", { class: "dopamine-lines" });
     if (explanation.reply) lines.append(el("button", { type: "button", class: "dopamine-line",
-      onclick: () => { gotoMainline(ply); playLine(explanation.reply.uci); } },
+      onclick: () => explore(ply, explanation.reply.uci) },
       el("strong", {}, "Explore the reply →"), el("span", {}, explanation.reply.text)));
     if (explanation.alternative) lines.append(el("button", { type: "button", class: "dopamine-line",
-      onclick: () => { gotoMainline(ply - 1); playLine(explanation.alternative.uci); } },
+      onclick: () => explore(ply - 1, explanation.alternative.uci) },
       el("strong", {}, "Better: " + explanation.alternative.moveText + " →"), el("span", {}, explanation.alternative.text)));
     if (lines.childElementCount) body.append(lines);
   }
@@ -8764,7 +8800,7 @@ function practiceExplanation(solvePos, afterFen) {
     viewerSide: S.playerKnown === true ? S.meSide : null,
     beforeScore: before, afterScore: after,
     beforePv: pv, afterPv: line[0] === S.bests[solvePos]?.bestmove ? line.slice(1).join(" ") || null : null,
-    language: i18n.explanations,
+    workspace: i18n.workspace, language: i18n.explanations,
   }), mistake = false;
   if (!explanation || explanation.generic) {
     const why = playedMoveExplanation(spot);
@@ -8772,14 +8808,15 @@ function practiceExplanation(solvePos, afterFen) {
   }
   if (!explanation?.summary) return null;
   const withDetail = explanation.detail && explanation.summary.length + 1 + explanation.detail.length <= PRACTICE_EXPLANATION_CHARS;
-  const parts = [...explanation.summaryParts, ...(withDetail ? [{ text: " " }, ...explanation.detailParts] : [])]
-    .map(part => ({ text: part.text }));
+  const plain = parts => parts.map(part => ({ text: part.text }));
+  const parts = plain([...explanation.summaryParts, ...(withDetail ? [{ text: " " }, ...explanation.detailParts] : [])]);
+  const shorter = (explanation.shorter || []).map(plain);
   const text = parts.map(part => part.text).join("");
   const cls = S.classif[spot], san = S.positions[spot].san || "";
   const assessment = mistake ? categoryText(COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`) : "";
   const delay = Math.min(PRACTICE_READ_MAX_MS, Math.max(PRACTICE_READ_MIN_MS,
     PRACTICE_READ_BASE_MS + PRACTICE_READ_MS_PER_CHAR * (text.length + assessment.length)));
-  return { key: "practice:" + spot + ":" + text, spot, mistake, assessment, text, parts, delay,
+  return { key: "practice:" + spot + ":" + text, spot, mistake, assessment, text, parts, shorter, delay,
     started: performance.now(), written: false };
 }
 // The explanation under "✓ Correct!", plus a thin bar that runs out when practice moves on.
@@ -8793,7 +8830,7 @@ function renderPracticeExplanation(why) {
       el("div", { class: "ip-assessment" }, why.assessment)));
   }
   const text = el("div", { class: "ip-text practice-explanation" });
-  writeExplanation(text, why.text, { key: why.key, fresh: !why.written, parts: why.parts });
+  writeFittedExplanation(text, why.text, { key: why.key, fresh: !why.written, parts: why.parts, shorter: why.shorter });
   why.written = true;
   const elapsed = Math.min(why.delay, performance.now() - why.started);
   nodes.push(text, el("div", { class: "practice-read-timer", "aria-hidden": "true",
@@ -9688,7 +9725,10 @@ function flushProgress(gen) {
     renderBestArrow(); renderStats();
   } else {
     if (!S.analysisMode) { paintBoard(); renderEvalBar(); renderBestArrow(); renderEngineCurrent(); }
-    renderControls(); renderReview(); renderStats(); renderGraph(); renderMoves();
+    renderControls();
+    // Batch progress must not replace a live variation's explanation under the pointer.
+    if (!S.analyzing || !S.analysisMode || revRefs) renderReview();
+    renderStats(); renderGraph(); renderMoves();
   }
   if (follow != null) libraryImport.followed(S.idx);
   _progCost = Date.now() - started;

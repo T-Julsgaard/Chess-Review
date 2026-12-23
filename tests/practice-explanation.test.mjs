@@ -21,6 +21,7 @@ test('a solved practice move explains why the answer works when Engine explanati
   const a = practice(t, {pv: 'e2e4 e7e5'});
   a.call('practiceAttempt', 'e2', 'e4');
   const text = coach(a).querySelector('.practice-explanation');
+  assert.ok(text.classList.contains('ip-explanation-limited'));
   assert.equal(coach(a).querySelector('.ip-good').textContent, '✓ Correct — last one. Well done!');
   assert.equal(text.textContent, 'You grab the center, freeing your bishop on f1.');
   assert.equal(coach(a).querySelector('.practice-mistake'), null, 'the answer has its own reason');

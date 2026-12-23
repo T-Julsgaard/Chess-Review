@@ -178,14 +178,47 @@ test('describes promotion and underpromotion without promising the new piece sur
   const before=new Chess('4k3/8/8/8/8/8/p7/4K2R w - - 0 1'), beforeFen=before.fen();
   before.move('Rh2');
   const inputs={beforeFen,afterFen:before.fen(),category:'blunder'};
-  assert.equal(explainMove({...inputs,afterPv:'a2a1q'}).summary, 'This allows Pawn a1 (queen), promoting to a queen.');
-  assert.equal(explainMove({...inputs,afterPv:'a2a1n'}).summary, 'This allows Pawn a1 (knight), promoting to a knight.');
+  assert.equal(explainMove({...inputs,afterPv:'a2a1q'}).summary, 'This allows Pawn a1, promoting to a queen.');
+  const knight = explainMove({...inputs,afterPv:'a2a1n'});
+  assert.equal(knight.summary, 'This allows Pawn a1, promoting to a knight.');
+  assert.equal(knight.summaryParts.find(part => part.move).move.uci, 'a2a1n');
+  assert.equal(knight.reply.text, 'Pawn a1 (knight)');
 });
 
 function fromFen(fen, played, extra) {
   const board = new Chess(fen), beforeFen = board.fen(); board.move(played);
   return explainMove({beforeFen, afterFen:board.fen(), ...extra});
 }
+
+test('a pinned pawn cannot fork two rooks even when another piece protects it', () => {
+  const pinned = fromFen('4r1k1/8/8/8/3r1r2/8/3BP3/4K3 b - - 0 1', 'Kh8',
+    {category:'mistake', afterPv:'e2e3'});
+  assert.doesNotMatch(pinned.summary + pinned.detail, /fork|both pieces|control of/);
+  const free = fromFen('r5k1/8/8/8/3r1r2/8/3BP3/4K3 b - - 0 1', 'Kh8',
+    {category:'mistake', afterPv:'e2e3'});
+  assert.match(free.summary, /forking the rook on d4 and the rook on f4/);
+});
+
+test('an alternative that still allows a different immediate mate is not a defense', () => {
+  const fen = 'r2r3k/8/8/8/2B5/8/5PPP/6K1 w - - 0 1';
+  const result = fromFen(fen, 'Be6', {category:'blunder', beforePv:'c4d5', afterPv:'d8d1'});
+  assert.match(result.summary, /checkmate/);
+  assert.equal(result.detail, '', 'Bd5 blocks Rd1 but Ra1 still mates');
+});
+
+test('draws explain the result instead of praising material or offering a reply', () => {
+  const bare = fromFen('4k3/8/8/8/8/8/4n3/4K3 w - - 0 1', 'Kxe2', {category:'best', afterPv:'e8f7'});
+  assert.match(bare.summary, /Neither side has enough material/);
+  assert.equal(bare.reply, null);
+  const fifty = fromFen('r5k1/8/8/8/8/8/8/1R3RK1 w - - 99 55', 'Rb2', {category:'mistake', afterPv:'a8a2'});
+  assert.match(fifty.summary, /50-move rule/);
+  assert.equal(fifty.threat, null);
+});
+
+test('a passed pawn advances toward the last rank without promoting early', () => {
+  const push = fromFen('6k1/8/8/8/4P3/8/8/6K1 w - - 0 1', 'e5', {category:'best'});
+  assert.equal(push.summary, 'White advances the passed pawn to e5.');
+});
 
 test('names forks allowed by the reply, including pawn forks and forks with check', () => {
   const knight = fromFen('r3k3/8/8/8/1n6/8/7P/R3K3 w Qq - 0 1', 'h3',
@@ -542,6 +575,56 @@ test('long explanations shorten the better move before they outgrow two lines', 
   for (const result of corpus) assert.ok((result.summary + ' ' + result.detail).length <= 104, result.summary + ' ' + result.detail);
 });
 
+test('a brief lead gives way to a concrete improvement', () => {
+  const why = explainMove({...position('1. e4 e5', 'a3'), beforePv:'g1f3',
+    beforeScore:{cp:150}, afterScore:{cp:0}});
+  assert.equal(why.summary, 'Better was Knight f3, developing with an attack on the pawn on e5.');
+  assert.equal(why.summaryParts.find(part => part.move).move.uci, 'g1f3');
+  assert.equal(why.detail, '');
+  const close = explainMove({...position('1. e4 e5 2. Bc4 a6', 'a3'), beforePv:'h2h3',
+    earlierScores:[{cp:20},{cp:-15}], beforeScore:{cp:25}, afterScore:{cp:-20}});
+  assert.doesNotMatch(close.summary, /advantage|better position|level again/);
+});
+
+test('a lead that lasted three turns takes priority, including when space is tight', () => {
+  const input = {...position('1. e4 e5 2. Bc4 a6 3. d3 h6', 'a3'), beforePv:'g1f3',
+    beforeScore:{cp:150}, afterScore:{cp:10}, viewerSide:'w'};
+  const explain = scores => explainMove({...input, earlierScores:scores.map(cp => cp == null ? null : {cp})});
+  const stable = explain([10, 125, 140, 180, 130]);
+  assert.match(stable.summary, /^(You let your advantage slip|Your advantage is gone)\.$/);
+  assert.equal(stable.detail, 'Knight f3 would attack their pawn on e5.');
+  assert.equal(stable.detailParts[0].move.uci, 'g1f3');
+  assert.deepEqual(stable.shorter[0], stable.summaryParts);
+  for (const history of [[140,130,120], [150,-5,170,160], [140,null,190,140], [20,-10,15,-5]]) {
+    const brief = explain(history);
+    assert.doesNotMatch(brief.summary + brief.detail, /advantage|level again/);
+    assert.match(brief.summary, /Knight f3/);
+  }
+  const smaller = explainMove({...input, earlierScores:Array(4).fill({cp:140}), afterScore:{cp:92}});
+  assert.doesNotMatch(smaller.summary + smaller.detail, /advantage|level again/);
+});
+
+test('Black’s sustained advantage is measured from Black’s side across a variation fork', t => {
+  const a = app(t), S = loadGame(a, '1. e4 e5 2. Bc4 a6 3. d3 h6 4. a3 a5');
+  S.playerKnown = true; S.meSide = 'b';
+  S.evals = S.positions.map(() => ({cp:-160}));
+  S.evals[8] = {cp:0};
+  S.classif[8] = 'mistake';
+  S.bests[7] = {pv:'g8f6'};
+  const main = a.call('playedMoveExplanation', 8);
+  assert.match(main.summary, /advantage/);
+  const variation = {branchIdx:5, positions:S.positions.slice(5).map((p,i) =>
+    ({...p, eval:S.evals[5+i], best:S.bests[5+i], classif:S.classif[5+i]}))};
+  S.evals[6] = {cp:20};
+  const explain = () => a.call('playedMoveExplanation', 3, variation);
+  assert.equal(explain().summary, main.summary, 'The recorded continuation is irrelevant');
+  S.evals[4] = {cp:20};
+  assert.doesNotMatch(explain().summary, /advantage/, 'A wobble before the fork counts');
+  S.evals[4] = {cp:-160};
+  variation.positions[1].eval = {cp:20};
+  assert.doesNotMatch(explain().summary, /advantage/, 'A wobble inside the variation counts');
+});
+
 test('book moves explain what they do instead of only naming the opening book', () => {
   const book = (pgn, played, viewerSide) => explainMove({...position(pgn, played), category:'book', viewerSide});
   assert.match(book('', 'e4', 'w').summary, /^You (take|grab) the center, freeing your bishop on f1\.$/);
@@ -598,9 +681,9 @@ test('captures name doubled pawns, and attacks name kicks and tempo', () => {
 
 test('evaluation swings are said in words from the mover’s side', () => {
   const swing = (before, after, viewerSide) => explainMove({...position('1. e4 e5', 'a3'), category:'mistake', viewerSide,
-    beforeScore:{cp:before}, afterScore:{cp:after}});
-  assert.equal(swing(150, 20, 'w').summary, 'You let your advantage slip; the game is level again.');
-  assert.equal(swing(150, 20, 'b').summary, 'They let their advantage slip; the game is level again.');
+    beforeScore:{cp:before}, afterScore:{cp:after}, earlierScores:Array(4).fill({cp:before})});
+  assert.equal(swing(150, 20, 'w').summary, 'You let your advantage slip. The game is level again.');
+  assert.equal(swing(150, 20, 'b').summary, 'They let their advantage slip. The game is level again.');
   assert.equal(swing(150, -150, 'w').summary, 'This turns the game around: now your opponent is better.');
   assert.equal(swing(0, -400, 'b').summary, 'The game was level; now you are winning.');
   assert.equal(swing(500, 200, 'w').summary, 'You are still better, but no longer winning.');
