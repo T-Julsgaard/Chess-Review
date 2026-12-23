@@ -1,12 +1,13 @@
 # Privacy Policy — Chess Review
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
 
 Chess Review is a browser extension that reviews the chess games you play on
 **Chess.com** and **Lichess**. This policy explains exactly what the extension
 does with data. **Analysis runs locally. Game lookup requests go directly to the
 chess platforms. No data is sent to the developer or to an analytics or advertising
-service by the extension.** Sharing a game is an explicit user action described below.
+service by the extension.** Sharing a game and answering the question shown after
+uninstalling are explicit user actions described below.
 
 Chess.com and Lichess process information when the extension contacts their
 services, as described below. Their own privacy notices explain that processing.
@@ -114,11 +115,30 @@ decodes it in the reader's browser. GitHub therefore sees the request for the pa
 (including the reader's IP address, under GitHub's own privacy terms) but not the profile.
 Anyone you send the link to can read it. **Download card** saves a PNG on your device and sends nothing.
 
+## After you uninstall
+
+When you remove Chess Review, your browser opens a form hosted by Tally that asks why
+you removed it. The form's address is the same for everyone and contains no information
+about you, your games or your use of the extension. As with any page you visit, Tally
+receives normal network information such as your IP address.
+
+Tally counts visits to the form, even if you do not answer. It shows the developer
+visit statistics: the visitor's country, city, device type, browser, operating system
+and referring site, and how long visits last. The form page also saves a visitor
+identifier and any unsent answer in your browser's storage for Tally's website.
+
+Answering is optional and does not require an account. The form does not ask for your
+name or email address. If you submit an answer, Tally stores it and the developer can
+read it. Tally says it stores form data encrypted in Europe; see its
+[GDPR page](https://tally.so/help/gdpr) and [privacy notice](https://tally.so/help/privacy-policy).
+
 ## What we do NOT do
 
 - We do **not** collect, transmit, or store your data on any server operated by
-  the developer. The extension has no backend.
-- We do **not** use any analytics, telemetry, tracking, or advertising.
+  the developer. The extension has no backend. An answer you choose to send after
+  uninstalling is stored by Tally, as described above.
+- The extension does **not** use any analytics, telemetry, tracking, or advertising.
+  The only visit statistics are those for the form described under "After you uninstall".
 - We do **not** sell your data. Apart from the platform lookup requests above,
   the extension does not automatically send your games or analysis to third parties;
   you control whether to share a game link.

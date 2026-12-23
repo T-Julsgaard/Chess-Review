@@ -4,11 +4,12 @@ import { UI_SETUPS, MODERN_LAYOUT } from '../lib/ui-setups.js';
 import { INTRO_TOUR_SEEN as seen, INTRO_EXPLANATIONS_PENDING as pending, INTRO_NEW_INSTALL as newInstall } from '../lib/learning-announcement.js';
 const legacy = ['learningAnnouncement:puzzles:seen', 'learningAnnouncement:puzzles:disabled'];
 
-let installed;
+let installed, uninstallPage;
 globalThis.chrome = {
   runtime: {
     onInstalled: { addListener(listener) { installed = listener; } },
     onMessage: { addListener() {} },
+    async setUninstallURL(url) { uninstallPage = url; },
   },
   commands: { onCommand: { addListener() {} } },
 };
@@ -398,4 +399,8 @@ test('a new module context and a late update event retain later customization', 
   await installed({ reason: 'update', previousVersion: '0.3.0' });
   assert.deepEqual(store.settings, { uiSetup: 'custom', boardTheme: 'coral', soundVolume: 23 });
   assert.equal(writes.length, 1);
+});
+
+test('removal opens the feedback page without any data in its address', () => {
+  assert.equal(uninstallPage, 'https://tally.so/r/J10Lk7');
 });

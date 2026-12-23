@@ -94,6 +94,13 @@ function reviewForTab(tabId, gameKey) {
   return entry.promise;
 }
 
+// Removing the extension opens a Tally form with one optional question: why. The
+// address is the same for everyone and carries no data about the person or their use.
+const UNINSTALL_PAGE = "https://tally.so/r/J10Lk7";
+Promise.resolve(browserAPI.runtime.setUninstallURL?.(UNINSTALL_PAGE)).catch(err => {
+  console.warn("[Chess Review] uninstall page could not be set:", err);
+});
+
 // Leaderboards were removed. Drop their local opt-in, player key, country and
 // queued practice scores; learning progress and statistics are untouched.
 const RETIRED_LEADERBOARD_KEYS = ["leaderboard:v1", "leaderboard:practice:v1", "leaderboardPreferences:v1", "leaderboardCountry:v1"];

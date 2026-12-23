@@ -91,6 +91,13 @@ only for new installations; upgrading users never see it. It points at the Playe
 profile, Learn and the Engine explanations switch in Insights. Dismissal never changes Modern or resets preferences;
 existing seen/opt-out markers are respected across updates and settings resets.
 
+## Uninstall page
+
+`background.js` sets a Tally form as the page a browser opens after removal. The form
+asks one question and needs no sign-in; Tally also records visit statistics. Installed copies
+keep this address until they update, so keep the form published. Update the hosted
+privacy policy and store privacy forms to match PRIVACY.md in the same release.
+
 ## Packages and verification
 
 The extension targets desktop browsers. Keep `browser_specific_settings.gecko_android`
