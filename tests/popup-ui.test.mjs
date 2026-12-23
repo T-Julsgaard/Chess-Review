@@ -52,14 +52,14 @@ test('Cancel import immediately enables retry and ignores the canceled operation
   requests[1].job.resolve();await settle();assert.equal(closed,1);assert.equal(start.disabled,false);
 });
 
-function popup(t,{supported=false,preview=false,language,open=async()=>{},current=async()=>{},manual=async()=>{},save=async()=>{}}={}) {
+function popup(t,{supported=false,preview=false,language,open=async()=>{},current=async()=>{},reload=async()=>{},manual=async()=>{},save=async()=>{}}={}) {
   const html=fs.readFileSync(new URL('../popup.html',import.meta.url),'utf8');
   const source=fs.readFileSync(new URL('../popup.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'');
   const dom=new JSDOM(html,{url:'https://extension.test/popup.html'+(preview?'?screen-preview=popup':'')});
   let closed=0;t.after(()=>dom.window.close());dom.window.close=()=>{closed++;};
   const context=vm.createContext({document:dom.window.document,window:dom.window,console,createImportRequest,mountFluidActions,...localization,
     browserAPI:{storage:{local:{async get(){return {language};},set:save}},tabs:{async query(){return [{url:supported?'https://lichess.org/AAAAAAAA':'https://example.test'}];}}},
-    isSupportedChessUrl:()=>supported,openBlankWorkspaceTab:open,analyzeActiveTab:current,
+    isSupportedChessUrl:()=>supported,openBlankWorkspaceTab:open,analyzeActiveTab:current,reloadActiveAndAnalyze:reload,
     parseGameId:value=>value.includes('/game/')?{id:'12345678'}:null,analyzeChesscomUrl:manual});
   vm.runInContext(source,context);
   return {dom,doc:dom.window.document,closed:()=>closed};
@@ -125,4 +125,12 @@ test('missing player detection directs the user to the PGN field',async t=>{
   const p=popup(t,{supported:true,current:async()=>{throw Object.assign(Error('Paste its PGN.'),{code:'NO_USERNAME'});}});await settle();
   p.doc.getElementById('analyzeCurrent').click();await settle();
   assert.equal(p.doc.getElementById('manual').open,true);assert.equal(p.doc.activeElement.id,'manualInput');
+});
+
+test('a tab opened before the installation is reloaded instead of asking for a PGN',async t=>{
+  const reloads=[],p=popup(t,{supported:true,
+    current:async()=>{throw Object.assign(Error('Paste its PGN.'),{code:'NO_USERNAME',needsReload:true,tabId:7});},
+    reload:async(_user,tabId)=>{reloads.push(tabId);}});await settle();
+  p.doc.getElementById('analyzeCurrent').click();await settle();
+  assert.deepEqual(reloads,[7]);assert.equal(p.closed(),1);assert.equal(p.doc.getElementById('manual').open,false);
 });

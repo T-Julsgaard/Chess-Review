@@ -203,9 +203,10 @@ async function runAnalyze(onFail, tabId = null, signal) {
     await analyzeActiveTab(undefined, tabId, {signal:request.signal});
     return {ok:true};
   } catch (err) {
-    // Only a "can't see the game on the page" failure is worth a reload (the SPA hasn't exposed
-    // the finished game yet). Username/archive/network errors won't be fixed by reloading.
-    if (err.code !== "NO_GAME") { if(!request.signal.aborted)onFail(err); return {ok:false,error:err.message,code:err.code}; }
+    // Only a "can't see the game on the page" failure is worth a reload: the SPA hasn't exposed
+    // the finished game yet, or the tab predates the installation and has no content script.
+    // Archive/network errors won't be fixed by reloading.
+    if (err.code !== "NO_GAME" && !err.needsReload) { if(!request.signal.aborted)onFail(err); return {ok:false,error:err.message,code:err.code}; }
     try {
       await reloadActiveAndAnalyze(undefined, err.tabId, {signal:request.signal});
       return {ok:true};

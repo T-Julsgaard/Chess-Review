@@ -267,7 +267,36 @@ for (const url of ['https://www.chess.com/game/live/12345678', 'https://lichess.
 
 test('missing content script and username produces a recoverable username error', async t => {
   setup(t);
-  await assert.rejects(analyzeActiveTab(''), err => err.code === 'NO_USERNAME' && err.tabId === 1);
+  await assert.rejects(analyzeActiveTab(''), err => err.code === 'NO_USERNAME' && err.tabId === 1 && err.needsReload === true);
+});
+
+test('a page that answers without player names is not reloaded', async t => {
+  setup(t);
+  t.mock.method(chrome.tabs, 'sendMessage', async () => ({gameId:'12345678', usernames:[]}));
+  await assert.rejects(analyzeActiveTab(''), err => err.code === 'NO_USERNAME' && err.needsReload === false);
+});
+
+test('a tab opened before the installation is reviewed after a reload, once its players appear', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const s = setup(t);
+  let reloaded = false, reads = 0;
+  const reload = chrome.tabs.reload;
+  t.mock.method(chrome.tabs, 'reload', async id => { reloaded = true; return reload(id); });
+  t.mock.method(chrome.tabs, 'sendMessage', async () => {
+    if (!reloaded) throw Error('Receiving end does not exist');
+    return {gameId:'12345678', usernames: ++reads > 1 ? ['Alice','Bob'] : []};
+  });
+  const first = await analyzeActiveTab().catch(error => error);
+  assert.equal(first.needsReload, true);
+  const retry = reloadActiveAndAnalyze(undefined, first.tabId);
+  for (const wait of [900, 1000]) {
+    await new Promise(setImmediate);
+    t.mock.timers.tick(wait);
+  }
+  await retry;
+  assert.equal(reads, 2);
+  assert.equal(s.opened.length, 1);
+  assert.equal(s.payload().meta.gameId, '12345678');
 });
 
 test('active-tab imports do not permanently adopt the first detected player',async t=>{

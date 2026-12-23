@@ -134,7 +134,12 @@ export async function reloadActiveAndAnalyze(username, tabId = null, {signal} = 
     Promise.resolve().then(() => browserAPI.tabs.reload(tab.id)).catch(finish);
   });
   await importDelay(900, signal);
-  await analyzeActiveTab(username, tab.id, {signal});
+  // Chess.com can finish loading before it shows the players' names.
+  for (let attempt = 0; ; attempt++) {
+    try { return await analyzeActiveTab(username, tab.id, {signal}); }
+    catch (error) { if (error.code !== "NO_USERNAME" || attempt >= 2) throw error; }
+    await importDelay(1000, signal);
+  }
 }
 
 /** Ask the content script in a tab for the game ID, etc. */
@@ -198,7 +203,8 @@ async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCu
 
 async function loadTabGamePayload(tab, username, signal, {retryCurrent = false} = {}) {
   checkImport(signal);
-  const info = (await getGameInfoFromTab(tab.id, signal)) || {};
+  const pageInfo = await getGameInfoFromTab(tab.id, signal);
+  const info = pageInfo || {};
 
   // Lichess: the content script reports site:"lichess" (or we recognise the URL). Lichess gives us
   // the full PGN directly from a game id — no username/archive search needed.
@@ -249,6 +255,9 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false} 
   if (!game?.pgn) {
     const e = new Error("Couldn't read the players on this page. Open the finished game on Chess.com and try again, or paste its PGN.");
     e.code = "NO_USERNAME";
+    // Chrome adds no content script to tabs opened before the installation. Reloading
+    // the tab starts it, so callers retry once instead of failing a first review.
+    e.needsReload = !pageInfo;
     throw e;
   }
 
