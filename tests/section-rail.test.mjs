@@ -95,6 +95,25 @@ test('section rail: Playstyle and Learn hand over directly, without fading the r
   assert.equal(current(doc), 'learn');
 });
 
+test('section rail: Learn stays mounted while Playstyle reads the player identity', async t => {
+  const a = review(t), doc = a.dom.window.document;
+  await a.call('selectSection','learn');
+  const identity = deferred(), started = deferred();
+  const storage = a.context.browserAPI.storage.local, get = storage.get;
+  storage.get = async key => {
+    if (Array.isArray(key)) { started.resolve(); await identity.promise; }
+    return get(key);
+  };
+  const handoff = a.call('selectSection','playstyle');
+  await started.promise;
+  assert.equal(current(doc),'playstyle');
+  assert.ok(doc.querySelector('.has-learning'));
+  identity.resolve();
+  await handoff;
+  assert.ok(doc.querySelector('.has-profile'));
+  assert.equal(a.run('learningWorkspace'),null);
+});
+
 test('section rail: clicking the current section only acknowledges it', async t => {
   const a = review(t), doc = a.dom.window.document;
   const button = doc.querySelector('.section-btn[data-section="review"]');

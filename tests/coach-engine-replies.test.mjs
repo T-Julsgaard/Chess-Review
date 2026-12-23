@@ -122,6 +122,32 @@ test('Insights switch persists, restores the portrait and keeps keyboard focus',
   assert.ok(a.run('_coachFrame'));
 });
 
+test('Insights switch slides in place while a game is analyzed and after it finishes',async t=>{
+  const a=review(t),S=a.state,doc=a.dom.window.document;
+  const toggle=doc.querySelector('.ip-explanations-toggle');
+  const flip=async expected=>{
+    toggle.click();await a.run('_settingsWriteQueue');await settle();
+    // A replaced element has no earlier position, so its CSS transition cannot run.
+    assert.equal(doc.querySelector('.ip-explanations-toggle'),toggle);
+    assert.equal(toggle.getAttribute('aria-checked'),expected);
+  };
+  await flip('true');await flip('false');
+  S.analyzing=true;a.call('renderReview');
+  const loader=doc.querySelector('.ip-analyzing');
+  assert.ok(loader);
+  await flip('true');await flip('false');await flip('true');
+  assert.equal(doc.querySelector('.ip-analyzing'),loader,'The loader keeps running');
+  // The intro slides the switch ahead of the setting; progress updates leave it alone.
+  toggle.setAttribute('aria-checked','false');a.call('renderReview');
+  assert.equal(toggle.getAttribute('aria-checked'),'false');
+  toggle.setAttribute('aria-checked','true');
+  S.analyzing=false;a.call('renderReview');
+  assert.equal(doc.querySelector('.ip-analyzing'),null);
+  assert.equal(doc.querySelectorAll('.insight-panel > .ip-body').length,1);
+  assert.match(doc.querySelector('.ip-text').textContent,/This allows Queen h4/);
+  await flip('false');
+});
+
 test('Special replies hide the coach portrait the same way Engine explanations do',async t=>{
   const a=review(t),S=a.state;
   a.replace('loadCoach',async()=>({move_quality:{mistake:['A special reply.']}}));

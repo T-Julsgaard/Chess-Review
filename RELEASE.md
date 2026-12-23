@@ -35,8 +35,8 @@ unchanged from 0.6.1.
 0.6.0 keep all their settings, and its host permissions and content-script sites
 are unchanged, so the browsers update it silently.
 
-Updating users see no dialog on opening. The intro tour (Player profile, Learn,
-Engine explanations) is now for new installations only: the background page saves
+Updating users see no dialog on opening. The intro tour is for new installations
+only. The background page saves
 `introTour:newInstall` when the browser reports an install, and the tour, including
 an Engine explanations card still waiting from a 0.6.0 tour, needs that marker. A
 missed install event fails closed (no tour). The translations card appears only
@@ -94,9 +94,12 @@ failed update is retried at startup. Preferences and completion are written
 together so a late update event cannot erase subsequent customisations.
 
 The independent developer note (now the intro tour) appears once, and since 0.6.1
-only for new installations; upgrading users never see it. It points at the Player
-profile, Learn and the Engine explanations switch in Insights. Dismissal never changes Modern or resets preferences;
-existing seen/opt-out markers are respected across updates and settings resets.
+only for new installations. Updates open nothing. A blank workspace starts with
+the username search and game selection. With a game open, the tour demonstrates
+Engine explanations, points out Close game, then opens Learn and Playstyle.
+The first two steps follow the search and game selection automatically. Next
+advances the remaining steps and returns to Review after Playstyle. Settings
+resets do not repeat the tour.
 
 ## Uninstall page
 

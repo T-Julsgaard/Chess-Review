@@ -102,6 +102,21 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await sleep(100);
   assert.equal(await run("document.activeElement.matches('.ip-explanations-toggle[aria-checked=false]')"),true);
   assert.equal(await run("!!document.querySelector('.coach-frame')"),true);
+  // The thumb slides both ways while a game is being analyzed as well as afterwards.
+  for(const analyzing of [true,false]) {
+    await run(`import('./analysis.js').then(async m=>{m.S.analyzing=${analyzing};await m.setCoachEngineReplies(false);})`);
+    assert.equal(await run("!!document.querySelector('.ip-analyzing')"),analyzing);
+    await sleep(300);
+    for(const on of [true,false]) {
+      const slide=await run(`new Promise(resolve=>{
+        const toggle=document.querySelector('.ip-explanations-toggle'),thumb=toggle.querySelector('.ip-toggle-thumb');
+        thumb.addEventListener('transitionend',event=>{if(event.propertyName==='transform')resolve({ended:true,checked:toggle.getAttribute('aria-checked')});});
+        setTimeout(()=>resolve({ended:false,checked:document.querySelector('.ip-explanations-toggle').getAttribute('aria-checked')}),2000);
+        toggle.click();
+      })`);
+      assert.deepEqual(slide,{ended:true,checked:String(on)},'Switch slides, analyzing: '+analyzing);
+    }
+  }
   await run("import('./analysis.js').then(async m=>{m.S.settings.uiAnim=true;await m.setCoachEngineReplies(true);m.go(2);m.go(3);})");
   const writing=await run(`(()=>{
     const node=document.querySelector('.insight-panel .ip-text'),r=node.getBoundingClientRect();

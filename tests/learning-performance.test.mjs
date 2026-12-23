@@ -57,6 +57,28 @@ test('review startup defers learning content and exercise rules until learning o
   assert.equal(typeof (await first).LearningWorkspace,'function');
 });
 
+test('the tour reuses its prepared puzzles once and releases unused or failed loads', async t => {
+  const a=app(t);loadGame(a,'1. e4 e5');a.call('computeDerived');a.call('buildUI');
+  const data = {puzzles:[]};
+  let received, failed = false;
+  a.replace('loadLearningWorkspace',async()=>({LearningWorkspace:class {
+    static async loadPuzzleData(){ if(failed) throw Error('Read failed'); return data; }
+    async open({puzzleData}){ received = await puzzleData; }
+  }}));
+  const release = a.call('prepareTourSections');
+  release();
+  assert.equal(a.run('tourPuzzles'),null);
+  failed = true;
+  a.call('prepareTourSections');
+  await assert.rejects(a.run('tourPuzzles'),/Read failed/);
+  assert.equal(a.run('tourPuzzles'),null);
+  failed = false;
+  a.call('prepareTourSections');
+  await a.call('openLearning',{fromTour:true});
+  assert.equal(received,data);
+  assert.equal(a.run('tourPuzzles'),null);
+});
+
 test('concurrent learning opens wait for one module load and a failed load can be retried', async t => {
   const a=app(t);loadGame(a,'1. e4 e5');a.call('computeDerived');a.call('buildUI');
   const messages=[];a.replace('toast',message=>messages.push(message));a.context.console={warn(){}};

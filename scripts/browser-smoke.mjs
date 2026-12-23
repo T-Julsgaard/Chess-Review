@@ -106,8 +106,8 @@ try {
   const fresh=document.createElement('iframe');fresh.style='width:1680px;height:1000px';
   fresh.src='analysis.html?workspace=blank';document.body.append(fresh);
   assertModern(await waitWorkspace(fresh));await waitNote(fresh);
-  if(fresh.contentDocument.querySelector('.learning-announcement-target')?.dataset.section!=='playstyle')throw Error('Intro must start on the Player profile button');
-  fresh.contentDocument.querySelector('.learning-announcement-dismiss').click();
+  if(!fresh.contentDocument.querySelector('#archive-username.learning-announcement-target'))throw Error('Intro must start on the username field');
+  if(fresh.contentDocument.querySelector('.learning-announcement button:not([hidden])'))throw Error('Search advances through the archive form');
   const firstDocument=fresh.contentDocument;
   fresh.src='analysis.html?workspace=blank';
   assertModern(await waitWorkspace(fresh,firstDocument));await wait(300);

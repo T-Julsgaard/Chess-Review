@@ -164,10 +164,10 @@ for (const version of ['0.4.0', '0.4.1', '1.0.0']) {
     assert.equal(store.language, undefined, 'Nothing is guessed or saved for the language');
     assertModern(first.state.settings);
     assert.equal(first.state.settings.soundVolume, 50);
-    assert.equal(first.dom.window.document.querySelector('.learning-announcement-target').dataset.section, 'playstyle');
+    assert.ok(first.dom.window.document.querySelector('#archive-username.learning-announcement-target'));
     assert.ok(first.dom.window.document.querySelector('.learning-announcement'));
     assert.equal(store[seen], true);
-    first.dom.window.document.querySelector('.learning-announcement-dismiss').click();
+    assert.equal(first.dom.window.document.querySelector('.learning-announcement button:not([hidden])'), null);
     const reopened = await workspace(t);
     assertModern(reopened.state.settings);
     assert.equal(reopened.dom.window.document.querySelector('.learning-announcement'), null);
@@ -203,7 +203,7 @@ test('migration respects an existing intro tour marker', async t => {
   assert.equal(a.dom.window.document.querySelector('.learning-announcement'), null);
 });
 
-for (const language of ['en', 'zh-Hans']) test(`new users (${language}) finish the three-step intro with explanations saved on`, async t => {
+for (const language of ['en', 'zh-Hans']) test(`new users (${language}) reach Close game with explanations saved on`, async t => {
   const {store} = setup();
   for (const key of Object.keys(store)) delete store[key];
   await installed({ reason: 'install' });
@@ -212,11 +212,9 @@ for (const language of ['en', 'zh-Hans']) test(`new users (${language}) finish t
   const next = () => doc.querySelector('.learning-announcement-dismiss').click();
   assert.equal(a.state.settings.coachEngineReplies, false);
   assert.equal(store.settings.coachEngineReplies, false);
-  next(); await settle();
-  assert.equal(a.state.settings.coachEngineReplies, false);
-  // The toolbar icon opens an empty workspace: there is no switch to show yet.
-  next(); await settle();
-  assert.equal(doc.querySelector('.learning-announcement'), null, 'The tour pauses after Learn without a game');
+  const card = doc.querySelector('.learning-announcement');
+  assert.ok(doc.querySelector('#archive-username.learning-announcement-target'));
+  assert.equal(card.querySelector('h2').textContent, language === 'en' ? 'Find your games' : '查找你的对局');
   assert.equal(store[pending], true);
   assert.equal(a.state.settings.coachEngineReplies, false);
   await a.call('applyGame', {pgn: '1. e4 e5 2. Nf3 Nc6', meta: {}, analysis: null});
@@ -224,14 +222,16 @@ for (const language of ['en', 'zh-Hans']) test(`new users (${language}) finish t
   await wait(150);
   assert.equal(doc.querySelector('.learning-announcement h2').textContent, language === 'en' ? 'Engine explanations' : '引擎解读');
   assert.equal(store.settings.coachEngineReplies, false, 'The switch stays off while the user finds it');
-  // The card pauses, the switch slides on, then the coach falls before Got it is ready.
+  // The switch slides on and the coach falls before Next is ready.
   for (let i = 0; i < 60 && doc.querySelector('.learning-announcement-dismiss').hasAttribute('aria-disabled'); i++) await wait(100);
   await a.run('_settingsWriteQueue'); await settle();
   assert.ok(doc.querySelector('.ip-explanations-toggle.learning-announcement-target'), 'The first game points to the switch');
   assert.equal(store.settings.coachEngineReplies, true);
   assert.equal(store[pending], false);
-  next();
-  assert.equal(doc.querySelector('.learning-announcement'), null);
+  next(); await settle();
+  assert.equal(doc.querySelector('.learning-announcement'), card);
+  assert.ok(doc.querySelector('.ip-close-game.learning-announcement-target'));
+  assert.equal(card.querySelector('button').textContent, language === 'en' ? 'Next' : '下一项');
   a.run('learningAnnouncement?.dispose()');
   const reopened = await workspace(t);
   assert.equal(reopened.state.settings.coachEngineReplies, true);

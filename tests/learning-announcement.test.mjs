@@ -98,10 +98,10 @@ test('a hidden or closed page cannot claim while waiting for the origin lock', a
   assert.equal(await result, false); assert.equal(p.data[seen], undefined);
 });
 
-function setup(t, {hidden = false, motion = false, game = true, shared, explanationsDelay = 0} = {}) {
+function setup(t, {hidden = false, motion = false, game = true, navigate, shared, explanationsDelay = 0} = {}) {
   // Without a game, Insights holds the saved-games search and no explanations switch.
-  const toggle = '<button class="ip-explanations-toggle" data-section="explanations"></button>';
-  const dom = new JSDOM(`<header class="topbar"></header><nav class="section-rail"><button class="section-btn" data-section="learn">Learn</button><button class="section-btn" data-section="playstyle">Playstyle</button></nav><div id="canvas"><button class="learn-entry-button">Solve Puzzles</button><div class="insight-panel">${game ? toggle : '<form class="archive"></form>'}</div></div>`,
+  const toggle = '<button class="ip-explanations-toggle" data-section="explanations"></button><button class="ip-close-game" data-section="close"></button>';
+  const dom = new JSDOM(`<header class="topbar"></header><nav class="section-rail"><button class="section-btn" data-section="learn">Learn</button><button class="section-btn" data-section="playstyle">Playstyle</button></nav><div id="canvas"><button class="learn-entry-button">Solve Puzzles</button><div class="insight-panel">${game ? toggle : '<form class="archive-form"><input id="archive-username" data-section="name"><button class="archive-submit"></button></form>'}</div></div>`,
     {url: 'https://extension.test', pretendToBeVisual: true});
   // Tabs of one browser profile share extension storage and the origin lock.
   const p = shared || persistence();
@@ -111,7 +111,7 @@ function setup(t, {hidden = false, motion = false, game = true, shared, explanat
   const settingsChanges = [];
   // The paced engine demonstration has its own test against the real app.
   const mount = () => mountLearningAnnouncement({document: dom.window.document, storage: p.storage, motion: () => motion,
-    explanationsDelay, setEngineExplanations: enabled => { settingsChanges.push(enabled); }});
+    navigate, explanationsDelay, setEngineExplanations: enabled => { settingsChanges.push(enabled); }});
   t.after(() => dom.window.close());
   const document = dom.window.document;
   return {...p, dom, document, mount, settingsChanges,
@@ -122,83 +122,104 @@ function setup(t, {hidden = false, motion = false, game = true, shared, explanat
     visible() { visibility = 'visible'; document.dispatchEvent(new dom.window.Event('visibilitychange')); }};
 }
 
-test('the same card introduces Player profile, Learn and finally engine explanations', async t => {
-  const p = setup(t), controller = p.mount(); await controller.ready;
+test('one card follows the real archive, engine, close game, Learn and Playstyle', async t => {
+  const sections = [];
+  const p = setup(t, {game: false, navigate: async section => {sections.push(section); return true;}});
+  const controller = p.mount(); await controller.ready;
   const card = p.card();
-  assert.ok(card);
-  assert.deepEqual(p.highlighted(), ['playstyle']);
-  assert.equal(card.querySelector('h2').textContent, INTRO_STEPS[0].title);
-  assert.equal(card.querySelector('.learning-announcement-eyebrow').textContent, 'Welcome to Chess Review');
-  assert.deepEqual([...card.querySelectorAll('button')].map(button => button.textContent), ['Got it'], 'No opt-out button');
-  assert.equal(card.querySelector('.learning-announcement-steps').getAttribute('aria-label'), 'Step 1 of 3');
-  assert.deepEqual(p.settingsChanges, [false], 'The intro starts with explanations off');
-  assert.equal(p.document.querySelectorAll('.learning-announcement-arrow').length, 1);
-  assert.equal(p.document.activeElement, p.document.body, 'Non-modal intro must not steal focus');
-  card.querySelector('.learning-announcement-dismiss').click();
-  assert.equal(p.card(), card, 'The card morphs instead of being replaced');
-  assert.equal(controller.step, 1);
-  assert.deepEqual(p.highlighted(), ['learn']);
-  assert.equal(card.querySelector('h2').textContent, 'Learn with Chess Review');
-  assert.match(card.querySelector('p').textContent, /50,000 puzzles/);
-  assert.equal(card.querySelector('.learning-announcement-steps').getAttribute('aria-label'), 'Step 2 of 3');
-  assert.deepEqual([...card.querySelectorAll('.learning-announcement-steps i')].map(dot => dot.classList.contains('active')), [false, true, false]);
-  assert.deepEqual(p.settingsChanges, [false]);
-  card.querySelector('.learning-announcement-dismiss').click(); await settle();
-  assert.equal(p.card(), card);
-  assert.equal(controller.step, 2);
-  assert.equal(card.querySelector('h2').textContent, 'Engine explanations');
-  assert.equal(card.querySelector('.learning-announcement-steps').getAttribute('aria-label'), 'Step 3 of 3');
-  assert.deepEqual(p.highlighted(), ['explanations']);
-  assert.deepEqual(p.settingsChanges, [false, true]);
-  card.querySelector('.learning-announcement-dismiss').click();
-  assert.equal(p.card(), null);
-  assert.equal(p.document.querySelector('.learning-announcement-arrows'), null);
-  assert.deepEqual(p.highlighted(), []);
-  const reopened = p.mount(); await reopened.ready;
-  assert.equal(p.card(), null, 'Finishing the tour never shows it again');
-  assert.deepEqual(p.settingsChanges, [false, true], 'Reopening does not reset the preference');
-});
-
-test('the animated morph ignores repeated clicks and never skips step two', async t => {
-  const p = setup(t, {motion: true}), win = p.dom.window;
-  const pending = [];
-  win.Element.prototype.animate = function () {
-    assert.equal(INTRO_STEPS.some(step => this.matches(step.target)), false, 'Tour animations stay on the callout');
-    let resolve; const finished = new Promise(r => {resolve = r;});
-    const animation = {finished, playState: 'running', cancel() {this.playState = 'idle'; resolve();}, finish: () => resolve()};
-    pending.push(animation); return animation;
+  const check = (step, target) => {
+    assert.equal(p.card(), card);
+    assert.equal(controller.step, step);
+    assert.equal(title(p), INTRO_STEPS[step].title);
+    assert.deepEqual(p.highlighted(), [target]);
+    assert.equal(card.querySelector('.learning-announcement-steps').getAttribute('aria-label'), 'Step ' + (step + 1) + ' of 6');
+    assert.deepEqual([...card.querySelectorAll('i')].map(dot => dot.classList.contains('active')),INTRO_STEPS.map((_,i) => i===step));
+    assert.deepEqual([...card.querySelectorAll('button:not([hidden])')].map(button => button.textContent), step < 2 ? [] : ['Next']);
   };
-  const controller = p.mount(); await controller.ready;
-  const gotIt = p.card().querySelector('.learning-announcement-dismiss');
-  gotIt.click(); gotIt.click(); gotIt.click();
-  assert.equal(controller.step, 0, 'Text swaps only once the slide-out ends');
-  pending.splice(0).forEach(animation => animation.finish()); await settle();
-  assert.equal(controller.step, 1);
-  assert.ok(p.card(), 'Extra clicks during the morph must not dismiss the card');
-  assert.deepEqual(p.highlighted(), ['learn']);
-  pending.splice(0).forEach(animation => animation.finish()); await settle();
-  await new Promise(resolve => win.setTimeout(resolve, 200));
-  assert.equal(p.document.querySelector('.learning-announcement-morph'), null);
-  gotIt.click(); gotIt.click();
-  pending.splice(0).forEach(animation => animation.finish()); await settle();
-  assert.equal(controller.step, 2, 'The next morph reaches explanations without skipping it');
-  pending.splice(0).forEach(animation => animation.finish()); await settle();
-  await new Promise(resolve => win.setTimeout(resolve, 200));
-  gotIt.click();
-  assert.equal(p.card().inert, true, 'The final Got it pops the card away');
-  pending.splice(0).forEach(animation => animation.finish()); await settle();
-  assert.equal(p.card(), null);
+  check(0, 'name');
+  assert.equal(p.document.activeElement, p.document.body);
+  const input = p.document.querySelector('#archive-username');
+  input.focus(); input.click(); input.value = 'TestUser';
+  const results = p.document.createElement('div');
+  results.className = 'archive-rows';
+  p.document.querySelector('#canvas').append(results);
+  results.textContent = 'No games'; await settle();
+  check(0, 'name');
+  assert.equal(p.document.activeElement,input);
+  results.innerHTML = '<button class="archive-game" data-section="result"></button>';
+  await settle(); check(1, 'result');
+  results.setAttribute('aria-busy','true');
+  results.replaceChildren(); await settle();
+  assert.equal(title(p),'Pick a game','keep the step while changing months');
+  results.removeAttribute('aria-busy'); await settle(); check(0, 'name');
+  results.innerHTML = '<button class="archive-game" data-section="result"></button>';
+  await settle(); check(1, 'result');
+  results.firstChild.click(); results.replaceChildren(); input.remove(); await settle();
+  assert.equal(title(p),'Pick a game','do not jump back to search while the board mounts');
+  p.loadGame(); await settle(); check(2, 'explanations');
+  assert.equal(p.data[pending],false);
+  assert.deepEqual(p.settingsChanges,[false,true]);
+  gotIt(p); check(3,'close');
+  assert.match(card.querySelector('p').textContent,/return to your games/);
+  gotIt(p); await settle(); check(4,'learn');
+  gotIt(p); await settle(); check(5,'playstyle');
+  gotIt(p); await settle();
+  assert.deepEqual(sections,['learn','playstyle','review']);
+  assert.equal(p.card(),null);
+  assert.equal(p.document.querySelector('.learning-announcement-arrows'),null);
+  assert.deepEqual(p.highlighted(),[]);
+  const reopened = p.mount(); await reopened.ready;
+  assert.equal(p.card(),null);
+  assert.deepEqual(p.settingsChanges,[false,true]);
 });
 
-test('the second morph timeout still advances to engine explanations', async t => {
-  const p = setup(t, {motion: true}), win = p.dom.window;
+test('the engine step reveals the entire coach panel even if the switch is already on screen', async t => {
+  const p = setup(t), win = p.dom.window;
+  const panel = p.document.querySelector('.insight-panel');
+  const toggle = panel.querySelector('.ip-explanations-toggle');
+  toggle.getBoundingClientRect = () => ({top: win.innerHeight - 80, bottom: win.innerHeight - 50, height: 30});
+  panel.getBoundingClientRect = () => ({top: win.innerHeight - 90, bottom: win.innerHeight + 70, height: 160});
+  const calls = [];
+  panel.scrollIntoView = options => calls.push(options);
   const controller = p.mount(); await controller.ready;
-  p.card().querySelector('button').click();
-  win.Element.prototype.animate = () => ({finished: new Promise(() => {}), cancel() {}});
-  p.card().querySelector('button').click();
-  await new Promise(resolve => win.setTimeout(resolve, 950));
-  assert.equal(controller.step, 2);
-  assert.deepEqual(p.settingsChanges, [false, true]);
+  assert.deepEqual(calls, [{block: 'center', behavior: 'instant'}]);
+  controller.dispose();
+});
+
+test('a direct game skips search and starts the next card with section navigation without losing focus or skipping steps',async t=>{
+  let finish;
+  const p=setup(t,{navigate:()=>new Promise(resolve=>{finish=resolve;})});
+  const controller=p.mount(); await controller.ready; await settle();
+  assert.equal(title(p),'Engine explanations');
+  assert.equal(p.card().querySelector('div').getAttribute('aria-label'),'Step 1 of 4');
+  const button=p.card().querySelector('.learning-announcement-dismiss');
+  button.focus(); button.click();
+  assert.equal(title(p),'Close game');
+  button.click(); button.click();
+  assert.equal(title(p),'Learn with Chess Review','move on click while the section loads');
+  assert.equal(button.getAttribute('aria-busy'),'true');
+  finish(false); await settle();
+  assert.equal(title(p),'Close game','failed navigation can be retried');
+  button.click(); finish(true); await settle();
+  assert.equal(title(p),'Learn with Chess Review');
+  assert.equal(p.document.activeElement,button);
+  button.click();
+  assert.equal(title(p),'Your player profile');
+  controller.close(); finish(true); await settle();
+  assert.equal(p.card(),null);
+});
+
+test('the animated morph ignores rapid clicks and recovers if the animation never finishes',async t=>{
+  const p=setup(t,{motion:true}), win=p.dom.window;
+  win.Element.prototype.animate=()=>({finished:new Promise(()=>{}),cancel(){}});
+  const controller=p.mount(); await controller.ready; await settle();
+  gotIt(p); gotIt(p); gotIt(p);
+  assert.equal(controller.step,1);
+  assert.equal(title(p),'Close game');
+  await new Promise(resolve=>win.setTimeout(resolve,620));
+  gotIt(p); assert.equal(controller.step,2);
+  assert.equal(title(p),'Learn with Chess Review');
+  controller.dispose();
 });
 
 function engineApp(t, {motion = false, explanationsDelay = 0} = {}) {
@@ -215,32 +236,76 @@ function engineApp(t, {motion = false, explanationsDelay = 0} = {}) {
     wait: ms => new Promise(resolve => a.dom.window.setTimeout(resolve, ms))};
 }
 
-test('engine explanations target follows the live switch after Insights rerenders', async t => {
-  const {a, doc, changes, controller, gotIt} = engineApp(t); await controller.ready;
+test('engine explanations target keeps the live switch after Insights rerenders', async t => {
+  const {a, doc, changes, controller, gotIt, wait} = engineApp(t, {explanationsDelay: 100}); await controller.ready;
   assert.ok(doc.querySelector('.learning-announcement'));
   assert.equal(a.call('engineExplanationsEnabled'), false);
   assert.ok(doc.querySelector('.coach-frame'));
-  const oldSwitch = doc.querySelector('.ip-explanations-toggle');
+  const liveSwitch = doc.querySelector('.ip-explanations-toggle');
   const button = gotIt(); button.focus();
-  gotIt().click(); gotIt().click(); await settle();
-  assert.equal(doc.activeElement, button, 'Saving the preference keeps keyboard focus on Got it');
-  assert.equal(oldSwitch.isConnected, false);
+  await wait(150); await settle();
+  assert.equal(doc.activeElement, button, 'Saving the preference keeps keyboard focus on Next');
+  assert.equal(doc.querySelector('.ip-explanations-toggle'), liveSwitch, 'The switch stays mounted so it can slide');
   assert.equal(doc.querySelector('.ip-explanations-toggle').getAttribute('aria-checked'), 'true');
   assert.ok(doc.querySelector('.ip-explanations-toggle.learning-announcement-target'));
   assert.equal(doc.querySelector('.coach-frame'), null);
   assert.equal(a.store.settings.coachEngineReplies, true);
   gotIt().click();
+  assert.equal(doc.querySelector('.learning-announcement h2').textContent, 'Close game');
   assert.deepEqual(changes, [false, true]);
   assert.equal(a.call('engineExplanationsEnabled'), true);
 });
 
-test('the engine card pauses, slides the switch on, lets the coach fall, then readies Got it', async t => {
+test('trying the coach switch cancels the demo and preserves the player’s choice and tour step', async t => {
+  const {a, doc, changes, controller, gotIt, wait} = engineApp(t, {explanationsDelay: 150});
+  await controller.ready;
+  const card = doc.querySelector('.learning-announcement');
+  const toggle = doc.querySelector('.ip-explanations-toggle');
+  const flip = async enabled => {
+    toggle.querySelector('.ip-toggle-thumb').click();
+    await a.run('_settingsWriteQueue'); await settle();
+    assert.equal(doc.querySelector('.learning-announcement'), card);
+    assert.equal(a.store.settings.coachEngineReplies, enabled);
+    assert.equal(toggle.getAttribute('aria-checked'), String(enabled));
+    assert.equal(!!doc.querySelector('.coach-frame'), !enabled);
+  };
+  await flip(true);
+  await flip(false);
+  await wait(200);
+  assert.deepEqual(changes, [false], 'no delayed override');
+  assert.equal(controller.step, 0);
+  assert.ok(toggle.classList.contains('learning-announcement-target'));
+  assert.equal(gotIt().hasAttribute('aria-disabled'), false);
+  gotIt().click();
+  await flip(true);
+  await flip(false);
+  assert.equal(controller.step, 1);
+  assert.ok(doc.querySelector('.ip-close-game.learning-announcement-target'));
+});
+
+test('clicking the sliding demo switch turns it back off and keeps Next available', async t => {
+  const {a, doc, changes, controller, gotIt, wait} = engineApp(t, {motion:true, explanationsDelay:100});
+  await controller.ready;
+  doc.querySelector('.coach-frame').classList.add('ready');
+  const toggle = doc.querySelector('.ip-explanations-toggle');
+  await wait(150);
+  assert.equal(toggle.getAttribute('aria-checked'),'true');
+  toggle.click();
+  await a.run('_settingsWriteQueue'); await wait(400);
+  assert.equal(toggle.getAttribute('aria-checked'),'false');
+  assert.equal(a.store.settings.coachEngineReplies,false);
+  assert.deepEqual(changes,[false]);
+  gotIt().click();
+  assert.equal(controller.step,1);
+});
+
+test('the engine card pauses, slides the switch on, lets the coach fall, then readies Next', async t => {
   const {a, doc, changes, controller, gotIt, wait} = engineApp(t, {motion: true, explanationsDelay: 200});
   a.dom.window.matchMedia = () => ({matches: false});
   await controller.ready;
   doc.querySelector('.coach-frame').classList.add('ready'); // jsdom never loads the portrait
   const title = () => doc.querySelector('.learning-announcement h2').textContent;
-  gotIt().click(); await wait(1000); gotIt().click();
+
   for (let i = 0; i < 100 && title() !== 'Engine explanations'; i++) await wait(10);
   assert.equal(title(), 'Engine explanations');
   const live = doc.querySelector('.ip-explanations-toggle');
@@ -249,18 +314,20 @@ test('the engine card pauses, slides the switch on, lets the coach fall, then re
   assert.deepEqual(changes, [false]);
   assert.equal(gotIt().getAttribute('aria-disabled'), 'true');
   gotIt().click();
-  assert.ok(doc.querySelector('.learning-announcement'), 'Got it waits for the demonstration');
+  assert.ok(doc.querySelector('.learning-announcement'), 'Next waits for the demonstration');
   await wait(200);
   assert.equal(live.isConnected, true);
-  assert.equal(live.getAttribute('aria-checked'), 'true', 'The switch on screen slides on before Insights rebuilds');
+  assert.equal(live.getAttribute('aria-checked'), 'true', 'The switch on screen slides on before the setting is saved');
   assert.deepEqual(changes, [false], 'The setting changes once the slide has played');
   await wait(450); await settle();
   assert.deepEqual(changes, [false, true]);
   assert.equal(a.store.settings.coachEngineReplies, true);
-  assert.equal(gotIt().getAttribute('aria-disabled'), 'true', 'Got it waits while the coach falls');
+  assert.equal(gotIt().getAttribute('aria-disabled'), 'true', 'Next waits while the coach falls');
   await wait(700);
   assert.equal(gotIt().hasAttribute('aria-disabled'), false);
-  gotIt().click(); await wait(400);
+  gotIt().click();
+  assert.equal(title(), 'Close game');
+  controller.close();
   assert.equal(doc.querySelector('.learning-announcement'), null);
 });
 
@@ -269,7 +336,7 @@ test('a coach still loading for a new game arrives and is seen before the switch
   win.matchMedia = () => ({matches: false});
   const wait = ms => new Promise(resolve => win.setTimeout(resolve, ms));
   const controller = p.mount(); await controller.ready;
-  gotIt(p); await wait(1000); gotIt(p); await wait(400);
+
   p.loadGame();
   const coach = p.document.createElement('iframe'); coach.className = 'coach-frame'; p.document.body.append(coach);
   await p.watched(); await wait(300);
@@ -286,7 +353,7 @@ test('a coach still loading for a new game arrives and is seen before the switch
 
 test('skipping the engine card before the switch moves still turns explanations on at once', async t => {
   const {doc, changes, controller, gotIt} = engineApp(t, {explanationsDelay: 5000}); await controller.ready;
-  gotIt().click(); await settle(); gotIt().click(); await settle();
+  gotIt().click(); await settle();
   assert.deepEqual(changes, [false]);
   doc.dispatchEvent(new doc.defaultView.KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); await settle();
   assert.equal(doc.querySelector('.learning-announcement'), null);
@@ -296,7 +363,7 @@ test('skipping the engine card before the switch moves still turns explanations 
 test('closing the tab mid-morph cleans up without a late swap', async t => {
   const p = setup(t, {motion: true}), win = p.dom.window;
   win.Element.prototype.animate = () => ({finished: new Promise(() => {}), cancel() {}});
-  const controller = p.mount(); await controller.ready;
+  const controller = p.mount(); await controller.ready; await settle();
   p.card().querySelector('.learning-announcement-dismiss').click();
   win.dispatchEvent(new win.Event('pagehide'));
   assert.equal(p.card(), null);
@@ -304,10 +371,10 @@ test('closing the tab mid-morph cleans up without a late swap', async t => {
   assert.equal(p.card(), null); assert.deepEqual(p.highlighted(), []);
 });
 
-for (const step of [0, 1, 2]) {
+for (const step of [0, 1, 2, 3]) {
   for (const dismissal of ['[data-section=playstyle]', '[data-section=learn]', '.learn-entry-button', 'Escape', 'pagehide']) {
     test(`closing step ${step + 1} with ${dismissal} cleans up and never repeats on reopen`, async t => {
-      const p = setup(t), controller = p.mount(); await controller.ready;
+      const p = setup(t), controller = p.mount(); await controller.ready; await settle();
       for (let i = 0; i < step; i++) { p.card().querySelector('.learning-announcement-dismiss').click(); await settle(); }
       assert.equal(controller.step, step);
       if (dismissal === 'Escape') p.document.dispatchEvent(new p.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
@@ -337,108 +404,52 @@ test('opening in a background tab waits for visibility without consuming the int
 const title = p => p.card()?.querySelector('h2').textContent;
 const gotIt = p => p.card().querySelector('.learning-announcement-dismiss').click();
 
-test('without a game the tour stops after Learn and the first game shows the engine card', async t => {
-  const p = setup(t, {game: false}), controller = p.mount(); await controller.ready;
-  assert.equal(title(p), INTRO_STEPS[0].title);
-  assert.equal(p.data[pending], true, 'The engine card is owed before anything can interrupt the tour');
-  gotIt(p); await settle();
-  assert.equal(title(p), INTRO_STEPS[1].title);
-  gotIt(p); await settle();
-  assert.equal(p.card(), null, 'Got it on Learn ends the visible tour without a game');
-  assert.deepEqual(p.highlighted(), []);
-  assert.deepEqual(p.settingsChanges, [false], 'Explanations wait for the card that demonstrates them');
-  await p.watched();
-  assert.equal(p.card(), null, 'Nothing shows while the workspace stays empty');
-  p.loadGame(); await p.watched();
-  assert.equal(title(p), 'Engine explanations');
-  assert.equal(p.card().querySelector('.learning-announcement-steps').getAttribute('aria-label'), 'Step 3 of 3');
-  assert.deepEqual(p.highlighted(), ['explanations']);
-  assert.deepEqual(p.settingsChanges, [false, true]);
-  assert.equal(p.data[pending], false);
-  gotIt(p);
-  assert.equal(p.card(), null);
-  p.loadGame(); await p.watched();
-  assert.equal(p.card(), null, 'The engine card shows once');
-  const reopened = p.mount(); await reopened.ready;
-  assert.equal(p.card(), null); reopened.dispose();
-});
-
-for (const dismissal of ['Escape', '[data-section=learn]', 'pagehide']) {
-  test(`skipping the gameless tour with ${dismissal} still shows the engine card with a game in another tab`, async t => {
-    const blank = setup(t, {game: false}), controller = blank.mount(); await controller.ready;
-    if (dismissal === 'Escape') blank.document.dispatchEvent(new blank.dom.window.KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
-    else if (dismissal === 'pagehide') blank.dom.window.dispatchEvent(new blank.dom.window.Event('pagehide'));
-    else blank.document.querySelector(dismissal).click();
-    assert.equal(blank.card(), null); await settle();
-    assert.deepEqual(blank.settingsChanges, [false]);
-    const tabs = [setup(t, {shared: blank}), setup(t, {shared: blank})];
-    const mounted = tabs.map(tab => tab.mount());
-    await Promise.all(mounted.map(tab => tab.ready));
-    assert.equal(tabs.filter(tab => tab.card()).length, 1, 'Exactly one tab shows the engine card');
-    const shown = tabs.find(tab => tab.card());
-    assert.equal(title(shown), 'Engine explanations');
-    assert.deepEqual(shown.settingsChanges, [true]);
-    gotIt(shown); mounted.forEach(tab => tab.dispose());
-    const later = setup(t, {shared: blank}), again = later.mount(); await again.ready;
-    assert.equal(later.card(), null); again.dispose();
+for (const dismissal of ['Escape', '[data-section=learn]']) {
+  test(`skipping from search with ${dismissal} cancels the pending demonstration`, async t => {
+    const p = setup(t, {game: false}), controller = p.mount(); await controller.ready;
+    assert.equal(p.data[pending],true);
+    if (dismissal === 'Escape') p.document.dispatchEvent(new p.dom.window.KeyboardEvent('keydown', {key:'Escape', bubbles:true}));
+    else p.document.querySelector(dismissal).click();
+    await settle();
+    assert.equal(p.card(),null);
+    assert.deepEqual(p.settingsChanges,[false,true]);
+    assert.equal(p.data[pending],false);
+    const later = setup(t,{shared:p}), again = later.mount(); await again.ready;
+    assert.equal(later.card(),null);
   });
 }
 
-test('a game loaded during the tour lets it continue straight to engine explanations', async t => {
-  const p = setup(t, {game: false}), controller = p.mount(); await controller.ready;
-  p.loadGame(); gotIt(p); await settle(); gotIt(p); await settle();
-  assert.equal(title(p), 'Engine explanations');
-  assert.deepEqual(p.settingsChanges, [false, true]);
-  assert.equal(p.data[pending], false);
-  gotIt(p); await p.watched();
-  assert.equal(p.card(), null); controller.dispose();
+test('the first game in another tab claims the tour once and the blank tab does not repeat it',async t=>{
+  const blank = setup(t,{game:false}), controller = blank.mount(); await controller.ready;
+  const tabs = [setup(t,{shared:blank}),setup(t,{shared:blank})];
+  await Promise.all(tabs.map(tab=>tab.mount().ready));
+  assert.equal(tabs.filter(tab=>tab.card()).length,1);
+  const active = tabs.find(tab=>tab.card());
+  assert.equal(title(active),'Engine explanations');
+  assert.equal(active.card().querySelector('.learning-announcement-steps').getAttribute('aria-label'),'Step 3 of 6');
+  assert.equal(blank.data[pending],false);
+  blank.loadGame(); await settle();
+  assert.equal(blank.card(),null);
 });
 
-test('closing the game mid-tour defers the engine card to the next game', async t => {
-  const p = setup(t), controller = p.mount(); await controller.ready;
-  assert.equal(p.data[pending], undefined, 'A tour with a game owes nothing');
-  p.document.querySelector('.insight-panel').innerHTML = '';
-  gotIt(p); await settle(); gotIt(p); await settle();
-  assert.equal(p.card(), null);
-  assert.equal(p.data[pending], true);
-  p.loadGame(); await p.watched();
-  assert.equal(title(p), 'Engine explanations'); controller.dispose();
-});
-
-test('the engine card waits while Learn or the profile covers the game', async t => {
-  const p = setup(t, {game: false}), controller = p.mount(); await controller.ready;
-  gotIt(p); await settle(); gotIt(p); await settle();
+test('closing the original tab keeps the engine card pending until the review is visible',async t=>{
+  const blank=setup(t,{game:false}); await blank.mount().ready;
+  blank.dom.window.dispatchEvent(new blank.dom.window.Event('pagehide'));
+  assert.equal(blank.data[pending],true);
+  const p=setup(t,{shared:blank});
   p.document.body.classList.add('has-learning');
-  p.loadGame(); await p.watched();
-  assert.equal(p.card(), null);
+  const controller=p.mount(); await controller.ready;
+  assert.equal(p.card(),null);
   p.document.body.classList.remove('has-learning'); await p.watched();
-  assert.equal(title(p), 'Engine explanations'); controller.dispose();
+  assert.equal(title(p),'Engine explanations');
+  assert.equal(p.data[pending],false);
+  controller.dispose();
 });
 
 test('a missing section button means no tour and no consumed marker', async t => {
   const p = setup(t); p.document.querySelector('[data-section=playstyle]').remove();
   const controller = p.mount(); await controller.ready;
   assert.equal(p.card(), null); assert.equal(p.data[seen], undefined);
-});
-
-test('the card moves off the highlighted button in a narrow window', async t => {
-  const p = setup(t), win = p.dom.window;
-  Object.defineProperties(win, {innerWidth: {value: 500}, innerHeight: {value: 800}});
-  const rect = (left, top, width, height) => ({left, top, width, height, right: left + width, bottom: top + height});
-  win.HTMLElement.prototype.getBoundingClientRect = function () {
-    if (this.classList.contains('topbar')) return rect(0, 0, 500, 52);
-    if (this.dataset.section === 'playstyle') return rect(300, 80, 100, 34);
-    if (this.dataset.section === 'learn') return rect(190, 8, 100, 34);
-    if (this.classList.contains('learning-announcement')) return rect(204, parseFloat(this.style.top) || 0, 280, 200);
-    return rect(0, 0, 0, 0);
-  };
-  Object.defineProperty(win.HTMLElement.prototype, 'offsetHeight', {get() {return this.classList.contains('learning-announcement') ? 200 : 0;}});
-  const controller = p.mount(); await controller.ready;
-  const card = p.card().getBoundingClientRect();
-  assert.ok(card.top >= 130); assert.ok(card.bottom <= win.innerHeight - 16);
-  const arrow = p.document.querySelector('.learning-announcement-arrow');
-  assert.notEqual(arrow.style.display, 'none');
-  assert.match(arrow.getAttribute('d'), /^M 350 \d+/, 'The arrow leaves the card toward the button above it');
 });
 
 test('disposing during an unfinished claim cannot mount a late intro', async t => {

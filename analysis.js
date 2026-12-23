@@ -1890,14 +1890,20 @@ function holdReviewHidden() {
 }
 // Each workspace borrows the same board. Finish its current handoff before acting on the latest
 // selection, and highlight that selection as soon as it is made.
-async function selectSection(section, {shared = null} = {}) {
+async function selectSection(section, {shared = null, fromTour = false} = {}) {
   const pending = sectionRailPending;
   if (pending?.section === section && !shared) return;
   if (!pending && section === currentSection()) { sectionRail?.acknowledge(section); return; }
-  sectionRailPending = {section, shared};
+  sectionRailPending = {section, shared, fromTour};
   syncSectionRail();
   if (pending) return;
 
+  // Give the card and rail a paint together before reparenting the board.
+  // A warm module and a fast storage read can otherwise block that first frame.
+  if (fromTour && section !== "review" && S.settings.uiAnim !== false && !document.hidden
+      && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    await new Promise(resolve => window.requestAnimationFrame(() => setTimeout(resolve, 0)));
+  }
   while (sectionRailPending) {
     const target = sectionRailPending;
     let release = null;
@@ -1920,11 +1926,8 @@ async function selectSection(section, {shared = null} = {}) {
         const leaving = target.section === "learn" ? profileWorkspace : learningWorkspace;
         const handoff = !!leaving && !openingLearning && !openingProfile;
         if (handoff) release = holdReviewHidden();
-        if (target.section === "learn") await openLearning();
-        else {
-          if (handoff) { const closing = leaving.close({handoff:true}); await (leaving.released || closing); }
-          await openProfile({handoff, shared:target.shared});
-        }
+        if (target.section === "learn") await openLearning({fromTour:target.fromTour});
+        else await openProfile({handoff, shared:target.shared, fromTour:target.fromTour});
       }
     } catch (error) {
       console.warn(error);
@@ -1938,6 +1941,17 @@ async function selectSection(section, {shared = null} = {}) {
 
 let learningWorkspace = null;
 let learningAnnouncement = null;
+let tourPuzzles = null;
+// Keep cold imports and the large offline library off the Next click. Only
+// the first-run demo prepares these, and a failed preload can retry on open.
+function prepareTourSections() {
+  const puzzles = loadLearningWorkspace().then(({LearningWorkspace}) => LearningWorkspace.loadPuzzleData(_url));
+  tourPuzzles = puzzles;
+  const release = () => { if (tourPuzzles === puzzles) tourPuzzles = null; };
+  puzzles.catch(release);
+  loadProfileStory().catch(() => {}); // The normal open path reports errors.
+  return release;
+}
 let openingLearning = false;
 let deferredPracticeAdvance = false;
 function reviewEntryButton(className, label, glyph, activate) {
@@ -1965,15 +1979,15 @@ async function profileIdentity(site) {
   const country = profile && accounts[0] && profile.name.toLowerCase() === accounts[0].toLowerCase() ? flagCodeForCountryId(profile.country) : null;
   return {site, accounts, accountsBySite, country};
 }
-// `handoff`: learning is already on its way out (it has given the stage back), so don't wait for it.
-async function openProfile({shared = null, handoff = false} = {}) {
+// During a handoff, keep Learn on screen until the profile is ready to mount.
+async function openProfile({shared = null, handoff = false, fromTour = false} = {}) {
   if (profileWorkspace || openingProfile || openingLearning) return;
   explanationPreview.cancel();
-  if (learningWorkspace && !(handoff && learningWorkspace.closing)) { await learningWorkspace.close(); if (learningWorkspace) return; }
+  if (learningWorkspace && !handoff) { await learningWorkspace.close(); if (learningWorkspace) return; }
   if (S.practice && (S.practice.rolling || S.practice.demoing || S.practice.busy)) {
     toast("Let the current practice move finish, then open the profile."); return;
   }
-  learningAnnouncement?.close();
+  if (!fromTour) learningAnnouncement?.close();
   openingProfile = true;
   let StoryWorkspace;
   try { ({StoryWorkspace} = await loadProfileStory()); }
@@ -1986,8 +2000,13 @@ async function openProfile({shared = null, handoff = false} = {}) {
   UI.settings.hidden = true;
   const site = shared?.site || (S.meta?.url && /lichess\.org/i.test(S.meta.url) ? "lichess" : "chesscom");
   const identity = await profileIdentity(site);
+  if (handoff && learningWorkspace) {
+    if (sectionRailPending?.section !== "playstyle") { openingProfile = false; return; }
+    const leaving = learningWorkspace, closing = leaving.close({handoff:true});
+    await (leaving.released || closing);
+  }
   const flag = code => code ? el("img", { class: "avatar avatar-flag", src: _url(`flags/${code}.svg`), alt: countryNameForId(code) || "", draggable: "false" }) : null;
-  profileWorkspace = new StoryWorkspace({document, storage:browserAPI.storage.local, storageEvents:browserAPI.storage.onChanged,
+  profileWorkspace = new StoryWorkspace({document, handoff, fromTour, storage:browserAPI.storage.local, storageEvents:browserAPI.storage.onChanged,
     sendMessage:message=>browserAPI.runtime.sendMessage(message), stage:UI.canvas, boardWrap:UI.boardWrap, makePiece, flipped:S.flipped,
     settings:()=>S.settings, writeSettings:patch=>{Object.assign(S.settings,patch);return writeSettings(patch);}, identity, shared, toast,
     icon:name=>ICONS[name]||"", flag, url:_url, uiScale:profileUiScale, translate:source=>i18n.workspace(source),
@@ -2024,13 +2043,13 @@ async function openProfile({shared = null, handoff = false} = {}) {
   catch (error) { console.warn(error); toast("The player profile could not open."); profileWorkspace?.close(); }
 }
 
-async function openLearning() {
+async function openLearning({fromTour = false} = {}) {
   pauseBackgroundAnalysis();
   if (learningWorkspace || openingLearning || openingProfile) return;
   explanationPreview.cancel();
   // From the profile: it stays on screen while learning loads, and hands over as learning mounts.
   const fromProfile = !!profileWorkspace;
-  learningAnnouncement?.close();
+  if (!fromTour) learningAnnouncement?.close();
   openingLearning = true;
   const positions = S.positions;
   let LearningWorkspace;
@@ -2092,7 +2111,9 @@ async function openLearning() {
       else if(snapshot.lineWalking)startLineWalk();
     }});
   syncSectionRail();
-  await learningWorkspace.open();
+  const puzzleData = tourPuzzles;
+  tourPuzzles = null;
+  await learningWorkspace.open({puzzleData, fromTour});
 }
 
 /* ---------------- Loading indicator ----------------
@@ -4245,23 +4266,54 @@ function fitCoachLine(node, typing) {
 function firstSentence(text) {
   return text.match(/^.*?[.!?…](?=\s|$)/)?.[0] || text;
 }
-function openingStrip() {
+function openingName() {
   const o = (S.analysisMode && S.variation ? variationOpening() : S.opening);
   // Just the opening's name: no book icon, and no ECO code (the "C20"-style catalogue number).
-  const line = o?.name || "Opening unknown";
+  return el("div", { class: "ip-opening" },
+    el("span", { class: "ip-op-txt" }, o?.name || "Opening unknown"));
+}
+function openingStrip() {
   return el("div", { class: "ip-heading" },
-    el("div", { class: "ip-opening" },
-      el("span", { class: "ip-op-txt" }, line)),
+    openingName(),
     el("button", { type: "button", class: "ip-explanations-toggle", role: "switch",
-      "aria-label": settingsText("Engine explanations"), "aria-checked": String(engineExplanationsEnabled()),
-      title: settingsText("Engine explanations"),
-      onclick: async () => {
-        await setCoachEngineReplies(!engineExplanationsEnabled());
-        UI.review.querySelector(".ip-explanations-toggle")?.focus();
-      } }, el("span", { class: "ip-toggle-track", "aria-hidden": "true" },
+      onclick: ({currentTarget}) => {
+        // The tour can slide the switch ahead of the saved preference.
+        const enabled = currentTarget.getAttribute("aria-checked") !== "true";
+        currentTarget.setAttribute("aria-checked", String(enabled));
+        return setCoachEngineReplies(enabled);
+      } },
+      el("span", { class: "ip-toggle-track", "aria-hidden": "true" },
         el("span", { class: "ip-toggle-thumb" }, el("span", { class: "ip-toggle-tick" })))),
     el("button", {type: "button", class: "ip-close-game", title: "Close game",
       "aria-label": "Close game", onclick: closeReviewGame}, icon("close")));
+}
+let _explanationsToggleShown = null;
+function syncExplanationsToggle() {
+  const toggle = UI.review.querySelector(".ip-explanations-toggle"), label = settingsText("Engine explanations");
+  // Only move it when the setting changed: the intro slides it on just before saving, and an
+  // analysis progress update in between must not slide it back.
+  const enabled = engineExplanationsEnabled();
+  if (enabled !== _explanationsToggleShown) toggle.setAttribute("aria-checked", String(enabled));
+  _explanationsToggleShown = enabled;
+  toggle.setAttribute("aria-label", label);
+  toggle.title = label;
+}
+// Show `body` under the Insights heading. The heading stays mounted between renders: a rebuilt
+// switch would appear in its new position instead of sliding there, and would lose focus.
+function showInsight(body) {
+  let panel = UI.review.firstElementChild;
+  const heading = panel?.querySelector(":scope > .ip-heading");
+  if (heading) {
+    heading.querySelector(".ip-opening").replaceWith(openingName());
+    while (heading.nextSibling) heading.nextSibling.remove();
+    panel.append(body);
+  } else {
+    panel = el("div", { class: "panel insight-panel" }, openingStrip(), body);
+    UI.review.replaceChildren(panel);
+    _explanationsToggleShown = null;
+  }
+  syncExplanationsToggle();
+  return panel;
 }
 /* ---------------- Coach personalities ----------------
    Each coach is a phrase bank (data/coaches/<id>.json) keyed to game events. We resolve the most
@@ -4903,34 +4955,33 @@ function renderReview() {
   }
   entry.disabled = S.analyzing || !!S.analysisError || !!S.practice;
   // In-place progress text during analysis (so the loader animation doesn't restart each move).
-  if (S.analyzing && revRefs) { revRefs.head.textContent = analysisProgressText(); return; }
-
-  const panel = el("div", { class: "panel insight-panel" }, openingStrip());
+  if (S.analyzing && revRefs) {
+    revRefs.head.textContent = analysisProgressText();
+    syncExplanationsToggle();
+    return;
+  }
 
   if (S.analyzing) {
     const headEl = el("span", {}, analysisProgressText());
-    panel.append(el("div", { class: "ip-body" }, el("div", { class: "ip-analyzing" }, loaderNode("", "var(--accent)"), headEl)));
+    showInsight(el("div", { class: "ip-body" }, el("div", { class: "ip-analyzing" }, loaderNode("", "var(--accent)"), headEl)));
     revRefs = { head: headEl };
-    UI.review.replaceChildren(panel);
     return;
   }
   revRefs = null;
 
   if (S.analysisError) {
     _ipSig = null;
-    panel.append(el("div", { class: "ip-body" },
+    showInsight(el("div", { class: "ip-body" },
       el("div", { class: "ip-head" }),
       el("div", { class: "ip-text" }, `Analysis stopped early: ${S.analysisError}`),
       el("button", { class: "engine-bestwalk", onclick: () => startAnalysis() }, "Retry analysis"),
     ));
-    UI.review.replaceChildren(panel);
     return;
   }
 
   if (S.practice) {
     _ipSig = null;
-    panel.append(renderPracticeCoach());
-    UI.review.replaceChildren(panel);
+    const panel = showInsight(renderPracticeCoach());
     const feedback = panel.querySelector('.practice-feedback');
     if ((feedback || hadPracticeFeedback) && UI.canvas.classList.contains('full-hd-reference')) applyLayout();
     if (feedback && window.ResizeObserver) {
@@ -4949,10 +5000,9 @@ function renderReview() {
   if (S.analysisMode && S.variation) {
     _ipSig = null;
     if (S.liveError) {
-      panel.append(el("div", { class: "ip-body" },
+      showInsight(el("div", { class: "ip-body" },
         el("div", { class: "ip-text" }, S.liveError),
         el("button", { class: "engine-bestwalk", onclick: () => requestLiveEval() }, "Retry analysis")));
-      UI.review.replaceChildren(panel);
       return;
     }
     // Exploring an engine sideline is not part of the played game, so the coach stays quiet here —
@@ -4962,13 +5012,11 @@ function renderReview() {
     const body = el("div", { class: "ip-body" });
     body.append(el("div", { class: "ip-head" }));
     body.append(el("div", { class: "ip-text" }, "Exploring a variation."));
-    panel.append(body);
-    UI.review.replaceChildren(panel);
+    showInsight(body);
     return;
   }
 
-  panel.append(renderMoveComment());
-  UI.review.replaceChildren(panel);
+  const panel = showInsight(renderMoveComment());
   const txt = panel.querySelector('.move-comment > .ip-text');
   const fit = _moveExplanationFits.get(txt);
   if (fit) {
@@ -10212,7 +10260,11 @@ async function showReadyWorkspace() {
       await browserAPI.storage.local.remove(`job:${jobId}`);
     }
     if (!screenPreview) learningAnnouncement = mountLearningAnnouncement({document, storage:browserAPI.storage.local,
-      motion:()=>S.settings.uiAnim!==false, setEngineExplanations:setCoachEngineReplies});
+      motion:()=>S.settings.uiAnim!==false, setEngineExplanations:setCoachEngineReplies, prepare:prepareTourSections,
+      navigate:async section=>{
+        await selectSection(section, {fromTour:true});
+        return currentSection() === section;
+      }});
     if(screenPreview?.viewport){
       if(!S.blank&&Number.isInteger(screenPreview.idx))go(screenPreview.idx);
       document.body.dataset.previewReady="true";
