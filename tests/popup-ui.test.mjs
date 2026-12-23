@@ -65,6 +65,22 @@ function popup(t,{supported=false,preview=false,language,open=async()=>{},curren
   return {dom,doc:dom.window.document,closed:()=>closed};
 }
 
+test('the active game shows a site-specific waiting message until cancellation',async t=>{
+  const pending=deferred();
+  const {dom,doc}=popup(t,{supported:true,current:()=>pending.promise});
+  await settle();
+  let waiting;
+  const timer=dom.window.setTimeout.bind(dom.window);
+  dom.window.setTimeout=(fn,ms)=>ms===2500 ? (waiting=fn,1) : timer(fn,ms);
+  doc.getElementById('analyzeCurrent').click();
+  await waiting();
+  assert.match(doc.getElementById('status').textContent,/Waiting for Lichess/);
+  doc.getElementById('cancelImport').click();
+  pending.resolve();
+  await settle();
+  assert.match(doc.getElementById('status').textContent,/Import canceled/);
+});
+
 test('the popup uses the saved language for its buttons, import prompt and status', async t => {
   const cases = [
     ['ru', 'Анализировать партию', 'или вставьте PGN', 'Вставьте URL или PGN.'],

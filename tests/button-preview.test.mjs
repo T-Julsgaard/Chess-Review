@@ -73,12 +73,19 @@ test('preview covers both sides at depth 8, scores played moves at the same root
   assert.deepEqual(Object.keys(result).sort(),['accuracy','estimated','players','version']);
 });
 
-for (const stage of ['calibration','options','analysis']) test(`preview cancels a stalled ${stage} and terminates its worker`,async () => {
+for (const stage of ['calibration','options','analysis']) test(`preview cancels a stalled ${stage} and terminates its worker`,async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
   const engine=fakeEngine();
-  if(stage==='options') engine.setOptions=()=>new Promise(()=>{});
-  if(stage==='analysis') engine.analyse=()=>new Promise(()=>{});
-  await assert.rejects(analyseButtonPreview(pgn,{budgetMs:30,createEngine:()=>engine,
-    loadCalibration:()=>stage==='calibration' ? new Promise(()=>{}) : Promise.resolve(calibration)}));
+  let stalled=false;
+  const stall=()=>{stalled=true;return new Promise(()=>{});};
+  if(stage==='options') engine.setOptions=stall;
+  if(stage==='analysis') engine.analyse=stall;
+  const failure=assert.rejects(analyseButtonPreview(pgn,{budgetMs:6000,createEngine:()=>engine,
+    loadCalibration:()=>stage==='calibration' ? stall() : Promise.resolve(calibration)}),{code:'IMPORT_TIMEOUT'});
+  await tick();
+  assert.equal(stalled,true);
+  t.mock.timers.tick(6000);
+  await failure;
   assert.ok(engine.stopped>=1);
 });
 

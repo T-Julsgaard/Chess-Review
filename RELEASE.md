@@ -1,4 +1,11 @@
-# Release 0.6.4
+# Release 0.6.5
+
+Recent Chess.com games can use both
+players' public archives for the accuracy preview. If a review still cannot
+find the game, the button explains how to retry or import a PGN.
+The browser packages keep the existing permissions.
+
+## Changes in 0.6.4
 
 Chess Review now checks both players' public archives sooner when a recently
 finished Chess.com game is missing. A manual review can also look up the exact
@@ -107,9 +114,9 @@ Compatibility** and remove any Android compatibility override on the currently
 listed version. A local manifest change does not edit an already published listing.
 
 Run `npm ci`, `npm test`, `npm run verify:engines`, and `npm run build`.
-Each build creates a new `web-ext-artifacts/release-0.6.4-<unique>/` directory.
-It preserves `chess-review-0.6.4-chrome.zip`, `chess-review-0.6.4-edge.zip`,
-`chess-review-0.6.4-firefox.zip` and `chess-review-0.6.4-source.zip` alongside
+Each build creates a new `web-ext-artifacts/release-0.6.5-<unique>/` directory.
+It preserves `chess-review-0.6.5-chrome.zip`, `chess-review-0.6.5-edge.zip`,
+`chess-review-0.6.5-firefox.zip` and `chess-review-0.6.5-source.zip` alongside
 staged copies. Existing packages are never overwritten.
 `release-record.json` records SHA-256 checksums, source-file
 hashes, the Git HEAD and working-tree status, Node version, and build time.
@@ -138,12 +145,16 @@ the source dataset hash and hashes of every generated part. This allows the actu
 Firefox ZIP to pass the validator's 5 MiB per-file parsing limit without excluding
 the puzzle library from validation.
 
-For Microsoft Edge Add-ons, upload **`chess-review-0.6.4-edge.zip`** in
+For Microsoft Edge Add-ons, upload **`chess-review-0.6.5-edge.zip`** in
 [Partner Center](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension).
 Edge and Chrome share the staged Chromium directory and identical ZIP contents.
 The build checks both ZIP hashes before recording the release.
 Use [the translated descriptions](marketing/EDGE_DESCRIPTIONS.md) and
 [the extension logo](icons/icon.png) for the separate store listing fields.
+
+Run `node scripts/button-preview-browser.mjs --packaged` after building to test
+the Chrome and Firefox button previews with the staged files. Add
+`--archive-only` to check delayed publication and recovery in Chrome alone.
 
 Run `node scripts/browser-smoke.mjs --review-only edge` for Edge alone or
 `node scripts/browser-smoke.mjs --review-only chrome firefox edge` for all three.
@@ -176,14 +187,14 @@ reviews with both engines.
 Validate the actual Firefox ZIP with:
 
 ```sh
-npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.4-<unique>/chess-review-0.6.4-firefox.zip
+npx web-ext lint --source-dir=web-ext-artifacts/release-0.6.5-<unique>/chess-review-0.6.5-firefox.zip
 ```
 
 Chrome and Edge use an MV3 module service worker. Firefox uses an MV3 module event page.
 Each store package includes only the appropriate background declaration. The
 development manifest includes both for direct loading across browsers.
 
-Before updating an existing listing, confirm 0.6.4 is greater than the latest
+Before updating an existing listing, confirm 0.6.5 is greater than the latest
 uploaded version in that store dashboard. Keep the Firefox extension ID from
 `manifest.json`. Chrome and Edge use the `offscreen` permission for the local
 engine preview. See Reviewer notes for the permission justification.
@@ -202,10 +213,8 @@ Exact offline reproduction of the current numerical calibration is documented in
 tools/calibration/PUBLIC_METHOD.md. This establishes reproducibility from bundled
 evidence, not platform permission, independently validated move labels or rights
 to third-party assets. ATTRIBUTIONS.md records current asset provenance and limitations. Platform integration and applicable terms still need review;
-a generated ZIP is not legal clearance. The Chrome store download checked on
-October 3, 2026 was version 0.2.0; the Firefox public listing was unavailable at
-that check.
-Version 0.6.4 is prepared for the maintainer's store upload.
+a generated ZIP is not legal clearance. The [Chrome listing](https://chromewebstore.google.com/detail/chess-review/pdbffcjdmcadihmnmenkadndbdbigfam) showed 0.6.4 on December 23, 2026.
+Version 0.6.5 is a local release candidate.
 
 ## Reviewer notes
 

@@ -371,6 +371,7 @@ function reviewPreviewContext() {
 
 // Appearance and placement-specific sizing come from the extension's content-button.css.
 // Platform class names are used only for locating insertion points, never for styling our button.
+let lastFinishedId;
 function buildReviewButton(placement, mt = 16, mb = 3) {
   const btn = document.createElement("button");
   btn.type = "button";
@@ -393,28 +394,41 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
   btn.append(mark, label);
   globalThis.ChessReviewButtonPreview?.register(btn,label,reviewPreviewContext,browserAPI);
 
-  btn.addEventListener("click", (event) => {
+  btn.addEventListener("click", event => {
     event.stopPropagation();
+    if (btn.disabled) return;
+    const key = reviewPreviewContext().key;
+    delete btn.dataset.archiveMiss;
     btn.disabled = true;
     // Stay busy until the bounded background operation settles.
     globalThis.ChessReviewButtonPreview?.setTitle?.(btn, "");
     setReviewLabel(label, "Opening review…");
+    const waiting = setTimeout(() => {
+      if (btn.disabled && key === reviewPreviewContext().key) setReviewLabel(label, "Waiting for Chess.com…");
+    }, 2500);
     try {
       // After an extension reload the old content script loses its context — sendMessage throws
       // (Chrome) or rejects (Firefox), depending on when the context is invalidated.
       browserAPI.runtime.sendMessage({ type: "freeGameReview", gameKey: location.origin + location.pathname + location.search }).then((result) => {
-        if (result?.ok) resetFreeReviewButton(btn, label);
+        if (result?.ok || key !== reviewPreviewContext().key) resetFreeReviewButton(btn, label);
         else {
           btn.disabled = false;
           const missing = result?.code === "ARCHIVE_MISS";
           setReviewLabel(label, missing ? "Not in archive — retry" : "Couldn't open review — retry");
-          if (missing) globalThis.ChessReviewButtonPreview?.setTitle?.(btn, result.error);
+          if (missing || result?.code === "ARCHIVE_UNAVAILABLE" || result?.code === "NO_USERNAME") {
+            if (key) btn.dataset.archiveMiss = key;
+            globalThis.ChessReviewButtonPreview?.setTitle?.(btn, result.error);
+          }
         }
       }).catch(() => {
         btn.disabled = false;
         setReviewLabel(label, "Reload the page ↻");
-      }).finally(() => globalThis.ChessReviewButtonPreview?.refresh());
+      }).finally(() => {
+        clearTimeout(waiting);
+        globalThis.ChessReviewButtonPreview?.refresh();
+      });
     } catch (e) {
+      clearTimeout(waiting);
       btn.disabled = false;
       setReviewLabel(label, "Reload the page ↻");
       // An existing content script is detached when the extension is reloaded. It cannot
@@ -522,6 +536,7 @@ function injectSidebarReviewButton(section) {
     const modal = firstEl(document, CC.modalContainer);
     modalRoot = modal;
     if (modal) {
+      lastFinishedId = parseGameId(location.pathname)?.id;
       injectModalReviewButton(modal);
     } else if (firstEl(document, CC.modalContext) && !modalTimer) {
       // A game-over modal is on screen but its button row wasn't found — recheck shortly, then warn.
@@ -595,6 +610,7 @@ browserAPI.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       url: location.href,
       gameId: parsed?.id || null,
       gameType: parsed?.type || null,
+      justFinished: !!parsed && parsed.id === lastFinishedId,
       username: detectUsername(), // POV/bottom player (or null) — kept for back-compat
       usernames: detectUsernames(), // every readable player, best → worst archive to search
       countries: detectCountries(), // { usernameLower: countryId } scraped from the player flags

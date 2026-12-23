@@ -175,25 +175,29 @@ export async function analyzeActiveTab(username, tabId = null, {signal} = {}) {
 
 // Read-only import shared with the post-game button preview. Never opens a tab,
 // reloads the source, or changes review settings.
-export async function loadGameFromTab(tabId, {signal} = {}) {
+export async function loadGameFromTab(tabId, {signal, previewKey} = {}) {
   checkImport(signal);
   const tab = await waitImport(browserAPI.tabs.get(tabId), signal);
   if (!isSupportedChessUrl(tab?.url)) throw Error('Unsupported game page');
-  return loadTabGamePayload(tab, undefined, signal);
+  return loadTabGamePayload(tab, undefined, signal, {previewKey});
 }
 
-async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType) {
+async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType, justFinished = false) {
   let game;
+  // Keep stalled downloads and HTTP retries from holding the game-over button.
+  const deadline = justFinished ? createImportRequest(signal, 12000) : null;
   try {
     const retry = retryCurrent && !variantsPage;
     game = await findGameById(candidates, gameId, {
-      signal, retryCurrent:retry, liveFallback:retry && gameType === "live",
+      signal:deadline?.signal ?? signal, retryCurrent:retry, liveFallback:retry && gameType === "live", justFinished,
     });
   } catch (error) {
     checkImport(signal);
     if (variantsPage) throw variantsPageError(variantsPage);
-    throw new Error("Some game archives could not be loaded. Retry or paste the PGN.", {cause:error});
-  }
+    const unavailable = new Error("Some game archives could not be loaded. Retry or paste the PGN.", {cause:error});
+    unavailable.code = "ARCHIVE_UNAVAILABLE";
+    throw unavailable;
+  } finally { deadline?.dispose(); }
   if (game?.pgn) return game;
   if (variantsPage) throw variantsPageError(variantsPage);
   const error = new Error("Game missing from Chess.com’s public archives. If it just ended, retry in a few minutes or paste the PGN now.");
@@ -201,7 +205,7 @@ async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCu
   throw error;
 }
 
-async function loadTabGamePayload(tab, username, signal, {retryCurrent = false} = {}) {
+async function loadTabGamePayload(tab, username, signal, {retryCurrent = false, previewKey} = {}) {
   checkImport(signal);
   const pageInfo = await getGameInfoFromTab(tab.id, signal);
   const info = pageInfo || {};
@@ -232,25 +236,34 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false} 
     throw e;
   }
 
+  const gameType = info.gameType || parseGameId(info.url || tab.url)?.type;
+  // Reject a preview that belongs to a previous game before any network work.
+  if (previewKey && previewKey !== "chesscom:" + gameId) throw Error("Game changed during lookup");
   // Build the list of usernames whose archive might hold this game, best → worst:
   // the link's named player, the player(s) read off the page, then any provided/stored handle. A game lives in BOTH
   // players' archives, so trying each in turn means a wrong or own stored username (e.g. when you
   // open SOMEONE ELSE'S game) no longer blocks the lookup.
-  const savedCandidates = await waitImport(archivePlayers(browserAPI.storage.local, username), signal);
+  const justFinished = info.justFinished === true && gameType === "live" && !variantsPage;
   const detected = Array.isArray(info.usernames) ? info.usernames : (info.username ? [info.username] : []);
   const candidates = [];
   const addCand = (n) => {
     n = (n || "").trim();
     if (n && !candidates.some((x) => x.toLowerCase() === n.toLowerCase())) candidates.push(n);
   };
-  addCand(parseUsername(tab.url));
+  // When the modal is fresh, the two participants come before a possibly
+  // unrelated username in a link. Both get a monthly and a control lookup.
+  if (!justFinished) addCand(parseUsername(tab.url));
   detected.forEach(addCand);
-  savedCandidates.forEach(addCand);
+  if (justFinished && candidates.length < 2) addCand(parseUsername(tab.url));
+  if (!justFinished || candidates.length < 2) {
+    const savedCandidates = await waitImport(archivePlayers(browserAPI.storage.local, username), signal);
+    savedCandidates.forEach(addCand);
+  }
   // Bound the archive lookups: on a busy page the sweep may surface a few extra handles, but the
   // linked player + two detected players + stored handle fit in four candidates.
-  candidates.length = Math.min(candidates.length, 4);
+  candidates.length = Math.min(candidates.length, justFinished ? 2 : 4);
   const game = candidates.length
-    ? await lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, info.gameType || parseGameId(info.url || tab.url)?.type)
+    ? await lookupChessGame(candidates, gameId, variantsPage, signal, retryCurrent, gameType, justFinished)
     : await waitImport(cachedChesscomGame(gameId), signal);
   if (!game?.pgn) {
     const e = new Error("Couldn't read the players on this page. Open the finished game on Chess.com and try again, or paste its PGN.");

@@ -26,11 +26,12 @@ function hasStorage() {
 const keyFor = (site, id) => `${DATA_PREFIX}${site}:${String(id)}`;
 
 /** Cached payload for a game (the chess.com game object, or the Lichess PGN string), or null. */
-export async function getCachedGame(site, id) {
+export async function getCachedGame(site, id, onOrigin) {
   if (!hasStorage() || !id) return null;
   const k = keyFor(site, id);
   try {
     const got = await browserAPI.storage.local.get(k);
+    if (got[k]) onOrigin?.(got[k].origin);
     return got[k] ? got[k].data : null;
   } catch {
     return null;
@@ -52,7 +53,7 @@ export async function recentCachedGames(site) {
 }
 
 /** Store a game's payload and keep the cache bounded by evicting the oldest entries over the cap. */
-export async function setCachedGame(site, id, data) {
+export async function setCachedGame(site, id, data, origin) {
   if (!hasStorage() || !id || data == null) return;
   const k = keyFor(site, id);
   try {
@@ -62,7 +63,9 @@ export async function setCachedGame(site, id, data) {
       let index = Array.isArray(got[INDEX_KEY]) ? got[INDEX_KEY].filter((x) => x !== k) : [];
       index.push(k);
       const evict = index.length > MAX_ENTRIES ? index.splice(0, index.length - MAX_ENTRIES) : [];
-      await browserAPI.storage.local.set({ [k]: { t: Date.now(), data }, [INDEX_KEY]: index });
+      const entry = {t:Date.now(), data};
+      if (origin) entry.origin = origin;
+      await browserAPI.storage.local.set({ [k]: entry, [INDEX_KEY]: index });
       if (evict.length) await browserAPI.storage.local.remove(evict);
     });
   } catch {

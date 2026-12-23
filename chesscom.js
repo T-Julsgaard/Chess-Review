@@ -8,7 +8,7 @@
 // Each game has, among other fields, { url, pgn, white, black, end_time, time_class, ... }
 
 import { getCachedGame, setCachedGame, getCachedMonth, setCachedMonth, recentCachedGames } from "./gamecache.js";
-import {fetchImport, checkImport, importDelay} from "./lib/import-request.js";
+import {fetchImport, checkImport, importDelay, createImportRequest} from "./lib/import-request.js";
 
 const API = "https://api.chess.com/pub";
 
@@ -74,10 +74,10 @@ export function gameFlip(game, urlOrPath) {
 
 // Shared fetch with retry for 429/5xx. Returns parsed JSON or throws on permanent error.
 // 404 is treated as a permanent error here (unlike month fetches where 404 = empty).
-async function fetchWithRetry(url, { retries = 2, treat404asError = true, signal } = {}) {
+async function fetchWithRetry(url, { retries = 2, treat404asError = true, signal, cache } = {}) {
   for (let attempt = 0; ; attempt++) {
     checkImport(signal);
-    const res = await fetchImport(url, { headers: { Accept: "application/json" }, signal });
+    const res = await fetchImport(url, { headers: { Accept: "application/json" }, signal, cache });
     if (res.ok) return res.json();
     if (res.status === 429 && attempt < retries) {
       const ra = res.headers.get("Retry-After")?.trim() || "";
@@ -105,8 +105,8 @@ export async function fetchArchives(username, {signal} = {}) {
 }
 
 /** Fetch all games in a given monthly archive. 404 = empty month (not an error). */
-export async function fetchMonthGames(archiveUrl, {signal} = {}) {
-  const data = await fetchWithRetry(archiveUrl, { treat404asError: false, signal });
+export async function fetchMonthGames(archiveUrl, {signal, cache, retries} = {}) {
+  const data = await fetchWithRetry(archiveUrl, { treat404asError: false, signal, cache, retries });
   return data.games || [];
 }
 
@@ -135,74 +135,116 @@ function usableGame(game, want) {
     && !!game.pgn.trim() && !/^\s*<|^\[Result\s+"\*"\]|\*\s*$/m.test(game.pgn);
 }
 
-export async function cachedChesscomGame(id) {
-  const game = await getCachedGame("chesscom", id);
-  return usableGame(game, String(id)) ? game : null;
+export async function cachedChesscomGame(id, onSource) {
+  let origin;
+  const game = await getCachedGame("chesscom", id, value => {origin = value;});
+  if (!usableGame(game, String(id))) return null;
+  onSource?.(origin === "public" ? "Cache (public API)" : "Cache");
+  return game;
 }
 
 /** Look up one exact game across one or more players' public archives, serially. */
 export async function findGameById(players, gameId, opts = {}) {
   checkImport(opts.signal);
   const want = String(gameId);
-  const cached = await cachedChesscomGame(want);
+  const cached = await cachedChesscomGame(want, opts.onSource);
   checkImport(opts.signal);
   if (cached?.pgn) return cached;
 
   const names = Array.isArray(players) ? players : [players];
   const game = await searchGameById(names, want, opts);
-  if (game) void setCachedGame("chesscom", want, game);
+  checkImport(opts.signal);
+  if (game) void setCachedGame("chesscom", want, game, "public");
   return game;
 }
 
-// A game URL carries no clock settings. Use the player's last live control as
-// a search hint only. The PubAPI returns monthly games oldest to newest.
-function liveArchiveHint(name, games) {
-  const last = games.findLast(game => parseGameId(game?.url)?.type === "live" && game.time_class !== "daily");
-  const control = /^(\d{1,5})(?:\+(\d{1,4}))?$/.exec(last?.time_control);
-  if (!control) return null;
-  return `${API}/player/${slug(name)}/games/live/${control[1]}/${control[2] || "0"}`;
+// The two players can have different publication delays, even at the same
+// speed. Prefer one recent hint per participant. With a single usable
+// history, try its two most recent distinct controls instead.
+function liveArchiveHints(name, games) {
+  const urls = new Set();
+  for (const game of games.slice(-10).reverse()) {
+    if (parseGameId(game?.url)?.type !== "live" || game.time_class === "daily") continue;
+    const control = /^(\d{1,5})(?:\+(\d{1,4}))?$/.exec(game.time_control);
+    if (!control) continue;
+    urls.add(API + "/player/" + slug(name) + "/games/live/" + control[1] + "/" + (control[2] || "0"));
+    if (urls.size === 2) break;
+  }
+  return [...urls];
 }
 
-async function searchGameById(names, want, { monthsBack = 18, signal, retryCurrent = false, liveFallback = false } = {}) {
+async function searchGameById(names, want, {
+  monthsBack = 18, signal, retryCurrent = false, liveFallback = false, justFinished = false, onSource,
+} = {}) {
   const match = games => games?.find(game => usableGame(game, want));
   const now = new Date();
   const prev = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
   const players = names.map(name => ({
     name, current: monthArchiveUrl(name, now), previous: monthArchiveUrl(name, prev),
   }));
-  let firstError, liveUrl, retryAt;
+  const publicationWait = justFinished ? 4000 : 10000;
+  const hints = [];
+  let firstError, retryAt, finalCheckAt;
   const recheck = [];
   function recordError(error) {
     checkImport(signal);
     if (error.status === 429) throw error;
     firstError ||= error;
   }
-  async function searchMonth(url, past, player) {
+  async function searchMonth(url, {past, player, cache} = {}) {
+    // A stalled first archive must leave time for the opponent. Let 429
+    // stop this search instead of retrying another player during cooldown.
+    const request = justFinished ? createImportRequest(signal, 2500) : null;
     try {
       checkImport(signal);
-      const games = await fetchMonthGames(url, {signal});
+      const games = await fetchMonthGames(url, {
+        signal:request?.signal ?? signal, cache, retries:justFinished ? 0 : undefined,
+      });
       if (past && games.length) void setCachedMonth(url, games);
       const hit = match(games);
+      if (hit) onSource?.("Public API (monthly)");
       if (!hit && player) {
         if (retryCurrent && recheck.length < 2) {
           recheck.push(url);
-          retryAt = Date.now() + 5000;
+          retryAt = Date.now() + (justFinished ? 2000 : 5000);
         }
-        if (liveFallback && !liveUrl) liveUrl = liveArchiveHint(player, games);
+        if (liveFallback && hints.length < (justFinished ? 2 : 1)) {
+          const urls = liveArchiveHints(player, games);
+          if (urls.length) hints.push(urls);
+        }
       }
       return hit;
     } catch (error) {
       recordError(error);
       return null;
-    }
+    } finally { request?.dispose(); }
   }
 
-  // A 200 response may still be missing a game. Give the first two
-  // successful monthly lookups one retry, even if an old archive failed.
+  async function checkControl(url, budget) {
+    const request = createImportRequest(signal, budget);
+    try {
+      const data = await fetchWithRetry(url, {signal:request.signal, cache:"no-cache", retries:0, treat404asError:false});
+      const hit = match(data.games);
+      if (hit) onSource?.("Public API (time control)");
+      return hit;
+    } catch (error) {
+      recordError(error);
+      return null;
+    } finally { request.dispose(); }
+  }
+
+  // A 200 can be stale. Revalidate only the first two successful current
+  // months. Preserve those URLs for a final check on explicit live reviews.
+  let finalChecks = [];
   async function recheckCurrent() {
-    for (const url of recheck.splice(0)) {
-      const hit = await searchMonth(url, false);
+    const months = recheck.splice(0);
+    for (const url of months) {
+      const hit = await searchMonth(url, {cache:"no-cache"});
       if (hit) return hit;
+    }
+    if (liveFallback) {
+      finalChecks = months;
+      finalCheckAt = Date.now() + publicationWait;
     }
     return null;
   }
@@ -211,17 +253,22 @@ async function searchGameById(names, want, { monthsBack = 18, signal, retryCurre
   // Check both current months before downloading anyone's older history.
   const uncachedPrevious = [];
   for (const {current, previous, name} of players) {
-    const cached = await getCachedMonth(previous);
-    checkImport(signal);
-    if (!cached?.length) uncachedPrevious.push(previous);
-    const hit = match(cached) || await searchMonth(current, false, name);
+    // A game-over modal can straddle UTC midnight at the start of a month.
+    if (!justFinished || now.getUTCDate() === 1) {
+      const cached = await getCachedMonth(previous);
+      checkImport(signal);
+      const hit = match(cached);
+      if (hit) { onSource?.("Cache (public API)"); return hit; }
+      if (!cached?.length || justFinished) uncachedPrevious.push(previous);
+    }
+    const hit = await searchMonth(current, {player:name, cache:justFinished ? "no-cache" : undefined});
     if (hit) return hit;
   }
   for (const previous of uncachedPrevious) {
-    const hit = await searchMonth(previous, true);
+    const hit = await searchMonth(previous, {past:true});
     if (hit) return hit;
   }
-  for (const {name, current, previous} of players) {
+  for (const {name, current, previous} of justFinished ? [] : players) {
     if (recheck.length && Date.now() >= retryAt) {
       const hit = await recheckCurrent();
       if (hit) return hit;
@@ -237,26 +284,43 @@ async function searchGameById(names, want, { monthsBack = 18, signal, retryCurre
         const recent = await recheckCurrent();
         if (recent) return recent;
       }
-      const hit = cached ? match(cached) : await searchMonth(url, true);
+      const hit = cached ? match(cached) : await searchMonth(url, {past:true});
+      if (hit && cached) onSource?.("Cache (public API)");
       if (hit) return hit;
     }
   }
 
+  // Use the two publication waits for serial lookups. A slow or oversized
+  // time-control response cannot push the next monthly recheck back.
+  const controls = hints.length === 1 && justFinished ? hints[0] : hints.map(urls => urls[0]);
+  while (justFinished && controls.length && recheck.length) {
+    const remaining = retryAt - Date.now();
+    // Leave the next hint for the second window if there is too little time.
+    if (remaining < 500) break;
+    const hit = await checkControl(controls.shift(), remaining);
+    if (hit) return hit;
+  }
   if (recheck.length) {
     const remaining = retryAt - Date.now();
     if (remaining > 0) await importDelay(remaining, signal);
     const hit = await recheckCurrent();
     if (hit) return hit;
   }
-  // The documented time-control archive can contain thousands of games.
-  // Make at most one request after the normal lookup, never for previews.
-  if (liveUrl) {
-    try {
-      const data = await fetchWithRetry(liveUrl, {signal, retries:0, treat404asError:false});
-      const hit = match(data.games);
+  for (const url of controls) {
+    const remaining = finalCheckAt == null ? publicationWait : finalCheckAt - Date.now();
+    if (remaining <= 0) break;
+    const hit = await checkControl(url, remaining);
+    if (hit) return hit;
+  }
+
+  // The bulk PGN export identifies games by UUID. Only the JSON archives
+  // reliably tie the finished game's PGN to the numeric ID on the page.
+  if (finalChecks.length) {
+    const remaining = finalCheckAt - Date.now();
+    if (remaining > 0) await importDelay(remaining, signal);
+    for (const url of finalChecks) {
+      const hit = await searchMonth(url, {cache:"no-cache"});
       if (hit) return hit;
-    } catch (error) {
-      recordError(error);
     }
   }
   if (firstError) throw firstError;

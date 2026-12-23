@@ -9,8 +9,18 @@ import {validateExercise} from '../lib/learning/validation.js';
 import {app, loadGame, branch} from './helpers/app.mjs';
 
 const library=JSON.parse(fs.readFileSync(new URL('../data/learning/puzzles.json',import.meta.url)));
+// Keep the full 50,000-puzzle fixture. Each workspace gets its own array,
+// while the immutable puzzle records can be shared across DOMs until GC.
+function freezeFixture(value) {
+  if (value && typeof value === 'object') {
+    for (const child of Object.values(value)) freezeFixture(child);
+    Object.freeze(value);
+  }
+}
+freezeFixture(library);
+const puzzleData=()=>({...library,puzzles:library.puzzles.slice()});
 const savedFetch=globalThis.fetch;
-globalThis.fetch=async()=>({ok:true,async json(){return structuredClone(library);}});
+globalThis.fetch=async()=>({ok:true,async json(){return puzzleData();}});
 test.after(()=>{globalThis.fetch=savedFetch;});
 const settle=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
 async function workspace(t,options={}) {
@@ -653,7 +663,7 @@ test('learning keeps review panels mounted until loading finishes and can close 
   const a=app(t);loadGame(a,'1. e4 e5');a.call('computeDerived');a.call('buildUI');a.call('renderAll');
   const doc=a.dom.window.document,board=doc.querySelector('.board'),wrap=doc.querySelector('#boardWrap'),parent=wrap.parentNode;
   const originalFetch=globalThis.fetch;let release;
-  globalThis.fetch=()=>new Promise(resolve=>{release=()=>resolve({ok:true,json:async()=>structuredClone(library)});});
+  globalThis.fetch=()=>new Promise(resolve=>{release=()=>resolve({ok:true,json:async()=>puzzleData()});});
   t.after(()=>{globalThis.fetch=originalFetch;});
   const opening=a.call('openLearning');await settle();const w=a.run('learningWorkspace');
   assert.equal(doc.querySelector('.learning-active'),null);

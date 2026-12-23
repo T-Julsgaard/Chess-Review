@@ -31,6 +31,7 @@ function beginImport() {
   return operation;
 }
 function finishImport(operation) {
+  window.clearTimeout(operation.waiting);
   operation.request.dispose();
   if(activeImport!==operation)return;
   activeImport=null;for(const id of ["analyzeCurrent","analyzeManual","openWorkspace"])$(id).disabled=false;
@@ -55,6 +56,14 @@ async function runCurrentAnalysis() {
   if(screenPreview)return setStatus("Preview actions are disabled.");
   const operation=beginImport(),signal=operation.request.signal;
   setStatus("Fetching game …");
+  operation.waiting = window.setTimeout(async () => {
+    try {
+      const [tab] = await browserAPI.tabs.query({active:true,currentWindow:true});
+      if (importCurrent(operation) && isSupportedChessUrl(tab?.url)) {
+        setStatus(/:\/\/(?:www\.)?lichess\.org\//i.test(tab.url) ? "Waiting for Lichess…" : "Waiting for Chess.com…");
+      }
+    } catch { /* The active tab may have closed during import. */ }
+  }, 2500);
   try {
     await analyzeActiveTab(undefined,null,{signal});
     if(!importCurrent(operation))return;

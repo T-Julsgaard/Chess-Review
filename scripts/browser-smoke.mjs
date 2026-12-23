@@ -3,6 +3,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { cmd } from 'web-ext';
+import { loadUnpacked } from './load-unpacked.mjs';
 
 // Uses fresh test-only copies of the packaged extensions and isolated headless profiles.
 // The loopback reporting permission and smoke files are never added to store ZIPs.
@@ -31,7 +32,7 @@ const server=http.createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const endpoint=`http://127.0.0.1:${server.address().port}`;
-let chromeProcess, ws, firefoxRunner;
+let chromeProcess, firefoxRunner;
 try {
   for(const release of packages.filter(p=>requested.includes(p.browser))){
     const sourceDir=await fs.mkdtemp(path.join(artifacts,`smoke-${release.browser}-`));
@@ -354,28 +355,20 @@ try {
         ? process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
         : process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
       chromeProcess=spawn(executable,[
-        '--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',
-        '--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],{windowsHide:true,stdio:'ignore'});
-      let portInfo;
-      for(let i=0;i<100;i++){try{portInfo=await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8');break;}catch{await sleep(100);}}
-      if(!portInfo)throw Error(release.browser+' did not expose debugging port');
-      const [port,route]=portInfo.trim().split(/\r?\n/);
-      ws=new WebSocket(`ws://127.0.0.1:${port}${route}`);
-      await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;setTimeout(()=>j(Error('CDP connection timed out')),10000).unref();});
-      let seq=0;const pending=new Map();
-      ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(JSON.stringify(m.error))):r(m.result);}};
-      const call=(method,params={})=>new Promise((r,j)=>{const id=++seq;pending.set(id,[r,j]);setTimeout(()=>j(Error(method+' timed out')),15000).unref();ws.send(JSON.stringify({id,method,params}));});
-      const loaded=await call('Extensions.loadUnpacked',{path:sourceDir});
-      console.log(release.browser+' extension loaded:',loaded.id);
+        '--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-pipe',
+        '--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],
+        {windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
+      const id=await loadUnpacked(chromeProcess,sourceDir);
+      console.log(release.browser+' extension loaded:',id);
     } else {
       const profile=await fs.mkdtemp(path.join(artifacts,'smoke-firefox-profile-'));
       firefoxRunner=await cmd.run({sourceDir,artifactsDir:artifacts,firefox:process.env.FIREFOX_PATH || 'C:\\Program Files\\Mozilla Firefox\\firefox.exe',firefoxProfile:profile,keepProfileChanges:true,target:['firefox-desktop'],args:['-headless'],noReload:true,noInput:true,startUrl:['about:blank']});
     }
     for(let i=0;i<6000&&!reports.has(release.browser);i++)await sleep(100);
     if(!reports.get(release.browser)?.ok)throw Error(JSON.stringify(reports.get(release.browser)||{error:'Browser smoke timed out',browser:release.browser}));
-    if(release.browser!=='firefox'){ws.close();chromeProcess.kill();chromeProcess=null;}else{await firefoxRunner.exit();firefoxRunner=null;}
+    if(release.browser!=='firefox'){chromeProcess.kill();chromeProcess=null;}else{await firefoxRunner.exit();firefoxRunner=null;}
   }
   await fs.writeFile(path.join(reportDir,'browser-smoke-results.json'),JSON.stringify([...reports.values()],null,2));
 } finally {
-  ws?.close();chromeProcess?.kill();if(firefoxRunner)await firefoxRunner.exit();server.close();
+  chromeProcess?.kill();if(firefoxRunner)await firefoxRunner.exit();server.close();
 }

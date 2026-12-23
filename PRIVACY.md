@@ -30,12 +30,13 @@ services, as described below. Their own privacy notices explain that processing.
   games of players detected on the page or in local game history). These requests go directly from your
   browser to those chess platforms — the same services you are already using.
   If a finished Chess.com game is missing from the monthly archives, a review you
-  start can also check one public archive by time control for the exact game ID.
-  Automatic previews skip that extra lookup.
+  start can also check up to two public archives by time control and recheck the current
+  month for up to two players. Archive matches require the exact game ID.
+  Automatic previews skip these extra lookups.
 - On Chess.com and Lichess, the extension reads game identifiers, player information
   and board orientation from the page to detect games and display review controls.
   On Lichess it also reads the available replay PGN and moves as a fallback if the
-  export fails. On Chess.com it does not read the page's move list.
+  export fails. On Chess.com it does not read the page's move list or Share dialog.
 - Lookup requests disclose the requested username/game identifier to the relevant
   platform, which also receives normal network information such as your IP address.
 - Searching by username from an empty review requests the selected month's public games
@@ -71,7 +72,7 @@ browser's `chrome.storage.local`:
   last seen). It is used only to recognise your own games and is never sent anywhere.
   A saved review also keeps the account that was signed in when it was opened, for as long
   as that review stays in your library. Share links do not include it.
-- A cache of public game/API responses, PGNs, and computed analysis, so
+- A cache of public game/API responses, their source, PGNs, and computed analysis, so
   re-opening a game does not require re-downloading or re-analyzing it.
 - Small accuracy summaries alongside completed saved reviews.
   Automatic accuracy estimates for the 50 most recently previewed finished games

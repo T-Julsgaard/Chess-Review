@@ -342,17 +342,23 @@ function injectLichessReviewButton(followUp) {
 
   btn.addEventListener("click", (event) => {
     event.stopPropagation();
+    const key = reviewPreviewContext().key;
+    delete btn.dataset.archiveMiss;
     btn.disabled = true;
     setReviewTitle(btn, "");
     // Stay busy until the bounded background operation settles.
     setReviewLabel(label, "Opening review…");
+    const waiting = setTimeout(() => {
+      if (btn.disabled && key === reviewPreviewContext().key) setReviewLabel(label, "Waiting for Lichess…");
+    }, 2500);
     try {
       // After an extension reload the old content script loses its context — sendMessage throws
       // (Chrome) or rejects (Firefox), depending on when the context is invalidated.
       browserAPI.runtime.sendMessage({ type: "freeGameReview", gameKey: location.origin + location.pathname + location.search }).then((result) => {
-        if (result?.ok) resetLiReviewButton(btn, label);
+        if (result?.ok || key !== reviewPreviewContext().key) resetLiReviewButton(btn, label);
         else {
           btn.disabled = false;
+          if (key) btn.dataset.archiveMiss = key;
           setReviewLabel(label, "Couldn't open review — retry");
           setReviewTitle(btn, result?.error || "The extension didn't confirm opening the review. Reload the page and try again.");
           console.warn("[Chess Review]", btn.title);
@@ -360,8 +366,12 @@ function injectLichessReviewButton(followUp) {
       }).catch(() => {
         btn.disabled = false;
         setReviewLabel(label, "Reload the page ↻");
-      }).finally(() => globalThis.ChessReviewButtonPreview?.refresh());
+      }).finally(() => {
+        clearTimeout(waiting);
+        globalThis.ChessReviewButtonPreview?.refresh();
+      });
     } catch (e) {
+      clearTimeout(waiting);
       btn.disabled = false;
       setReviewLabel(label, "Reload the page ↻");
       // An existing content script is detached when the extension is reloaded. It cannot

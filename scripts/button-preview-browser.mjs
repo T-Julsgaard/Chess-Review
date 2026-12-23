@@ -11,8 +11,17 @@ import {loadUnpacked} from './load-unpacked.mjs';
 import {files,directories} from './package-inputs.mjs';
 
 const root=process.cwd(), out=await fs.mkdtemp(path.join(root,'scratch/button-browser-'));
-const source=path.join(out,'extension');await fs.mkdir(source);
-for(const name of [...files,...directories]) await fs.cp(path.join(root,name),path.join(source,name),{recursive:true});
+const packaged=process.argv.includes('--packaged');
+const record=packaged ? JSON.parse(await fs.readFile(JSON.parse(await fs.readFile(
+  path.join(root,'web-ext-artifacts/latest-release.json'),'utf8')).recordPath,'utf8')) : null;
+async function prepare(browser) {
+  const source=path.join(out,browser);
+  const input=packaged ? record.packages.find(p=>p.browser===browser).sourceDir : root;
+  await fs.mkdir(source);
+  for(const name of [...files,...directories]) await fs.cp(path.join(input,name),path.join(source,name),{recursive:true});
+  const manifest=JSON.parse(await fs.readFile(path.join(input,'manifest.json')));
+  return {source,manifest};
+}
 const pgn='[Event "Button regression"]\n[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0';
 const settings={enginePath:'nnue',engineDepth:16,engineWorkers:2,sound:false,depthBumped:true};
 const seed={settingsResetFor040:true,settings,library:[],username:'Alice',
@@ -32,9 +41,9 @@ const server=http.createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const endpoint='http://127.0.0.1:'+server.address().port;
-const original=JSON.parse(await fs.readFile(path.join(root,'manifest.json')));
-// In the temporary Chrome build only, keep both monthly archives stale.
-// The time-control archive publishes the exact game between review clicks.
+
+// In the temporary Chrome build only, publish the game for Bob on the
+// last monthly recheck, after both time-control archives miss on each click.
 function delayedArchive(pgn) {
   const originalFetch=globalThis.fetch;
   const game={url:'https://www.chess.com/game/live/87654321',pgn,white:{username:'Alice',result:'win'},
@@ -45,16 +54,20 @@ function delayedArchive(pgn) {
     if(!url.startsWith('https://api.chess.com/'))return originalFetch(input,opts);
     if(url.endsWith('/archives'))return Response.json({archives:[]});
     if(url.endsWith('/live/180/0')){
-      const {published,lookups=0}=await chrome.storage.local.get(['published','lookups']);
+      const {lookups=0}=await chrome.storage.local.get('lookups');
       await chrome.storage.local.set({lookups:lookups+1});
-      if(published)return Response.json({games:[older,game]});
+    }
+    if(url.includes('/player/bob/') && !url.includes('/games/live/') && opts?.cache==='no-cache'){
+      const {lookups}=await chrome.storage.local.get('lookups');
+      if(lookups===4)return Response.json({games:[older,game]});
     }
     return Response.json({games:[older]});
   };
 }
 let chrome,ws,firefox;
 try {
-  const manifest=structuredClone(original);delete manifest.background.scripts;delete manifest.browser_specific_settings;
+  const {source,manifest}=await prepare('chrome');
+  if(!packaged){delete manifest.background.scripts;delete manifest.browser_specific_settings;}
   await fs.writeFile(path.join(source,'manifest.json'),JSON.stringify(manifest));
   await fs.writeFile(path.join(source,'audit.html'),'<!doctype html><script type="module" src="audit.js"></script>');
   await fs.writeFile(path.join(source,'audit.js'),"import {browserAPI} from './browser-compat.js';globalThis.api=browserAPI;");
@@ -72,13 +85,13 @@ try {
   ws.onmessage=e=>{const m=JSON.parse(e.data),p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}
     else{const handler=events.get(m.sessionId);if(typeof handler==='function')handler(m);}};
   const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++sequence,timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'));},method==='Extensions.loadUnpacked'?120000:60000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params,sessionId}));});
-  const tab=async()=>{const {targetId}=await call('Target.createTarget',{url:'about:blank'});const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});return {targetId,sessionId};};
+  const tab=async(background=false)=>{const {targetId}=await call('Target.createTarget',{url:'about:blank',background});const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});return {targetId,sessionId};};
   const evaluate=async(t,expression)=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},t.sessionId).catch(e=>{throw Error(e.message+' evaluating '+expression);});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
   const wait=async(t,expression,label)=>{for(let i=0;i<200;i++){if(await evaluate(t,expression))return;await sleep(100);}throw Error(label+' unavailable');};
   console.log('Loading isolated Chrome extension');
   const id=await loadUnpacked(chrome,source);
   console.log('Loaded Chrome extension:',id);
-  const audit=await tab();await call('Page.navigate',{url:`chrome-extension://${id}/audit.html`},audit.sessionId);await wait(audit,'!!globalThis.api','Audit');
+  const audit=await tab(true);await call('Page.navigate',{url:`chrome-extension://${id}/audit.html`},audit.sessionId);await wait(audit,'!!globalThis.api','Audit');
   await wait(audit,"api.storage.local.get('settingsResetFor040').then(x=>x.settingsResetFor040===true)",'Install migration');
   await evaluate(audit,`api.storage.local.set(${JSON.stringify(seed)})`);
   const native='<a class="cc-button-component" href="/analysis/game/live/12345678?tab=review">Game Review</a>';
@@ -103,6 +116,7 @@ try {
     fixtures.push([name,fixtures.find(f=>f[0]===sourceName)[1].replace(from,to)]);
   }
   fixtures.push(['lichess-metadata',fixtures.find(f=>f[0]==='lichess')[1]]);
+  if(!process.argv.includes('--archive-only')){
   let clickTab;
   for(const [name,markup] of fixtures) {
     console.log('Checking Chrome fixture:',name);
@@ -230,6 +244,7 @@ try {
   await call('Target.closeTarget',{targetId:clickTab.targetId});
   await sleep(300);
   const contexts=await evaluate(audit,"api.runtime.getContexts({contextTypes:['OFFSCREEN_DOCUMENT']})");assert.equal(contexts.length,0,'Idle preview document closes');
+  }
   console.log('Checking Chrome fixture: delayed Chess.com archive');
   const delayed=await tab();
   const markup='<wc-chess-board></wc-chess-board><div class="player-bottom"><a href="/member/Alice">Alice</a></div>'+
@@ -245,16 +260,16 @@ try {
   await wait(delayed,'!!'+button,'Review button');
   await evaluate(delayed,button+'.click()');
   await wait(delayed,button+'.title.includes("few minutes") && !'+button+'.disabled','Recovery label');
+  assert.ok(await evaluate(delayed,button+'.textContent.includes("Share → PGN")'));
   const miss=await state();
-  assert.equal(miss.lookups,1);
+  assert.equal(miss.lookups,2);
   assert.ok(miss.pendingError);
   assert.ok(!miss['gamecache:chesscom:87654321']);
-  await evaluate(audit,'api.storage.local.set({published:true})');
   await evaluate(delayed,button+'.click()');
   await wait(delayed,'!'+button+'.disabled && !'+button+'.title','Recovered button');
   await wait(audit,"api.storage.local.get('gamecache:chesscom:87654321').then(x=>!!x['gamecache:chesscom:87654321'])",'Recovered game cache');
   const recovered=await state();
-  assert.equal(recovered.lookups,2);
+  assert.equal(recovered.lookups,4);
   assert.ok(!recovered.pendingError);
   assert.equal(recovered['gamecache:chesscom:87654321'].data.url,'https://www.chess.com/game/live/87654321');
   assert.equal(recovered['gamecache:chesscom:87654321'].data.pgn,pgn);
@@ -262,12 +277,12 @@ try {
   results.push({browser:'chrome',fixture:'delayed-archive'});
   ws.close();ws=null;chrome.kill();chrome=null;
 
-  if(!process.argv.includes('--chrome-only')){
+  if(!process.argv.includes('--chrome-only') && !process.argv.includes('--archive-only')){
   // Firefox supports workers directly in its background document. The test-only
   // hook exercises that real context; it is never present in source or packages.
-  await fs.copyFile(path.join(root,'background.js'),path.join(source,'background.js'));
-  const ff=structuredClone(original);delete ff.background.service_worker;
-  ff.permissions=ff.permissions.filter(p=>p!=='offscreen');ff.host_permissions.push('http://127.0.0.1/*');
+  const {source,manifest:ff}=await prepare('firefox');
+  if(!packaged){delete ff.background.service_worker;ff.permissions=ff.permissions.filter(p=>p!=='offscreen');}
+  ff.host_permissions.push('http://127.0.0.1/*');
   ff.web_accessible_resources[0].matches.push('http://127.0.0.1/*');
   ff.content_scripts.push({matches:['http://127.0.0.1/*'],js:['button-preview-content.js','lichess-content.js','font-audit.js'],css:['content-button.css'],run_at:'document_idle'});
   await fs.writeFile(path.join(source,'manifest.json'),JSON.stringify(ff));

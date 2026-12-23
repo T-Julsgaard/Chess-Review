@@ -3,7 +3,7 @@
 Free, open-source game review for your online chess games, powered by Stockfish NNUE running
 locally in your browser. One click turns any **Chess.com** or **Lichess** game into a full
 review — accuracy scores, move-by-move classifications, an evaluation graph, and an estimated
-rating. No account, no server, no manual PGN copying.
+rating. No account or developer server required.
 
 **Source:** https://github.com/T-Julsgaard/Chess-Review
 
@@ -48,9 +48,13 @@ Opening Chess Review without a game lets you search by Chess.com or Lichess user
 The Moves panel shows the player's games for the current UTC month, newest first.
 Use the arrows to browse other months, then select a game to start its review.
 
-You can also paste a game URL or PGN into the popup. If your username cannot be
-detected, enter it once; it is remembered locally. Chess Review is intended for
-review after play.
+You can also paste a game URL or PGN into the popup. For a just-finished Chess.com
+live game, Chess Review automatically rechecks the public archives for both players
+when available.
+
+If a game is still missing, copy its PGN from **Share** on Chess.com or the
+Lichess export panel. Paste it in **Manual setup** in the Chess Review popup
+and choose **Analyze pasted game**. Chess Review is intended for review after play.
 
 Settings let you choose an engine, rating mode, board, pieces, sounds, coach and
 category-badge appearance. The interface is in English by default and can be

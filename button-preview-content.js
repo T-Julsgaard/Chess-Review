@@ -68,11 +68,23 @@
     button.setAttribute('aria-busy',button.disabled ? 'true' : 'false');
     if (!button.disabled) button.classList.remove('is-opening');
     summary.removeAttribute('title');
+    if (button.dataset.archiveMiss) {
+      if (button.dataset.archiveMiss === context?.key && !current?.result?.ok) {
+        button.dataset.preview = 'unavailable';
+        setSummary(entry, text(context.key.startsWith('lichess:') ? 'Paste a URL or PGN.' : 'Share → PGN → Paste in Chess Review'));
+        return;
+      }
+      delete button.dataset.archiveMiss;
+      setTitle(button, '');
+      setLabel(entry.label, 'Analyze with Chess Review');
+    }
     if (!context?.key) {button.dataset.preview = 'idle'; setSummary(entry,text('Open your full game review')); return;}
     const result = current?.key === context.key ? current.result : null;
     if (!result?.ok) {
       button.dataset.preview = current?.done ? 'unavailable' : 'pending';
-      setSummary(entry,text(current?.done ? 'Accuracy preview unavailable' : 'Estimating your game’s accuracy…'));
+      // Failure to estimate accuracy says nothing about a user-initiated review.
+      // It can use additional sources and the archive can still be publishing.
+      setSummary(entry,text(current?.done ? 'Open your full game review' : 'Estimating your game’s accuracy…'));
       return;
     }
     button.dataset.preview = 'ready';
@@ -97,12 +109,14 @@
     for (const entry of entries) if (!entry.button.isConnected) entries.delete(entry);
     const first = entries.values().next().value;
     const context = first?.getContext();
+    // A full review is commonly saved while this game tab is hidden. Invalidate
+    // the old result now so the newly visible tab reads the saved accuracy.
+    if (force || current && current.key !== context?.key) cancel();
     if (!first || !context?.key || document.hidden) {
       if (current && !current.done) cancel();
       if (first) for (const entry of entries) render(entry,entry.getContext());
       return;
     }
-    if (force || current && current.key !== context.key) cancel();
     if (!current) {
       const token = ++generation, state = {key:context.key,done:false,result:null}; current = state;
       try {
@@ -112,7 +126,8 @@
           if (first.getContext()?.key !== state.key) {cancel(); refresh(); return;}
           state.done = true; state.result = result?.key === state.key ? result : null;
           for (const entry of entries) render(entry,entry.getContext());
-          if (!state.result?.ok) {
+          if (state.result?.ok) failures.delete(state.key);
+          else if (state.result?.retry !== false) {
             const attempt = failures.get(state.key) || 0;
             failures.set(state.key,attempt + 1);
             while (failures.size > 8) failures.delete(failures.keys().next().value);
@@ -144,7 +159,8 @@
         if (area !== 'local') return;
         if (changes.settings) setMotion(changes.settings.newValue);
         if (changes.language) void setLanguage(changes.language.newValue);
-        if (changes.library) refresh(true);
+        const gameArrived = current?.done && !current.result?.ok && changes['gamecache:' + current.key]?.newValue;
+        if (changes.library || gameArrived) refresh(true);
       });
       try {Promise.resolve(api.storage.local?.get('settings')).then(stored => {if (stored) setMotion(stored.settings);}).catch(() => {});} catch {}
       try {Promise.resolve(api.storage.local?.get('language')).then(stored => {

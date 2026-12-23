@@ -41,15 +41,46 @@ function delayedArchive(t, timeControl, path = 'game/190296519794') {
   const game = {url:'https://www.chess.com/game/live/190296519794', pgn:'1. e4 e5 1-0'};
   const month = new Date().toISOString().slice(0,7).replace('-', '/');
   const current = name => `https://api.chess.com/pub/player/${name}/games/${month}`;
-  const requests = [], published = new Set();
+  const requests = [], published = new Set(), revalidated = [];
   t.mock.method(chrome.tabs, 'sendMessage', async () => ({usernames:['Alice','Bob']}));
-  t.mock.method(globalThis, 'fetch', async url => {
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
     requests.push(url);
+    if (options.cache === 'no-cache') revalidated.push(url);
     const older = {...game, url:'https://www.chess.com/game/live/190296519793', time_control:timeControl};
     return {ok:true, json:async () => ({archives:[], games:published.has(url) ? [older,game] : [older]})};
   });
-  return {state, requests, published, alice:current('alice'), bob:current('bob')};
+  return {state, requests, published, revalidated, alice:current('alice'), bob:current('bob')};
 }
+
+test('a fresh game skips history and revalidates both players after two seconds', async t => {
+  t.mock.timers.enable({apis:['Date','setTimeout'], now:Date.UTC(2026, 11, 12)});
+  const {state, requests, published, alice, bob} = delayedArchive(t, '180');
+  chrome.tabs.sendMessage.mock.mockImplementation(async () => ({usernames:['Alice','Bob'],postGame:true,justFinished:true}));
+  state.store.username = 'Other';
+  state.tabs.get(1).url += '?username=Unrelated';
+  const opening = analyzeActiveTab();
+  await new Promise(setImmediate);
+  const live = 'https://api.chess.com/pub/player/alice/games/live/180/0';
+  const opponent = live.replace('alice','bob');
+  assert.deepEqual(requests,[alice,bob,live,opponent]);
+  published.add(bob);
+  t.mock.timers.tick(2000);
+  await opening;
+  assert.deepEqual(requests,[alice,bob,live,opponent,alice,bob]);
+  assert.equal(state.opened.length,1);
+});
+
+test('a fresh game with a stalled public archive reaches manual recovery within the budget', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const {state} = delayedArchive(t, '180');
+  chrome.tabs.sendMessage.mock.mockImplementation(async () => ({usernames:['Alice','Bob'],postGame:true,justFinished:true}));
+  globalThis.fetch.mock.mockImplementation(() => new Promise(()=>{}));
+  const opening = assert.rejects(analyzeActiveTab(),{code:'ARCHIVE_UNAVAILABLE'});
+  await new Promise(setImmediate);
+  t.mock.timers.tick(12000);
+  await opening;
+  assert.equal(state.opened.length,0);
+});
 
 test('a stale player archive does not delay a match in the opponent’s current month', async t => {
   const {state, requests, published, alice, bob} = delayedArchive(t, '180');
@@ -72,6 +103,7 @@ for (const [source, control, route] of [['active','180','180/0'], ['pasted','300
     await opening;
     assert.equal(requests.filter(url => url === alice).length, 2);
     assert.deepEqual(requests.filter(url => url.includes('/games/live/')), [fallback]);
+    assert.ok(!requests.some(url => url.endsWith('/pgn')));
     assert.equal(state.payload().meta.gameId, '190296519794');
     assert.equal(state.opened.length, 1);
   });
@@ -84,15 +116,37 @@ for (const [type, count] of [['live',1], ['daily',0]]) {
     const missing = assert.rejects(analyzeActiveTab(), {code:'ARCHIVE_MISS'});
     await new Promise(setImmediate);
     t.mock.timers.tick(5000);
+    await new Promise(setImmediate);
+    t.mock.timers.tick(10000);
     await missing;
     assert.equal(requests.filter(url => url.includes('/games/live/')).length, count);
+    assert.ok(!requests.some(url => url.endsWith('/pgn')));
     assert.equal(state.opened.length, 0);
   });
 }
 
+test('a late live game opens automatically from the opponent after the first retry and time-control miss', async t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const {state, requests, published, alice, bob, revalidated} = delayedArchive(t, '180');
+  const opening = analyzeActiveTab();
+  await new Promise(setImmediate);
+  t.mock.timers.tick(5000);
+  await new Promise(setImmediate);
+  assert.equal(state.opened.length, 0);
+  assert.match(requests.at(-1), /games\/live\/180\/0$/);
+  const count = requests.length;
+  published.add(bob);
+  t.mock.timers.tick(10000);
+  await opening;
+  assert.deepEqual(requests.slice(count), [alice, bob]);
+  assert.deepEqual(revalidated, [alice, bob, 'https://api.chess.com/pub/player/alice/games/live/180/0', alice, bob]);
+  assert.equal(state.opened.length, 1);
+  assert.equal(state.payload().meta.gameId, '190296519794');
+});
+
 test('a short publication delay recovers on one current-month recheck', async t => {
   t.mock.timers.enable({apis:['setTimeout']});
-  const {state, requests, published, alice, bob} = delayedArchive(t);
+  const {state, requests, published, alice, bob, revalidated} = delayedArchive(t);
   const opening = analyzeActiveTab();
   await new Promise(setImmediate);
   assert.equal(state.opened.length, 0);
@@ -101,6 +155,7 @@ test('a short publication delay recovers on one current-month recheck', async t 
   t.mock.timers.tick(5000);
   await opening;
   assert.deepEqual(requests.slice(firstSearch), [alice, bob]);
+  assert.deepEqual(revalidated, [alice, bob]);
   assert.equal(state.opened.length, 1);
   assert.equal(state.payload().meta.gameId, '190296519794');
 });
@@ -112,28 +167,40 @@ test('a longer archive delay offers recovery and a later click finds the exact g
     error.code === 'ARCHIVE_MISS' && /minutes.*PGN/.test(error.message));
   await new Promise(setImmediate);
   t.mock.timers.tick(5000);
+  await new Promise(setImmediate);
+  t.mock.timers.tick(10000);
   await missing;
-  assert.equal(requests.filter(url => url === alice).length, 2);
+  assert.equal(requests.filter(url => url === alice).length, 3);
   assert.equal(state.opened.length, 0);
   published.add(alice);
   await analyzeActiveTab();
   assert.equal(state.payload().meta.gameId, '190296519794');
 });
 
-test('canceling an archive recheck stops all further requests', async t => {
+for (const stage of ['first', 'final']) test('canceling the ' + stage + ' archive recheck stops all further requests', async t => {
   t.mock.timers.enable({apis:['setTimeout']});
   const {state, requests} = delayedArchive(t);
   const request = createImportRequest();
   t.after(() => request.dispose());
   const canceled = assert.rejects(analyzeActiveTab(undefined, 1, request), {code:'IMPORT_CANCELLED'});
   await new Promise(setImmediate);
+  if (stage === 'final') {
+    t.mock.timers.tick(5000);
+    await new Promise(setImmediate);
+  }
   const count = requests.length;
   request.cancel();
   await canceled;
-  t.mock.timers.tick(5000);
+  t.mock.timers.tick(15000);
   await new Promise(setImmediate);
   assert.equal(requests.length, count);
   assert.equal(state.opened.length, 0);
+});
+
+test('a stale preview key cannot download the newly opened game',async t=>{
+  const {requests}=delayedArchive(t,'60');
+  await assert.rejects(loadGameFromTab(1,{previewKey:'chesscom:99999999'}),/Game changed/);
+  assert.deepEqual(requests,[]);
 });
 
 test('previews use their own retry schedule without an extra archive recheck', async t => {
@@ -141,6 +208,7 @@ test('previews use their own retry schedule without an extra archive recheck', a
   await assert.rejects(loadGameFromTab(1), {code:'ARCHIVE_MISS'});
   assert.deepEqual(requests.filter(url => url === alice || url === bob), [alice,bob]);
   assert.ok(!requests.some(url => url.includes('/games/live/')));
+  assert.ok(!requests.some(url => url.endsWith('/pgn')));
 });
 
 test('Chess.com without a content script uses the saved username and URL', async t => {

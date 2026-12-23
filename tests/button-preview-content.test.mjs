@@ -38,20 +38,96 @@ function page(t,html,{site='chess',path,reply,prepare}={}) {
 }
 const result=(key='chesscom:12345678')=>({ok:true,key,estimated:true,accuracy:{w:91.24,b:72.06},players:{w:'Alice',b:'Bob'},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:3}}});
 
+test('returning to the game after saving a full review replaces the estimate',async t=>{
+  const p=page(t,modal);await p.flush();
+  p.resolve({...result(),me:'b'});await p.flush();
+  const button=p.buttons()[0];
+  assert.match(button.textContent,/You played with ~72.1% accuracy/);
+  let hidden=true;Object.defineProperty(p.w.document,'hidden',{get:()=>hidden});
+  p.changes[0]({library:{newValue:[]}},'local');await p.flush();
+  assert.equal(p.sent.filter(m=>m.type==='buttonPreview').length,1);
+  hidden=false;p.w.document.dispatchEvent(new p.w.Event('visibilitychange'));await p.flush();
+  p.resolve({...result(),me:'b',estimated:false,accuracy:{w:73,b:90}},1);await p.flush();
+  assert.match(button.textContent,/You played with 90.0% accuracy/);
+});
+
+test('denied preview waits for this game to arrive in cache instead of polling',async t=>{
+  const p=page(t,modal);await p.flush();
+  p.resolve({key:'chesscom:12345678',ok:false,retry:false});await p.flush();
+  assert.ok(![...p.timeouts.values()].some(timer=>timer.delay===2000));
+  p.changes[0]({'gamecache:chesscom:11111111':{newValue:{}}},'local');
+  assert.equal(p.sent.filter(m=>m.type==='buttonPreview').length,1);
+  p.changes[0]({'gamecache:chesscom:12345678':{newValue:{}}},'local');await p.flush();
+  p.resolve({...result(),me:'w'},1);await p.flush();
+  assert.match(p.buttons()[0].textContent,/You played with ~91.2% accuracy/);
+});
+
 test('a Chess.com archive miss explains the delay and leaves the button ready to retry', async t => {
   const p = page(t, modal);
   await p.flush();
   const [button] = p.buttons();
   button.click();
+  const wait = [...p.timeouts.values()].find(timer => timer.delay === 2500);
+  wait.fn();
+  assert.match(button.textContent, /Waiting for Chess.com/);
+  assert.equal(button.disabled, true);
   const error = 'Game missing from Chess.com’s public archives. If it just ended, retry in a few minutes or paste the PGN now.';
   p.pending.find(entry => entry.message.type === 'freeGameReview').resolve({ok:false, code:'ARCHIVE_MISS', error});
   await p.flush();
   assert.equal(button.disabled, false);
   assert.match(button.textContent, /Not in archive — retry/);
+  assert.match(button.textContent, /Share → PGN → Paste in Chess Review/);
   assert.equal(button.title, error);
+  p.refresh();
+  assert.match(button.textContent, /Share → PGN/);
   button.click();
   assert.equal(button.title, '');
   assert.equal(p.sent.filter(msg => msg.type === 'freeGameReview').length, 2);
+});
+
+test('a slow Lichess review names Lichess and offers paste on failure', async t => {
+  const p = page(t, '<cg-container></cg-container>' + follow, {site:'lichess'});
+  await p.flush();
+  const [button] = p.buttons();
+  button.click();
+  const wait = [...p.timeouts.values()].find(timer => timer.delay === 2500);
+  wait.fn();
+  assert.match(button.textContent,/Waiting for Lichess/);
+  p.pending.find(entry => entry.message.type === 'freeGameReview').resolve({ok:false,error:'Offline'});
+  await p.flush();
+  assert.match(button.textContent,/Paste a URL or PGN/);
+  assert.doesNotMatch(button.textContent,/Chess\.com|Share/);
+  assert.equal(button.disabled,false);
+  assert.ok(![...p.timeouts.values()].includes(wait));
+});
+
+test('a failed archive request offers paste without claiming absence and clears on game change', async t => {
+  const p = page(t, modal);
+  await p.flush();
+  const [button] = p.buttons();
+  button.click();
+  p.pending.find(entry => entry.message.type === 'freeGameReview').resolve({ok:false, code:'ARCHIVE_UNAVAILABLE', error:'Offline'});
+  await p.flush();
+  assert.match(button.textContent, /Share → PGN/);
+  assert.doesNotMatch(button.textContent, /Not in archive/);
+  p.w.history.pushState({}, '', '/game/live/87654321');
+  p.refresh();
+  assert.equal(button.title, '');
+  assert.doesNotMatch(button.textContent, /Share → PGN/);
+});
+
+test('an archive hint clears when a later preview finds the game', async t => {
+  const p = page(t, modal);
+  await p.flush();
+  const [button] = p.buttons();
+  button.click();
+  p.pending.find(entry => entry.message.type === 'freeGameReview').resolve({ok:false, code:'ARCHIVE_MISS', error:'Missing'});
+  await p.flush();
+  p.resolve(result());
+  await p.flush();
+  assert.equal(button.title, '');
+  assert.match(button.textContent, /Analyze with Chess Review/);
+  assert.doesNotMatch(button.textContent, /Share → PGN/);
 });
 
 test('site buttons follow the chosen language without replacing the game or accuracy markup', async t => {
@@ -176,7 +252,8 @@ test('pagehide cancels computation and removes its polling interval',async t=>{
 });
 test('failed preview leaves review clickable and retries a delayed archive with a bounded backoff',async t=>{
   const p=page(t,profile);await p.flush();p.resolve({ok:false,key:'chesscom:12345678'});await p.flush();
-  assert.equal(p.buttons()[0].disabled,false);assert.match(p.buttons()[0].textContent,/unavailable/);
+  assert.equal(p.buttons()[0].disabled,false);assert.match(p.buttons()[0].textContent,/Open your full game review/);
+  assert.doesNotMatch(p.buttons()[0].textContent,/unavailable/);
   for(const delay of [2000,5000,10000]) {
     const timer=[...p.timeouts.values()].find(x=>x.delay===delay);assert.ok(timer);timer.fn();await p.flush();
     p.pending.filter(x=>x.message.type==='buttonPreview').at(-1).resolve({ok:false,key:'chesscom:12345678'});await p.flush();
