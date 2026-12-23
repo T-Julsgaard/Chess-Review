@@ -364,8 +364,13 @@ function resetFreeReviewButton(btn, label) {
   globalThis.ChessReviewButtonPreview?.refresh();
 }
 
-function reviewPreviewContext() {
+const reviewTargets = new WeakMap();
+function reviewPreviewContext(btn) {
   const parsed = parseGameId(location.pathname);
+  // During a rematch the native review link and the tab can switch games in
+  // either order. Never use a link to select a game or carry over a score.
+  const linked = parseGameId(reviewTargets.get(btn)?.pathname);
+  if (linked && parsed && linked.id !== parsed.id) return {key:null,transition:true};
   return {key:parsed ? 'chesscom:' + parsed.id : null,flip:detectFlip()};
 }
 
@@ -392,25 +397,36 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
   label.className = "chess-analyzer-free-review-label";
   setReviewLabel(label, FREE_REVIEW_LABEL);
   btn.append(mark, label);
-  globalThis.ChessReviewButtonPreview?.register(btn,label,reviewPreviewContext,browserAPI);
+  const context = () => reviewPreviewContext(btn);
+  let opening = null;
+  globalThis.ChessReviewButtonPreview?.register(btn,label,context,browserAPI,() => {
+    opening = null;
+    btn.disabled = false;
+    delete btn.dataset.archiveMiss;
+    globalThis.ChessReviewButtonPreview.setTitle(btn, "");
+    setReviewLabel(label, FREE_REVIEW_LABEL);
+  });
 
   btn.addEventListener("click", event => {
     event.stopPropagation();
     if (btn.disabled) return;
-    const key = reviewPreviewContext().key;
+    const {key,transition} = context();
+    if (transition) { globalThis.ChessReviewButtonPreview?.refresh(); return; }
+    const operation = opening = {};
     delete btn.dataset.archiveMiss;
     btn.disabled = true;
     // Stay busy until the bounded background operation settles.
     globalThis.ChessReviewButtonPreview?.setTitle?.(btn, "");
     setReviewLabel(label, "Opening review…");
     const waiting = setTimeout(() => {
-      if (btn.disabled && key === reviewPreviewContext().key) setReviewLabel(label, "Waiting for Chess.com…");
+      if (opening === operation && btn.disabled && key === context().key) setReviewLabel(label, "Waiting for Chess.com…");
     }, 2500);
     try {
       // After an extension reload the old content script loses its context — sendMessage throws
       // (Chrome) or rejects (Firefox), depending on when the context is invalidated.
       browserAPI.runtime.sendMessage({ type: "freeGameReview", gameKey: location.origin + location.pathname + location.search }).then((result) => {
-        if (result?.ok || key !== reviewPreviewContext().key) resetFreeReviewButton(btn, label);
+        if (opening !== operation) return;
+        if (result?.ok || key !== context().key) resetFreeReviewButton(btn, label);
         else {
           btn.disabled = false;
           const missing = result?.code === "ARCHIVE_MISS";
@@ -421,14 +437,18 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
           }
         }
       }).catch(() => {
+        if (opening !== operation) return;
         btn.disabled = false;
         setReviewLabel(label, "Reload the page ↻");
       }).finally(() => {
         clearTimeout(waiting);
+        if (opening !== operation) return;
+        opening = null;
         globalThis.ChessReviewButtonPreview?.refresh();
       });
     } catch (e) {
       clearTimeout(waiting);
+      opening = null;
       btn.disabled = false;
       setReviewLabel(label, "Reload the page ↻");
       // An existing content script is detached when the extension is reloaded. It cannot
@@ -469,9 +489,14 @@ function fitModalReviewButton(btn, buttonsContainer) {
 
 function injectModalReviewButton(buttonsContainer) {
   let btn = buttonsContainer.querySelector(".chess-analyzer-free-review");
+  if (btn && globalThis.ChessReviewButtonPreview?.reconnect?.(btn) === false) {
+    btn.remove();
+    btn = null;
+  }
   // Match sidebar spacing below the native Game Review action.
   const fresh = !btn;
   btn ||= buildReviewButton("modal", 16, 16);
+  reviewTargets.set(btn, firstEl(buttonsContainer, CC.modalPrimaryCta));
   const secondaryRow = firstEl(buttonsContainer, CC.modalSecondaryRow);
   // Use the secondary row's actual parent: some modal versions nest the actions.
   // Recheck placement after Vue updates without rebuilding a busy control.
@@ -501,6 +526,8 @@ function injectSidebarReviewButton(section) {
     sidebarReviews.set(reviewBtns, entry);
   }
   const { host, btn } = entry;
+  reviewTargets.set(btn, cta);
+  globalThis.ChessReviewButtonPreview?.reconnect?.(btn);
   // Reuse the same control if Vue replaces the CTA or drops our sibling. In
   // particular, do not reset an in-flight review when the coach/tally animates.
   // Chess.com's completed-game emphasis contains review + new-game as separate
@@ -511,7 +538,7 @@ function injectSidebarReviewButton(section) {
     && !reviewBtns.closest('.coach-nudge-game-review-component');
   const anchor = betweenActions ? reviewBtns : reviewBtns.closest(CC.sidebarPanels.join(",")) || reviewBtns;
   if (anchor.nextElementSibling !== host) anchor.after(host);
-  if (btn.parentElement !== host) host.append(btn);
+  if (btn.parentElement !== host || host.childElementCount !== 1) host.replaceChildren(btn);
   if (cta.offsetWidth > 0) {
     const width = `${cta.offsetWidth}px`;
     if (btn.style.getPropertyValue("--chess-review-sidebar-width") !== width) {
@@ -571,6 +598,14 @@ function injectSidebarReviewButton(section) {
         sidebarReviews.delete(row);
       }
     }
+    // Vue can copy our whole slot along with a native row. A copy retains
+    // the previous score but has neither an entry nor a live click listener.
+    if (sidebarRoots.length) {
+      const hosts = new Set([...sidebarReviews.values()].map(entry => entry.host));
+      for (const slot of document.querySelectorAll('.chess-analyzer-review-slot')) {
+        if (!hosts.has(slot)) slot.remove();
+      }
+    }
     globalThis.ChessReviewButtonPreview?.refresh();
   };
   const relevantSelector = [...CC.modalContainer, ...CC.modalContext, ...CC.sidebarSections, ...CC.sidebarSecondaryRow].join(",");
@@ -582,11 +617,22 @@ function injectSidebarReviewButton(section) {
     if (document.hidden || typeof requestAnimationFrame !== "function") setTimeout(run, 32);
     else requestAnimationFrame(run);
   };
+  let observedPath = location.pathname;
   const observer = new MutationObserver(records => {
+    // History changes do not fire popstate, and some browsers lack navigation.
+    if (observedPath !== location.pathname) {
+      observedPath = location.pathname;
+      schedule(); return;
+    }
     if (modalRoot && !modalRoot.isConnected || sidebarRoots.some(root => !root.isConnected)) { schedule(); return; }
     for (const record of records) {
       if (record.target.matches?.(".chess-analyzer-review-slot") && record.removedNodes.length) { schedule(); return; }
-      if (record.target.closest?.(".chess-analyzer-free-review, .chess-analyzer-review-slot")) continue;
+      if (record.target.closest?.(".chess-analyzer-free-review, .chess-analyzer-review-slot")) {
+        if ([...record.removedNodes].some(node => node.matches?.(".chess-review-button-copy, .chess-review-button-summary, .chess-analyzer-free-review-label"))) {
+          schedule(); return;
+        }
+        continue;
+      }
       if (modalRoot?.contains(record.target) || sidebarRoots.some(root => root.contains(record.target)
           || record.type === "attributes" && record.target.contains(root))
         || [...record.removedNodes].some(node => node.nodeType === 1 && node.matches(".chess-analyzer-review-slot"))
@@ -594,7 +640,7 @@ function injectSidebarReviewButton(section) {
           && (node.matches(relevantSelector) || node.querySelector(relevantSelector)))) { schedule(); return; }
     }
   });
-  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden"] });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "hidden", "href"] });
   // Resize events stream while a window edge is dragged; one batched pass per frame reaches the
   // same final layout without measuring the page on every event.
   window.addEventListener("resize", schedule);

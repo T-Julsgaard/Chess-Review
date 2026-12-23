@@ -148,6 +148,14 @@ test('live PGNs and game-identity mismatches never start a preview worker',async
     const s=service({loadGame:async()=>loaded});assert.equal((await s.get(1,key)).ok,false);assert.equal(s.runs.length,0);
   }
 });
+test('only a new archive miss extends retries and access errors stop them',async()=>{
+  const fail=error=>service({loadGame:async()=>{throw error;}}).get(1,key);
+  assert.deepEqual(await fail({code:'ARCHIVE_MISS',publicationPending:true}),{ok:false,key,publicationPending:true});
+  assert.deepEqual(await fail({code:'ARCHIVE_MISS'}),{ok:false,key});
+  for(const status of [401,403,429]){
+    assert.deepEqual(await fail({cause:{status},publicationPending:true}),{ok:false,key,retry:false});
+  }
+});
 test('navigation cancels pending lookup and never starts its stale worker',async () => {
   const gate=deferred(),signals=[];
   const s=service({loadGame:async(id,{signal})=>{signals.push(signal);return gate.promise;}});

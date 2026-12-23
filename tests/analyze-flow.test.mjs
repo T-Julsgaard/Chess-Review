@@ -203,6 +203,14 @@ test('a stale preview key cannot download the newly opened game',async t=>{
   assert.deepEqual(requests,[]);
 });
 
+test('a first postgame preview distinguishes delayed publication from an older missing game',async t=>{
+  const {requests,alice,bob}=delayedArchive(t,'60');
+  chrome.tabs.sendMessage.mock.mockImplementation(async()=>({usernames:['Alice','Bob'],justFinished:true}));
+  await assert.rejects(loadGameFromTab(1,{previewKey:'chesscom:190296519794'}),
+    {code:'ARCHIVE_MISS',publicationPending:true});
+  assert.deepEqual(requests,[alice,bob]);
+});
+
 test('previews use their own retry schedule without an extra archive recheck', async t => {
   const {requests, alice, bob} = delayedArchive(t, '180');
   await assert.rejects(loadGameFromTab(1), {code:'ARCHIVE_MISS'});

@@ -241,6 +241,37 @@ try {
     assert.ok(await evaluate(clickTab,"(()=>{const b=document.querySelector('.chess-analyzer-free-review'),s=b.querySelector('.chess-review-button-summary'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return sr.bottom<=r.bottom&&b.scrollWidth<=b.clientWidth+1;})()"));
     const saved=await call('Page.captureScreenshot',{format:'png'},clickTab.sessionId);await fs.writeFile(path.join(out,`saved-accuracy-${width}.png`),Buffer.from(saved.data,'base64'));
   }
+  // Keep the tab, DOM and browser history alive across games. Use deliberately
+  // different saved accuracies to distinguish a real refresh from the old text.
+  await call('Page.bringToFront',{},clickTab.sessionId);
+  const nextGames=[['23456789',42.3],['34567890',76.4]];
+  const nextData=await evaluate(audit,"api.storage.local.get('library')");
+  for(const [gameId,score] of nextGames) {
+    const url='https://www.chess.com/game/live/'+gameId;
+    nextData['gamecache:chesscom:'+gameId]={data:{...seed['gamecache:chesscom:12345678'].data,url}};
+    nextData.library.push({url,pgn,buttonSummary:{version:1,accuracy:{w:score,b:70}}});
+  }
+  await evaluate(audit,`api.storage.local.set(${JSON.stringify(nextData)})`);
+  const line="document.querySelector('.chess-review-button-summary')";
+  const action="document.querySelector('.game-review-buttons-component a')";
+  await wait(clickTab,line+".textContent.includes('98.1%')",'First game score');
+  await evaluate(clickTab,"history.pushState({},'', '/game/23456789')");
+  await sleep(250);
+  assert.doesNotMatch(await evaluate(clickTab,line+'.innerText'),/98\.1%/,'Navigation alone clears the old score');
+  await evaluate(clickTab,action+".href='/analysis/game/live/23456789?tab=review'");
+  await wait(clickTab,line+".innerText.includes('42.3%')",'URL changed before review link');
+  await evaluate(clickTab,action+".href='/analysis/game/live/34567890?tab=review'");
+  await sleep(250);
+  assert.doesNotMatch(await evaluate(clickTab,line+'.innerText'),/42\.3%/,'Review link alone clears the old score');
+  await evaluate(clickTab,"history.replaceState({},'', '/game/live/34567890')");
+  await wait(clickTab,line+".innerText.includes('76.4%')",'Review link changed before URL');
+  await evaluate(clickTab,line+'.remove()');
+  await wait(clickTab,line+"?.innerText.includes('76.4%')",'Repaired accuracy line');
+  await evaluate(clickTab,"(()=>{const row=document.querySelector('.sidebar-content');row.replaceWith(row.cloneNode(true))})()");
+  await sleep(250);
+  assert.equal(await evaluate(clickTab,"document.querySelectorAll('.chess-review-button-summary').length"),1);
+  await wait(clickTab,line+"?.innerText.includes('76.4%')",'Cloned sidebar accuracy');
+  results.push({browser:'chrome',fixture:'consecutive-games',scores:[98.1,42.3,76.4]});
   await call('Target.closeTarget',{targetId:clickTab.targetId});
   await sleep(300);
   const contexts=await evaluate(audit,"api.runtime.getContexts({contextTypes:['OFFSCREEN_DOCUMENT']})");assert.equal(contexts.length,0,'Idle preview document closes');

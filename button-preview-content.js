@@ -2,7 +2,11 @@
 // Page scripts never receive a runtime bridge, PGN, or engine observations.
 (() => {
   const entries = new Set();
+  const registered = new WeakMap();
   const failures = new Map();
+  const retryDelays = [2000,5000,10000];
+  // Only extend the window for a just-finished game missing from the archives.
+  const publicationDelays = [...retryDelays,20000,40000];
   let fontPromise = null;
   let current = null, generation = 0, timer = null, retryTimer = null, api = null, storageListener = false, motion = true;
   let labels = {}, languageRequest = 0;
@@ -64,6 +68,10 @@
   }
   function render(entry, context) {
     const {button,summary} = entry;
+    if (entry.key !== context?.key) {
+      if (entry.key !== undefined) entry.onGameChange?.();
+      entry.key = context?.key;
+    }
     summary.hidden = button.disabled;
     button.setAttribute('aria-busy',button.disabled ? 'true' : 'false');
     if (!button.disabled) button.classList.remove('is-opening');
@@ -78,13 +86,18 @@
       setTitle(button, '');
       setLabel(entry.label, 'Analyze with Chess Review');
     }
-    if (!context?.key) {button.dataset.preview = 'idle'; setSummary(entry,text('Open your full game review')); return;}
+    if (!context?.key) {
+      button.dataset.preview = 'idle';
+      setSummary(entry,text(context?.transition ? 'Waiting for Chess.com…' : 'Open your full game review'));
+      return;
+    }
     const result = current?.key === context.key ? current.result : null;
     if (!result?.ok) {
       button.dataset.preview = current?.done ? 'unavailable' : 'pending';
       // Failure to estimate accuracy says nothing about a user-initiated review.
       // It can use additional sources and the archive can still be publishing.
-      setSummary(entry,text(current?.done ? 'Open your full game review' : 'Estimating your game’s accuracy…'));
+      if (result?.publicationPending && retryTimer !== null) setSummary(entry,text('Waiting for Chess.com…'));
+      else setSummary(entry,text(current?.done ? 'Open your full game review' : 'Estimating your game’s accuracy…'));
       return;
     }
     button.dataset.preview = 'ready';
@@ -105,16 +118,21 @@
     }
     summary.title = text(result.estimated ? 'Estimated locally at depth 8. The full review may give a different score.' : 'From your saved full review.');
   }
-  function refresh(force = false) {
+  function activeContext() {
     for (const entry of entries) if (!entry.button.isConnected) entries.delete(entry);
-    const first = entries.values().next().value;
-    const context = first?.getContext();
+    for (const entry of entries) {
+      const context = entry.getContext();
+      if (context?.key) return context;
+    }
+  }
+  function refresh(force = false) {
+    const context = activeContext();
     // A full review is commonly saved while this game tab is hidden. Invalidate
     // the old result now so the newly visible tab reads the saved accuracy.
     if (force || current && current.key !== context?.key) cancel();
-    if (!first || !context?.key || document.hidden) {
+    if (!context?.key || document.hidden) {
       if (current && !current.done) cancel();
-      if (first) for (const entry of entries) render(entry,entry.getContext());
+      for (const entry of entries) render(entry,entry.getContext());
       return;
     }
     if (!current) {
@@ -123,25 +141,41 @@
         Promise.resolve(api.runtime.sendMessage({type:'buttonPreview',key:context.key})).catch(() => null).then(result => {
           if (generation !== token || current !== state) return;
           // Re-read the authoritative path before accepting a late response.
-          if (first.getContext()?.key !== state.key) {cancel(); refresh(); return;}
+          if (activeContext()?.key !== state.key) {cancel(); refresh(); return;}
           state.done = true; state.result = result?.key === state.key ? result : null;
-          for (const entry of entries) render(entry,entry.getContext());
           if (state.result?.ok) failures.delete(state.key);
           else if (state.result?.retry !== false) {
             const attempt = failures.get(state.key) || 0;
+            const delays = state.result?.publicationPending ? publicationDelays : retryDelays;
             failures.set(state.key,attempt + 1);
             while (failures.size > 8) failures.delete(failures.keys().next().value);
-            if (attempt < 3) retryTimer = setTimeout(() => {
+            if (attempt < delays.length) retryTimer = setTimeout(() => {
               if (generation !== token || current !== state) return;
               current = null; retryTimer = null; refresh();
-            },[2000,5000,10000][attempt]);
+            },delays[attempt]);
           }
+          for (const entry of entries) render(entry,entry.getContext());
         });
       } catch {state.done = true;}
     }
     for (const entry of entries) render(entry,entry.getContext());
   }
-  function register(button,label,getContext,browserApi) {
+  // A page may detach an action row for an entire game and reinsert it later.
+  // Only reconnect our own nodes. A DOM clone has no click handlers.
+  function reconnect(button) {
+    const entry = registered.get(button);
+    if (!entry) return false;
+    const {copy,label,summary} = entry;
+    if (copy.parentNode !== button) button.append(copy);
+    if (label.parentNode !== copy || summary.parentNode !== copy) copy.replaceChildren(label,summary);
+    if (!entries.has(entry)) {
+      entries.add(entry);
+      button.dataset.motion = motion ? 'on' : 'off';
+      setLabel(label,labelSources.get(label));
+    }
+    return true;
+  }
+  function register(button,label,getContext,browserApi,onGameChange) {
     api ||= browserApi;
     loadButtonFont();
     const copy = document.createElement('span'); copy.className = 'chess-review-button-copy';
@@ -150,7 +184,9 @@
     setLabel(label, label.textContent);
     label.replaceWith(copy); copy.append(label,summary);
     button.dataset.motion = motion ? 'on' : 'off';
-    entries.add({button,label,summary,getContext});
+    const entry = {button,label,summary,copy,getContext,onGameChange};
+    registered.set(button,entry);
+    entries.add(entry);
     button.addEventListener('click',() => {summary.hidden = true; button.classList.add('is-opening'); button.setAttribute('aria-busy','true');});
     startPolling();
     if (!storageListener && api.storage?.onChanged) {
@@ -176,6 +212,7 @@
   addEventListener('pagehide',() => {cancel(); clearInterval(timer); timer = null;});
   addEventListener('pageshow',() => {if (entries.size) startPolling(); refresh();});
   addEventListener('popstate',() => refresh());
+  window.navigation?.addEventListener('currententrychange',() => refresh());
   document.addEventListener('visibilitychange',() => refresh());
-  globalThis.ChessReviewButtonPreview = {register,refresh,setLabel,setTitle};
+  globalThis.ChessReviewButtonPreview = {register,reconnect,refresh,setLabel,setTitle};
 })();

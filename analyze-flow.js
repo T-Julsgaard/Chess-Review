@@ -202,6 +202,7 @@ async function lookupChessGame(candidates, gameId, variantsPage, signal, retryCu
   if (variantsPage) throw variantsPageError(variantsPage);
   const error = new Error("Game missing from Chess.com’s public archives. If it just ended, retry in a few minutes or paste the PGN now.");
   error.code = "ARCHIVE_MISS";
+  if (justFinished) error.publicationPending = true;
   throw error;
 }
 

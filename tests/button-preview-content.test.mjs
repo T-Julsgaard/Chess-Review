@@ -237,9 +237,76 @@ test('unknown perspective shows both colours instead of claiming account ownersh
   assert.match(p.buttons()[0].textContent,/White ~91.2% · Black ~72.1%/);
   assert.doesNotMatch(p.buttons()[0].textContent,/Your/);
 });
+test('a reused modal must not keep an old score when the native review link changes first',async t=>{
+  const p=page(t,modal);await p.flush();p.resolve({...result(),me:'w'});await p.flush();
+  const button=p.buttons()[0];
+  assert.match(button.textContent,/91.2%/);
+  p.w.document.querySelector('a').href='/analysis/game/live/87654321?tab=review';await p.flush();
+  assert.doesNotMatch(button.textContent,/91.2%/);
+  assert.match(button.textContent,/Waiting for Chess.com/);
+  button.click();await p.flush();
+  assert.ok(!p.sent.some(m=>m.type==='freeGameReview'));
+  p.w.history.replaceState({},'','/game/87654321');
+  p.w.dispatchEvent(new p.w.Event('popstate'));await p.flush();
+  p.resolve({...result('chesscom:87654321'),me:'w',accuracy:{w:41.3,b:53}},1);await p.flush();
+  assert.match(button.textContent,/41.3%/);
+});
+test('a detached and reinserted modal recovers its second line for a new game',async t=>{
+  const p=page(t,modal);await p.flush();p.resolve({...result(),me:'w'});await p.flush();
+  const root=p.w.document.querySelector('.game-over-modal-shell-buttons');
+  root.remove();await p.flush();
+  p.w.history.pushState({},'','/game/87654321');
+  root.querySelector('a').href='/analysis/game/live/87654321?tab=review';
+  p.w.document.body.append(root);await p.flush();
+  assert.equal(p.buttons().length,1);assert.doesNotMatch(p.buttons()[0].textContent,/91.2%/);
+  assert.equal(p.sent.at(-1).key,'chesscom:87654321');
+  p.resolve({...result('chesscom:87654321'),me:'w',accuracy:{w:41.3,b:53}},1);await p.flush();
+  assert.match(p.buttons()[0].textContent,/41.3%/);
+});
+test('a copied control or a removed summary is repaired and stays clickable',async t=>{
+  const p=page(t,modal+profile);await p.flush();p.resolve({...result(),me:'w'});await p.flush();
+  const root=p.w.document.querySelector('.game-over-modal-shell-buttons');
+  root.replaceWith(root.cloneNode(true));await p.flush();
+  for(const button of p.buttons())button.querySelector('.chess-review-button-summary').remove();
+  await p.flush();
+  assert.equal(p.buttons().length,2);
+  for(const button of p.buttons()){
+    assert.match(button.textContent,/91.2%/);
+    button.click();assert.equal(button.disabled,true);
+  }
+  assert.equal(p.sent.filter(m=>m.type==='freeGameReview').length,2);
+});
+test('a cloned sidebar cannot leave a second untracked score behind',async t=>{
+  const p=page(t,profile);await p.flush();p.resolve({...result(),me:'w'});await p.flush();
+  const root=p.w.document.querySelector('.sidebar-content');
+  const copy=root.cloneNode(true);
+  copy.querySelector('a').href='/analysis/game/live/87654321?tab=review';
+  p.w.history.pushState({},'','/game/87654321');
+  root.replaceWith(copy);await p.flush();
+  assert.equal(p.buttons().length,1);assert.doesNotMatch(copy.textContent,/91.2%/);
+  p.resolve({...result('chesscom:87654321'),me:'w',accuracy:{w:41.3,b:53}},1);await p.flush();
+  assert.match(copy.textContent,/41.3%/);
+});
+test('URL navigation immediately clears completed scores and busy state despite an old click',async t=>{
+  const p=page(t,modal,{prepare:w=>Object.defineProperty(w,'navigation',{value:new w.EventTarget()})});
+  await p.flush();p.resolve({...result(),me:'w'});await p.flush();
+  const button=p.buttons()[0];button.click();
+  p.w.history.pushState({},'','/game/87654321');
+  p.w.navigation.dispatchEvent(new p.w.Event('currententrychange'));await p.flush();
+  assert.doesNotMatch(button.textContent,/91.2%|Opening review/);
+  assert.equal(button.querySelector('.chess-review-button-summary').hidden,false);
+  assert.equal(p.sent.filter(m=>m.type==='buttonPreview').length,1,'wait for the new native action');
+  p.w.document.querySelector('a').href='/analysis/game/live/87654321?tab=review';await p.flush();
+  p.resolve({...result('chesscom:87654321'),me:'w',accuracy:{w:41.3,b:53}},1);await p.flush();
+  assert.match(button.textContent,/41.3%/);
+  button.click();p.pending.find(x=>x.message.type==='freeGameReview').resolve({ok:false,code:'ARCHIVE_MISS'});await p.flush();
+  assert.equal(button.disabled,true);assert.match(button.textContent,/Opening review/);
+});
 test('SPA navigation discards late scores and cancels the old job',async t=>{
   const p=page(t,'<wc-chess-board></wc-chess-board>'+profile);await p.flush();
-  p.w.history.pushState({},'','/game/live/99999999');p.resolve(result());await p.flush();
+  p.w.history.pushState({},'','/game/live/99999999');
+  p.w.document.querySelector('a').href='/analysis/game/live/99999999?tab=review';
+  p.resolve(result());await p.flush();
   assert.equal(p.sent.some(m=>m.type==='cancelButtonPreview' && m.key==='chesscom:12345678'),true);
   assert.equal(p.sent.filter(m=>m.type==='buttonPreview').at(-1).key,'chesscom:99999999');
   assert.doesNotMatch(p.buttons()[0].textContent,/91.2/);
@@ -260,6 +327,19 @@ test('failed preview leaves review clickable and retries a delayed archive with 
   }
   assert.equal(p.sent.filter(m=>m.type==='buttonPreview').length,4);
   p.buttons()[0].click();assert.equal(p.sent.at(-1).type,'freeGameReview');
+});
+test('a first game published after the early retries gets its estimate without a click',async t=>{
+  const p=page(t,modal);await p.flush();
+  for(const [index,delay] of [2000,5000,10000,20000,40000].entries()){
+    p.resolve({ok:false,key:'chesscom:12345678',publicationPending:true},index);await p.flush();
+    const timer=[...p.timeouts.values()].find(x=>x.delay===delay);
+    assert.ok(timer,'missing retry after '+delay+' ms');
+    assert.equal(p.buttons()[0].disabled,false);
+    assert.match(p.buttons()[0].textContent,/Waiting for Chess.com/);
+    timer.fn();await p.flush();
+  }
+  p.resolve({...result(),me:'w'},5);await p.flush();
+  assert.match(p.buttons()[0].textContent,/You played with ~91.2% accuracy/);
 });
 test('saved accuracy replaces estimates and legacy move counts are never displayed on any placement',async t=>{
   const p=page(t,'<wc-chess-board></wc-chess-board>'+modal+profile);await p.flush();p.resolve(result());await p.flush();
@@ -331,7 +411,7 @@ for(const site of ['chess','lichess']) test(`${site}: an ongoing board without p
 });
 
 test('refreshes are driven by site re-checks and navigation; the poll is only a slow safety net',async t=>{
-  const p=page(t,'<wc-chess-board></wc-chess-board>'+profile);await p.flush();
+  const p=page(t,'<wc-chess-board></wc-chess-board>'+profile.replace('/game/live/12345678',''));await p.flush();
   assert.deepEqual([...p.intervals.values()].map(x=>x.delay),[10000],'one slow fallback poll, no per-second timer');
   p.resolve(result());await p.flush();assert.match(p.buttons()[0].textContent,/91.2/);
   // A site adapter re-check after an SPA navigation refreshes the preview without any poll tick.
