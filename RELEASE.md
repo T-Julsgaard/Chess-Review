@@ -1,4 +1,16 @@
-# Release 0.7.0
+# Release 0.7.1
+
+Packaged builds now try the exact game ID for a finished Chess.com live game
+before searching archives. The preview and full review can share the download.
+The request omits credentials and the referrer. The extension checks completion,
+game identity and legal moves before use. Browser permissions are unchanged.
+
+**Distribution risk** — The website route /callback/live/game/{id} is undocumented.
+[Chess.com’s extension rules](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it)
+prohibit this access. Obtain an exception before publication and update the hosted
+privacy policy and store disclosures to reflect the new request.
+
+## Changes in 0.7.0
 
 Engine explanations now follow the moves you explore in a variation. Hover
 over a suggested move to preview it, or use Show threat to see the reply.
@@ -129,9 +141,9 @@ Compatibility** and remove any Android compatibility override on the currently
 listed version. A local manifest change does not edit an already published listing.
 
 Run `npm ci`, `npm test`, `npm run verify:engines`, and `npm run build`.
-Each build creates a new `web-ext-artifacts/release-0.7.0-<unique>/` directory.
-It preserves `chess-review-0.7.0-chrome.zip`, `chess-review-0.7.0-edge.zip`,
-`chess-review-0.7.0-firefox.zip` and `chess-review-0.7.0-source.zip` alongside
+Each build creates a new `web-ext-artifacts/release-0.7.1-<unique>/` directory.
+It preserves `chess-review-0.7.1-chrome.zip`, `chess-review-0.7.1-edge.zip`,
+`chess-review-0.7.1-firefox.zip` and `chess-review-0.7.1-source.zip` alongside
 staged copies. Existing packages are never overwritten.
 `release-record.json` records SHA-256 checksums, source-file
 hashes, the Git HEAD and working-tree status, Node version, and build time.
@@ -160,7 +172,7 @@ the source dataset hash and hashes of every generated part. This allows the actu
 Firefox ZIP to pass the validator's 5 MiB per-file parsing limit without excluding
 the puzzle library from validation.
 
-For Microsoft Edge Add-ons, upload **`chess-review-0.7.0-edge.zip`** in
+For Microsoft Edge Add-ons, upload **`chess-review-0.7.1-edge.zip`** in
 [Partner Center](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension).
 Edge and Chrome share the staged Chromium directory and identical ZIP contents.
 The build checks both ZIP hashes before recording the release.
@@ -169,7 +181,7 @@ Use [the translated descriptions](marketing/EDGE_DESCRIPTIONS.md) and
 
 Run `node scripts/button-preview-browser.mjs --packaged` after building to test
 the Chrome and Firefox button previews with the staged files. Add
-`--archive-only` to check delayed publication and recovery in Chrome alone.
+`--archive-only` to check the direct preview, click, cache reuse and archive fallback in Chrome alone.
 
 Run `node scripts/browser-smoke.mjs --review-only edge` for Edge alone or
 `node scripts/browser-smoke.mjs --review-only chrome firefox edge` for all three.
@@ -202,14 +214,14 @@ reviews with both engines.
 Validate the actual Firefox ZIP with:
 
 ```sh
-npx web-ext lint --source-dir=web-ext-artifacts/release-0.7.0-<unique>/chess-review-0.7.0-firefox.zip
+npx web-ext lint --source-dir=web-ext-artifacts/release-0.7.1-<unique>/chess-review-0.7.1-firefox.zip
 ```
 
 Chrome and Edge use an MV3 module service worker. Firefox uses an MV3 module event page.
 Each store package includes only the appropriate background declaration. The
 development manifest includes both for direct loading across browsers.
 
-Before updating an existing listing, confirm 0.7.0 is greater than the latest
+Before updating an existing listing, confirm 0.7.1 is greater than the latest
 uploaded version in that store dashboard. Keep the Firefox extension ID from
 `manifest.json`. Chrome and Edge use the `offscreen` permission for the local
 engine preview. See Reviewer notes for the permission justification.
@@ -228,14 +240,14 @@ Exact offline reproduction of the current numerical calibration is documented in
 tools/calibration/PUBLIC_METHOD.md. This establishes reproducibility from bundled
 evidence, not platform permission, independently validated move labels or rights
 to third-party assets. ATTRIBUTIONS.md records current asset provenance and limitations. Platform integration and applicable terms still need review;
-a generated ZIP is not legal clearance. The [Chrome listing](https://chromewebstore.google.com/detail/chess-review/pdbffcjdmcadihmnmenkadndbdbigfam) showed 0.6.4 on December 23, 2026.
-Version 0.7.0 is a local release candidate.
+a generated ZIP is not legal clearance. Version 0.7.1 is a local release candidate.
 
 ## Reviewer notes
 
-Chess Review analyzes public chess games locally. For a review requested by the
-user, public player usernames or game identifiers go directly to api.chess.com or
-lichess.org. There is no developer backend, telemetry, remote executable code,
+Chess Review analyzes finished games locally. For post-game previews and reviews,
+the browser may send the game ID directly to www.chess.com without cookies.
+Public API requests send player names or game IDs to api.chess.com or lichess.org.
+There is no developer backend, telemetry, remote executable code,
 or account/login service. Firefox's browsingActivity and websiteContent declarations
 cover those requests; desktop minimum 140 and Android minimum 142 support the
 built-in data consent. Android compatibility still needs device testing before
