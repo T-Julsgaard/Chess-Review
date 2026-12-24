@@ -44,7 +44,9 @@ services, as described below. Their own privacy notices explain that processing.
 - On Chess.com and Lichess, the extension reads game identifiers, player information
   and board orientation from the page to detect games and display review controls.
   On Lichess it also reads the available replay PGN and moves as a fallback if the
-  export fails. On Chess.com it does not read the page's move list or Share dialog.
+  export fails. For finished Chess.com bot games, it reads the main moves and
+  result from the page to build a PGN locally for reviews and accuracy previews.
+  This requires no game lookup request. It does not read the Chess.com Share dialog.
 - Lookup requests disclose the requested username/game identifier to the relevant
   platform, which also receives normal network information such as your IP address.
 - Searching by username from an empty review requests the selected month's public games

@@ -1,5 +1,6 @@
 // content.js — runs on chess.com pages. Reports game IDs, player information
-// and board orientation. Adds review controls to the post-game UI.
+// and board orientation, plus the finished score sheet on computer pages only.
+// Adds review controls to the post-game UI.
 
 // Load banner: confirms the content script is actually running on this page.
 console.log("[Chess Analyzer] content script active on", location.href);
@@ -11,7 +12,7 @@ const browserAPI = typeof browser !== "undefined" ? browser : chrome;
 // KEEP GAME_ID_RE IN SYNC with the canonical copy in chesscom.js (this file runs as a plain content
 // script and can't import the module). The type segment is optional and may be any word, so a bare
 // /game/<id>, /game/live|daily/<id>, the review URL (/analysis/game/live/<id>/review), and a future
-// new type word all resolve. Matching keys on the numeric id everywhere downstream.
+// new type word all resolve.
 const GAME_ID_RE = /\/game\/(?:([a-z][a-z-]*)\/)?(\d{4,})(?=[/?#]|$)/i;
 function parseGameId(path) {
   const m = String(path).match(GAME_ID_RE);
@@ -370,8 +371,11 @@ function reviewPreviewContext(btn) {
   // During a rematch the native review link and the tab can switch games in
   // either order. Never use a link to select a game or carry over a score.
   const linked = parseGameId(reviewTargets.get(btn)?.pathname);
-  if (linked && parsed && linked.id !== parsed.id) return {key:null,transition:true};
-  return {key:parsed ? 'chesscom:' + parsed.id : null,flip:detectFlip()};
+  if (linked && parsed && (linked.id !== parsed.id || (linked.type === 'computer') !== (parsed.type === 'computer'))) {
+    return {key:null,transition:true};
+  }
+  const prefix = parsed?.type === 'computer' ? 'chesscom:computer:' : 'chesscom:';
+  return {key:parsed ? prefix + parsed.id : null,flip:detectFlip()};
 }
 
 // Appearance and placement-specific sizing come from the extension's content-button.css.
@@ -433,7 +437,9 @@ function buildReviewButton(placement, mt = 16, mb = 3) {
           btn.disabled = false;
           const missing = result?.code === "ARCHIVE_MISS";
           setReviewLabel(label, missing ? "Not in archive — retry" : "Couldn't open review — retry");
-          if (missing || result?.code === "ARCHIVE_UNAVAILABLE" || result?.code === "NO_USERNAME") {
+          if (result?.code === "COMPUTER_GAME") {
+            globalThis.ChessReviewButtonPreview?.setTitle?.(btn, result.error);
+          } else if (missing || result?.code === "ARCHIVE_UNAVAILABLE" || result?.code === "NO_USERNAME") {
             if (key) btn.dataset.archiveMiss = key;
             globalThis.ChessReviewButtonPreview?.setTitle?.(btn, result.error);
           }
@@ -650,14 +656,54 @@ function injectSidebarReviewButton(section) {
   tryInject();
 })();
 
+// A game against a bot can finish before Chess.com assigns it a numeric ID.
+// Only inspect the main line of a completed score sheet, never a variation,
+// suggested line, clock or an unrelated board elsewhere on the page.
+function computerScoreSheet(parsed) {
+  const root = document.querySelector("#board-layout-sidebar, .sidebar-content") || document;
+  const listSelector = "wc-simple-move-list, wc-move-list, .move-list-component, .move-list";
+  const results = root.querySelectorAll(`:is(${listSelector}) .game-result`);
+  if (results.length !== 1) return null;
+  const list = results[0].closest(listSelector);
+  const result = results[0].textContent.replace(/\s/g, "").replace(/[–−]/g, "-").replace(/½/g, "1/2");
+  if (!/^(1-0|0-1|1\/2-1\/2)$/.test(result)) return null;
+  for (const link of document.querySelectorAll(".game-over-modal-shell-buttons a[href], .game-review-buttons-component a[href]")) {
+    const target = parseGameId(link.pathname);
+    if (target && (target.type !== "computer" || parsed && target.id !== parsed.id)) return null;
+  }
+  const nodes = list.querySelectorAll(".main-line-ply, .main-line-row > .node");
+  if (!nodes.length || nodes.length > 1024) return null;
+  const moves = [];
+  for (const node of nodes) {
+    const i = moves.length, row = node.closest("[data-whole-move-number]");
+    if (row && Number(row.dataset.wholeMoveNumber) !== Math.floor(i / 2) + 1 ||
+        node.classList.contains(i % 2 ? "white-move" : "black-move") ||
+        node.dataset.node && node.dataset.node !== "0-" + i) return null;
+    const label = node.querySelector(".node-highlight-content") || node;
+    // Figurine notation can render the piece with a CSS icon instead of text.
+    const token = label.cloneNode(true);
+    for (const icon of token.querySelectorAll("[data-figurine]")) icon.replaceWith(icon.dataset.figurine);
+    const san = token.textContent.replace(/\s/g, "");
+    if (!san || san.length > 16) return null;
+    moves.push(san);
+  }
+  function player(seat) {
+    const block = document.querySelector(".player-" + seat + ", .board-layout-" + seat);
+    return block?.querySelector("[class*='username'], [data-test-element='user-tagline-username']")?.textContent.trim().slice(0, 80);
+  }
+  return {moves, result, top:player("top"), bottom:player("bottom")};
+}
+
 browserAPI.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.type === "getGameInfo") {
     const parsed = parseGameId(location.pathname);
+    const computer = parsed?.type === "computer" || /^\/(?:game|play)\/computer\/?$/i.test(location.pathname);
     sendResponse({
       ok: true,
       url: location.href,
       gameId: parsed?.id || null,
-      gameType: parsed?.type || null,
+      gameType: computer ? "computer" : parsed?.type || null,
+      ...(computer ? {computerGame:computerScoreSheet(parsed)} : {}),
       postGame: postGameButtons.has(document.querySelector(".chess-analyzer-free-review")),
       justFinished: !!parsed && parsed.id === lastFinishedId,
       username: detectUsername(), // POV/bottom player (or null) — kept for back-compat

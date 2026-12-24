@@ -44,6 +44,11 @@ Click the image below to watch the introduction video.
 2. Click the extension icon → **Analyze this game**, or press `Ctrl+Shift+Y`.
 3. Stockfish reviews the game in an analysis tab.
 
+For **Chess.com bot games**, open the finished game with its move list and result
+visible and choose **Analyze with Chess Review**. The extension replays the moves
+locally from the standard starting position. A pasted bot URL alone cannot supply
+the moves. For custom starting positions, paste the exported PGN instead.
+
 Opening Chess Review without a game lets you search by Chess.com or Lichess username in the Insights panel.
 The Moves panel shows the player's games for the current UTC month, newest first.
 Use the arrows to browse other months, then select a game to start its review.
