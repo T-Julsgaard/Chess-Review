@@ -58,7 +58,7 @@ function popup(t,{supported=false,preview=false,language,localTest=false,open=as
   const dom=new JSDOM(html,{url:'https://extension.test/popup.html'+(preview?'?screen-preview=popup':'')});
   let closed=0;t.after(()=>dom.window.close());dom.window.close=()=>{closed++;};
   const context=vm.createContext({document:dom.window.document,window:dom.window,console,createImportRequest,mountFluidActions,...localization,
-    localLookupEnabled:async()=>localTest,
+    lookupDiagnosticsEnabled:async()=>localTest,
     browserAPI:{storage:{local:{async get(){return {language};},set:save},
       session:{async get(){return {lastReviewLookup:'Public API (monthly) (512 ms) \u00b7 Direct HTTP 404'};}},onChanged:{addListener(){}}},
       tabs:{async query(){return [{url:supported?'https://lichess.org/AAAAAAAA':'https://example.test'}];}}},
@@ -71,7 +71,7 @@ function popup(t,{supported=false,preview=false,language,localTest=false,open=as
 test('only an explicitly enabled test checkout shows the latest direct lookup outcome',async t=>{
   const normal=popup(t), local=popup(t,{localTest:true});
   await settle();
-  assert.doesNotMatch(normal.doc.body.textContent,/Local direct lookup|HTTP 404/);
+  assert.doesNotMatch(normal.doc.body.textContent,/Lookup diagnostics|HTTP 404/);
   assert.match(local.doc.body.textContent,/Last live lookup .*Public API .*Direct HTTP 404/);
 });
 

@@ -71,8 +71,6 @@ for (const browser of ['chrome', 'firefox']) {
   // Fresh staging directories prevent stale or removed files from entering an update.
   const sourceDir = await mkdtemp(path.join(releaseDir, `${browser}-${manifest.version}-`));
   await copyInputs(snapshotDir, sourceDir, [...files, ...directories]);
-  // No experimental code or marker in a distributed extension.
-  await writeFile(path.join(sourceDir, 'lib/direct-game.js'), 'export const fetchDirectGame = null;\nexport const localLookupEnabled = async () => false;\n');
   const puzzleLibrary = await packagePuzzles(sourceDir);
   const target = structuredClone(manifest);
   if (browser === 'chrome') {

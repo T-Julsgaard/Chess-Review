@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../lib/chess.js';
-import {requestDirectGame as fetchDirectGame, sharedDirectGame} from '../lib/direct-game.js';
-import {fetchDirectGame as packagedLookup} from '../lib/direct-game.js';
+import {fetchDirectGame} from '../lib/direct-game.js';
 
 const id = '98765432';
 const game = {id:Number(id), isFinished:true, typeName:'Standard Chess', moveList:'nv0KoE7F',
@@ -12,10 +11,10 @@ test('a review click takes over an unfinished preview download for the same game
   let release;
   const fetch=t.mock.method(globalThis,'fetch',()=>new Promise(resolve=>{release=resolve;}));
   const controller=new AbortController();
-  const preview=sharedDirectGame(id,controller.signal);
+  const preview=fetchDirectGame(id,controller.signal);
   controller.abort();
   await assert.rejects(preview,{name:'AbortError'});
-  const click=sharedDirectGame(id);
+  const click=fetchDirectGame(id);
   release(Response.json({game}));
   assert.match((await click).pgn,/Qh4#/);
   assert.equal(fetch.mock.callCount(),1);
@@ -25,15 +24,14 @@ test('navigation aborts an abandoned download when no click takes it over',async
   t.mock.timers.enable({apis:['setTimeout']});
   const fetch=t.mock.method(globalThis,'fetch',()=>new Promise(()=>{}));
   const controller=new AbortController();
-  const preview=sharedDirectGame(id,controller.signal);
+  const preview=fetchDirectGame(id,controller.signal);
   controller.abort();
   await assert.rejects(preview,{name:'AbortError'});
   t.mock.timers.tick(150);
   assert.equal(fetch.mock.calls[0].arguments[1].signal.aborted,true);
 });
 
-test('only the local build requests the exact game, without credentials, and replays its moves', async t => {
-  assert.equal(await packagedLookup(id), null);
+test('the default lookup requests the exact game, without credentials, and replays its moves', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({game}));
   const result = await fetchDirectGame(id);
   const [url, options] = fetch.mock.calls[0].arguments;
@@ -88,6 +86,9 @@ test('a stalled response body is bounded and parent cancellation propagates', as
   const opening = fetchDirectGame(id,controller.signal);
   controller.abort();
   await assert.rejects(opening,{name:'AbortError'});
+  // Let the shared request's handoff window expire before restoring real timers.
+  t.mock.timers.tick(150);
+  await new Promise(setImmediate);
 });
 
 for (const [reason, first] of [

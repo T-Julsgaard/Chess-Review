@@ -7,7 +7,7 @@ import { browserAPI } from "./browser-compat.js";
 import {createImportRequest, checkImport, importDelay, waitImport} from "./lib/import-request.js";
 import {archivePlayers} from "./lib/player-history.js";
 import {cleanPerspective} from "./lib/identity.js";
-import {fetchDirectGame, localLookupEnabled} from "./lib/direct-game.js";
+import {fetchDirectGame, lookupDiagnosticsEnabled} from "./lib/direct-game.js";
 import {setCachedGame} from "./gamecache.js";
 import {assertReviewableVariant, chesscomVariantsPage, unsupportedVariantMessage} from "./lib/variant.js";
 
@@ -242,16 +242,16 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false, 
   const gameType = info.gameType || parseGameId(info.url || tab.url)?.type;
   // Reject a preview that belongs to a previous game before any network work.
   if (previewKey && previewKey !== "chesscom:" + gameId) throw Error("Game changed during lookup");
-  const local = (retryCurrent || !!previewKey) && !variantsPage && gameType === "live" &&
-    /^https:\/\/(?:www\.)?chess\.com\//i.test(tab.url) && await localLookupEnabled();
+  const liveTab = (retryCurrent || !!previewKey) && !variantsPage && gameType === "live" &&
+    /^https:\/\/(?:www\.)?chess\.com\//i.test(tab.url);
   // A preview can warm the cache. Only a click can update the popup diagnostic.
-  const diagnose = local && retryCurrent;
+  const diagnose = liveTab && retryCurrent && await lookupDiagnosticsEnabled();
   const started = Date.now();
   let source = "No game loaded", direct;
   const onSource = diagnose ? value => {source = value;} : undefined;
   try {
     return await loadChesscomTab({tab, info, pageInfo, gameType, gameId, username, variantsPage, signal,
-      retryCurrent, onSource, useDirect:local && info.postGame === true, onDirect:value => {direct = value;}});
+      retryCurrent, onSource, useDirect:liveTab && info.postGame === true, onDirect:value => {direct = value;}});
   } finally {
     if (diagnose && !signal?.aborted) {
       const detail = direct && direct !== "Game loaded" ? " · Direct " + direct : "";

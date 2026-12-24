@@ -48,26 +48,23 @@ Opening Chess Review without a game lets you search by Chess.com or Lichess user
 The Moves panel shows the player's games for the current UTC month, newest first.
 Use the arrows to browse other months, then select a game to start its review.
 
-You can also paste a game URL or PGN into the popup. For a just-finished Chess.com
-live game, Chess Review automatically rechecks the public archives for both players
-when available.
+You can also paste a game URL or PGN into the popup. For finished live games on Chess.com,
+the post-game button and full review try the exact game ID first, then the public
+archives if needed. Pasted URLs still use public archives and cached games.
 
 If a game is still missing, copy its PGN from **Share** on Chess.com or the
 Lichess export panel. Paste it in **Manual setup** in the Chess Review popup
 and choose **Analyze pasted game**. Chess Review is intended for review after play.
 
-For local testing only, `node scripts/build-local.mjs` prints a separate unpacked
-Chrome directory. For an existing unpacked checkout, `node scripts/build-local.mjs --enable-here`
-enables the same experiment locally. Remove `scratch/direct-review.txt` to disable it.
-Reload the extension and refresh the game page after either change. The popup
-shows **Local direct lookup** when enabled. After an explicit live-game lookup,
-**Last live lookup** shows the winning source, elapsed time and any direct
-request failure. A preview can put the game in the cache before you click.
-For post-game accuracy previews and full live-game reviews, the local test
-build tries Chess.com’s undocumented game endpoint without cookies before
-using the public archives. A click can reuse the preview's game download.
+The direct request uses an undocumented Chess.com website endpoint without cookies.
 Chess.com’s [extension rules](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it)
-restrict extensions to published endpoints. Keep this experiment out of releases.
+prohibit this access. Obtain permission from Chess.com before distribution.
+
+For developer diagnostics, `node scripts/build-local.mjs` creates a separate unpacked
+Chrome directory. In an existing checkout, run `node scripts/build-local.mjs --enable-here`
+and reload the extension. The popup shows the source, timing and outcome of the
+last live review lookup. Remove `scratch/direct-review.txt` and reload to disable
+diagnostics. These steps have no effect on game retrieval.
 
 Settings let you choose an engine, rating mode, board, pieces, sounds, coach and
 category-badge appearance. The interface is in English by default and can be
@@ -127,7 +124,7 @@ For a local Chrome installation:
 
 ## Privacy
 
-Games are fetched from Chess.com's and Lichess's public APIs and analyzed locally
+Games are fetched from the Chess.com website or the platforms' public APIs and analyzed locally
 with bundled WebAssembly builds of Stockfish. Lookup requests include public player
 usernames or game IDs. No games or analysis are sent to the developer or analytics services.
 Firefox discloses the browsing activity and website content used for these requests.

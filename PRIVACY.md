@@ -1,6 +1,6 @@
 # Privacy Policy — Chess Review
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-24_
 
 Chess Review is a browser extension that reviews the chess games you play on
 **Chess.com** and **Lichess**. This policy explains exactly what the extension
@@ -33,12 +33,14 @@ services, as described below. Their own privacy notices explain that processing.
   start can also check up to two public archives by time control and recheck the current
   month for up to two players. Archive matches require the exact game ID.
   Automatic previews skip these extra lookups.
-- An explicitly enabled local test build also sends the numeric game ID to Chess.com’s
-  website without cookies for automatic post-game accuracy previews and explicit
-  live-game reviews. They can share a single download. To help diagnose
-  delays, the local test popup shows the last live lookup's source, status and
-  elapsed time for this browser session. This diagnostic contains no game ID, moves or
-  player names. Store builds omit the experimental request and diagnostic.
+- On finished Chess.com live-game pages, automatic accuracy previews and reviews
+  can send the numeric game ID to www.chess.com to request the game directly
+  before checking the public archives. This website endpoint is outside the public
+  API. The request omits cookies and the referring page. A review can reuse the
+  preview’s download. The extension validates the result and moves locally.
+- An optional developer diagnostic in unpacked builds shows the last live review’s
+  source, status and elapsed time for this browser session. It contains no game ID,
+  moves or player names. Store packages leave this diagnostic off.
 - On Chess.com and Lichess, the extension reads game identifiers, player information
   and board orientation from the page to detect games and display review controls.
   On Lichess it also reads the available replay PGN and moves as a fallback if the
@@ -159,7 +161,7 @@ read it. Tally says it stores form data encrypted in Europe; see its
 - **`activeTab`** — only when you click the extension or press its shortcut, to
   read the current tab's URL and detect the Chess.com / Lichess game to review.
 - **Host access to `chess.com` and `lichess.org`** — to add the review button to
-  those game pages and to fetch your game's PGN from their public APIs.
+  those game pages and to fetch games from Chess.com’s website and the platforms’ public APIs.
 - **Firefox data permissions (`browsingActivity`, `websiteContent`)** — disclose
   the game identifiers and public player usernames used in those lookup requests.
   These permissions do not add tracking, telemetry, or a developer backend.

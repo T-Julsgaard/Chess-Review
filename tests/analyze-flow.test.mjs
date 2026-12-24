@@ -52,6 +52,22 @@ function delayedArchive(t, timeControl, path = 'game/190296519794') {
   return {state, requests, published, revalidated, alice:current('alice'), bob:current('bob')};
 }
 
+const directUrl = 'https://www.chess.com/callback/live/game/190296519794';
+
+for (const preview of [true,false]) test((preview ? 'preview' : 'review') + ' can open a finished game before either archive lists it', async t => {
+  const state = setup(t, 'https://www.chess.com/game/190296519794');
+  t.mock.method(chrome.tabs, 'sendMessage', async () => ({postGame:true,justFinished:true}));
+  globalThis.fetch.mock.mockImplementation(async () => Response.json({game:{
+    id:190296519794, isFinished:true, typeName:'Live Chess', moveList:'nv0KoE7F',
+    pgnHeaders:{White:'Alice', Black:'Bob', Result:'0-1'},
+  }}));
+  if (!preview) await analyzeActiveTab();
+  const result = preview ? await loadGameFromTab(1,{previewKey:'chesscom:190296519794'}) : state.payload();
+  assert.match(result.pgn,/Qh4#/);
+  assert.equal(state.opened.length,preview ? 0 : 1);
+  assert.deepEqual(globalThis.fetch.mock.calls.map(call=>call.arguments[0]),[directUrl]);
+});
+
 test('a fresh game skips history and revalidates both players after two seconds', async t => {
   t.mock.timers.enable({apis:['Date','setTimeout'], now:Date.UTC(2026, 11, 12)});
   const {state, requests, published, alice, bob} = delayedArchive(t, '180');
@@ -62,11 +78,11 @@ test('a fresh game skips history and revalidates both players after two seconds'
   await new Promise(setImmediate);
   const live = 'https://api.chess.com/pub/player/alice/games/live/180/0';
   const opponent = live.replace('alice','bob');
-  assert.deepEqual(requests,[alice,bob,live,opponent]);
+  assert.deepEqual(requests,[directUrl,alice,bob,live,opponent]);
   published.add(bob);
   t.mock.timers.tick(2000);
   await opening;
-  assert.deepEqual(requests,[alice,bob,live,opponent,alice,bob]);
+  assert.deepEqual(requests,[directUrl,alice,bob,live,opponent,alice,bob]);
   assert.equal(state.opened.length,1);
 });
 
@@ -76,6 +92,8 @@ test('a fresh game with a stalled public archive reaches manual recovery within 
   chrome.tabs.sendMessage.mock.mockImplementation(async () => ({usernames:['Alice','Bob'],postGame:true,justFinished:true}));
   globalThis.fetch.mock.mockImplementation(() => new Promise(()=>{}));
   const opening = assert.rejects(analyzeActiveTab(),{code:'ARCHIVE_UNAVAILABLE'});
+  await new Promise(setImmediate);
+  t.mock.timers.tick(1800); // direct request timeout
   await new Promise(setImmediate);
   t.mock.timers.tick(12000);
   await opening;

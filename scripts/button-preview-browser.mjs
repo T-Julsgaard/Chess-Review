@@ -21,7 +21,8 @@ async function prepare(browser) {
   await fs.mkdir(source);
   for(const name of [...files,...directories]) await fs.cp(path.join(input,name),path.join(source,name),{recursive:true});
   const manifest=JSON.parse(await fs.readFile(path.join(input,'manifest.json')));
-  if(packaged) assert.match(await fs.readFile(path.join(source,'lib/direct-game.js'),'utf8'),/fetchDirectGame = null/);
+  if(packaged) assert.equal(await fs.readFile(path.join(source,'lib/direct-game.js'),'utf8'),
+    await fs.readFile(path.join(root,'lib/direct-game.js'),'utf8'), 'Packaged lookup must match the checkout');
   return {source,manifest};
 }
 const pgn='[Event "Button regression"]\n[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8# 1-0';
@@ -56,6 +57,8 @@ function delayedArchive(pgn) {
     if(url.startsWith('https://www.chess.com/callback/')){
       await chrome.storage.local.set({directRequested:true});
       if(!url.endsWith('/98765432'))return new Response(null,{status:404});
+      const {directHits=0}=await chrome.storage.local.get('directHits');
+      await chrome.storage.local.set({directHits:directHits+1});
       return Response.json({game:{id:98765432,isFinished:true,typeName:'Standard Chess',moveList:'nv0KoE7F',
         pgnHeaders:{White:'Alice',Black:'Bob',Result:'0-1',Site:'Chess.com'}}});
     }
@@ -77,6 +80,7 @@ try {
   const {source,manifest}=await prepare('chrome');
   if(!packaged){delete manifest.background.scripts;delete manifest.browser_specific_settings;}
   if(localArchive) {
+    manifest.version_name=manifest.version+' (lookup diagnostics)';
     await fs.mkdir(path.join(source,'scratch'));
     await fs.writeFile(path.join(source,'scratch/direct-review.txt'),'local-test');
   }
@@ -316,15 +320,15 @@ try {
   await wait(audit,"api.storage.local.get('gamecache:chesscom:87654321').then(x=>!!x['gamecache:chesscom:87654321'])",'Recovered game cache');
   const recovered=await state();
   assert.equal(recovered.lookups,4);
-  if(packaged)assert.equal(await evaluate(audit,"api.storage.local.get('directRequested').then(x=>!!x.directRequested)"),false);
+  assert.equal(await evaluate(audit,"api.storage.local.get('directRequested').then(x=>!!x.directRequested)"),true);
   assert.ok(!recovered.pendingError);
   assert.equal(recovered['gamecache:chesscom:87654321'].data.url,'https://www.chess.com/game/live/87654321');
   assert.equal(recovered['gamecache:chesscom:87654321'].data.pgn,pgn);
   assert.equal((await call('Target.getTargets')).targetInfos.filter(x=>x.url.includes(id+'/analysis.html#')).length,1);
   results.push({browser:'chrome',fixture:'delayed-archive'});
-  if(localArchive){
+  {
     const lastSource=()=>evaluate(audit,"api.storage.session.get('lastReviewLookup').then(x=>x.lastReviewLookup)");
-    assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/);
+    if(localArchive)assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/);
     console.log('Checking Chrome fixture: direct finished game');
     await call('Page.navigate',{url:'https://www.chess.com/game/98765432'},delayed.sessionId);
     await call('Page.bringToFront',{},delayed.sessionId);
@@ -332,18 +336,20 @@ try {
     await wait(delayed,button+".dataset.preview==='ready'",'Direct game accuracy');
     const preview=await evaluate(delayed,button+".querySelector('.chess-review-button-summary').innerText");
     assert.match(preview,/(?:Alice|You) played with ~\d+\.\d% accuracy/);
-    assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/,'Preview leaves click diagnostic intact');
+    if(localArchive)assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/,'Preview leaves click diagnostic intact');
     results.push({browser:'chrome',fixture:'direct-game-preview',preview});
     await evaluate(delayed,button+'.click()');
     await wait(delayed,'!'+button+'.disabled && !'+button+'.title','Direct review');
     await wait(audit,"api.storage.local.get('gamecache:chesscom:98765432').then(x=>x['gamecache:chesscom:98765432']?.data.pgn.includes('Qh4#'))",'Direct PGN cached');
     assert.equal((await call('Target.getTargets')).targetInfos.filter(x=>x.url.includes(id+'/analysis.html#')).length,2);
     assert.equal((await state()).lookups,4);
-    assert.match(await lastSource(),/^Cache \(direct\)/);
+    if(localArchive)assert.match(await lastSource(),/^Cache \(direct\)/);
     await evaluate(delayed,button+'.click()');
     await wait(delayed,'!'+button+'.disabled','Cached review');
-    assert.match(await lastSource(),/^Cache \(direct\)/);
+    if(localArchive)assert.match(await lastSource(),/^Cache \(direct\)/);
     assert.equal((await state()).lookups,4);
+    assert.equal(await evaluate(audit,"api.storage.local.get('directHits').then(x=>x.directHits)"),1,'Preview and reviews reuse the direct download');
+    if(packaged)assert.equal(await lastSource(),undefined,'Developer diagnostics stay off in packages');
     results.push({browser:'chrome',fixture:'direct-game'});
   }
   ws.close();ws=null;chrome.kill();chrome=null;
