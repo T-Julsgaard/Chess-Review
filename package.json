@@ -36,6 +36,12 @@
     "parse5": "^8.1.1",
     "addons-linter@10.14.0": {
       "semver": "^7.8.6"
+    },
+    "cheerio": {
+      "domutils@3": "0.0.0-local"
     }
-  }
+  },
+  "workspaces": [
+    "scripts/domutils-compat"
+  ]
 }

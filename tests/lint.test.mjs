@@ -3,8 +3,19 @@ import assert from 'node:assert/strict';
 import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {createRequire} from 'node:module';
 import {lintInputs, lintFilter} from '../scripts/lint.mjs';
 import {extensionEntries, directories, files, pieceSets} from '../scripts/package-inputs.mjs';
+
+test('the extension linter can select and deduplicate HTML nodes with patched domutils', () => {
+  const require = createRequire(import.meta.url);
+  const linter = createRequire(require.resolve('addons-linter'));
+  const cheerio = linter('cheerio');
+  const page = cheerio.load('<main><section><p>First</p><p>Second</p></section></main>');
+  assert.equal(page('main p:first-child').text(), 'First');
+  assert.equal(page('main, section').find('p').length, 2);
+  assert.equal(page('p').parents('main').length, 1);
+});
 
 test('lint uses the packaging inputs and excludes development and retired piece sets', () => {
   for (const name of files) assert.ok(extensionEntries.includes(name));

@@ -25,6 +25,15 @@ Remove each override when all of its consumers accept a fixed version.
   [7.8.6 or later](https://github.com/advisories/GHSA-rfgr-cjwv-66j6).
 - `fx-runner` pins an older `shell-quote` release. Keep the tested 1.12.x
   fixes available to the extension development tools.
+- Dependabot #37, #40 and #41 concern excessive CPU use in `domutils` 3.2.2
+  when the extension linter parses HTML. The fixes cover
+  [node comparisons](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp),
+  [searches](https://github.com/advisories/GHSA-qx47-vpjg-465w) and
+  [subset removal](https://github.com/advisories/GHSA-42h4-gpjh-8xhf).
+  The private workspace in `scripts/domutils-compat` delegates to the official
+  `domutils` 4.1.2 package under the npm alias `domutils-patched`. It restores
+  the `domhandler` exports that Cheerio's selectors still use. Remove the
+  workspace and override when Cheerio and its selectors support the fixed API.
 
 ### Previous development updates
 
