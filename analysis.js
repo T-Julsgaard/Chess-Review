@@ -1652,7 +1652,7 @@ function buildUI() {
       el("button", { class: "icon-btn", "data-game-action":"", "aria-label": "Flip board", onclick: toggleFlip }, icon("flip")),
       el("button", { class: "icon-btn", "data-game-action":"", "aria-label": "Share game (copy link)", onclick: shareGame }, icon("share")),
       el("button", { class: "icon-btn", "aria-label": "Credits & attributions", onclick: openCredits }, icon("info")),
-      el("button", { class: "icon-btn", "data-settings-toggle": "", "aria-label": settingsText("Settings"), onclick: toggleSettings }, icon("gear")),
+      el("button", { class: "icon-btn", "data-settings-toggle": "", "aria-label": settingsText("Settings"), "aria-expanded": "false", onclick: toggleSettings }, icon("gear")),
       languageToggle(),
     ),
   );
@@ -1997,6 +1997,7 @@ async function openProfile({shared = null, handoff = false, fromTour = false} = 
   if (S.autoTimer) { clearInterval(S.autoTimer); S.autoTimer = null; renderControls(); }
   stopLineWalk(); hideBoardBadgeTip(); reviewEffects.clear();
   UI.settings.hidden = true;
+  document.querySelector("[data-settings-toggle]")?.setAttribute("aria-expanded", "false");
   const site = shared?.site || (S.meta?.url && /lichess\.org/i.test(S.meta.url) ? "lichess" : "chesscom");
   const identity = await profileIdentity(site);
   if (handoff && learningWorkspace) {
@@ -2071,6 +2072,7 @@ async function openLearning({fromTour = false} = {}) {
   stopLineWalk();
   if(wasAnalysis)exitAnalysis(undefined,{render:false});
   UI.settings.hidden = true;
+  document.querySelector("[data-settings-toggle]")?.setAttribute("aria-expanded", "false");
   hideBoardBadgeTip();
   // Learning snapshots the board's children for restoration. Transient review
   // reactions must not become part of that saved board.
@@ -2566,7 +2568,7 @@ function toggleReorganize() {
   if(!S.reorganize)selectedPanels.clear();
   UI.canvas.classList.toggle("reorganizing", S.reorganize);
   scheduleSectionRail();
-  if (S.reorganize && UI.settings) UI.settings.hidden = true; // move the settings panel out of the way
+  if (S.reorganize && UI.settings) { UI.settings.hidden = true; document.querySelector("[data-settings-toggle]")?.setAttribute("aria-expanded", "false"); } // move the settings panel out of the way
   syncPanelSelection();
   if (UI.settings && !UI.settings.hidden) renderSettings();   // refresh the button label if open
 }
@@ -7832,7 +7834,7 @@ function openLanguageMenu() {
   if (!button) return;
   closeLanguageMenu(); closeLanguageNotice(); closeDropdowns(); closeArrowColorPicker();
   // Only one top-bar popover at a time: the language list replaces an open Settings panel.
-  if (UI.settings && !UI.settings.hidden) { UI.settings.hidden = true; learningWorkspace?.settingsLayoutChanged(); }
+  if (UI.settings && !UI.settings.hidden) { UI.settings.hidden = true; document.querySelector("[data-settings-toggle]")?.setAttribute("aria-expanded", "false"); learningWorkspace?.settingsLayoutChanged(); }
   const menu = languageMenu();
   (button.closest(".app") || document.body).append(menu);
   UI.languageMenu = menu;
@@ -8107,6 +8109,7 @@ async function toggleSettings() {
   closeArrowColorPicker();
   closeDropdowns();
   UI.settings.hidden = !UI.settings.hidden;
+  document.querySelector("[data-settings-toggle]")?.setAttribute("aria-expanded", String(!UI.settings.hidden));
   if (!UI.settings.hidden) renderSettings();
   learningWorkspace?.settingsLayoutChanged();
 }
