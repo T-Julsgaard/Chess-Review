@@ -1,0 +1,191 @@
+{
+  "binding": {
+    "dataset": "0973ffa90cfb90a3268ae7f7ebba57590dd870857497ddaf97e7e4d01b450938",
+    "code": {
+      "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+      "research/experiments/E281-paired-accuracy/collect.mjs": "6ef084317c5db1b5b41295c3a71bfb6251ba45471433df98e51f4ec727b157d9",
+      "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+      "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+      "tools/calibration/engine-host.cjs": "1c1c1e635cc1ff43fdff8a1be921292500f79d8bbe1cff5e039934e37837b326",
+      "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+      "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+      "research/experiments/E282-rating-models/runner.mjs": "6c576049ba3c87b4250b24b1eb7c769b614705ccdc76d44e2f3942298a14f0ec",
+      "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e",
+      "research/experiments/E283-performance-review/fresh.mjs": "50978b94ec17abad5fb4bfd6527c7d537fe5879efe910dcffeb9c89257e77295",
+      "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+      "research/experiments/E284-high-ratings/panel.mjs": "9e75c5dd80c49341f1acadb87227115bc05ade2d809718e3a60d8a43844eb764",
+      "research/experiments/E284-high-ratings/collect.mjs": "98e16ee66092662e3ac0531e913a32a2267660866fda236196d84c118a083d04",
+      "research/experiments/E008-human-quality-curves/code/queries.mjs": "d4859256401cdc1918f71cd5a1aa7d77d9ed0aa37782f010c5267730e7970758"
+    },
+    "protocols": {
+      "nodes19": {
+        "path": "engine/stockfish-19-lite-single.js",
+        "config": {
+          "version": "Stockfish 19 (identity verified at UCI startup)",
+          "majorVersion": 19,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-61e7af4bb97d.nnue",
+          "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+          "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+          "budget": {
+            "kind": "nodes",
+            "value": 20000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "fdb09212ed137b44394201739fadaf5a422827a98a182ed45820b89e959486c5"
+      },
+      "nodes18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "nodes",
+            "value": 20000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "4659128c7e837baa9fb1b5131db27cdcaa064bbf09378dab6c5c1817946ce6c3"
+      },
+      "depth18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "depth",
+            "value": 16
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 16,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "a0b30bac4d4c2130e457dc6b5cbdd9e86845540646c4ff135721ee874a4b1d9b"
+      }
+    },
+    "prior": "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+    "parents": [
+      "417f5ac84ae1f93375ed4922fcf3d84904db3fa137a3d930d8a2dd12f07b648f",
+      "445b4d29311882e7262649721670c3b5a06d74fa1b823bc095a0f105ebc0c09f"
+    ],
+    "D005": "227692193122c0ee03470d0c7959b0a67dbed5641fade1a65e982822276dfca8",
+    "seed": 284,
+    "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+    "workers": 12,
+    "role": "blind raw collection"
+  },
+  "id": "f84ec9b4c2607a676018120f95becbfd39b8ca8266f9630217a5e035066d598d",
+  "session": {
+    "revision": "59e828436398c69cef796d9e20a6131019a32c56",
+    "command": "node research/experiments/E284-high-ratings/collect.mjs run",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "node": "v26.13.0",
+    "platform": "win32",
+    "started": 1798578227771
+  },
+  "files": {
+    "research/datasets/D006-high-ratings/nodes19.json.gz": {
+      "bytes": 484614,
+      "sha256": "911428fe5f70e87eda906d3d8fc48f63318d1164ffc380d73b2c43cb9806d037",
+      "uncompressedSha256": "cbd99939a3ded7fa981cf4f9f5387509299056deb0755d9c67bf1488ea981577"
+    },
+    "research/datasets/D006-high-ratings/nodes18.json.gz": {
+      "bytes": 489941,
+      "sha256": "52e2c33688db9f32a48797b2d12460b506b9312d14223f70a4d0d0cc0ddf96d6",
+      "uncompressedSha256": "8203791e5cc579e19ce0f3b914b9293cb3f5de96f9168efeeb8a56f84bf5d6f9"
+    }
+  },
+  "stats": {
+    "nodes19": {
+      "done": 560,
+      "compressed": 5975362,
+      "workerMs": 10072478,
+      "plies": 40014,
+      "calls": 58703,
+      "hits": 5980,
+      "totalPlies": 40014
+    },
+    "nodes18": {
+      "done": 560,
+      "compressed": 5983622,
+      "workerMs": 3826945,
+      "plies": 40014,
+      "calls": 58417,
+      "hits": 6064,
+      "totalPlies": 40014
+    }
+  },
+  "pilot": {
+    "id": "f84ec9b4c2607a676018120f95becbfd39b8ca8266f9630217a5e035066d598d",
+    "stats": {
+      "nodes19": {
+        "done": 12,
+        "compressed": 132687,
+        "workerMs": 262154,
+        "plies": 866,
+        "calls": 1327,
+        "hits": 123,
+        "totalPlies": 40014
+      },
+      "nodes18": {
+        "done": 12,
+        "compressed": 133770,
+        "workerMs": 240879,
+        "plies": 866,
+        "calls": 1321,
+        "hits": 125,
+        "totalPlies": 40014
+      }
+    },
+    "projection": {
+      "hours": 0.5380303882794457,
+      "bytes": 12311791,
+      "pass": true
+    }
+  },
+  "checks": "0ff10c107e401f3cc4cde76259fcc6d0ecf45fb3c087e4bd632e24bb4958205c",
+  "elapsedMs": 1571423
+}
