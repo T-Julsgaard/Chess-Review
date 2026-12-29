@@ -32,7 +32,11 @@ happens when a peer comparison lacks support.
 | Does comparing with peers help? | [E282](experiments/E282-rating-models/RESULT.md) improved predicted quality distributions. The adjusted rating failed the later-game test. | Validate the meaning of the comparison separately from any rating adjustment. |
 | Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |
 | Can we better predict high ratings? | [E284](experiments/E284-high-ratings/RESULT.md) reduced 2200+ error across both engines. For 2500+ players, estimates still averaged about 446 points low with clocks. | Reserve separate elite training, tuning and test quotas in a new period. Check interval coverage and false alarms below 2200. |
-| Does the review recognize excellent play? | [E285](experiments/E285-engine-performance/RESULT.md) tests legal engine play, cross-engine disagreement and rounding. | Compare with independent judgments of performances before attaching a numerical scale. |
+| Does the review recognize excellent play? | [E285](experiments/E285-engine-performance/RESULT.md) found a 550–600 point median drop when switching the reviewing engine. [E286](experiments/E286-deeper-review/RESULT.md) recovered five descriptions with deeper checks, below target. | Test comprehension of direct move evidence and compare with independent judgments of performances. |
+
+[Switch engines in the offline comparison](experiments/E286-deeper-review/comparison.html)
+by opening the HTML file from a local checkout. The page uses aggregate
+results only. It does not change the extension.
 
 For strength prediction, compare absolute error with the shipped and
 previous methods on identical, player-disjoint games. Check bias, large

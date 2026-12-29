@@ -2,8 +2,9 @@
 
 Current status, 2026-12-29. [Rating research](README.md#rating-research)
 has resumed at the user's request. E281 retained the published accuracy
-models. E282–E284 evaluated both rating modes and E285 investigates
-single-game evidence. The [index](INDEX.md) tracks decisions. No change
+models. E282–E284 evaluated both rating modes. E285 and E286 found
+substantial [cross-engine sensitivity](findings/F030-engine-performance.md).
+The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 
 Historical status, 2026-10-18: numerical research was paused and its usage-monitor

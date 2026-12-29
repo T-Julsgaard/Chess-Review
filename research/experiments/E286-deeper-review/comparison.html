@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One game, two engines · Chess Review research</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f2;color:#142f30;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(990px,94%);margin:32px auto}
+header,nav,.row,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px;flex-wrap:wrap}
+small,footer,aside{color:#506568;font-size:14px}
+.brand{font-weight:750;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+nav{padding:4px;background:#dfe8e3;border-radius:12px;gap:4px}
+button{color:#294747;padding:11px 15px;border:none;background:none;border-radius:9px;font:inherit;font-weight:650;font-size:15px;cursor:pointer}
+button[aria-pressed=true]{background:#153e39;color:#fff}
+button:focus-visible{outline:3px solid #c27124;outline-offset:3px}
+section,article{border-radius:18px;padding:26px 30px;background:white;border:1px solid #dae2dc}
+section{background:#113831;color:#f5fff7;border:0}
+section p{color:#d1e5dc;margin:10px 0 20px;max-width:72ch}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.03em}
+h2{font-size:20px;margin-bottom:12px}
+.pair{justify-content:start;gap:40px;border-top:1px solid #41675e;padding-top:15px}
+.pair b{font-size:34px;color:#c3efb1;letter-spacing:-.03em}
+.pair div{display:flex;align-items:baseline;gap:10px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:16px 0}
+.tick{height:16px;flex:1;background:#e4eae7;border-radius:3px}
+.yes{background:#27856d}
+.track{display:flex;gap:3px;margin:5px 0 14px}
+.tick:nth-child(18){outline:2px solid #92520e;outline-offset:1px}
+.row{font-size:15px}
+aside{margin-top:16px;line-height:1.6}
+article p{margin:10px 0}
+.note{border-top:1px solid #dae2dc;padding-top:12px}
+mark{color:#764309;background:#fbeacb;border-radius:4px;padding:2px 6px;font-weight:650}
+footer{flex-wrap:wrap;margin:15px 4px}
+a{color:#1b6256}
+@media(max-width:780px){
+  .grid{grid-template-columns:1fr}
+  .pair{justify-content:space-between;gap:6px}
+  .pair div{display:block;font-size:14px}
+  .pair b{display:block;font-size:30px}
+  section,article{padding:20px}
+  main{margin:16px auto}
+  .brand{font-size:12px}
+  .row{font-size:14px}
+  button{font-size:14px;padding:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">Chess Review &nbsp; / &nbsp; Research</div>
+<nav aria-label="Engine supplying first choices">
+<button id="play18" aria-pressed="true">Play with SF18</button>
+<button id="play19" aria-pressed="false">Play with SF19</button>
+</nav>
+</header>
+<div id="panel" aria-live="polite"></div>
+<footer>
+<span>Offline research · 48 scenarios · 96 reviews</span>
+<span><a href="../E285-engine-performance/RESULT.md">Original comparison</a> &nbsp; <a href="RESULT.md">Deeper review</a></span>
+</footer>
+</main>
+<script>
+// Rounded summaries from the reproduced E285 and E286 reports, keyed by reviewer.
+const reports={
+  "18": {
+    "self": 3100,
+    "other": 2500,
+    "first": 488,
+    "total": 719,
+    "near": 648,
+    "counts": [
+      1,
+      13,
+      15
+    ],
+    "under": 7,
+    "reviewed": 13,
+    "ordinary": 1,
+    "hidden": 11,
+    "corrected": 484
+  },
+  "19": {
+    "self": 3100,
+    "other": 2550,
+    "first": 478,
+    "total": 706,
+    "near": 639,
+    "counts": [
+      0,
+      9,
+      12
+    ],
+    "under": 11,
+    "reviewed": 22,
+    "ordinary": 3,
+    "hidden": 16,
+    "corrected": 484
+  }
+};
+function render(player){
+  const reviewer=37-player;
+  const r=reports[reviewer];
+  for(const n of [18,19])document.getElementById('play'+n).setAttribute('aria-pressed',String(n===player));
+  const labels=['First choices and exact ties','Allow small losses','Recheck large losses'];
+  const bars=r.counts.map((v,i)=>`<div class="row"><span>${labels[i]}</span><b>${v} / 24</b></div>
+    <div class="track" aria-hidden="true">${Array.from({length:24},(_,j)=>'<div class="tick '+(j<v?'yes':'')+'"></div>').join('')}</div>`).join('');
+  document.getElementById('panel').innerHTML=`
+    <section>
+      <h1>Same moves, different rating</h1>
+      <p>The measured side played Stockfish ${player}’s first choice at every turn.
+      These are median Moves only estimates across 24 legal scenarios. No human rating was assigned.</p>
+      <div class="pair">
+        <div><b id="self">${r.self}</b> Reviewed by SF${player}</div>
+        <div><b id="other">${r.other}</b> Reviewed by SF${reviewer}</div>
+      </div>
+    </section>
+    <div class="grid">
+      <article>
+        <h2>Which games show high agreement?</h2>
+        ${bars}
+        <small>Each block represents one scenario. The outline marks the target of 18.</small>
+        <aside><mark>Below target</mark> SF${reviewer} reconsidered ${r.reviewed} large losses at eight times the search budget.
+        ${r.under} no longer exceeded the cutoff. The rating above uses the original searches.</aside>
+      </article>
+      <article>
+        <h2>Where the engines differed</h2>
+        <p>SF${reviewer} picked the same move on <b>${r.first} of ${r.total}</b> nonforced decisions. Including small losses brought that count to <b>${r.near}</b>.</p>
+        <p class="note">On ordinary human games, <b>${r.ordinary} of 500</b> player performances met the agreement rule. These counts cannot identify assistance.</p>
+        <small>In the separate scoring test, rounding hid ${r.hidden} of ${r.corrected} Moves only increases on SF${reviewer}.</small>
+      </article>
+    </div>
+    <article>
+      <details><summary>How to read the thresholds</summary>
+      <p>The rule requires 10 decisions, five competitive positions, 90% qualifying choices and no loss over 0.10 expected points. Small losses must be at most 0.02 on both scoring curves. The second search checks up to three large losses on otherwise strong lines.</p>
+      <p>The suite repeats one move history per engine for opposite measured colors. This is a fixed diagnostic. It does not establish a correct performance Elo or model a specific bot.</p>
+      </details>
+    </article>`;
+}
+for(const n of [18,19])document.getElementById('play'+n).onclick=()=>render(n);
+render(18);
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 # Research index
 
-Updated: 2026-12-29. E286 checks deeper searches after E285's cross-engine failures.
+Updated: 2026-12-29. E285 and E286 reproduced. Hold the performance label and deeper searches.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -14,8 +14,9 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
-| E286 | [Deeper review](experiments/E286-deeper-review/RESULT.md) | registered | Second look at isolated large losses and controls | Reassess unchanged thresholds |
-| E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | reproduced | Only 9 and 13 of 24 cross-engine descriptions passed per direction | Hold, verify search sensitivity |
+| E286 | [Deeper review](experiments/E286-deeper-review/RESULT.md) | reproduced | Cross-engine descriptions rose to 12 and 15 of 24, below 18 | Hold, test comprehension of direct evidence |
+| E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | reproduced | Only 9 and 13 of 24 cross-engine descriptions passed per direction | See E286 for the deeper test |
+| F030 | [Engine agreement](findings/F030-engine-performance.md) | recorded | [Offline comparison](experiments/E286-deeper-review/comparison.html) of identical moves reviewed by different builds | Require independent human judgments and fresh games |
 | E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | reproduced | All eight high-rating contrasts passed on 469 players, short games unresolved | Hold release, test uncertainty and elite thresholds |
 | F029 | [High-rating estimates](findings/F029-high-ratings.md) | recorded | Both engines still underestimated 2500+ players by about 446 points with clocks | Separate elite quotas in every split |
 | E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | complete | Lower average errors, three failures at 2200+. Bounded clock correction and [interactive preview](experiments/E283-performance-review/preview.html) | Hold production |
@@ -185,7 +186,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-29 maintenance boundary these are `E287`, `D007`,
-`F030`, `P013`. Tablebase datasets use their separate `T###` series.
+`F031`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

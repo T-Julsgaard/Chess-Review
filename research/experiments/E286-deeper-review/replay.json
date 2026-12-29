@@ -1,0 +1,20 @@
+{
+  "stage": "replay",
+  "revision": "f751febed4fe5b3b1662717371561a8decf60800",
+  "code": {
+    "research/experiments/E286-deeper-review/study.mjs": "a328f19d6aaf58ea6be8ef38605e19db4083b587a9b8e021296423985f2160af",
+    "research/experiments/E286-deeper-review/audit.mjs": "4bc8f3d40a8007b54fb8e265b2aa139f8ca96ecb9110ccdad7f2c87b669a0168",
+    "research/experiments/E286-deeper-review/observations.json": "79a6f2762ae0bb9c7b77b5b9c74f6a855099cc5a668be395052e1e95d588f189",
+    "research/experiments/E285-engine-performance/results.json": "2ee55f7e9b270d67d000bb0e220928a9530ccb69606debf11abbb9cbac39e678"
+  },
+  "seed": 285,
+  "command": "node research/experiments/E286-deeper-review/study.mjs replay",
+  "collection": "79a6f2762ae0bb9c7b77b5b9c74f6a855099cc5a668be395052e1e95d588f189",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "node": "v26.13.0",
+  "result": "2e1c67ebc903a81acee012237848ee6ead14490cc3ac5b77282a9aac26c21931",
+  "durationMs": 47532,
+  "peakKiB": 616640
+}
