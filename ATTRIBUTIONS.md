@@ -6,6 +6,23 @@ retain their respective licenses. The records below identify known
 sources and licensing terms; entries marked unresolved are not claims of
 redistribution permission.
 
+## Analysis board image recognition
+
+The local scanner in `lib/learning/scan/` includes the following components.
+
+- [Fenshot](https://github.com/scoriiu/fenshot), npm `@scoriiu/fenshot@0.1.6`,
+  MIT. The package supplies the chess-tiles-v2 model and the detection, tile,
+  FEN and recognition modules. The recognition module uses explicit module
+  extensions and omits the DOM wrapper in favor of a dedicated worker.
+  Detection and tile extraction credit [tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot).
+  See the [Fenshot license](lib/learning/scan/LICENSE) and
+  [original detection license](lib/learning/scan/tensorflow_chessbot-LICENSE).
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/tree/v1.26.0/js/web),
+  npm `onnxruntime-web@1.26.0`, MIT. The three files from `dist/` are
+  `ort.wasm.min.mjs`, `ort-wasm-simd-threaded.mjs` and `ort-wasm-simd-threaded.wasm`.
+  See the [license](lib/learning/scan/onnxruntime-LICENSE) and
+  [third-party notices](lib/learning/scan/onnxruntime-ThirdPartyNotices.txt).
+
 ## Community contributions
 - **[aciokie](https://github.com/aciokie)** — Contributor
 - **[neuroflowinfinix](https://github.com/neuroflowinfinix)** — Contributor

@@ -34,7 +34,7 @@ test('puzzle entry, loading errors, filtered empty states and focus restoration 
   assert.ok(doc.querySelector('.learning-workspace'));assert.equal(doc.querySelector('.app').inert,true);
   assert.equal(w.root.querySelector('.learn-brand'),null);
   assert.equal(w.root.querySelector('.learn-header').textContent,'← Back to review');
-  assert.equal(w.page,'puzzles');assert.deepEqual([...w.root.querySelectorAll('.learn-nav button')].map(n=>n.textContent),['Puzzles','Openings','Concepts']);
+  assert.equal(w.page,'puzzles');assert.deepEqual([...w.root.querySelectorAll('.learn-nav button')].map(n=>n.textContent),['Puzzles','Analysis board','Openings','Concepts']);
   await w.navigate('concepts');w.filters.search='no such topic';w.render();assert.ok(w.root.querySelector('.learn-empty'));
   w.root.querySelector('.learn-empty button').click();assert.ok(w.root.textContent.includes('Develop your pieces'));
   await w.navigate('openings');w.filters.search='no such opening';w.render();assert.ok(w.root.querySelector('.learn-empty'));
@@ -152,15 +152,15 @@ for(const scale of [.92,4/3,2])test(`navigation starts from its painted tab at $
   for(const [index,button]of [...w.nav.querySelectorAll('button')].entries()){
     for(const [key,value]of Object.entries({offsetLeft:index*100,offsetTop:6,offsetWidth:90,offsetHeight:40}))Object.defineProperty(button,key,{value});
   }
-  Object.defineProperties(w.nav,{offsetWidth:{value:300},offsetHeight:{value:52}});
-  w.nav.getBoundingClientRect=()=>({left:200,top:100,width:300*scale,height:52*scale});
+  Object.defineProperties(w.nav,{offsetWidth:{value:400},offsetHeight:{value:52}});
+  w.nav.getBoundingClientRect=()=>({left:200,top:100,width:400*scale,height:52*scale});
   w.navIndicator.getBoundingClientRect=()=>({left:200+(parseFloat(w.navIndicator.style.left)||0)*scale,top:100+6*scale,width:90*scale,height:40*scale});
   let frames;w.navIndicator.animate=value=>{frames=value;return {cancel(){}};};
   w.syncNavigation();await w.navigate('openings');
   assert.ok(Math.abs(parseFloat(frames[0].left))<1e-8);
   assert.ok(Math.abs(parseFloat(frames[0].top)-6)<1e-8);
   assert.ok(Math.abs(parseFloat(frames[0].width)-90)<1e-8);
-  assert.ok(Math.abs(parseFloat(frames.at(-1).left)-100)<1e-8);
+  assert.ok(Math.abs(parseFloat(frames.at(-1).left)-200)<1e-8);
 });
 
 test('Escape closes Settings before leaving puzzle statistics on the embedded learning board',async t=>{

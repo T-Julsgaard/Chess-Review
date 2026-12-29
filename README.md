@@ -34,8 +34,8 @@ Click the image below to watch the introduction video.
 - **Engine explanations** — see why a move works or falls short in the recorded game and in variations you explore, using the same local analysis.
 - **Playstyle** — a shareable recap of your games: openings, rating journey, rivals,
   streaks, habits and more. Share it as a link or a card.
-- **Learn** — 50,000 offline puzzles with Time attack and Knockout modes, 23 concept
-  lessons and 36 opening courses.
+- **Learn** — 50,000 offline puzzles with Time attack and Knockout modes, an
+  analysis board, 23 concept lessons and 36 opening courses.
 - **16 languages**, picked from the flag beside Settings.
 
 ## Usage
@@ -43,6 +43,14 @@ Click the image below to watch the introduction video.
 1. Open a finished game on **Chess.com** or **Lichess**.
 2. Click the extension icon → **Analyze this game**, or press `Ctrl+Shift+Y`.
 3. Stockfish reviews the game in an analysis tab.
+
+For position study, open **Learn → Analysis board**. Drag pieces from the palette,
+paste a FEN, use the current review position or load a flat board diagram from
+a PNG, JPEG or WebP file. Image recognition runs offline. Check the pieces,
+orientation, turn and castling rights before choosing **Start analysis**.
+Play moves for both sides and use the arrow keys to revisit positions. Trying a
+different move keeps the original continuation under **Other lines** at the fork.
+Copy the current FEN or the active line as PGN before leaving Learn.
 
 For **Chess.com bot games**, open the finished game with its move list and result
 visible and choose **Analyze with Chess Review**. The extension replays the moves

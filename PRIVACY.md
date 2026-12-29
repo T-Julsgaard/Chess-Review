@@ -1,6 +1,6 @@
 # Privacy Policy — Chess Review
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-29_
 
 Chess Review is a browser extension that reviews the chess games you play on
 **Chess.com** and **Lichess**. This policy explains exactly what the extension
@@ -14,6 +14,10 @@ services, as described below. Their own privacy notices explain that processing.
 
 ## What the extension does
 
+- In **Learn → Analysis board**, the extension processes a board image you
+  select entirely in your browser. It does not upload or save the image. Your
+  setup and analysis lines stay in memory while Learn is open. Copying a FEN
+  or PGN writes that text to your clipboard.
 - When you open the extension on a finished game, it reads the game (the moves /
   PGN) and analyzes it locally using a **Stockfish chess engine that is bundled
   inside the extension** and runs in your browser. It then shows accuracy scores,
