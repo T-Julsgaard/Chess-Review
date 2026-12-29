@@ -2782,9 +2782,9 @@ button.qbreak-row:focus-visible { outline: 2px solid var(--accent); outline-offs
   margin-left: auto; flex: none; font-size: 10px; font-weight: 700; letter-spacing: .03em;
   color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); padding: 2px 7px; border-radius: 999px;
 }
-/* favorite star — parked in the card's top-right corner, out of the title row's flow */
+/* favorite star — out of the title row's flow, but level with its time-control pill */
 .lc-fav {
-  position: absolute; top: 8px; right: 10px; z-index: 1;
+  position: absolute; top: 14px; right: 10px; z-index: 1;
   border: none; background: transparent; cursor: pointer;
   font-size: 14px; line-height: 1; color: var(--ink-3); padding: 0 2px; transition: color .12s, transform .08s;
 }
