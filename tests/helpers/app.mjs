@@ -7,7 +7,7 @@ import { BADGE_APPEARANCES, BADGE_FONTS, MOVE_GRADE_CONFIG, moveGrade, gradeText
 import { CATEGORY_SYMBOLS, CATEGORY_SYMBOL_OPTIONS, categoryBadgeSymbol, cleanBadgeSymbols } from '../../lib/category-badges.js';
 import { CATEGORY_LABEL_FONT, categoryLabelPng } from '../../lib/category-label.js';
 import {expectedPoints, SF19_OUTCOME} from '../../lib/public-scoring.js';
-import {calibratedReview,scoringEvidenceComplete} from '../../lib/calibrated-review.js';
+import {calibratedReview,scoringEvidenceComplete,ratingEvidenceComplete,ratingSearchPlan} from '../../lib/calibrated-review.js';
 import {gameStatistics,GAME_PHASES} from '../../lib/game-statistics.js';
 import {PANEL_DESIGNS,panelDesign,normalizePanelDesigns} from '../../lib/panel-designs.js';
 import {UI_SETUPS,MODERN_LAYOUT} from '../../lib/ui-setups.js';
@@ -91,7 +91,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     CATEGORY_SYMBOLS, CATEGORY_SYMBOL_OPTIONS, categoryBadgeSymbol, cleanBadgeSymbols,
     moveAnimationDuration, MOVE_ANIMATION_EASING,
     CATEGORY_LABEL_FONT, categoryLabelPng,
-    expectedPoints, SF19_OUTCOME, calibratedReview, scoringEvidenceComplete, gameStatistics, GAME_PHASES, PANEL_DESIGNS, panelDesign, normalizePanelDesigns, createOverviewReveal, createAccuracyNavigation, phasePerformance, analyseCalibratedPosition,
+    expectedPoints, SF19_OUTCOME, calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan, gameStatistics, GAME_PHASES, PANEL_DESIGNS, panelDesign, normalizePanelDesigns, createOverviewReveal, createAccuracyNavigation, phasePerformance, analyseCalibratedPosition,
     Engine: class { constructor() { throw Error('Unexpected real engine'); } },
     fetch: async () => { throw Error('Unexpected network access'); },
     requestAnimationFrame: () => 0, cancelAnimationFrame() {},

@@ -80,10 +80,16 @@ Badge numbers describe move categories; they are separate from position evaluati
 and game accuracy.
 
 Both engines offer **Use recorded rating** and **Moves only**. The first compares
-your performance with public players near the rating saved in the game; the
-second ignores that rating and estimates a blitz rating level from your choices.
-Without a saved rating, the review falls back to Moves only, which needs at least
-ten nonforced decisions. Each engine uses its own models.
+your performance with players near the rating saved in the game. If your rating
+is missing or there are too few comparable players, the review uses **Moves
+only** for your side. This includes games imported from the Chess.com bot
+score sheet, which has no rating headers.
+
+**Moves only** ignores both ratings and estimates a level on the Lichess blitz
+scale. It needs at least ten nonforced decisions by that player. A dash means
+no estimate is available. Hover over or focus either estimate to see the method.
+Estimates are rounded to the nearest 50 and can differ substantially from
+account ratings, especially across sites and time controls.
 
 ## Scoring and reproducibility
 

@@ -291,6 +291,42 @@ try {
       ||!frame.contentDocument.querySelector('#error').hidden)throw Error('Review reload lost its game for '+key);
     await report({step:'review-reload',key});
     frame.remove();
+
+    // Generate a synthetic top-move game with the exact Moves only protocol.
+    // White lacks peers, Black has coverage. Exercise actual searches, storage
+    // and both method explanations in the same default-mode review.
+    const probe=new Engine(file),boardGame=new Chess(),history={initialFen:boardGame.fen(),moves:[]};
+    const recorded=key==='nnue'?400:3200;
+    boardGame.setHeader('WhiteElo',String(recorded));boardGame.setHeader('BlackElo','1500');
+    try {
+      await probe.setOptions({Hash:32,'Skill Level':20,UCI_ShowWDL:true,UCI_LimitStrength:false,UCI_Chess960:false});
+      for(let i=0;i<20;i++) {
+        // Generate only the UCI bestmove. The actual review below must obtain
+        // exact scores, including restricted recovery after a bounded PV.
+        const {bestmove}=await probe.analyse(boardGame.fen(),16,1,history,null,{cold:true,budget:{kind:'nodes',value:20000}});
+        boardGame.move({from:bestmove.slice(0,2),to:bestmove.slice(2,4),promotion:bestmove[4]});
+        history.moves.push(bestmove);
+      }
+    } finally {probe.terminate();}
+    const mixedId='rating-fallback-'+key,mixed=document.createElement('iframe');
+    await browserAPI.storage.local.set({['job:'+mixedId]:{pgn:boardGame.pgn(),meta:{gameId:mixedId},source:'pgn'}});
+    mixed.style='width:1680px;height:1000px';mixed.src='analysis.html#'+mixedId;document.body.append(mixed);
+    let completed;
+    for(let i=0;i<450&&!completed;i++){
+      await wait(100);completed=(await browserAPI.storage.local.get('analysis:'+mixedId))['analysis:'+mixedId];
+    }
+    if(completed?.engineBuild!==key||!history.moves.every((move,i)=>i%2||completed.bests[i].ratingEvidence?.bestmove===move))
+      throw Error('Missing top-move fallback evidence for '+key);
+    await wait(1500);
+    const values=mixed.contentDocument.querySelectorAll('[data-rating-method]');
+    if(values.length!==2||values[0].dataset.ratingMethod!=='moves'||values[1].dataset.ratingMethod!=='context'
+        ||!values[0].getAttribute('aria-description')?.includes('Lichess blitz'))throw Error('Incorrect mixed rating methods for '+key);
+    values[0].dispatchEvent(new mixed.contentWindow.MouseEvent('mouseenter'));
+    if(mixed.contentDocument.querySelector('.q-tip-nm')?.textContent!=='Moves only')throw Error('Missing rating explanation');
+    const shown=values[0].textContent;
+    if(!/^≈ [0-9]+$/.test(shown)||shown==='≈ '+recorded)throw Error('Unexpected top-move estimate '+shown);
+    await report({step:'top-move-rating-fallback',key,recorded,shown});
+    mixed.remove();
   }
   // Simulate upgrading a 0.3.0 user to 0.4.0 against real browser storage and render the
   // resulting defaults. Existing engine tests above also populate saved games. Without the

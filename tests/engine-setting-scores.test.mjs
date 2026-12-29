@@ -121,7 +121,8 @@ test('custom SF18 estimates still reject stale models, invalid scores and setup-
 
 for (const design of ['original', 'pages', 'dials', 'phases', 'phases2', 'phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band']) {
   test(`${design}: a custom-settings analysis renders scores and restores them from the library`, async t => {
-    const a = app(t), S = loadGame(a, pgn);
+    // Keep the contextual inputs when the library reconstructs the players from the PGN.
+    const a = app(t), S = loadGame(a, '[WhiteElo "1500"]\n[BlackElo "1500"]\n\n' + pgn);
     S.players.w.rating = S.players.b.rating = 1500;
     Object.assign(S.settings, {...defaults, engineDepth: 8, engineHash: 64, engineSkill: 10, accuracyDesign: design});
     a.call('computeDerived'); a.call('buildUI');
@@ -141,6 +142,7 @@ for (const design of ['original', 'pages', 'dials', 'phases', 'phases2', 'phases
     const rating = doc.querySelectorAll('.acc-elo, .est-rating');
     assert.equal(rating.length, 2);
     assert.ok([...rating].every(node => /≈\s*\d/.test(node.textContent)));
+    assert.ok([...rating].every(node => node.dataset.ratingMethod === 'context'));
     if (design !== 'original') {
       assert.equal(doc.querySelectorAll('[data-phase]').length, 3);
       assert.ok([...doc.querySelectorAll('[data-phase]')].every(node => !node.textContent.includes('—')));

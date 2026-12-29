@@ -15,7 +15,7 @@ import { CATEGORY_LABEL_FONT, categoryLabelPng } from "./lib/category-label.js";
 import { browserAPI as platformAPI } from "./browser-compat.js";
 import { resetSettingsForRelease } from "./release-settings.js";
 import { expectedPoints, SF19_OUTCOME } from "./lib/public-scoring.js";
-import { calibratedReview, scoringEvidenceComplete } from "./lib/calibrated-review.js";
+import { calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan } from "./lib/calibrated-review.js";
 import { gameStatistics, GAME_PHASES } from "./lib/game-statistics.js";
 import { PANEL_DESIGNS, panelDesign, normalizePanelDesigns } from "./lib/panel-designs.js";
 import { UI_SETUPS, MODERN_LAYOUT } from "./lib/ui-setups.js";
@@ -193,7 +193,9 @@ const settingsText = (text, context) => i18n.text(text, context);
 const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 // Explanations for the accuracy and elo numbers (shown as a tooltip like the categories).
 const ACCURACY_INFO = "Both engines use the published public-data move-quality model, calibrated with SF18 at depth 16, hash 16 MB and maximum strength. SF19 Lite applies the same model to its fixed-node evaluations. Custom settings still produce accuracy estimates, with less validation. Forced moves are excluded and opening moves are included. Annotations do not alter accuracy. Scores are estimates, not official platform scores.";
-const ELO_INFO = "Use recorded rating compares your play with players near the rating recorded in the game; games without one use Moves only. Moves only estimates a blitz rating from your moves alone and needs at least 10 non-forced moves. Neither changes your account rating.";
+const ELO_INFO = "Estimates are rounded to the nearest 50. Neither mode changes your account rating.";
+const CONTEXT_INFO = "Compares your play with players near the rating recorded in the game. If the rating is missing or there are too few peers, we use Moves only.";
+const MOVES_INFO = "Estimates a Lichess blitz rating from your moves alone. Needs at least 10 non-forced moves.";
 // Explanations for the engine settings (shown on hover, same tooltip as the accuracy panel).
 const ENGINE_INFO = {
   classifyLines: "How many candidate moves the engine analyzes and shows in the panel. You can remove displayed lines in the panel. Results appear after the first analysis line. Additional lines run in the background to check move categories, including Great. Background work uses one worker, pauses between positions and yields while you interact. Accuracy and rating scores stay unchanged.",
@@ -1528,6 +1530,28 @@ function estimateElo(acc, rating, side = null) {
   side ||= ["w", "b"].find(color => Number(S.players[color]?.rating) === Number(rating));
   const value = S.calibrated?.[side]?.rating;
   return Number.isFinite(value) ? round50(Math.max(0, Math.min(5000, value))) : null;
+}
+
+// Show the method actually used for each player, including mixed-mode games.
+function ratingValue(side, busy, {original = false, category} = {}) {
+  const props = {class: original ? 'est-rating' : 'acc-elo'};
+  const tag = original ? 'span' : 'strong';
+  if (category) {
+    props['data-phase-category'] = category;
+    props.style = {color: QUALITY[category].color};
+  }
+  if (busy) return el(tag, props, accuracyPendingValue());
+  const rating = estimateElo(S.accElo[side], S.players[side]?.rating, side);
+  const method = S.calibrated?.[side]?.ratingMethod;
+  if (method) {
+    const moves = method === 'moves';
+    const label = settingsText(moves ? 'Moves only' : 'Use recorded rating');
+    const info = settingsText(moves ? MOVES_INFO : CONTEXT_INFO) + ' ' + settingsText(ELO_INFO);
+    const show = e => showInfoTip(e.currentTarget, label, info);
+    Object.assign(props, {'data-rating-method': method, tabindex: 0, 'aria-description': label + '. ' + info,
+      onmouseenter: show, onfocus: show, onmouseleave: hideQTip, onblur: hideQTip});
+  }
+  return el(tag, props, rating == null ? '—' : '≈ ' + rating + (original ? ' elo' : ''));
 }
 
 function classifyLine(state) {
@@ -5740,7 +5764,8 @@ function renderStats() {
   // Background multi-line searches refine statistics after a review finishes;
   // those updates must not count the totals up again (revealOnce).
   const revealOnce = JSON.stringify([design, S.batchGen, S.meSide]);
-  const revealKey = JSON.stringify([design, S.batchGen, S.meSide, S.acc, S.calibrated?.w.rating, S.calibrated?.b.rating, S.gameStats]);
+  const revealKey = JSON.stringify([design, S.batchGen, S.meSide, S.acc, S.calibrated?.w.rating, S.calibrated?.b.rating,
+    S.calibrated?.w.ratingMethod, S.calibrated?.b.ratingMethod, i18n.language, S.gameStats]);
   const animate = S.settings.uiAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (reveal && !S.analyzing && !S.accuracyPage && animate
       && overviewReveal.matches(UI.stats.firstChild, S.positions, revealKey)) return;
@@ -5792,9 +5817,8 @@ function renderStats() {
   } else if (page === 0) {
     content = el('div', {class: 'acc-overview'},
       pair('acc-scorecards', sides.map(side => {
-        const rating = estimateElo(S.accElo[side], S.players[side]?.rating, side);
         return el('div', {class: 'acc-scorecard'}, accuracyDial(S.acc[side], busy),
-          el('div', {class: 'acc-estimate'}, el('strong', {class: 'acc-elo'}, busy ? accuracyPendingValue() : rating == null ? '—' : '≈ ' + rating),
+          el('div', {class: 'acc-estimate'}, ratingValue(side, busy),
             el('span', {class: 'acc-elo-label'}, reveal ? 'Estimated rating' : 'Estimated Elo')));
       })),
       renderAccuracyPhases(sides, busy));
@@ -5958,10 +5982,7 @@ function renderPhaseOverview2(sides, busy) {
     renderPhaseReport(sides, busy, true),
     el('div', {class: 'phase-rating phase2-rating'},
       el('span', {class: 'acc-elo-label phase2-label'}, 'Estimated rating'),
-      ...sides.map(side => {
-        const rating = estimateElo(S.accElo[side], S.players[side]?.rating, side);
-        return el('strong', {class: 'acc-elo'}, busy ? accuracyPendingValue() : rating == null ? '—' : '≈ ' + rating);
-      })));
+      ...sides.map(side => ratingValue(side, busy))));
 }
 
 function renderPhaseReport(sides, busy, compact = false) {
@@ -5995,18 +6016,12 @@ function renderPhaseOverview(sides, busy, modern = false) {
     renderPhaseReport(sides, busy),
     el('div', {class: 'phase-rating'},
       el('span', {class: 'acc-elo-label'}, 'Estimated rating'),
-      el('div', {class: 'phase-rating-values'}, ...sides.map(side => {
-        const rating = estimateElo(S.accElo[side], S.players[side]?.rating, side), category = band(side)?.category;
-        return el('strong', {class: 'acc-elo', 'data-phase-category': category || null,
-          style: category ? {color: QUALITY[category].color} : null}, busy ? accuracyPendingValue() : rating == null ? '—' : '≈ ' + rating);
-      }))));
+      el('div', {class: 'phase-rating-values'}, ...sides.map(side => ratingValue(side, busy, {category: band(side)?.category})))));
 }
 
 function renderOriginalStats() {
   const opSide = S.meSide === "w" ? "b" : "w";
   const meAcc = S.acc[S.meSide], opAcc = S.acc[opSide];
-  const meRating = S.players[S.meSide]?.rating, opRating = S.players[opSide]?.rating;
-  const meEloAcc = S.accElo[S.meSide], opEloAcc = S.accElo[opSide];
   // Compact list by default; the expander arrow unfolds the whole list (incl. book moves).
   const list = S.originalAccuracyExpanded ? QBREAK_FULL : QBREAK_SUMMARY;
 
@@ -6040,7 +6055,7 @@ function renderOriginalStats() {
             ? loaderNode("acc-val", "var(--accent)")
             : el("span", { class: "acc-val", style: { color: "var(--accent)" }, onmouseenter: (e) => showInfoTip(e.currentTarget, "Accuracy", ACCURACY_INFO), onmouseleave: hideQTip }, meAcc == null ? "—" : meAcc.toFixed(1)),
           el("span", { class: "acc-bar" }, el("i", { style: { width: (S.analyzing ? 0 : (meAcc || 0)) + "%", background: "var(--accent)" } })),
-          el("span", { class: "est-rating", onmouseenter: (e) => showInfoTip(e.currentTarget, "Estimated Elo", ELO_INFO), onmouseleave: hideQTip }, S.analyzing ? accuracyPendingValue() : "≈ " + (estimateElo(meEloAcc, meRating, S.meSide) ?? "—") + " elo")),
+          ratingValue(S.meSide, S.analyzing, {original: true})),
         el("span", { class: "acc-vs" }, "VS"),
         el("div", { class: "acc-cell right" },
           accuracyPlayerName(opSide),
@@ -6048,7 +6063,7 @@ function renderOriginalStats() {
             ? loaderNode("acc-val", "var(--accent)")
             : el("span", { class: "acc-val", style: { color: "var(--ink-2)" }, onmouseenter: (e) => showInfoTip(e.currentTarget, "Accuracy", ACCURACY_INFO), onmouseleave: hideQTip }, opAcc == null ? "—" : opAcc.toFixed(1)),
           el("span", { class: "acc-bar" }, el("i", { style: { width: (S.analyzing ? 0 : (opAcc || 0)) + "%", background: "var(--ink-3)", marginLeft: (100 - (S.analyzing ? 100 : (opAcc || 0))) + "%" } })),
-          el("span", { class: "est-rating", onmouseenter: (e) => showInfoTip(e.currentTarget, "Estimated Elo", ELO_INFO), onmouseleave: hideQTip }, S.analyzing ? accuracyPendingValue() : "≈ " + (estimateElo(opEloAcc, opRating, opSide) ?? "—") + " elo")),
+          ratingValue(opSide, S.analyzing, {original: true})),
       ),
       qbreak,
     ),
@@ -6089,9 +6104,7 @@ function renderPagedStats() {
     content = el('div', {class: 'acc-overview'},
       comparison('Game accuracy', sides.map(side => busy ? loaderNode('acc-val', 'var(--accent)')
         : el('strong', {class: 'acc-val'}, S.acc[side] == null ? '—' : S.acc[side].toFixed(1))), null, 'acc-overall'),
-      comparison('Estimated Elo', sides.map(side => el('strong', {class: 'acc-elo'}, busy ? accuracyPendingValue() : (
-        estimateElo(S.accElo[side], S.players[side]?.rating, side) == null ? '—'
-          : '≈ ' + estimateElo(S.accElo[side], S.players[side]?.rating, side))))),
+      comparison('Estimated Elo', sides.map(side => ratingValue(side, busy))),
       renderAccuracyPhases(sides, busy, false),
       el('p', {class: 'acc-note'}, S.blank ? 'Load a game to see its accuracy.'
         : busy ? 'Phase scores appear as analysis progresses.' : '— Phase not reached or no scored decisions.'));
@@ -7726,8 +7739,7 @@ function motorSettings() {
         ddField(S.settings.ratingMode || "context", [["context", "Use recorded rating"], ["moves", "Moves only"]], value => setEngineSetting("ratingMode", value))),
       // Explain only the mode that is selected.
       el("div", { class: "set-row hint" }, el("span", { class: "set-note" }, S.settings.ratingMode === "moves"
-        ? "Estimates a blitz rating from your moves alone. Needs at least 10 non-forced moves."
-        : "Compares your play with players near the rating recorded in the game. Games without a rating use Moves only.")),
+        ? MOVES_INFO : CONTEXT_INFO)),
     ),
     el("button", { class: "set-reset", onclick: resetEngineSettings }, "Reset all engine settings"),
   );
@@ -9027,7 +9039,7 @@ function reusableSf19Analysis(saved) {
 
 // The rating mode only changes how a finished review's evidence is summarized, so switching
 // recalculates instead of re-analyzing. The exception is Moves only on Stockfish 18: games with
-// recorded ratings skip its extra per-move rating search, which must then still be run.
+// supported peers skip its extra per-move rating search, which must then still be run.
 function reusableRatingAnalysis(saved) {
   if (saved?.pgn !== S.pgn || !completeAnalysis(saved, S.total + 1)
     || !scoringEvidenceComplete(saved.bests, S.total, CALIB)) return false;
@@ -9036,11 +9048,7 @@ function reusableRatingAnalysis(saved) {
   // Index 3 of the settings key is the rating mode; everything else must match.
   if (!Array.isArray(previous) || previous.length !== current.length
     || previous.some((value, i) => i !== 3 && value !== current[i])) return false;
-  if (S.settings.ratingMode !== "moves") return true;
-  return saved.bests.slice(0, S.total).every(root => {
-    const engine = root.calibration?.build === "sf19lite" ? "sf19" : "sf18";
-    return root.ratingEvidence?.candidateVersion === CALIB.movesOnly?.[engine]?.candidateVersion;
-  });
+  return ratingEvidenceComplete(S.positions, saved.bests, S.players, S.settings.ratingMode, CALIB);
 }
 function completeAnalysis(saved, count) {
   return !!saved && Array.isArray(saved.bests) && saved.bests.length === count
@@ -9052,7 +9060,8 @@ function canRestoreAnalysis(saved) {
   return completeAnalysis(saved, S.total + 1) && saved.pgn === S.pgn
     && (!saved.engineBuild || Object.hasOwn(ENGINE_BUILDS, saved.engineBuild))
     && (saved.settingsKey === analysisSettingsKey() || reusableSf19Analysis(saved))
-    && scoringEvidenceComplete(saved.bests, S.total, CALIB);
+    && scoringEvidenceComplete(saved.bests, S.total, CALIB)
+    && ratingEvidenceComplete(S.positions, saved.bests, S.players, S.settings.ratingMode, CALIB);
 }
 
 let _libraryWriteQueue = Promise.resolve();
@@ -9890,6 +9899,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   }
   if (failed) console.warn("[Chess Review] continuing with a smaller engine pool:", failed.reason);
   S.evalEngines = engines;
+  const ratingPlan = ratingSearchPlan(S.positions, S.players, scoringSettings.ratingMode, CALIB, build);
 
   // Shared work queue. `nextIdx++` is atomic (no await between read and increment in a
   // single-threaded runtime), so each position is handed to exactly one worker. Completion
@@ -9908,7 +9918,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
         : await analyseCalibratedPosition(eng, {fen: S.positions[i].fen, history: searchHistory(S.positions, i),
           played: i < S.total ? S.positions[i + 1].from + S.positions[i + 1].to + (S.positions[i + 1].promotion || "") : null,
           settings: scoringSettings, calibration: CALIB,
-          needMovesOnly: scoringSettings.ratingMode === "moves" || !Number(S.players.w?.rating) || !Number(S.players.b?.rating),
+          needMovesOnly: i < S.total && ratingPlan[S.positions[i + 1].color],
           onProgress: preview => {
           if (gen !== S.batchGen) return;
           S.searchPreviews[i] = preview;

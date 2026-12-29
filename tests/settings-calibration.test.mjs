@@ -73,9 +73,9 @@ for (const engine of ['nnue', 'sf19lite']) {
     a.call('renderSettings');
     const section = () => [...a.dom.window.document.querySelectorAll('.set-section')].find(node => node.textContent.includes('Estimated rating'));
     assert.deepEqual([...section().querySelectorAll('.lib-dd-opt')].map(node => node.textContent), ['Use recorded rating', 'Moves only']);
-    assert.match(section().textContent, /Compares your play with players near the rating recorded/);
+    assert.match(section().textContent, /Compares your play with players near the rating recorded.*too few peers/);
     assert.doesNotMatch(section().textContent, /blitz rating|Custom search settings/);
-    for (const [mode, label, shown, hidden] of [['moves', 'Moves only', /Estimates a blitz rating from your moves alone/, /Compares your play/],
+    for (const [mode, label, shown, hidden] of [['moves', 'Moves only', /Estimates a Lichess blitz rating from your moves alone/, /Compares your play/],
       ['context', 'Use recorded rating', /Compares your play/, /blitz rating/]]) {
       [...section().querySelectorAll('.lib-dd-opt')].find(node => node.textContent === label).click();
       await settle();

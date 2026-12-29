@@ -80,14 +80,14 @@ test('short excerpts, forced moves and unsupported peer coverage retain explicit
   assert.equal(short.w.ratingMethod, 'context'); assert.equal(short.w.shortExcerpt, true);
   assert.equal(review(S, 'moves').w.rating, null);
   S.players.w.rating = 5000;
-  assert.equal(review(S).w.rating, 5000);
+  assert.equal(review(S).w.rating, null);
   const chess = new Chess('8/8/8/8/8/8/r1k5/K7 w - - 0 1');
   assert.equal(chess.moves().length, 1);
   const position = chess.fen(), move = chess.move(chess.moves()[0]);
   S.positions = [{fen: position}, {...move, fen: chess.fen()}]; S.bests = S.bests.slice(0, 1);
   S.players.w.rating = 1500;
   const forced = review(S);
-  assert.equal(forced.w.rating, 1500); assert.equal(forced.w.shortExcerpt, false);
+  assert.equal(forced.w.rating, null); assert.equal(forced.w.shortExcerpt, false);
   assert.equal(forced.w.ratingMoves[0].loss, 0);
 });
 

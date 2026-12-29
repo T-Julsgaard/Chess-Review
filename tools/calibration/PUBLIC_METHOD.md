@@ -109,16 +109,20 @@ no Chess.com review outputs.
 ## Two rating definitions
 
 Both engines offer both modes; the selected preference persists across engine
-changes. If a player's recorded rating is absent, that side falls back to
-Moves only independently of the other player.
+changes. A missing or invalid recorded rating or insufficient peer coverage
+selects Moves only independently for that player.
 
 **Use recorded rating**, the default for both engines, conditions on a player's recorded
 rating. Gaussian peer weights use a bandwidth selected from 200/400/800 by five
 game-disjoint training-fold CRPS. The observed full-game quality percentile adds
 `400 / ln(10) * logit(percentile)` rating units to the recorded rating. This unit
-conversion is a declared performance convention. Fewer than twenty effective
-peer sides retain the recorded rating. One to nine decisions are short-game
-extrapolations, not established playing strength.
+conversion is a declared performance convention. With fewer than twenty
+effective peer sides the published function returns the input with
+`adjusted: false`. Reviews never display this as a performance estimate.
+They use Moves only with complete evidence or show a dash. Zero nonforced
+decisions yield no estimate. With supported peers, one to nine decisions
+remain short-game extrapolations. Even a valid adjustment can round back
+to the recorded rating.
 
 SF18 retains its existing depth16 quality distribution. SF19 has its own model
 under `context.sf19`, reconstructed by `sf19-context.mjs` from the published
@@ -144,7 +148,9 @@ blitz rating level; cross-platform transfer is unvalidated.
 
 Rating searches use 20,000 nodes, Hash32, full skill, cold history and restricted
 played-root evaluations. Selecting moves-only for SF18 adds these separate
-observations; it never feeds depth16 WDL into a fixed-node regression. SF19 uses
+observations only for sides needing them, including automatic fallback.
+SF18 skips the extra search for sides with fewer than ten moves and never
+feeds depth16 WDL into a fixed-node regression. SF19 uses
 its own fixed-node WDL observations for rating; no SF18 coefficients
 are assigned to SF19. Its displayed accuracy applies the SF18 move-quality model
 (outcome curve and choice temperature above) to SF19's fixed-node centipawn
@@ -153,7 +159,7 @@ refitted on SF19 searches. Until 2026-11-28 SF19 used Lichess's winning-chance
 curve and move transform instead. Displayed accuracy is not an input to either moves-only rating model or to the
 SF19 contextual comparison. Displayed ratings are rounded to
 50, while model outputs retain full precision. Saved analyses include scoring evidence and versioned
-settings; incompatible saved observations are recomputed.
+settings. Reviews missing required fixed-node evidence are reanalyzed.
 
 ## Development results and limits
 

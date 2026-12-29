@@ -15,6 +15,7 @@ const expected = JSON.parse(await readFile(new URL('../tools/calibration/public/
 
 test('the actual review scorer reproduces every published player-side accuracy', () => {
   const cache = new Map(evidence.searches.map(row => [row.key, row]));
+  let unsupported = 0;
   for (const game of evidence.games) {
     const chess = new Chess(), history = [], positions = [{fen: chess.fen()}], bests = [];
     for (const played of game.moves) {
@@ -32,14 +33,23 @@ test('the actual review scorer reproduces every published player-side accuracy',
       const row = expected.find(r => r.gameId === game.id && r.color === color);
       assert.equal(scored[color].accuracy, row.accuracy);
       assert.equal(scored[color].decisions, row.decisions);
-      assert.ok(Number.isFinite(scored[color].rating));
-      assert.equal(scored[color].rating, contextualRating(players[color].rating, row.accuracy, row.decisions, calibration.context.model).rating);
+      const estimate = contextualRating(players[color].rating, row.accuracy, row.decisions, calibration.context.model);
+      if (estimate.adjusted) {
+        assert.ok(Number.isFinite(scored[color].rating));
+        assert.equal(scored[color].rating, estimate.rating);
+      } else {
+        // This frozen depth-only replay contains no fixed-node fallback evidence.
+        assert.ok(estimate.effectiveSides < 20);
+        assert.equal(scored[color].rating, null);
+        unsupported++;
+      }
     }
     assert.ok(scoringEvidenceComplete(bests, game.moves.length, calibration));
     delete bests[0].calibration;
     assert.equal(scoringEvidenceComplete(bests, game.moves.length, calibration), false);
     assert.equal(calibratedReview(positions, bests, calibration, players).w.rating, null);
   }
+  assert.equal(unsupported, 4);
 });
 
 test('forced and top decisions are perfect; mate endpoints and missing WDL remain explicit', () => {
