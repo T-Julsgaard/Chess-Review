@@ -127,3 +127,41 @@ For each engine separately require:
 Stop after the fixed comparison. No further searches on the basis of test
 results. A new cohort or model requires separate registration. Preserve
 failures. Review with the user before any production decision.
+
+## 2026-12-29 · Candidate specification before any real fit
+
+The pilot checked throughput and integrity only. Freeze the following grid
+and tie order in moves.mjs and peers.mjs. Fit independently per engine.
+
+- Use the original nine-feature Huber settings from E002 for each refit.
+  Rich Huber uses penalties 10/100 and transitions 100/250. Histogram
+  boosting uses 80/160 rounds of depth 2/3 with rate .05, clipped gradients
+  at 250, 32 quantile bins, minimum leaf 40 and leaf penalty 10. Run all
+  eight options without and then with clock annotations. Time control
+  remains available to both. Impute missing timing summaries from training
+  means only and retain coverage. Report separate winners so missing clocks
+  need no assumption about transfer. The single minimum development MAE
+  determines the primary comparison. A clock-dependent result applies only
+  where such information can be obtained. Do not select on the test set.
+- The rich model pools phase summaries toward each player's game mean
+  with weight five. Include explicit phase support. Saturate mate and
+  extreme CP at signed 1,500 for CP features only. Preserve WDL handling
+  and raw search evidence. No top-line score floor or strength label.
+- Conditional empirical peers use Gaussian rating widths 200/400,
+  position mix weights 0/.25/1 on standardized squared differences
+  capped at nine per feature. Quality units are points on 0–100. Include
+  the shipped kernel mathematically even where effective support falls
+  below 20 for paired CRPS and report its unsupported subset separately.
+  Use the actual P012 fallback when comparing the visible adjustments.
+- For the winning peer specification, order training games by E282:fold
+  hash and assign cyclically to five folds. Exclude both sides of a
+  held-out game. Shrink the tie-aware, smoothed centered rank by
+  n/(n+20) and effective peer count/(count+20). Fit a nonnegative scale
+  of 0–400 points with a 100-point Gaussian penalty using training-only
+  out-of-fold shifts. The zero endpoint allows no detectable persistence.
+  Pair order is chronological within each triplet. All roles come from
+  the same months, so this is not a forecast into a new calendar period.
+- For learning curves use nested prefixes by E282:curve game hash. Keep
+  settings fixed at the full-training development choice. Report the
+  smaller cases descriptively on development. The confirmation sample
+  stays locked through the development and model freeze.
