@@ -1,6 +1,12 @@
 # Numerical research review checkpoints
 
-Current status, 2026-10-18: numerical research is paused and its usage-monitor
+Current status, 2026-12-29. [Rating research](README.md#rating-research)
+has resumed at the user's request. E281 retained the published accuracy
+models. E282–E284 evaluated both rating modes and E285 investigates
+single-game evidence. The [index](INDEX.md) tracks decisions. No change
+to production scoring or monitoring is authorized by these studies.
+
+Historical status, 2026-10-18: numerical research was paused and its usage-monitor
 schedule is cancelled. [E280](experiments/E280-timestamped-progress-pilot/RESULT.md)
 remains deferred; [P009](promotions/P009-brilliant-evidence-coherence.md) records
 the separately authorized implementation. The conservation policy and next-action

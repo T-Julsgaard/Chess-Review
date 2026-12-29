@@ -106,6 +106,31 @@ gates differ; matching cutoff values does not establish matching labels or an
 implementation of Chess.com's hidden algorithm. Current fitting evidence uses
 no Chess.com review outputs.
 
+## Following a rating through the extension
+
+| Step | Where to look | What to check |
+|---|---|---|
+| Plan the search | [ratingSearchPlan](../../lib/calibrated-review.js) | Player color, selected mode, engine, recorded rating and peer support. SF18 may need an additional fixed-node search. |
+| Evaluate moves | [Engine harness for research](engine.mjs) and [review runtime](../../analysis.js) | Build, network, budget, position history, side to move and the exact played move. Preserve separate depth and fixed-node scores. |
+| Admit evidence | [calibratedReview](../../lib/calibrated-review.js) | Versions, completeness, legal alternatives and the per-side method actually used. Exclude forced moves from numerical decisions. |
+| Compute the estimate | [Public scoring functions](../../lib/public-scoring.js) and [parameters](../../data/calibration.json) | Compare with supported peers or use the build-specific moves regression. Neither estimates an engine's Elo. |
+| Show the number | [estimateElo and ratingValue](../../analysis.js) | Clamp a finite estimate to 0–5000, round to 50, show the method used. A missing value stays unavailable. |
+
+When investigating a report, distinguish **the same number as the
+account**, **the same rounded number after changing moves** and **a
+different method than the one requested**. Check the source of the game
+and whether the import actually contained both ratings. Compare the raw
+estimate, method, eligible decision count and displayed value per side.
+For example, 1510 and 1520 both display 1500. A missing header and a
+valid peer comparison near the median can therefore look similar on
+screen. A Chess.com bot score sheet can lack rating headers altogether.
+
+The engine supplies move evaluations. The models below convert them into
+different statistics. Agreement with the search's first choice is directly
+observable. The player's stable strength, the difficulty of finding a move
+and an Elo value for a single performance require different evidence.
+A high move-quality score alone cannot calibrate those claims.
+
 ## Two rating definitions
 
 Both engines offer both modes; the selected preference persists across engine

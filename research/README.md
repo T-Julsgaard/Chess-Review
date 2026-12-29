@@ -12,12 +12,36 @@ results do not become extension behavior automatically.
 
 Current routing is in [INDEX.md](INDEX.md). The user-requested
 [paired accuracy study](experiments/E281-paired-accuracy/RESULT.md)
-retains the current scoring on both engines. Numerical research is paused.
+retains the current scoring on both engines. Rating research continues below.
 [E280's registered timing run](experiments/E280-timestamped-progress-pilot/RESULT.md)
 remains deferred. [P009](promotions/P009-brilliant-evidence-coherence.md) records
 the separately authorized annotation-evidence implementation. The historical
 numerical decisions remain in [NUMERICAL-REVIEW.md](NUMERICAL-REVIEW.md).
-No replacement accuracy or rating model is confirmed.
+No replacement accuracy or rating model has been promoted.
+
+## Rating research
+
+Start with the [active engine and scoring guide](../tools/calibration/PUBLIC_METHOD.md#following-a-rating-through-the-extension).
+Stockfish supplies position evaluations. The extension separately computes
+move quality, a comparison with peers or a prediction of recorded rating.
+The [fallback record](promotions/P012-rating-fallback.md) explains what
+happens when a peer comparison lacks support.
+
+| Question | Evidence | What remains |
+|---|---|---|
+| Does comparing with peers help? | [E282](experiments/E282-rating-models/RESULT.md) improved predicted quality distributions. The adjusted rating failed the later-game test. | Validate the meaning of the comparison separately from any rating adjustment. |
+| Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |
+| Can we better predict high ratings? | [E284](experiments/E284-high-ratings/RESULT.md) reduced 2200+ error across both engines. For 2500+ players, estimates still averaged about 446 points low with clocks. | Reserve separate elite training, tuning and test quotas in a new period. Check interval coverage and false alarms below 2200. |
+| Does the review recognize excellent play? | [E285](experiments/E285-engine-performance/RESULT.md) tests legal engine play, cross-engine disagreement and rounding. | Compare with independent judgments of performances before attaching a numerical scale. |
+
+For strength prediction, compare absolute error with the shipped and
+previous methods on identical, player-disjoint games. Check bias, large
+errors and uncertainty by rating band. A prediction close to the account
+rating can score well here even after an unusually strong game. For game
+performance, check whether better choices receive credit on the same
+positions and report when engines disagree. Keep synthetic checks and
+human validation separate. The [research protocol](PROTOCOL.md) describes
+the evidence required before a release decision.
 
 ## Start here
 

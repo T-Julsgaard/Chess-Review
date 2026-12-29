@@ -22,7 +22,7 @@ Click the image below to watch the introduction video.
 - **One-click review** of any Chess.com or Lichess game — or paste a game URL / raw PGN.
 - **Accuracy estimates** for both players, calculated from local Stockfish analysis using the extension's scoring rules. Scores can differ from other review tools.
 - **Move classifications** from Brilliant to Blunder, with an evaluation graph and best-move arrows.
-- **Estimated rating** — a rough guide to the level each player performed at in the game.
+- **Estimated rating** — compare this game with peers or estimate a Lichess blitz rating from the moves.
 - **Opening detection** from an offline book, named even for PGNs without headers.
 - **Rated alternatives** while reviewing a game, using the same classification rules
   as the played moves. Exploring does not change the original game or its accuracy.
@@ -105,6 +105,11 @@ no estimate is available. Hover over or focus either estimate to see the method.
 Estimates are rounded to the nearest 50 and can differ substantially from
 account ratings, especially across sites and time controls.
 
+An engine can identify its preferred move in a position. A whole game of
+first choices has no unique human rating. In particular, a lower **Moves
+only** estimate in a bot game can coexist with excellent play. See
+[how the engine, scoring models and display interact](tools/calibration/PUBLIC_METHOD.md#following-a-rating-through-the-extension).
+
 ## Scoring and reproducibility
 
 Chess Review is open source and uses local Stockfish analysis with documented
@@ -136,6 +141,8 @@ baseline. It records reproducible experiments, successful and unsuccessful
 findings, evidence limits and implementation decisions. Research candidates
 become part of the extension only through a documented promotion. See the
 [research index](research/INDEX.md) for current state and next questions.
+The [rating research overview](research/README.md#rating-research) separates
+recorded-rating prediction from recognizing exceptional play in one game.
 
 ## Install
 
