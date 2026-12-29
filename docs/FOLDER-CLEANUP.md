@@ -153,3 +153,24 @@ Maintained-source validation, both engine checksum checks and `git diff --check`
 passed. Only ignored local artifacts and this report changed for this cleanup;
 application test suites were not rerun. Concurrent marketing edits were excluded
 from the cleanup commit.
+
+## Browser test cleanup, 2026-12-29
+
+Removed 940 approved temporary extension copies and isolated browser profiles.
+The inventory matched the original audit before removal. All 940 paths were
+confirmed absent afterward.
+
+| Location | Directories | Files | Logical bytes removed |
+| --- | ---: | ---: | ---: |
+| `web-ext-artifacts/` | 846 | 433,019 | 35,866,146,293 |
+| `scratch/` | 94 | 46,467 | 3,861,846,278 |
+| **Total** | **940** | **479,486** | **39,727,992,571** |
+
+Each selected directory matched a test script's naming pattern and contained
+test or browser profile markers. All were untracked and untouched for over a
+week. Checks excluded links, Git metadata and active browser paths. The two
+directories still in use by Edge, recent tests, screenshots, release archives
+and research outputs were preserved.
+
+Maintained-source and engine verification passed. The latest source, Chrome,
+Edge and Firefox ZIPs matched the checksums in the release record.
