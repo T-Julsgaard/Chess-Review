@@ -14,7 +14,7 @@ services, as described below. Their own privacy notices explain that processing.
 
 ## What the extension does
 
-- In **Learn → Analysis board**, the extension processes a board image you
+- In **Learn → Analysis**, the extension processes a board image you
   select entirely in your browser. It does not upload or save the image. Your
   setup and analysis lines stay in memory while Learn is open. Copying a FEN
   or PGN writes that text to your clipboard.

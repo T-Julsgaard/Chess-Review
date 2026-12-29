@@ -34,7 +34,7 @@ test('puzzle entry, loading errors, filtered empty states and focus restoration 
   assert.ok(doc.querySelector('.learning-workspace'));assert.equal(doc.querySelector('.app').inert,true);
   assert.equal(w.root.querySelector('.learn-brand'),null);
   assert.equal(w.root.querySelector('.learn-header').textContent,'← Back to review');
-  assert.equal(w.page,'puzzles');assert.deepEqual([...w.root.querySelectorAll('.learn-nav button')].map(n=>n.textContent),['Puzzles','Analysis board','Openings','Concepts']);
+  assert.equal(w.page,'puzzles');assert.deepEqual([...w.root.querySelectorAll('.learn-nav button')].map(n=>n.textContent),['Puzzles','Analysis','Openings','Concepts']);
   await w.navigate('concepts');w.filters.search='no such topic';w.render();assert.ok(w.root.querySelector('.learn-empty'));
   w.root.querySelector('.learn-empty button').click();assert.ok(w.root.textContent.includes('Develop your pieces'));
   await w.navigate('openings');w.filters.search='no such opening';w.render();assert.ok(w.root.querySelector('.learn-empty'));

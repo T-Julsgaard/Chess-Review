@@ -44,7 +44,7 @@ Click the image below to watch the introduction video.
 2. Click the extension icon → **Analyze this game**, or press `Ctrl+Shift+Y`.
 3. Stockfish reviews the game in an analysis tab.
 
-For position study, open **Learn → Analysis board**. Drag pieces from the palette,
+For position study, open **Learn → Analysis**. Drag pieces from the palette,
 hold down the eraser to clear squares, paste a FEN, use the current review
 position or load a flat board diagram from a PNG, JPEG or WebP file. Image
 recognition runs offline. Check the pieces, turn and castling rights before

@@ -1,8 +1,8 @@
 /* Keep all four destinations reachable even in a narrow review column. */
 .learning-workspace .learn-nav[data-fluid] { container-type:inline-size; }
 .learning-workspace .learn-nav[data-fluid] .learn-button {
-  flex:1 1 auto; padding-inline:clamp(3px,1.7cqi,14px); font-size:clamp(12px,3.34cqi,15px);
-  white-space:normal; min-width:0; overflow-wrap:anywhere;
+  flex:1 1 0; padding-inline:clamp(3px,1.7cqi,14px); font-size:clamp(12px,3.34cqi,15px);
+  white-space:normal; min-width:min-content; overflow-wrap:break-word;
 }
 @container (max-width:355px) {
   .learning-workspace .learn-nav[data-fluid] .learn-button { padding:5px 2px; }

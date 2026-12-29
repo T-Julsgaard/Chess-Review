@@ -91,7 +91,7 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
       const openingBoard=await run(rect('.board'));
       // Stacked layouts scroll between the board and panel on navigation.
       for(const key of width>=1366?['x','y','width','height']:['width','height'])assert.ok(Math.abs(openingBoard[key]-board[key])<1,'Opening must keep puzzle board '+key+' at '+width);
-      assert.deepEqual(await run("[...document.querySelectorAll('.learn-nav button')].map(n=>n.textContent)"),['Puzzles','Analysis board','Openings','Concepts']);
+      assert.deepEqual(await run("[...document.querySelectorAll('.learn-nav button')].map(n=>n.textContent)"),['Puzzles','Analysis','Openings','Concepts']);
       assert.equal(await run("(()=>{const b=document.querySelector('[data-focus=opening-library]'),head=b.closest('.learn-activity-head');return b.classList.contains('learn-statistics-button')&&Math.abs(b.getBoundingClientRect().right-head.getBoundingClientRect().right)<1;})()"),true,'Opening return must use the puzzle-return style at the right edge');
       assert.equal(await run("document.querySelectorAll('.learn-opening-controls button').length"),2);
       assert.equal(await run("!!document.querySelector('.learn-shell .learn-opening-controls')&&!document.querySelector('.learn-board-dock .learn-opening-controls')"),true);
