@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 692" width="1060" height="692" role="img" aria-labelledby="title desc">
+<title id="title">Error from recorded Lichess blitz ratings</title>
+<desc id="desc">Mean absolute error in rating points for both engines and clock conditions. Lower is better. The accompanying tables include exact values and uncertainty.</desc>
+<rect width="1060" height="692" rx="14" fill="#F4F7F9"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="34" y="43" fill="#152C40" font-weight="700" font-size="28" text-anchor="start">How far off was each estimate?</text>
+<text x="34" y="72" fill="#48657A" font-weight="400" font-size="17" text-anchor="start">Mean absolute error in Lichess blitz rating points. Shorter bars are better.</text>
+<rect x="670" y="36" width="14" height="14" fill="#955831"/>
+<text x="691" y="49" fill="#152C40" font-weight="600" font-size="16" text-anchor="start">Shipped</text>
+<rect x="788" y="36" width="14" height="14" fill="#5b64a3"/>
+<text x="809" y="49" fill="#152C40" font-weight="600" font-size="16" text-anchor="start">E283</text>
+<rect x="906" y="36" width="14" height="14" fill="#007565"/>
+<text x="927" y="49" fill="#152C40" font-weight="600" font-size="16" text-anchor="start">E284</text>
+<text x="195" y="119" fill="#152C40" font-weight="700" font-size="19" text-anchor="start">Ordinary sample</text>
+<text x="195" y="142" fill="#48657A" font-weight="400" font-size="14" text-anchor="start">250 games · 500 players</text>
+<rect x="20" y="159" width="1020" height="106" fill="#ffffff"/>
+<text x="35" y="205" fill="#152C40" font-weight="650" font-size="18" text-anchor="start">Stockfish 19</text>
+<text x="35" y="229" fill="#48657A" font-weight="400" font-size="15" text-anchor="start">As recorded</text>
+<rect x="195" y="176" width="105.21793930006109" height="17" fill="#955831"/>
+<text x="307.21793930006106" y="190" fill="#955831" font-weight="650" font-size="15" text-anchor="start">301</text>
+<rect x="195" y="203" width="84.33527225863943" height="17" fill="#5b64a3"/>
+<text x="286.3352722586394" y="217" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">241</text>
+<rect x="195" y="230" width="81.15907511833416" height="17" fill="#007565"/>
+<text x="283.15907511833416" y="244" fill="#007565" font-weight="650" font-size="15" text-anchor="start">232</text>
+<rect x="20" y="274" width="1020" height="106" fill="#ffffff"/>
+<text x="35" y="320" fill="#152C40" font-weight="650" font-size="18" text-anchor="start">Stockfish 19</text>
+<text x="35" y="344" fill="#48657A" font-weight="400" font-size="15" text-anchor="start">Clocks masked</text>
+<rect x="195" y="291" width="105.21793930006109" height="17" fill="#955831"/>
+<text x="307.21793930006106" y="305" fill="#955831" font-weight="650" font-size="15" text-anchor="start">301</text>
+<rect x="195" y="318" width="87.83148405186913" height="17" fill="#5b64a3"/>
+<text x="289.8314840518691" y="332" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">251</text>
+<rect x="195" y="345" width="84.71917937820088" height="17" fill="#007565"/>
+<text x="286.71917937820086" y="359" fill="#007565" font-weight="650" font-size="15" text-anchor="start">242</text>
+<rect x="20" y="389" width="1020" height="106" fill="#ffffff"/>
+<text x="35" y="435" fill="#152C40" font-weight="650" font-size="18" text-anchor="start">Stockfish 18</text>
+<text x="35" y="459" fill="#48657A" font-weight="400" font-size="15" text-anchor="start">As recorded</text>
+<rect x="195" y="406" width="105.14025594259301" height="17" fill="#955831"/>
+<text x="307.140255942593" y="420" fill="#955831" font-weight="650" font-size="15" text-anchor="start">300</text>
+<rect x="195" y="433" width="84.73073654344142" height="17" fill="#5b64a3"/>
+<text x="286.7307365434414" y="447" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">242</text>
+<rect x="195" y="460" width="81.10428290820936" height="17" fill="#007565"/>
+<text x="283.10428290820937" y="474" fill="#007565" font-weight="650" font-size="15" text-anchor="start">232</text>
+<rect x="20" y="504" width="1020" height="106" fill="#ffffff"/>
+<text x="35" y="550" fill="#152C40" font-weight="650" font-size="18" text-anchor="start">Stockfish 18</text>
+<text x="35" y="574" fill="#48657A" font-weight="400" font-size="15" text-anchor="start">Clocks masked</text>
+<rect x="195" y="521" width="105.14025594259301" height="17" fill="#955831"/>
+<text x="307.140255942593" y="535" fill="#955831" font-weight="650" font-size="15" text-anchor="start">300</text>
+<rect x="195" y="548" width="88.54167091171578" height="17" fill="#5b64a3"/>
+<text x="290.54167091171576" y="562" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">253</text>
+<rect x="195" y="575" width="84.51944740846209" height="17" fill="#007565"/>
+<text x="286.5194474084621" y="589" fill="#007565" font-weight="650" font-size="15" text-anchor="start">241</text>
+<text x="478" y="119" fill="#152C40" font-weight="700" font-size="19" text-anchor="start">2200 and above</text>
+<text x="478" y="142" fill="#48657A" font-weight="400" font-size="14" text-anchor="start">264 games · 469 players</text>
+<rect x="478" y="176" width="156.82607516478186" height="17" fill="#955831"/>
+<text x="641.8260751647819" y="190" fill="#955831" font-weight="650" font-size="15" text-anchor="start">448</text>
+<rect x="478" y="203" width="152.79965434219858" height="17" fill="#5b64a3"/>
+<text x="637.7996543421986" y="217" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">437</text>
+<rect x="478" y="230" width="123.64340233383854" height="17" fill="#007565"/>
+<text x="608.6434023338386" y="244" fill="#007565" font-weight="650" font-size="15" text-anchor="start">353</text>
+<rect x="478" y="291" width="156.82607516478186" height="17" fill="#955831"/>
+<text x="641.8260751647819" y="305" fill="#955831" font-weight="650" font-size="15" text-anchor="start">448</text>
+<rect x="478" y="318" width="159.23949168445165" height="17" fill="#5b64a3"/>
+<text x="644.2394916844517" y="332" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">455</text>
+<rect x="478" y="345" width="131.09091759867312" height="17" fill="#007565"/>
+<text x="616.0909175986731" y="359" fill="#007565" font-weight="650" font-size="15" text-anchor="start">375</text>
+<rect x="478" y="406" width="156.36401464778206" height="17" fill="#955831"/>
+<text x="641.364014647782" y="420" fill="#955831" font-weight="650" font-size="15" text-anchor="start">447</text>
+<rect x="478" y="433" width="154.52304246558649" height="17" fill="#5b64a3"/>
+<text x="639.5230424655865" y="447" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">441</text>
+<rect x="478" y="460" width="125.41349818205524" height="17" fill="#007565"/>
+<text x="610.4134981820553" y="474" fill="#007565" font-weight="650" font-size="15" text-anchor="start">358</text>
+<rect x="478" y="521" width="156.36401464778206" height="17" fill="#955831"/>
+<text x="641.364014647782" y="535" fill="#955831" font-weight="650" font-size="15" text-anchor="start">447</text>
+<rect x="478" y="548" width="160.90915362087875" height="17" fill="#5b64a3"/>
+<text x="645.9091536208788" y="562" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">460</text>
+<rect x="478" y="575" width="132.32628818557097" height="17" fill="#007565"/>
+<text x="617.326288185571" y="589" fill="#007565" font-weight="650" font-size="15" text-anchor="start">378</text>
+<text x="761" y="119" fill="#152C40" font-weight="700" font-size="19" text-anchor="start">2500 and above</text>
+<text x="761" y="142" fill="#48657A" font-weight="400" font-size="14" text-anchor="start">100 games · 143 players</text>
+<rect x="761" y="176" width="198.01548385431965" height="17" fill="#955831"/>
+<text x="966.0154838543197" y="190" fill="#955831" font-weight="650" font-size="15" text-anchor="start">566</text>
+<rect x="761" y="203" width="190.71713578638406" height="17" fill="#5b64a3"/>
+<text x="958.717135786384" y="217" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">545</text>
+<rect x="761" y="230" width="156.29196170791766" height="17" fill="#007565"/>
+<text x="924.2919617079176" y="244" fill="#007565" font-weight="650" font-size="15" text-anchor="start">447</text>
+<rect x="761" y="291" width="198.01548385431965" height="17" fill="#955831"/>
+<text x="966.0154838543197" y="305" fill="#955831" font-weight="650" font-size="15" text-anchor="start">566</text>
+<rect x="761" y="318" width="198.4038253524942" height="17" fill="#5b64a3"/>
+<text x="966.4038253524942" y="332" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">567</text>
+<rect x="761" y="345" width="164.82861818631878" height="17" fill="#007565"/>
+<text x="932.8286181863187" y="359" fill="#007565" font-weight="650" font-size="15" text-anchor="start">471</text>
+<rect x="761" y="406" width="195.69536688549468" height="17" fill="#955831"/>
+<text x="963.6953668854946" y="420" fill="#955831" font-weight="650" font-size="15" text-anchor="start">559</text>
+<rect x="761" y="433" width="190.79861884924367" height="17" fill="#5b64a3"/>
+<text x="958.7986188492437" y="447" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">545</text>
+<rect x="761" y="460" width="156.26964073530473" height="17" fill="#007565"/>
+<text x="924.2696407353047" y="474" fill="#007565" font-weight="650" font-size="15" text-anchor="start">446</text>
+<rect x="761" y="521" width="195.69536688549468" height="17" fill="#955831"/>
+<text x="963.6953668854946" y="535" fill="#955831" font-weight="650" font-size="15" text-anchor="start">559</text>
+<rect x="761" y="548" width="198.09899443905587" height="17" fill="#5b64a3"/>
+<text x="966.0989944390559" y="562" fill="#5b64a3" font-weight="650" font-size="15" text-anchor="start">566</text>
+<rect x="761" y="575" width="164.72317510219318" height="17" fill="#007565"/>
+<text x="932.7231751021932" y="589" fill="#007565" font-weight="650" font-size="15" text-anchor="start">471</text>
+<text x="34" y="646" fill="#48657A" font-weight="400" font-size="15" text-anchor="start">The two upper groups overlap. Each includes targeted games. The ordinary sample was drawn separately.</text>
+<text x="34" y="670" fill="#48657A" font-weight="600" font-size="14" text-anchor="start">E284   /   Recorded rating prediction from one game   /   560 held-out games   /   Research only</text>
+</g></svg>

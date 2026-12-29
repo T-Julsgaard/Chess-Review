@@ -1,0 +1,37 @@
+{
+  "stage": "replay",
+  "revision": "47cab19cc9f24609c9c1e1a5fc7f3fd7a4bc87f4",
+  "code": {
+    "research/experiments/E284-high-ratings/study.mjs": "26935788b6563ecbfdbc6003299ef158cc704aa98322ca76a8353e708e64809d",
+    "research/experiments/E284-high-ratings/audit.mjs": "826ba0f949e13ffb8d1407e6f695e1c553675a1f77e12043300d5a7eec0041eb",
+    "research/experiments/E284-high-ratings/train.json": "c971ba0523937df434d7bb0de89d05737ab8499aefd60c51402882f2df3041ad",
+    "research/experiments/E284-high-ratings/development.json": "08ccc214891feab220c65d678ad8248393bad1bdf103e07d2ab94e107e5b247c",
+    "research/experiments/E284-high-ratings/audit-notes.md": "f0e5dc19256656069a2512d0675d8fd8e2577e971f8996eb102dcddc8892a6d2",
+    "research/experiments/E284-high-ratings/peers.mjs": "a553fc84194dca3b080f1e6548c75f17110396af671490f7897af8f2b5b8fea6",
+    "research/experiments/E284-high-ratings/reference.json": "8450d9e0dabe886d4b9ac12ad5900e2efac021c9adae8dccfc85502bcf035d71",
+    "research/experiments/E282-rating-models/peers.mjs": "535b4467d84cff5341934c069da6ea86b4dad3bf30992444e7d3797d548f7de5",
+    "research/datasets/D006-high-ratings/scores.json": "583cdc9078ac5722995e72a0ca6c8407c9e66a21818926f6f986ea02b52763db",
+    "research/experiments/E283-performance-review/train.json": "63a8caaaa8178a656cdaa2b383fe6437c789d85481bd118247ed43848b3557d4",
+    "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e"
+  },
+  "command": "node research/experiments/E284-high-ratings/study.mjs replay",
+  "seed": 284,
+  "files": {
+    "research/experiments/E284-high-ratings/models.json.gz": "3252fb9135609163cbca70751b46eba36e1ca13c281a8f9a2bb8d4fad8c60d69",
+    "research/experiments/E283-performance-review/models.json.gz": "ae558747bc7e8210a242841922840a171502bd7a282ba17bcc3ab49baa9f1860",
+    "research/experiments/E284-high-ratings/reference.json.gz": "73918bafe4cdbd224a8dcc37b303a4ff3b40979fdceb3f9fd2febc9020ee56dc",
+    "research/experiments/E282-rating-models/models.json.gz": "94838d25bd8f46915a6bcd4acf8c37602dfcf57cff2dda88e5c1d6ffd97cef04",
+    "research/datasets/D006-high-ratings/nodes19.json.gz": "911428fe5f70e87eda906d3d8fc48f63318d1164ffc380d73b2c43cb9806d037",
+    "research/datasets/D006-high-ratings/nodes18.json.gz": "52e2c33688db9f32a48797b2d12460b506b9312d14223f70a4d0d0cc0ddf96d6"
+  },
+  "node": "v26.13.0",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "median": 1589,
+  "freeze": "c971ba0523937df434d7bb0de89d05737ab8499aefd60c51402882f2df3041ad",
+  "scores": "583cdc9078ac5722995e72a0ca6c8407c9e66a21818926f6f986ea02b52763db",
+  "result": "3a343a02edb5d1ff4df56c6ec35060278f069094ca81b15008388e25c5b8aa96",
+  "durationMs": 176488,
+  "peakKiB": 915556
+}

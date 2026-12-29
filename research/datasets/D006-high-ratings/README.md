@@ -1,5 +1,11 @@
 # D006 · Disjoint blitz games for E284
 
+**Consumed 2026-12-29.** All splits are now for development only.
+The [score inventory](scores.json) binds both compact observations.
+See the [completed study](../../experiments/E284-high-ratings/RESULT.md)
+for clean replay instructions. The historical recovery steps below
+apply to interrupted runs before registration of the compact scores.
+
 Local research only. Derived from the 60 registered D001 frames in
 the June, July and August 2026 standard [Lichess open database](https://database.lichess.org/)
 archives, CC0. Rechecked terms and downloaded 2026-12-29. See the

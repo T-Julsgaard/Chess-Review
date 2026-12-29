@@ -1,6 +1,6 @@
 # Research index
 
-Updated: 2026-12-29. E284 targets high-rated players after E283.
+Updated: 2026-12-29. E284 improved high-rating error. Elite estimates remain too low.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -14,7 +14,8 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
-| E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | running | 13,960 distinct games and 560 matched tests planned | Freeze and verify the comparison |
+| E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | reproduced | All eight high-rating contrasts passed on 469 players, short games unresolved | Hold release, test uncertainty and elite thresholds |
+| F029 | [High-rating estimates](findings/F029-high-ratings.md) | recorded | Both engines still underestimated 2500+ players by about 446 points with clocks | Separate elite quotas in every split |
 | E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | complete | Lower average errors, three failures at 2200+. Bounded clock correction and [interactive preview](experiments/E283-performance-review/preview.html) | Hold production |
 | F028 | [Strength and performance](findings/F028-performance-review.md) | recorded | Only SF18 with observed timing passed all measurable guards | Fresh high-rated and clockless evidence before adoption |
 | E282 | [Both rating models](experiments/E282-rating-models/RESULT.md) | complete | Both improve recorded-rating prediction on clocked blitz and peer quality distributions. Adjustment fails later-game gate | No promotion. Missing clocks and rating tails remain unsafe |
@@ -75,7 +76,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | D003 | [Paired prefix view](datasets/D003-paired-prefix/README.md) | registered derivative | 1,800 additional games, 900/300/600, 3,600 distinct players. E281 consumed the test roles | Development reuse only |
 | D004 | [Rating panel](datasets/D004-rating-prefix/README.md) | registered derivative | 5,100 index games, 900 disjoint follow-ups, 11,100 distinct players. E282 consumed the 1,350 test games | Development reuse only |
 | D005 | [Performance review](datasets/D005-performance-review/README.md) | registered derivative | 300 ordinary and 120 enriched blitz games on both engines, all 840 new players consumed by E283 | Development reuse only |
-| D006 | [High-rated players](datasets/D006-high-ratings/README.md) | registered derivative | 27,920 disjoint accounts for E284 | Reserved for E284 |
+| D006 | [High-rated players](datasets/D006-high-ratings/README.md) | registered derivative | 27,920 disjoint accounts consumed by E284 | Development reuse only |
 | E008 | [Human quality curves](experiments/E008-human-quality-curves/RESULT.md) | complete | CP passes joint development screen/replay; WDL fails;23,584 cached searches | Preserve gain alongside E010/E011 failures |
 | F006 | [Fresh human curves](findings/F006-fresh-human-curves.md) | recorded | CP prediction gain at development maturity; no display/adoption claim | Read F009; unchanged candidate is not confirmed |
 | E009 | [Search stability](experiments/E009-search-stability/RESULT.md) | complete | Verified overall failure: CP loss/display mean pass, WDL/rank fail | Distinct frozen-candidate probability stability study |
@@ -182,7 +183,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-29 maintenance boundary these are `E285`, `D007`,
-`F029`, `P013`. Tablebase datasets use their separate `T###` series.
+`F030`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 
