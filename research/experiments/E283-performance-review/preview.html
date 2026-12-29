@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Game review · Performance study</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="line.js"></script>
+  <script defer src="performance.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="../../../pieces-img/cburnett/wN.svg" alt="">Game review</div>
+    <div class="lab">Research preview</div>
+    <label class="picker">Example
+      <select id="example">
+        <option value="strong">Strong game</option>
+        <option value="top">Perfect choices</option>
+        <option value="gap">Missing clocks</option>
+        <option value="elite">Outside peer range</option>
+        <option value="bot">Against a bot</option>
+        <option value="short">Short game</option>
+        <option value="tough">Difficult game</option>
+      </select>
+    </label>
+  </div></header>
+  <main class="wrap">
+    <section class="study" aria-label="Move explorer">
+      <div class="player"><i class="black"></i><b id="opponent"></b><span id="opRating"></span><small>Black</small></div>
+      <div id="board" role="img"></div>
+      <div class="player"><i></i><b>You</b><span id="headerRating"></span><small>White</small></div>
+      <div class="nav">
+        <button id="first" aria-label="First decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 5l-7 7 7 7"/></svg></button>
+        <button id="back" aria-label="Previous decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <output id="move" aria-live="polite"></output>
+        <button id="next" aria-label="Next decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button id="last" aria-label="Last decision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M6 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <section class="review" aria-label="Performance">
+      <div class="switch" role="group" aria-label="Rating method">
+        <button id="context" aria-pressed="true">This game</button>
+        <button id="moves" aria-pressed="false">Moves only</button>
+      </div>
+      <div id="headline" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+        <div id="meter" hidden>
+          <div class="track"><div id="fill"></div><div id="pin"></div></div>
+          <div class="legend"><span>Lower</span><span>Typical</span><span>Higher</span></div>
+        </div>
+      </div>
+      <div class="evidence">
+        <div class="row"><h2>Your decisions</h2><span id="count"></span></div>
+        <div id="strip" role="group" aria-label="Choose a move to inspect"></div>
+        <div class="key" id="key"></div>
+        <div class="detail">
+          <div id="glyph"></div>
+          <div><h3 id="focus"></h3><p id="note"></p></div>
+        </div>
+      </div>
+      <details>
+        <summary>How this was assessed</summary>
+        <p id="why"></p>
+        <p>These examples use an authored chess line with illustrative scores.
+          The prototype does not read your games or run Stockfish.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">Illustrative game and scores · Select a decision or use the arrow keys to explore.</footer>
+</body>
+</html>
