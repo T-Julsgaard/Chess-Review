@@ -1,0 +1,32 @@
+{
+  "stage": "test",
+  "revision": "f3250ef6f5c2671b925b4402448a2bebb02befb0",
+  "code": {
+    "research/experiments/E287-decision-evidence/study.mjs": "dbd64c4c2e1c8997ee26327396178c81bc40a9d99970682c61df58d6fbef648c",
+    "research/experiments/E287-decision-evidence/measure.mjs": "48736ab376d1be3fe38008d9ff34c59118290fce0a06c09423a92a2311984406",
+    "research/experiments/E287-decision-evidence/panel.mjs": "6585761a87a41b1de168b4c4de7fe8f493cbf0ee69648f22ecc4de589c7270f7",
+    "research/experiments/E287-decision-evidence/plan.md": "8cd9b2b0170504199c56fca518413f5042bf46bd251437ecbe794e5445575071",
+    "research/experiments/E284-high-ratings/train.json": "c971ba0523937df434d7bb0de89d05737ab8499aefd60c51402882f2df3041ad",
+    "research/experiments/E283-performance-review/train.json": "63a8caaaa8178a656cdaa2b383fe6437c789d85481bd118247ed43848b3557d4",
+    "research/datasets/D007-decision-evidence/scores.json": "10b2bb225a9b9f282d5be8e91c094d03633b898474419704daa5587af78e2a9f",
+    "research/datasets/D007-decision-evidence/manifest.json": "153e6c2e68b3cad5d7da7dacd2bc4f0242245c0cc3e882bc23a939d88275be15",
+    "research/experiments/E285-engine-performance/performance.mjs": "b78b99ad0883339d38e74db1daed0533ea5abf87198a4935f0fbb35c28b7521c"
+  },
+  "artifacts": {
+    "research/experiments/E283-performance-review/models.json.gz": "ae558747bc7e8210a242841922840a171502bd7a282ba17bcc3ab49baa9f1860",
+    "research/experiments/E284-high-ratings/models.json.gz": "3252fb9135609163cbca70751b46eba36e1ca13c281a8f9a2bb8d4fad8c60d69",
+    "research/datasets/D007-decision-evidence/nodes19.json.gz": "600292272b4977a47067da0cd63c6e2263bc3d66af3f6765c4fed571a068cf7c",
+    "research/datasets/D007-decision-evidence/nodes18.json.gz": "71d6bd4712298baa856d39020175870af23015286723925f3b28468a2a5ab8ec"
+  },
+  "seed": 287,
+  "command": "node research/experiments/E287-decision-evidence/study.mjs test",
+  "dataset": "153e6c2e68b3cad5d7da7dacd2bc4f0242245c0cc3e882bc23a939d88275be15",
+  "collection": "10b2bb225a9b9f282d5be8e91c094d03633b898474419704daa5587af78e2a9f",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "node": "v26.13.0",
+  "result": "ece1694d31d6b45c355e69a1cdba3259952653b896ed2349cc726b1a3284d345",
+  "durationMs": 47797,
+  "peakKiB": 594396
+}

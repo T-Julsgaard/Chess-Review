@@ -1,5 +1,13 @@
 # D007 · Decision evidence
 
+**Consumed 2026-12-29.** Both builds finished 270/270 games.
+The [score inventory](scores.json) pins the two compressed observation
+files. [E287](../../experiments/E287-decision-evidence/RESULT.md)
+evaluated the frozen panel and reproduced the results from a clean
+export. Use for replay and diagnostics only. No fitting, tuning or
+second claim of fresh confirmation. The collection commands below
+describe the original run. No worker needs resuming.
+
 2026-12-29. [E287 protocol](../../experiments/E287-decision-evidence/plan.md)
 and [manifest](manifest.json). Derived from the 60 exact D001 CC0
 Lichess standard game fragments, June–August 2026, already acquired

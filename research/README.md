@@ -33,6 +33,13 @@ happens when a peer comparison lacks support.
 | Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |
 | Can we better predict high ratings? | [E284](experiments/E284-high-ratings/RESULT.md) reduced 2200+ error across both engines. For 2500+ players, estimates still averaged about 446 points low with clocks. | Reserve separate elite training, tuning and test quotas in a new period. Check interval coverage and false alarms below 2200. |
 | Does the review recognize excellent play? | [E285](experiments/E285-engine-performance/RESULT.md) found a 550–600 point median drop when switching the reviewing engine. [E286](experiments/E286-deeper-review/RESULT.md) recovered five descriptions with deeper checks, below target. | Test comprehension of direct move evidence and compare with independent judgments of performances. |
+| Which moves can explain the review? | [E287](experiments/E287-decision-evidence/RESULT.md) found more disagreement when small losses and ties counted alongside first choices. It also confirmed lower strength prediction errors for 81 new players at 2200–2499, with large remaining bias. | Examine a specific loss and [test how players interpret it](experiments/E287-decision-evidence/comprehension.md). |
+
+[Explore the same position with both engines](experiments/E287-decision-evidence/preview.html)
+by opening the file locally alongside its adjacent script. The example
+games are synthetic. Switch reviewers, step through a line or jump to
+the largest measured loss. The [finding](findings/F031-decision-evidence.md)
+explains why the rank of that move can change.
 
 [Switch engines in the offline comparison](experiments/E286-deeper-review/comparison.html)
 by opening the HTML file from a local checkout. The page uses aggregate

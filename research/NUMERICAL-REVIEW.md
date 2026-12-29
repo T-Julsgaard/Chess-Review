@@ -4,6 +4,9 @@ Current status, 2026-12-29. [Rating research](README.md#rating-research)
 has resumed at the user's request. E281 retained the published accuracy
 models. E282–E284 evaluated both rating modes. E285 and E286 found
 substantial [cross-engine sensitivity](findings/F030-engine-performance.md).
+In [E287](experiments/E287-decision-evidence/RESULT.md) a broader move
+count failed the ordinary and short-game checks. The strength candidate
+reduced average error but still underestimated 2200–2499 players.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 
