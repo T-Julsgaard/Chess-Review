@@ -1,7 +1,7 @@
 # Brilliant move rules
 
-Brilliant is an explanation of a strong voluntary piece sacrifice with a material
-investment that is not repaid by a short capture sequence. It is a move annotation,
+Brilliant identifies a strong voluntary piece sacrifice with a lasting material
+investment or a verified forced mating finish. It is a move annotation,
 separate from the evaluation-based accuracy and rating models.
 
 ## Published meaning
@@ -32,7 +32,7 @@ A material heuristic cannot establish human difficulty or aesthetic merit.
    gain are credited before requiring a strictly positive material cost. Thus an
    equal trade does not qualify, but a rook for a minor and pawn can qualify with
    one pawn net loss. This is an explicit design choice, not a fitted size threshold.
-   **Short material refunds do not count as sacrifices.** For each legal acceptance,
+   **Short material refunds normally rule out a sacrifice.** For each legal acceptance,
    a separate bounded material search considers captures and promotions on every
    square for three plies after acceptance, finishing local exchanges at its
    horizon. It includes quiet legal check evasions inside that horizon and lets
@@ -42,6 +42,13 @@ A material heuristic cannot establish human difficulty or aesthetic merit.
    king does not qualify when the immediate reply safely captures a queen elsewhere.
    Capturing a defended queen is not credited at face value: recaptures and
    countercaptures elsewhere can make that apparent refund unprofitable.
+   There is one narrow exception. The original paired search must report mate
+   in two for the top move played. The move gives check, the only legal reply
+   captures the offered piece, and the mover has a legal non-capturing,
+   non-promoting checkmate immediately afterwards. An available material refund
+   cannot erase that mate. The offer still needs positive local cost, voluntary
+   choice and verification against another move. Budget exhaustion never
+   qualifies. No claim is made about the quality of every alternative refund.
 2. **An offer attributable to the move.** Moving the offered piece, creating a
    legal offer or increasing its net exchange cost supplies this evidence. For an
    unmoved piece, compare legal exchanges before and after: releasing a pin or
@@ -64,9 +71,22 @@ A material heuristic cannot establish human difficulty or aesthetic merit.
    the position passes this gate. Escaping a negative mate score is also eligible.
    At +5 or more, or with a pre-existing winning mate,
    the highest-ranked scored root alternative must fall below +5 and must not
-   retain a winning mate. With MultiPV=1, alternative evidence is missing and the
-   detector keeps the ordinary category. A high root score alone is not proof that
-   the sacrifice was unnecessary: it may be the only winning move.
+   retain a winning mate. A high root score alone cannot establish that the
+   sacrifice was unnecessary. It may be the only winning move.
+
+The default one-line review initially keeps the ordinary category. After the
+scoring pass, the existing idle worker checks two lines only at qualifying
+decisive roots missing an alternative. The move must match the paired top
+choice and pass the board and quality checks. Reviews already requesting more
+lines use the same background pass. Verification uses the original history,
+review depth and a single worker with a 16 MiB hash. Interrupted attempts yield
+to interaction. Closing a review before completion can leave a provisional Best.
+Only compatible saved annotation results are reused. The extra search must
+confirm the same top move and mate distance, or still show a clear win for a
+centipawn root. A conflicting or incomplete result keeps the ordinary category.
+The targeted check does not enable Great, change panel preferences or replace
+the original best/played scores. Existing games are checked on review, without
+a bulk reanalysis of the library.
 
 Root alternatives must have exact scores at the same reported depth as the top
 line, with the expected MultiPV rank and a top PV matching the final best move.
@@ -127,9 +147,14 @@ continuation.
 
 Existing shallow or unstable evaluations can misjudge soundness. Multiple scored
 root alternatives help with already-winning positions, but do not measure human
-difficulty or prove that a move is unique. With one line, some genuine only-winning
-sacrifices will receive Best/Excellent instead. No additional engine searches are
-scheduled automatically by this rule.
+difficulty or prove that a move is unique. The extra search costs engine time
+only for candidates in a default review. No deeper search is scheduled to
+settle disagreements.
+
+Insights use the identified offer, including an unmoved piece. A forced
+acceptance followed by a legal fork in the saved reply can explain the idea.
+That line alone does not establish a safe material recovery. Engine explanations
+use a shorter alternative and the existing two-line layout limit in both modes.
 
 ## Integration boundary
 
@@ -148,6 +173,20 @@ or fitting rating-dependent annotation weights would change this boundary and
 require a new prespecified experiment. They are not part of the current model.
 
 ## Verification
+
+The composed positions below can be pasted as setup PGNs. Use one analysis
+line at review depth 16, let the background check finish, and compare the
+first move. Both bundled engines were checked. No rating is required.
+
+| FEN | Move | Expected | Reason |
+| --- | --- | --- | --- |
+| `5r1k/p2n2pp/7N/3Q4/q7/8/PPP5/1K6 w - - 0 1` | Qg8+ | Brilliant | Only winning move found, Rxg8 Nf7# |
+| `5r1k/p2n2pp/7N/3Q4/q7/8/PPP5/1K1R4 w - - 0 1` | Qg8+ | Best | Nf7+ also wins easily |
+| `r4r1k/p2n2np/5b1N/3Q4/1q6/8/P1P5/1RK5 w - - 0 1` | Qg8+ | Brilliant | Rxg8 Nf7# despite the availability of Rxb4 |
+| `4bk2/5pp1/q7/1N6/8/8/5PP1/4R1K1 w - - 0 1` | Rxe8+ | Brilliant | Kxe8 Nc7+ forks the king and queen |
+
+Run `node --test tests/brilliant-verification.test.mjs tests/brilliant.test.mjs tests/background-annotations.test.mjs`
+for the controlled classifier, persistence, legal continuations and worker checks.
 
 The reported bishop offer can be reproduced from this position. The continuation
 shows hypothetical acceptance, not the opponent's best defense or a recorded game:

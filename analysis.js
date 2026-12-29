@@ -175,7 +175,7 @@ const NOTEWORTHY = new Set(["brilliant","great","inacc","mistake","miss","blunde
 // eval drops after your move vs. the best continuation; a "sacrifice" is a real, voluntary
 // give-up of material (not a recapture/trade), detected on the board.
 const QUALITY_DESC = {
-  brilliant: "A strong, sound piece sacrifice with a lasting material investment. Ordinary trades, offers repaid by a short capture sequence, and unnecessary sacrifices in clearly winning positions do not count.",
+  brilliant: "A sound piece sacrifice that matters to the position. Stockfish may check another move in the background before awarding Brilliant.",
   great:     "An only-good move that capitalises on the opponent's mistake or blunder.",
   best:      "Exactly the engine's top move — the best possible move in the position (also shown for forced, only-legal moves).",
   excellent: "An alternative nearly as strong as the engine's top move: loses less than 2 percentage points in estimated winning chances, or begins or preserves a forced mate.",
@@ -831,7 +831,7 @@ function playWrongSound() {
 const S = {
   pgn: "", headers: {}, meta: {}, blank: false,
   positions: [], clocks: [], evals: [], bests: [],
-  classif: [], accMove: [], moveGrades: [], searchPreviews: [], _sacCache: [], _forcedCache: [],
+  classif: [], accMove: [], moveGrades: [], searchPreviews: [], _sacCache: [], _offers: [], _forcedCache: [], brilliantChecks: [],
   players: { w: {}, b: {} }, meSide: "w",
   // Both accuracy aliases use the active engine's scorer, independent of annotations.
   acc: { w: null, b: null }, accElo: { w: null, b: null }, counts: { w: {}, b: {} },
@@ -1206,11 +1206,21 @@ function shortCaptureGain(chess, plies, budget) {
   memo.set(key, best);
   return best;
 }
-function hasLastingOffer(chess, square, credit, budget) {
-  for (const m of chess.moves({ verbose: true }).filter(m => m.to === square && m.captured)) {
-    const recovery = shortCaptureGain(new Chess(m.after), 3, budget);
+function hasLastingOffer(chess, square, credit, budget, offer) {
+  const replies = chess.moves({ verbose: true });
+  for (const m of replies.filter(m => m.to === square && m.captured)) {
+    const accepted = new Chess(m.after);
+    const recovery = shortCaptureGain(accepted, 3, budget);
     if (recovery == null) return false;
-    if (captureMaterial(m) - credit - recovery > 0) return true;
+    const refunded = captureMaterial(m) - credit <= recovery;
+    // A material-only search can prefer taking the queen to delivering mate.
+    // Only override it for a forced acceptance and a non-capturing mate in one.
+    // The classifier separately requires the original root to confirm mate in two.
+    if (refunded && !(replies.length === 1 && chess.isCheck()
+      && accepted.moves({verbose: true}).some(r => !r.captured && !r.promotion && r.san.endsWith("#")))) continue;
+    if (offer) Object.assign(offer, {square, type: m.captured, mateOnly: refunded,
+      forcedReply: replies.length === 1 ? m.lan : null, stalemate: accepted.isStalemate()});
+    return true;
   }
   return false;
 }
@@ -1218,7 +1228,7 @@ function hasLastingOffer(chess, square, credit, budget) {
 // captured by the played move is credited first, so equal/profitable trades do not count. A rook
 // for a minor and pawn can still count (one pawn net); there is no fitted sacrifice-size threshold.
 // The opponent need not accept the offer in the game. Budget exhaustion withholds the annotation.
-function isSacrifice(move) {
+function isSacrifice(move, offer) {
   let after, before;
   try { after = new Chess(move.after); before = new Chess(move.before); } catch { return false; }
   if (before.turn() !== move.color || after.turn() !== _opp(move.color)) return false;
@@ -1262,7 +1272,7 @@ function isSacrifice(move) {
       }
     }
     if (couldBeSaved(before, source, move.color, budget)
-      && hasLastingOffer(after, square, captured, recoveryBudget)) return true;
+      && hasLastingOffer(after, square, captured, recoveryBudget, offer)) return true;
   }
   return false;
 }
@@ -1270,33 +1280,54 @@ function isSacrifice(move) {
 const BRILLIANT_POLICY = { minAfterPawns: -0.5, clearlyWinningPawns: 5 };
 function brilliantEligible(i, mover, std, wpDrop, state) {
   if (std[i] !== "excellent" || !Number.isFinite(wpDrop?.[i])) return false;
-  const root = annotationRoot(i - 1, state), topLine = root?.lines?.[0];
+  const original = state.bests[i - 1];
+  const root = annotationRoot(i - 1, state, true), topLine = root?.lines?.[0];
   const afterLine = state.bests[i]?.lines?.[0];
-  if ([topLine, ...(state.annotationEvidence[i]?.paired ? [] : [afterLine])].some(l => l?.bound && l.bound !== "exact")) return false;
+  const paired = state.annotationEvidence[i]?.paired;
+  if ([original?.lines?.[0], topLine, paired ? null : afterLine].some(l => l?.bound && l.bound !== "exact")) return false;
   const after = decisionPawns(i, "played", mover, state), before = decisionPawns(i, "best", mover, state);
   const mateAfter = decisionMate(i, "played", mover, state), mateBefore = decisionMate(i, "best", mover, state);
   if (!Number.isFinite(after) || !Number.isFinite(before)
     || (mateAfter != null ? mateAfter <= 0 : after < BRILLIANT_POLICY.minAfterPawns)) return false;
   // A sound offer in an undecided position does not depend on a preceding opponent error.
-  if (!(mateBefore > 0) && before < BRILLIANT_POLICY.clearlyWinningPawns) return true;
+  const decisive = mateBefore > 0 || before >= BRILLIANT_POLICY.clearlyWinningPawns;
+  if (!decisive) return _sacAt(i, state) && !state._offers[i]?.mateOnly;
   // Root MultiPV scores are already from the mover's perspective, unlike state.evals. The
-  // highest-ranked other move tests whether a clearly winning alternative is available. With
-  // only one line this counterfactual is unknown: keep Best/Excellent instead of inventing it.
+  // highest-ranked other move tests whether a clearly winning alternative is available.
+  // A non-top move already has a winning alternative in the original scoring search.
   const p = state.positions[i], played = (p.from || "") + (p.to || "") + (p.promotion || "");
   const topMove = (topLine?.pv || "").split(" ")[0];
-  if (!topMove || topMove !== root?.bestmove || topLine?.multipv !== 1 || !topLine.depth) return false;
-  const rank = topMove === played ? 2 : 1;
-  const line = root.lines.find(l => l.multipv === rank);
-  if (!line || line.bound !== "exact" || line.depth !== topLine.depth) return false;
+  if (original?.bestmove !== played || !_sacAt(i, state)) return false;
+  if (state._offers[i]?.mateOnly && !(paired && mateBefore === 2 && mateAfter === 2)) return false;
+  if (topMove !== played || topMove !== root?.bestmove || topLine?.multipv !== 1 || topLine.bound !== "exact"
+    || !Number.isInteger(topLine.depth) || topLine.depth <= 0) return false;
+  if (paired && root === original && root.lines.length === 1) {
+    state.brilliantChecks.push(i - 1);
+    return false;
+  }
+  if (root !== original) {
+    // A verification search can disagree with the scoring pass. Require the
+    // same winning move and mate evidence, without replacing the paired score.
+    const score = topLine.score;
+    if (topLine.depth < reviewDepth() || !score) return false;
+    if (mateBefore > 0) {
+      if (score.mate !== mateBefore) return false;
+    } else if (score.mate != null ? !Number.isInteger(score.mate) || score.mate <= 0
+      : !Number.isFinite(score.cp) || score.cp / 100 < BRILLIANT_POLICY.clearlyWinningPawns) return false;
+  }
+  const line = root.lines[1], other = (line?.pv || "").split(" ")[0];
+  if (line?.multipv !== 2 || line.bound !== "exact" || line.depth !== topLine.depth || !other || other === played) return false;
+  const legal = new Chess(state.positions[i - 1].fen).moves({verbose: true}).map(m => m.lan);
+  if (!legal.includes(played) || !legal.includes(other)) return false;
   const alternative = line.score;
   if (!alternative) return false;
-  if (alternative.mate != null) return alternative.mate < 0;
+  if (alternative.mate != null) return Number.isInteger(alternative.mate) && alternative.mate < 0;
   return Number.isFinite(alternative.cp) && alternative.cp / 100 < BRILLIANT_POLICY.clearlyWinningPawns;
 }
 // Annotation searches never replace the original best/played pair used by numerical scoring.
-function annotationRoot(index, state = S) {
+function annotationRoot(index, state = S, brilliant = false) {
   const root = state.bests[index], extra = root?.annotationSearch;
-  return state.settings.classifyLines > 1 && extra?.key === engineContextKey(state.positions[index].fen, searchHistory(state.positions, index))
+  return (brilliant || state.settings.classifyLines > 1) && extra && extra.key === engineContextKey(state.positions[index].fen, searchHistory(state.positions, index))
     ? extra.result : root;
 }
 // Great means finding the only good reply, not merely replying after an error. The runner-up
@@ -1375,7 +1406,7 @@ function classifyMove(i, mover, isTop, book, std, loss, wpDrop, state = S) {
   const beforeMate = decisionMate(i, "best", mover, state), afterMate = decisionMate(i, "played", mover, state);
   const soundMate = !(beforeMate > 0) || (afterMate > 0 && keepMating(i));
   // Legal exchange searches are needed only after the cheap scoring conditions pass.
-  if (soundMate && brilliantEligible(i, mover, std, wpDrop, state) && _sacAt(i, state)) return "brilliant";
+  if (soundMate && brilliantEligible(i, mover, std, wpDrop, state)) return "brilliant";
 
   // Great — an only-good move that capitalises on the opponent's mistake/blunder.
   if (!previousMiss && wasNotMateRel(0) && notMateRel && std[i] === "excellent"
@@ -1442,6 +1473,7 @@ function classifyVariationMoves() {
     bests,
     settings: S.settings, players: S.players, openingHeader: S.openingHeader,
     _sacCache: [...S._sacCache.slice(0, branch + 1), ...nodes.map(p => p._sac)],
+    _offers: [...S._offers.slice(0, branch + 1), ...nodes.map(p => p._offer)],
     _forcedCache: [...S._forcedCache.slice(0, branch + 1), ...nodes.map(p => p._forced)],
     total: branch + nodes.length,
   };
@@ -1451,6 +1483,7 @@ function classifyVariationMoves() {
     p.classif = state.classif[ply];
     p.moveGrade = state.moveGrades[ply];
     p._sac = state._sacCache[ply];
+    p._offer = state._offers[ply];
     p._forced = state._forcedCache[ply];
   });
 }
@@ -1473,8 +1506,10 @@ function _sacAt(i, state = S) {
   if (state._sacCache[i] !== undefined) return state._sacCache[i];
   const p = state.positions[i];
   let v = false;
+  const offer = {};
   if (p) v = isSacrifice({ before: state.positions[i - 1].fen, after: p.fen,
-    prior: state.positions[i - 2]?.fen, color: p.color, captured: p.captured, from: p.from, promotion: p.promotion });
+    prior: state.positions[i - 2]?.fen, color: p.color, captured: p.captured, from: p.from, promotion: p.promotion }, offer);
+  (state._offers ??= [])[i] = v ? offer : null;
   state._sacCache[i] = v;
   return v;
 }
@@ -1501,7 +1536,12 @@ function classifyLine(state) {
   state.accMove = new Array(N + 1).fill(null);
   state.moveGrades = new Array(N + 1).fill(null);
   state.annotationEvidence = new Array(N + 1).fill(null);
-  if (!state._sacCache || state._sacCache.length !== N + 1) { state._sacCache = new Array(N + 1).fill(undefined); state._forcedCache = new Array(N + 1).fill(undefined); }
+  state.brilliantChecks = [];
+  if (!state._sacCache || state._sacCache.length !== N + 1) {
+    state._sacCache = new Array(N + 1).fill(undefined);
+    state._forcedCache = new Array(N + 1).fill(undefined);
+    state._offers = new Array(N + 1);
+  }
 
   // Per-ply inputs for the ported classifier. The classifier only ever looks BACKWARDS, so one
   // forward pass to fill std/loss/sac/isTop is enough; a second pass assigns the final category.
@@ -1562,7 +1602,7 @@ function computeDerived() {
     const preview = { ...S,
       evals: S.evals.map((e, i) => S.searchPreviews[i] ? whiteRel(S.searchPreviews[i].score, S.positions[i].fen) : e),
       bests: S.bests.map((b, i) => S.searchPreviews[i] || b),
-      _sacCache: [...S._sacCache], _forcedCache: [...S._forcedCache],
+      _sacCache: [...S._sacCache], _forcedCache: [...S._forcedCache], _offers: [...S._offers],
     };
     classifyLine(preview);
     S.classif = preview.classif; S.moveGrades = preview.moveGrades;
@@ -5057,6 +5097,8 @@ function playedMoveExplanation(ply, variation = null) {
   }
   return explainMove({
     beforeFen: before.fen, afterFen: after.fen, category: variation ? after.classif : S.classif[ply],
+    brilliantOffer: variation ? after._offer : S._offers[ply],
+    playedScore: variation ? null : S.annotationEvidence?.[ply]?.played,
     earlierFens: earlier.map(position => position.fen), earlierScores,
     viewerSide: S.playerKnown === true ? S.meSide : null,
     beforeScore: variation ? before.eval : S.evals[ply - 1], afterScore: variation ? after.eval : S.evals[ply],
@@ -5151,7 +5193,7 @@ function renderMoveComment(variation = null) {
   if (explanation) {
     clearTimeout(_typeT); coachTalk(false);
     const parts = [...explanation.summaryParts];
-    if (dopamine) {
+    if (dopamine && cls !== "brilliant") {
       const length = _ipText.length + (explanation.detail ? explanation.detail.length + 1 : 0);
       writeExplanation(txt, _ipText, {key: sig, fresh, length, parts, onMove: showMove});
       if (explanation.detail) {
@@ -6631,7 +6673,7 @@ function backgroundAnalysisBusy() {
 }
 function rememberAnnotationSearch(i, key, count, result) {
   const root = S.bests[i], top = result?.lines?.find(line => line.multipv === 1);
-  if (S.settings.classifyLines <= 1 || !root || i >= S.total || count < 2
+  if ((S.settings.classifyLines <= 1 && !S.brilliantChecks.includes(i)) || !root || i >= S.total || count < 2
     || key !== panelContextKey(i) || !top || !Number.isInteger(top.depth) || top.depth < reviewDepth()
     || result.bestmove !== (top.pv || '').split(' ')[0]) return false;
   const legal = new Set(new Chess(S.positions[i].fen).moves({verbose: true}).map(move => move.lan));
@@ -6665,9 +6707,10 @@ function stopPanelPrecalculation() {
   panelWarmJob = null;
 }
 function schedulePanelPrecalculation() {
-  const count = Math.max(enginePanelLineCount(), S.settings.classifyLines || 1);
-  if (S.blank || S.analyzing || S.analysisError || count <= 1 && !S._panelNeedsLive) return;
-  const context = JSON.stringify([S.batchGen, S.pgn, panelContextKey(0), count, S.settings.classifyLines]);
+  const panelCount = Math.max(enginePanelLineCount(), S.settings.classifyLines || 1);
+  const targeted = panelCount === 1 && !S._panelNeedsLive;
+  if (S.blank || S.analyzing || S.analysisError || (targeted && !S.brilliantChecks.length)) return;
+  const context = JSON.stringify([S.batchGen, S.pgn, panelContextKey(0), panelCount, S.settings.classifyLines]);
   if (panelWarmJob?.context === context) return;
   stopPanelPrecalculation();
   const job = {context, cancelled: false, engine: null, idx: null, pending: null, interrupted: false, dirty: false};
@@ -6677,16 +6720,26 @@ function schedulePanelPrecalculation() {
   job.timer = setTimeout(() => { job.promise = (async () => {
     try {
       if (!await waitForBackgroundAnalysis(job, 500)) return;
-      const order = [S.idx, ...positions.map((_, i) => i).filter(i => i !== S.idx)];
-      for (let cursor = 0; cursor < order.length; cursor++) {
-        const i = order[cursor];
+      // Prioritize rare decisive offers. A one-line review normally visits only
+      // those roots, without filling the panel cache or enabling Great.
+      const order = new Set(S.brilliantChecks);
+      if (!targeted) {
+        order.add(S.idx);
+        positions.forEach((_, i) => order.add(i));
+      }
+      const indices = [...order];
+      for (let cursor = 0; cursor < indices.length; cursor++) {
+        const i = indices[cursor];
         if (job.cancelled || S.positions !== positions || S.analyzing) return;
         if (!S.bests[i]?.lines || terminalScore(positions[i].fen)) continue;
+        const verify = S.brilliantChecks.includes(i);
+        if (targeted && !verify) continue;
+        const count = verify ? Math.max(2, panelCount) : panelCount;
         const key = panelContextKey(i);
         if (S._panelRequest?.key === key && S._panelRequest.count >= count) await S._panelRequest.promise;
         if (job.cancelled) return;
         const cached = cachedPanelLines(i);
-        if (cached?.count >= count || !S._panelNeedsLive && S.bests[i].lines.length >= count) continue;
+        if (!verify && (cached?.count >= count || !S._panelNeedsLive && S.bests[i].lines.length >= count)) continue;
         const extra = S.bests[i].annotationSearch;
         if (extra?.key === key && extra.count >= count) {
           rememberPanelLines(i, key, count, extra.result.lines); continue;
@@ -6710,11 +6763,13 @@ function schedulePanelPrecalculation() {
           if (!await waitForBackgroundAnalysis(job, 500)) return;
           cursor--; continue;
         }
-        const entry = rememberPanelLines(i, key, count, result.lines);
         job.dirty = rememberAnnotationSearch(i, key, count, result) || job.dirty;
-        if (!S.analysisMode && S.idx === i) {
-          S._panelCache = entry;
-          renderEngineCurrent();
+        if (!targeted) {
+          const entry = rememberPanelLines(i, key, panelCount, result.lines.slice(0, panelCount));
+          if (!S.analysisMode && S.idx === i) {
+            S._panelCache = entry;
+            renderEngineCurrent();
+          }
         }
         if (!await waitForBackgroundAnalysis(job, Math.max(250, (Date.now() - started) * 3))) return;
       }
