@@ -1,6 +1,6 @@
 # Research index
 
-Updated: 2026-12-29. E285 and E286 reproduced. Hold the performance label and deeper searches.
+Updated: 2026-12-29. E287 checks decision evidence on fresh games after E285 and E286.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -14,6 +14,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | registered | Paired build comparison and local preview | Freeze D007 |
 | E286 | [Deeper review](experiments/E286-deeper-review/RESULT.md) | reproduced | Cross-engine descriptions rose to 12 and 15 of 24, below 18 | Hold, test comprehension of direct evidence |
 | E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | reproduced | Only 9 and 13 of 24 cross-engine descriptions passed per direction | See E286 for the deeper test |
 | F030 | [Engine agreement](findings/F030-engine-performance.md) | recorded | [Offline comparison](experiments/E286-deeper-review/comparison.html) of identical moves reviewed by different builds | Require independent human judgments and fresh games |
@@ -185,7 +186,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-29 maintenance boundary these are `E287`, `D007`,
+directory first. At the 2026-12-29 maintenance boundary these are `E288`, `D008`,
 `F031`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
