@@ -21,3 +21,21 @@ clock annotation per ply. Development is called validation in code.
 Every fourth single starts at zero within role, giving 1,951 depth games.
 No independent external validation, ratings outside this pool, or license
 to substitute other sources is implied.
+
+## E282 score inputs
+
+The committed observations.json binds nine compressed files of ordered
+records [game digest, plies] by protocol and split. Each ply holds the
+unrestricted best search and, only if different, the restricted played
+search. Tuples hold best move, CP or null, mate or null, then optional
+W/D/L. The digest covers the whole normalized game, roles and clock vector.
+The history is the exact prefix up to that ply. All downstream scores
+are lossless. The registration pass verified legality, exact raw PV/score,
+node/depth records, counts, source hashes and every checkpoint against
+the inventory, including all 847,362 plies. Local timing and raw UCI logs
+stay under research/runs/E282/collection-v1. These 10,409,895 bytes of
+compact inputs allow exact numerical replay without local logs. Recollect
+only in an empty run location using the collector and parents in the
+inventory session, with D001 D002 collect admission. Then register.mjs
+at the recorded revision builds this derivative. Search wall times,
+session identifiers and their hashes will vary. Never replace frozen inputs.
