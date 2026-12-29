@@ -45,12 +45,18 @@ Click the image below to watch the introduction video.
 3. Stockfish reviews the game in an analysis tab.
 
 For position study, open **Learn → Analysis board**. Drag pieces from the palette,
-paste a FEN, use the current review position or load a flat board diagram from
-a PNG, JPEG or WebP file. Image recognition runs offline. Check the pieces,
-orientation, turn and castling rights before choosing **Start analysis**.
+hold down the eraser to clear squares, paste a FEN, use the current review
+position or load a flat board diagram from a PNG, JPEG or WebP file. Image
+recognition runs offline. Check the pieces, turn and castling rights before
+choosing **Start analysis**.
 Play moves for both sides and use the arrow keys to revisit positions. Trying a
 different move keeps the original continuation under **Other lines** at the fork.
 Copy the current FEN or the active line as PGN before leaving Learn.
+
+**Play a coach** starts a game from the same position against one of ten coaches,
+rated from 300 to 2700. Stockfish limits its own strength for ratings of 1320 and
+up; the weaker coaches pick from a shallow search and slip more often. Ratings are
+approximate. Take moves back at any time, or open the game in the analysis board.
 
 For **Chess.com bot games**, open the finished game with its move list and result
 visible and choose **Analyze with Chess Review**. The extension replays the moves

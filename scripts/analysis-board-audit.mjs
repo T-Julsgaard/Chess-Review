@@ -64,6 +64,11 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await waitFor(review,"/Check the position|Could not read/.test(document.querySelector('.study-panel').textContent)",'Image recognition');
   assert.equal(await run("document.querySelector('.study-input input').value.split(' ')[0]"),
     DEFAULT_POSITION.split(' ')[0].replace('8/8/PPPPPPPP','4P3/8/PPPP1PPP'));
+  // One held stroke of the eraser clears every square it crosses.
+  await click('[data-focus="study-Start position"]');
+  await click('[data-focus=study-Eraser]');
+  await drag('[data-square=a2]','[data-square=h2]');
+  assert.equal(await run("document.querySelectorAll('.learn-square .piece-img').length"),24);
   await click('[data-focus="study-Start position"]');
   await click('.study-primary');
   await waitFor(review,"document.querySelector('.study-best')?.disabled===false",'Stockfish');
@@ -76,6 +81,16 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await click('[data-focus="study-Clear board"]');
   await click('.study-primary');
   assert.ok(await run("!!document.querySelector('.study-error')"));
+  // Against a coach: the first move starts the game, and the portrait survives the redraws.
+  await click('[data-focus="study-Start position"]');
+  await click('[data-focus="study-Play a coach"]');
+  await click('[data-focus=coach-drunk_uncle]');
+  await waitFor(review,"!!document.querySelector('.coach-frame')",'Coach portrait');
+  await run("window.coachFrame=document.querySelector('.coach-frame'); true");
+  await drag('[data-square=e2]','[data-square=e4]');
+  await waitFor(review,"document.querySelectorAll('.study-moves button').length===2",'Coach reply');
+  assert.ok(await run("window.coachFrame===document.querySelector('.coach-frame')"));
+  await shot('coach');
   await click('.learn-nav [data-focus=puzzles]');
   await waitFor(review,"!!document.querySelector('.learn-puzzles')",'Return to puzzles');
   console.log('Analysis board passed');

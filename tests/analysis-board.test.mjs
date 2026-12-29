@@ -4,6 +4,10 @@ import {JSDOM} from 'jsdom';
 import {DEFAULT_POSITION} from '../lib/chess.js';
 import {PositionEditor, checkedPosition, EMPTY} from '../lib/learning/position-editor.js';
 import {LearningWorkspace} from '../lib/learning/workspace.js';
+import {COACHES, chooseMove, engineOptions, searchPlan} from '../lib/learning/coaches.js';
+import {workspaceMessages} from '../lib/i18n/workspace-messages.js';
+import {WORKSPACE_LANGUAGES} from '../lib/i18n/languages.js';
+import {readFileSync} from 'node:fs';
 
 async function setup(t,engine) {
   const dom = new JSDOM('<div id="root"><div class="app"></div></div>',{url:'https://extension.test'});
@@ -75,8 +79,7 @@ test('FEN load and legal moves use the selected side, move number and history',a
   const input = get('.study-input input');
   input.value=fen;
   input.dispatchEvent(new w.doc.defaultView.Event('input'));
-  click('Load');
-  assert.equal(w.currentFen(),fen);
+  assert.equal(w.currentFen(),fen,'a complete FEN loads as soon as it is pasted');
   click('Start analysis');
   await w.analysisRequest;
   assert.equal(get('.study-score').textContent,'-0.31');
@@ -126,13 +129,156 @@ test('stale image reads are discarded and the detected placement stays editable'
   assert.ok(first.stopped);
   assert.equal(w.currentFen(),EMPTY);
   w.study.scan(file);
-  w.study.worker.onmessage({data:{placement:'7k/8/8/8/8/8/8/K7',uncertain:['a1']}});
+  w.study.worker.onmessage({data:{placement:'7k/8/8/8/8/8/8/K7',uncertain:['a1'],flipped:true}});
   assert.ok(get('[data-square=a1].setup-uncertain'));
-  click('Rotate position');
-  assert.ok(get('[data-square=h8].setup-uncertain'));
-  assert.equal(w.currentFen(),'7K/8/8/8/8/8/8/k7 w - - 0 1');
+  assert.equal(w.currentFen(),'7k/8/8/8/8/8/8/K7 w - - 0 1');
+  assert.equal(get('[data-square]').dataset.square,'h1','the board faces the way the image does');
   w.study.scan(file);
   const worker = w.study.worker;
   await w.navigate('openings');
   assert.ok(worker.stopped);
+});
+
+test('holding the eraser clears every square the pointer crosses',async t=>{
+  const {w,get,click} = await setup(t);
+  const view = w.doc.defaultView, board = get('.learn-board');
+  const cell = (x,y)=>get('[data-square='+'abcdefgh'[Math.floor(x/10)]+(8-Math.floor(y/10))+']');
+  w.doc.elementFromPoint = cell;
+  board.getBoundingClientRect = ()=>({width:80,height:80,left:0,top:0});
+  const fire = (target,type,x,y,o={})=>{
+    const event = new view.MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button:0,...o});
+    Object.defineProperties(event,{pointerId:{value:1},isPrimary:{value:true}});
+    target.dispatchEvent(event);
+  };
+  click('Eraser');
+  assert.ok(get('.setup-erase'));
+  fire(cell(5,65),'pointerdown',5,65);
+  assert.equal(get('[data-square=a2] img'),null,'the first square clears on press');
+  fire(view,'pointermove',75,65); // One event across the whole rank.
+  fire(view,'pointerup',75,65);
+  assert.equal(w.currentFen().split(' ')[0],'rnbqkbnr/pppppppp/8/8/8/8/8/RNBQKBNR');
+  assert.ok(get('.setup-erase'),'the eraser stays selected');
+  fire(view,'pointermove',75,75);
+  assert.ok(get('[data-square=h1] img'),'moving without the button held erases nothing');
+});
+
+// A coach that answers from a list of replies and records how it was asked.
+function coachEngine(replies) {
+  const log = {options:[],searches:[]};
+  return {log,async setOptions(options){log.options.push(options);},
+    async analyse(fen,depth,lines,history){
+      log.searches.push({fen,depth,lines,moves:history.moves});
+      const pv = replies.shift();
+      return {bestmove:pv,score:{cp:20},pv,lines:[{pv,score:{cp:20}}]};
+    },stop(){},cancelPending(){},terminate(){log.terminated=true;}};
+}
+const until = async (check,what)=>{
+  for (let i=0;i<200;i++) { if (check()) return; await new Promise(done=>setTimeout(done,5)); }
+  assert.fail(what);
+};
+async function coachSetup(t,replies) {
+  const engine = coachEngine(replies), a = await setup(t,engine);
+  a.w.settings = ()=>({uiAnim:false,moveAnim:false});
+  a.click('Play a coach');
+  return {...a,log:engine.log,moves:()=>a.w.puzzleAnalysis?.line.join(' '),status:()=>a.get('.coach-status').textContent};
+}
+
+test('moving a piece starts a coach game without any engine advice on screen',async t=>{
+  const {w,get,click,log,moves,status} = await coachSetup(t,['e7e5','b8c6']);
+  assert.equal(w.root.querySelectorAll('.coach-roster button').length,COACHES.length);
+  get('[data-focus=coach-mentor]').click();
+  assert.equal(get('.coach-stage h2').textContent,'Ralph');
+  const frame = get('.coach-live iframe');
+  w.submitMove('e2e4');
+  assert.equal(status(),'Thinking…');
+  w.submitMove('d7d5');
+  await until(()=>moves()==='e2e4 e7e5','the coach replies');
+  assert.equal(status(),'Your move');
+  assert.deepEqual(log.options,[{'Skill Level':20,UCI_LimitStrength:true,UCI_Elo:1700}]);
+  assert.equal(get('.coach-live iframe'),frame,'redraws must not reload the live portrait');
+  assert.equal(get('.evalbar'),null);
+  assert.equal(get('.puzzle-analysis-arrow'),null);
+  w.submitMove('g1f3');
+  await until(()=>moves()==='e2e4 e7e5 g1f3 b8c6','the second reply');
+  assert.deepEqual(log.searches[1].moves,['e2e4','e7e5','g1f3']);
+  click('Take back');
+  assert.equal(moves(),'e2e4 e7e5','one step returns to the user’s previous turn');
+  w.stepPuzzleAnalysis(0);
+  assert.equal(status(),'Looking back');
+  assert.equal(log.searches.length,2,'looking back never makes the coach move');
+  w.stepPuzzleAnalysis(2);
+  click('Analyse game');
+  assert.ok(log.terminated,'the limited engine is not reused for analysis');
+  assert.ok(get('.study-engine'));
+  assert.equal(moves(),'e2e4 e7e5');
+});
+
+test('playing Black lets the coach open, and a finished game offers a rematch from the same position',async t=>{
+  const {w,get,click,log,moves,status} = await coachSetup(t,['f2f3','g2g4']);
+  click('Black');
+  assert.equal(get('[data-square]').dataset.square,'h1');
+  click('Start game');
+  await until(()=>moves()==='f2f3','the coach opens');
+  assert.equal(get('[data-focus="study-Take back"]').disabled,true);
+  w.submitMove('e7e5');
+  await until(()=>moves()==='f2f3 e7e5 g2g4','the reply');
+  w.submitMove('d8h4');
+  assert.equal(status(),'Checkmate. You won!');
+  assert.equal(log.searches.length,2,'no search after the game ends');
+  click('New game');
+  assert.equal(w.currentFen(),DEFAULT_POSITION);
+  assert.ok(get('.coach-roster'));
+  click('Cancel');
+  assert.equal(status(),'Checkmate. You won!');
+});
+
+test('leaving Learn mid-think resumes the coach’s turn, and an engine failure can be retried',async t=>{
+  const {w,get,click,log,moves,status} = await coachSetup(t,['e7e5']);
+  let fail = true;
+  const engine = w.createAnalysisEngine, broken = {async setOptions(){},analyse(){return Promise.reject(Error('stopped'));},stop(){},cancelPending(){},terminate(){}};
+  w.createAnalysisEngine = build=>{assert.equal(build,'nnue');return fail?broken:engine();};
+  w.submitMove('e2e4');
+  await until(()=>status()==='The coach could not move.','the failure is shown');
+  await w.navigate('openings');
+  fail = false;
+  await w.navigate('analysis');
+  await until(()=>moves()==='e2e4 e7e5','the coach moves after returning');
+  assert.equal(log.searches.length,1);
+});
+
+test('unfinished positions explain why a coach game cannot start',async t=>{
+  const {w,get,click} = await coachSetup(t,[]);
+  click('Set up position');click('Clear board');click('Play a coach');
+  click('Start game');
+  assert.match(get('.study-error').textContent,/king/);
+  assert.ok(!w.puzzleAnalysis);
+});
+
+test('coaches are ordered by rating, and weaker ones slip further from the best move',()=>{
+  const ratings = COACHES.map(c=>c.rating);
+  assert.deepEqual(ratings,ratings.toSorted((a,b)=>a-b));
+  assert.equal(COACHES[0].id,'drunk_uncle');
+  const lines = [[100,'e2e4'],[60,'d2d4'],[-300,'g2g4']].map(([cp,pv])=>({score:{cp},pv}));
+  const share = (coach,move)=>Array.from({length:1000},(_,i)=>chooseMove(coach,{bestmove:'e2e4',lines},()=>i/1000)).filter(m=>m===move).length;
+  const weak = COACHES.filter(c=>c.slip);
+  for (let i=1;i<weak.length;i++) assert.ok(share(weak[i],'g2g4')<share(weak[i-1],'g2g4'));
+  for (const coach of COACHES) {
+    assert.equal(engineOptions(coach).UCI_LimitStrength,!coach.slip);
+    assert.ok(searchPlan(coach).depth<=20);
+    if (!coach.slip) assert.equal(share(coach,'e2e4'),1000);
+  }
+  assert.equal(chooseMove(weak[0],{bestmove:'a2a3',lines:[{score:{mate:1},pv:'a2a3'}]}),'a2a3');
+});
+
+test('every coach has a rig, a portrait and translated copy',()=>{
+  const registry = readFileSync(new URL('../analysis.js',import.meta.url),'utf8').match(/const COACH_RIGS = \{([\s\S]*?)\n\};/)[1];
+  assert.deepEqual(Object.fromEntries(COACHES.map(c=>[c.id,c.rig])),Object.fromEntries([...registry.matchAll(/(\w+): "([^"]+)"/g)].map(m=>m.slice(1))));
+  for (const coach of COACHES) assert.match(readFileSync(new URL('../data/coaches-anim/thumbnails/'+coach.id+'.svg',import.meta.url),'utf8'),/<svg/);
+  for (const language of WORKSPACE_LANGUAGES) {
+    const messages = workspaceMessages(language);
+    for (const text of [...COACHES.map(c=>c.about),'Play a coach','Play as','Start game','New game','Analyse game','Take back',
+      'Your move','Thinking…','Looking back','The coach could not move.','Checkmate. You won!','Checkmate. You lost.','Stalemate','Draw']) {
+      assert.ok(messages[text],language+': '+text);
+    }
+  }
 });

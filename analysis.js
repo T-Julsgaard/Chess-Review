@@ -2127,7 +2127,7 @@ async function openLearning({fromTour = false} = {}) {
   reviewEffects.clear();
   learningWorkspace = new LearningWorkspace({document, storage:browserAPI.storage.local, makePiece, url:_url, translate:text=>i18n.workspace(text),
     settings:()=>S.settings, flipped:S.flipped, book:()=>BOOK || {}, startDrag, onPuzzleWrong:playWrongSound, onPuzzleMove:playSanSound, onPuzzlePremove:playPremoveSound, onOpeningMove:playSanSound, onFreeMove:playSanSound, onPuzzleSuccess:playPuzzleSuccess,
-    createAnalysisEngine:()=>createEngine({Hash:S.settings.engineHash, "Skill Level":S.settings.engineSkill}),
+    createAnalysisEngine:build=>createEngine({Hash:S.settings.engineHash, "Skill Level":S.settings.engineSkill}, build),
     navigationButton:sectionRail?.buttons.get("review"),
     embedded:{stage:UI.canvas, boardWrap:UI.boardWrap, fen:sourceFen, reviewFen:activePos().fen, startDrag,
       beforeMount:fromProfile?()=>profileWorkspace?.close({handoff:true}):null,
@@ -3134,8 +3134,8 @@ function refreshArrows() { renderBestArrow(); renderUserArrows(); renderThreatAr
 // the UCI options (Hash / Skill Level); applying them also awaits the handshake, which now REJECTS
 // on a dead build (timeout / worker error) instead of hanging forever.
 let _engineFellBack = false; // warn once per page if we ever leave the preferred build
-async function createEngine(opts = {}) {
-  const preferred = ENGINE_BUILDS[S.settings.enginePath] ? S.settings.enginePath : DEFAULT_SETTINGS.enginePath;
+async function createEngine(opts = {}, build = S.settings.enginePath) {
+  const preferred = ENGINE_BUILDS[build] ? build : DEFAULT_SETTINGS.enginePath;
   const order = [preferred, ...ENGINE_FALLBACK_ORDER.filter(key => key !== preferred)];
   let lastErr = null;
   for (const key of order) {
