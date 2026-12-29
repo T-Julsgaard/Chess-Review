@@ -1,6 +1,7 @@
 # Research index
 
-Updated: 2026-12-29. Numerical research is paused. P012 records the separately
+Updated: 2026-12-29. E281 is a user-requested paired calibration study.
+Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
 reflection decisions. Coach expansion retains its separate approved queue.
@@ -45,6 +46,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E279 | [Coherent MultiPV emission](experiments/E279-coherent-multipv-emission/RESULT.md) | complete | All gates pass:618 eligible secondary inspections,24/24 MultiPV streams served,54 finals unchanged; Q ties observed frames but fails authored same-depth causality control; exact/independent replay passes | Keep P+C; small timestamped callback/throttle pilot, then user-review shortlist; no implementation |
 | F025 | [Coherent progress producer](findings/F025-coherent-progress-producer.md) | recorded | Fresh groups restore source eligibility offline; timing/human precision unknown | Bound missing integration/timing evidence before promotion |
 | E280 | [Timestamped progress pilot](experiments/E280-timestamped-progress-pilot/RESULT.md) | deferred; registered run unexecuted | Fixed P/C setup frozen; no E280 engine searches; separate production checks in P009 | Do not restart automatically; user selected P009 implementation, not further research |
+| E281 | [Paired human outcomes and choices](experiments/E281-paired-accuracy/plan.md) | planned | D003 from unused verified D002 frames, current accuracy model on both engines | Freeze selection and observations before assessment |
 ## Registers (continued)
 
 | ID | Question / record | State | Outcome / evidence | Next action |
