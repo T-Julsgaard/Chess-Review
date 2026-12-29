@@ -1,0 +1,42 @@
+{
+  "stage": "test",
+  "revision": "f37f7b448134a0ebd8718ff5ea91780bada18cae",
+  "code": {
+    "research/experiments/E288-performance-tails/scores.mjs": "f459311fd21eb5d2d5d6e00a5a87821f3fa1c580382d55fe0693336333a74967",
+    "research/experiments/E288-performance-tails/panel.mjs": "3b7d2bc7c7fabc0bc28376e55c23132dd9a8a7deb197b453636b1d3d799cb7a6",
+    "research/experiments/E288-performance-tails/plan.md": "aba25f232f31ac48919cf672ed41c011e854b0710849a8b6d9ea824203d80703",
+    "research/experiments/E284-high-ratings/train.json": "c971ba0523937df434d7bb0de89d05737ab8499aefd60c51402882f2df3041ad",
+    "research/experiments/E283-performance-review/train.json": "63a8caaaa8178a656cdaa2b383fe6437c789d85481bd118247ed43848b3557d4",
+    "data/calibration.json": "22366593977f4f910c060050ec2c6757b74c002924f8bc33cb8ee78792b55781",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "research/experiments/E285-engine-performance/performance.mjs": "b78b99ad0883339d38e74db1daed0533ea5abf87198a4935f0fbb35c28b7521c",
+    "research/experiments/E282-rating-models/metrics.mjs": "85b21fdfa906de3480c054ff04b5be1378c93cbb9cbba3aed1a77f55fed11e2b",
+    "research/experiments/E282-rating-models/features.mjs": "46b60e65362349e6a463db46e4a5455aa73f594251e258bf2eefb00897ebbae1",
+    "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+    "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e",
+    "research/experiments/E288-performance-tails/depth.mjs": "7a3b2cd30d87e18a0a98b8cacb7e080500c3091198ef44bc079e47e4a1643cfe",
+    "research/experiments/E288-performance-tails/measure.mjs": "32a334eb7d165684c66c26dea02fa46b657cfcf89fa5da4ab38a13d7dba6e808",
+    "research/experiments/E288-performance-tails/depth-plan.md": "804a8d6751413e61647e9eebfc685a82935f4c200c56b113a6e23d4b521b9b82",
+    "research/experiments/E288-performance-tails/train.json": "24bc25ce7a2542667a9482799dc3fa3618154bf6eeb629ec4736637ca5f513ae"
+  },
+  "artifacts": {
+    "research/experiments/E283-performance-review/models.json.gz": "ae558747bc7e8210a242841922840a171502bd7a282ba17bcc3ab49baa9f1860",
+    "research/experiments/E284-high-ratings/models.json.gz": "3252fb9135609163cbca70751b46eba36e1ca13c281a8f9a2bb8d4fad8c60d69",
+    "research/experiments/E288-performance-tails/reference.json.gz": "e498b41e3ebcd6dc83b24ae6c7f84366be9f750a7319ba62f07a46dbd18f92ee",
+    "research/datasets/D004-rating-prefix/nodes19-validation.json.gz": "83254b1087a11540d496ff8ad314b84f788d0656e1075ee63bcb4d8b86839608",
+    "research/datasets/D004-rating-prefix/nodes18-validation.json.gz": "c0820df674e5042533c02ab2edd074df7ec181d23cfcd3cf98c0b84d545ae841",
+    "research/datasets/D004-rating-prefix/depth18-validation.json.gz": "5a5b1a536436126686a25084a1b0472742f11a006dc46471a405f9dda0d136ee",
+    "research/datasets/D004-rating-prefix/nodes19-test.json.gz": "9482be274f7ea8946ee770253572dde0a779a411f4ee735d51385dbc3b55b390",
+    "research/datasets/D004-rating-prefix/nodes18-test.json.gz": "a27fda6bbba9e1dc7af67f99c22abc66d8cfbff59f27a5d22113163e7d5168f7",
+    "research/datasets/D004-rating-prefix/depth18-test.json.gz": "4c4b20542faf6df3aa9f87d4f2da9b2a2c78a11ec4b45155bfa94dc3183d02cc"
+  },
+  "command": "node research/experiments/E288-performance-tails/depth.mjs test",
+  "dataset": "849d48c88c4ccd4402b420f6d95359d03a8935cad7f120f4d5942b548d7ee7c4",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "node": "v26.13.0",
+  "result": "2e1889027aa68a8adc394ec5e09c3e6d6d6eea9245ff3eecd3b8fa012b6c908f",
+  "durationMs": 198487,
+  "peakKiB": 627152
+}

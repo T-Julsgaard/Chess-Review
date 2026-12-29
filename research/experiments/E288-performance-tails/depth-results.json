@@ -1,0 +1,138 @@
+{
+  "counts": {
+    "withDepth": 1013,
+    "decisive": 970,
+    "closeBelow2500": 960,
+    "eligible": 960
+  },
+  "stability": {
+    "baseline": {
+      "n": 1920,
+      "any": 1088,
+      "sameExtreme": 353,
+      "opposite": 8,
+      "agreement": 1185
+    },
+    "context": {
+      "n": 1920,
+      "any": 861,
+      "sameExtreme": 643,
+      "opposite": 0,
+      "agreement": 1702
+    },
+    "current": {
+      "n": 1920,
+      "any": 910,
+      "sameExtreme": 581,
+      "opposite": 1,
+      "agreement": 1591
+    },
+    "moves": {
+      "n": 1920,
+      "any": 861,
+      "sameExtreme": 644,
+      "opposite": 0,
+      "agreement": 1703
+    }
+  },
+  "sf19": {
+    "baseline": {
+      "ordered": 851,
+      "ties": 0,
+      "separated": 320,
+      "reverseSeparated": 13,
+      "meanGap": 0.14749925544066475,
+      "winHigh": 237,
+      "lossLow": 224,
+      "both": 0,
+      "winLow": 126,
+      "lossHigh": 74
+    },
+    "context": {
+      "ordered": 868,
+      "ties": 0,
+      "separated": 469,
+      "reverseSeparated": 17,
+      "meanGap": 0.20060213292117465,
+      "winHigh": 284,
+      "lossLow": 274,
+      "both": 3,
+      "winLow": 128,
+      "lossHigh": 62
+    },
+    "current": {
+      "ordered": 732,
+      "ties": 1,
+      "separated": 327,
+      "reverseSeparated": 42,
+      "meanGap": 0.1464786460166608,
+      "winHigh": 241,
+      "lossLow": 283,
+      "both": 15,
+      "winLow": 123,
+      "lossHigh": 118
+    },
+    "moves": {
+      "ordered": 870,
+      "ties": 0,
+      "separated": 462,
+      "reverseSeparated": 16,
+      "meanGap": 0.19757439428604961,
+      "winHigh": 285,
+      "lossLow": 262,
+      "both": 4,
+      "winLow": 136,
+      "lossHigh": 54
+    }
+  },
+  "sf18": {
+    "baseline": {
+      "ordered": 819,
+      "ties": 0,
+      "separated": 570,
+      "reverseSeparated": 43,
+      "meanGap": 0.2657034292694427,
+      "winHigh": 352,
+      "lossLow": 299,
+      "both": 55,
+      "winLow": 75,
+      "lossHigh": 62
+    },
+    "context": {
+      "ordered": 869,
+      "ties": 0,
+      "separated": 489,
+      "reverseSeparated": 14,
+      "meanGap": 0.21350269273177877,
+      "winHigh": 293,
+      "lossLow": 280,
+      "both": 7,
+      "winLow": 124,
+      "lossHigh": 59
+    },
+    "current": {
+      "ordered": 770,
+      "ties": 0,
+      "separated": 342,
+      "reverseSeparated": 32,
+      "meanGap": 0.15365848292854645,
+      "winHigh": 215,
+      "lossLow": 285,
+      "both": 5,
+      "winLow": 131,
+      "lossHigh": 96
+    },
+    "moves": {
+      "ordered": 870,
+      "ties": 1,
+      "separated": 477,
+      "reverseSeparated": 14,
+      "meanGap": 0.20945768068755125,
+      "winHigh": 296,
+      "lossLow": 281,
+      "both": 8,
+      "winLow": 127,
+      "lossHigh": 64
+    }
+  }
+}
