@@ -77,7 +77,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | F033 | [Beginner coverage](findings/F033-beginner-validation.md) | recorded | No tactical comparison passed in 67 same-result pairs | [Practice blind review](experiments/E289-beginner-validation/demo.html) |
 | D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | consumed by E289 | 150 ordinary games, 170 same-result pairs | No fitting or tuning |
 | D010 | [Additional beginner training](datasets/D010-beginner-training/README.md) | registered | 1,700 extra games, 3,400 disjoint accounts | E289 and E290 training only |
-| E290 | [Beginner estimates and peer support](experiments/E290-beginner-peers/RESULT.md) | registered | [Plan](experiments/E290-beginner-peers/plan.md) | Register D011 and compare |
+| E290 | [Beginner estimates and peer support](experiments/E290-beginner-peers/RESULT.md) | running | [Plan](experiments/E290-beginner-peers/plan.md) | Collect, train, freeze and compare |
+| D011 | [Beginner references and test](datasets/D011-beginner-peers/README.md) | registered | 300 D010 reference games plus 400 new games | Reserved for E290 |
 
 ## Registers (continued)
 
