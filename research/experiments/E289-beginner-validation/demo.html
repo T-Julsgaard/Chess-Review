@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Blind game review · Chess Review research</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(94%,940px);padding:20px 0 42px;color:#143a33;background:#f8f6f0;font:16px/1.45 system-ui,sans-serif}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-top:5px solid #134f43;padding-top:12px;letter-spacing:.07em;font-size:13px;font-weight:700}
+h1{font:normal clamp(27px,4vw,40px)/1.1 Georgia,serif;margin:14px 0 6px}
+h2{font-size:17px;margin:0}p{margin:5px 0 10px;color:#465851}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0}
+article,section{background:white;border:1px solid #d5dad6;padding:14px;border-radius:12px}
+button,select{padding:9px 10px;border-radius:6px;border:1px solid #b0beb9;background:white;color:#133d34;font:600 15px system-ui;cursor:pointer;min-height:42px}
+button:hover:enabled{background:#e4efe8}button:disabled{opacity:.5;cursor:default}
+strong{font-variant-numeric:tabular-nums}label{font-weight:600;display:block;margin-top:8px}
+input,select{width:100%;margin:7px 0 2px;accent-color:#126659}
+.board{margin:10px auto 0;width:min(100%,36vh);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size}
+.board span{display:grid;place-items:center;background:#f3e7d2;color:#182b30;font:10.8cqi/1 "Segoe UI Symbol",serif}
+.board .dark{background:#81a398}.board .white{color:#fffdf6;-webkit-text-stroke:.45cqi #213a3d;paint-order:stroke fill}
+.board .moved{box-shadow:inset 0 0 0 .75cqi #d58e16;background:#f3cf6c}
+.actions{display:flex;gap:6px}.actions button{flex:1}
+small{font-size:14px}footer{margin-top:14px}
+#save:enabled{background:#144b3e;color:white}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:680px){main{grid-template-columns:1fr}article,section{padding:10px}.board{width:min(100%,340px)}}
+</style>
+<header><span>BLIND REVIEW &nbsp; / &nbsp; <span id="block"></span></span><span id="number"></span></header>
+<h1>Which game shows stronger play?</h1>
+<p>Judge the player at the bottom of each board. Review both games to the end before scoring. A highlighted move shows what was played.</p>
+<details><summary>Scoring guide</summary>
+<p><b>Exceptional</b> requires sustained accuracy and a difficult resource or conversion.
+<b>Ordinary</b> covers mixed or typical play. <b>Poor</b> means repeated avoidable losses or a decisive avoidable error.
+Choose <b>Unclear</b> when evidence is thin. Ignore gifts from the opponent when assigning credit.
+Use these boards only. No engines, databases or outside assistance.</p></details>
+<main id="games"></main>
+<section>
+<label for="prefer">Stronger performance</label>
+<select id="prefer"><option value="">Choose after reviewing both games</option>
+<option>A</option><option>B</option><option>Tie</option><option>Unclear</option></select>
+<small id="status" role="status"></small></section>
+<footer><button id="prev">Previous pair</button><button id="next">Next pair</button><button id="save">Save ratings</button></footer>
+<p><small>Answers stay in this tab until you save the completed block. Closing or reloading it clears unsaved work. Nothing is sent online.</small></p>
+<script>
+const packet={"block":"SYNTHETIC-DEMO","pairs":[[{"side":"w","frames":[["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",""],["rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR","d2d4"],["rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR","d7d5"],["rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R","g1f3"],["rnbqkb1r/ppp1pppp/5n2/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R","g8f6"],["rnbqkb1r/ppp1pppp/5n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R","c2c4"],["rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R","e7e6"],["rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R","b1c3"],["rnbqk2r/ppp2ppp/4pn2/3p4/1bPP4/2N2N2/PP2PPPP/R1BQKB1R","f8b4"]]},{"side":"b","frames":[["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",""],["rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","e2e4"],["rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR","c7c5"],["rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R","g1f3"],["rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R","d7d6"],["rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R","d2d4"],["rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R","c5d4"],["rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R","f3d4"],["rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R","g8f6"]]}],[{"side":"b","frames":[["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",""],["rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R","g1f3"],["rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R","d7d5"],["rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R","g2g3"],["rnbqkbnr/pp2pppp/2p5/3p4/8/5NP1/PPPPPP1P/RNBQKB1R","c7c6"],["rnbqkbnr/pp2pppp/2p5/3p4/8/5NP1/PPPPPPBP/RNBQK2R","f1g2"],["rn1qkbnr/pp2pppp/2p5/3p4/6b1/5NP1/PPPPPPBP/RNBQK2R","c8g4"],["rn1qkbnr/pp2pppp/2p5/3p4/6b1/5NP1/PPPPPPBP/RNBQ1RK1","e1g1"],["r2qkbnr/pp1npppp/2p5/3p4/6b1/5NP1/PPPPPPBP/RNBQ1RK1","b8d7"]]},{"side":"w","frames":[["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",""],["rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR","c2c4"],["rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR","e7e5"],["rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR","b1c3"],["rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR","g8f6"],["rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR","g2g3"],["rnbqkb1r/ppp2ppp/5n2/3pp3/2P5/2N3P1/PP1PPP1P/R1BQKBNR","d7d5"],["rnbqkb1r/ppp2ppp/5n2/3Pp3/8/2N3P1/PP1PPP1P/R1BQKBNR","c4d5"],["rnbqkb1r/ppp2ppp/8/3np3/8/2N3P1/PP1PPP1P/R1BQKBNR","f6d5"]]}]]};
+const el=id=>document.getElementById(id);
+const pieces={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const list=packet?.pairs||[],answers=list.map(()=>({A:'',B:'',prefer:''}));
+const cursors=list.map(()=>[0,0]),seen=list.map(()=>[new Set(),new Set()]);
+let i=0;
+function complete(a){return Boolean(a.A&&a.B&&a.prefer)}
+function update(){
+  const watched=list[i].every((g,k)=>seen[i][k].size===g.frames.length);
+  el('prefer').disabled=!watched;
+  el('prev').disabled=i===0;el('next').disabled=i+1===list.length||!complete(answers[i]);
+  el('save').disabled=!answers.every(complete);
+  el('status').textContent=answers.filter(complete).length+' of '+list.length+' pairs scored. '+
+    (watched?'':'Visit every position with Next move or the arrow keys on the slider.');
+}
+function draw(k){
+  const g=list[i][k],j=cursors[i][k],frame=g.frames[j];
+  seen[i][k].add(j);
+  const expanded=frame[0].replaceAll('/','').replace(/[1-8]/g,x=>' '.repeat(+x));
+  const board=el('board'+k);
+  board.replaceChildren();
+  for(let n=0;n<64;n++){
+    const q=g.side==='w'?n:63-n,p=expanded[q],file=q%8,row=Math.floor(q/8);
+    const sq='abcdefgh'[file]+(8-row),s=document.createElement('span');
+    s.classList.toggle('dark',Boolean((file+row)%2));
+    s.classList.toggle('white',p!==' '&&p.toUpperCase()===p);
+    s.classList.toggle('moved',frame[1].slice(0,2)===sq||frame[1].slice(2,4)===sq);
+    s.textContent=pieces[p.toLowerCase()]||'';s.title=sq;board.append(s);
+  }
+  el('pos'+k).textContent=j?j+' / '+(g.frames.length-1)+' · '+(j%2?'White ':'Black ')+frame[1]:'Starting position';
+  el('range'+k).value=j;el('back'+k).disabled=!j;el('forward'+k).disabled=j===g.frames.length-1;
+  el('grade'+k).disabled=seen[i][k].size!==g.frames.length;
+  update();
+}
+function show(){
+  el('number').textContent='PAIR '+(i+1)+' / '+list.length;
+  el('games').replaceChildren();el('prefer').value=answers[i].prefer;
+  for(const [k,g] of list[i].entries()){
+    const name=k?'B':'A',box=document.createElement('article');
+    box.innerHTML='<div class="line"><h2>Game '+name+' · '+(g.side==='w'?'White':'Black')+'</h2><small id="pos'+k+'"></small></div>'+
+      '<div class="board" id="board'+k+'"></div><input id="range'+k+'" type="range" min="0" max="'+(g.frames.length-1)+'" aria-label="Game '+name+' position">'+
+      '<div class="actions"><button id="back'+k+'">Back</button><button id="forward'+k+'">Next move</button></div>'+
+      '<label>Game '+name+' rating<select id="grade'+k+'"><option value="">Choose a rating</option><option>Exceptional</option><option>Ordinary</option><option>Poor</option><option>Unclear</option></select></label>';
+    el('games').append(box);
+    el('range'+k).oninput=e=>{cursors[i][k]=+e.target.value;draw(k)};
+    el('back'+k).onclick=()=>{cursors[i][k]--;draw(k)};
+    el('forward'+k).onclick=()=>{cursors[i][k]++;draw(k)};
+    el('grade'+k).value=answers[i][name];
+    el('grade'+k).onchange=e=>{answers[i][name]=e.target.value;update()};
+    draw(k);
+  }
+}
+el('prefer').onchange=e=>{answers[i].prefer=e.target.value;update()};
+el('prev').onclick=()=>{i--;show()};
+el('next').onclick=()=>{i++;show()};
+function response(){
+  if(!answers.every(complete))throw Error('Incomplete block');
+  return JSON.stringify({block:packet.block,answers});
+}
+el('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([response()],{type:'application/json'}));
+  link.download=packet.block+'-ratings.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+if(list.length){el('block').textContent=packet.block;show()}
+else document.body.textContent='Review template. Open demo.html for a synthetic practice block.';
+</script>
+</html>
