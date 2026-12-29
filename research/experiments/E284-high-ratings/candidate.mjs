@@ -18,14 +18,17 @@ function fitRoute(train,validation,clock){
     const offset=mean(ordinary.map(prediction))-center;
     const summarize=sample=>ratingStats(sample,r=>prediction(r)-offset);
     const overall=summarize(ordinary),high=summarize(v.filter(r=>r.rating>=2200));
-    const elite=summarize(v.filter(r=>r.rating>=2500));
+    const subset=v.filter(r=>r.rating>=2500);
+    const elite=subset.length?summarize(subset):{sides:0};
     console.log(settings.kind,settings.rounds||0,clock,'complete');
     return {settings,model,offset,center,overall,high,elite};
   });
   const min=Math.min(...options.map(x=>x.overall.mae));
   const best=options.filter(x=>x.overall.mae<=min+12).sort((a,b)=>a.high.mae-b.high.mae)[0];
   return {route:{model:best.model,offset:best.offset,center},report:{settings:best.settings,
-    train:rows.length,validation:v.length,choices:options.map(({model,...rest})=>rest)}};
+    train:rows.length,trainHigh:rows.filter(r=>r.rating>=2200).length,
+    trainElite:rows.filter(r=>r.rating>=2500).length,validation:v.length,
+    choices:options.map(({model,...rest})=>rest)}};
 }
 export function fit(train,validation){
   assert(validation.every(r=>r.split==='validation'));

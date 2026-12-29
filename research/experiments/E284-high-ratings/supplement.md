@@ -44,3 +44,11 @@ intervals. Also report equal-game averages. For descriptive 2500+
 intervals use draws 249 and 9750. Use all strata for band and short-game
 safety, plus an ordinary-only short diagnostic. Report groups under 40 as
 unresolved. Criteria in [plan](plan.md) remain unchanged. No promotion.
+
+## 2026-12-29 diagnostic repair
+
+The initial train run at 59e82843 stopped in the first Huber fit's
+validation report because the 2500+ sample was empty. No candidate
+scores were emitted or compared. Allow an empty descriptive elite group
+and log training counts. No estimator, grid, selection, split or test
+rule changed. The 2500+ test remains sealed for final evaluation.
