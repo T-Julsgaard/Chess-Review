@@ -29,6 +29,8 @@ export function lookup({original,rows},engine){
   function support(y){
     const a=nearest(old,y),f=Math.min(1,Math.max(0,(1000-y)/100));
     const b=f?nearest(all,y):a;
+    if(b.list.length===a.list.length&&b.list.every((r,i)=>r===a.list[i]))
+      return {a,base:a.list.map(()=>1),pool:a.list,weights:null,radius:a.radius};
     const pool=f===1?b.list:f===0?a.list:all.filter(r=>Math.abs(r.rating-y)<=(r.old?a.radius:b.radius));
     const weights=pool.map(r=>(r.old&&Math.abs(r.rating-y)<=a.radius?(1-f)/a.list.length:0)+
       (Math.abs(r.rating-y)<=b.radius?f/b.list.length:0));
@@ -42,6 +44,6 @@ export function lookup({original,rows},engine){
       return {...x,crps:100*x.crps,radius:d,n:list.length};
     }
     const local=summary(a.list,base,a.radius);
-    return {local,expanded:y>=1000?local:summary(pool,weights,radius)};
+    return {local,expanded:weights===null?local:summary(pool,weights,radius)};
   };
 }
