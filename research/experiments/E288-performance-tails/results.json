@@ -1,0 +1,1407 @@
+{
+  "main": [
+    {
+      "engine": "sf19",
+      "baseline": "baseline",
+      "candidate": "context",
+      "coverage": 1,
+      "primary": {
+        "n": 85,
+        "old": 80,
+        "proposed": 81,
+        "gained": 3,
+        "lost": 2,
+        "gain": 0.011764705882352941,
+        "lower": -0.047058823529411764,
+        "upper": 0.08235294117647059
+      },
+      "groups": {
+        "all": {
+          "n": 200,
+          "total": 200,
+          "old": {
+            "ordered": 132,
+            "ties": 0,
+            "separated": 96,
+            "reverseSeparated": 35,
+            "meanGap": 0.16524463426178138,
+            "winHigh": 56,
+            "lossLow": 57,
+            "both": 14,
+            "winLow": 27,
+            "lossHigh": 17
+          },
+          "proposed": {
+            "ordered": 141,
+            "ties": 0,
+            "separated": 103,
+            "reverseSeparated": 31,
+            "meanGap": 0.2186552026783939,
+            "winHigh": 63,
+            "lossLow": 67,
+            "both": 16,
+            "winLow": 29,
+            "lossHigh": 8
+          }
+        },
+        "middle": {
+          "n": 90,
+          "total": 90,
+          "old": {
+            "ordered": 58,
+            "ties": 0,
+            "separated": 45,
+            "reverseSeparated": 15,
+            "meanGap": 0.17541878861606328,
+            "winHigh": 29,
+            "lossLow": 24,
+            "both": 7,
+            "winLow": 10,
+            "lossHigh": 9
+          },
+          "proposed": {
+            "ordered": 62,
+            "ties": 0,
+            "separated": 47,
+            "reverseSeparated": 12,
+            "meanGap": 0.2331155489315996,
+            "winHigh": 34,
+            "lossLow": 28,
+            "both": 8,
+            "winLow": 12,
+            "lossHigh": 3
+          }
+        },
+        "strong": {
+          "n": 40,
+          "total": 40,
+          "old": {
+            "ordered": 28,
+            "ties": 0,
+            "separated": 21,
+            "reverseSeparated": 5,
+            "meanGap": 0.223505428447541,
+            "winHigh": 10,
+            "lossLow": 15,
+            "both": 4,
+            "winLow": 5,
+            "lossHigh": 0
+          },
+          "proposed": {
+            "ordered": 30,
+            "ties": 0,
+            "separated": 22,
+            "reverseSeparated": 5,
+            "meanGap": 0.27315432074760226,
+            "winHigh": 13,
+            "lossLow": 14,
+            "both": 2,
+            "winLow": 5,
+            "lossHigh": 1
+          }
+        },
+        "lower": {
+          "n": 30,
+          "total": 30,
+          "old": {
+            "ordered": 20,
+            "ties": 0,
+            "separated": 14,
+            "reverseSeparated": 6,
+            "meanGap": 0.15013444558213565,
+            "winHigh": 7,
+            "lossLow": 8,
+            "both": 2,
+            "winLow": 6,
+            "lossHigh": 1
+          },
+          "proposed": {
+            "ordered": 22,
+            "ties": 0,
+            "separated": 16,
+            "reverseSeparated": 5,
+            "meanGap": 0.19050891099157438,
+            "winHigh": 6,
+            "lossLow": 12,
+            "both": 4,
+            "winLow": 7,
+            "lossHigh": 1
+          }
+        },
+        "below800": {
+          "n": 30,
+          "total": 30,
+          "old": {
+            "ordered": 19,
+            "ties": 0,
+            "separated": 14,
+            "reverseSeparated": 8,
+            "meanGap": 0.11869566572133707,
+            "winHigh": 7,
+            "lossLow": 10,
+            "both": 1,
+            "winLow": 5,
+            "lossHigh": 6
+          },
+          "proposed": {
+            "ordered": 19,
+            "ties": 0,
+            "separated": 14,
+            "reverseSeparated": 8,
+            "meanGap": 0.16993452068828468,
+            "winHigh": 6,
+            "lossLow": 13,
+            "both": 2,
+            "winLow": 4,
+            "lossHigh": 2
+          }
+        },
+        "upper": {
+          "n": 10,
+          "total": 10,
+          "old": {
+            "ordered": 7,
+            "ties": 0,
+            "separated": 2,
+            "reverseSeparated": 1,
+            "meanGap": 0.0256115399904778,
+            "winHigh": 3,
+            "lossLow": 0,
+            "both": 0,
+            "winLow": 1,
+            "lossHigh": 1
+          },
+          "proposed": {
+            "ordered": 8,
+            "ties": 0,
+            "separated": 4,
+            "reverseSeparated": 1,
+            "meanGap": 0.10111653515349528,
+            "winHigh": 4,
+            "lossLow": 0,
+            "both": 0,
+            "winLow": 1,
+            "lossHigh": 1
+          }
+        }
+      },
+      "slices": {
+        "aligned": {
+          "n": 85,
+          "old": {
+            "ordered": 84,
+            "ties": 0,
+            "separated": 80,
+            "reverseSeparated": 0,
+            "meanGap": 0.5053169398255715,
+            "winHigh": 44,
+            "lossLow": 44,
+            "both": 14,
+            "winLow": 1,
+            "lossHigh": 0
+          },
+          "proposed": {
+            "ordered": 84,
+            "ties": 0,
+            "separated": 81,
+            "reverseSeparated": 1,
+            "meanGap": 0.5467621189310504,
+            "winHigh": 44,
+            "lossLow": 51,
+            "both": 16,
+            "winLow": 1,
+            "lossHigh": 0
+          }
+        },
+        "reverse": {
+          "n": 29,
+          "old": {
+            "ordered": 1,
+            "ties": 0,
+            "separated": 0,
+            "reverseSeparated": 25,
+            "meanGap": -0.40769703084757886,
+            "winHigh": 0,
+            "lossLow": 3,
+            "both": 0,
+            "winLow": 20,
+            "lossHigh": 6
+          },
+          "proposed": {
+            "ordered": 1,
+            "ties": 0,
+            "separated": 0,
+            "reverseSeparated": 23,
+            "meanGap": -0.3293471477747731,
+            "winHigh": 0,
+            "lossLow": 4,
+            "both": 0,
+            "winLow": 20,
+            "lossHigh": 3
+          }
+        },
+        "similar": {
+          "n": 29,
+          "old": {
+            "ordered": 15,
+            "ties": 0,
+            "separated": 4,
+            "reverseSeparated": 3,
+            "meanGap": 0.014346777063134057,
+            "winHigh": 2,
+            "lossLow": 1,
+            "both": 0,
+            "winLow": 1,
+            "lossHigh": 3
+          },
+          "proposed": {
+            "ordered": 21,
+            "ties": 0,
+            "separated": 5,
+            "reverseSeparated": 0,
+            "meanGap": 0.0920753013030342,
+            "winHigh": 6,
+            "lossLow": 1,
+            "both": 0,
+            "winLow": 1,
+            "lossHigh": 0
+          }
+        }
+      },
+      "failures": [
+        "primary"
+      ],
+      "unresolved": [
+        "upper"
+      ]
+    },
+    {
+      "engine": "sf19",
+      "baseline": "current",
+      "candidate": "moves",
+      "coverage": 1,
+      "primary": {
+        "n": 85,
+        "old": 44,
+        "proposed": 77,
+        "gained": 34,
+        "lost": 1,
+        "gain": 0.38823529411764707,
+        "lower": 0.25882352941176473,
+        "upper": 0.5176470588235295
+      },
+      "groups": {
+        "all": {
+          "n": 200,
+          "total": 200,
+          "old": {
+            "ordered": 139,
+            "ties": 0,
+            "separated": 88,
+            "reverseSeparated": 20,
+            "meanGap": 0.15963041182682156,
+            "winHigh": 41,
+            "lossLow": 94,
+            "both": 9,
+            "winLow": 46,
+            "lossHigh": 14
+          },
+          "proposed": {
+            "ordered": 142,
+            "ties": 0,
+            "separated": 98,
+            "reverseSeparated": 30,
+            "meanGap": 0.21466649067229848,
+            "winHigh": 59,
+            "lossLow": 77,
+            "both": 18,
+            "winLow": 33,
+            "lossHigh": 5
+          }
+        },
+        "middle": {
+          "n": 90,
+          "total": 90,
+          "old": {
+            "ordered": 62,
+            "ties": 0,
+            "separated": 45,
+            "reverseSeparated": 12,
+            "meanGap": 0.17868121553443617,
+            "winHigh": 16,
+            "lossLow": 36,
+            "both": 5,
+            "winLow": 11,
+            "lossHigh": 3
+          },
+          "proposed": {
+            "ordered": 62,
+            "ties": 0,
+            "separated": 46,
+            "reverseSeparated": 12,
+            "meanGap": 0.23481168602604716,
+            "winHigh": 28,
+            "lossLow": 30,
+            "both": 9,
+            "winLow": 11,
+            "lossHigh": 2
+          }
+        },
+        "strong": {
+          "n": 40,
+          "total": 40,
+          "old": {
+            "ordered": 30,
+            "ties": 0,
+            "separated": 21,
+            "reverseSeparated": 1,
+            "meanGap": 0.23222456881379797,
+            "winHigh": 19,
+            "lossLow": 10,
+            "both": 3,
+            "winLow": 1,
+            "lossHigh": 7
+          },
+          "proposed": {
+            "ordered": 31,
+            "ties": 0,
+            "separated": 22,
+            "reverseSeparated": 5,
+            "meanGap": 0.2586017247448082,
+            "winHigh": 16,
+            "lossLow": 13,
+            "both": 3,
+            "winLow": 3,
+            "lossHigh": 1
+          }
+        },
+        "lower": {
+          "n": 30,
+          "total": 30,
+          "old": {
+            "ordered": 19,
+            "ties": 0,
+            "separated": 8,
+            "reverseSeparated": 3,
+            "meanGap": 0.0762348938167312,
+            "winHigh": 0,
+            "lossLow": 22,
+            "both": 0,
+            "winLow": 15,
+            "lossHigh": 1
+          },
+          "proposed": {
+            "ordered": 22,
+            "ties": 0,
+            "separated": 15,
+            "reverseSeparated": 5,
+            "meanGap": 0.20112049747741398,
+            "winHigh": 6,
+            "lossLow": 17,
+            "both": 4,
+            "winLow": 10,
+            "lossHigh": 0
+          }
+        },
+        "below800": {
+          "n": 30,
+          "total": 30,
+          "old": {
+            "ordered": 21,
+            "ties": 0,
+            "separated": 7,
+            "reverseSeparated": 3,
+            "meanGap": 0.06263052915640034,
+            "winHigh": 1,
+            "lossLow": 23,
+            "both": 0,
+            "winLow": 18,
+            "lossHigh": 0
+          },
+          "proposed": {
+            "ordered": 19,
+            "ties": 0,
+            "separated": 13,
+            "reverseSeparated": 7,
+            "meanGap": 0.16162736125777305,
+            "winHigh": 4,
+            "lossLow": 17,
+            "both": 2,
+            "winLow": 8,
+            "lossHigh": 0
+          }
+        },
+        "upper": {
+          "n": 10,
+          "total": 10,
+          "old": {
+            "ordered": 7,
+            "ties": 0,
+            "separated": 7,
+            "reverseSeparated": 1,
+            "meanGap": 0.2389827525519183,
+            "winHigh": 5,
+            "lossLow": 3,
+            "both": 1,
+            "winLow": 1,
+            "lossHigh": 3
+          },
+          "proposed": {
+            "ordered": 8,
+            "ties": 0,
+            "separated": 2,
+            "reverseSeparated": 1,
+            "meanGap": 0.05737416402675116,
+            "winHigh": 5,
+            "lossLow": 0,
+            "both": 0,
+            "winLow": 1,
+            "lossHigh": 2
+          }
+        }
+      },
+      "slices": {
+        "aligned": {
+          "n": 85,
+          "old": {
+            "ordered": 65,
+            "ties": 0,
+            "separated": 44,
+            "reverseSeparated": 4,
+            "meanGap": 0.2277905459966458,
+            "winHigh": 22,
+            "lossLow": 40,
+            "both": 6,
+            "winLow": 13,
+            "lossHigh": 5
+          },
+          "proposed": {
+            "ordered": 84,
+            "ties": 0,
+            "separated": 77,
+            "reverseSeparated": 1,
+            "meanGap": 0.5388409217963849,
+            "winHigh": 41,
+            "lossLow": 54,
+            "both": 18,
+            "winLow": 2,
+            "lossHigh": 0
+          }
+        },
+        "reverse": {
+          "n": 29,
+          "old": {
+            "ordered": 13,
+            "ties": 0,
+            "separated": 5,
+            "reverseSeparated": 5,
+            "meanGap": 0.005734988894148485,
+            "winHigh": 2,
+            "lossLow": 14,
+            "both": 0,
+            "winLow": 14,
+            "lossHigh": 1
+          },
+          "proposed": {
+            "ordered": 1,
+            "ties": 0,
+            "separated": 0,
+            "reverseSeparated": 22,
+            "meanGap": -0.3112490745123743,
+            "winHigh": 0,
+            "lossLow": 5,
+            "both": 0,
+            "winLow": 19,
+            "lossHigh": 1
+          }
+        },
+        "similar": {
+          "n": 29,
+          "old": {
+            "ordered": 23,
+            "ties": 0,
+            "separated": 16,
+            "reverseSeparated": 1,
+            "meanGap": 0.21748048890021723,
+            "winHigh": 7,
+            "lossLow": 13,
+            "both": 1,
+            "winLow": 5,
+            "lossHigh": 2
+          },
+          "proposed": {
+            "ordered": 22,
+            "ties": 0,
+            "separated": 5,
+            "reverseSeparated": 0,
+            "meanGap": 0.08508417385816065,
+            "winHigh": 5,
+            "lossLow": 3,
+            "both": 0,
+            "winLow": 3,
+            "lossHigh": 0
+          }
+        }
+      },
+      "failures": [],
+      "unresolved": [
+        "upper"
+      ]
+    },
+    {
+      "engine": "sf18",
+      "baseline": "current",
+      "candidate": "moves",
+      "coverage": 1,
+      "primary": {
+        "n": 84,
+        "old": 38,
+        "proposed": 74,
+        "gained": 37,
+        "lost": 1,
+        "gain": 0.42857142857142855,
+        "lower": 0.2976190476190476,
+        "upper": 0.5595238095238095
+      },
+      "groups": {
+        "all": {
+          "n": 200,
+          "total": 200,
+          "old": {
+            "ordered": 126,
+            "ties": 0,
+            "separated": 78,
+            "reverseSeparated": 23,
+            "meanGap": 0.14173618444209793,
+            "winHigh": 34,
+            "lossLow": 87,
+            "both": 9,
+            "winLow": 55,
+            "lossHigh": 13
+          },
+          "proposed": {
+            "ordered": 143,
+            "ties": 0,
+            "separated": 101,
+            "reverseSeparated": 28,
+            "meanGap": 0.22093013023583247,
+            "winHigh": 54,
+            "lossLow": 76,
+            "both": 15,
+            "winLow": 34,
+            "lossHigh": 6
+          }
+        },
+        "middle": {
+          "n": 90,
+          "total": 90,
+          "old": {
+            "ordered": 59,
+            "ties": 0,
+            "separated": 41,
+            "reverseSeparated": 11,
+            "meanGap": 0.17348351519418045,
+            "winHigh": 13,
+            "lossLow": 33,
+            "both": 5,
+            "winLow": 15,
+            "lossHigh": 2
+          },
+          "proposed": {
+            "ordered": 64,
+            "ties": 0,
+            "separated": 48,
+            "reverseSeparated": 11,
+            "meanGap": 0.24949743830419646,
+            "winHigh": 28,
+            "lossLow": 30,
+            "both": 9,
+            "winLow": 15,
+            "lossHigh": 3
+          }
+        },
+        "strong": {
+          "n": 40,
+          "total": 40,
+          "old": {
+            "ordered": 30,
+            "ties": 0,
+            "separated": 20,
+            "reverseSeparated": 5,
+            "meanGap": 0.19602692713833156,
+            "winHigh": 17,
+            "lossLow": 9,
+            "both": 3,
+            "winLow": 1,
+            "lossHigh": 8
+          },
+          "proposed": {
+            "ordered": 30,
+            "ties": 0,
+            "separated": 22,
+            "reverseSeparated": 6,
+            "meanGap": 0.25920450545582546,
+            "winHigh": 12,
+            "lossLow": 12,
+            "both": 2,
+            "winLow": 2,
+            "lossHigh": 1
+          }
+        },
+        "lower": {
+          "n": 30,
+          "total": 30,
+          "old": {
+            "ordered": 16,
+            "ties": 0,
+            "separated": 5,
+            "reverseSeparated": 3,
+            "meanGap": 0.05486917751965272,
+            "winHigh": 0,
+            "lossLow": 21,
+            "both": 0,
+            "winLow": 16,
+            "lossHigh": 0
+          },
+          "proposed": {
+            "ordered": 22,
+            "ties": 0,
+            "separated": 14,
+            "reverseSeparated": 3,
+            "meanGap": 0.19131761116977583,
+            "winHigh": 5,
+            "lossLow": 17,
+            "both": 3,
+            "winLow": 7,
+            "lossHigh": 0
+          }
+        },
+        "below800": {
+          "n": 30,
+          "total": 30,
+          "old": {
+            "ordered": 14,
+            "ties": 0,
+            "separated": 5,
+            "reverseSeparated": 3,
+            "meanGap": 0.029373460049278422,
+            "winHigh": 0,
+            "lossLow": 22,
+            "both": 0,
+            "winLow": 23,
+            "lossHigh": 0
+          },
+          "proposed": {
+            "ordered": 20,
+            "ties": 0,
+            "separated": 14,
+            "reverseSeparated": 7,
+            "meanGap": 0.15302710313269965,
+            "winHigh": 3,
+            "lossLow": 17,
+            "both": 1,
+            "winLow": 9,
+            "lossHigh": 1
+          }
+        },
+        "upper": {
+          "n": 10,
+          "total": 10,
+          "old": {
+            "ordered": 7,
+            "ties": 0,
+            "separated": 7,
+            "reverseSeparated": 1,
+            "meanGap": 0.23653643083421322,
+            "winHigh": 4,
+            "lossLow": 2,
+            "both": 1,
+            "winLow": 0,
+            "lossHigh": 3
+          },
+          "proposed": {
+            "ordered": 7,
+            "ties": 0,
+            "separated": 3,
+            "reverseSeparated": 1,
+            "meanGap": 0.10327349524815203,
+            "winHigh": 6,
+            "lossLow": 0,
+            "both": 0,
+            "winLow": 1,
+            "lossHigh": 1
+          }
+        }
+      },
+      "slices": {
+        "aligned": {
+          "n": 84,
+          "old": {
+            "ordered": 59,
+            "ties": 0,
+            "separated": 38,
+            "reverseSeparated": 4,
+            "meanGap": 0.21902918154238113,
+            "winHigh": 20,
+            "lossLow": 42,
+            "both": 7,
+            "winLow": 18,
+            "lossHigh": 2
+          },
+          "proposed": {
+            "ordered": 84,
+            "ties": 0,
+            "separated": 74,
+            "reverseSeparated": 0,
+            "meanGap": 0.5255506109518782,
+            "winHigh": 36,
+            "lossLow": 55,
+            "both": 15,
+            "winLow": 6,
+            "lossHigh": 0
+          }
+        },
+        "reverse": {
+          "n": 32,
+          "old": {
+            "ordered": 12,
+            "ties": 0,
+            "separated": 4,
+            "reverseSeparated": 7,
+            "meanGap": -0.042222148891235475,
+            "winHigh": 1,
+            "lossLow": 14,
+            "both": 0,
+            "winLow": 21,
+            "lossHigh": 1
+          },
+          "proposed": {
+            "ordered": 1,
+            "ties": 0,
+            "separated": 0,
+            "reverseSeparated": 21,
+            "meanGap": -0.2813049982400563,
+            "winHigh": 0,
+            "lossLow": 4,
+            "both": 0,
+            "winLow": 19,
+            "lossHigh": 2
+          }
+        },
+        "similar": {
+          "n": 32,
+          "old": {
+            "ordered": 21,
+            "ties": 0,
+            "separated": 14,
+            "reverseSeparated": 5,
+            "meanGap": 0.10773605244632173,
+            "winHigh": 7,
+            "lossLow": 11,
+            "both": 1,
+            "winLow": 7,
+            "lossHigh": 5
+          },
+          "proposed": {
+            "ordered": 19,
+            "ties": 0,
+            "separated": 7,
+            "reverseSeparated": 3,
+            "meanGap": 0.044180086237240394,
+            "winHigh": 3,
+            "lossLow": 7,
+            "both": 0,
+            "winLow": 5,
+            "lossHigh": 1
+          }
+        }
+      },
+      "failures": [],
+      "unresolved": [
+        "upper"
+      ]
+    }
+  ],
+  "bands": {
+    "all": {
+      "pairs": 200,
+      "header": {
+        "mae": 0,
+        "bias": 0,
+        "p90": 0,
+        "ordered": 30,
+        "unchanged": 400,
+        "winHigher": 0,
+        "lossLower": 0,
+        "both": 0,
+        "meanWinShift": 0,
+        "meanLossShift": 0
+      },
+      "sf19": {
+        "wdlOrdered": 131,
+        "shipped": {
+          "mae": 336.98273686164487,
+          "bias": 63.03293904490942,
+          "p90": 694.7444459272479,
+          "ordered": 134,
+          "unchanged": 15,
+          "winHigher": 128,
+          "lossLower": 99,
+          "both": 44,
+          "meanWinShift": 162.5,
+          "meanLossShift": -38
+        },
+        "strength": {
+          "mae": 266.99656391358553,
+          "bias": 44.725311072481105,
+          "p90": 509.0786474266238,
+          "ordered": 104,
+          "unchanged": 21,
+          "winHigher": 115,
+          "lossLower": 92,
+          "both": 26,
+          "meanWinShift": 70.25,
+          "meanLossShift": 18.75
+        },
+        "context": {
+          "mae": 230.94649243923885,
+          "bias": -10.740454093808415,
+          "p90": 514.4625863649985,
+          "ordered": 124,
+          "unchanged": 46,
+          "winHigher": 113,
+          "lossLower": 111,
+          "both": 61,
+          "meanWinShift": 80.5,
+          "meanLossShift": -103.25
+        }
+      },
+      "sf18": {
+        "wdlOrdered": 129,
+        "shipped": {
+          "mae": 328.97072210900376,
+          "bias": 56.155638608672,
+          "p90": 673.4720050930031,
+          "ordered": 122,
+          "unchanged": 21,
+          "winHigher": 128,
+          "lossLower": 95,
+          "both": 40,
+          "meanWinShift": 143.25,
+          "meanLossShift": -33.25
+        },
+        "strength": {
+          "mae": 264.3162270073195,
+          "bias": 41.573231236939485,
+          "p90": 509.3057303772448,
+          "ordered": 105,
+          "unchanged": 19,
+          "winHigher": 115,
+          "lossLower": 91,
+          "both": 28,
+          "meanWinShift": 65.75,
+          "meanLossShift": 11.75
+        }
+      }
+    },
+    "middle": {
+      "pairs": 90,
+      "header": {
+        "mae": 0,
+        "bias": 0,
+        "p90": 0,
+        "ordered": 18,
+        "unchanged": 180,
+        "winHigher": 0,
+        "lossLower": 0,
+        "both": 0,
+        "meanWinShift": 0,
+        "meanLossShift": 0
+      },
+      "sf19": {
+        "wdlOrdered": 58,
+        "shipped": {
+          "mae": 265.3013588654083,
+          "bias": 43.37862052560743,
+          "p90": 549.119118783324,
+          "ordered": 60,
+          "unchanged": 4,
+          "winHigher": 62,
+          "lossLower": 47,
+          "both": 30,
+          "meanWinShift": 154.44444444444446,
+          "meanLossShift": -67.77777777777777
+        },
+        "strength": {
+          "mae": 216.27607272372657,
+          "bias": 34.07655270690656,
+          "p90": 412.64604699773463,
+          "ordered": 45,
+          "unchanged": 13,
+          "winHigher": 51,
+          "lossLower": 40,
+          "both": 17,
+          "meanWinShift": 50.55555555555556,
+          "meanLossShift": 15.555555555555555
+        },
+        "context": {
+          "mae": 243.71721646538646,
+          "bias": 20.549610773157948,
+          "p90": 523.0097933282577,
+          "ordered": 55,
+          "unchanged": 21,
+          "winHigher": 55,
+          "lossLower": 44,
+          "both": 26,
+          "meanWinShift": 115.55555555555556,
+          "meanLossShift": -72.77777777777777
+        }
+      },
+      "sf18": {
+        "wdlOrdered": 58,
+        "shipped": {
+          "mae": 265.8966500911105,
+          "bias": 40.79977212934256,
+          "p90": 521.8748142915629,
+          "ordered": 57,
+          "unchanged": 11,
+          "winHigher": 62,
+          "lossLower": 45,
+          "both": 26,
+          "meanWinShift": 145.55555555555554,
+          "meanLossShift": -65.55555555555556
+        },
+        "strength": {
+          "mae": 214.08303749926498,
+          "bias": 32.01936678840498,
+          "p90": 407.5994452248078,
+          "ordered": 45,
+          "unchanged": 12,
+          "winHigher": 52,
+          "lossLower": 41,
+          "both": 18,
+          "meanWinShift": 54.44444444444444,
+          "meanLossShift": 5
+        }
+      }
+    },
+    "strong": {
+      "pairs": 40,
+      "header": {
+        "mae": 0,
+        "bias": 0,
+        "p90": 0,
+        "ordered": 5,
+        "unchanged": 80,
+        "winHigher": 0,
+        "lossLower": 0,
+        "both": 0,
+        "meanWinShift": 0,
+        "meanLossShift": 0
+      },
+      "sf19": {
+        "wdlOrdered": 27,
+        "shipped": {
+          "mae": 316.97012398920174,
+          "bias": -271.832489030238,
+          "p90": 711.6525967930052,
+          "ordered": 30,
+          "unchanged": 4,
+          "winHigher": 11,
+          "lossLower": 37,
+          "both": 10,
+          "meanWinShift": -136.25,
+          "meanLossShift": -410
+        },
+        "strength": {
+          "mae": 262.6750114611129,
+          "bias": -241.17865999791988,
+          "p90": 523.6032845278721,
+          "ordered": 23,
+          "unchanged": 5,
+          "winHigher": 7,
+          "lossLower": 38,
+          "both": 7,
+          "meanWinShift": -185,
+          "meanLossShift": -300
+        },
+        "context": {
+          "mae": 224.7300791547081,
+          "bias": -71.38278890409488,
+          "p90": 504.25732470939465,
+          "ordered": 26,
+          "unchanged": 11,
+          "winHigher": 23,
+          "lossLower": 26,
+          "both": 13,
+          "meanWinShift": 55,
+          "meanLossShift": -202.5
+        }
+      },
+      "sf18": {
+        "wdlOrdered": 28,
+        "shipped": {
+          "mae": 302.9466889074869,
+          "bias": -254.32538518162582,
+          "p90": 722.4817284739461,
+          "ordered": 28,
+          "unchanged": 3,
+          "winHigher": 12,
+          "lossLower": 34,
+          "both": 9,
+          "meanWinShift": -140,
+          "meanLossShift": -376.25
+        },
+        "strength": {
+          "mae": 262.6087255372383,
+          "bias": -239.57648224549362,
+          "p90": 512.1177940440552,
+          "ordered": 26,
+          "unchanged": 5,
+          "winHigher": 6,
+          "lossLower": 36,
+          "both": 6,
+          "meanWinShift": -182.5,
+          "meanLossShift": -300
+        }
+      }
+    },
+    "lower": {
+      "pairs": 30,
+      "header": {
+        "mae": 0,
+        "bias": 0,
+        "p90": 0,
+        "ordered": 1,
+        "unchanged": 60,
+        "winHigher": 0,
+        "lossLower": 0,
+        "both": 0,
+        "meanWinShift": 0,
+        "meanLossShift": 0
+      },
+      "sf19": {
+        "wdlOrdered": 20,
+        "shipped": {
+          "mae": 355.1406981553693,
+          "bias": 323.48621066188565,
+          "p90": 646.2942646295774,
+          "ordered": 18,
+          "unchanged": 5,
+          "winHigher": 24,
+          "lossLower": 4,
+          "both": 2,
+          "meanWinShift": 378.3333333333333,
+          "meanLossShift": 266.6666666666667
+        },
+        "strength": {
+          "mae": 264.86612151097154,
+          "bias": 259.739964685869,
+          "p90": 494.125164101918,
+          "ordered": 18,
+          "unchanged": 3,
+          "winHigher": 28,
+          "lossLower": 3,
+          "both": 1,
+          "meanWinShift": 298.3333333333333,
+          "meanLossShift": 225
+        },
+        "context": {
+          "mae": 214.40994148534233,
+          "bias": -74.55944676250897,
+          "p90": 440.3861553628168,
+          "ordered": 19,
+          "unchanged": 6,
+          "winHigher": 13,
+          "lossLower": 22,
+          "both": 10,
+          "meanWinShift": -1.6666666666666667,
+          "meanLossShift": -151.66666666666666
+        }
+      },
+      "sf18": {
+        "wdlOrdered": 19,
+        "shipped": {
+          "mae": 355.01141317426095,
+          "bias": 307.61666358221913,
+          "p90": 634.7494559575482,
+          "ordered": 16,
+          "unchanged": 5,
+          "winHigher": 25,
+          "lossLower": 4,
+          "both": 2,
+          "meanWinShift": 353.3333333333333,
+          "meanLossShift": 263.3333333333333
+        },
+        "strength": {
+          "mae": 266.1838497284749,
+          "bias": 257.4175776747526,
+          "p90": 509.3057303772448,
+          "ordered": 16,
+          "unchanged": 1,
+          "winHigher": 28,
+          "lossLower": 3,
+          "both": 3,
+          "meanWinShift": 286.6666666666667,
+          "meanLossShift": 220
+        }
+      }
+    },
+    "below800": {
+      "pairs": 30,
+      "header": {
+        "mae": 0,
+        "bias": 0,
+        "p90": 0,
+        "ordered": 5,
+        "unchanged": 60,
+        "winHigher": 0,
+        "lossLower": 0,
+        "both": 0,
+        "meanWinShift": 0,
+        "meanLossShift": 0
+      },
+      "sf19": {
+        "wdlOrdered": 19,
+        "shipped": {
+          "mae": 498.92081290722274,
+          "bias": 493.1756622167407,
+          "p90": 857.5395011495639,
+          "ordered": 19,
+          "unchanged": 1,
+          "winHigher": 30,
+          "lossLower": 2,
+          "both": 2,
+          "meanWinShift": 548.3333333333334,
+          "meanLossShift": 435
+        },
+        "strength": {
+          "mae": 390.3453073869606,
+          "bias": 381.0669335944387,
+          "p90": 656.7331849150787,
+          "ordered": 12,
+          "unchanged": 0,
+          "winHigher": 29,
+          "lossLower": 2,
+          "both": 1,
+          "meanWinShift": 365,
+          "meanLossShift": 396.6666666666667
+        },
+        "context": {
+          "mae": 224.91510622957605,
+          "bias": -7.604485022562809,
+          "p90": 456.63187416579905,
+          "ordered": 18,
+          "unchanged": 4,
+          "winHigher": 16,
+          "lossLower": 18,
+          "both": 11,
+          "meanWinShift": 63.333333333333336,
+          "meanLossShift": -78.33333333333333
+        }
+      },
+      "sf18": {
+        "wdlOrdered": 18,
+        "shipped": {
+          "mae": 468.849208573523,
+          "bias": 447.2179696152977,
+          "p90": 771.9006702404847,
+          "ordered": 14,
+          "unchanged": 0,
+          "winHigher": 29,
+          "lossLower": 3,
+          "both": 3,
+          "meanWinShift": 473.3333333333333,
+          "meanLossShift": 418.3333333333333
+        },
+        "strength": {
+          "mae": 377.5517082722812,
+          "bias": 367.90598451639687,
+          "p90": 614.0822390713231,
+          "ordered": 12,
+          "unchanged": 0,
+          "winHigher": 29,
+          "lossLower": 2,
+          "both": 1,
+          "meanWinShift": 338.3333333333333,
+          "meanLossShift": 388.3333333333333
+        }
+      }
+    },
+    "upper": {
+      "pairs": 10,
+      "header": {
+        "mae": 0,
+        "bias": 0,
+        "p90": 0,
+        "ordered": 1,
+        "unchanged": 20,
+        "winHigher": 0,
+        "lossLower": 0,
+        "both": 0,
+        "meanWinShift": 0,
+        "meanLossShift": 0
+      },
+      "sf19": {
+        "wdlOrdered": 7,
+        "shipped": {
+          "mae": 521.8774782996435,
+          "bias": -492.4044663472052,
+          "p90": 996.6693816601974,
+          "ordered": 7,
+          "unchanged": 1,
+          "winHigher": 1,
+          "lossLower": 9,
+          "both": 0,
+          "meanWinShift": -375,
+          "meanLossShift": -615
+        },
+        "strength": {
+          "mae": 377.11229121992545,
+          "bias": -369.8888077617807,
+          "p90": 647.8000112083287,
+          "ordered": 6,
+          "unchanged": 0,
+          "winHigher": 0,
+          "lossLower": 9,
+          "both": 0,
+          "meanWinShift": -300,
+          "meanLossShift": -430
+        },
+        "context": {
+          "mae": 208.57944083271204,
+          "bias": 132.2673721370051,
+          "p90": 445.4949298040606,
+          "ordered": 6,
+          "unchanged": 4,
+          "winHigher": 6,
+          "lossLower": 1,
+          "both": 1,
+          "meanWinShift": 165,
+          "meanLossShift": 90
+        }
+      },
+      "sf18": {
+        "wdlOrdered": 6,
+        "shipped": {
+          "mae": 502.9759704867785,
+          "bias": -491.2875358566904,
+          "p90": 949.6058408062602,
+          "ordered": 7,
+          "unchanged": 2,
+          "winHigher": 0,
+          "lossLower": 9,
+          "both": 0,
+          "meanWinShift": -365,
+          "meanLossShift": -615
+        },
+        "strength": {
+          "mae": 377.93562650178563,
+          "bias": -374.37443394832945,
+          "p90": 677.5545000546322,
+          "ordered": 6,
+          "unchanged": 1,
+          "winHigher": 0,
+          "lossLower": 9,
+          "both": 0,
+          "meanWinShift": -320,
+          "meanLossShift": -435
+        }
+      }
+    }
+  },
+  "controls": {
+    "sf19": {
+      "peerPairs": 200,
+      "minEffective": 274.2909981307903,
+      "aligned": 84,
+      "reverse": 32,
+      "context": {
+        "ordered": 141,
+        "ties": 0,
+        "separated": 103,
+        "reverseSeparated": 31,
+        "meanGap": 0.2186552026783939,
+        "winHigh": 63,
+        "lossLow": 67,
+        "both": 16,
+        "winLow": 29,
+        "lossHigh": 8
+      },
+      "strength": {
+        "ordered": 108,
+        "ties": 0,
+        "separated": 52,
+        "reverseSeparated": 31,
+        "meanGap": 0.04484512495600143,
+        "winHigh": 35,
+        "lossLow": 71,
+        "both": 0,
+        "winLow": 63,
+        "lossHigh": 23
+      },
+      "byStrength": 0.54
+    },
+    "sf18": {
+      "peerPairs": 200,
+      "minEffective": 274.2909981307903,
+      "aligned": 85,
+      "reverse": 29,
+      "context": {
+        "ordered": 143,
+        "ties": 0,
+        "separated": 111,
+        "reverseSeparated": 29,
+        "meanGap": 0.22687529768748413,
+        "winHigh": 55,
+        "lossLow": 71,
+        "both": 17,
+        "winLow": 33,
+        "lossHigh": 8
+      },
+      "strength": {
+        "ordered": 108,
+        "ties": 1,
+        "separated": 47,
+        "reverseSeparated": 28,
+        "meanGap": 0.04607884547694472,
+        "winHigh": 34,
+        "lossLow": 73,
+        "both": 2,
+        "winLow": 64,
+        "lossHigh": 25
+      },
+      "byStrength": 0.54
+    }
+  },
+  "stability": {
+    "current": {
+      "n": 400,
+      "any": 219,
+      "sameExtreme": 165,
+      "opposite": 0,
+      "agreement": 346
+    },
+    "e284": {
+      "n": 400,
+      "any": 209,
+      "sameExtreme": 179,
+      "opposite": 0,
+      "agreement": 370
+    },
+    "moves": {
+      "n": 400,
+      "any": 192,
+      "sameExtreme": 152,
+      "opposite": 0,
+      "agreement": 360
+    },
+    "context": {
+      "n": 400,
+      "any": 186,
+      "sameExtreme": 148,
+      "opposite": 0,
+      "agreement": 362
+    }
+  }
+}

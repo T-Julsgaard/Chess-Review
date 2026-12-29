@@ -27,11 +27,20 @@ move quality, a comparison with peers or a prediction of recorded rating.
 The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
+Current priority is **players below 2500**, especially below 1800.
+[Explore two games by the same player](experiments/E288-performance-tails/report.html)
+by opening the standalone report locally. Select a method and rating
+band to compare both extremes. The [paired study](experiments/E288-performance-tails/RESULT.md)
+found a large improvement in performance separation for Moves only
+and little change with a rating. [F032](findings/F032-performance-tails.md)
+explains why this cannot establish a game's Elo.
+
 | Question | Evidence | What remains |
 |---|---|---|
 | Does comparing with peers help? | [E282](experiments/E282-rating-models/RESULT.md) improved predicted quality distributions. The adjusted rating failed the later-game test. | Validate the meaning of the comparison separately from any rating adjustment. |
 | Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |
-| Can we better predict high ratings? | [E284](experiments/E284-high-ratings/RESULT.md) reduced 2200+ error across both engines. For 2500+ players, estimates still averaged about 446 points low with clocks. | Reserve separate elite training, tuning and test quotas in a new period. Check interval coverage and false alarms below 2200. |
+| Can we better predict high ratings? | [E284](experiments/E284-high-ratings/RESULT.md) reduced 2200+ error across both engines. For 2500+ players, estimates still averaged about 446 points low with clocks. | Keep elite cases as regression checks. Prioritize beginner bias, ordinary players and coverage below 2500. |
+| Can a loss be the better game? | [E288](experiments/E288-performance-tails/RESULT.md) found the proposed Moves only rank more often credited the losing performance when the other engine also favored it. | Seek blinded assessments of strong losses, weak wins and draws. |
 | Does the review recognize excellent play? | [E285](experiments/E285-engine-performance/RESULT.md) found a 550–600 point median drop when switching the reviewing engine. [E286](experiments/E286-deeper-review/RESULT.md) recovered five descriptions with deeper checks, below target. | Test comprehension of direct move evidence and compare with independent judgments of performances. |
 | Which moves can explain the review? | [E287](experiments/E287-decision-evidence/RESULT.md) found more disagreement when small losses and ties counted alongside first choices. It also confirmed lower strength prediction errors for 81 new players at 2200–2499, with large remaining bias. | Examine a specific loss and [test how players interpret it](experiments/E287-decision-evidence/comprehension.md). |
 

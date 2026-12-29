@@ -1,5 +1,10 @@
 # D008 · Paired wins and losses below 2500
 
+**Consumed 2026-12-30.** Both builds completed 400/400 games. The
+[inventory](scores.json) pins both compressed score files. [E288](../../experiments/E288-performance-tails/RESULT.md)
+reproduced the comparison from frozen observations. No collection
+remains active. Replay and diagnostics only. No tuning or fresh claims.
+
 2026-12-29. [E288 plan](../../experiments/E288-performance-tails/plan.md)
 and [manifest](manifest.json). Derived from the 60 CC0 Lichess D001
 blitz fragments in the D006 guarded cache, June–August 2026. No new
