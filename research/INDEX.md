@@ -1,7 +1,8 @@
 # Research index
 
 Updated: 2026-12-29. E288 compares both methods below 2500 using
-wins and losses by the same players.
+wins and losses by the same players. See [numerical studies](#numerical-studies)
+for the [rating research](README.md#rating-research) and data records.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -15,20 +16,6 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
-| E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | running | [Paired protocol](experiments/E288-performance-tails/plan.md) | Collect, compare and replay |
-| D008 | [Paired wins and losses](datasets/D008-performance-tails/README.md) | registered | 200 disjoint pairs, all quotas filled | Reserved for E288 |
-| E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | reproduced | Disagreement rose from 14.34% to 15.79%. Short games also failed. | Keep components separate and test [comprehension](experiments/E287-decision-evidence/comprehension.md) |
-| D007 | [Decision evidence](datasets/D007-decision-evidence/README.md) | consumed by E287 | 270 games, 540 distinct accounts, none at 2500+ | Replay or diagnostics only, no tuning |
-| F031 | [Reviewing a costly move](findings/F031-decision-evidence.md) | recorded | The loss often survives an engine change even when its rank changes | Inspect the [offline preview](experiments/E287-decision-evidence/preview.html) |
-| E286 | [Deeper review](experiments/E286-deeper-review/RESULT.md) | reproduced | Cross-engine descriptions rose to 12 and 15 of 24, below 18 | Hold, test comprehension of direct evidence |
-| E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | reproduced | Only 9 and 13 of 24 cross-engine descriptions passed per direction | See E286 for the deeper test |
-| F030 | [Engine agreement](findings/F030-engine-performance.md) | recorded | [Offline comparison](experiments/E286-deeper-review/comparison.html) of identical moves reviewed by different builds | Require independent human judgments and fresh games |
-| E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | reproduced | All eight high-rating contrasts passed on 469 players, short games unresolved | Hold release, test uncertainty and elite thresholds |
-| F029 | [High-rating estimates](findings/F029-high-ratings.md) | recorded | Both engines still underestimated 2500+ players by about 446 points with clocks | Separate elite quotas in every split |
-| E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | complete | Lower average errors, three failures at 2200+. Bounded clock correction and [interactive preview](experiments/E283-performance-review/preview.html) | Hold production |
-| F028 | [Strength and performance](findings/F028-performance-review.md) | recorded | Only SF18 with observed timing passed all measurable guards | Fresh high-rated and clockless evidence before adoption |
-| E282 | [Both rating models](experiments/E282-rating-models/RESULT.md) | complete | Both improve recorded-rating prediction on clocked blitz and peer quality distributions. Adjustment fails later-game gate | No promotion. Missing clocks and rating tails remain unsafe |
-| F027 | [Single-game rating](findings/F027-single-game-rating.md) | recorded | Clocked MAE gains of 53 and 48 points. Exact replay | Require fresh extreme-rating and clock-gap evidence |
 | P012 | [Unsupported rating comparisons](promotions/P012-rating-fallback.md) | implemented locally | Per-player Moves only fallback and method disclosure. Preserves supported comparisons and both fitted models | Validate single-game estimates separately by player pool, rating band and game length before making stronger claims |
 | P011 | [Decisive Brilliant verification](promotions/P011-brilliant-verification.md) | implemented locally | Targeted second lines, forced mate exception and two-line Insights. Both engines and four composed Chrome examples checked | Keep forcing checks out of material grading. Real-world precision remains unmeasured |
 | P010 | [Lightweight engine explanations](promotions/P010-lightweight-engine-explanations.md) | implemented locally | 2,024 production tests, source verification and three Chrome layouts pass; saved-PV threats and selected static board facts; research acceptance unchanged | Gather feedback on concise Insights explanations; no extra explanation searches |
@@ -63,6 +50,20 @@ them separate from the coach lineage, even when their E-number is higher.
 | E280 | [Timestamped progress pilot](experiments/E280-timestamped-progress-pilot/RESULT.md) | deferred; registered run unexecuted | Fixed P/C setup frozen; no E280 engine searches; separate production checks in P009 | Do not restart automatically; user selected P009 implementation, not further research |
 | E281 | [Paired human outcomes and choices](experiments/E281-paired-accuracy/RESULT.md) | complete | Both refits fail on 600 reserved games. Full-game disagreement grows from 2.64 to 3.13 points. Exact replay passes | Keep published accuracy on both engines |
 | F026 | [Penalty and outcome calibration](findings/F026-paired-accuracy.md) | recorded | Worse primary choice loss despite better choice Brier scores | Assess aggregation independently before adoption |
+| F027 | [Single-game rating](findings/F027-single-game-rating.md) | recorded | Clocked MAE gains of 53 and 48 points. Exact replay | Require fresh extreme-rating and clock-gap evidence |
+| E282 | [Both rating models](experiments/E282-rating-models/RESULT.md) | complete | Both improve recorded-rating prediction on clocked blitz and peer quality distributions. Adjustment fails later-game gate | No promotion. Missing clocks and rating tails remain unsafe |
+| F028 | [Strength and performance](findings/F028-performance-review.md) | recorded | Only SF18 with observed timing passed all measurable guards | Fresh high-rated and clockless evidence before adoption |
+| E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | complete | Lower average errors, three failures at 2200+. Bounded clock correction and [interactive preview](experiments/E283-performance-review/preview.html) | Hold production |
+| F029 | [High-rating estimates](findings/F029-high-ratings.md) | recorded | Both engines still underestimated 2500+ players by about 446 points with clocks | Separate elite quotas in every split |
+| E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | reproduced | All eight high-rating contrasts passed on 469 players, short games unresolved | Hold release, test uncertainty and elite thresholds |
+| F030 | [Engine agreement](findings/F030-engine-performance.md) | recorded | [Offline comparison](experiments/E286-deeper-review/comparison.html) of identical moves reviewed by different builds | Require independent human judgments and fresh games |
+| E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | reproduced | Only 9 and 13 of 24 cross-engine descriptions passed per direction | See E286 for the deeper test |
+| E286 | [Deeper review](experiments/E286-deeper-review/RESULT.md) | reproduced | Cross-engine descriptions rose to 12 and 15 of 24, below 18 | Hold, test comprehension of direct evidence |
+| F031 | [Reviewing a costly move](findings/F031-decision-evidence.md) | recorded | The loss often survives an engine change even when its rank changes | Inspect the [offline preview](experiments/E287-decision-evidence/preview.html) |
+| D007 | [Decision evidence](datasets/D007-decision-evidence/README.md) | consumed by E287 | 270 games, 540 distinct accounts, none at 2500+ | Replay or diagnostics only, no tuning |
+| E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | reproduced | Disagreement rose from 14.34% to 15.79%. Short games also failed. | Keep components separate and test [comprehension](experiments/E287-decision-evidence/comprehension.md) |
+| D008 | [Paired wins and losses](datasets/D008-performance-tails/README.md) | registered | 200 disjoint pairs, all quotas filled | Reserved for E288 |
+| E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | running | [Paired protocol](experiments/E288-performance-tails/plan.md) | Collect, compare and replay |
 
 ## Registers (continued)
 
