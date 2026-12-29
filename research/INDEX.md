@@ -71,7 +71,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F032 | [Separating performance from strength](findings/F032-performance-tails.md) | recorded | Better prediction of account ratings can reduce sensitivity to exceptional games | Address novice bias separately |
 | E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | running | [Plan](experiments/E289-beginner-validation/plan.md) | Freeze, compare and replay |
 | D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | registered | 150 ordinary games, 170 same-result pairs | Reserved for E289 |
-| D010 | [Additional beginner training](experiments/E289-beginner-validation/supplement.md) | planned | D006 has only 216 training sides below 800 | Add disjoint games before testing |
+| D010 | [Additional beginner training](datasets/D010-beginner-training/README.md) | registered | 1,700 extra games, 3,400 disjoint accounts | E289 training only |
 
 ## Registers (continued)
 

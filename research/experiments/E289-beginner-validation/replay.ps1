@@ -1,6 +1,6 @@
 # From the repository root. Read only committed code and evidence in a new
 # export. Keep the existing guarded data snapshot and Git object database.
-param([ValidateSet('study','train')][string]$Task='study')
+param([ValidateSet('study','train','augmented')][string]$Task='study')
 $ErrorActionPreference = 'Stop'
 $study = 'research/experiments/E289-beginner-validation'
 $oldSource = $env:E281_SOURCE
@@ -17,7 +17,8 @@ $paths = @('package.json','research/experiments/E288-performance-tails','researc
   'research/experiments/E282-rating-models','research/experiments/E008-human-quality-curves/code/queries.mjs',
   'research/experiments/E281-paired-accuracy/panel.mjs','research/experiments/E281-paired-accuracy/collect.mjs',$study)
 try {
-  $purpose = if ($Task -eq 'train') { 'train' } else { 'test' }
+  $paths += 'research/datasets/D010-beginner-training'
+  $purpose = if ($Task -eq 'study') { 'test' } else { 'train' }
   npm.cmd --prefix $env:E281_SOURCE run research:preflight -- D001 D002 --purpose $purpose | Select-String 'passed|purpose|artifactCount'
   if ($LASTEXITCODE) { throw 'Preflight failed' }
   $ref = git rev-parse HEAD
