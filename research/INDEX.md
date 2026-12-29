@@ -1,6 +1,6 @@
 # Research index
 
-Updated: 2026-12-29. E284 improved high-rating error. Elite estimates remain too low.
+Updated: 2026-12-29. E285 checks single-game performance and display behavior after E284.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -14,6 +14,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | registered | Legal engine-play fixtures and human selectivity checks | Evaluate both directions, no promotion |
 | E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | reproduced | All eight high-rating contrasts passed on 469 players, short games unresolved | Hold release, test uncertainty and elite thresholds |
 | F029 | [High-rating estimates](findings/F029-high-ratings.md) | recorded | Both engines still underestimated 2500+ players by about 446 points with clocks | Separate elite quotas in every split |
 | E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | complete | Lower average errors, three failures at 2200+. Bounded clock correction and [interactive preview](experiments/E283-performance-review/preview.html) | Hold production |
@@ -182,7 +183,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-29 maintenance boundary these are `E285`, `D007`,
+directory first. At the 2026-12-29 maintenance boundary these are `E286`, `D007`,
 `F030`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
