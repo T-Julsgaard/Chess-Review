@@ -2,40 +2,61 @@
 <svg viewBox="140 40 400 600" role="img" xmlns="http://www.w3.org/2000/svg"><title>Hustler portrait</title><desc>A wiry park-bench blitz hustler in his 50s with a flat cap, sunglasses pushed up onto it, a sly half-grin with a toothpick, grey-flecked goatee, dark layered jacket, a chess clock standing before him with one hand resting on it and dollar bills in his breast pocket.</desc>
 <g id="figure">
 
+ <!-- ======== HOOD BEHIND THE NECK (shrug) ======== -->
+ <g id="torsoback">
+  <path d="M236 470 Q238 408 290 398 Q340 390 390 398 Q442 408 444 470 L410 530 L270 530 Z" fill="#20355A"/>
+  <path d="M268 480 Q274 418 340 412 Q406 418 412 480 L390 530 L290 530 Z" fill="#182845"/>
+ </g>
+
+ <!-- ======== NECK (turns with the head, tucks into the tee) ======== -->
+ <g id="neckrig"><g id="neck">
+  <path d="M308 336 L306 446 Q304 468 294 486 Q340 514 386 486 Q376 468 374 446 L372 336 Z" fill="#C97F44"/>
+  <path d="M308 366 L306 396 Q318 428 340 430 Q362 428 374 396 L372 366 Z" fill="#A05E2A" opacity="0.55"/>
+  <path d="M322 446 Q328 464 335 470 M358 446 Q352 464 345 470" stroke="#A05E2A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+ </g></g>
+
  <!-- ======== TORSO (shrug) ======== -->
  <g id="torso">
-  <!-- neck -->
-  <path d="M312 332 L308 404 Q340 420 372 404 L368 332 Q340 356 312 332 Z" fill="#C97F44"/>
-  <path d="M312 338 Q340 356 368 338 Q360 372 340 374 Q320 372 312 338 Z" fill="#A05E2A" opacity="0.55"/>
-  <path d="M318 380 Q340 388 362 380" stroke="#A05E2A" stroke-width="2" fill="none" opacity="0.5"/>
-  <!-- jacket panels -->
-  <path d="M150 760 L152 512 Q160 458 214 440 Q252 430 290 446 L300 472 L300 760 Z" fill="#1E2024"/>
-  <path d="M530 760 L528 512 Q520 458 466 440 Q428 430 390 446 L380 472 L380 760 Z" fill="#1E2024"/>
-  <path d="M150 760 L152 512 Q160 470 196 452 Q176 520 184 760 Z" fill="#16171A" opacity="0.7"/>
-  <path d="M530 760 L528 512 Q520 470 484 452 Q504 520 496 760 Z" fill="#16171A" opacity="0.7"/>
-  <!-- navy hood collar -->
-  <path d="M296 444 Q340 430 384 444 Q400 458 396 482 Q368 462 340 462 Q312 462 284 482 Q280 458 296 444 Z" fill="#28406A"/>
-  <path d="M300 452 Q340 440 380 452 Q360 460 340 460 Q320 460 300 452 Z" fill="#1B2C49"/>
   <!-- tee -->
-  <path d="M300 470 Q340 456 380 470 L388 760 L292 760 Z" fill="#D7D2C7"/>
-  <path d="M312 470 Q340 486 368 470" stroke="#B9B4A9" stroke-width="4" fill="none"/>
-  <!-- jacket open edges -->
-  <path d="M300 470 L300 760" stroke="#101114" stroke-width="5" fill="none"/>
-  <path d="M380 470 L380 760" stroke="#101114" stroke-width="5" fill="none"/>
-  <path d="M386 474 L390 760" stroke="#3A3D42" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M288 460 Q308 482 340 483 Q372 482 392 460 L414 540 L406 830 L274 830 L266 540 Z" fill="#D7D2C7"/>
+  <path d="M289 464 Q309 486 340 487 Q371 486 391 464" stroke="#B9B4A9" stroke-width="5" fill="none"/>
+  <!-- navy hoodie under the jacket -->
+  <path d="M242 452 L306 500 L300 830 L240 830 Z" fill="#28406A"/>
+  <path d="M438 452 L374 500 L380 830 L440 830 Z" fill="#28406A"/>
+  <path d="M305 504 L299 830 M375 504 L381 830" stroke="#1B2C49" stroke-width="4" fill="none"/>
+  <!-- jacket panels -->
+  <path d="M250 446 Q200 452 156 476 Q140 500 142 546 L150 830 L286 830 Q288 640 262 520 Z" fill="#3A3D45"/>
+  <path d="M430 446 Q480 452 524 476 Q540 500 538 546 L530 830 L394 830 Q392 640 418 520 Z" fill="#3A3D45"/>
+  <path d="M268 540 Q288 650 284 830 M412 540 Q392 650 396 830" stroke="#24262B" stroke-width="5" fill="none"/>
+  <!-- jacket collar -->
+  <path d="M256 440 Q232 448 220 470 L228 528 L250 522 L282 596 Q284 540 262 480 Z" fill="#2B2E34"/>
+  <path d="M424 440 Q448 448 460 470 L452 528 L430 522 L398 596 Q396 540 418 480 Z" fill="#2B2E34"/>
+  <path d="M228 474 L234 518 M452 474 L446 518" stroke="#4B4F58" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <!-- hood bunched round the neck -->
+  <path d="M294 398 Q240 402 230 452 Q250 486 310 508 L324 484 Q302 468 301 436 Q301 410 294 398 Z" fill="#2F4B7A"/>
+  <path d="M386 398 Q440 402 450 452 Q430 486 370 508 L356 484 Q378 468 379 436 Q379 410 386 398 Z" fill="#2F4B7A"/>
+  <path d="M284 410 Q256 424 254 450 M294 446 Q286 472 304 492 M396 410 Q424 424 426 450 M386 446 Q394 472 376 492" stroke="#20355A" stroke-width="3" fill="none" stroke-linecap="round"/>
   <!-- breast pocket with a fan of bills -->
+  <g transform="translate(110 196) scale(.68)">
   <path d="M446 548 L452 488 Q453 482 460 484 L512 494 Q518 496 517 502 L511 552 Z" fill="#7E9772"/>
   <path d="M439 550 L443 486 Q444 480 451 481 L504 490 Q510 491 509 498 L505 554 Z" fill="#8CA585"/>
   <path d="M432 552 L434 484 Q435 478 442 479 L490 487 Q496 488 495 495 L492 556 Z" fill="#9AB191"/>
   <ellipse cx="461" cy="520" rx="10" ry="13" fill="#6E8A66" opacity="0.7"/>
   <text x="437" y="498" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#3f5a3c">50</text>
   <text x="480" y="506" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#3f5a3c" transform="rotate(8 480 506)">20</text>
-  <path d="M424 560 L424 524 Q424 516 433 516 L518 516 Q527 516 527 524 L527 560 Z" fill="#1A1C20"/>
-  <path d="M426 520 L525 520" stroke="#3A3D42" stroke-width="2" fill="none" opacity="0.7"/>
+  </g>
+  <path d="M400 550 L468 550 L468 598 Q434 608 400 598 Z" fill="#2B2E34"/>
+  <path d="M400 551 L468 551" stroke="#555A64" stroke-width="2.4" fill="none"/>
+ </g>
+
+ <!-- ======== RESTING ARM (viewer right), hangs out of frame ======== -->
+ <g id="armB">
+  <path d="M459 511 L507 704 L490 830 L556 830 L570 702 L541 501 A41 41 0 0 0 459 511 Z" fill="#32353C"/>
+  <path opacity="0.7" d="M463 530 L508 700 M536 694 Q552 690 562 700" stroke="#24262B" stroke-width="3" fill="none" stroke-linecap="round"/>
  </g>
 
  <!-- ======== HEAD ======== -->
- <g id="headrig"><g id="head">
+ <g id="headrig"><g id="head"><g transform="translate(0 18)">
   <!-- ears + grey sideburns -->
   <ellipse cx="262" cy="274" rx="13" ry="20" fill="#C97F44"/>
   <ellipse cx="418" cy="274" rx="13" ry="20" fill="#C97F44"/>
@@ -52,28 +73,18 @@
 
   <!-- flat cap: soft rounded crown sloping into a short stubby brim -->
   <g id="flatcap">
-   <path d="M246 218 C236 148 288 94 348 94 C418 94 452 154 444 214 C414 184 380 176 342 176 C298 176 268 192 246 218 Z" fill="#2E3440"/>
-   <path d="M348 94 C418 94 452 154 444 214 C430 196 412 186 392 181 C414 160 408 122 380 102 C370 97 359 94 348 94 Z" fill="#262B35" opacity="0.85"/>
-   <path d="M318 98 Q348 92 378 100" stroke="#3C4350" stroke-width="5" fill="none" opacity="0.8" stroke-linecap="round"/>
-   <circle cx="348" cy="98" r="5.5" fill="#232833"/>
-   <path d="M300 108 Q322 150 310 178 M396 108 Q374 150 386 180" stroke="#232833" stroke-width="2.5" fill="none" opacity="0.7"/>
+   <path d="M247 222 C236 148 288 94 348 94 C418 94 452 154 443 220 Q344 196 247 222 Z" fill="#2E3440"/>
+   <path d="M348 94 C418 94 452 154 443 220 Q420 212 396 208 C414 170 408 122 380 102 C370 97 359 94 348 94 Z" fill="#262B35" opacity="0.85"/>
+   <path d="M318 98 Q348 90 378 100" stroke="#3C4350" stroke-width="5" fill="none" opacity="0.8" stroke-linecap="round"/>
+   <circle cx="348" cy="95" r="5.5" fill="#232833"/>
+   <path d="M300 108 Q322 150 310 200 M396 108 Q374 150 386 200" stroke="#232833" stroke-width="2.5" fill="none" opacity="0.7"/>
    <!-- stubby brim -->
-   <path d="M252 212 C296 192 392 192 438 210 C450 216 448 230 432 230 C390 216 296 216 262 232 C248 234 242 220 252 212 Z" fill="#232833"/>
-   <path d="M256 216 Q340 198 434 214" stroke="#3C4350" stroke-width="2" fill="none" opacity="0.6"/>
+   <path d="M250 212 C296 192 392 192 440 210 C452 216 450 231 434 231 C390 217 296 217 260 233 C246 235 240 220 250 212 Z" fill="#1F242E"/>
+   <path d="M256 215 Q340 197 434 213" stroke="#4A5262" stroke-width="2" fill="none" opacity="0.7"/>
   </g>
-  <!-- sunglasses pushed up onto the cap (brown wayfarer frame) -->
-  <g id="shades">
-   <path d="M268 170 Q272 160 284 160 L324 160 Q336 160 336 172 L334 196 Q333 208 320 208 L286 206 Q272 205 270 192 Z" fill="#16181B" stroke="#4A382A" stroke-width="3.5"/>
-   <path d="M412 170 Q408 160 396 160 L356 160 Q344 160 344 172 L346 196 Q347 208 360 208 L394 206 Q408 205 410 192 Z" fill="#16181B" stroke="#4A382A" stroke-width="3.5"/>
-   <path d="M336 168 Q340 164 344 168" stroke="#4A382A" stroke-width="5" fill="none"/>
-   <path d="M268 172 Q258 176 252 186 M412 172 Q422 176 428 186" stroke="#4A382A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-   <path d="M280 168 L310 198 M296 164 L322 190" stroke="#fff" stroke-width="4" fill="none" opacity="0.12"/>
-   <path d="M392 164 L366 192" stroke="#fff" stroke-width="4" fill="none" opacity="0.12"/>
-  </g>
-
   <!-- eyebrows (one raised = signature) -->
   <g id="browL"><path d="M284 246 Q306 238 328 244" stroke="#3A302A" stroke-width="8" fill="none" stroke-linecap="round"/></g>
-  <g id="browR"><path d="M352 244 Q374 237 396 246" stroke="#3A302A" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+  <g id="browR" transform="translate(0 -6.00) rotate(-3.00 374 242)"><path d="M352 244 Q374 237 396 246" stroke="#3A302A" stroke-width="8" fill="none" stroke-linecap="round"/></g>
 
   <!-- eyes -->
   <ellipse cx="306" cy="266" rx="14.5" ry="9.5" fill="#F6F1E6"/>
@@ -83,8 +94,8 @@
   <!-- crow's feet + under-eye lines (50s) -->
   <path d="M288 260 L278 256 M288 268 L278 271 M392 260 L402 256 M392 268 L402 271" stroke="#A05E2A" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round"/>
   <path d="M293 278 Q306 284 319 278 M361 278 Q374 284 387 278" stroke="#A05E2A" stroke-width="2" fill="none" opacity="0.5"/>
-  <ellipse id="lidL" cx="306" cy="266" rx="15" ry="10" fill="#C97F44"/>
-  <ellipse id="lidR" cx="374" cy="266" rx="15" ry="10" fill="#C97F44"/>
+  <ellipse id="lidL" transform="translate(306 256) scale(1 0.140) translate(-306 -256)" cx="306" cy="266" rx="15" ry="10" fill="#C97F44"/>
+  <ellipse id="lidR" transform="translate(374 256) scale(1 0.200) translate(-374 -256)" cx="374" cy="266" rx="15" ry="10" fill="#C97F44"/>
 
   <!-- nose: defined, slightly hooked -->
   <path d="M345 250 Q355 284 361 298 Q365 308 355 312" stroke="#A05E2A" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>
@@ -99,9 +110,9 @@
   <path d="M310 312 Q340 302 370 312 Q355 306 340 307 Q325 306 310 312 Z" fill="#4A423A"/>
   <path d="M322 308 L327 305 M348 305 L354 308" stroke="#6E665C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   <!-- mouth (engine-driven, lopsided smirk) -->
-  <path id="mouth" d="M314 330 Q340 324 366 320 Q340 330 314 330 Z" fill="#6E3B30"/>
+  <path id="mouth" d="M314.0 330.0 Q340 324.0 366.0 320.0 Q340 330.0 314.0 330.0 Z" fill="#6E3B30"/>
   <!-- toothpick anchored at the right mouth corner (engine moves it with the mouth) -->
-  <g id="toothpick">
+  <g id="toothpick" transform="translate(-1.0 0.0) rotate(0.0 366 320)">
    <path d="M366 320 L400 311" stroke="#E2D1A8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
    <path d="M366 320 L383 315.5" stroke="#C9B585" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.6"/>
   </g>
@@ -115,22 +126,27 @@
    <path d="M392 314 Q384 342 362 358"/>
    <path d="M308 350 Q340 366 372 350"/>
   </g>
- </g></g>
+  <!-- sunglasses pushed up onto the cap (they can drop over the eyes) -->
+  <g id="shades">
+   <path d="M268 170 Q272 160 284 160 L324 160 Q336 160 336 172 L334 196 Q333 208 320 208 L286 206 Q272 205 270 192 Z" fill="#16181B" stroke="#4A382A" stroke-width="3.5"/>
+   <path d="M412 170 Q408 160 396 160 L356 160 Q344 160 344 172 L346 196 Q347 208 360 208 L394 206 Q408 205 410 192 Z" fill="#16181B" stroke="#4A382A" stroke-width="3.5"/>
+   <path d="M336 168 Q340 164 344 168" stroke="#4A382A" stroke-width="5" fill="none"/>
+   <path d="M268 172 Q258 176 252 186 M412 172 Q422 176 428 186" stroke="#4A382A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+   <path d="M280 168 L310 198 M296 164 L322 190" stroke="#fff" stroke-width="4" fill="none" opacity="0.12"/>
+   <path d="M392 164 L366 192" stroke="#fff" stroke-width="4" fill="none" opacity="0.12"/>
+  </g>
+
+ </g></g></g>
 
  <!-- ======== CHESS CLOCK standing in front (grounded at the bottom) ======== -->
  <g id="clockgroup">
-  <!-- his left arm reaching down to rest on the clock -->
-  <path d="M118 760 Q126 668 178 626" stroke="#1E2024" stroke-width="56" fill="none" stroke-linecap="round"/>
-  <path d="M176 632 Q214 606 248 600" stroke="#C97F44" stroke-width="34" fill="none" stroke-linecap="round"/>
-  <!-- brass plungers -->
-  <rect x="282" y="586" width="28" height="20" rx="6" fill="#B0894A"/>
-  <rect x="368" y="586" width="28" height="20" rx="6" fill="#9C7838"/>
-  <rect x="286" y="581" width="20" height="7" rx="3" fill="#CAA45E"/>
-  <rect x="372" y="581" width="20" height="7" rx="3" fill="#CAA45E"/>
+  <!-- brass plungers, like a see-saw: one is always down -->
+  <g id="plungerL" transform="translate(0 9.00)"><rect x="279" y="586" width="28" height="34" rx="6" fill="#B0894A"/><rect x="283" y="580" width="20" height="8" rx="3" fill="#CAA45E"/></g>
+  <g id="plungerR"><rect x="373" y="586" width="28" height="34" rx="6" fill="#9C7838"/><rect x="377" y="580" width="20" height="8" rx="3" fill="#CAA45E"/></g>
   <!-- clock body, standing on the bottom edge -->
-  <path d="M238 760 L238 632 Q238 612 258 612 L422 612 Q442 612 442 632 L442 760 Z" fill="#2B2723"/>
-  <path d="M238 760 L238 632 Q238 612 258 612 L268 612 L268 760 Z" fill="#211D1A"/>
-  <path d="M242 622 Q250 614 262 614 L420 614" stroke="#4A443C" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M238 830 L238 632 Q238 612 258 612 L422 612 Q442 612 442 632 L442 830 Z" fill="#4A372A"/>
+  <path d="M238 830 L238 632 Q238 612 258 612 L262 612 Q250 616 250 634 L250 830 Z" fill="#38291F"/>
+  <path d="M252 620 Q258 616 266 616 L420 616" stroke="#6E5441" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.9"/>
   <!-- left dial -->
   <circle cx="293" cy="688" r="44" fill="#D9D2BF"/>
   <circle cx="293" cy="688" r="38" fill="#F4ECD8"/>
@@ -147,12 +163,23 @@
   <line x1="387" y1="688" x2="359" y2="688" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
   <line x1="387" y1="688" x2="403" y2="674" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
   <circle cx="387" cy="688" r="3.5" fill="#111"/>
-  <!-- hand draped over the clock's top-left corner, fingers over the front -->
-  <path d="M232 612 Q230 596 246 590 Q268 584 286 592 Q298 598 296 610 L294 618 Q270 612 248 616 Q236 616 232 612 Z" fill="#C97F44"/>
-  <g id="f1" class="fing"><path d="M248 614 Q244 636 250 650 Q256 654 261 650 Q266 636 263 616 Z" fill="#C97F44"/><path d="M250 648 Q256 652 260 648" stroke="#A05E2A" stroke-width="2" fill="none" opacity="0.6"/></g>
-  <g id="f2" class="fing"><path d="M267 616 Q264 640 270 654 Q276 658 281 654 Q285 638 282 617 Z" fill="#C97F44"/><path d="M270 652 Q276 656 280 652" stroke="#A05E2A" stroke-width="2" fill="none" opacity="0.6"/></g>
-  <g id="f3" class="fing"><path d="M286 615 Q284 634 289 646 Q295 650 299 645 Q302 632 299 614 Z" fill="#C97F44"/></g>
-  <path d="M240 596 Q252 588 268 588" stroke="#A05E2A" stroke-width="2.5" fill="none" opacity="0.5"/>
+ </g>
+
+ <!-- ======== CLOCK ARM (sleeve, cuff and hand are posed as one) ======== -->
+ <g id="clockarm">
+  <path id="armA1" d="M140.0 499.1 A41 41 0 0 1 220.0 516.9 L169.2 703.0 A32 32 0 0 1 106.8 689.0 Z" fill="#32353C"/>
+  <path id="armA2" d="M160.1 719.1 A32 32 0 0 1 115.9 672.9 L196.3 609.9 A22 22 0 0 1 226.7 641.7 Z" fill="#32353C"/>
+  <path id="foldA" d="M168.0 686.0 Q150.0 680.0 138.0 694.0" stroke="#24262B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g id="handA" transform="translate(226.0 612.0) rotate(0.0)">
+   <g transform="rotate(6 24.0 -4)"><g id="f1" class="fing"><path d="M17 -8 L17 23.0 A7.0 7.0 0 0 0 31 23.0 L31 -8 Z" fill="#C97F44"/><path d="M20.5 21 Q24.0 17 27.5 21" stroke="#A05E2A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/></g></g>
+   <g transform="rotate(2 38.5 -4)"><g id="f2" class="fing"><path d="M31 -8 L31 29.5 A7.5 7.5 0 0 0 46 29.5 L46 -8 Z" fill="#C97F44"/><path d="M34.5 28 Q38.5 24 42.5 28" stroke="#A05E2A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/></g></g>
+   <g transform="rotate(-3 53.5 -4)"><g id="f3" class="fing"><path d="M46 -8 L46 29.5 A7.5 7.5 0 0 0 61 29.5 L61 -8 Z" fill="#C97F44"/><path d="M49.5 28 Q53.5 24 57.5 28" stroke="#A05E2A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/></g></g>
+   <g transform="rotate(-9 68.0 -4)"><g id="f4" class="fing"><path d="M61 -8 L61 22.0 A7.0 7.0 0 0 0 75 22.0 L75 -8 Z" fill="#C97F44"/><path d="M64.5 20 Q68.0 16 71.5 20" stroke="#A05E2A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/></g></g>
+   <path d="M70 -16 Q86 -14 92 -4 Q95 5 87 7 Q78 7 66 0 Z" fill="#BD743B"/>
+   <path d="M-14 8 Q-8 -14 10 -22 Q34 -32 60 -25 Q78 -20 79 -6 Q79 4 72 5 Q44 0 18 7 Q8 16 2 22 Z" fill="#C97F44"/>
+   <path d="M30 -18 Q30 -10 27 -4 M45 -19 Q46 -11 45 -4 M59 -17 Q61 -10 61 -4" stroke="#A05E2A" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <path id="cuffA" d="M210.1 627.2 L220.2 617.5" stroke="#28406A" stroke-width="45" fill="none"/>
  </g>
 
 </g>

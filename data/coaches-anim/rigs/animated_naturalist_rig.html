@@ -11,7 +11,7 @@
 .coach-ctrl .look{min-width:30px;padding:5px 0}
 .coach-sep{width:100%;height:0}
 #figure{animation:n_br 6.8s ease-in-out infinite}
-#head{transform-box:view-box;transform-origin:340px 372px;animation:n_tilt 10.4s ease-in-out infinite}
+#head{transform-box:view-box;transform-origin:340px 450px;animation:n_tilt 10.4s ease-in-out infinite}
 @keyframes n_br{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
 @keyframes n_tilt{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-.9deg)}66%{transform:rotate(.7deg)}}
 @media (prefers-reduced-motion:reduce){#figure,#head{animation:none}}
@@ -22,61 +22,117 @@
 
  <!-- ======== TORSO (shrug) ======== -->
  <g id="torso">
-  <!-- neck -->
-  <path d="M314 352 L310 424 Q340 440 370 424 L366 352 Q340 374 314 352 Z" fill="#EFC4A0"/>
-  <path d="M314 358 Q340 374 366 358 Q358 390 340 392 Q322 390 314 358 Z" fill="#D29B70" opacity="0.45"/>
+  <!-- back of the collar, so the neckline never shows the page behind -->
+  <path d="M286 462 Q340 414 394 462 L394 500 L286 500 Z" fill="#C5B894"/>
+  <!-- neck (runs up behind the beard and down into the collar) -->
+  <path d="M302 360 L300 446 Q308 480 340 502 Q372 480 380 446 L378 360 Z" fill="#EFC4A0"/>
+  <path d="M302 390 L378 390 L379 424 Q340 460 301 424 Z" fill="#D29B70" opacity="0.5"/>
   <!-- khaki safari shirt -->
-  <path d="M140 760 L146 552 Q154 478 228 452 Q274 436 306 448 L306 760 Z" fill="#DCD0B4"/>
-  <path d="M540 760 L534 552 Q526 478 452 452 Q406 436 374 448 L374 760 Z" fill="#DCD0B4"/>
-  <path d="M140 760 L146 552 Q152 502 188 476 Q172 552 178 760 Z" fill="#C5B894" opacity="0.75"/>
-  <path d="M540 760 L534 552 Q528 502 492 476 Q508 552 502 760 Z" fill="#C5B894" opacity="0.75"/>
+  <path d="M170 800 L176 640 Q178 584 155 548 C151 500 178 476 218 462 Q270 446 302 438 L340 492 L378 438 Q410 446 462 462 C502 476 529 500 525 548 Q502 584 504 640 L510 800 Z" fill="#DCD0B4"/>
   <!-- center panel + placket -->
-  <path d="M306 458 Q340 444 374 458 L380 760 L300 760 Z" fill="#E5DAC0"/>
-  <path d="M334 470 L346 470 L345 760 L335 760 Z" fill="#D3C6A8"/>
-  <circle cx="340" cy="520" r="4" fill="#B9AC8C"/>
-  <circle cx="340" cy="580" r="4" fill="#B9AC8C"/>
-  <circle cx="340" cy="640" r="4" fill="#B9AC8C"/>
-  <!-- wide collar -->
-  <path d="M304 450 L344 466 L316 510 Q294 494 286 468 Q294 452 304 450 Z" fill="#E5DAC0"/>
-  <path d="M376 450 L336 466 L364 510 Q386 494 394 468 Q386 452 376 450 Z" fill="#E5DAC0"/>
-  <path d="M304 450 L344 466 L316 510 M376 450 L336 466 L364 510" stroke="#C5B894" stroke-width="2.5" fill="none"/>
-  <!-- epaulettes -->
-  <path d="M196 478 Q226 462 254 458 L258 472 Q230 476 202 492 Z" fill="#CDC09F"/>
-  <circle cx="250" cy="466" r="4" fill="#B9AC8C"/>
-  <path d="M484 478 Q454 462 426 458 L422 472 Q450 476 478 492 Z" fill="#CDC09F"/>
-  <circle cx="430" cy="466" r="4" fill="#B9AC8C"/>
+  <path d="M296 474 L340 492 L384 474 L390 800 L290 800 Z" fill="#E5DAC0"/>
+  <path d="M333 488 L347 488 L346 800 L334 800 Z" fill="#D3C6A8"/>
+  <circle cx="340" cy="526" r="4" fill="#B9AC8C"/>
+  <circle cx="340" cy="612" r="4" fill="#B9AC8C"/>
+  <circle cx="340" cy="690" r="4" fill="#B9AC8C"/>
   <!-- chest pockets with flaps -->
-  <path d="M206 568 L268 564 L270 632 L210 636 Z" fill="#D3C6A8"/>
-  <path d="M204 566 L270 562 L269 584 L205 588 Z" fill="#CDC09F"/>
-  <circle cx="237" cy="580" r="3.5" fill="#B9AC8C"/>
-  <path d="M412 564 L474 568 L470 636 L410 632 Z" fill="#D3C6A8"/>
-  <path d="M410 562 L476 566 L475 588 L411 584 Z" fill="#CDC09F"/>
-  <circle cx="443" cy="580" r="3.5" fill="#B9AC8C"/>
-  <!-- slack camera strap (camera covers the ends at rest) -->
-  <path d="M306 456 Q284 540 290 622 M374 456 Q396 540 388 618" stroke="#3A3A3C" stroke-width="9" fill="none"/>
-  <!-- binocular strap + binoculars -->
-  <path d="M318 460 Q380 540 444 600 M362 458 Q414 520 456 596" stroke="#2E2E30" stroke-width="5" fill="none"/>
+  <path d="M212 572 L272 568 L274 640 L216 644 Z" fill="#D3C6A8"/>
+  <path d="M210 568 L274 564 L273 588 L211 592 Z" fill="#CDC09F"/>
+  <circle cx="242" cy="583" r="3.5" fill="#B9AC8C"/>
+  <path d="M408 568 L468 572 L464 644 L406 640 Z" fill="#D3C6A8"/>
+  <path d="M406 564 L470 568 L469 592 L407 588 Z" fill="#CDC09F"/>
+  <circle cx="438" cy="583" r="3.5" fill="#B9AC8C"/>
+ </g>
+
+ <!-- ======== HEAD ======== -->
+ <g id="headrig"><g id="head">
+  <!-- hair behind the ears -->
+  <path d="M242 232 Q226 262 236 288 Q226 312 236 334 Q250 352 270 344 L410 344 Q430 352 444 334 Q454 312 444 288 Q454 262 438 232 Z" fill="#D6D2C8"/>
+  <!-- face: kind, weathered -->
+  <path d="M268 240 Q260 308 282 354 Q298 388 324 398 Q340 402 356 398 Q382 388 398 354 Q420 308 412 240 Q404 192 340 188 Q276 192 268 240 Z" fill="#EFC4A0"/>
+  <path d="M282 354 Q266 306 272 246 Q280 224 296 218 Q286 252 288 308 Q292 344 310 372 Q294 368 282 354 Z" fill="#D29B70" opacity="0.32"/>
+  <!-- soft wavy white hair, parted to one side; the sideburns run into the beard -->
+  <path d="M264 322 Q246 306 248 284 Q234 262 240 228 Q240 196 258 176 Q272 144 304 138 Q340 122 378 138 Q410 146 424 178 Q442 200 440 230 Q446 262 432 284 Q434 306 416 322 L404 322 Q412 290 402 262 Q404 240 388 222 Q344 226 314 202 Q306 228 282 236 Q282 250 278 262 Q268 290 276 322 Z" fill="#E8E5DE"/>
+  <path d="M314 202 Q308 172 326 150 M330 206 Q336 172 376 158 M356 217 Q382 188 416 196 M300 212 Q276 214 262 238 M250 246 Q250 268 260 290 M430 246 Q430 268 420 290" stroke="#CFCBC2" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M276 172 Q290 154 312 148 M388 156 Q404 162 412 176" stroke="#F8F6F1" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- ears -->
+  <ellipse cx="253" cy="304" rx="14" ry="21" fill="#EFC4A0"/>
+  <ellipse cx="427" cy="304" rx="14" ry="21" fill="#EFC4A0"/>
+  <path d="M255 292 Q245 294 248 306 Q253 310 251 317 M425 292 Q435 294 432 306 Q427 310 429 317" stroke="#D29B70" stroke-width="2.5" fill="none" opacity="0.6" stroke-linecap="round"/>
+  <!-- weathered lines -->
+  <path d="M308 246 Q340 239 372 246" stroke="#D29B70" stroke-width="2" fill="none" opacity="0.45"/>
+  <path d="M288 286 L280 282 M288 294 L280 297 M392 286 L400 282 M392 294 L400 297" stroke="#D29B70" stroke-width="1.8" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <path d="M293 306 Q306 312 319 306 M361 306 Q374 312 387 306" stroke="#D29B70" stroke-width="2" fill="none" opacity="0.45"/>
+  <!-- thick white eyebrows (slightly raised in wonder) -->
+  <g id="browL"><path d="M282 268 Q306 258 330 266" stroke="#F3F0E9" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+  <g id="browR"><path d="M350 266 Q374 258 398 268" stroke="#F3F0E9" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+  <!-- soft attentive eyes -->
+  <ellipse cx="306" cy="290" rx="14" ry="9.5" fill="#FBF7EE"/>
+  <ellipse cx="374" cy="290" rx="14" ry="9.5" fill="#FBF7EE"/>
+  <g id="eyeL"><circle cx="306" cy="290" r="6.5" fill="#5A3A22"/><circle cx="306" cy="290" r="3" fill="#1C0E04"/><circle cx="308.5" cy="287.5" r="1.5" fill="#fff"/></g>
+  <g id="eyeR"><circle cx="374" cy="290" r="6.5" fill="#5A3A22"/><circle cx="374" cy="290" r="3" fill="#1C0E04"/><circle cx="376.5" cy="287.5" r="1.5" fill="#fff"/></g>
+  <ellipse id="lidL" cx="306" cy="290" rx="14.5" ry="10" fill="#EFC4A0" transform="translate(306 280) scale(1 0.1) translate(-306 -280)"/>
+  <ellipse id="lidR" cx="374" cy="290" rx="14.5" ry="10" fill="#EFC4A0" transform="translate(374 280) scale(1 0.1) translate(-374 -280)"/>
+  <!-- nose -->
+  <path d="M344 274 Q352 306 357 318 Q360 327 351 330" stroke="#D29B70" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <ellipse cx="330" cy="323" rx="4" ry="2.5" fill="#C08552"/>
+  <ellipse cx="350" cy="323" rx="4" ry="2.5" fill="#C08552"/>
+  <!-- full white beard (solid mass; mouth drawn on top) -->
+  <path d="M263 308 Q260 336 266 358 Q274 390 300 408 Q320 424 340 426 Q360 424 380 408 Q406 390 414 358 Q420 336 417 308 L405 312 Q394 332 368 334 Q354 335 340 335 Q326 335 312 334 Q286 332 275 312 Z" fill="#EDEAE2"/>
+  <path d="M298 338 Q316 324 340 329 Q364 324 382 338 Q368 347 340 344 Q312 347 298 338 Z" fill="#DBD7CC"/>
+  <path d="M330 374 Q340 370 350 374 Q347 388 340 389 Q333 388 330 374 Z" fill="#D8D4C9" opacity="0.9"/>
+  <path d="M288 340 Q292 370 308 390 M392 340 Q388 370 372 390 M322 406 L326 416 M358 406 L354 416" stroke="#CFCBC2" stroke-width="2.5" fill="none" opacity="0.8" stroke-linecap="round"/>
+  <!-- mouth (engine-driven) -->
+  <path id="mouth" d="M318 350 Q340 348 362 350 Q340 355 318 350 Z" fill="#B06A58"/>
+ </g></g>
+
+ <!-- ======== STRAPS (come out from under the collar, in front of the beard when the camera is up) ======== -->
+ <path id="camstrap" d="M300 470 Q278 560 282 626 M380 470 Q408 560 416 630" stroke="#3A3A3C" stroke-width="8" fill="none"/>
+ <g id="collarrig">
+  <path d="M306 478 L323 554 M374 478 L357 554" stroke="#2E2E30" stroke-width="5" fill="none"/>
   <g id="binos">
-   <rect x="430" y="598" width="26" height="58" rx="11" fill="#2E2E30"/>
-   <rect x="462" y="598" width="26" height="58" rx="11" fill="#222224"/>
-   <rect x="448" y="614" width="22" height="14" rx="5" fill="#3A3A3C"/>
-   <ellipse cx="443" cy="600" rx="12" ry="5" fill="#4A4A4E"/>
-   <ellipse cx="475" cy="600" rx="12" ry="5" fill="#3A3A3C"/>
-   <path d="M434 640 Q436 650 443 652 M466 640 Q468 650 475 652" stroke="#4A4A4E" stroke-width="2" fill="none" opacity="0.8"/>
+   <rect x="331" y="560" width="18" height="16" rx="4" fill="#3A3A3C"/>
+   <path d="M314 552 L334 552 L337 602 Q324 608 309 602 Z" fill="#2E2E30"/>
+   <path d="M346 552 L366 552 L371 602 Q356 608 343 602 Z" fill="#232325"/>
+   <ellipse cx="324" cy="552" rx="11" ry="4.5" fill="#4A4A4E"/>
+   <ellipse cx="356" cy="552" rx="11" ry="4.5" fill="#4A4A4E"/>
+   <path d="M311 592 L336 592 M344 592 L369 592" stroke="#4A4A4E" stroke-width="2.5" fill="none"/>
+  </g>
+  <!-- wide collar -->
+  <path d="M303 434 L341 492 L314 534 Q288 506 282 464 Q290 444 303 434 Z" fill="#E9DFC7"/>
+  <path d="M377 434 L339 492 L366 534 Q392 506 398 464 Q390 444 377 434 Z" fill="#E9DFC7"/>
+  <path d="M303 434 L340 492 L314 534 Q288 506 282 464 M377 434 L340 492 L366 534 Q392 506 398 464" stroke="#C5B894" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+ </g>
+
+ <!-- ======== SLEEVES (behind the camera; their cuffs are drawn after it) ======== -->
+ <g id="arms">
+  <path id="lenssleeveB" d="M186 518 L148.4 734.4 Q144 760 168.6 751.5 L194.8 742.5" stroke="#BBAD88" stroke-width="62" fill="none" stroke-linejoin="round"/>
+  <path id="lenssleeve" d="M186 518 L148.4 734.4 Q144 760 168.6 751.5 L194.8 742.5" stroke="#DCD0B4" stroke-width="55" fill="none" stroke-linejoin="round"/>
+  <path id="gripsleeveB" d="M494 518 L541.3 694.9 Q548 720 523.9 710.2 L477 691.3" stroke="#BBAD88" stroke-width="62" fill="none" stroke-linejoin="round"/>
+  <path id="gripsleeve" d="M494 518 L541.3 694.9 Q548 720 523.9 710.2 L477 691.3" stroke="#DCD0B4" stroke-width="55" fill="none" stroke-linejoin="round"/>
+  <!-- shoulder caps with epaulettes hide the sleeve tops -->
+  <g id="shoulders">
+   <circle cx="195" cy="520" r="32" fill="#DCD0B4"/>
+   <circle cx="485" cy="520" r="32" fill="#DCD0B4"/>
+   <path d="M180 484 Q216 464 262 454 L267 470 Q224 480 188 500 Z" fill="#CDC09F"/>
+   <circle cx="256" cy="464" r="3.5" fill="#B0A27F"/>
+   <path d="M500 484 Q464 464 418 454 L413 470 Q456 480 492 500 Z" fill="#CDC09F"/>
+   <circle cx="424" cy="464" r="3.5" fill="#B0A27F"/>
   </g>
  </g>
 
- <!-- ======== CAMERA (raises to the eye for a photo) ======== -->
- <g id="camgroup">
-  <!-- forearms in khaki sleeves -->
-  <path d="M128 760 Q142 692 196 668" stroke="#DCD0B4" stroke-width="54" fill="none" stroke-linecap="round"/>
-  <path d="M548 760 Q536 700 478 676" stroke="#DCD0B4" stroke-width="54" fill="none" stroke-linecap="round"/>
+ <!-- ======== CAMERA (raises to the eye for a photo); the hands ride with it ======== -->
+ <g id="camgroup" transform="translate(26 16)">
+  <!-- supporting palm behind the lens -->
+  <path d="M172 716 Q176 690 196 678 L252 678 Q254 700 240 710 Q220 722 196 726 Z" fill="#DDAF88"/>
+  <!-- gripping palm behind the body -->
+  <path d="M388 634 Q412 630 432 648 L444 672 Q428 694 404 692 L388 690 Z" fill="#DDAF88"/>
   <!-- big telephoto lens (cream barrel) -->
   <g id="lens">
    <rect x="148" y="618" width="110" height="60" rx="14" fill="#D9D2C2"/>
    <rect x="160" y="618" width="12" height="60" fill="#C2BAA8"/>
    <rect x="196" y="618" width="16" height="60" fill="#C2BAA8"/>
-   <rect x="230" y="616" width="14" height="64" fill="#3A3A3C"/>
+   <rect x="230" y="616" width="16" height="64" fill="#3A3A3C"/>
    <rect x="140" y="612" width="14" height="72" rx="6" fill="#2E2E30"/>
    <ellipse cx="143" cy="648" rx="7" ry="30" fill="#1C1C1E"/>
    <ellipse cx="142" cy="648" rx="5" ry="22" fill="#3E4A38"/>
@@ -84,68 +140,32 @@
   </g>
   <!-- camera body -->
   <g id="cambody">
+   <rect x="370" y="586" width="20" height="14" rx="4" fill="#4A4A4E"/>
    <rect x="244" y="596" width="150" height="92" rx="14" fill="#2E2E30"/>
-   <path d="M296 596 L304 580 Q306 576 312 576 L352 576 Q358 576 360 580 L368 596 Z" fill="#252527"/>
-   <rect x="370" y="588" width="20" height="10" rx="4" fill="#3A3A3C"/>
-   <circle cx="380" cy="592" r="4" fill="#4A4A4E"/>
+   <path d="M296 598 L304 580 Q306 576 312 576 L352 576 Q358 576 360 580 L368 598 Z" fill="#252527"/>
    <rect x="252" y="604" width="20" height="12" rx="4" fill="#3A3A3C"/>
-   <circle cx="332" cy="640" r="26" fill="#222224"/>
-   <circle cx="332" cy="640" r="18" fill="#3A3A3C"/>
-   <path d="M376 600 L390 600 L390 686 Q382 690 376 686 Z" fill="#222224"/>
-   <path d="M250 668 L292 668" stroke="#3A3A3C" stroke-width="3" fill="none" opacity="0.8"/>
+   <circle cx="324" cy="642" r="26" fill="#222224"/>
+   <circle cx="324" cy="642" r="18" fill="#3A3A3C"/>
+   <path d="M313 636 Q317 629 325 628" stroke="#5A5A5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M368 598 L380 598 Q394 598 394 612 L394 674 Q394 688 380 688 L368 688 Z" fill="#222224"/>
+   <path d="M254 672 L290 672" stroke="#4A4A4E" stroke-width="3" fill="none" opacity="0.8"/>
   </g>
   <!-- flash burst (hidden until the snap) -->
   <g id="flash" opacity="0">
    <circle cx="128" cy="648" r="15" fill="#FFF8E0"/>
    <path d="M128 622 L128 606 M128 674 L128 690 M104 648 L88 648 M110 628 L99 617 M110 668 L99 679" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- hands: left cups the lens, right grips the body -->
-  <path d="M180 668 Q172 652 188 644 Q206 636 222 644 Q232 652 228 666 Q224 682 206 686 Q188 688 180 668 Z" fill="#EFC4A0"/>
-  <path d="M194 648 L192 680 M208 646 L206 680" stroke="#D29B70" stroke-width="2.4" fill="none" opacity="0.55"/>
-  <path d="M462 676 Q454 656 470 648 Q488 640 502 650 Q512 660 506 674 Q500 690 482 690 Q466 690 462 676 Z" fill="#EFC4A0"/>
-  <path d="M476 652 L474 686 M490 652 L489 684" stroke="#D29B70" stroke-width="2.4" fill="none" opacity="0.55"/>
-  <path d="M462 668 L430 660 M464 678 L432 674" stroke="#EFC4A0" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <!-- fingers: left hand cups the lens from below, right hand wraps the grip with one finger on the shutter -->
+  <path d="M190 700 L188 664 M205 704 L204 658 M220 702 L220 658 M234 696 L235 664" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
+  <path d="M172 716 Q176 700 184 692 L240 692 Q240 706 226 716 Q206 726 190 730 Z" fill="#EFC4A0"/>
+  <path d="M197.5 698 L196.5 670 M212.5 700 L212 666 M227.5 698 L227.5 668" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
+  <path d="M414 634 Q404 608 384 596" stroke="#EFC4A0" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M410 640 L382 636 M412 654 L378 652 M412 668 L379 668 M410 681 L384 683" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
+  <path d="M406 632 Q426 634 436 648 L448 668 L430 692 Q418 692 404 687 Z" fill="#EFC4A0"/>
+  <path d="M406 645 L382 644 M408 661 L380 660 M406 675 L383 676" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
  </g>
-
- <!-- ======== HEAD ======== -->
- <g id="headrig"><g id="head">
-  <!-- ears -->
-  <ellipse cx="258" cy="282" rx="13" ry="21" fill="#EFC4A0"/>
-  <ellipse cx="422" cy="282" rx="13" ry="21" fill="#EFC4A0"/>
-  <!-- soft wavy white hair -->
-  <path d="M254 312 Q232 262 240 198 Q248 142 296 118 Q340 100 384 118 Q432 142 440 198 Q448 262 426 312 Q416 322 408 312 Q420 250 408 204 Q396 226 380 212 Q386 184 366 170 Q344 188 322 172 Q300 186 296 210 Q282 198 284 178 Q268 198 272 242 Q264 226 260 206 Q252 252 264 308 Q260 320 254 312 Z" fill="#E8E5DE"/>
-  <path d="M266 224 Q270 158 318 144 Q340 138 362 144 Q410 158 414 224 Q382 198 340 198 Q298 198 266 224 Z" fill="#E8E5DE"/>
-  <path d="M268 170 Q288 138 326 128 M352 126 Q396 134 416 168 M246 230 Q242 266 250 300 M434 230 Q438 266 430 300" stroke="#CFCBC2" stroke-width="4.5" fill="none" opacity="0.9" stroke-linecap="round"/>
-  <path d="M300 142 Q322 128 350 130" stroke="#F6F4EF" stroke-width="4" fill="none" opacity="0.9" stroke-linecap="round"/>
-  <!-- face: kind, weathered -->
-  <path d="M270 218 Q260 286 282 330 Q298 364 324 374 Q340 378 356 374 Q382 364 398 330 Q420 286 410 218 Q404 184 384 176 L296 176 Q276 184 270 218 Z" fill="#EFC4A0"/>
-  <path d="M282 330 Q268 282 272 224 Q280 202 296 196 Q286 230 288 286 Q292 322 310 350 Q294 346 282 330 Z" fill="#D29B70" opacity="0.32"/>
-  <!-- weathered lines -->
-  <path d="M302 200 Q340 192 378 200 M306 216 Q340 209 374 216" stroke="#D29B70" stroke-width="2" fill="none" opacity="0.45"/>
-  <path d="M288 264 L279 260 M288 272 L279 275 M392 264 L401 260 M392 272 L401 275" stroke="#D29B70" stroke-width="1.8" fill="none" opacity="0.5" stroke-linecap="round"/>
-  <path d="M293 284 Q306 290 319 284 M361 284 Q374 290 387 284" stroke="#D29B70" stroke-width="2" fill="none" opacity="0.45"/>
-  <!-- thick white eyebrows (slightly raised in wonder) -->
-  <g id="browL"><path d="M282 246 Q306 236 330 244" stroke="#EDEAE2" stroke-width="10" fill="none" stroke-linecap="round"/></g>
-  <g id="browR"><path d="M350 244 Q374 236 398 246" stroke="#EDEAE2" stroke-width="10" fill="none" stroke-linecap="round"/></g>
-  <!-- soft attentive eyes -->
-  <ellipse cx="306" cy="268" rx="14" ry="9.5" fill="#FBF7EE"/>
-  <ellipse cx="374" cy="268" rx="14" ry="9.5" fill="#FBF7EE"/>
-  <g id="eyeL"><circle cx="306" cy="268" r="6.5" fill="#5A3A22"/><circle cx="306" cy="268" r="3" fill="#1C0E04"/><circle cx="308.5" cy="265.5" r="1.5" fill="#fff"/></g>
-  <g id="eyeR"><circle cx="374" cy="268" r="6.5" fill="#5A3A22"/><circle cx="374" cy="268" r="3" fill="#1C0E04"/><circle cx="376.5" cy="265.5" r="1.5" fill="#fff"/></g>
-  <ellipse id="lidL" cx="306" cy="268" rx="14.5" ry="10" fill="#EFC4A0"/>
-  <ellipse id="lidR" cx="374" cy="268" rx="14.5" ry="10" fill="#EFC4A0"/>
-  <!-- nose -->
-  <path d="M344 252 Q352 284 357 296 Q360 305 351 308" stroke="#D29B70" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
-  <ellipse cx="330" cy="301" rx="4" ry="2.5" fill="#C08552"/>
-  <ellipse cx="350" cy="301" rx="4" ry="2.5" fill="#C08552"/>
-  <!-- full white beard (solid mass; mouth drawn on top) -->
-  <path d="M276 280 Q272 298 276 318 Q280 356 302 378 Q320 396 340 398 Q360 396 378 378 Q400 356 404 318 Q408 298 404 280 Q394 304 370 309 Q355 311 340 311 Q325 311 310 309 Q286 304 276 280 Z" fill="#EDEAE2"/>
-  <path d="M302 308 Q340 296 378 308 Q368 320 340 320 Q312 320 302 308 Z" fill="#E0DCD2"/>
-  <path d="M330 352 Q340 348 350 352 Q347 366 340 367 Q333 366 330 352 Z" fill="#D8D4C9" opacity="0.9"/>
-  <path d="M292 312 Q296 344 310 364 M388 312 Q384 344 370 364 M320 380 L324 390 M360 380 L356 390" stroke="#CFCBC2" stroke-width="2" fill="none" opacity="0.8"/>
-  <!-- mouth (engine-driven) -->
-  <path id="mouth" d="M318 328 Q340 326 362 328 Q340 334 318 328 Z" fill="#B06A58"/>
- </g></g>
+ <path id="lenscuff" d="M208 738 L189.1 744.5" stroke="#C0B28D" stroke-width="47" fill="none"/>
+ <path id="gripcuff" d="M464 686 L482.5 693.5" stroke="#C0B28D" stroke-width="47" fill="none"/>
 
 </g>
 </svg>
@@ -163,6 +183,10 @@
 <button id="n-shake">Shake</button>
 <button id="n-shrug">Shrug</button>
 <button id="n-photo">Take photo</button>
+<button id="n-watchBird">Watch bird</button>
+<button id="n-checkShot">Check shot</button>
+<button id="n-listen">Listen</button>
+<button id="n-chuckle">Chuckle</button>
 <button id="n-cycle">Auto-cycle: off</button>
 <span class="coach-sep"></span>
 <button class="look" data-look="upleft">&#8598;</button>

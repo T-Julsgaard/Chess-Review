@@ -1,97 +1,109 @@
 <!-- Generated from animated_kid_rig.html; run node scripts/generate-coach-thumbnails.mjs. -->
 <svg viewBox="140 40 400 600" role="img" xmlns="http://www.w3.org/2000/svg"><title>Kid prodigy portrait</title><desc>A bright 11-year-old boy with a neat brown haircut, big intelligent eyes and a navy polo shirt, proudly holding up a small gold chess trophy with both hands at chest height.</desc>
+<defs><clipPath id="k-face"><path d="M262 232 Q252 300 276 342 Q296 374 324 382 Q340 386 356 382 Q384 374 404 342 Q428 300 418 232 Q412 160 340 150 Q268 160 262 232 Z"/></clipPath></defs>
 <g id="figure">
+
+ <!-- back of the collar, closes the neckline behind the neck -->
+ <g id="torsoback"><path d="M288 452 Q292 412 340 408 Q388 412 392 452 L386 480 L294 480 Z" fill="#132346"/></g>
+
+ <!-- ======== NECK (moves with the head, tucked under the collar) ======== -->
+ <g id="neckrig"><g class="tilt">
+  <path d="M309 350 L307 510 L373 510 L371 350 Z" fill="#EFB988"/>
+  <path d="M309 372 Q340 408 371 372 L372 404 Q360 424 340 425 Q320 424 308 404 Z" fill="#D69763" opacity="0.5"/>
+ </g></g>
 
  <!-- ======== TORSO (shrug) ======== -->
  <g id="torso">
-  <!-- neck -->
-  <path d="M316 364 L312 432 Q340 446 368 432 L364 364 Q340 384 316 364 Z" fill="#EFB988"/>
-  <path d="M316 370 Q340 384 364 370 Q357 398 340 400 Q323 398 316 370 Z" fill="#D69763" opacity="0.5"/>
-  <!-- navy polo -->
-  <path d="M152 760 L156 564 Q164 494 234 468 Q282 452 308 462 L308 760 Z" fill="#1F3A6E"/>
-  <path d="M528 760 L524 564 Q516 494 446 468 Q398 452 372 462 L372 760 Z" fill="#1F3A6E"/>
-  <path d="M304 466 Q340 452 376 466 L380 760 L300 760 Z" fill="#24437E"/>
-  <path d="M152 760 L156 564 Q162 512 196 486 Q180 560 186 760 Z" fill="#16294E" opacity="0.7"/>
-  <path d="M528 760 L524 564 Q518 512 484 486 Q500 560 494 760 Z" fill="#16294E" opacity="0.7"/>
-  <!-- white sleeve trim -->
-  <path d="M170 640 Q200 628 224 634 M170 654 Q200 642 224 648" stroke="#E9E6DE" stroke-width="5" fill="none"/>
-  <path d="M510 640 Q480 628 456 634 M510 654 Q480 642 456 648" stroke="#E9E6DE" stroke-width="5" fill="none"/>
-  <!-- collar: white-trimmed navy flaps -->
-  <path d="M302 458 L342 472 L320 514 Q300 500 288 478 Q292 462 302 458 Z" fill="#1A3160"/>
-  <path d="M378 458 L338 472 L360 514 Q380 500 392 478 Q388 462 378 458 Z" fill="#1A3160"/>
-  <path d="M302 458 L342 472 L320 514" stroke="#E9E6DE" stroke-width="4" fill="none"/>
-  <path d="M378 458 L338 472 L360 514" stroke="#E9E6DE" stroke-width="4" fill="none"/>
-  <path d="M306 452 Q340 440 374 452 Q360 460 340 460 Q320 460 306 452 Z" fill="#16294E"/>
+  <path d="M298 436 Q258 448 226 456 Q196 466 192 520 L194 800 L486 800 L488 520 Q484 466 454 456 Q422 448 382 436 L340 494 Z" fill="#1F3A6E"/>
+  <path d="M322 494 L358 494 L362 800 L318 800 Z" fill="#24437E"/>
+  <path d="M250 560 Q240 680 246 800 M430 560 Q440 680 434 800" stroke="#16294E" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/>
   <!-- placket + button -->
-  <path d="M333 474 L347 474 L346 540 L334 540 Z" fill="#1A3160"/>
-  <circle cx="340" cy="520" r="5" fill="#F2EFE8" stroke="#C9C5BA" stroke-width="1.5"/>
+  <path d="M331 480 L349 480 L349 560 L331 560 Z" fill="#1A3160"/>
+  <circle cx="340" cy="512" r="4.5" fill="#F2EFE8" stroke="#C9C5BA" stroke-width="1.5"/>
+  <!-- collar: white-trimmed navy flaps -->
+  <path d="M302 416 Q302 446 340 480 L314 512 Q286 490 278 450 Q286 428 302 416 Z" fill="#1A3160"/>
+  <path d="M378 416 Q378 446 340 480 L366 512 Q394 490 402 450 Q394 428 378 416 Z" fill="#1A3160"/>
+  <path d="M279 451 Q287 489 314 510 L339 480 M401 451 Q393 489 366 510 L341 480" stroke="#E9E6DE" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
  </g>
 
- <!-- ======== TROPHY (held up with both hands; can raise higher) ======== -->
- <g id="trophygroup">
-  <!-- bare forearms coming up from the bottom -->
-  <path d="M210 760 Q224 700 292 678" stroke="#EFB988" stroke-width="38" fill="none" stroke-linecap="round"/>
-  <path d="M470 760 Q456 700 388 678" stroke="#EFB988" stroke-width="38" fill="none" stroke-linecap="round"/>
-  <!-- gold king piece -->
-  <g>
-   <path d="M340 496 L340 470" stroke="#E8C04A" stroke-width="7" stroke-linecap="round"/>
-   <path d="M327 483 L353 483" stroke="#E8C04A" stroke-width="7" stroke-linecap="round"/>
-   <ellipse cx="340" cy="513" rx="17" ry="14" fill="#E8C04A"/>
-   <path d="M331 504 Q336 512 333 522" stroke="#F6DC7A" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <path d="M326 528 Q340 536 354 528 L350 545 Q340 550 330 545 Z" fill="#D4A938"/>
-   <path d="M330 545 Q326 580 320 604 L360 604 Q354 580 350 545 Q340 550 330 545 Z" fill="#E8C04A"/>
-   <path d="M336 550 Q334 580 330 600" stroke="#F6DC7A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-   <path d="M314 604 Q340 596 366 604 L368 622 L312 622 Z" fill="#D4A938"/>
-   <ellipse cx="340" cy="622" rx="30" ry="8" fill="#C49A2E"/>
-   <ellipse cx="340" cy="618" rx="30" ry="8" fill="#E8C04A"/>
+ <!-- ======== ARMS + TROPHY (both hands follow it when it goes up) ======== -->
+ <g id="armrig">
+  <g fill="#EFB988"><path id="upL" d="M218.8 551 L194.8 702.7 A19 19 0 0 1 157.2 697.3 L177.2 545 A21 21 0 0 1 218.8 551 Z"/><path id="foL" d="M173.7 681.1 L274.2 673.1 A15 15 0 0 1 277.8 702.9 L178.3 718.9 A19 19 0 0 1 173.7 681.1 Z"/><path id="upR" d="M502.8 545 L522.8 697.3 A19 19 0 0 1 485.2 702.7 L461.2 551 A21 21 0 0 1 502.8 545 Z"/><path id="foR" d="M501.7 718.9 L402.2 702.9 A15 15 0 0 1 405.8 673.1 L506.3 681.1 A19 19 0 0 1 501.7 718.9 Z"/></g>
+  <!-- short sleeves with a white-trimmed cuff -->
+  <path d="M232 454 Q190 460 178 502 L156 590 Q188 608 224 604 L238 530 Z" fill="#1C3565"/>
+  <path d="M448 454 Q490 460 502 502 L524 590 Q492 608 456 604 L442 530 Z" fill="#1C3565"/>
+  <path d="M240 516 L225 603 M440 516 L455 603" stroke="#132346" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <path d="M160 575 Q190 592 227 588 M164 560 Q193 576 229 573 M520 575 Q490 592 453 588 M516 560 Q487 576 451 573" stroke="#E9E6DE" stroke-width="4.5" fill="none"/>
+
+  <g id="trophygroup">
+   <g id="palmL"><path d="M268 686 Q270 664 290 656 Q306 654 312 668 L312 700 Q296 712 280 706 Q266 700 268 686 Z" fill="#EFB988"/></g>
+   <g id="palmR"><path d="M412 686 Q410 664 390 656 Q374 654 368 668 L368 700 Q384 712 400 706 Q414 700 412 686 Z" fill="#EFB988"/></g>
+   <g transform="translate(340 714) scale(.94) translate(-340 -700)">
+    <!-- gold king piece -->
+    <path d="M340 496 L340 470" stroke="#E8C04A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M327 483 L353 483" stroke="#E8C04A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M330 520 L350 520 L354 540 L326 540 Z" fill="#D4A938"/>
+    <ellipse cx="340" cy="511" rx="18" ry="15" fill="#E8C04A"/>
+    <path d="M331 503 Q327 511 331 519" stroke="#F6DC7A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M330 540 Q326 580 318 606 L362 606 Q354 580 350 540 Z" fill="#E8C04A"/>
+    <path d="M336 552 Q334 580 329 600" stroke="#F6DC7A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M323 530 Q340 536 357 530 L352 546 Q340 551 328 546 Z" fill="#D4A938"/>
+    <path d="M314 604 Q340 596 366 604 L368 622 L312 622 Z" fill="#D4A938"/>
+    <ellipse cx="340" cy="622" rx="30" ry="8" fill="#C49A2E"/>
+    <ellipse cx="340" cy="618" rx="30" ry="8" fill="#E8C04A"/>
+    <!-- plinth -->
+    <path d="M302 630 Q302 624 310 624 L370 624 Q378 624 378 630 L380 678 L300 678 Z" fill="#6E4226"/>
+    <path d="M302 630 Q302 624 310 624 L320 624 L318 678 L300 678 Z" fill="#5A3520"/>
+    <rect x="319" y="636" width="42" height="26" rx="3" fill="#E8C04A"/>
+    <rect x="323" y="640" width="34" height="18" rx="2" fill="none" stroke="#C49A2E" stroke-width="1.6"/>
+    <path d="M288 700 L290 680 Q290 672 300 672 L380 672 Q390 672 390 680 L392 700 Q392 710 340 710 Q288 710 288 700 Z" fill="#7A4A2C"/>
+    <path d="M288 700 Q288 710 340 710 Q392 710 392 700" stroke="#5A3520" stroke-width="4" fill="none"/>
+   </g>
+   <!-- fingers wrapped around the plinth -->
+   <g id="fingersL"><g fill="none" stroke-linecap="round"><path d="M286 694 L306 696 M284 681 L311 682 M286 668 L312 667" stroke="#D69763" stroke-width="14.5"/><path d="M284 694 L305 696 M282 681 L310 682 M284 668 L311 667" stroke="#EFB988" stroke-width="12"/></g></g>
+   <g id="fingersR"><g fill="none" stroke-linecap="round"><path d="M394 694 L374 696 M396 681 L369 682 M394 668 L368 667" stroke="#D69763" stroke-width="14.5"/><path d="M396 694 L375 696 M398 681 L370 682 M396 668 L369 667" stroke="#EFB988" stroke-width="12"/></g></g>
+   <path id="gleam" d="M328 512 Q329 525 342 526 Q329 527 328 540 Q327 527 314 526 Q327 525 328 512 Z" fill="#FFF7D6" opacity="0"/>
   </g>
-  <!-- plinth -->
-  <path d="M302 630 Q302 624 310 624 L370 624 Q378 624 378 630 L380 678 L300 678 Z" fill="#6E4226"/>
-  <path d="M302 630 Q302 624 310 624 L322 624 L320 678 L300 678 Z" fill="#5A3520"/>
-  <rect x="316" y="636" width="48" height="26" rx="3" fill="#E8C04A"/>
-  <rect x="320" y="640" width="40" height="18" rx="2" fill="none" stroke="#C49A2E" stroke-width="1.6"/>
-  <path d="M290 678 Q290 670 300 670 L380 670 Q390 670 390 678 L392 700 L288 700 Z" fill="#7A4A2C"/>
-  <ellipse cx="340" cy="700" rx="52" ry="9" fill="#5A3520"/>
-  <!-- hands gripping the plinth sides -->
-  <path d="M278 668 Q270 654 282 646 Q296 640 308 648 Q316 656 312 668 Q310 682 296 684 Q282 684 278 668 Z" fill="#EFB988"/>
-  <path d="M288 650 L287 678 M298 648 L297 678" stroke="#D69763" stroke-width="2.2" fill="none" opacity="0.6"/>
-  <path d="M402 668 Q410 654 398 646 Q384 640 372 648 Q364 656 368 668 Q370 682 384 684 Q398 684 402 668 Z" fill="#EFB988"/>
-  <path d="M392 650 L393 678 M382 648 L383 678" stroke="#D69763" stroke-width="2.2" fill="none" opacity="0.6"/>
  </g>
 
  <!-- ======== HEAD (big and youthful) ======== -->
- <g id="headrig"><g transform="translate(-95.2 -33.0) scale(1.28 1.11)"><g id="head">
+ <g id="headrig"><g id="head" class="tilt"><g transform="translate(-95.2 -29) scale(1.28 1.11)">
+  <!-- a stubborn tuft at the crown -->
+  <path d="M330 106 Q334 88 352 84 Q347 93 352 96 Q360 90 372 93 Q362 98 364 110 Z" fill="#5A3A1E"/>
   <!-- ears (slightly big, kid-like) -->
-  <ellipse cx="248" cy="290" rx="16" ry="24" fill="#EFB988"/>
-  <ellipse cx="432" cy="290" rx="16" ry="24" fill="#EFB988"/>
-  <path d="M246 280 Q254 290 247 304 M434 280 Q426 290 433 304" stroke="#D69763" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <ellipse cx="253" cy="288" rx="14" ry="23" fill="#EFB988"/>
+  <ellipse cx="427" cy="288" rx="14" ry="23" fill="#EFB988"/>
+  <path d="M248 277 Q255 287 249 300 M432 277 Q425 287 431 300" stroke="#D69763" stroke-width="2.5" fill="none" opacity="0.6" stroke-linecap="round"/>
   <!-- face: round, smooth, young -->
-  <path d="M262 232 Q252 300 276 342 Q296 374 324 382 Q340 386 356 382 Q384 374 404 342 Q428 300 418 232 Q412 178 378 164 L302 164 Q268 178 262 232 Z" fill="#EFB988"/>
-  <path d="M276 342 Q262 298 266 238 Q274 206 294 196 Q282 234 284 290 Q288 326 306 354 Q290 350 276 342 Z" fill="#D69763" opacity="0.3"/>
+  <path d="M262 232 Q252 300 276 342 Q296 374 324 382 Q340 386 356 382 Q384 374 404 342 Q428 300 418 232 Q412 160 340 150 Q268 160 262 232 Z" fill="#EFB988"/>
+  <g clip-path="url(#k-face)">
+   <path d="M250 220 L276 220 Q268 290 286 330 Q302 362 330 390 L250 390 Z" fill="#D69763" opacity="0.28"/>
+   <!-- fringe shadow -->
+   <path d="M412 236 Q404 214 393 204 Q382 224 354 232 L314 234 L280 236 Q270 250 266 272 L250 272 L262 180 L418 180 Z" fill="#D69763" opacity="0.45"/>
+  </g>
   <!-- soft cheek blush -->
-  <ellipse cx="294" cy="320" rx="14" ry="9" fill="#E8A06A" opacity="0.4"/>
-  <ellipse cx="386" cy="320" rx="14" ry="9" fill="#E8A06A" opacity="0.4"/>
-  <!-- neat brown hair: full top with swept fringe -->
-  <path d="M254 268 Q238 198 268 148 Q298 104 340 100 Q382 104 412 148 Q442 198 426 268 Q420 244 408 226 Q418 200 394 182 Q402 216 380 226 Q390 196 364 176 Q372 210 344 218 Q352 188 326 174 Q332 206 304 214 Q310 184 288 180 Q296 212 282 230 Q272 248 266 268 Q260 272 254 268 Z" fill="#5A3A1E"/>
-  <path d="M268 150 Q298 108 340 104 Q382 108 410 148 Q380 122 340 120 Q300 122 268 150 Z" fill="#7A4E28"/>
-  <path d="M282 214 Q296 184 326 172 M364 156 Q386 172 396 198" stroke="#3E2814" stroke-width="4" fill="none" opacity="0.7" stroke-linecap="round"/>
-  <path d="M254 268 Q250 236 262 204 Q256 248 262 272 Z" fill="#3E2814" opacity="0.7"/>
-  <path d="M426 268 Q430 236 418 204 Q424 248 418 272 Z" fill="#3E2814" opacity="0.7"/>
+  <ellipse cx="294" cy="322" rx="14" ry="9" fill="#E88F6A" opacity="0.4"/>
+  <ellipse cx="386" cy="322" rx="14" ry="9" fill="#E88F6A" opacity="0.4"/>
+  <!-- neat brown hair: one cap over the skull, fringe swept to the side -->
+  <path d="M248 268 Q234 198 266 148 Q296 102 342 99 Q388 102 416 148 Q446 198 432 268 Q425 274 419 268 Q418 244 409 228 Q402 208 391 196 Q382 216 352 225 Q363 213 361 202 Q345 222 312 227 Q325 214 323 204 Q305 224 279 230 Q265 246 261 268 Q255 274 248 268 Z" fill="#5A3A1E"/>
+  <path d="M276 160 Q300 120 342 116 Q372 116 392 134 Q352 124 322 138 Q294 150 276 160 Z" fill="#7A4E28"/>
+  <path d="M391 196 Q392 160 366 132 M361 202 Q364 172 346 150 M323 204 Q328 180 318 162 M279 230 Q290 206 292 184" stroke="#3E2814" stroke-width="3.5" fill="none" opacity="0.55" stroke-linecap="round"/>
   <!-- eyebrows -->
-  <g id="browL"><path d="M278 248 Q302 240 326 246" stroke="#3E2814" stroke-width="9" fill="none" stroke-linecap="round"/></g>
-  <g id="browR"><path d="M354 246 Q378 240 402 248" stroke="#3E2814" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+  <g id="browL"><path d="M280 249 Q302 241 325 247" stroke="#3E2814" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g id="browR"><path d="M355 247 Q378 241 400 249" stroke="#3E2814" stroke-width="7" fill="none" stroke-linecap="round"/></g>
   <!-- big intelligent eyes -->
-  <ellipse cx="302" cy="278" rx="18" ry="13" fill="#FDFBF4"/>
-  <ellipse cx="378" cy="278" rx="18" ry="13" fill="#FDFBF4"/>
+  <ellipse cx="302" cy="278" rx="18" ry="14" fill="#FDFBF4"/>
+  <ellipse cx="378" cy="278" rx="18" ry="14" fill="#FDFBF4"/>
   <g id="eyeL"><circle cx="302" cy="278" r="9.5" fill="#4A2E18"/><circle cx="302" cy="278" r="4.5" fill="#180C04"/><circle cx="305" cy="274.5" r="2.4" fill="#fff"/><circle cx="298.5" cy="281.5" r="1.2" fill="#fff" opacity="0.85"/></g>
   <g id="eyeR"><circle cx="378" cy="278" r="9.5" fill="#4A2E18"/><circle cx="378" cy="278" r="4.5" fill="#180C04"/><circle cx="381" cy="274.5" r="2.4" fill="#fff"/><circle cx="374.5" cy="281.5" r="1.2" fill="#fff" opacity="0.85"/></g>
-  <path d="M286 270 Q302 262 318 270 M362 270 Q378 262 394 270" stroke="#D69763" stroke-width="1.8" fill="none" opacity="0.5"/>
-  <ellipse id="lidL" cx="302" cy="278" rx="18.5" ry="13.5" fill="#EFB988"/>
-  <ellipse id="lidR" cx="378" cy="278" rx="18.5" ry="13.5" fill="#EFB988"/>
+  <ellipse id="lidL" cx="302" cy="278" rx="18.5" ry="14.5" fill="#EFB988" transform="translate(302 264) scale(1 0) translate(-302 -264)"/>
+  <ellipse id="lidR" cx="378" cy="278" rx="18.5" ry="14.5" fill="#EFB988" transform="translate(378 264) scale(1 0) translate(-378 -264)"/>
+  <path id="lashL" d="M284 278 Q286 264 302 264 Q318 264 320 278" stroke="#3E2814" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path id="lashR" d="M360 278 Q362 264 378 264 Q394 264 396 278" stroke="#3E2814" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   <!-- small kid nose -->
-  <path d="M338 290 Q334 308 330 314 Q336 320 344 318" stroke="#D69763" stroke-width="2.5" fill="none" opacity="0.6" stroke-linecap="round"/>
+  <path d="M338 296 Q334 310 331 315 Q336 321 344 319" stroke="#D69763" stroke-width="2.5" fill="none" opacity="0.7" stroke-linecap="round"/>
   <!-- mouth (engine-driven) -->
-  <path id="mouth" d="M322 344 Q340 342 358 344 Q340 352 322 344 Z" fill="#B05B4A"/>
+  <path id="mouth" d="M320 342 Q340 344 360 342 Q340 354 320 342 Z" fill="#B05B4A"/>
  </g></g></g>
 
 </g>

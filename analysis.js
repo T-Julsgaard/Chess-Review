@@ -4820,23 +4820,15 @@ function coachApplyReaction(idx) {
     }
   }
 }
-// Lifelike idle: glance around at random intervals (unless a board-glance is mid-flight), with the
-// occasional small gesture. One shared loop drives whichever rig is mounted.
+// Lifelike idle: glance around at random intervals (unless a board-glance is mid-flight). Each rig
+// adds its own longer idle moments, which own the figure until a review reaction interrupts.
 function startCoachIdle() {
   if (_coachIdleStarted) return;
   _coachIdleStarted = true;
-  const dirs = ["left", "right", "up", "upleft", "upright", "downright", "center", "center"];
   const tick = () => {
     _coachIdleT = setTimeout(() => {
       if (_coachReady && !document.hidden && !_coachPointerActive && performance.now() > _coachGlanceUntil && !_coachTalking) {
-        // His longer vignettes own the head, face and tea until a review reaction interrupts.
-        if (_coachId === "old_soviet") { coachSend({ coachCmd: "ambient" }); tick(); return; }
-        coachSend({ coachCmd: "look", value: dirs[Math.floor(Math.random() * dirs.length)] });
-        const r = Math.random();
-        if (r < 0.10) coachSend({ coachCmd: "nod" });
-        else if (r < 0.16) coachSend({ coachCmd: "shrug" });
-        else if (r < 0.24) coachSpecial();   // ~8%: show the signature ability during idle too
-        else if (r < 0.30) coachSend({ coachCmd: "eyeRoll" });
+        coachSend({ coachCmd: "ambient" });
       }
       tick();
     }, 2600 + Math.random() * 3400);

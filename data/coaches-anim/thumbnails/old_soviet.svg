@@ -1,5 +1,5 @@
 <!-- Generated from old_soviet_rework_rig.html; run node scripts/generate-coach-thumbnails.mjs. -->
-<svg viewBox="140 40 400 600" role="img" xmlns="http://www.w3.org/2000/svg"><title>Soviet coach portrait</title><desc>A gruff late-60s man with a black fur ushanka, bushy grey eyebrows and moustache, dark wool cardigan, holding a steaming glass of tea in a metal podstakannik. His expression can change and the cup can be raised.</desc>
+<svg viewBox="140 40 400 600" role="img" xmlns="http://www.w3.org/2000/svg"><title>Soviet coach portrait</title><desc>A gruff late-60s man with a black fur ushanka, bushy grey eyebrows and moustache, dark wool cardigan, holding a steaming glass of tea in a metal podstakannik. Between lessons he sips tea, ponders, chuckles, winks, whistles and occasionally nods off.</desc>
 <g id="figure">
 <g id="torso">
 <path d="M108 760 L108 712 Q118 666 176 646 Q236 624 300 656 Q340 674 380 656 Q444 624 504 646 Q562 666 572 712 L572 760 Z" fill="#17171A"/>
@@ -35,8 +35,8 @@
 <g id="eyeR"><circle cx="379" cy="425" r="8" fill="#4A3119"/><circle cx="379" cy="425" r="3.6" fill="#180C04"/><circle cx="381.5" cy="422" r="1.8" fill="#fff"/></g>
 <path d="M283 412 Q300 404 317 412 M363 412 Q380 404 397 412" stroke="#D49E6E" stroke-width="1.6" fill="none" opacity="0.5"/>
 <path d="M284 438 Q300 446 316 438 M364 438 Q380 446 396 438" stroke="#D49E6E" stroke-width="1.6" fill="none" opacity="0.5"/>
-<ellipse id="lidL" cx="300" cy="424" rx="19" ry="12" fill="#E6B488"/>
-<ellipse id="lidR" cx="380" cy="424" rx="19" ry="12" fill="#E6B488"/>
+<ellipse id="lidL" cx="300" cy="424" rx="19" ry="12" transform="translate(300 412) scale(1 .2) translate(-300 -412)" fill="#E6B488"/>
+<ellipse id="lidR" cx="380" cy="424" rx="19" ry="12" transform="translate(380 412) scale(1 .2) translate(-380 -412)" fill="#E6B488"/>
 <g id="browL">
 <path d="M256 404 Q286 382 340 392 Q344 402 338 410 Q288 398 262 416 Q254 412 256 404 Z" fill="#8C8C8C"/>
 <path d="M262 408 Q300 392 336 400" stroke="#6E6E6E" stroke-width="2" fill="none"/>
@@ -49,11 +49,13 @@
 </g>
 <path id="mouth" d="M310 582 Q340 581 370 582 Q340 583 310 582 Z" fill="#6E3B30"/>
 <path d="M312 590 Q340 596 368 590" stroke="#C98B6E" stroke-width="2" fill="none" opacity="0.6"/>
+<g id="moustache">
 <path d="M340 506 Q362 496 392 498 Q420 502 416 540 Q414 568 392 568 Q372 564 356 540 Q346 524 340 520 Q334 524 324 540 Q308 564 288 568 Q266 568 264 540 Q260 502 288 498 Q318 496 340 506 Z" fill="#A0A0A0"/>
 <path d="M340 506 Q318 522 290 524 Q270 526 266 542 Q286 540 308 526 Q326 516 340 518 Q354 516 372 526 Q394 540 414 542 Q410 526 390 524 Q362 522 340 506 Z" fill="#828282"/>
 <path d="M300 510 l-8 44 M320 512 l-6 46 M360 512 l6 46 M380 510 l8 44" stroke="#bcbcbc" stroke-width="1.4" fill="none" opacity="0.6"/>
 </g>
-</g><g id="cupgroup">
+</g>
+</g><g id="cuprig"><g id="cupgroup">
 <path d="M232 800 Q236 726 286 706 L330 704 Q354 712 358 738 L354 800 Z" fill="#17171A"/>
 <path d="M300 712 Q278 716 278 734 Q278 752 300 754" stroke="#8E949B" stroke-width="10" fill="none" stroke-linecap="round"/>
 <path d="M300 714 Q282 718 282 734 Q282 750 300 752" stroke="#E2E6EA" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -75,6 +77,7 @@
 <path class="stm s1" d="M336 662 Q328 642 338 622 Q348 602 340 582 Q334 568 342 552" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.5"/>
 <path class="stm s2" d="M356 662 Q366 644 356 624 Q348 606 358 588 Q364 574 357 560" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.45"/>
 <path class="stm s3" d="M348 660 Q342 644 350 628 Q358 612 350 596" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+</g>
 </g>
 </g>
 </g>

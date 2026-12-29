@@ -3,49 +3,176 @@
  function attr(el,name,value){if(el.getAttribute(name)!==value)el.setAttribute(name,value); }
  function gid(id){return document.getElementById(id);}
  var E={
-  neutral:{bLY:0,bRY:0,bLR:0,bRR:0,sqL:.08,sqR:.08,mc:370,mt:369,mb:372,mw:18},
-  happy:{bLY:-3,bRY:-3,bLR:-3,bRR:3,sqL:.05,sqR:.05,mc:366,mt:368,mb:380,mw:22},
-  sad:{bLY:-2,bRY:-2,bLR:-9,bRR:9,sqL:.14,sqR:.14,mc:378,mt:376,mb:379,mw:15},
-  angry:{bLY:5,bRY:5,bLR:11,bRR:-11,sqL:.32,sqR:.32,mc:376,mt:374,mb:377,mw:15},
-  surprised:{bLY:-11,bRY:-11,bLR:0,bRR:0,sqL:0,sqR:0,mc:371,mt:361,mb:385,mw:13},
-  skeptical:{bLY:4,bRY:-11,bLR:7,bRR:-2,sqL:.22,sqR:.04,mc:373,mt:371,mb:374,mw:16}
+  neutral:{bLY:0,bRY:0,bLR:0,bRR:0,sqL:.08,sqR:.08,mc:360,mt:359,mb:365,mw:18},
+  happy:{bLY:-3,bRY:-3,bLR:-3,bRR:3,sqL:.05,sqR:.05,mc:358,mt:361,mb:375,mw:22},
+  sad:{bLY:-2,bRY:-2,bLR:-9,bRR:9,sqL:.14,sqR:.14,mc:367,mt:364,mb:369,mw:15},
+  angry:{bLY:5,bRY:5,bLR:11,bRR:-11,sqL:.32,sqR:.32,mc:365,mt:362,mb:367,mw:15},
+  surprised:{bLY:-11,bRY:-11,bLR:0,bRR:0,sqL:0,sqR:0,mc:363,mt:355,mb:377,mw:13},
+  skeptical:{bLY:4,bRY:-11,bLR:7,bRR:-2,sqL:.22,sqR:.04,mc:363,mt:360,mb:366,mw:16}
  };
- var cur=Object.assign({},E.neutral),tgt=Object.assign({},E.neutral),blink=0;
+ var cur=Object.assign({},E.neutral),tgt=Object.assign({},E.neutral),blink=0,raised=false;
  var lidL=gid('lidL'),lidR=gid('lidR'),bL=gid('browL'),bR=gid('browR'),
-     mouth=gid('mouth'),book=gid('bookarms'),
-     eyeL=gid('eyeL'),eyeR=gid('eyeR'),headrig=gid('headrig'),torso=gid('torso');
+     mouth=gid('mouth'),eyeL=gid('eyeL'),eyeR=gid('eyeR'),
+     headrig=gid('headrig'),torso=gid('torso'),book=gid('bookarms'),stacherig=gid('stacherig'),
+     leftArm={back:gid('leftsleeveB'),sleeve:gid('leftsleeve'),cuff:gid('leftcuff')},
+     rightArm={back:gid('rightsleeveB'),sleeve:gid('rightsleeve'),cuff:gid('rightcuff')};
  function lerp(a,b,t){return a+(b-a)*t;}
+ function smooth(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t);}
+ function bump(p){return (1-Math.cos(p*Math.PI*2))/2;}
 
- // ---- gaze (glances + eye roll) ----
+ // ---- gaze ----
  var gx=0,gy=0,tgx=0,tgy=0,roll=null,GX=5,GY=3.5,talking=false;
  var LOOK={center:[0,0],left:[-1,0],right:[1,0],up:[0,-1],down:[0,1],upleft:[-1,-1],upright:[1,-1],downleft:[-1,1],downright:[1,1]};
- function look(dir){var v=LOOK[dir]||LOOK.center;tgx=v[0]*GX;tgy=v[1]*GY;roll=null;}
- function eyeRoll(){var t0=performance.now(),dur=1100;roll=function(now){var p=(now-t0)/dur;if(p>=1){roll=null;tgx=0;tgy=0;return;}var a=-Math.PI/2+p*Math.PI*2;tgx=Math.cos(a)*GX;tgy=Math.sin(a)*GY;};}
+ function setLook(dir){var v=LOOK[dir]||LOOK.center;tgx=v[0]*GX;tgy=v[1]*GY;roll=null;}
+ function look(dir){interruptIdle(1800);setLook(dir);}
+ function eyeRoll(){interruptIdle(1400);var t0=performance.now(),dur=1100;roll=function(now){var p=(now-t0)/dur;if(p>=1){roll=null;tgx=0;tgy=0;return;}var a=-Math.PI/2+p*Math.PI*2;tgx=Math.cos(a)*GX;tgy=Math.sin(a)*GY;};}
+ function talk(v){talking=(v===undefined)?!talking:!!v;if(talking)interruptIdle(1800);var b=gid('p-talk');if(b)b.classList.toggle('on',talking);}
 
- // ---- talking (continuous until stopped) ----
- function talk(v){talking=(v===undefined)?!talking:!!v;var b=gid('p-talk');if(b)b.classList.toggle('on',talking);}
+ // ---- body: one act (vignette or prop action) plus one head gesture, summed and drawn once per frame ----
+ // Whatever is cut short leaves its last pose in `rest`, which fades out, so nothing ever snaps.
+ var motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ var act=null,gesture=null,lastIdle=null,busyUntil=0,rest=null,restAt=0,FADE=360;
+ function keep(from,now){
+  var left=rest?1-smooth((now-restAt)/FADE):0,next={};
+  CHANNELS.forEach(function(c){next[c]=(rest?rest[c]*left:0)+(from&&from[c]||0);});
+  rest=next;restAt=now;
+ }
+ var GESTURES={
+  nod:{duration:820,at:function(p){return {headY:bump(p)*5};}},
+  shake:{duration:900,at:function(p){return {headR:Math.sin(p*Math.PI*4)*Math.sin(p*Math.PI)*4.5};}},
+  shrug:{duration:900,at:function(p){var s=smooth(p/.34)*(1-smooth((p-.5)/.5));return {torsoY:-10*s,headY:4*s};}}
+ };
+ function gest(name){
+  interruptIdle(1100);var now=performance.now();
+  if(gesture)keep(gesture.pose,now);
+  gesture={spec:GESTURES[name],start:now,pose:null};
+ }
+ function nod(){gest('nod');}
+ function shake(){gest('shake');}
+ function shrug(){gest('shrug');}
+ function mark(name,on){var b=gid('p-'+name);if(b)b.classList.toggle('on',on);}
+ function finishAct(){if(!act)return;mark(act.name,false);act=null;tgx=0;tgy=0;}
+ function interruptIdle(hold){
+  var now=performance.now();
+  if(act&&!act.spec.prop){keep(act.pose,now);finishAct();}
+  busyUntil=now+hold;
+ }
+ function begin(name,spec){act={name:name,spec:spec,start:performance.now(),pose:null};roll=null;mark(name,true);}
+ // A prop action always plays out; a second request while one runs is ignored.
+ function perform(name){
+  if(act&&act.spec.prop)return;
+  interruptIdle(1100);begin(name,PROPS[name]);
+ }
+ function canIdle(){return !talking&&!raised&&!roll&&!gesture&&!document.hidden&&!(motion&&motion.matches)&&performance.now()>=busyUntil;}
+ function startIdle(name){
+  if(!IDLES[name]||act||!canIdle())return false;
+  lastIdle=name;begin(name,IDLES[name]);return true;
+ }
+ function randomIdle(){
+  if(act||!canIdle()||window.coachPointerGaze)return;
+  var names=Object.keys(IDLES).filter(function(n){return n!==lastIdle;});
+  var total=names.reduce(function(sum,n){return sum+IDLES[n].weight;},0),r=Math.random()*total;
+  for(var i=0;i<names.length;i++){r-=IDLES[names[i]].weight;if(r<0){startIdle(names[i]);break;}}
+ }
+ function ambient(){
+  if(act||!canIdle()||window.coachPointerGaze)return;
+  var dirs=['left','right','up','downleft','center','center'];
+  setLook(dirs[Math.floor(Math.random()*dirs.length)]);
+ }
+ // Keyframes list only what they change: missing body channels are at rest, missing face values
+ // come from the current review expression.
+ function actPose(now){
+  if(!act)return null;
+  if(!act.spec.prop&&(!canIdle()||window.coachPointerGaze)){keep(act.pose,now);finishAct();return null;}
+  var spec=act.spec,p=(now-act.start)/spec.duration;
+  if(p>=1){finishAct();return null;}
+  var frames=spec.frames,index=1,pose={};
+  while(index<frames.length-1&&p>frames[index][0])index++;
+  var a=frames[index-1],b=frames[index],t=smooth((p-a[0])/(b[0]-a[0]));
+  CHANNELS.concat(FACE,['gazeX','gazeY']).forEach(function(k){
+   var base=tgt[k]===undefined?0:tgt[k];
+   pose[k]=lerp(a[1][k]===undefined?base:a[1][k],b[1][k]===undefined?base:b[1][k],t);
+  });
+  if(spec.also)spec.also(p,pose);
+  tgx=pose.gazeX;tgy=pose.gazeY;act.pose=pose;
+  return pose;
+ }
+ function move(el,active,value){if(active)attr(el,'transform',value);else if(el.getAttribute('transform')!==null)el.removeAttribute('transform');}
+ function n(v){return v.toFixed(2);}
 
- // ---- head/body gestures ----
- function gest(el,dur,fn){if(!el)return;el._t=(el._t||0)+1;var id=el._t,t0=performance.now();(function s(){if(el._t!==id)return;var p=Math.min(1,(performance.now()-t0)/dur);attr(el,'transform',fn(p));if(p<1)requestAnimationFrame(s);else el.removeAttribute('transform');})();}
- function nod(){gest(headrig,820,function(p){return 'translate(0 '+(Math.sin(p*Math.PI*4)*(1-p)*8).toFixed(2)+')';});}
- function shake(){gest(headrig,820,function(p){return 'rotate('+(Math.sin(p*Math.PI*4)*(1-p)*6).toFixed(2)+' 340 372)';});}
- function shrug(){gest(torso,760,function(p){return 'translate(0 '+(-Math.sin(p*Math.PI)*10).toFixed(2)+')';});gest(headrig,760,function(p){return 'translate(0 '+(Math.sin(p*Math.PI)*4).toFixed(2)+')';});}
+ // ---- arms are drawn from joints, so sleeve, cuff and hand cannot come apart ----
+ function toward(a,b,d){var x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return [a[0]+x/l*d,a[1]+y/l*d];}
+ function pt(p){return n(p[0])+' '+n(p[1]);}
+ function drawArm(arm,shoulder,elbow,wrist){
+  var hem=toward(wrist,elbow,14),
+      d='M'+pt(shoulder)+' L'+pt(toward(elbow,shoulder,26))+' Q'+pt(elbow)+' '+pt(toward(elbow,hem,26))+' L'+pt(hem);
+  attr(arm.back,'d',d);attr(arm.sleeve,'d',d);
+  attr(arm.cuff,'d','M'+pt(wrist)+' L'+pt(toward(wrist,elbow,20)));
+  return Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI;
+ }
+ // The raised book is a held state, eased on its own clock; vignettes may lift it a little as well.
+ var CHANNELS=['headY','headR','torsoY','lift','stacheX','stacheR'],hoist=null;
+ function hoistAt(now){return hoist?lerp(hoist.from,hoist.to,smooth((now-hoist.start)/800)):0;}
+ function drawBody(b){
+  move(headrig,b.headY||b.headR,'translate(0 '+n(b.headY)+') rotate('+n(b.headR)+' 340 430)');
+  move(torso,b.torsoY,'translate(0 '+n(b.torsoY)+')');
+  move(stacherig,b.stacheX||b.stacheR,'translate('+n(b.stacheX)+' 0) rotate('+n(b.stacheR)+' 340 338)');
+  // The book rises with both wrists; the sleeves bend to follow.
+  var y=-46*b.lift;
+  move(book,y,'translate(0 '+n(y)+')');
+  drawArm(leftArm,[190,518],[146-6*b.lift,724+y*.35],[224,706+y]);
+  drawArm(rightArm,[490,518],[534+6*b.lift,724+y*.35],[456,706+y]);
+ }
 
+ // Sparse vignettes that return to the current review expression.
+ var IDLES={
+  read:{duration:5600,weight:38,frames:[
+   [0,{}],[.16,{lift:.55,headY:4,gazeX:-3.5,gazeY:3.5,sqL:.35,sqR:.35}],
+   [.32,{lift:.55,headY:4,gazeX:3.5,gazeY:3.5,sqL:.35,sqR:.35}],[.38,{lift:.55,headY:4,gazeX:-3.5,gazeY:3.5,sqL:.35,sqR:.35}],
+   [.56,{lift:.55,headY:4,gazeX:3.5,gazeY:3.5,sqL:.35,sqR:.35}],
+   [.72,{lift:.5,headY:0,gazeX:0,gazeY:0,bLY:-7,bRY:-7,mc:357,mb:372,mw:21}],
+   [.84,{lift:.3,bLY:-5,bRY:-5,mc:357,mb:372,mw:21}],[1,{}]]},
+  ponder:{duration:4800,weight:32,frames:[
+   [0,{}],[.22,{headR:-1.4,gazeX:-4,gazeY:-3,bLY:3,bRY:-8,sqL:.4,sqR:.1}],
+   [.60,{headR:1.2,gazeX:4,gazeY:-3,bLY:3,bRY:-8,sqL:.4,sqR:.1}],
+   [.80,{bLY:-6,bRY:-6,mc:357,mb:373,mw:21}],[1,{}]]},
+  twitch:{duration:2800,weight:22,frames:[
+   [0,{}],[.20,{gazeX:3,sqL:.35,sqR:.2,bLY:2,bRY:-5}],[.70,{gazeX:3,sqL:.35,sqR:.2,bLY:2,bRY:-5,mw:15}],[1,{}]],
+   also:function(p,b){var w=Math.sin(p*Math.PI*10)*Math.pow(Math.sin(p*Math.PI),2);b.stacheX=w*2.5;b.stacheR=w*2.5;}},
+  doze:{duration:7000,weight:8,frames:[
+   [0,{}],[.24,{headY:5,headR:2,sqL:.8,sqR:.8,bLY:2,bRY:2,gazeY:3.5}],
+   [.50,{headY:11,headR:4,sqL:1,sqR:1,bLY:3,bRY:3,gazeY:3.5}],[.67,{headY:12,headR:4.5,sqL:1,sqR:1,bLY:3,bRY:3,gazeY:3.5}],
+   [.73,{headY:-4,headR:-1.5,sqL:0,sqR:0,bLY:-11,bRY:-11,mt:355,mb:373,mw:13}],
+   [.84,{headR:-1.5,gazeX:-4,bLY:-3,bRY:-6,sqL:.12,sqR:.12}],[1,{}]]}
+ };
+ function read(){return startIdle('read');}
+ function ponder(){return startIdle('ponder');}
+ function twitch(){return startIdle('twitch');}
+ function doze(){return startIdle('doze');}
+
+ var FACE=['bLY','bRY','bLR','bRR','sqL','sqR','mc','mt','mb','mw'];
  function apply(){
-  var k=['bLY','bRY','bLR','bRR','sqL','sqR','mc','mt','mb','mw'],i;
-  for(i=0;i<k.length;i++){cur[k[i]]=lerp(cur[k[i]],tgt[k[i]],.16);}
-  if(roll)roll(performance.now());
+  var now=performance.now(),pose=actPose(now),g=null,i;
+  if(gesture){var gp=(now-gesture.start)/gesture.spec.duration;if(gp>=1)gesture=null;else g=gesture.pose=gesture.spec.at(gp);}
+  var left=rest?1-smooth((now-restAt)/FADE):0;if(!left)rest=null;
+  var body={};
+  CHANNELS.forEach(function(c){body[c]=(pose?pose[c]:0)+(g&&g[c]||0)+(rest?rest[c]*left:0);});
+  body.lift+=hoistAt(now);
+  drawBody(body);
+  var eff=pose||tgt;
+  for(i=0;i<FACE.length;i++){cur[FACE[i]]=lerp(cur[FACE[i]],eff[FACE[i]],.16);}
+  if(roll)roll(now);
   var gaze=window.coachPointerGaze;
   gx=lerp(gx,gaze?gaze.x*GX:tgx,gaze?0.18:roll?0.5:0.18);gy=lerp(gy,gaze?gaze.y*GY:tgy,gaze?0.18:roll?0.5:0.18);
-  if(eyeL)attr(eyeL,'transform','translate('+gx.toFixed(2)+' '+gy.toFixed(2)+')');
-  if(eyeR)attr(eyeR,'transform','translate('+gx.toFixed(2)+' '+gy.toFixed(2)+')');
+  attr(eyeL,'transform','translate('+n(gx)+' '+n(gy)+')');
+  attr(eyeR,'transform','translate('+n(gx)+' '+n(gy)+')');
   var sL=Math.max(cur.sqL,blink),sR=Math.max(cur.sqR,blink);
   attr(lidL,'transform','translate(306 274) scale(1 '+sL.toFixed(3)+') translate(-306 -274)');
   attr(lidR,'transform','translate(374 274) scale(1 '+sR.toFixed(3)+') translate(-374 -274)');
-  attr(bL,'transform','translate(0 '+cur.bLY.toFixed(2)+') rotate('+cur.bLR.toFixed(2)+' 306 247)');
-  attr(bR,'transform','translate(0 '+cur.bRY.toFixed(2)+') rotate('+cur.bRR.toFixed(2)+' 374 247)');
+  attr(bL,'transform','translate(0 '+n(cur.bLY)+') rotate('+n(cur.bLR)+' 306 247)');
+  attr(bR,'transform','translate(0 '+n(cur.bRY)+') rotate('+n(cur.bRR)+' 374 247)');
   var mt=cur.mt,mb=cur.mb,mw=cur.mw;
-  if(talking){var tt=performance.now()*0.001;var o=(Math.sin(tt*15)*0.5+0.5)*(0.55+0.45*Math.sin(tt*5.7));mt=cur.mt-o*5;mb=cur.mb+o*9;mw=cur.mw+o*2;}
+  if(talking){var tt=now*0.001;var o=(Math.sin(tt*15)*0.5+0.5)*(0.55+0.45*Math.sin(tt*5.7));mt=cur.mt-o*5;mb=cur.mb+o*9;mw=cur.mw+o*1.5;}
   var x0=(340-mw),x1=(340+mw);
   attr(mouth,'d','M'+x0.toFixed(1)+' '+cur.mc.toFixed(1)+' Q340 '+mt.toFixed(1)+' '+x1.toFixed(1)+' '+cur.mc.toFixed(1)+' Q340 '+mb.toFixed(1)+' '+x0.toFixed(1)+' '+cur.mc.toFixed(1)+' Z');
   requestAnimationFrame(apply);
@@ -53,23 +180,36 @@
  apply();
  function doBlink(){var t0=performance.now();(function s(){var e=performance.now()-t0,v=0;if(e<80)v=e/80;else if(e<180)v=1-(e-80)/100;blink=Math.max(0,Math.min(1,v));if(e<180)requestAnimationFrame(s);else blink=0;})();}
  (function loop(){setTimeout(function(){doBlink();loop();},2600+Math.random()*2400);})();
- function setEmotion(n){if(!E[n])return;tgt=Object.assign({},E[n]);var b=document.querySelectorAll('.coach-ctrl [data-emo]');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-emo')===n);}
- var raised=false;function raiseCup(v){raised=(v===undefined)?!raised:v;if(book)book.classList.toggle('raised',raised);var rb=gid('p-raise');if(rb)rb.classList.toggle('on',raised);look(raised?'down':'center');}
+ (function idleLoop(){setTimeout(function(){randomIdle();idleLoop();},22000+Math.random()*20000);})();
+ if(motion&&motion.addEventListener)motion.addEventListener('change',function(){if(motion.matches)interruptIdle(0);});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)interruptIdle(0);});
+ function setEmotion(n){if(!E[n])return;interruptIdle(1800);tgt=Object.assign({},E[n]);var b=document.querySelectorAll('.coach-ctrl [data-emo]');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-emo')===n);}
+ // prop toggle = the raised book
+ function raiseCup(v){
+  var to=(v===undefined)?!raised:!!v,now=performance.now();
+  interruptIdle(1800);
+  if(to!==raised)hoist={from:hoistAt(now),to:to?1:0,start:now};
+  raised=to;mark('raise',raised);setLook(raised?'down':'center');
+ }
  var cyc=null,order=['neutral','happy','skeptical','angry','sad','surprised'],ci=0;
  function startCycle(){if(cyc)return;var c=gid('p-cycle');if(c){c.textContent='Auto-cycle: on';c.classList.add('on');}cyc=setInterval(function(){ci=(ci+1)%order.length;setEmotion(order[ci]);},2500);}
  function stopCycle(){if(cyc){clearInterval(cyc);cyc=null;}var c=gid('p-cycle');if(c){c.textContent='Auto-cycle: off';c.classList.remove('on');}}
  var ee=document.querySelectorAll('.coach-ctrl [data-emo]');for(var i=0;i<ee.length;i++){ee[i].addEventListener('click',function(){stopCycle();setEmotion(this.getAttribute('data-emo'));});}
  var lk=document.querySelectorAll('.coach-ctrl [data-look]');for(i=0;i<lk.length;i++){lk[i].addEventListener('click',function(){look(this.getAttribute('data-look'));});}
  function on(id,fn){var b=gid(id);if(b)b.addEventListener('click',fn);}
- on('p-raise',function(){raiseCup();});
  on('p-cycle',function(){cyc?stopCycle():startCycle();});
  on('p-talk',function(){talk();});
  on('p-roll',function(){eyeRoll();});
  on('p-nod',nod);on('p-shake',shake);on('p-shrug',shrug);
- window.coach={setEmotion:setEmotion,raiseCup:raiseCup,startCycle:startCycle,stopCycle:stopCycle,
-  talk:talk,look:look,eyeRoll:eyeRoll,nod:nod,shake:shake,shrug:shrug,emotions:E};
+ on('p-raise',function(){raiseCup();});
+ on('p-read',read);on('p-ponder',ponder);on('p-twitch',twitch);on('p-doze',doze);
+ window.coach={setEmotion:setEmotion,raiseCup:raiseCup,
+  startCycle:startCycle,stopCycle:stopCycle,talk:talk,look:look,eyeRoll:eyeRoll,nod:nod,shake:shake,shrug:shrug,
+  read:read,ponder:ponder,twitch:twitch,doze:doze,emotions:E};
  window.addEventListener('message',function(ev){var d=ev.data||{};switch(d.coachCmd){
    case 'emotion':setEmotion(d.value);break;case 'cycleStart':startCycle();break;case 'cycleStop':stopCycle();break;
-   case 'raise':raiseCup(d.value);break;case 'talk':talk(d.value);break;case 'look':look(d.value);break;
+   case 'raise':raiseCup(d.value);break;
+   case 'talk':talk(d.value);break;case 'look':look(d.value);break;case 'ambient':ambient();break;
+   case 'read':read();break;case 'ponder':ponder();break;case 'twitch':twitch();break;case 'doze':doze();break;
    case 'eyeRoll':eyeRoll();break;case 'nod':nod();break;case 'shake':shake();break;case 'shrug':shrug();break;}});
 })();
