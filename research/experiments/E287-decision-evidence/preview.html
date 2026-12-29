@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision review · Chess Review research</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="examples.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="../../../pieces-img/cburnett/wN.svg" alt=""> Chess Review <small>Research preview</small></div>
+  <label>Scenario <select id="example"></select></label>
+</header>
+<div id="setup">
+  <div><h1 id="heading"></h1><p id="premise"></p></div>
+  <div class="switch" aria-label="Reviewing engine" role="group">
+    <button id="s18" aria-pressed="true">Stockfish 18</button>
+    <button id="s19" aria-pressed="false">Stockfish 19</button>
+  </div>
+</div>
+<div class="layout">
+  <section class="study" aria-label="Board before the selected move">
+    <div class="line"><strong id="turn"></strong><button id="flip" aria-label="Flip board">Flip board</button></div>
+    <div id="board" role="img"></div>
+    <div class="nav"><button id="back" aria-label="Previous decision">←</button>
+      <output id="current" aria-live="polite"></output><button id="next" aria-label="Next decision">→</button></div>
+  </section>
+  <section class="report" aria-label="Single game evidence">
+    <div class="line"><span class="over">This game</span><span class="budget">20,000 nodes per search</span></div>
+    <div aria-live="polite"><h2 id="count"></h2><p id="summary"></p></div>
+    <div id="legend"></div>
+    <div class="line"><h3>Explore the decisions</h3><button id="jump">Largest loss ↗</button></div>
+    <div id="moves" role="group" aria-label="Nonforced decisions"></div>
+    <div class="detail" aria-live="polite">
+      <div class="line"><b id="decision"></b><span id="category"></span></div>
+      <p id="comparison"></p>
+      <p id="loss"></p>
+    </div>
+    <details id="ratingBox">
+      <summary>Compare with the current rating display</summary>
+      <div class="line"><strong id="rating"></strong><span>Moves only</span></div>
+      <p id="explain"></p>
+    </details>
+  </section>
+</div>
+<footer>
+  <details>
+    <summary>What the counts measure</summary>
+    <p>Each tile is one decision by the measured side. Forced moves are excluded. The board shows the position before the move. The gold arrow shows the move played. When it differs, the blue arrow shows the reviewer’s first choice.</p>
+    <p>The estimate of points lost uses the larger drop from two separate calculations, one from the engine’s win, draw and loss estimates and one from a centipawn curve. A small loss is at most 0.02 on both scales. Changed mate scores or centipawn gaps over 100 are flagged separately. Exact ties use the same signed mate distance or identical centipawn and outcome scores.</p>
+    <p>These are generated lines. Matching an engine’s choice cannot establish a player’s rating or whether they received assistance. No account data is included.</p>
+  </details>
+  <a href="RESULT.md">Study notes ↗</a>
+</footer>
+</main>
+</body></html>

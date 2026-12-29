@@ -1,0 +1,18 @@
+{
+  "revision": "9404db40c48ecc003ad8bd7b91f5b2117d14af61",
+  "code": {
+    "research/experiments/E287-decision-evidence/fixture.mjs": "4b764cd8ac889eea45c8fc0366dfaa91b821cab656207f80ceb52e2fb3757796",
+    "research/experiments/E287-decision-evidence/measure.mjs": "48736ab376d1be3fe38008d9ff34c59118290fce0a06c09423a92a2311984406",
+    "research/experiments/E287-decision-evidence/panel.mjs": "6585761a87a41b1de168b4c4de7fe8f493cbf0ee69648f22ecc4de589c7270f7",
+    "research/experiments/E285-engine-performance/evaluate.json": "f338a658dfac50a7854a803d00b2e8261f63983bada636f2cb26f57c8f8f4086",
+    "research/experiments/E285-engine-performance/lines.mjs": "a58b689cbab9522c444360dcacfcc19806f4de51c3b7e3bf3c33fcbffc83d131",
+    "research/experiments/E285-engine-performance/performance.mjs": "b78b99ad0883339d38e74db1daed0533ea5abf87198a4935f0fbb35c28b7521c",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69"
+  },
+  "command": "node research/experiments/E287-decision-evidence/fixture.mjs",
+  "source": "886252c6657c6c97222f6a223f9d5422df02caaf6aeab8d71687473aed113ad9",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "node": "v26.13.0",
+  "result": "6d03e99e55477925a4840cf9f272a78d8ee66ff9c5bd0cfcaf4d37d21f554cb7",
+  "durationMs": 23258
+}
