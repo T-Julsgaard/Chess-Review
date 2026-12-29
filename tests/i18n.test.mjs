@@ -332,11 +332,15 @@ test('Settings keeps the category chosen during a visit and opens on Visual agai
 test('opening the language list closes an open Settings panel', async t => {
   const a = startup(t, {savedLanguage: 'en'}), doc = a.dom.window.document;
   await a.start();
-  a.call('toggleSettings');
+  const gear = doc.querySelector('[data-settings-toggle]');
+  assert.equal(gear.getAttribute('aria-expanded'), 'false');
+  gear.click();
+  assert.equal(gear.getAttribute('aria-expanded'), 'true');
   assert.equal(doc.getElementById('settings').hidden, false);
   languageButton(a).click();
   assert.ok(doc.querySelector('.lang-menu'), 'The language list opens');
   assert.equal(doc.getElementById('settings').hidden, true, 'Settings closes');
+  assert.equal(gear.getAttribute('aria-expanded'), 'false');
 });
 
 test('a saved language applies at startup without asking', async t => {

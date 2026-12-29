@@ -165,13 +165,19 @@ test('reduced motion skips board and panel movement',async t=>{
 test('Morph in place 3 keeps settings and learning open together and Escape closes settings first',async t=>{
   const a=app(t);loadGame(a,'1. e4 e5');a.call('computeDerived');a.call('buildUI');a.call('renderAll');
   a.state.settings.learningTransition='morph3';
+  await a.call('loadUiLanguage','da');
   const originalFetch=globalThis.fetch;globalThis.fetch=async()=>({ok:true,json:async()=>({schema:1,puzzles:[{rating:1200,themes:['fork']}]})});
   t.after(()=>{globalThis.fetch=originalFetch;});
   await a.call('openLearning');const w=a.run('learningWorkspace'),doc=a.dom.window.document,board=doc.querySelector('.board');
+  const gear=doc.querySelector('[data-settings-toggle]');
+  assert.equal(gear.getAttribute('aria-label'),'Indstillinger');
   await a.call('toggleSettings');assert.equal(a.run('learningWorkspace'),w);
+  assert.equal(gear.getAttribute('aria-expanded'),'true');
   assert.equal(doc.querySelector('#settings').hidden,false);assert.equal(doc.querySelector('.board'),board);
   doc.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   assert.equal(doc.querySelector('#settings').hidden,true);assert.equal(a.run('learningWorkspace'),w);
+  assert.equal(gear.getAttribute('aria-expanded'),'false');
+  assert.equal(doc.activeElement,gear);
   await w.close();assert.equal(a.run('learningWorkspace'),null);assert.equal(doc.body.style.overflow,'');
   assert.equal(doc.querySelector('.has-learning-morph3'),null);assert.equal(doc.querySelector('.board'),board);
 });

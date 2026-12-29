@@ -30,6 +30,8 @@ test('credits include Stockfish 19, upstream source and contributors',t=>{
   assert.ok(overlay.querySelector('a[href="https://github.com/T-Julsgaard/Chess-Review"]'));
   assert.ok(overlay.querySelector('a[href="https://github.com/neuroflowinfinix"]'));
   assert.ok(overlay.querySelector('a[href="https://github.com/UnaiZelaia"]'));
+  const contributor=overlay.querySelector('.credit-person[href="https://github.com/Kakashi21O"]');
+  assert.equal(contributor.querySelector('.credit-by').textContent,'Contributor');
 });
 
 test('arrow settings remain attributes and cannot inject SVG markup', t => {

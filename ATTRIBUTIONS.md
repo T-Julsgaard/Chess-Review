@@ -16,6 +16,7 @@ redistribution permission.
 - **[lightskip](https://github.com/lightskip)** — Contributor
 - **[titiyi](https://github.com/titiyi)** — Contributor
 - **[UnaiZelaia](https://github.com/UnaiZelaia)** — Contributor
+- **[Kakashi21O](https://github.com/Kakashi21O)** — Contributor, [Settings button active state (PR #57)](https://github.com/T-Julsgaard/Chess-Review/pull/57)
 - **[T-Julsgaard](https://github.com/T-Julsgaard)** — Creator & lead developer
 
 ## Chess pieces (bundled SVG sets)
