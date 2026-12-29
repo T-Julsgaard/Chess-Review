@@ -152,6 +152,12 @@
 /* Scrollable post-game comparisons keep the overview's player columns. */
 .stage .accuracy-phase-modern .acc-page-advanced { display: flex; flex-direction: column; }
 .acc-page-advanced .acc-players { position: sticky; top: 0; z-index: 2; background: var(--panel); box-shadow: 0 -14px 0 var(--panel), 0 6px 0 var(--panel); }
+/* On a shallow board layout the pinned header can cover most of a metric. */
+.stage .mod .accuracy-phase-modern .acc-page-advanced { container: advanced / size; }
+@container advanced (max-height: 145px) {
+  .acc-page-advanced .acc-players { position: static; box-shadow: none; }
+  .acc-page-advanced .advanced-row { scroll-margin-top: 0; }
+}
 .advanced-report { display: flex; flex-direction: column; gap: 20px; flex: none; padding-bottom: 8px; }
 .advanced-group { display: flex; flex-direction: column; gap: 9px; }
 .advanced-group-label { margin: 10px 2px 0; color: var(--ink-3); font: 650 11px/1.4 var(--font-ui); letter-spacing: .09em; text-transform: uppercase; text-align: center; }

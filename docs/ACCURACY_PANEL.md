@@ -144,9 +144,10 @@ not follow an exploratory variation or change the accuracy/rating models.
 
 No eligible sample or incomplete/mixed evidence produces an em dash, not zero.
 
-Modern's Advanced page is a larger, scrollable post-game report with 16
+Modern's Advanced page is a larger, scrollable post-game report with 17
 comparisons in two groups with centered section headings. Its player cards use
-the overview's exact markup, position and typography, and stay pinned while the body scrolls. Navigation
+the overview's markup and typography. They stay pinned unless the scrollable
+area is so short that the header would obscure the results. Navigation
 stays visible. There are no percentage bars, hover explanations or comeback
 meter. Every metric has an **i** button in a fixed top-right position beside the
 title that opens its plain-language explanation inside the card. One explanation
@@ -170,12 +171,21 @@ wraps around, per player and per metric, like the Quality page's count buttons.
 Empty samples and pending values are plain text. Largest evaluation loss,
 Longest clean streak and Longest think keep their single-move links.
 
-**Decision quality** includes the original three metrics, Longest clean streak,
+**Decision quality** includes the original three metrics, Turning point, Longest clean streak,
 Accuracy in balanced positions, Accuracy while defending, Accuracy while ahead,
 Punished opponent mistakes, Bounce-back accuracy and Only moves found. Clean
 decisions and Best five-decision stretch were removed: the share restated the
 Quality page and the five-decision window hardly varied between games.
 
+- Turning point links to the player's largest eligible drop of at least
+  0.10 in the expected score used for accuracy. A win is 1, a draw is
+  0.5 and a loss is 0. Both scores come from the same pre-move position.
+  Mate signs count, but distance to mate does not. Leave out forced moves,
+  positions already lost by at least five pawns or by force, and moves that
+  retain a win of at least five pawns or a forced mate. An exact tie goes
+  to the earlier move. Largest evaluation loss remains a separate cp measure.
+  The coach waits for both sides to finish before choosing the larger drop.
+  Checkmate, game summaries and missed mate commentary take priority.
 - Clean streaks use completed classifications rated Good or better,
   including Book. Inaccuracy, Mistake, Miss and Blunder are errors. Forced
   replies neither extend nor break a streak.
@@ -193,12 +203,23 @@ Quality page and the five-decision window hardly varied between games.
   each of their own Inaccuracy, Mistake, Miss or Blunder moves, using the
   same accuracy aggregator as the overall score. A missing classification on a relevant
   move makes either reply figure unavailable rather than zero.
-- Only moves found counts eligible decisions whose multi-line annotation root
-  (the same search that decides Great) has two lines with finite centipawn
-  scores and a first-line lead of at least 100 cp, and how many of them played
-  the first line's move. Any eligible decision without both lines (a
-  single-line review, or background searches still running) leaves the metric
-  unavailable.
+- Only moves found measures how often the player chose the top move when the
+  runner-up cost at least 0.05 in expected score, the Good band boundary.
+  It shares this test with Great, which also requires a preceding error and
+  has separate rules for mates. Both lines must be exact at the same depth
+  and start with distinct legal moves. For this comparison only, apply
+  the engine's annotation curve with evaluations limited to ±5 pawns,
+  treating forced mates as the corresponding endpoint. This keeps a mate
+  versus a second easy win from counting as a unique chance. A missing
+  or invalid pair anywhere in a player's eligible decisions leaves their
+  statistic unavailable. A private Brilliant check doesn't fill that gap.
+  Neither measure changes the engine searches, accuracy model or rating.
+
+To try the turning point link, use Stockfish 19 Lite with one analysis line
+and review `1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Ba6 bxa6 *`.
+White's link should revisit 5. Ba6, where the bishop can be taken.
+The browser check uses one worker and depth 4 for the panel. The scoring
+search for this engine uses 20,000 nodes.
 
 **On the clock** includes Clock advantage, Average thinking time, Longest
 think, Accuracy in time trouble, Accuracy on snap moves and Accuracy on long

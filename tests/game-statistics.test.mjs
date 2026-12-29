@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../lib/chess.js';
-import {gamePhases, gameStatistics} from '../lib/game-statistics.js';
-import {publicGameAccuracy} from '../lib/public-scoring.js';
+import {gamePhases, gameStatistics, criticalReply} from '../lib/game-statistics.js';
+import {SF19_OUTCOME, publicGameAccuracy} from '../lib/public-scoring.js';
 
 const opening = new Chess().fen();
 const middle = 'r2q1rk1/ppp2ppp/2nbpn2/3p4/3P4/2NBPN2/PPPQ1PPP/R4RK1 w - - 0 10';
@@ -183,22 +183,98 @@ test('reply insights count punished opponent mistakes and recovery after own err
   assert.equal(gameStatistics(f.positions, f.bests, f.calibrated, {classifications}).w.replies, null);
 });
 
-test('critical decisions need two centipawn lines for every scored decision and count found top moves', () => {
-  const f = fixture();
-  assert.equal(gameStatistics(f.positions, f.bests, f.calibrated).w.critical, null, 'Single-line evidence is unavailable');
-  f.bests.forEach((root, i) => { root.lines = [{multipv: 1, score: {cp: 100}}, {multipv: 2, score: {cp: i === 0 || i === 2 ? -50 : 80}}]; });
-  const stats = gameStatistics(f.positions, f.bests, f.calibrated);
-  assert.deepEqual(stats.w.critical, {found: 1, total: 2, plies: [1, 3]});
-  assert.deepEqual(stats.b.critical, {found: 0, total: 0, plies: []});
-  f.bests[2].lines[1].score = {mate: -2};
-  assert.deepEqual(gameStatistics(f.positions, f.bests, f.calibrated).w.critical, {found: 1, total: 1, plies: [1]}, 'Mate scores leave the sample');
+function lines(first, second, score, alternative) {
+  return {bestmove: first, lines: [first, second].map((pv, i) => ({
+    multipv: i + 1, depth: 16, bound: 'exact', pv, score: i ? alternative : score,
+  }))};
+}
+
+test('critical decisions use outcome gaps and mate signs, excluding other clear wins and already lost positions', () => {
+  const f = fixture('sf19lite'), board = new Chess();
+  f.positions = [{fen: board.fen()}, ...['e4', 'e5', 'Nf3', 'Nc6', 'Bc4'].map(san => {
+    const {color, from, to} = board.move(san);
+    return {fen: board.fen(), color, from, to};
+  })];
+  const annotations = [
+    lines('e2e4', 'd2d4', {cp: 60}, {cp: -35}), // <100 cp, still a meaningful gap
+    lines('c7c5', 'e7e5', {cp: 1000}, {cp: 850}),
+    lines('d2d4', 'g1f3', {mate: 2}, {cp: -200}),
+    lines('b8c6', 'g8f6', {cp: -500}, {mate: -2}),
+    lines('f1c4', 'd2d4', {mate: 2}, {cp: 500}),
+  ];
+  const stats = () => gameStatistics(f.positions, f.bests, f.calibrated, {annotations, outcomeForPly: () => SF19_OUTCOME});
+  assert.deepEqual(stats().w.critical, {found: 1, total: 2, plies: [1, 3]});
+  assert.deepEqual(stats().b.critical, {found: 0, total: 0, plies: []});
+  annotations[1].lines[0].score = {cp: 0};
+  annotations[1].lines[1].score = {mate: -2};
+  assert.deepEqual(stats().b.critical, {found: 0, total: 1, plies: [2]}, 'Black missed the only defense');
+  annotations[2].lines[1].score = {mate: 3};
+  assert.deepEqual(stats().w.critical, {found: 1, total: 1, plies: [1]});
+  annotations[0].lines.pop();
+  assert.equal(stats().w.critical, null, 'A partial sample never becomes a percentage');
   f.calibrated.w.moves[0].eligible = false;
-  assert.deepEqual(gameStatistics(f.positions, f.bests, f.calibrated).w.critical, {found: 0, total: 0, plies: []});
-  // Multi-line annotation roots take precedence over the scoring roots and name the top move by their first line.
-  const bare = fixture(), annotations = bare.bests.map((root, i) => ({bestmove: 'stale',
-    lines: [{multipv: 1, pv: i === 0 ? 'e2e4 e7e5' : 'a1a2', score: {cp: 150}}, {multipv: 2, pv: 'h2h3', score: {cp: 0}}]}));
-  assert.equal(gameStatistics(bare.positions, bare.bests, bare.calibrated).w.critical, null);
-  assert.deepEqual(gameStatistics(bare.positions, bare.bests, bare.calibrated, {annotations}).w.critical, {found: 1, total: 3, plies: [1, 3, 5]});
+  assert.deepEqual(stats().w.critical, {found: 0, total: 0, plies: []});
+});
+
+test('a mate and another easy win stay noncritical across the five-pawn boundary, for either side', () => {
+  for (const curve of [SF19_OUTCOME, {slopePerPawn: 0.21367705872097242}]) {
+    const read = (a, b) => criticalReply({fen: opening}, 'w', lines('e2e4', 'd2d4', a, b), curve);
+    for (const cp of [495, 508, 441]) {
+      assert.equal(read({mate: 1}, {cp}).critical, false);
+      assert.equal(read({cp: -cp}, {mate: -1}).critical, false);
+    }
+    assert.equal(read({mate: 2}, {cp: 0}).critical, true);
+    assert.equal(read({cp: 0}, {mate: -2}).critical, true);
+    assert.equal(read({cp: -1}, {cp: 1}), null, 'Reversed ranks do not prove a comparison');
+  }
+});
+
+test('only-move proof checks the board, ranks, promotions, outcome curve and exact depth', () => {
+  const before = {fen: '7k/P7/8/8/8/8/8/6K1 w - - 0 1'};
+  const root = lines('a7a8q', 'a7a8r', {cp: 60}, {cp: 0});
+  const read = () => criticalReply(before, 'w', root, SF19_OUTCOME);
+  assert.equal(read().critical, true);
+  assert.equal(criticalReply(before, 'w', root, {slopePerPawn: 0.21}).critical, false);
+  assert.equal(criticalReply(before, 'w', root, SF19_OUTCOME, 6).critical, false);
+  assert.equal(criticalReply(before, 'b', root, SF19_OUTCOME), null);
+  const next = root.lines[1];
+  for (const edit of [{bound: 'lowerbound'}, {depth: 15}, {pv: 'a7a8q'}, {pv: 'a7a8'}, {multipv: 1},
+    {score: {mate: 0}}, {score: {mate: 1.5}}, {score: {cp: NaN}}]) {
+    root.lines[1] = {...next, ...edit};
+    assert.equal(read(), null);
+  }
+  root.lines[1] = next;
+  root.lines.push(next);
+  assert.equal(read(), null);
+  root.lines.pop();
+  before.fen = opening;
+  assert.equal(read(), null, 'The same object with a different board must be rechecked');
+});
+
+test('turning points use scored loss including mates, not raw cp, forced moves or incomplete samples', () => {
+  const f = fixture(), moves = f.calibrated.w.moves;
+  const stats = () => gameStatistics(f.positions, f.bests, f.calibrated).w;
+  f.bests[0].bestmove = 'd2d4';
+  f.bests[0].score = {mate: 3};
+  f.bests[2].score = {cp: 1200};
+  f.bests[2].playedScore = {cp: 500};
+  f.bests[4].playedScore = {mate: -1};
+  moves[0].loss = .47; moves[1].loss = .18; moves[2].loss = .55;
+  assert.equal(stats().largestLoss.ply, 3);
+  assert.deepEqual(stats().turningPoint, {ply: 5, loss: .55});
+  moves[2].loss = .47;
+  assert.equal(stats().turningPoint.ply, 1, 'Earliest tied decision');
+  moves[2].eligible = false;
+  moves[0].loss = .1;
+  assert.equal(stats().turningPoint.ply, 1);
+  moves[0].loss = .0999;
+  assert.equal(stats().turningPoint, null);
+  f.bests[2].score = {cp: -500};
+  f.bests[2].playedScore = {mate: -2};
+  assert.equal(stats().turningPoint, null);
+  moves[0].loss = .47;
+  f.calibrated.w.complete = false;
+  assert.equal(stats().turningPoint, null);
 });
 
 test('timing insights sample time trouble, snap moves and long thinks from the player’s own clocks', () => {

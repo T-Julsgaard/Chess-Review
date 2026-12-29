@@ -122,6 +122,49 @@ test('background searches complete the Advanced only-move figure and refresh the
   assert.ok(renders >= 1 && renders <= 2, 'The page refreshes for the figure, not for every search: ' + renders);
 });
 
+test('a completed review replaces provisional swings with the largest paired loss and keeps mate commentary', t => {
+  const a = review(t), S = a.state;
+  const first = S.bests[0];
+  // The graph shows the largest change after White's top move. Only Black
+  // actually lost expected score against the best choice at the same root.
+  S.evals = [{cp: 0}, {cp: 900}, {cp: 900}, {cp: 900}];
+  S.bests[0] = null;
+  a.call('computeDerived');
+  assert.equal(a.call('coachTurningPly'), -1);
+  S.bests[0] = first;
+  a.call('computeDerived');
+  assert.doesNotMatch(a.call('coachMoveEvent', 1).key || '', /lead_change|eval_swing/);
+  assert.equal(a.call('coachTurningPly'), 2);
+  assert.equal(a.call('coachMoveEvent', 2).key, 'turning_point');
+  assert.equal(S.gameStats.w.turningPoint, null);
+  assert.equal(S.gameStats.b.turningPoint.loss, S.calibrated.b.moves[0].loss);
+  S.evals[2] = {mate: -2}; // Separate search still sees a mate for Black.
+  S.bests[1].score = {mate: 2};
+  a.call('computeDerived');
+  assert.equal(a.call('coachMoveEvent', 2).key, 'missed_mate');
+  S.bests[1].bestmove = 'e7e5';
+  a.call('computeDerived');
+  assert.equal(a.call('coachTurningPly'), -1, 'No stale turning point after reanalysis');
+});
+
+test('Great and Only moves found agree on clear alternatives and use the selected annotation curve', t => {
+  const a = review(t), S = a.state;
+  for (const i of [0, 1, 2]) S.bests[i].lines = result(a, i).lines;
+  const [first, second] = S.bests[2].lines;
+  first.score.cp = 1000; second.score.cp = 500;
+  a.call('computeDerived');
+  assert.equal(S.gameStats.w.critical.total, 0);
+  assert.equal(S.classif[3], 'best');
+  first.score.cp = 60; second.score.cp = 0;
+  a.call('computeDerived');
+  assert.equal(S.gameStats.w.critical.total, 0);
+  assert.equal(S.classif[3], 'best');
+  for (const root of S.bests) Object.assign(root.calibration, {build: 'sf19lite', nodes: 20000});
+  a.call('computeDerived');
+  assert.equal(S.gameStats.w.critical.found, 1);
+  assert.equal(S.classif[3], 'great');
+});
+
 test('analysis-line changes keep scoring evidence and results available without restarting the batch', async t => {
   const a = review(t), S = a.state, key = a.call('analysisSettingsKey'), before = numbers(S);
   let restarts = 0; a.replace('scheduleReanalyze', () => restarts++);

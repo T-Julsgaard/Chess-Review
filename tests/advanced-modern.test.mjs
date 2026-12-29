@@ -9,23 +9,23 @@ function review(t) {
   return a;
 }
 
-test('Modern Advanced shares the overview header and provides sixteen comparisons without cut stats, meters or hover explanations', t => {
+test('Modern Advanced shares the overview header and provides seventeen comparisons without cut stats, meters or hover explanations', t => {
   const a = review(t), doc = a.dom.window.document;
   const header = doc.querySelector('.acc-players').outerHTML;
   const layout = JSON.stringify(a.state.layout);
   a.call('setAccuracyPage', 2);
   assert.equal(doc.querySelector('.acc-players').outerHTML, header);
   assert.ok(doc.querySelector('.acc-page-advanced'));
-  assert.equal(doc.querySelectorAll('.advanced-row').length, 16);
+  assert.equal(doc.querySelectorAll('.advanced-row').length, 17);
   assert.deepEqual([...doc.querySelectorAll('.advanced-group-label')].map(n => n.textContent), ['Decision quality', 'On the clock']);
   assert.deepEqual([...doc.querySelectorAll('.advanced-row')].map(n => n.dataset.metric),
-    ['loss', 'match', 'largest', 'streak', 'balanced', 'defending', 'winning', 'punish', 'bounce-back', 'only-moves',
+    ['loss', 'match', 'turning', 'largest', 'streak', 'balanced', 'defending', 'winning', 'punish', 'bounce-back', 'only-moves',
       'clock', 'think-average', 'think-longest', 'pressure', 'quick', 'deep']);
   assert.equal(doc.querySelector('[data-metric=finish],[data-metric=active-piece],[data-metric=castling],[data-metric=captures],[data-metric=checks],[data-metric=clean],[data-metric=best-five],[data-metric=clock-lead]'), null);
   assert.ok([...doc.querySelectorAll('.advanced-pair')].every(n => n.children.length === 2));
   assert.equal(doc.querySelectorAll('.advanced-meter,[data-metric=comeback],.advanced-report [title]').length, 0);
-  assert.equal(doc.querySelectorAll('.advanced-info').length, 16);
-  assert.equal(doc.querySelectorAll('.advanced-star').length, 16);
+  assert.equal(doc.querySelectorAll('.advanced-info').length, 17);
+  assert.equal(doc.querySelectorAll('.advanced-star').length, 17);
   assert.equal(doc.querySelectorAll('.advanced-star.on,.advanced-group-starred').length, 0);
   assert.equal(doc.querySelectorAll('.advanced-explainer:not([hidden])').length, 0);
   assert.equal(JSON.stringify(a.state.layout), layout);
@@ -63,11 +63,15 @@ test('sample values step through their decisions on repeated clicks, per player,
 test('Modern streak and loss links use their own player evidence and remain keyboard buttons', t => {
   const a = review(t), doc = a.dom.window.document;
   for (const [i, side] of ['w', 'b'].entries()) Object.assign(a.state.gameStats[side], {
-    largestLoss: {ply: i + 3, loss: 85}, cleanStreak: {count: 2, startPly: i + 1, endPly: i + 3},
+    turningPoint: {ply: i + 1, loss: 0.318}, largestLoss: {ply: i + 3, loss: 85}, cleanStreak: {count: 2, startPly: i + 1, endPly: i + 3},
     clock: {advantage: {percent: i ? 25 : 75, ahead: i ? 1 : 3, samples: 4, total: 4}},
   });
   a.call('setAccuracyPage', 2);
   let ply; a.replace('gotoMainline', n => { ply = n; });
+  const turns = doc.querySelectorAll('[data-metric=turning] button.advanced-value');
+  assert.equal(turns[0].querySelector('.acc-stat-value').textContent, '−0.32');
+  assert.equal(turns[1].querySelector('.advanced-detail').textContent, '1… e5 ↗');
+  turns[1].click(); assert.equal(ply, 2);
   const streaks = doc.querySelectorAll('[data-metric=streak] .advanced-value');
   streaks[0].click(); assert.equal(ply, 1);
   streaks[1].click(); assert.equal(ply, 2);
@@ -101,8 +105,8 @@ test('starring a metric moves it into a Starred group at the top, persists the c
   star('quick').click();
   assert.deepEqual([...doc.querySelectorAll('.advanced-group-starred .advanced-row')].map(n => n.dataset.metric), ['streak', 'quick'],
     'Starred rows keep report order, not click order');
-  assert.equal(doc.querySelectorAll('.advanced-row').length, 16);
-  assert.equal(doc.querySelectorAll('.advanced-info').length, 16);
+  assert.equal(doc.querySelectorAll('.advanced-row').length, 17);
+  assert.equal(doc.querySelectorAll('.advanced-info').length, 17);
   await new Promise(resolve => setTimeout(resolve, 0));
   assert.deepEqual([...a.store.settings.starredStats], ['streak', 'quick']);
   star('streak').click();
@@ -119,7 +123,7 @@ test('starred metrics load from settings, ignore unknown ids, and survive the an
   a.state.settings.starredStats = ['deep', 'bogus', 'loss'];
   a.call('setAccuracyPage', 2);
   assert.deepEqual([...doc.querySelectorAll('.advanced-group-starred .advanced-row')].map(n => n.dataset.metric), ['loss', 'deep']);
-  assert.equal(doc.querySelectorAll('.advanced-row').length, 16);
+  assert.equal(doc.querySelectorAll('.advanced-row').length, 17);
   a.state.analyzing = true; a.call('renderStats');
   assert.deepEqual([...doc.querySelectorAll('.advanced-group-starred .advanced-row')].map(n => n.dataset.metric), ['loss', 'deep']);
   doc.querySelector('[data-metric=loss] .advanced-star').click();

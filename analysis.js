@@ -16,7 +16,7 @@ import { browserAPI as platformAPI } from "./browser-compat.js";
 import { resetSettingsForRelease } from "./release-settings.js";
 import { expectedPoints, SF19_OUTCOME } from "./lib/public-scoring.js";
 import { calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan } from "./lib/calibrated-review.js";
-import { gameStatistics, GAME_PHASES } from "./lib/game-statistics.js";
+import { gameStatistics, GAME_PHASES, criticalReply, CLEAR_WIN_CP } from "./lib/game-statistics.js";
 import { PANEL_DESIGNS, panelDesign, normalizePanelDesigns } from "./lib/panel-designs.js";
 import { UI_SETUPS, MODERN_LAYOUT } from "./lib/ui-setups.js";
 import { createOverviewReveal } from "./lib/overview-reveal.js";
@@ -858,9 +858,8 @@ const S = {
   // "Play best moves from here": auto-walk that analyzes missing positions and plays the engine's
   // best move until mate/draw or the user takes over. Token invalidates an in-flight walk.
   bestWalkToken: 0, bestWalking: false,
-  // Commentary coach: the loaded phrase bank (null = plain lines). _turnPly caches the game's
-  // biggest-swing ply for the "turning point" line.
-  coach: null, _turnPly: null,
+  // Commentary coach: the loaded phrase bank (null = plain lines).
+  coach: null,
   // Mistake-practice session (null when inactive). "Show the threat" helper engine + cache.
   practice: null, helperEngine: null, helperEnginePromise: null, helperEngineGeneration: 0, threatCache: new Map(),
   // Practice hint squares (the engine's best move) — available after the first failed attempt.
@@ -1279,7 +1278,7 @@ function isSacrifice(move, offer) {
   return false;
 }
 // Independent annotation policy, deliberately not coefficients fitted to recorded ratings.
-const BRILLIANT_POLICY = { minAfterPawns: -0.5, clearlyWinningPawns: 5 };
+const BRILLIANT_POLICY = { minAfterPawns: -0.5, clearlyWinningPawns: CLEAR_WIN_CP / 100 };
 function brilliantEligible(i, mover, std, wpDrop, state) {
   if (std[i] !== "excellent" || !Number.isFinite(wpDrop?.[i])) return false;
   const original = state.bests[i - 1];
@@ -1336,28 +1335,13 @@ function annotationRoot(index, state = S, brilliant = false) {
 // must be worse than the Good band in the same completed root depth. With one line, this is
 // unknown; retain the ordinary category without scheduling more engine searches.
 function onlyGoodReply(i, state) {
-  const root = annotationRoot(i - 1, state), top = root?.lines?.find(l => l.multipv === 1);
-  const next = root?.lines?.find(l => l.multipv === 2);
-  const move = state.positions[i];
-  const played = (move.from || "") + (move.to || "") + (move.promotion || "");
-  const topMove = (top?.pv || "").split(" ")[0], nextMove = (next?.pv || "").split(" ")[0];
-  if (!top || !next || top.bound !== "exact" || next.bound !== "exact"
-    || !Number.isInteger(top.depth) || top.depth <= 0 || next.depth !== top.depth
-    || topMove !== played || topMove !== root.bestmove || !nextMove || nextMove === topMove
-    || !Number.isFinite(top.score?.cp)) return false;
+  const root = annotationRoot(i - 1, state), move = state.positions[i];
+  // Mating lines have separate classifications. A streamed after-position
+  // with only a bound cannot establish that the played reply was good.
+  if (!Number.isFinite(root?.lines?.[0]?.score?.cp) || root.lines[0].score.mate != null) return false;
   if (!state.annotationEvidence[i]?.paired && state.bests[i]?.lines?.some(l => l.multipv === 1 && l.bound && l.bound !== "exact")) return false;
-  const other = next.score;
-  if (!other || (other.mate != null ? !Number.isFinite(other.mate) || other.mate === 0 : !Number.isFinite(other.cp))) return false;
-  // Root PVs must identify distinct legal moves, including promotion identity.
-  try {
-    const before = new Chess(state.positions[i - 1].fen);
-    if (before.turn() !== move.color) return false;
-    const legal = before.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || ""));
-    if (!legal.includes(topMove) || !legal.includes(nextMove)) return false;
-  } catch { return false; }
-  const threshold = CALIB?.clsWp?.inacc ?? 5;
-  return Number.isFinite(threshold) && threshold > 0
-    && annotationPoints(top.score, i, state) - annotationPoints(other, i, state) >= threshold;
+  const reply = criticalReply(state.positions[i - 1], move.color, root, annotationOutcome(i, state), CALIB?.clsWp?.inacc);
+  return !!reply?.critical && reply.move === move.from + move.to + (move.promotion || "");
 }
 function _isCheckmate(k, state = S) { try { return new Chess(state.positions[k].fen).isCheckmate(); } catch { return false; } }
 // Baseline bucket on the WIN%-DROP (the "expected points" model),
@@ -1651,7 +1635,8 @@ function computeDerived() {
 // Only-move evidence comes from the multi-line annotation searches, like Great.
 function refreshGameStatistics(classifications = S.classif) {
   S.gameStats = gameStatistics(S.positions, S.bests, S.calibrated,
-    {classifications, clocks: S.clocks, headers: S.headers,
+    {classifications, clocks: S.clocks, headers: S.headers, thresholds: CALIB?.clsWp,
+      outcomeForPly: ply => annotationOutcome(ply, S),
       annotations: S.positions.map((position, index) => index < S.total ? annotationRoot(index) : null)});
 }
 function buildVerdict() {
@@ -4897,15 +4882,11 @@ function _cpAt(i) { return S.evals[i] ? scoreToCp(S.evals[i]) : null; }
 function _zone(cp) { if (cp == null) return null; return cp > 100 ? "w" : cp < -100 ? "b" : "e"; }
 function _countMatch(fen, re) { return (fen.split(" ")[0].match(re) || []).length; }
 function coachTurningPly() {
-  if (S._turnPly !== undefined && S._turnPly !== null) return S._turnPly;
-  let ply = -1, big = 0;
-  for (let i = 1; i <= S.total; i++) {
-    if (!S.evals[i] || !S.evals[i - 1]) continue;
-    const sw = Math.abs(_cpAt(i) - _cpAt(i - 1));
-    if (sw > big) { big = sw; ply = i; }
-  }
-  S._turnPly = big >= 150 ? ply : -1;
-  return S._turnPly;
+  if (!S.calibrated?.w.complete || !S.calibrated?.b.complete) return -1;
+  const white = S.gameStats?.w.turningPoint, black = S.gameStats?.b.turningPoint;
+  if (!white || !black) return (white || black)?.ply ?? -1;
+  if (white.loss === black.loss) return Math.min(white.ply, black.ply);
+  return white.loss > black.loss ? white.ply : black.ply;
 }
 function coachSummaryKey() {
   const r = myResult();
@@ -4923,19 +4904,25 @@ function coachMoveEvent(idx) {
   const san = S.positions[idx].san || "";
   let cls = S.classif[idx]; if (cls === "inacc") cls = "inaccuracy";
   const weak = ["inaccuracy", "mistake", "miss", "blunder"].includes(cls);
-  const cpNow = _cpAt(idx), cpPrev = _cpAt(idx - 1);
-  const bestLine = S.bests[idx - 1] && S.bests[idx - 1].lines && S.bests[idx - 1].lines[0];
-  const bestMate = bestLine && bestLine.score && bestLine.score.mate > 0;
+  // Compare choices at the same root when available. Convert to White's
+  // perspective for lead changes, but check missed mates from the mover's.
+  const pair = S.annotationEvidence?.[idx]?.paired ? S.annotationEvidence[idx] : null;
+  const sign = S.positions[idx].color === "w" ? 1 : -1;
+  const cpNow = pair ? sign * scoreToCp(pair.played) : _cpAt(idx);
+  const cpPrev = pair ? sign * scoreToCp(pair.best) : _cpAt(idx - 1);
+  const bestMate = (pair?.best ?? S.bests[idx - 1]?.lines?.[0]?.score)?.mate > 0;
+  const playedMate = pair ? pair.played.mate : S.evals[idx]?.mate * sign;
 
   if (san.includes("#")) return { section: "derived_events", key: "checkmate" };
   if (idx === S.total) { const s = coachSummaryKey(); if (s) return { section: "summary", key: s }; }
-  if (weak && bestMate && !(S.evals[idx] && S.evals[idx].mate)) return { section: "derived_events", key: "missed_mate" };
+  if (weak && bestMate && !(playedMate > 0)) return { section: "derived_events", key: "missed_mate" };
+  if (weak && idx === coachTurningPly()) return { section: "derived_events", key: "turning_point" };
   if (weak) return { section: "move_quality", key: cls };
   if (cls === "brilliant" || cls === "great") return { section: "move_quality", key: cls };
   if (S.positions[idx].promotion || san.includes("=")) return { section: "derived_events", key: "promotion" };
   if (san.startsWith("O-O-O")) return { section: "derived_events", key: "castle_long" };
   if (san.startsWith("O-O")) return { section: "derived_events", key: "castle_short" };
-  if (S.evals[idx] && S.evals[idx].mate) return { section: "derived_events", key: "mate_on_board" };
+  if (playedMate) return { section: "derived_events", key: "mate_on_board" };
   const a = _zone(cpPrev), b = _zone(cpNow);
   if (a && b && a !== b) return { section: "derived_events", key: b === "w" ? "lead_change_white" : b === "b" ? "lead_change_black" : "lead_change_equal" };
   if (san.includes("+")) return { section: "derived_events", key: "check" };
@@ -4947,7 +4934,6 @@ function coachMoveEvent(idx) {
   if (runOf(new Set(["brilliant", "great", "best", "excellent"])) === 3) return { section: "derived_events", key: "streak_good", n: 3 };
   if (runOf(new Set(["blunder", "mistake"])) === 3) return { section: "derived_events", key: "streak_bad", n: 3 };
   if (cls && coachArr("move_quality", cls)) return { section: "move_quality", key: cls };
-  if (idx === coachTurningPly()) return { section: "derived_events", key: "turning_point" };
   return { section: "move_fallback", key: null };
 }
 function coachTokens(idx, extra) {
@@ -4987,7 +4973,7 @@ function coachMoveLines(idx) {
     if (!line) continue;
     const lines = [line, ...coachAlternates(section, key, tok, line), firstSentence(line)];
     // weak-move suffix, same rule as the legacy line (good / inacc / mistake / miss / blunder)
-    if (ev.section === "move_quality" && ["good", "inaccuracy", "mistake", "miss", "blunder"].includes(ev.key)) {
+    if (section === "move_quality" && ["good", "inaccuracy", "mistake", "miss", "blunder"].includes(key)) {
       const bs = bestSanBefore(idx);
       if (bs && bs !== (S.positions[idx].san || "")) {
         const suf = coachLine("weak_move_suffix", null, tok);
@@ -5198,7 +5184,8 @@ function renderMoveComment(variation = null) {
   // Pick the line once per (ply + coach): a fresh signature → choose + type; otherwise reuse the
   // shown text (so unrelated re-renders don't re-pick or re-animate, and a coach switch re-types).
   const key = variation ? "v:" + position.fen : "m:" + ply;
-  const sig = key + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
+  const turning = !variation && S.coach && ply === coachTurningPly();
+  const sig = key + ":" + turning + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
   const fresh = sig !== _ipSig;
   if (fresh) {
     const coachLines = !variation && !explanation?.summary && S.coach ? coachMoveLines(ply) : null;
@@ -5710,6 +5697,11 @@ function renderModernAdvanced(sides, busy) {
     row('loss', 'Average centipawn loss', 'How much your moves gave away on average compared with the engine’s best move. Lower is better. 100 centipawns is roughly one pawn. Forced moves and mate scores are left out.', stats.map((stat, i) =>
       cell(i, decimal(stat?.averageCpLoss), {detail: stat?.cpMoves ? stat.cpMoves + ' decisions' : 'No scored decisions'}))),
     row('match', 'Engine top-move match', 'How often you chose the engine’s first-choice move. A different move can still be very good, so a lower match rate does not automatically mean poor play. Forced replies are left out.', stats.map((stat, i) => cell(i, percent(stat?.topMatch)))),
+    row('turning', 'Turning point', 'Your biggest drop in expected score of at least 0.10. A win is 1, a draw is 0.5 and a loss is 0. Forced moves, clear wins you kept and positions already clearly lost are excluded. Select the move to revisit it.', stats.map((stat, i) => {
+      const turn = stat?.turningPoint;
+      return cell(i, turn ? '−' + turn.loss.toFixed(2) : null, {detail: turn ? moveName(turn.ply) + ' ↗'
+        : stat?.topMatch == null ? 'No scored decisions' : 'No turning point', jump: turn?.ply, className: 'acc-loss'});
+    })),
     row('largest', 'Largest evaluation loss', 'Your single biggest drop compared with the engine’s best move, measured in centipawns. 100 centipawns is roughly one pawn. Select the move underneath to revisit it. Mate scores are left out.', stats.map((stat, i) => {
       const loss = stat?.largestLoss;
       return cell(i, loss ? Math.round(loss.loss) + ' cp' : null, {detail: loss?.loss > 0 ? moveName(loss.ply) + ' ↗' : 'No scored loss',
@@ -5726,7 +5718,7 @@ function renderModernAdvanced(sides, busy) {
       ratioCells(stat => stat?.replies?.punished, {noun: 'mistakes', missing: 'Needs classified moves'})),
     row('bounce-back', 'Bounce-back accuracy', 'How accurately you played the decision straight after each of your own errors: Inaccuracy, Mistake, Miss or Blunder. It shows whether a slip rattled you or you steadied yourself right away. Forced replies are skipped. Select a value to step through those decisions.',
       sampleCells('recovery', {source: 'replies', missing: 'Needs classified moves'})),
-    row('only-moves', 'Only moves found', 'How often you found the move in positions where the engine’s first choice was at least one pawn better than its second. These are the moments where a single move mattered most. Select a value to step through them. Needs two analysis lines; mate scores are left out.',
+    row('only-moves', 'Only moves found', 'How often you found the best move when the next choice cost at least 0.05 in expected score. We count mates and limit both evaluations to ±5 pawns for this comparison. Select a value to revisit the moves.',
       ratioCells(stat => stat?.critical, {noun: 'critical decisions', missing: 'Needs two analysis lines'})),
   ]);
   group('On the clock', [
@@ -10157,7 +10149,7 @@ function resetReviewGame() {
   S.practice = null; S.practiceHint = null;
   S.analysisMode = false; S.variation = null;
   S.selectedSq = null; S.userArrows = []; S.userMarks = [];
-  revRefs = null; statsRefs = null; _lastCommentKey = -1; _ipSig = null; S._turnPly = null;
+  revRefs = null; statsRefs = null; _lastCommentKey = -1; _ipSig = null;
   _movesSig = null; _movesClassSig = null;
 }
 
