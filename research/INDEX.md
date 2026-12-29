@@ -71,6 +71,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F032 | [Separating performance from strength](findings/F032-performance-tails.md) | recorded | Better prediction of account ratings can reduce sensitivity to exceptional games | Address novice bias separately |
 | E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | running | [Plan](experiments/E289-beginner-validation/plan.md) | Freeze, compare and replay |
 | D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | registered | 150 ordinary games, 170 same-result pairs | Reserved for E289 |
+| D010 | [Additional beginner training](experiments/E289-beginner-validation/supplement.md) | planned | D006 has only 216 training sides below 800 | Add disjoint games before testing |
 
 ## Registers (continued)
 
@@ -199,7 +200,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-30 maintenance boundary these are `E290`, `D010`,
+directory first. At the 2026-12-30 maintenance boundary these are `E290`, `D011`,
 `F033`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
