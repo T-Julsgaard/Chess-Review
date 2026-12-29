@@ -1,0 +1,21 @@
+{
+  "revision": "5d26bf10fc70e0d705f7d2f01d7435a742a50e02",
+  "command": "node research/experiments/E284-high-ratings/reference.mjs",
+  "code": {
+    "research/experiments/E282-rating-models/train.json": "64425572dc1463fe7847deac146b668337e2240cce3d02c88b097d0e0aead084",
+    "research/experiments/E284-high-ratings/reference.mjs": "a6dc7423dfbc9d57798383cbd58244670e8188b798897b2cc32c0a0d9d741a75",
+    "research/experiments/E284-high-ratings/peer-plan.md": "d192f5c17368326825036e7680aec0b4835aef3970df184aa842160667844526"
+  },
+  "inputs": {
+    "research/datasets/D004-rating-prefix/nodes19-train.json.gz": "9653ebc4765373ae5ff0064822b636fb3ed722b88d2760eb299c00106def9c6c"
+  },
+  "observations": "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "node": "v26.13.0",
+  "durationMs": 123702,
+  "reference": {
+    "sha256": "73918bafe4cdbd224a8dcc37b303a4ff3b40979fdceb3f9fd2febc9020ee56dc",
+    "bytes": 278169,
+    "uncompressedSha256": "8f23dd1b8606576cac57851ae732969f81804361391e9e5fdccf56917b008b6a"
+  }
+}

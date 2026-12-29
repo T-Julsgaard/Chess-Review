@@ -13,10 +13,13 @@ import {runFit,lockedCode} from './train.mjs';
 import {position} from './style.mjs';
 import {apply} from './candidate.mjs';
 import {evaluate} from './audit.mjs';
+import {diagnostics} from './peers.mjs';
 
 const stage=process.argv[2],start=Date.now(),revision=head(),prior='research/experiments/E283-performance-review';
 assert(['test','replay'].includes(stage));
+const priorPeer='research/experiments/E282-rating-models';
 const code=await fingerprints([study+'/study.mjs',study+'/audit.mjs',study+'/train.json',study+'/development.json',
+  study+'/audit-notes.md',study+'/peers.mjs',study+'/reference.json',priorPeer+'/peers.mjs',
   ledger+'/scores.json',prior+'/train.json','research/experiments/E282-rating-models/evidence.mjs']);
 committed(code,revision);
 const freeze=await read(study+'/train.json'),older=await read(prior+'/train.json'),scores=await read(ledger+'/scores.json');
@@ -70,6 +73,16 @@ async function artifact(file,entry){
 const model=await artifact(study+'/models.json.gz',freeze.model);
 const old=await artifact(prior+'/models.json.gz',older.model);
 const calibration=await read('data/calibration.json');
+const reference=await read(study+'/reference.json'),peerFreeze=await read(priorPeer+'/train.json');
+assert.equal(reference.receipt,freeze.receipt);
+assert.equal(reference.observations,peerFreeze.observations);
+for(const [files,ref] of [[reference.code,reference.revision],[peerFreeze.code,peerFreeze.revision]]){
+  committed(files,ref);
+  assert.deepEqual(files,await fingerprints(Object.keys(files)));
+}
+const peers=await artifact(study+'/reference.json.gz',reference.reference);
+const settings=await artifact(priorPeer+'/models.json.gz',peerFreeze.model);
+const peerAudit=diagnostics(peers,settings.sf19.peer,calibration);
 if(stage==='replay'){
   const fresh=runFit(Chess,roster);
   assert.equal(hash(json(fresh.development)),freeze.result);
@@ -93,6 +106,7 @@ for(const [engine,n] of [['sf19','nodes19'],['sf18','nodes18']]){
       const shared={rating,median,id:g.id,stratum:g.stratum,n:row.n,equal:row.equal,
         shipped:movesOnlyRating(moves,calibration.movesOnly[engine].model)};
       const base=predict(old[engine],row);
+      if(engine==='sf19')peerAudit.add(shared,moves,g.timeControl,row);
       const plain=predict(old[engine],{...row,complete:false,clock:null});
       const full=apply(model,style,base);
       const blank=apply(model,{...style,complete:false,clock:null},plain);
@@ -107,6 +121,7 @@ for(const [engine,n] of [['sf19','nodes19'],['sf18','nodes18']]){
   results[engine]={observed:evaluate(observed),masked:evaluate(masked)};
   console.log(engine,'checked',observed.length);
 }
+results.context=peerAudit.finish();
 assert.deepEqual(code,await fingerprints(Object.keys(code)));
 const run={stage,revision,code,command:'node '+study+'/study.mjs '+stage,seed:284,files,
   node:process.version,cpu:os.cpus()[0].model,platform:process.platform,receipt:hash(json(data.receipt)),median,
