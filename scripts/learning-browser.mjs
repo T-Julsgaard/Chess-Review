@@ -18,6 +18,7 @@ if (process.argv.includes('--working-tree')) {
   // Keep the workspace and its progress/input dependencies from the same revision.
   await fs.cp(path.join(root,'lib'),path.join(source,'lib'),{recursive:true});
   await fs.cp(path.join(root,'icons'),path.join(source,'icons'),{recursive:true});
+  await fs.cp(path.join(root,'data/coaches-anim'),path.join(source,'data/coaches-anim'),{recursive:true});
 }
 await fs.appendFile(path.join(source,'analysis.js'),'\nexport {S, learningWorkspace, openLearning, go, toggleFlip, applyLayoutMode, applyUserMove, paintBoard, exitAnalysis};\n');
 const profileSettingsOnly=process.argv.includes('--profile-settings');

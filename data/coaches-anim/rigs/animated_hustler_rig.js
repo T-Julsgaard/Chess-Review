@@ -192,8 +192,8 @@
  function doBlink(){var t0=performance.now();(function s(){var e=performance.now()-t0,v=0;if(e<80)v=e/80;else if(e<180)v=1-(e-80)/100;blink=Math.max(0,Math.min(1,v));if(e<180)requestAnimationFrame(s);else blink=0;})();}
  (function loop(){setTimeout(function(){doBlink();loop();},2600+Math.random()*2400);})();
  function setEmotion(n){if(!E[n])return;interruptIdle(1800);tgt=Object.assign({},E[n]);var b=document.querySelectorAll('.coach-ctrl [data-emo]');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-emo')===n);}
- // he has no liftable prop, so the shared prop command does nothing
- function raiseCup(v){}
+ // His greeting is a look over the top of his sunglasses.
+ function raiseCup(v){if(v!==false)perform('shades');}
  var cyc=null,order=['neutral','happy','skeptical','angry','sad','surprised'],ci=0;
  function startCycle(){if(cyc)return;var c=gid(PRE+'cycle');if(c){c.textContent='Auto-cycle: on';c.classList.add('on');}cyc=setInterval(function(){ci=(ci+1)%order.length;setEmotion(order[ci]);},2500);}
  function stopCycle(){if(cyc){clearInterval(cyc);cyc=null;}var c=gid(PRE+'cycle');if(c){c.textContent='Auto-cycle: off';c.classList.remove('on');}}

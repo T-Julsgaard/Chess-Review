@@ -88,8 +88,8 @@
 
  <!-- ======== SLEEVES (behind the camera; their cuffs are drawn after it) ======== -->
  <g id="arms">
-  <path id="lenssleeveB" d="M186 518 L148.4 734.4 Q144 760 168.6 751.5 L194.8 742.5" stroke="#BBAD88" stroke-width="62" fill="none" stroke-linejoin="round"/>
-  <path id="lenssleeve" d="M186 518 L148.4 734.4 Q144 760 168.6 751.5 L194.8 742.5" stroke="#DCD0B4" stroke-width="55" fill="none" stroke-linejoin="round"/>
+  <path id="lenssleeveB" d="M186 518 L148 735 Q144 760 169 757 L272 746" stroke="#BBAD88" stroke-width="62" fill="none" stroke-linejoin="round"/>
+  <path id="lenssleeve" d="M186 518 L148 735 Q144 760 169 757 L272 746" stroke="#DCD0B4" stroke-width="55" fill="none" stroke-linejoin="round"/>
   <path id="gripsleeveB" d="M494 518 L541.3 694.9 Q548 720 523.9 710.2 L477 691.3" stroke="#BBAD88" stroke-width="62" fill="none" stroke-linejoin="round"/>
   <path id="gripsleeve" d="M494 518 L541.3 694.9 Q548 720 523.9 710.2 L477 691.3" stroke="#DCD0B4" stroke-width="55" fill="none" stroke-linejoin="round"/>
   <!-- shoulder caps with epaulettes hide the sleeve tops -->
@@ -106,47 +106,49 @@
  <!-- ======== CAMERA (raises to the eye for a photo); the hands ride with it ======== -->
  <g id="camgroup" transform="translate(26 16)">
   <!-- supporting palm behind the lens -->
-  <path d="M172 716 Q176 690 196 678 L252 678 Q254 700 240 710 Q220 722 196 726 Z" fill="#DDAF88"/>
+  <path d="M236 725 Q226 688 251 674 L304 674 Q316 706 276 728 Z" fill="#DDAF88"/>
   <!-- gripping palm behind the body -->
   <path d="M388 634 Q412 630 432 648 L444 672 Q428 694 404 692 L388 690 Z" fill="#DDAF88"/>
-  <!-- big telephoto lens (cream barrel) -->
-  <g id="lens">
-   <rect x="148" y="618" width="110" height="60" rx="14" fill="#D9D2C2"/>
-   <rect x="160" y="618" width="12" height="60" fill="#C2BAA8"/>
-   <rect x="196" y="618" width="16" height="60" fill="#C2BAA8"/>
-   <rect x="230" y="616" width="16" height="64" fill="#3A3A3C"/>
-   <rect x="140" y="612" width="14" height="72" rx="6" fill="#2E2E30"/>
-   <ellipse cx="143" cy="648" rx="7" ry="30" fill="#1C1C1E"/>
-   <ellipse cx="142" cy="648" rx="5" ry="22" fill="#3E4A38"/>
-   <ellipse cx="140.5" cy="640" rx="2" ry="7" fill="#5E6E54" opacity="0.8"/>
-  </g>
   <!-- camera body -->
   <g id="cambody">
    <rect x="370" y="586" width="20" height="14" rx="4" fill="#4A4A4E"/>
-   <rect x="244" y="596" width="150" height="92" rx="14" fill="#2E2E30"/>
+   <rect x="216" y="596" width="178" height="98" rx="14" fill="#2E2E30"/>
    <path d="M296 598 L304 580 Q306 576 312 576 L352 576 Q358 576 360 580 L368 598 Z" fill="#252527"/>
-   <rect x="252" y="604" width="20" height="12" rx="4" fill="#3A3A3C"/>
-   <circle cx="324" cy="642" r="26" fill="#222224"/>
-   <circle cx="324" cy="642" r="18" fill="#3A3A3C"/>
-   <path d="M313 636 Q317 629 325 628" stroke="#5A5A5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <rect x="228" y="607" width="24" height="12" rx="4" fill="#3A3A3C"/>
    <path d="M368 598 L380 598 Q394 598 394 612 L394 674 Q394 688 380 688 L368 688 Z" fill="#222224"/>
-   <path d="M254 672 L290 672" stroke="#4A4A4E" stroke-width="3" fill="none" opacity="0.8"/>
+   <path d="M218 642 H242 V687 H218 Z" fill="#222224"/>
+  </g>
+  <!-- Foreshortened telephoto, aimed along the viewfinder. -->
+  <g id="lens" transform="translate(308 646)">
+   <circle r="55" fill="#18191B"/>
+   <circle cy="3" r="52" fill="#BFB7A5"/>
+   <circle cy="7" r="50" fill="#E2DCCB"/>
+   <circle cy="8" r="46" fill="#393B3C"/>
+   <circle cy="8" r="42" fill="#171B1F" stroke="#65676A" stroke-width="2" stroke-dasharray="2 4"/>
+   <circle cy="8" r="34" fill="#384E50"/>
+   <circle cy="8" r="27" fill="#223339"/>
+   <circle cy="8" r="18" fill="#10191F"/>
+   <path d="M-25 3 Q-19 -15 -3 -17" fill="none" stroke="#A8D4C8" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="-10" cy="-1" r="5" fill="#E1F7EC"/>
+   <circle cx="17" cy="24" r="5" fill="#618E8D"/>
   </g>
   <!-- flash burst (hidden until the snap) -->
   <g id="flash" opacity="0">
-   <circle cx="128" cy="648" r="15" fill="#FFF8E0"/>
-   <path d="M128 622 L128 606 M128 674 L128 690 M104 648 L88 648 M110 628 L99 617 M110 668 L99 679" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="332" cy="590" r="13" fill="#FFF8E0"/>
+   <path d="M332 568 V550 M309 590 H292 M355 590 H372 M316 574 L304 562 M348 574 L360 562" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- fingers: left hand cups the lens from below, right hand wraps the grip with one finger on the shutter -->
-  <path d="M190 700 L188 664 M205 704 L204 658 M220 702 L220 658 M234 696 L235 664" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
-  <path d="M172 716 Q176 700 184 692 L240 692 Q240 706 226 716 Q206 726 190 730 Z" fill="#EFC4A0"/>
-  <path d="M197.5 698 L196.5 670 M212.5 700 L212 666 M227.5 698 L227.5 668" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
+  <!-- Fingers cup the near edge of the lens and wrap the shutter grip. -->
+  <g transform="translate(56 4) rotate(-17 209 694)">
+   <path d="M190 700 L188 664 M205 704 L204 658 M220 702 L220 658 M234 696 L235 664" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
+   <path d="M172 716 Q176 700 184 692 L240 692 Q240 706 226 716 Q206 726 190 730 Z" fill="#EFC4A0"/>
+   <path d="M197.5 698 L196.5 670 M212.5 700 L212 666 M227.5 698 L227.5 668" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
+  </g>
   <path d="M414 634 Q404 608 384 596" stroke="#EFC4A0" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M410 640 L382 636 M412 654 L378 652 M412 668 L379 668 M410 681 L384 683" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
   <path d="M406 632 Q426 634 436 648 L448 668 L430 692 Q418 692 404 687 Z" fill="#EFC4A0"/>
   <path d="M406 645 L382 644 M408 661 L380 660 M406 675 L383 676" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
  </g>
- <path id="lenscuff" d="M208 738 L189.1 744.5" stroke="#C0B28D" stroke-width="47" fill="none"/>
+ <path id="lenscuff" d="M272 746 L252 748" stroke="#C0B28D" stroke-width="47" fill="none"/>
  <path id="gripcuff" d="M464 686 L482.5 693.5" stroke="#C0B28D" stroke-width="47" fill="none"/>
 
 </g>

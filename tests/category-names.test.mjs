@@ -48,10 +48,10 @@ test('legacy aliases still refresh badge labels, tooltips, and cached move comme
   assert.doesNotMatch(a.run('_ipText'), /brilliant/i);
 });
 
-test('aliases remain plain text and do not recurse through coach names or tokens', t => {
+test('aliases remain plain text and do not recurse through category names or tokens', t => {
   const a = review(t);
   a.state.settings.categoryNames = { brilliant: 'Blunder', blunder: '<b>{move}</b>' };
-  assert.equal(a.call('coachFill', 'Brilliant! Blunder. {label}', { label: 'Blunder' }), 'Blunder! <b>{move}</b>. Blunder');
+  assert.equal(a.call('categoryText', 'Brilliant! Blunder. {label}'), 'Blunder! <b>{move}</b>. {label}');
   a.call('renderStats');
   const label = a.dom.window.document.querySelector('[data-category="blunder"] .nm');
   assert.equal(label.textContent, '<b>{move}</b>');

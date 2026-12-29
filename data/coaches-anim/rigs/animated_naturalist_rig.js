@@ -122,13 +122,13 @@
   // Same mapping as the camera's transform, for points that must meet it.
   function onCam(px,py){px-=320;py-=642;return [320+x+px*cos-py*sin,642+cy+px*sin+py*cos];}
   attr(cam,'transform','translate('+n(x)+' '+n(cy)+') rotate('+n(r)+' 320 642)');
-  drawArm(lensArm,[186,518+y],[lerp(144,92,k),lerp(760,520,k)+y*.5],onCam(182,722));
+  drawArm(lensArm,[186,518+y],[lerp(144,92,k),lerp(760,520,k)+y*.5],onCam(246,730));
   drawArm(gripArm,[494,518+y],[lerp(548,556,k),lerp(720,476,k)+y*.5],onCam(438,670));
   var l=onCam(256,610),t=onCam(390,614);
   attr(strap,'d','M'+pt([300,470+y])+' Q'+pt([lerp(278,250,k),lerp(560,500,k)+y*.7])+' '+pt(l)+' M'+pt([380,470+y])+' Q'+pt([lerp(408,396,k),lerp(560,500,k)+y*.7])+' '+pt(t));
   var f=Math.max(0,b.flash),s=1+.5*f;
   attr(flash,'opacity',n(f));
-  move(flash,f,'translate('+n((1-s)*128)+' '+n((1-s)*648)+') scale('+s.toFixed(3)+')');
+  move(flash,f,'translate('+n((1-s)*332)+' '+n((1-s)*590)+') scale('+s.toFixed(3)+')');
  }
 
  var PROPS={

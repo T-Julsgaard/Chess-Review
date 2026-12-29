@@ -122,7 +122,7 @@ test('background searches complete the Advanced only-move figure and refresh the
   assert.ok(renders >= 1 && renders <= 2, 'The page refreshes for the figure, not for every search: ' + renders);
 });
 
-test('a completed review replaces provisional swings with the largest paired loss and keeps mate commentary', t => {
+test('a completed review replaces provisional swings with the largest paired loss', t => {
   const a = review(t), S = a.state;
   const first = S.bests[0];
   // The graph shows the largest change after White's top move. Only Black
@@ -130,21 +130,20 @@ test('a completed review replaces provisional swings with the largest paired los
   S.evals = [{cp: 0}, {cp: 900}, {cp: 900}, {cp: 900}];
   S.bests[0] = null;
   a.call('computeDerived');
-  assert.equal(a.call('coachTurningPly'), -1);
+  assert.equal(S.calibrated.w.complete, false);
   S.bests[0] = first;
   a.call('computeDerived');
-  assert.doesNotMatch(a.call('coachMoveEvent', 1).key || '', /lead_change|eval_swing/);
-  assert.equal(a.call('coachTurningPly'), 2);
-  assert.equal(a.call('coachMoveEvent', 2).key, 'turning_point');
+  assert.equal(S.gameStats.b.turningPoint.ply, 2);
   assert.equal(S.gameStats.w.turningPoint, null);
   assert.equal(S.gameStats.b.turningPoint.loss, S.calibrated.b.moves[0].loss);
   S.evals[2] = {mate: -2}; // Separate search still sees a mate for Black.
   S.bests[1].score = {mate: 2};
   a.call('computeDerived');
-  assert.equal(a.call('coachMoveEvent', 2).key, 'missed_mate');
+  assert.equal(S.annotationEvidence[2].best.mate, 2);
+  assert.equal(S.annotationEvidence[2].played.mate, undefined);
   S.bests[1].bestmove = 'e7e5';
   a.call('computeDerived');
-  assert.equal(a.call('coachTurningPly'), -1, 'No stale turning point after reanalysis');
+  assert.equal(S.gameStats.b.turningPoint, null, 'No stale turning point after reanalysis');
 });
 
 test('Great and Only moves found agree on clear alternatives and use the selected annotation curve', t => {

@@ -40,6 +40,12 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   for (const [width,height] of [[320,680],[390,844],[1366,768]]) {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
     await sleep(350);
+    const sizes=await run("[...document.querySelectorAll('.study-edit-tools button')].map(b=>b.getBoundingClientRect().width)");
+    assert.ok(sizes.length===4 && sizes.slice(0,3).every(n=>Math.abs(n-sizes[0])<1) && sizes[3]<sizes[0]);
+    if(width===390) {
+      await run("document.querySelector('.study-edit-tools').scrollIntoView({block:'center',behavior:'instant'})");
+      await shot('narrow-setup');
+    }
     if(width===1366) {
       await ready('[data-square=e2]');
       await shot('setup-'+width);
@@ -76,21 +82,33 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await waitFor(review,"document.querySelector('.study-moves').textContent.includes('e4') && !document.querySelector('.study-best').disabled",'Move and evaluation');
   await click('.study-best');
   await waitFor(review,"document.querySelectorAll('.study-moves button').length===2 && !document.querySelector('.study-best').disabled",'Best move');
+  assert.equal(await run("document.querySelectorAll('.study-engine .study-reason').length"),2);
   await shot('play');
-  await click('.study-primary');
+  await click('[data-focus="study-Edit position"]');
   await click('[data-focus="study-Clear board"]');
   await click('.study-primary');
   assert.ok(await run("!!document.querySelector('.study-error')"));
   // Against a coach: the first move starts the game, and the portrait survives the redraws.
   await click('[data-focus="study-Start position"]');
   await click('[data-focus="study-Play a coach"]');
+  await click('[data-focus=coach-nature_documentarian]');
+  await waitFor(review,"!!document.querySelector('.coach-frame.ready')",'Naturalist');
+  await sleep(1280);
+  await shot('portrait');
   await click('[data-focus=coach-drunk_uncle]');
   await waitFor(review,"!!document.querySelector('.coach-frame')",'Coach portrait');
   await run("window.coachFrame=document.querySelector('.coach-frame'); true");
   await drag('[data-square=e2]','[data-square=e4]');
   await waitFor(review,"document.querySelectorAll('.study-moves button').length===2",'Coach reply');
   assert.ok(await run("window.coachFrame===document.querySelector('.coach-frame')"));
+  assert.equal(await run("document.querySelectorAll('.coach-commentary .study-reason').length"),2);
   await shot('coach');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+  await sleep(500);
+  await run("document.querySelector('.coach-commentary').scrollIntoView({block:'center',behavior:'instant'})");
+  await shot('narrow-coach');
+  assert.ok(await run("document.querySelector('.study-panel').scrollWidth<=document.querySelector('.study-panel').clientWidth+1"));
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1366,height:768,deviceScaleFactor:1,mobile:false});
   await click('.learn-nav [data-focus=puzzles]');
   await waitFor(review,"!!document.querySelector('.learn-puzzles')",'Return to puzzles');
   console.log('Analysis board passed');

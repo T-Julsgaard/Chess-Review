@@ -366,10 +366,8 @@ const DEFAULT_SETTINGS = {
   // Default = a near-black neutral colour tone (HSL 0/0/8).
   bg: "color", bgFit: "tile", bgTile: "large", bgCustom: null,
   bgHue: 0, bgSat: 0, bgLight: 8,
-  // Commentary coach (data/coaches/<id>.json) — drives the animated avatar that's shown.
-  // coachPlain toggles only the reply VOICE: false = the coach's special phrasing,
-  // true = neutral "plain" commentary (the coach still appears and reacts on the board).
-  coach: "old_soviet", coachPlain: true,
+  // Portrait used in Review. Opponents in Learn have their own voices.
+  coach: "old_soviet",
   // Until explicitly chosen, preserve Dopamine's explanations and Normal's plain replies.
   coachEngineReplies: null,
   // Start with Honeywood (persisted as "maple") and bundled Cburnett pieces.
@@ -858,8 +856,6 @@ const S = {
   // "Play best moves from here": auto-walk that analyzes missing positions and plays the engine's
   // best move until mate/draw or the user takes over. Token invalidates an in-flight walk.
   bestWalkToken: 0, bestWalking: false,
-  // Commentary coach: the loaded phrase bank (null = plain lines).
-  coach: null,
   // Mistake-practice session (null when inactive). "Show the threat" helper engine + cache.
   practice: null, helperEngine: null, helperEnginePromise: null, helperEngineGeneration: 0, threatCache: new Map(),
   // Practice hint squares (the engine's best move) — available after the first failed attempt.
@@ -2126,7 +2122,7 @@ async function openLearning({fromTour = false} = {}) {
   // reactions must not become part of that saved board.
   reviewEffects.clear();
   learningWorkspace = new LearningWorkspace({document, storage:browserAPI.storage.local, makePiece, url:_url, translate:text=>i18n.workspace(text),
-    settings:()=>S.settings, flipped:S.flipped, book:()=>BOOK || {}, startDrag, onPuzzleWrong:playWrongSound, onPuzzleMove:playSanSound, onPuzzlePremove:playPremoveSound, onOpeningMove:playSanSound, onFreeMove:playSanSound, onPuzzleSuccess:playPuzzleSuccess,
+    explanationLanguage:()=>i18n.explanations, settings:()=>S.settings, flipped:S.flipped, book:()=>BOOK || {}, startDrag, onPuzzleWrong:playWrongSound, onPuzzleMove:playSanSound, onPuzzlePremove:playPremoveSound, onOpeningMove:playSanSound, onFreeMove:playSanSound, onPuzzleSuccess:playPuzzleSuccess,
     createAnalysisEngine:build=>createEngine({Hash:S.settings.engineHash, "Skill Level":S.settings.engineSkill}, build),
     navigationButton:sectionRail?.buttons.get("review"),
     embedded:{stage:UI.canvas, boardWrap:UI.boardWrap, fen:sourceFen, reviewFen:activePos().fen, startDrag,
@@ -4204,23 +4200,9 @@ const COMMENT_PHRASE = {
   miss:      (m) => `${m} misses a stronger chance.`,
   blunder:   (m) => `${m} is a blunder.`,
 };
-// SAN of the engine's best move in the position BEFORE ply `idx` (the alternative to what was played).
-function bestSanBefore(idx) {
-  const b = S.bests[idx - 1];
-  if (!b || !b.bestmove) return null;
-  try {
-    const c = new Chess(S.positions[idx - 1].fen);
-    const mv = c.move({ from: b.bestmove.slice(0, 2), to: b.bestmove.slice(2, 4), promotion: b.bestmove.slice(4, 5) || undefined });
-    return mv ? mv.san : null;
-  } catch { return null; }
-}
 let _typeT = null;
 let _lastCommentKey = -1;   // which ply the move-comment last typed out (so it isn't re-typed in place)
-// Insight-panel display signature: a string identifying exactly what's shown (ply/state + coach).
-// While it's unchanged we keep the same text (no re-pick, no re-type); when it changes we pick a
-// fresh coach line and type it out — which is what makes switching coach mid-game seamless.
 let _ipSig = null, _ipText = "";
-let _coachPickHist = {};    // event key → last variant shown, so we don't repeat back-to-back
 // Type `text` into `node` character by character (cancelling any previous run). ~16ms/char.
 function typeWrite(node, text) {
   clearTimeout(_typeT);
@@ -4302,28 +4284,6 @@ function fitDopamineDetail(summary, detail) {
   detail.hidden = false;
   detail.hidden = !oneLine(summary) || !oneLine(detail);
 }
-// Special replies follow the same two-line rule: show the first of the coach's lines (_ipLines,
-// preferred first) that fits as laid out, clamping the last when none does. A line already being
-// typed keeps typing; a refit on resize swaps the text in place.
-let _ipLines = null, _ipShown = null;
-function fitCoachLine(node, typing) {
-  if (!_ipLines || !node.isConnected || !node.getBoundingClientRect().width) return;
-  const shown = node.textContent;
-  node.classList.remove('ip-explanation-limited');
-  const {lineHeight, lines} = insightTextLines(node);
-  const fits = text => { node.textContent = text; return node.scrollHeight <= lineHeight * lines + 1; };
-  const text = _ipLines.find(fits) || _ipLines.at(-1);
-  node.style.setProperty('--ip-explanation-lines', lines);
-  node.classList.add('ip-explanation-limited');
-  const first = _ipShown == null, previous = _ipShown ?? _ipText;
-  _ipShown = text;
-  if (text === previous) node.textContent = shown;
-  else if (typing && first) typeWrite(node, text);
-  else { clearTimeout(_typeT); coachTalk(false); node.textContent = text; }
-}
-function firstSentence(text) {
-  return text.match(/^.*?[.!?…](?=\s|$)/)?.[0] || text;
-}
 function openingName() {
   const o = (S.analysisMode && S.variation ? variationOpening() : S.opening);
   // Just the opening's name: no book icon, and no ECO code (the "C20"-style catalogue number).
@@ -4373,11 +4333,7 @@ function showInsight(body) {
   syncExplanationsToggle();
   return panel;
 }
-/* ---------------- Coach personalities ----------------
-   Each coach is a phrase bank (data/coaches/<id>.json) keyed to game events. We resolve the most
-   salient event for a position, pick a random variant in the chosen coach's voice, and fill in the
-   {tokens}. Anything the bank can't supply falls back to the legacy generic line, so a missing or
-   malformed file never breaks the panel. */
+/* ---------------- Review portraits ---------------- */
 const COACH_LIST = [
   ["old_soviet", "Old Soviet"], ["mentor", "Ralph"], ["wise_grandma", "Wise Grandma"],
   ["life_coach", "Julie"], ["charmer", "Charmer"], ["hype_beast", "Hype Beast"],
@@ -4387,60 +4343,21 @@ const COACH_LIST = [
   ["drunk_uncle", "Drunk Uncle"], ["conspiracy_theorist", "Conspiracy Theorist"],
   ["noir_detective", "Noir Detective"], ["nature_documentarian", "Nature Documentarian"],
 ];
-const _coachCache = {};   // id → parsed bank (loaded once)
-async function loadCoach(id) {
-  if (!id) return null;
-  if (_coachCache[id]) return _coachCache[id];
-  try {
-    const res = await fetch(browserAPI.runtime.getURL("data/coaches/" + id + ".json"));
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const bank = await res.json();
-    _coachCache[id] = bank;
-    return bank;
-  } catch (e) { console.warn("[coach] couldn't load", id, e); return null; }
-}
-// Switch coach: load the bank, then re-render the panel so the CURRENT position is narrated in the
-// new voice — a seamless mid-game hand-off (no jump, no reset of where you are in the game).
 async function setCoach(id) {
   S.settings.coach = id;
   await writeSettings({ coach: id });
-  // The avatar always reflects the chosen coach; the reply bank is only loaded when special replies are on.
-  S.coach = S.settings.coachPlain ? null : await loadCoach(id);
-  _ipSig = null;                                   // force a fresh pick + re-type in the new voice
-  if (S.practice) S.practice.coachTyped = false;
-  renderCoachAvatar();                             // swap in the new personality's animated portrait
+  _ipSig = null;
+  renderCoachAvatar();
   renderReview();
   if (UI.settings && !UI.settings.hidden) renderSettings();
 }
-// Toggle the coach's special replies. Like Engine explanations, the coach's own voice takes the
-// portrait's room in Insights, so the portrait leaves while special replies are on.
-async function setCoachPlain(plain) {
-  S.settings.coachPlain = plain;
-  const patch = { coachPlain: plain };
-  if (!plain) { S.settings.coachEngineReplies = false; patch.coachEngineReplies = false; }
-  await writeSettings(patch);
-  S.coach = plain ? null : await loadCoach(S.settings.coach);
-  _ipSig = null;                                   // re-pick + re-type in the new voice
-  if (S.practice) S.practice.coachTyped = false;
-  renderCoachAvatar({ animate: true });
-  renderThreatArrow();
-  renderReview();
-  if (UI.settings && !UI.settings.hidden) renderSettings();
-}
-
 function engineExplanationsEnabled() {
   return S.settings.coachEngineReplies ?? (S.settings.reviewMode === "dopamine");
 }
-function specialRepliesEnabled() {
-  return !!S.settings.coach && !S.settings.coachPlain && !engineExplanationsEnabled();
-}
 async function setCoachEngineReplies(enabled) {
   S.settings.coachEngineReplies = enabled;
-  const patch = { coachEngineReplies: enabled };
-  if (enabled) { S.settings.coachPlain = true; S.coach = null; patch.coachPlain = true; }
-  await writeSettings(patch);
+  await writeSettings({ coachEngineReplies: enabled });
   _ipSig = null;
-  if (S.practice) S.practice.coachTyped = false;
   _reviewThreat = null;
   renderThreatArrow();
   renderCoachAvatar({ animate: true });
@@ -4661,8 +4578,7 @@ function bindCoachPointer() {
 function renderCoachAvatar({ animate = false } = {}) {
   if (!UI || !UI.coach) return;
   const id = S.settings.coach || "";
-  // Engine explanations and special replies both use the portrait's room for their text.
-  const rig = S.blank || engineExplanationsEnabled() || specialRepliesEnabled() ? null : COACH_RIGS[id];
+  const rig = S.blank || engineExplanationsEnabled() ? null : COACH_RIGS[id];
   const mod = UI.coach.closest(".mod");
   UI.canvas.classList.toggle("has-coach", !!rig);   // the insight text leaves room for the portrait
   if (!rig) {                                   // "Off" or no rig built yet → hide the module entirely
@@ -4835,147 +4751,6 @@ function startCoachIdle() {
   };
   tick();
 }
-// Pick a random variant, avoiding an immediate repeat of the last one shown for this event.
-function coachPick(arr, histKey) {
-  if (!Array.isArray(arr) || !arr.length) return null;
-  if (arr.length === 1) return arr[0];
-  let i = Math.floor(Math.random() * arr.length);
-  if (arr[i] === _coachPickHist[histKey]) i = (i + 1) % arr.length;
-  _coachPickHist[histKey] = arr[i];
-  return arr[i];
-}
-// Substitute {tokens}; leave any token we have no value for untouched (caller avoids those events).
-function coachFill(text, tok) {
-  return text.split(/(\{\w+\})/g).map(part => {
-    const token = /^\{(\w+)\}$/.exec(part);
-    if (!token) return categoryText(part);
-    const k = token[1];
-    return (tok && tok[k] != null && tok[k] !== "") ? tok[k] : part;
-  }).join("");
-}
-// Grab the array for an event: top-level (weak_move_suffix / move_fallback) or nested section.key.
-function coachArr(section, key) {
-  const b = S.coach; if (!b) return null;
-  return key == null ? (Array.isArray(b[section]) ? b[section] : null) : (b[section] ? b[section][key] : null);
-}
-// Max length of a coach reply — it must fit two lines at 18px in the insight panel. Bank variants
-// whose filled text exceeds this are skipped (not deleted); if none fit, coachLine returns null and
-// the caller falls back to the short legacy line.
-const COACH_MAX_LEN = 115;
-function coachLine(section, key, tok) {
-  const all = coachArr(section, key);
-  if (!Array.isArray(all) || !all.length) return null;
-  const fit = all.filter((v) => coachFill(v, tok).length <= COACH_MAX_LEN);
-  const v = coachPick(fit.length ? fit : null, section + "." + (key || ""));
-  return v ? coachFill(v, tok) : null;
-}
-// --- cheap, reliable event detectors (SAN / FEN / eval only) ---
-function _cpAt(i) { return S.evals[i] ? scoreToCp(S.evals[i]) : null; }
-function _zone(cp) { if (cp == null) return null; return cp > 100 ? "w" : cp < -100 ? "b" : "e"; }
-function _countMatch(fen, re) { return (fen.split(" ")[0].match(re) || []).length; }
-function coachTurningPly() {
-  if (!S.calibrated?.w.complete || !S.calibrated?.b.complete) return -1;
-  const white = S.gameStats?.w.turningPoint, black = S.gameStats?.b.turningPoint;
-  if (!white || !black) return (white || black)?.ply ?? -1;
-  if (white.loss === black.loss) return Math.min(white.ply, black.ply);
-  return white.loss > black.loss ? white.ply : black.ply;
-}
-function coachSummaryKey() {
-  const r = myResult();
-  if (r === "draw") return "hard_fought_draw";
-  if (r === "win") return "clean_win";
-  if (r === "loss") {
-    let maxUser = -Infinity;
-    for (let i = 0; i <= S.total; i++) { if (!S.evals[i]) continue; let cp = _cpAt(i); if (S.meSide === "b") cp = -cp; if (cp > maxUser) maxUser = cp; }
-    return maxUser >= 300 ? "slipped_win" : "loss";
-  }
-  return null;
-}
-// Decide the single most salient event for the played move at ply idx → { section, key, n? }.
-function coachMoveEvent(idx) {
-  const san = S.positions[idx].san || "";
-  let cls = S.classif[idx]; if (cls === "inacc") cls = "inaccuracy";
-  const weak = ["inaccuracy", "mistake", "miss", "blunder"].includes(cls);
-  // Compare choices at the same root when available. Convert to White's
-  // perspective for lead changes, but check missed mates from the mover's.
-  const pair = S.annotationEvidence?.[idx]?.paired ? S.annotationEvidence[idx] : null;
-  const sign = S.positions[idx].color === "w" ? 1 : -1;
-  const cpNow = pair ? sign * scoreToCp(pair.played) : _cpAt(idx);
-  const cpPrev = pair ? sign * scoreToCp(pair.best) : _cpAt(idx - 1);
-  const bestMate = (pair?.best ?? S.bests[idx - 1]?.lines?.[0]?.score)?.mate > 0;
-  const playedMate = pair ? pair.played.mate : S.evals[idx]?.mate * sign;
-
-  if (san.includes("#")) return { section: "derived_events", key: "checkmate" };
-  if (idx === S.total) { const s = coachSummaryKey(); if (s) return { section: "summary", key: s }; }
-  if (weak && bestMate && !(playedMate > 0)) return { section: "derived_events", key: "missed_mate" };
-  if (weak && idx === coachTurningPly()) return { section: "derived_events", key: "turning_point" };
-  if (weak) return { section: "move_quality", key: cls };
-  if (cls === "brilliant" || cls === "great") return { section: "move_quality", key: cls };
-  if (S.positions[idx].promotion || san.includes("=")) return { section: "derived_events", key: "promotion" };
-  if (san.startsWith("O-O-O")) return { section: "derived_events", key: "castle_long" };
-  if (san.startsWith("O-O")) return { section: "derived_events", key: "castle_short" };
-  if (playedMate) return { section: "derived_events", key: "mate_on_board" };
-  const a = _zone(cpPrev), b = _zone(cpNow);
-  if (a && b && a !== b) return { section: "derived_events", key: b === "w" ? "lead_change_white" : b === "b" ? "lead_change_black" : "lead_change_equal" };
-  if (san.includes("+")) return { section: "derived_events", key: "check" };
-  if (idx >= 1 && _countMatch(S.positions[idx - 1].fen, /[Qq]/g) > 0 && _countMatch(S.positions[idx].fen, /[Qq]/g) === 0) return { section: "derived_events", key: "queens_off" };
-  if (idx >= 1 && _countMatch(S.positions[idx - 1].fen, /[QRBNqrbn]/g) > 6 && _countMatch(S.positions[idx].fen, /[QRBNqrbn]/g) <= 6) return { section: "derived_events", key: "enter_endgame" };
-  if (idx >= 2 && S.classif[idx - 1] === "book" && S.classif[idx] !== "book") return { section: "derived_events", key: "leaving_theory" };
-  if (cpPrev != null && cpNow != null && Math.abs(cpNow - cpPrev) >= 200) return { section: "derived_events", key: "eval_swing_large" };
-  const runOf = (set) => { let n = 0; for (let i = idx; i >= 1; i--) { if (set.has(S.classif[i])) n++; else break; } return n; };
-  if (runOf(new Set(["brilliant", "great", "best", "excellent"])) === 3) return { section: "derived_events", key: "streak_good", n: 3 };
-  if (runOf(new Set(["blunder", "mistake"])) === 3) return { section: "derived_events", key: "streak_bad", n: 3 };
-  if (cls && coachArr("move_quality", cls)) return { section: "move_quality", key: cls };
-  return { section: "move_fallback", key: null };
-}
-function coachTokens(idx, extra) {
-  const o = S.opening || {}, ev = S.evals[idx];
-  const cpNow = _cpAt(idx), cpPrev = _cpAt(idx - 1);
-  let cls = S.classif[idx]; const q = cls && QUALITY[cls];
-  const tok = {
-    move: (S.positions[idx] && S.positions[idx].san) || "", best_move: bestSanBefore(idx) || "",
-    eval: ev ? evalText(ev) : "", eco: o.eco || "", opening: o.name || "",
-    label: q ? categoryName(cls) : "",
-    swing: (cpPrev != null && cpNow != null) ? (Math.abs(cpNow - cpPrev) / 100).toFixed(1) : "",
-  };
-  if (ev && ev.mate) tok.mate_n = String(Math.abs(ev.mate));
-  else { const bl = S.bests[idx - 1] && S.bests[idx - 1].lines && S.bests[idx - 1].lines[0]; if (bl && bl.score && bl.score.mate) tok.mate_n = String(Math.abs(bl.score.mate)); }
-  return Object.assign(tok, extra || {});
-}
-// The bank's other variants for an event, filled, in bank order after the one already chosen —
-// so a line too long for the panel gives way to the next variant, not always the same one.
-function coachAlternates(section, key, tok, chosen) {
-  const all = coachArr(section, key);
-  if (!Array.isArray(all)) return [];
-  const lines = all.map((v) => coachFill(v, tok)).filter((line) => line.length <= COACH_MAX_LEN);
-  const at = lines.indexOf(chosen);
-  return [...lines.slice(at + 1), ...lines.slice(0, Math.max(0, at))];
-}
-// The coach's lines for the played move at ply idx, preferred first: the picked line (with the
-// best-move suffix when it applies), then the event's other variants and the first sentence.
-// Insights shows the first that fits two lines (null → caller uses the legacy line).
-function coachMoveLines(idx) {
-  if (!S.coach) return null;
-  const ev = coachMoveEvent(idx);
-  const tok = coachTokens(idx, ev.n != null ? { n: String(ev.n) } : null);
-  let cls = S.classif[idx]; if (cls === "inacc") cls = "inaccuracy";
-  // graceful fallback inside the bank: the event, then the move's quality, then a generic line
-  for (const [section, key] of [[ev.section, ev.key], [cls && "move_quality", cls], ["move_fallback", null]]) {
-    const line = section && coachLine(section, key, tok);
-    if (!line) continue;
-    const lines = [line, ...coachAlternates(section, key, tok, line), firstSentence(line)];
-    // weak-move suffix, same rule as the legacy line (good / inacc / mistake / miss / blunder)
-    if (section === "move_quality" && ["good", "inaccuracy", "mistake", "miss", "blunder"].includes(key)) {
-      const bs = bestSanBefore(idx);
-      if (bs && bs !== (S.positions[idx].san || "")) {
-        const suf = coachLine("weak_move_suffix", null, tok);
-        if (suf && (line + "  " + suf).length <= COACH_MAX_LEN) lines.unshift(line + "  " + suf);
-      }
-    }
-    return lines;
-  }
-  return null;
-}
 function analysisProgressText() {
   // The initial position is searched too, but is not a played ply; keep the displayed
   // denominator aligned with the game's move count.
@@ -5127,17 +4902,12 @@ function renderMoveComment(variation = null) {
     const sig = "start:" + (S.settings.coach || "") + ":" + i18n.language;
     const fresh = sig !== _ipSig;
     if (fresh) {
-      const line = S.coach && coachLine("non_move_states", "starting_position", {});
-      const fallback = "Use ← and → to step through the game.";
-      // Translated before typing: the page translator only recognises the complete sentence,
-      // so typing the English source would show English until the last character.
-      _ipLines = line ? [...new Set([line, ...coachAlternates("non_move_states", "starting_position", {}, line), firstSentence(line), fallback].map(text => i18n.workspace(text)))] : null;
-      _ipText = i18n.workspace(line || fallback); _ipSig = sig; _ipShown = null;
+      _ipText = i18n.workspace("Use ← and → to step through the game.");
+      _ipSig = sig;
     }
     const txt = el("div", { class: "ip-text" });
     body.append(txt);
-    if (fresh) { coachReactPly(0); typeWrite(txt, _ipText); } else txt.textContent = _ipShown || _ipText;
-    if (_ipLines) _moveExplanationFits.set(txt, () => fitCoachLine(txt, fresh));
+    if (fresh) { coachReactPly(0); typeWrite(txt, _ipText); } else txt.textContent = _ipText;
     return body;
   }
   const san = position.san || "";
@@ -5166,30 +4936,19 @@ function renderMoveComment(variation = null) {
 
   if (head) {
     if (cfg) head.append(gradeBadge(cls, grade, "ip-badge"));
-    // Special coach phrasing can omit the category, so name it beside the move.
-    const sanDisplay = dopamine && cfg ? `${san} · ${categoryName(cls)}`
-      : S.settings.coach && !S.settings.coachPlain && cfg ? `${san} ${categoryName(cls)}` : san;
+    const sanDisplay = dopamine && cfg ? `${san} · ${categoryName(cls)}` : san;
     head.append(el("span", { class: "ip-move" }, sanDisplay));
     if (evTxt && baseUiSetup() !== 'modern') head.append(el("span", { class: "ip-eval " + (evCp >= 0 ? "pos" : "neg") }, evTxt));
   }
 
-  // Pick the line once per (ply + coach): a fresh signature → choose + type; otherwise reuse the
-  // shown text (so unrelated re-renders don't re-pick or re-animate, and a coach switch re-types).
+  // Keep the text stable across unrelated repaints.
   const key = variation ? "v:" + position.fen : "m:" + ply;
-  const turning = !variation && S.coach && ply === coachTurningPly();
-  const sig = key + ":" + turning + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
+  const sig = key + ":" + (S.settings.coach || "") + ":" + (cls || "") + ":" + (dopamine ? "dopamine:" : "normal:") + i18n.language + ":" + JSON.stringify(explanation);
   const fresh = sig !== _ipSig;
   if (fresh) {
-    const coachLines = !variation && !explanation?.summary && S.coach ? coachMoveLines(ply) : null;
-    let sentence = explanation?.summary || coachLines?.[0] || null;
-    if (!dopamine && explanation?.detail) sentence += " " + explanation.detail;
-    // legacy generic line
-    // Typed lines are translated up front (see the starting position above).
-    const legacy = i18n.workspace((cfg && COMMENT_PHRASE[cls]) ? categoryText(COMMENT_PHRASE[cls](san)) : `${san}.`);
-    if (sentence == null) sentence = legacy;
-    else if (!explanation?.summary) sentence = i18n.workspace(sentence);
-    _ipLines = coachLines ? [...new Set([...coachLines.map(text => i18n.workspace(text)), legacy])] : null;
-    _ipText = sentence; _ipSig = sig; _ipShown = null;
+    _ipText = explanation?.summary || i18n.workspace(cfg && COMMENT_PHRASE[cls] ? categoryText(COMMENT_PHRASE[cls](san)) : san + ".");
+    if (!dopamine && explanation?.detail) _ipText += " " + explanation.detail;
+    _ipSig = sig;
   }
   const txt = el("div", { class: "ip-text" });
   body.append(txt);
@@ -5212,8 +4971,7 @@ function renderMoveComment(variation = null) {
       writeFittedExplanation(txt, _ipText, {key: sig, fresh, parts, shorter: explanation.shorter, onMove: showMove});
     }
   } else if (fresh && !dopamine) typeWrite(txt, _ipText);
-  else { clearTimeout(_typeT); coachTalk(false); txt.textContent = _ipShown || _ipText; }
-  if (_ipLines) _moveExplanationFits.set(txt, () => fitCoachLine(txt, fresh && !dopamine));
+  else { clearTimeout(_typeT); coachTalk(false); txt.textContent = _ipText; }
   if (explanation?.threat) {
     const uci = explanation.threat.uci;
     const showing = _reviewThreat?.position === position && _reviewThreat.uci === uci;
@@ -5253,46 +5011,24 @@ function renderPracticeCoach() {
   const head = el("div", { class: "ip-head" }, el("span", { class: "ip-tag practice" }, "Practice"));
   body.append(head);
 
-  // Coach phrase (or null) → otherwise the built-in default for each practice state.
-  const cl = (key, tok) => S.coach ? coachLine("practice", key, tok) : null;
   if (p.rolling) {
     // After a correct answer keep the success message during the roll; only the very first
     // roll (before any solve) shows a neutral "getting ready" line.
     body.append(p.advancing
-      ? el("div", { class: "ip-text ip-good" }, cl("correct_continue", {}) || "✓ Correct! Moving on…")
-      : el("div", { class: "ip-text" }, cl("loading_first", {}) || "Getting your first mistake ready…"));
+      ? el("div", { class: "ip-text ip-good" }, "✓ Correct! Moving on…")
+      : el("div", { class: "ip-text" }, "Getting your first mistake ready…"));
     return body;
   }
   if (!p.solving && !p.demoing) {
     const last = p.i >= p.spots.length - 1;   // just solved the final mistake → nothing to move on to
     const correct = el("div", { class: "ip-text ip-good" },
-      last ? (cl("correct_final", {}) || "✓ Correct — last one. Well done!")
-           : (cl("correct_continue", {}) || "✓ Correct! Moving on…"));
+      last ? "✓ Correct — last one. Well done!" : "✓ Correct! Moving on…");
     if (p.explained) {
       head.append(correct);
       body.append(el("div", { class: "practice-feedback" }, head, ...renderPracticeExplanation(p.explained)));
     } else body.append(correct);
     return body;
   }
-  // Demo replay OR solving — the SAME message, picked + typed once when we land on the spot so the
-  // demo and the solve phase don't show two different lines back to back. (The Hint button lives
-  // in the controls bar, beside Exit.)
-  if (!S.coach) return body;
-  const spot = p.spots[p.i];
-  const badSan = S.positions[spot].san || "your move";
-  const badCls = S.classif[spot];
-  const label = (badCls && QUALITY[badCls]) ? categoryName(badCls) : "weak move";
-  if (!p.coachTyped) {
-    const tok = { move: badSan, label };
-    // After a hint has been surfaced, switch to the coach's after-hint line if it has one.
-    p.coachLine = (p.hinted && cl("after_hint", tok))
-      || cl("prompt_find_better", tok);
-  }
-  if (!p.coachLine) return body;
-  const txt = el("div", { class: "ip-text" });
-  body.append(txt);
-  if (p.coachTyped) txt.textContent = p.coachLine;
-  else { typeWrite(txt, p.coachLine); p.coachTyped = true; }
   return body;
 }
 
@@ -5387,7 +5123,6 @@ function setCategoryName(cls, value) {
   writeSettings({ categoryNames: { [cls]: names[cls] } });
   hideQTip(); hideBoardBadgeTip();
   _movesSig = null; _ipSig = null;
-  if (S.practice) { S.practice.coachLine = null; S.practice.coachTyped = false; }
   UI.stats.querySelectorAll("[data-category]").forEach(label => {
     label.replaceWith(categoryLabel(label.dataset.category));
   });
@@ -7425,7 +7160,6 @@ async function resetVisualSettings() {
   delete S.settings.wrongSound; // remove obsolete saved choices from older versions
   await resetSettingKeys(VISUAL_SETTING_KEYS);
   _ipSig = null;
-  if (S.practice) S.practice.coachTyped = false;
   await applyUiSetup('modern');
   applySettings(); buildBoard(); renderEvalBar(); renderGraph(); renderMoves();
   renderCoachAvatar(); renderReview(); renderStats(); renderControls(); renderEngineCurrent();
@@ -7547,24 +7281,21 @@ function previewReviewEffect(category) {
     category, square: learning ? null : activePos().to, flipped: S.flipped, motion: S.settings.uiAnim !== false,
   });
 }
-const REVIEW_SETTING_KEYS = ["reviewMode", "coach", "coachPlain", "insightFont"];
+const REVIEW_SETTING_KEYS = ["reviewMode", "coach", "insightFont"];
 // Restore the Review & Coach defaults, then reload the coach and repaint everything they affect.
 // Engine explanations keep their current state: an unset choice follows the review mode, so it is
-// pinned before the mode goes back to Normal. The default plain replies never clash with them.
+// pinned before the mode goes back to Normal.
 async function resetReviewSettings() {
   const coachEngineReplies = engineExplanationsEnabled();
   for (const key of REVIEW_SETTING_KEYS) S.settings[key] = structuredClone(DEFAULT_SETTINGS[key]);
   S.settings.coachEngineReplies = coachEngineReplies;
   await writeSettings({ ...Object.fromEntries(REVIEW_SETTING_KEYS.map(key => [key, S.settings[key]])), coachEngineReplies }, REVIEW_SETTING_KEYS);
-  S.coach = S.settings.coachPlain ? null : await loadCoach(S.settings.coach);
   _ipSig = null;
-  if (S.practice) S.practice.coachTyped = false;
   applySettings();
   paintBoard(); renderCoachAvatar(); renderReview(); fitViewport();
   if (UI.settings && !UI.settings.hidden) renderSettings();
 }
 function reviewSettings() {
-  const specialReplies = specialRepliesEnabled();
   return el("div", {},
     section("Review experience",
       seg("Review experience", "reviewMode", ["normal", "dopamine"], null, value => value === "dopamine" ? "Dopamine" : "Normal"),
@@ -7574,13 +7305,6 @@ function reviewSettings() {
     ),
     section("Coach",
       coachPicker(),
-      S.settings.coach ? el("div", { class: "set-row" },
-        setLabel("Special replies", "The coach narrates in their own voice. Hides the coach portrait to make room for the reply. Turning this on switches off Engine explanations."),
-        el("div", { class: "set-seg", role: "group", "aria-label": "Special replies" },
-          el("button", { type: "button", "data-setting": "coachPlain", "data-value": "false", "aria-pressed": String(specialReplies), class: specialReplies ? "on" : "", onclick: () => setCoachPlain(false) }, "On"),
-          el("button", { type: "button", "data-setting": "coachPlain", "data-value": "true", "aria-pressed": String(!specialReplies), class: !specialReplies ? "on" : "", onclick: () => setCoachPlain(true) }, "Off"),
-        ),
-      ) : null,
       el("div", { class: "set-row" },
         setLabel("Engine explanations", "Short explanations from the existing local Stockfish analysis. Hides the coach portrait to make room for the explanation. Also available in Insights."),
         el("div", { class: "set-seg", role: "group", "aria-label": "Engine explanations" },
@@ -8734,7 +8458,7 @@ function practiceEnterSolve() {
   const solvePos = p.spots[p.i] - 1;
   clearDemoTimers(); removeMoveCallout();
   S.idx = solvePos;
-  p.solving = false; p.busy = false; p.fails = 0; p.hinted = false; p.coachTyped = false; p.advancing = false; p.demoing = true;
+  p.solving = false; p.busy = false; p.fails = 0; p.hinted = false; p.advancing = false; p.demoing = true;
   p.explained = null;
   p.demoT = [];
   S.selectedSq = null;
@@ -8834,7 +8558,6 @@ function showPracticeHint() {
   const best = S.bests[solvePos];
   const uci = best && best.bestmove;
   if (!uci) { toast("No hint available for this position."); return; }
-  if (S.coach && !p.hinted) p.coachTyped = false;   // let the coach switch to its after-hint line
   p.hinted = true;
   S.practiceHint = { from: uci.slice(0, 2), to: uci.slice(2, 4), level: S.practiceHint ? 2 : 1 };
   paintBoard(); renderControls(); renderReview();
@@ -10298,16 +10021,15 @@ async function showReadyWorkspace() {
     if (S.settings.bg === "default" || S.settings.bg === "ember") S.settings.bg = "color";
     if (S.settings.coach === "old_soviet_rework") S.settings.coach = "old_soviet"; // the rework became the canonical "Old Soviet"
     S.settings.density = "compact"; // density picker removed — compact is the only layout now
-    // New default coach is Old Soviet with plain replies — bump anyone still on the old "mentor" default
-    // (one-time, so a later deliberate choice of any coach/voice sticks).
+    // New default coach is Old Soviet — bump anyone still on the old "mentor" default
+    // (one-time, so a later deliberate choice of any coach sticks).
     if (!S.settings.coachDefaulted) {
       if (!store.settings || store.settings.coach == null || store.settings.coach === "mentor") {
-        S.settings.coach = "old_soviet"; S.settings.coachPlain = true;
+        S.settings.coach = "old_soviet";
       }
       S.settings.coachDefaulted = true;
     }
-    // The avatar always reflects the chosen coach; the reply bank loads only when special replies are on.
-    S.coach = S.settings.coachPlain ? null : await loadCoach(S.settings.coach);
+    delete S.settings.coachPlain; // Retired special replies setting.
     // One-time bump of the old shallow default depth (12) to the new classification depth.
     // Keyed on a flag so a deliberate later choice of a low depth isn't overridden again.
     if (!S.settings.depthBumped) {

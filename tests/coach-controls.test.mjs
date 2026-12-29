@@ -141,7 +141,7 @@ test('coach changes, resize and reduced motion settle or cancel presence animati
 
 test('No coach removes the character, saves the choice and keeps plain commentary', async t => {
   const a = app(t), S = loadGame(a, '1. e4 e5'), ui = coachUI(a);
-  S.settings.coach = 'old_soviet'; S.settings.coachPlain = true;
+  S.settings.coach = 'old_soviet';
   S.idx = 1; S.classif[1] = 'inacc';
   a.replace('renderReview', () => {});
   a.call('renderCoachAvatar');
@@ -154,7 +154,6 @@ test('No coach removes the character, saves the choice and keeps plain commentar
   assert.equal(off.querySelector('img'), null);
   off.click(); await settle();
   assert.equal(a.store.settings.coach, '');
-  assert.equal(S.coach, null);
   assert.equal(ui.coach.childElementCount, 0);
   assert.equal(ui.coach.closest('.mod').hidden, true);
   assert.equal(ui.canvas.classList.contains('has-coach'), false);
@@ -162,13 +161,11 @@ test('No coach removes the character, saves the choice and keeps plain commentar
   const comment = a.call('renderMoveComment');
   assert.equal(comment.querySelector('.ip-move').textContent, 'e4');
   assert.ok(comment.querySelector('.ip-text').textContent.length > 0);
-  a.replace('loadCoach', async () => ({restored:true}));
   await a.call('setCoach', 'mentor');
   assert.equal(a.store.settings.coach, 'mentor');
   assert.ok(ui.coach.querySelector('iframe').src.endsWith('animated_mentor_rig.html'));
   assert.equal(ui.coach.closest('.mod').hidden, false);
   assert.equal(ui.canvas.classList.contains('has-coach'), true);
-  assert.equal(S.coach, null, 'plain replies keep the portrait and load no reply bank');
 });
 
 test('rapid move navigation reacts only to the final move and holds each expression', t => {
@@ -388,9 +385,8 @@ test('pressing the painted coach shakes once and consumes the click; empty space
 
 test('Reset all Review & Coach settings restores defaults and reloads the coach', async t => {
   const a = app(t), S = loadGame(a, '1. e4 e5');
-  a.replace('loadCoach', async () => ({restored: true}));
   a.call('computeDerived'); a.call('buildUI'); a.call('renderAll');
-  Object.assign(S.settings, {reviewMode: 'dopamine', coach: 'mentor', coachPlain: false, coachEngineReplies: false, insightFont: 22});
+  Object.assign(S.settings, {reviewMode: 'dopamine', coach: 'mentor', coachEngineReplies: false, insightFont: 22});
   a.call('applySettings');
   a.call('toggleSettings'); a.call('selectSettingsCategory', 'review');
   const doc = a.dom.window.document;
@@ -400,8 +396,7 @@ test('Reset all Review & Coach settings restores defaults and reloads the coach'
   reset.click(); await settle(); await a.run('_settingsWriteQueue'); await settle();
   const defaults = a.run('DEFAULT_SETTINGS');
   for (const key of a.run('REVIEW_SETTING_KEYS')) assert.equal(S.settings[key], defaults[key], key);
-  for (const key of ['reviewMode', 'coach', 'coachPlain', 'insightFont']) assert.equal(a.store.settings[key], defaults[key], key);
-  assert.equal(S.coach, null, 'default plain replies do not load a reply bank');
+  for (const key of ['reviewMode', 'coach', 'insightFont']) assert.equal(a.store.settings[key], defaults[key], key);
   assert.equal(doc.documentElement.dataset.reviewMode, 'normal');
   assert.equal(doc.documentElement.style.getPropertyValue('--ip-font'), defaults.insightFont + 'px');
   assert.match(doc.querySelector('.coach-dropdown .lib-dd-cur').textContent, /Old Soviet/);
@@ -411,9 +406,8 @@ test('Reset all Review & Coach settings restores defaults and reloads the coach'
 test('Reset all Review & Coach settings keeps Engine explanations on', async t => {
   for (const before of [{coachEngineReplies: true}, {coachEngineReplies: null, reviewMode: 'dopamine'}]) {
     const a = app(t), S = loadGame(a, '1. e4 e5');
-    a.replace('loadCoach', async () => ({restored: true}));
     a.call('computeDerived'); a.call('buildUI'); a.call('renderAll');
-    Object.assign(S.settings, {coachPlain: true, insightFont: 22}, before);
+    Object.assign(S.settings, {insightFont: 22}, before);
     a.call('applySettings');
     a.call('toggleSettings'); a.call('selectSettingsCategory', 'review');
     const doc = a.dom.window.document;

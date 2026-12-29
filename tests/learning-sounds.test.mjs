@@ -45,6 +45,22 @@ test('puzzle move sounds follow the existing mute setting',async t=>{
 function replyPuzzle() {
   const c=new Chess();c.move('e4');c.move('d5');return puzzle(c.fen(),['e4d5','d8d5','b1c3']);
 }
+test('analysis sounds follow history in both directions and respect mute',async t=>{
+  const {a,w,sounds}=await setup(t,replyPuzzle());
+  await w.navigate('analysis');
+  w.study.startAnalysis();
+  for(const move of ['e2e4','d7d5','e4d5'])w.submitMove(move);
+  sounds.length=0;
+  w.root.querySelector('[data-focus=previous]').click();
+  w.root.querySelector('[data-focus=next]').click();
+  const key=value=>w.root.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:value,bubbles:true}));
+  key('Home');key('ArrowLeft');key('ArrowRight');
+  w.root.querySelector('[data-focus=ply-0]').click();
+  assert.deepEqual(sounds,['capture','capture','capture','move']);
+  a.state.settings.sound=false;
+  key('End');key('ArrowLeft');
+  assert.equal(sounds.length,4);
+});
 test('queueing a premove immediately plays the configured move effect, including captures',async t=>{
   const {a,w,sounds,wrong}=await setup(t,puzzle(new Chess().fen(),['e2e4','d7d5','e4d5'])),queued=[];
   a.replace('triggerFx',event=>queued.push(event));
