@@ -97,3 +97,15 @@ Repeat assessment and independently check targets, fits and scores before
 reporting. Do not promote a displayed game percentage on these endpoints
 alone. A full-game usefulness target and independent reproduction would
 also be needed. No new beta, aggregation or rating rollout on a failed gate.
+
+## 2026-12-29 pre-search amendment
+
+The original ply list copied the published SF18 schedule and would sample
+only White except for forced-move fallbacks. Add the immediately preceding
+even ply for each scheduled ply (10/11, 30/31, 50/51, 70/71) to make the
+color guard meaningful, before any engine searches on D003 or outcome
+summaries. The hashed choice rule, game counts, exclusion rules, split
+and normalized digest are unchanged. Only eligibility counts, origin checks
+and the aggregate cohort digest were inspected. Update the panel source
+fingerprint for that amendment and reuse the same admitted data handle for
+cache lookup. No change to the original archive or preflight code.
