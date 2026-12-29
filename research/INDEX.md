@@ -14,7 +14,8 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
-| E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | registered | Paired build comparison and local preview | Freeze D007 |
+| E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | running | Paired build comparison and local preview | Score D007 and replay |
+| D007 | [Decision evidence](datasets/D007-decision-evidence/README.md) | registered derivative | 270 fresh games, 540 accounts, no additional elite quota | Reserved for E287 |
 | E286 | [Deeper review](experiments/E286-deeper-review/RESULT.md) | reproduced | Cross-engine descriptions rose to 12 and 15 of 24, below 18 | Hold, test comprehension of direct evidence |
 | E285 | [Engine performance](experiments/E285-engine-performance/RESULT.md) | reproduced | Only 9 and 13 of 24 cross-engine descriptions passed per direction | See E286 for the deeper test |
 | F030 | [Engine agreement](findings/F030-engine-performance.md) | recorded | [Offline comparison](experiments/E286-deeper-review/comparison.html) of identical moves reviewed by different builds | Require independent human judgments and fresh games |
