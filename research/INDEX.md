@@ -1,6 +1,6 @@
 # Research index
 
-Updated: 2026-12-29. E283 performance review evaluated on new players.
+Updated: 2026-12-29. E284 targets high-rated players after E283.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -14,6 +14,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| E284 | [High-rated players](experiments/E284-high-ratings/RESULT.md) | registered | Fresh upper and ordinary panels, both engines | Bind D006 and freeze the comparison |
 | E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | complete | Lower average errors, three failures at 2200+. Bounded clock correction and [interactive preview](experiments/E283-performance-review/preview.html) | Hold production |
 | F028 | [Strength and performance](findings/F028-performance-review.md) | recorded | Only SF18 with observed timing passed all measurable guards | Fresh high-rated and clockless evidence before adoption |
 | E282 | [Both rating models](experiments/E282-rating-models/RESULT.md) | complete | Both improve recorded-rating prediction on clocked blitz and peer quality distributions. Adjustment fails later-game gate | No promotion. Missing clocks and rating tails remain unsafe |
