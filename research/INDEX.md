@@ -1,6 +1,6 @@
 # Research index
 
-Updated: 2026-12-29. E282 rating evaluation and clean replay complete.
+Updated: 2026-12-29. E283 is a user-authorized follow-up to E282.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -14,6 +14,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| E283 | [Performance review](experiments/E283-performance-review/RESULT.md) | registered | Clock safety, rating extremes and review prototype | Verify D005 and freeze candidates |
 | E282 | [Both rating models](experiments/E282-rating-models/RESULT.md) | complete | Both improve recorded-rating prediction on clocked blitz and peer quality distributions. Adjustment fails later-game gate | No promotion. Missing clocks and rating tails remain unsafe |
 | F027 | [Single-game rating](findings/F027-single-game-rating.md) | recorded | Clocked MAE gains of 53 and 48 points. Exact replay | Require fresh extreme-rating and clock-gap evidence |
 | P012 | [Unsupported rating comparisons](promotions/P012-rating-fallback.md) | implemented locally | Per-player Moves only fallback and method disclosure. Preserves supported comparisons and both fitted models | Validate single-game estimates separately by player pool, rating band and game length before making stronger claims |
