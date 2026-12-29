@@ -2020,11 +2020,12 @@ button.qbreak-row:focus-visible { outline: 2px solid var(--accent); outline-offs
 .credits-team { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
 .credits-team h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); text-align: center; }
 .credits-thanks ul {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px;
-  max-width: 22em; margin: 0 auto; padding: 0; list-style: none; font-size: 12px; font-weight: 600;
-  overflow-wrap: anywhere;
+  margin: 0; padding: 0; list-style: none; text-align: center; overflow-wrap: anywhere;
 }
-.credits-thanks a { color: var(--ink-2); text-decoration: none; }
+.credits-thanks a {
+  display: block; padding: 4px 0; font-size: 13px; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+}
 .credits-thanks a:hover { color: var(--accent); }
 .credit-person { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; text-decoration: none; }
 .credit-person:hover .credit-title { color: var(--accent); }
