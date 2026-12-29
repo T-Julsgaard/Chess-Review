@@ -1,0 +1,44 @@
+{
+  "id": "D004",
+  "sourceIds": [
+    "lichess-standard-2026-summer"
+  ],
+  "revision": "8be6edde5a84eddf6988c477613e068e11af0277",
+  "parents": {
+    "tools/calibration/public/dataset.json.gz": "802f4fa8819408df565de0b3a0316ee24b5a302fa92291cba788a8ad5e9ac15f",
+    "research/datasets/D002-fresh-prefix/games.json.gz": "23d5008ff55aa51fd2861d4e813a1958503fbbb6908aa2115bfb31822eb536e5",
+    "research/datasets/D002-fresh-prefix/sources.json": "edb7b5d3fe50f3fd1badc3cc821dbe3bb3e756448f692108cf7c6995365505cc",
+    "research/datasets/D002-fresh-prefix/raw/2026-06.pgn.zst": "87e6cb6a06bed9cb0a805d625df7b9fb2cfe13330c332f761d8acfcceb8bf18b",
+    "research/datasets/D002-fresh-prefix/raw/2026-07.pgn.zst": "20a757fceb5fcb2a3a60b184032efa47b7336ebf4a6e3b1add9c1a89b56c2a1a",
+    "research/datasets/D002-fresh-prefix/raw/2026-08.pgn.zst": "f89749a19d464478a813d8f6d6ab73fff7464bbbc9194c5cf9d031289b5644c4"
+  },
+  "parentManifests": {
+    "D001": "a333bd2a96240f10a084b41f63931901e22fa804e50106606efc20617bd691cf",
+    "D002": "1d91e2875d7786e3c9b480c0cfd25130143ece162d13128432d6c719d4421310"
+  },
+  "D003": "42f60b6a7e246cd373b6533dac7b11a1ab3911c8673bbbfef48ad30ca1e30296",
+  "counts": {
+    "2026-06": {
+      "pairs": 300,
+      "singles": 800
+    },
+    "2026-07": {
+      "pairs": 300,
+      "singles": 800
+    },
+    "2026-08": {
+      "pairs": 300,
+      "singles": 800
+    }
+  },
+  "code": {
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01"
+  },
+  "games": 5100,
+  "people": 11100,
+  "depth": 1951,
+  "normalized": {
+    "bytes": 7010716,
+    "sha256": "f28bb84de2ea9ac1698834f9fe4ca9d17f5d891c6ec514d2e2be5021d30cdd66"
+  }
+}
