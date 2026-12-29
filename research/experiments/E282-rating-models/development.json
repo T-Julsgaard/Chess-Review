@@ -1,0 +1,2088 @@
+{
+  "sf19": {
+    "grid": {
+      "moves": [
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 10,
+            "delta": 100
+          },
+          "loss": 235.87506827142624
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 10,
+            "delta": 250
+          },
+          "loss": 235.33199955041187
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 100,
+            "delta": 100
+          },
+          "loss": 236.57455654503693
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 100,
+            "delta": 250
+          },
+          "loss": 236.0118056903534
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 2,
+            "rounds": 80
+          },
+          "loss": 254.95315085693412
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 2,
+            "rounds": 160
+          },
+          "loss": 246.53881705175215
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 3,
+            "rounds": 80
+          },
+          "loss": 249.2647560111842
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 3,
+            "rounds": 160
+          },
+          "loss": 242.31931569835294
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 10,
+            "delta": 100
+          },
+          "loss": 230.55224605880994
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 10,
+            "delta": 250
+          },
+          "loss": 230.0244621635095
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 100,
+            "delta": 100
+          },
+          "loss": 231.014992416491
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 100,
+            "delta": 250
+          },
+          "loss": 230.17561510378255
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 2,
+            "rounds": 80
+          },
+          "loss": 251.86489436073285
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 2,
+            "rounds": 160
+          },
+          "loss": 244.62335622988152
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 3,
+            "rounds": 80
+          },
+          "loss": 247.37634331566665
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 3,
+            "rounds": 160
+          },
+          "loss": 239.94329694643153
+        }
+      ],
+      "peers": [
+        {
+          "settings": {
+            "bandwidth": 200,
+            "mix": 0
+          },
+          "loss": 2.0080676650789093
+        },
+        {
+          "settings": {
+            "bandwidth": 200,
+            "mix": 0.25
+          },
+          "loss": 1.869921798248509
+        },
+        {
+          "settings": {
+            "bandwidth": 200,
+            "mix": 1
+          },
+          "loss": 1.7362879704449226
+        },
+        {
+          "settings": {
+            "bandwidth": 400,
+            "mix": 0
+          },
+          "loss": 2.013344998169633
+        },
+        {
+          "settings": {
+            "bandwidth": 400,
+            "mix": 0.25
+          },
+          "loss": 1.8803218298691404
+        },
+        {
+          "settings": {
+            "bandwidth": 400,
+            "mix": 1
+          },
+          "loss": 1.7465280725878682
+        }
+      ],
+      "curves": [
+        {
+          "fraction": 0.25,
+          "movesGames": 712,
+          "contextGames": 712,
+          "mae": 234.89044496255804,
+          "crps": 1.7776649340473123
+        },
+        {
+          "fraction": 0.5,
+          "movesGames": 1425,
+          "contextGames": 1425,
+          "mae": 232.79952031404486,
+          "crps": 1.74907656913891
+        },
+        {
+          "fraction": 1,
+          "movesGames": 2850,
+          "contextGames": 2850,
+          "mae": 230.0244621635095,
+          "crps": 1.7362879704449226
+        }
+      ]
+    },
+    "moves": {
+      "summary": {
+        "candidate": 230.0244621635095,
+        "published": 282.5358156338969,
+        "refitted": 255.51547691758267
+      },
+      "groups": {
+        "rating/1400-1799": {
+          "games": 389,
+          "sides": 726,
+          "candidate": 165.5974793724176,
+          "published": 232.49315358980013,
+          "refitted": 144.88317546203675,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/15-29": {
+          "games": 364,
+          "sides": 693,
+          "candidate": 242.51434296434775,
+          "published": 292.9866885995314,
+          "refitted": 259.31733915979515,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/w": {
+          "games": 900,
+          "sides": 900,
+          "candidate": 227.21516845631254,
+          "published": 274.32914038522193,
+          "refitted": 250.070626932321,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-06": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 236.58527110310777,
+          "published": 281.6715175423523,
+          "refitted": 260.0180073540547,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/0": {
+          "games": 617,
+          "sides": 1234,
+          "candidate": 223.92011545745535,
+          "published": 277.02216709289934,
+          "refitted": 248.487866159835,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/b": {
+          "games": 900,
+          "sides": 900,
+          "candidate": 232.83375587070617,
+          "published": 290.7424908825715,
+          "refitted": 260.9603269028446,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1800-2199": {
+          "games": 267,
+          "sides": 495,
+          "candidate": 229.00315973369712,
+          "published": 260.24914329991896,
+          "refitted": 276.5280277209518,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/10-14": {
+          "games": 51,
+          "sides": 92,
+          "candidate": 253.91154418053895,
+          "published": 333.5861175334771,
+          "refitted": 262.83026740688825,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-08": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 234.55317521399328,
+          "published": 292.5328052022992,
+          "refitted": 260.00014878578884,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/30+": {
+          "games": 520,
+          "sides": 1015,
+          "candidate": 219.33175384769882,
+          "published": 270.7731725403536,
+          "refitted": 252.25670720441119,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/2": {
+          "games": 182,
+          "sides": 364,
+          "candidate": 241.54945873813392,
+          "published": 291.1108974240902,
+          "refitted": 262.4369319557433,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-07": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 218.93494017342766,
+          "published": 273.40312415703886,
+          "refitted": 246.52827461290508,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/2200-2499": {
+          "games": 45,
+          "sides": 70,
+          "candidate": 447.4678949572617,
+          "published": 478.12332656024154,
+          "refitted": 583.860547106223,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/3": {
+          "games": 98,
+          "sides": 196,
+          "candidate": 239.55384899254494,
+          "published": 299.5715784157249,
+          "refitted": 286.83338630436015,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1000-1399": {
+          "games": 226,
+          "sides": 405,
+          "candidate": 256.76169670763454,
+          "published": 318.2956905371852,
+          "refitted": 292.66446209474327,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/below1000": {
+          "games": 59,
+          "sides": 99,
+          "candidate": 430.6178598582296,
+          "published": 463.0149736306843,
+          "refitted": 552.9447653285249,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/10": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 428.2909037738526,
+          "published": 445.1593826767804,
+          "refitted": 350.0980873995502,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2500+": {
+          "games": 4,
+          "sides": 5,
+          "candidate": 504.25797243938786,
+          "published": 546.8485570289204,
+          "refitted": 744.0844262017839,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/4": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 447.15083077309214,
+          "published": 283.02381024304873,
+          "refitted": 230.41446883267497,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/5": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 549.5842837518205,
+          "published": 291.17576534279044,
+          "refitted": 193.2097752017562,
+          "unresolved": true,
+          "violations": []
+        }
+      },
+      "blocked": [],
+      "stats": {
+        "shipped": {
+          "sides": 1800,
+          "mae": 282.5358156338969,
+          "rmse": 356.8559518229826,
+          "bias": 3.050753710222569,
+          "within200": 0.4438888888888889,
+          "p90": 573.1829845847252
+        },
+        "best": {
+          "sides": 1800,
+          "mae": 230.02446216350936,
+          "rmse": 288.97320104770984,
+          "bias": -8.07891567660603,
+          "within200": 0.5022222222222222,
+          "p90": 472.5841628605149
+        },
+        "noClock": {
+          "sides": 1800,
+          "mae": 235.3319995504123,
+          "rmse": 299.9401178955166,
+          "bias": -7.410415817017042,
+          "within200": 0.5072222222222222,
+          "p90": 474.7031005608758
+        },
+        "clock": {
+          "sides": 1800,
+          "mae": 230.02446216350936,
+          "rmse": 288.97320104770984,
+          "bias": -8.07891567660603,
+          "within200": 0.5022222222222222,
+          "p90": 472.5841628605149
+        },
+        "refit": {
+          "sides": 1800,
+          "mae": 255.51547691758262,
+          "rmse": 320.2757469734658,
+          "bias": -13.660613380533382,
+          "within200": 0.4638888888888889,
+          "p90": 521.4863220267214
+        },
+        "median": {
+          "sides": 1800,
+          "mae": 291.06666666666666,
+          "rmse": 359.5887249499226,
+          "bias": 1.28,
+          "within200": 0.4038888888888889,
+          "p90": 595
+        }
+      },
+      "clockCoverage": 0.9647726448355166,
+      "withoutClocks": 0,
+      "clockMasked": {
+        "sides": 1800,
+        "mae": 2106.3066118168576,
+        "rmse": 2127.7237979478414,
+        "bias": -2106.306611816859,
+        "within200": 0,
+        "p90": 2472.906818016899
+      },
+      "bands": {
+        "1400-1799": {
+          "bias": -13.556735470644025,
+          "oldBias": -10.955310501356669,
+          "noClock": 164.7976741804499
+        },
+        "1800-2199": {
+          "bias": -206.2645320418178,
+          "oldBias": -180.65646723115088,
+          "noClock": 236.9450936998893
+        },
+        "2200-2499": {
+          "bias": -446.82923020649247,
+          "oldBias": -472.519562828415,
+          "noClock": 469.0804946830384
+        },
+        "1000-1399": {
+          "bias": 220.07646769021082,
+          "oldBias": 235.95605045193608,
+          "noClock": 262.24178417231604
+        },
+        "below1000": {
+          "bias": 424.94395612739953,
+          "oldBias": 435.5381326455036,
+          "noClock": 453.2978985290442
+        },
+        "2500+": {
+          "bias": -504.25797243938786,
+          "oldBias": -546.8485570289204,
+          "noClock": 549.32343646282
+        }
+      },
+      "minRating": 505,
+      "maxRating": 2583
+    },
+    "context": {
+      "summary": {
+        "candidate": 1.7362879704449226,
+        "published": 2.007716771281805
+      },
+      "groups": {
+        "rating/1400-1799": {
+          "games": 389,
+          "sides": 726,
+          "candidate": 1.7637731001640253,
+          "published": 2.0420125514233667,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/15-29": {
+          "games": 364,
+          "sides": 693,
+          "candidate": 1.9210464370761329,
+          "published": 2.160452791859556,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/w": {
+          "games": 900,
+          "sides": 900,
+          "candidate": 1.7400602440863338,
+          "published": 2.0225466512829566,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-06": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 1.7349598260563561,
+          "published": 2.0060087691847226,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/0": {
+          "games": 617,
+          "sides": 1234,
+          "candidate": 1.8111347143213536,
+          "published": 2.0825047888274475,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/b": {
+          "games": 900,
+          "sides": 900,
+          "candidate": 1.7325156968035103,
+          "published": 1.9928868912806486,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1800-2199": {
+          "games": 267,
+          "sides": 495,
+          "candidate": 1.577606569747047,
+          "published": 1.7996188415264154,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/10-14": {
+          "games": 51,
+          "sides": 92,
+          "candidate": 2.5662451453715867,
+          "published": 2.5640111274019053,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-08": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 1.757441390607107,
+          "published": 2.0287571930235337,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/30+": {
+          "games": 520,
+          "sides": 1015,
+          "candidate": 1.5349148891949882,
+          "published": 1.8530121968744808,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/2": {
+          "games": 182,
+          "sides": 364,
+          "candidate": 1.6671632401852945,
+          "published": 1.8843864382225408,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-07": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 1.7164626946713004,
+          "published": 1.9883843516371549,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/2200-2499": {
+          "games": 45,
+          "sides": 70,
+          "candidate": 1.3378258781058665,
+          "published": 1.391480988403747,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/3": {
+          "games": 98,
+          "sides": 196,
+          "candidate": 1.406506674622668,
+          "published": 1.772662821492991,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1000-1399": {
+          "games": 226,
+          "sides": 405,
+          "candidate": 1.8285920476586317,
+          "published": 2.2303353117630795,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/below1000": {
+          "games": 59,
+          "sides": 99,
+          "candidate": 2.254503693336232,
+          "published": 2.335920046287138,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/10": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 2.0543939030913707,
+          "published": 1.6181587036073037,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2500+": {
+          "games": 4,
+          "sides": 5,
+          "candidate": 1.2960735295091825,
+          "published": 1.7264388767142367,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/4": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 1.035961809753905,
+          "published": 1.9213252240882206,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/5": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 0.8373351245640893,
+          "published": 1.8208672565761512,
+          "unresolved": true,
+          "violations": []
+        }
+      },
+      "blocked": [],
+      "marginal": 2.037929034957213,
+      "unsupported": {
+        "sides": 0,
+        "old": null,
+        "candidate": null
+      },
+      "weakSupport": 27,
+      "shifts": {
+        "oldDelta": {
+          "meanAbsolute": 223.70348939878372,
+          "sameRounded": 0.0011111111111111111,
+          "within10": 0.03
+        },
+        "adjustment": {
+          "meanAbsolute": 21.59015745055747,
+          "sameRounded": 0.01,
+          "within10": 0.2461111111111111
+        }
+      }
+    },
+    "later": {
+      "summary": {
+        "candidate": 0.6895558185582743,
+        "recorded": 0.6893942336273151,
+        "published": 0.9690789980916155
+      },
+      "groups": {
+        "rating/1800-2199": {
+          "games": 40,
+          "sides": 40,
+          "candidate": 0.676897717067497,
+          "recorded": 0.6826200758728878,
+          "published": 0.8965347365580263,
+          "unresolved": true,
+          "violations": []
+        },
+        "decisions/15-29": {
+          "games": 82,
+          "sides": 82,
+          "candidate": 0.679776291884099,
+          "recorded": 0.6813024394788221,
+          "published": 0.9018068398891997,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/w": {
+          "games": 70,
+          "sides": 70,
+          "candidate": 0.7155767552566038,
+          "recorded": 0.7157545418894861,
+          "published": 1.0386610984201061,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-06": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.7296752396908246,
+          "recorded": 0.7130591499303484,
+          "published": 1.1951853396323902,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/0": {
+          "games": 112,
+          "sides": 112,
+          "candidate": 0.6778800019623603,
+          "recorded": 0.6752703023985155,
+          "published": 0.9754958534400148,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1400-1799": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.6673228745689915,
+          "recorded": 0.6613370579228124,
+          "published": 1.0276471041966766,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/10-14": {
+          "games": 8,
+          "sides": 8,
+          "candidate": 0.7259151899177397,
+          "recorded": 0.7113059168965038,
+          "published": 1.5458785520129696,
+          "unresolved": true,
+          "violations": []
+        },
+        "month/2026-08": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.6941137095219032,
+          "recorded": 0.7057552955686206,
+          "published": 0.9327127398584507,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/30+": {
+          "games": 60,
+          "sides": 60,
+          "candidate": 0.6980732554983854,
+          "recorded": 0.6975314611943656,
+          "published": 0.9841110071120696,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-07": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.6448785064620953,
+          "recorded": 0.6493682553829788,
+          "published": 0.7793389147840053,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/b": {
+          "games": 80,
+          "sides": 80,
+          "candidate": 0.6667874989472363,
+          "recorded": 0.6663289638979168,
+          "published": 0.9081946603041862,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/3": {
+          "games": 11,
+          "sides": 11,
+          "candidate": 0.7122185426272449,
+          "recorded": 0.7433085749525786,
+          "published": 0.464748756109077,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/1000-1399": {
+          "games": 42,
+          "sides": 42,
+          "candidate": 0.6854866015650242,
+          "recorded": 0.6783921088971978,
+          "published": 1.0475592527320121,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/2": {
+          "games": 26,
+          "sides": 26,
+          "candidate": 0.7392442374772468,
+          "recorded": 0.7347818783927992,
+          "published": 1.189958183090147,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/below1000": {
+          "games": 8,
+          "sides": 8,
+          "candidate": 0.8276635070935009,
+          "recorded": 0.8505839522577201,
+          "published": 0.836613517190084,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2200-2499": {
+          "games": 8,
+          "sides": 8,
+          "candidate": 0.7419034614914397,
+          "recorded": 0.7494290051310043,
+          "published": 0.8339673389740941,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/4": {
+          "games": 1,
+          "sides": 1,
+          "candidate": 0.45605842064871344,
+          "recorded": 0.49813801277247355,
+          "published": 0.05516505091700453,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2500+": {
+          "games": 2,
+          "sides": 2,
+          "candidate": 0.822173679090588,
+          "recorded": 0.8724534401245807,
+          "published": 0.37798478876474784,
+          "unresolved": true,
+          "violations": []
+        }
+      },
+      "blocked": [],
+      "brier": {
+        "recorded": 0.23641311540033486,
+        "published": 0.3111759985593146,
+        "candidate": 0.2368189811606218
+      }
+    },
+    "stress": {
+      "scenarios": {
+        "10-top": {
+          "shipped": 2562.6908974665325,
+          "candidate": 246.72309514847143,
+          "noClock": 2247.7373071225684
+        },
+        "10-tied": {
+          "shipped": 1597.6501167873328,
+          "candidate": -139.27258705831468,
+          "noClock": 1884.2959556983976
+        },
+        "10-near": {
+          "shipped": 1534.686456047068,
+          "candidate": -533.868103956662,
+          "noClock": 1454.645555924066
+        },
+        "10-saturated": {
+          "shipped": 842.5314397173412,
+          "candidate": -1518.987428959582,
+          "noClock": 338.46290172131216
+        },
+        "10-mistakes": {
+          "shipped": 879.8409172334747,
+          "candidate": -1348.5472491089433,
+          "noClock": 520.705210371096
+        },
+        "11-top": {
+          "shipped": 2731.5199624855145,
+          "candidate": 251.28686635873441,
+          "noClock": 2265.3269529988925
+        },
+        "11-tied": {
+          "shipped": 1641.3259613875757,
+          "candidate": -134.70881584805147,
+          "noClock": 1901.8856015747215
+        },
+        "11-near": {
+          "shipped": 1578.3623006473108,
+          "candidate": -529.304332746399,
+          "noClock": 1472.2352018003896
+        },
+        "11-saturated": {
+          "shipped": 886.2072843175839,
+          "candidate": -1521.114152502005,
+          "noClock": 349.4591210590686
+        },
+        "11-mistakes": {
+          "shipped": 923.5167618337174,
+          "candidate": -1343.98347789868,
+          "noClock": 538.2948562474196
+        },
+        "13-top": {
+          "shipped": 2789.209688618389,
+          "candidate": 270.77907212660216,
+          "noClock": 2302.8786570706893
+        },
+        "13-tied": {
+          "shipped": 1699.01568752045,
+          "candidate": -115.21661008018395,
+          "noClock": 1939.4373056465183
+        },
+        "13-near": {
+          "shipped": 1636.0520267801853,
+          "candidate": -509.8121269785313,
+          "noClock": 1509.7869058721867
+        },
+        "13-saturated": {
+          "shipped": 943.8970104504584,
+          "candidate": -1513.4749290703464,
+          "noClock": 375.3298103202112
+        },
+        "13-mistakes": {
+          "shipped": 981.2064879665919,
+          "candidate": -1324.4912721308121,
+          "noClock": 575.8465603192167
+        },
+        "30-top": {
+          "shipped": 3116.938821448607,
+          "candidate": 510.0010294705578,
+          "noClock": 2605.9538035854525
+        },
+        "30-tied": {
+          "shipped": 2026.7448203506683,
+          "candidate": 124.00534726377214,
+          "noClock": 2242.512452161282
+        },
+        "30-near": {
+          "shipped": 1963.7811596104038,
+          "candidate": -270.59016963457543,
+          "noClock": 1812.8620523869504
+        },
+        "30-saturated": {
+          "shipped": 1271.6261432806768,
+          "candidate": -1335.3768654122043,
+          "noClock": 618.167871587008
+        },
+        "30-mistakes": {
+          "shipped": 1308.9356207968103,
+          "candidate": -1085.269314786857,
+          "noClock": 878.9217068339799
+        },
+        "50-top": {
+          "shipped": 3319.9941645579443,
+          "candidate": 730.3181087113794,
+          "noClock": 2871.1093758931393
+        },
+        "50-tied": {
+          "shipped": 2229.8001634600055,
+          "candidate": 344.3224265045926,
+          "noClock": 2507.6680244689687
+        },
+        "50-near": {
+          "shipped": 2166.8365027197406,
+          "candidate": -50.27309039375473,
+          "noClock": 2078.0176246946367
+        },
+        "50-saturated": {
+          "shipped": 1474.6814863900138,
+          "candidate": -1153.339669872303,
+          "noClock": 845.5989391432948
+        },
+        "50-mistakes": {
+          "shipped": 1511.9909639061473,
+          "candidate": -864.9522355460374,
+          "noClock": 1144.077279141665
+        }
+      },
+      "boundaries": {
+        "400": {
+          "current": 1370.1878211721323,
+          "fallback": false,
+          "effective": 8.196082741037692,
+          "adjustmentFormula": 407.46312261035905
+        },
+        "467": {
+          "current": 1477.7339227938983,
+          "fallback": false,
+          "effective": 10.666935227133253,
+          "adjustmentFormula": 476.1611861582999
+        },
+        "468": {
+          "current": 1479.3126180407517,
+          "fallback": false,
+          "effective": 10.707516481785362,
+          "adjustmentFormula": 477.18687033430047
+        },
+        "1500": {
+          "current": 2724.0412918591855,
+          "fallback": false,
+          "effective": 62.747236388955564,
+          "adjustmentFormula": 1521.501754565804
+        },
+        "2717": {
+          "current": 3691.922962812573,
+          "fallback": false,
+          "effective": 14.156562597044825,
+          "adjustmentFormula": 2728.1516802001793
+        },
+        "2718": {
+          "current": 3691.959042969217,
+          "fallback": false,
+          "effective": 14.120337089646586,
+          "adjustmentFormula": 2729.1330689242627
+        },
+        "3021": {
+          "current": 3666.35903047304,
+          "fallback": false,
+          "effective": 3.0078095216596448,
+          "adjustmentFormula": 3023.826297463164
+        },
+        "3022": {
+          "current": 2562.6908974665325,
+          "fallback": true,
+          "effective": 2.994311481874333,
+          "adjustmentFormula": 3024.812102636335
+        },
+        "3200": {
+          "current": 2562.6908974665325,
+          "fallback": true,
+          "effective": 1.7735466954589283,
+          "adjustmentFormula": 3201.500445242267
+        }
+      }
+    }
+  },
+  "sf18": {
+    "grid": {
+      "moves": [
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 10,
+            "delta": 100
+          },
+          "loss": 236.4477842101967
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 10,
+            "delta": 250
+          },
+          "loss": 235.5752297326339
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 100,
+            "delta": 100
+          },
+          "loss": 237.21531681854623
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": false,
+            "lambda": 100,
+            "delta": 250
+          },
+          "loss": 236.36164831167753
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 2,
+            "rounds": 80
+          },
+          "loss": 254.54863295801104
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 2,
+            "rounds": 160
+          },
+          "loss": 244.50976194466222
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 3,
+            "rounds": 80
+          },
+          "loss": 248.10731039836014
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": false,
+            "depth": 3,
+            "rounds": 160
+          },
+          "loss": 239.66391969868505
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 10,
+            "delta": 100
+          },
+          "loss": 230.40631697559922
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 10,
+            "delta": 250
+          },
+          "loss": 229.57722302572117
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 100,
+            "delta": 100
+          },
+          "loss": 230.96498530374973
+        },
+        {
+          "settings": {
+            "kind": "huber",
+            "clock": true,
+            "lambda": 100,
+            "delta": 250
+          },
+          "loss": 229.90062470219684
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 2,
+            "rounds": 80
+          },
+          "loss": 251.22188605803237
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 2,
+            "rounds": 160
+          },
+          "loss": 242.95323395926627
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 3,
+            "rounds": 80
+          },
+          "loss": 246.39717276439836
+        },
+        {
+          "settings": {
+            "kind": "boost",
+            "clock": true,
+            "depth": 3,
+            "rounds": 160
+          },
+          "loss": 237.8261306975942
+        }
+      ],
+      "peers": [
+        {
+          "settings": {
+            "bandwidth": 200,
+            "mix": 0
+          },
+          "loss": 4.652717059331074
+        },
+        {
+          "settings": {
+            "bandwidth": 200,
+            "mix": 0.25
+          },
+          "loss": 4.337637559586367
+        },
+        {
+          "settings": {
+            "bandwidth": 200,
+            "mix": 1
+          },
+          "loss": 4.089720608760806
+        },
+        {
+          "settings": {
+            "bandwidth": 400,
+            "mix": 0
+          },
+          "loss": 4.7059502257486585
+        },
+        {
+          "settings": {
+            "bandwidth": 400,
+            "mix": 0.25
+          },
+          "loss": 4.394625973516407
+        },
+        {
+          "settings": {
+            "bandwidth": 400,
+            "mix": 1
+          },
+          "loss": 4.121964788982368
+        }
+      ],
+      "curves": [
+        {
+          "fraction": 0.25,
+          "movesGames": 712,
+          "contextGames": 234,
+          "mae": 233.3445778281272,
+          "crps": 4.342051159989776
+        },
+        {
+          "fraction": 0.5,
+          "movesGames": 1425,
+          "contextGames": 469,
+          "mae": 233.235830862083,
+          "crps": 4.161403876436128
+        },
+        {
+          "fraction": 1,
+          "movesGames": 2850,
+          "contextGames": 938,
+          "mae": 229.57722302572117,
+          "crps": 4.089720608760806
+        }
+      ]
+    },
+    "moves": {
+      "summary": {
+        "candidate": 229.57722302572117,
+        "published": 286.7652522920585,
+        "refitted": 256.6897554571053
+      },
+      "groups": {
+        "rating/1400-1799": {
+          "games": 389,
+          "sides": 726,
+          "candidate": 169.0236146773368,
+          "published": 241.33881025640554,
+          "refitted": 150.36308482325475,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/15-29": {
+          "games": 364,
+          "sides": 693,
+          "candidate": 246.6654946941336,
+          "published": 299.0795983994266,
+          "refitted": 263.3335511761119,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/w": {
+          "games": 900,
+          "sides": 900,
+          "candidate": 229.0163964183678,
+          "published": 281.1880241490303,
+          "refitted": 251.9280893016779,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-06": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 233.1914755489641,
+          "published": 279.9176693392893,
+          "refitted": 256.86545254783516,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/0": {
+          "games": 617,
+          "sides": 1234,
+          "candidate": 224.06178121255147,
+          "published": 280.8108561555543,
+          "refitted": 250.98205561477548,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/b": {
+          "games": 900,
+          "sides": 900,
+          "candidate": 230.1380496330743,
+          "published": 292.34248043508654,
+          "refitted": 261.45142161253295,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1800-2199": {
+          "games": 267,
+          "sides": 495,
+          "candidate": 225.20925975234996,
+          "published": 258.320735105219,
+          "refitted": 274.28447385219044,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/10-14": {
+          "games": 51,
+          "sides": 92,
+          "candidate": 258.92094274313774,
+          "published": 344.0903858315522,
+          "refitted": 273.4013078658264,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-08": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 234.61217894854877,
+          "published": 294.35926429230244,
+          "refitted": 259.5266108502336,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/30+": {
+          "games": 520,
+          "sides": 1015,
+          "candidate": 215.25033191221144,
+          "published": 273.1615536338911,
+          "refitted": 250.63890495969278,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/2": {
+          "games": 182,
+          "sides": 364,
+          "candidate": 243.4933071734647,
+          "published": 294.72598339512115,
+          "refitted": 260.81593343343525,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-07": {
+          "games": 300,
+          "sides": 600,
+          "candidate": 220.92801457964998,
+          "published": 286.0188232445837,
+          "refitted": 253.6772029732471,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/2200-2499": {
+          "games": 45,
+          "sides": 70,
+          "candidate": 451.3580206509086,
+          "published": 471.8789805997821,
+          "refitted": 579.0746941279746,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/3": {
+          "games": 98,
+          "sides": 196,
+          "candidate": 232.41954335761855,
+          "published": 306.69681517187377,
+          "refitted": 284.49769298978,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1000-1399": {
+          "games": 226,
+          "sides": 405,
+          "candidate": 253.59216563760427,
+          "published": 321.96620146657546,
+          "refitted": 293.6343734726926,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/below1000": {
+          "games": 59,
+          "sides": 99,
+          "candidate": 426.1117005925755,
+          "published": 475.48946541778696,
+          "refitted": 546.0897348747754,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/10": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 471.6807948603831,
+          "published": 523.8868823307919,
+          "refitted": 403.1168990412298,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2500+": {
+          "games": 4,
+          "sides": 5,
+          "candidate": 512.8653451359437,
+          "published": 519.0833380325561,
+          "refitted": 717.422417254163,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/4": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 411.1815186089399,
+          "published": 282.61926063840576,
+          "refitted": 211.06411007260863,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/5": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 397.6222469183564,
+          "published": 325.50580715070737,
+          "refitted": 201.39679008057396,
+          "unresolved": true,
+          "violations": []
+        }
+      },
+      "blocked": [],
+      "stats": {
+        "shipped": {
+          "sides": 1800,
+          "mae": 286.76525229205834,
+          "rmse": 360.5339706508435,
+          "bias": 0.9395963744266936,
+          "within200": 0.41944444444444445,
+          "p90": 585.6591546903617
+        },
+        "best": {
+          "sides": 1800,
+          "mae": 229.57722302572094,
+          "rmse": 289.4876415777058,
+          "bias": -9.34421573744422,
+          "within200": 0.5177777777777778,
+          "p90": 466.9980780410003
+        },
+        "noClock": {
+          "sides": 1800,
+          "mae": 235.5752297326343,
+          "rmse": 300.91708319862306,
+          "bias": -8.40373783232351,
+          "within200": 0.5033333333333333,
+          "p90": 476.5939486800969
+        },
+        "clock": {
+          "sides": 1800,
+          "mae": 229.57722302572094,
+          "rmse": 289.4876415777058,
+          "bias": -9.34421573744422,
+          "within200": 0.5177777777777778,
+          "p90": 466.9980780410003
+        },
+        "refit": {
+          "sides": 1800,
+          "mae": 256.6897554571055,
+          "rmse": 321.06396647960776,
+          "bias": -14.067419370964284,
+          "within200": 0.4627777777777778,
+          "p90": 531.9731839078449
+        },
+        "median": {
+          "sides": 1800,
+          "mae": 291.06666666666666,
+          "rmse": 359.5887249499226,
+          "bias": 1.28,
+          "within200": 0.4038888888888889,
+          "p90": 595
+        }
+      },
+      "clockCoverage": 0.9647726448355166,
+      "withoutClocks": 0,
+      "clockMasked": {
+        "sides": 1800,
+        "mae": 2625.270424119705,
+        "rmse": 2642.721858416367,
+        "bias": -2625.2704241197066,
+        "within200": 0,
+        "p90": 3004.3286644819173
+      },
+      "bands": {
+        "1400-1799": {
+          "bias": -13.7495401887142,
+          "oldBias": -12.446789518610029,
+          "noClock": 168.2430030537092
+        },
+        "1800-2199": {
+          "bias": -207.13220788476022,
+          "oldBias": -180.35505659547778,
+          "noClock": 234.0964538810088
+        },
+        "2200-2499": {
+          "bias": -450.9704471822962,
+          "oldBias": -467.1645299182893,
+          "noClock": 471.9855319011515
+        },
+        "1000-1399": {
+          "bias": 217.02059913111,
+          "oldBias": 229.1871389942999,
+          "noClock": 259.5944621750916
+        },
+        "below1000": {
+          "bias": 423.5549104333758,
+          "oldBias": 429.0862441514338,
+          "noClock": 454.8502298773393
+        },
+        "2500+": {
+          "bias": -512.8653451359437,
+          "oldBias": -519.0833380325561,
+          "noClock": 561.6662917600095
+        }
+      },
+      "minRating": 505,
+      "maxRating": 2583
+    },
+    "context": {
+      "summary": {
+        "candidate": 4.089720608760806,
+        "published": 4.666182252444418
+      },
+      "groups": {
+        "rating/1400-1799": {
+          "games": 133,
+          "sides": 251,
+          "candidate": 4.024063247822337,
+          "published": 4.552419949165556,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/15-29": {
+          "games": 157,
+          "sides": 300,
+          "candidate": 4.374153411776182,
+          "published": 5.005320778369438,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/w": {
+          "games": 338,
+          "sides": 338,
+          "candidate": 4.188809196618392,
+          "published": 4.776887744088525,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-06": {
+          "games": 114,
+          "sides": 228,
+          "candidate": 3.9335895363291202,
+          "published": 4.450923326080359,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/0": {
+          "games": 244,
+          "sides": 488,
+          "candidate": 4.141925552624689,
+          "published": 4.693086626706155,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/b": {
+          "games": 338,
+          "sides": 338,
+          "candidate": 3.990632020903217,
+          "published": 4.555476760800321,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1800-2199": {
+          "games": 102,
+          "sides": 191,
+          "candidate": 3.6202415284230987,
+          "published": 4.256282359489393,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/10-14": {
+          "games": 16,
+          "sides": 30,
+          "candidate": 5.53121075084917,
+          "published": 6.235366125351945,
+          "unresolved": true,
+          "violations": []
+        },
+        "month/2026-08": {
+          "games": 105,
+          "sides": 210,
+          "candidate": 4.161713290443621,
+          "published": 4.747260772156839,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/30+": {
+          "games": 179,
+          "sides": 346,
+          "candidate": 3.7181178770635084,
+          "published": 4.2360751022573435,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-07": {
+          "games": 119,
+          "sides": 238,
+          "candidate": 4.175768597672708,
+          "published": 4.800856815769627,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/3": {
+          "games": 27,
+          "sides": 54,
+          "candidate": 4.208169319093053,
+          "published": 4.749038217460543,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/1000-1399": {
+          "games": 89,
+          "sides": 165,
+          "candidate": 4.601359601884989,
+          "published": 5.232813363606627,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/2": {
+          "games": 66,
+          "sides": 132,
+          "candidate": 3.871813329942415,
+          "published": 4.514849774927323,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/below1000": {
+          "games": 23,
+          "sides": 41,
+          "candidate": 5.017625727182335,
+          "published": 5.7187578683760805,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2200-2499": {
+          "games": 17,
+          "sides": 25,
+          "candidate": 3.4799660533626184,
+          "published": 3.672832109684436,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/4": {
+          "games": 1,
+          "sides": 2,
+          "candidate": 2.5354795290164747,
+          "published": 5.852347393274989,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2500+": {
+          "games": 2,
+          "sides": 3,
+          "candidate": 3.7329946435074164,
+          "published": 3.0092614695925266,
+          "unresolved": true,
+          "violations": []
+        }
+      },
+      "blocked": [],
+      "marginal": 4.883070612867407,
+      "unsupported": {
+        "sides": 0,
+        "old": null,
+        "candidate": null
+      },
+      "weakSupport": 59,
+      "shifts": {
+        "oldDelta": {
+          "meanAbsolute": 239.78045431728174,
+          "sameRounded": 0,
+          "within10": 0.019230769230769232
+        },
+        "adjustment": {
+          "meanAbsolute": 20.081976834361438,
+          "sameRounded": 0.011834319526627219,
+          "within10": 0.27514792899408286
+        }
+      }
+    },
+    "later": {
+      "summary": {
+        "candidate": 0.6880750839493006,
+        "recorded": 0.6893942336273151,
+        "published": 0.9797019038585878
+      },
+      "groups": {
+        "rating/1800-2199": {
+          "games": 40,
+          "sides": 40,
+          "candidate": 0.678641485693325,
+          "recorded": 0.6826200758728878,
+          "published": 1.1037403684607778,
+          "unresolved": true,
+          "violations": []
+        },
+        "decisions/15-29": {
+          "games": 82,
+          "sides": 82,
+          "candidate": 0.684342438970729,
+          "recorded": 0.6813024394788221,
+          "published": 0.9668653883903265,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/w": {
+          "games": 70,
+          "sides": 70,
+          "candidate": 0.7127718172897495,
+          "recorded": 0.7157545418894861,
+          "published": 0.9521520631600348,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-06": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.7246677261509794,
+          "recorded": 0.7130591499303484,
+          "published": 1.0711468882942612,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/0": {
+          "games": 112,
+          "sides": 112,
+          "candidate": 0.6746264792861586,
+          "recorded": 0.6752703023985155,
+          "published": 0.9838074157528434,
+          "unresolved": false,
+          "violations": []
+        },
+        "rating/1400-1799": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.661159166973911,
+          "recorded": 0.6613370579228124,
+          "published": 0.9653299428710171,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/10-14": {
+          "games": 8,
+          "sides": 8,
+          "candidate": 0.708965864499753,
+          "recorded": 0.7113059168965038,
+          "published": 1.1853170956673504,
+          "unresolved": true,
+          "violations": []
+        },
+        "month/2026-08": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.705388020603241,
+          "recorded": 0.7057552955686206,
+          "published": 1.0871811161105471,
+          "unresolved": false,
+          "violations": []
+        },
+        "decisions/30+": {
+          "games": 60,
+          "sides": 60,
+          "candidate": 0.690390928013288,
+          "recorded": 0.6975314611943656,
+          "published": 0.9698297827573759,
+          "unresolved": false,
+          "violations": []
+        },
+        "month/2026-07": {
+          "games": 50,
+          "sides": 50,
+          "candidate": 0.6341695050936816,
+          "recorded": 0.6493682553829788,
+          "published": 0.7807777071709543,
+          "unresolved": false,
+          "violations": []
+        },
+        "color/b": {
+          "games": 80,
+          "sides": 80,
+          "candidate": 0.6664654422764076,
+          "recorded": 0.6663289638979168,
+          "published": 1.0038080144698218,
+          "unresolved": false,
+          "violations": []
+        },
+        "increment/3": {
+          "games": 11,
+          "sides": 11,
+          "candidate": 0.7370800818120422,
+          "recorded": 0.7433085749525786,
+          "published": 0.6946550155581455,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/1000-1399": {
+          "games": 42,
+          "sides": 42,
+          "candidate": 0.6855012884461787,
+          "recorded": 0.6783921088971978,
+          "published": 0.986375765743608,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/2": {
+          "games": 26,
+          "sides": 26,
+          "candidate": 0.7337526992576641,
+          "recorded": 0.7347818783927992,
+          "published": 1.1168357848730834,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/below1000": {
+          "games": 8,
+          "sides": 8,
+          "candidate": 0.8396898991173294,
+          "recorded": 0.8505839522577201,
+          "published": 0.7237706632369346,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2200-2499": {
+          "games": 8,
+          "sides": 8,
+          "candidate": 0.7212810758553072,
+          "recorded": 0.7494290051310043,
+          "published": 0.6960948978390206,
+          "unresolved": true,
+          "violations": []
+        },
+        "increment/4": {
+          "games": 1,
+          "sides": 1,
+          "candidate": 0.4676458317136021,
+          "recorded": 0.49813801277247355,
+          "published": 0.0899194366299059,
+          "unresolved": true,
+          "violations": []
+        },
+        "rating/2500+": {
+          "games": 2,
+          "sides": 2,
+          "candidate": 0.8644114507229874,
+          "recorded": 0.8724534401245807,
+          "published": 0.8762335234835007,
+          "unresolved": true,
+          "violations": []
+        }
+      },
+      "blocked": [],
+      "brier": {
+        "recorded": 0.23641311540033486,
+        "published": 0.31937966991265854,
+        "candidate": 0.23582792086326043
+      }
+    },
+    "stress": {
+      "scenarios": {
+        "10-top": {
+          "shipped": 2665.4799074833195,
+          "candidate": -302.84892321859934,
+          "noClock": 2171.39886558968
+        },
+        "10-tied": {
+          "shipped": 1652.1376012879805,
+          "candidate": -682.9525957162004,
+          "noClock": 1786.2930170704603
+        },
+        "10-near": {
+          "shipped": 1581.5522466586156,
+          "candidate": -911.5576177867661,
+          "noClock": 1561.728129046626
+        },
+        "10-saturated": {
+          "shipped": 856.2002295063484,
+          "candidate": -2314.3800768570377,
+          "noClock": 33.17646798048804
+        },
+        "10-mistakes": {
+          "shipped": 837.6841440887434,
+          "candidate": -1965.1878190879684,
+          "noClock": 368.2587239293068
+        },
+        "11-top": {
+          "shipped": 2691.3826350298586,
+          "candidate": -303.41863703034915,
+          "noClock": 2190.756607378968
+        },
+        "11-tied": {
+          "shipped": 1696.0568303207351,
+          "candidate": -683.5223095279507,
+          "noClock": 1805.650758859748
+        },
+        "11-near": {
+          "shipped": 1625.4714756913702,
+          "candidate": -912.1273315985159,
+          "noClock": 1581.085870835914
+        },
+        "11-saturated": {
+          "shipped": 900.119458539103,
+          "candidate": -2324.263299506708,
+          "noClock": 43.05495857723895
+        },
+        "11-mistakes": {
+          "shipped": 881.6033731214981,
+          "candidate": -1965.7575328997186,
+          "noClock": 387.61646571859455
+        },
+        "13-top": {
+          "shipped": 2752.359202865735,
+          "candidate": -291.866576361424,
+          "noClock": 2228.5697464625528
+        },
+        "13-tied": {
+          "shipped": 1757.033398156612,
+          "candidate": -671.9702488590251,
+          "noClock": 1843.4638979433328
+        },
+        "13-near": {
+          "shipped": 1686.448043527247,
+          "candidate": -900.5752709295903,
+          "noClock": 1618.8990099194987
+        },
+        "13-saturated": {
+          "shipped": 961.0960263749798,
+          "candidate": -2329.21119285085,
+          "noClock": 64.07451196964371
+        },
+        "13-mistakes": {
+          "shipped": 942.5799409573749,
+          "candidate": -1954.2054722307935,
+          "noClock": 425.42960480217926
+        },
+        "30-top": {
+          "shipped": 3092.652721345044,
+          "candidate": -83.33122435717678,
+          "noClock": 2529.4093635650997
+        },
+        "30-tied": {
+          "shipped": 2097.3269166359214,
+          "candidate": -463.43489685477834,
+          "noClock": 2144.30351504588
+        },
+        "30-near": {
+          "shipped": 2026.7415620065563,
+          "candidate": -692.0399189253435,
+          "noClock": 1919.7386270220456
+        },
+        "30-saturated": {
+          "shipped": 1301.389544854289,
+          "candidate": -2205.763408372513,
+          "noClock": 278.3123509479153
+        },
+        "30-mistakes": {
+          "shipped": 1282.873459436684,
+          "candidate": -1745.6701202265458,
+          "noClock": 726.2692219047257
+        },
+        "50-top": {
+          "shipped": 3303.8944823253623,
+          "candidate": 122.78521732787817,
+          "noClock": 2793.110582533573
+        },
+        "50-tied": {
+          "shipped": 2308.5686776162397,
+          "candidate": -257.31845516972317,
+          "noClock": 2408.0047340143524
+        },
+        "50-near": {
+          "shipped": 2237.9833229868746,
+          "candidate": -485.9234772402883,
+          "noClock": 2183.4398459905183
+        },
+        "50-saturated": {
+          "shipped": 1512.6313058346075,
+          "candidate": -2052.934510933707,
+          "noClock": 487.7777253883851
+        },
+        "50-mistakes": {
+          "shipped": 1494.1152204170025,
+          "candidate": -1539.5536785414915,
+          "noClock": 989.9704408731975
+        }
+      },
+      "boundaries": {
+        "400": {
+          "current": 2665.4799074833195,
+          "fallback": true,
+          "effective": 7.289424535170209,
+          "adjustmentFormula": 407.56437009747094
+        },
+        "467": {
+          "current": 2665.4799074833195,
+          "fallback": true,
+          "effective": 9.39993282681094,
+          "adjustmentFormula": 476.3063132549472
+        },
+        "468": {
+          "current": 1113.3236071737379,
+          "fallback": false,
+          "effective": 9.435825083456532,
+          "adjustmentFormula": 477.33387106707397
+        },
+        "1500": {
+          "current": 2352.213810778285,
+          "fallback": false,
+          "effective": 23.93536246600467,
+          "adjustmentFormula": 1516.8349559129047
+        },
+        "2717": {
+          "current": 3362.4728764532233,
+          "fallback": false,
+          "effective": 3.9535371042063914,
+          "adjustmentFormula": 2721.2422045478747
+        },
+        "2718": {
+          "current": 2665.4799074833195,
+          "fallback": true,
+          "effective": 3.9472410534427396,
+          "adjustmentFormula": 2722.2351986032577
+        },
+        "3021": {
+          "current": 2665.4799074833195,
+          "fallback": true,
+          "effective": 3.3717976562390155,
+          "adjustmentFormula": 3024.583239850725
+        },
+        "3022": {
+          "current": 2665.4799074833195,
+          "fallback": true,
+          "effective": 3.3734831055393966,
+          "adjustmentFormula": 3025.5851821993783
+        },
+        "3200": {
+          "current": 2665.4799074833195,
+          "fallback": true,
+          "effective": 3.950472750159761,
+          "adjustmentFormula": 3204.2387950405773
+        }
+      }
+    }
+  }
+}

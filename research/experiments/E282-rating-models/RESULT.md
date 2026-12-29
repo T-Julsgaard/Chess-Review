@@ -5,7 +5,7 @@ Both methods and engines are research-only. D001+D002 collect preflight
 passed on the pinned E281 snapshot (185 artifacts). Capacity inspection
 covered only metadata for eligibility, clock markers and repeated accounts.
 
-**Collection in progress.** [Windows controls and restart](CONTROLS.md).
+**Collection complete. Development choices frozen.** [Windows controls and restart](CONTROLS.md).
 Plan 5f2717ad, [D004](../../datasets/D004-rating-prefix/README.md) cfe1cf2a,
 collector 8f428b3e. Registered all 5,100 index games and 900 later outcomes
 with 11,100 distinct players. The 1,350 final games have fresh players.
@@ -26,9 +26,14 @@ queue advanced beyond 40 and 12 workers were active. The Windows host
 session must be used for controller liveness. An isolated shell may read
 the same status file without being able to see the host lock.
 
-Synthetic tests cover the absent middle phase, clock transitions,
-training exclusions, model fits, CRPS, rank pooling, later-game loss and
-checkpoint handling. No measured improvement yet. The raw job stops at
-inventory.json. Next verify all file hashes, counts and search bindings,
-register the inventory and receipt, then run guarded training and development.
-Do not open test metrics before freezing the selected models and evaluation.
+The first resume stopped on an engine timeout after 11,021 jobs. A second
+resume finished all 12,151 jobs including the interrupted searches at
+20:53 local time. No budget or scoring changes. Registration 5dd2b953
+verified all archives. Inputs and evaluation code committed as 24dcea85.
+
+Development freeze on 2026-12-29. Both engines choose rich Huber with
+clock annotations, lambda 10, delta 250, and conditional peers with width
+200 and mix 1. See train.json, development.json and models.json.gz.
+No test results opened. The primary models remain as selected despite
+extreme failures when all clocks are masked. Separate no-clock models
+are secondary only. Test once and reproduce from the committed snapshot.
