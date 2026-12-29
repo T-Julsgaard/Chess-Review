@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mean,ratingStats} from '../E282-rating-models/metrics.mjs';
 
-export const methods=['shipped','previous','independent','candidate'];
+export const methods=['median','shipped','previous','independent','candidate'];
 const controls=['shipped','previous'];
 export function paired(rows,baseline,elite=false){
   const groups=new Map();

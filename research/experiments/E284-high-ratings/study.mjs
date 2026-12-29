@@ -31,13 +31,37 @@ assert.deepEqual(scores.binding.protocols,await configs());
 assert.deepEqual(scores.binding.protocols,older.protocols);
 const out='research/runs/E284/'+stage+'-'+start;
 await mkdir(out,{recursive:true});
-const {manifest,data,verifyArtifact,roster}=await openPanel('test',stage==='test'?['test']:['train','validation','test']);
+const {manifest,data,verifyArtifact,roster}=await openPanel('test',['train','validation','test']);
 assert.equal(hash(json(manifest)),freeze.dataset);
 assert.equal(scores.binding.dataset,freeze.dataset);
 assert.equal(scores.binding.receipt,manifest.admission);
 assert.equal(freeze.receipt,hash(json({...data.receipt,purpose:'train'})));
 assert.equal(older.receipt,freeze.receipt);
 const {Chess}=await import(pinned('lib/chess.js'));
+// Verify the exclusion rule independently of the sampler's quota logic.
+const ids=new Set(),people=new Set();
+for(const g of Object.values(roster).flat()){
+  ids.add(g.id);
+  for(const p of g.players)people.add(p.id);
+}
+assert.equal(people.size,manifest.accounts);assert.equal(ids.size,manifest.games);
+function excluded(g){
+  assert(!ids.has(g.id));
+  for(const p of g.players)assert(!people.has(p.id.toLowerCase()));
+}
+for(const g of await data.readJson('tools/calibration/public/dataset.json.gz'))excluded(g);
+const {recordsIn,metadata}=await import(pinned('research/fresh-format.mjs'));
+for(const s of (await data.readJson('research/datasets/D002-fresh-prefix/sources.json')).sources){
+  const frame=await data.readFrame(s.frames[0].artifact);
+  for(const loc of recordsIn(frame)){
+    let g;
+    try{g=metadata(frame.subarray(loc.start,loc.end),s.month)}catch{continue}
+    excluded(g);
+  }
+}
+const labels=roster.train.filter(g=>g.stratum==='ordinary').flatMap(g=>g.players.map(p=>p.rating)).sort((a,b)=>a-b);
+assert.equal(labels.length,20000);
+const median=(labels[9999]+labels[10000])/2;
 const files={};
 async function artifact(file,entry){
   files[file]=entry.sha256;
@@ -66,7 +90,7 @@ for(const [engine,n] of [['sf19','nodes19'],['sf18','nodes18']]){
     for(const {color,rating} of g.players){
       const moves=sides[color],row=inputs(moves,pairs,g.timeControl,g.clock),style=styles[i][color];
       assert.equal(row.n,g.decisionCounts[color]);
-      const shared={rating,id:g.id,stratum:g.stratum,n:row.n,equal:row.equal,
+      const shared={rating,median,id:g.id,stratum:g.stratum,n:row.n,equal:row.equal,
         shipped:movesOnlyRating(moves,calibration.movesOnly[engine].model)};
       const base=predict(old[engine],row);
       const plain=predict(old[engine],{...row,complete:false,clock:null});
@@ -85,7 +109,7 @@ for(const [engine,n] of [['sf19','nodes19'],['sf18','nodes18']]){
 }
 assert.deepEqual(code,await fingerprints(Object.keys(code)));
 const run={stage,revision,code,command:'node '+study+'/study.mjs '+stage,seed:284,files,
-  node:process.version,cpu:os.cpus()[0].model,platform:process.platform,receipt:hash(json(data.receipt)),
+  node:process.version,cpu:os.cpus()[0].model,platform:process.platform,receipt:hash(json(data.receipt)),median,
   freeze:hash(json(freeze)),scores:hash(json(scores)),result:hash(json(results)),durationMs:Date.now()-start,
   peakKiB:process.resourceUsage().maxRSS};
 for(const [name,x] of Object.entries({'results.json':results,'receipt.json':data.receipt,'run.json':run}))

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluate,paired} from './audit.mjs';
 function example(i,rating=2300,stratum='ordinary'){
-  return {id:i,rating,stratum,n:20,equal:8,change:0,candidate:rating,previous:rating-100,
+  return {id:i,rating,stratum,n:20,equal:8,change:0,median:1600,candidate:rating,previous:rating-100,
     independent:rating+200,shipped:rating-50};
 }
 test('clustered paired gains weight sides and keep games intact',()=>{
