@@ -109,3 +109,27 @@ and normalized digest are unchanged. Only eligibility counts, origin checks
 and the aggregate cohort digest were inspected. Update the panel source
 fingerprint for that amendment and reuse the same admitted data handle for
 cache lookup. No change to the original archive or preflight code.
+
+## 2026-12-29 supplementary checks before assessment
+
+The pilot and collection progress are visible. No study predictions, scores,
+choice outcomes or test results have been inspected. Keep every primary
+decision above. Add two descriptive checks to distinguish the sampled-choice
+task from what the extension reports. Neither can rescue a failed gate.
+
+1. Apply the fixed and refitted parameters without further tuning to all
+   legal moves at the 400 D001 SF18 depth positions and 600 D002 E008 SF19
+   positions. Report mean multinomial negative log likelihood per game and
+   separate original validation results. These archives were previously
+   exposed and SF18 training positions favor its published model.
+2. Measure the effect on actual displayed percentages. Use D001's 125
+   full SF18 depth games and mirror them with SF19 at 20,000 nodes, same
+   settings as above. Reuse matching prior keys and verify legal histories.
+   First time a few training games. Expect about 15,000 further searches,
+   under 30 minutes and 30 MiB compressed using up to 12 workers. Report
+   mean scores and shifts, paired cross-engine disagreement, exact top
+   matches, and sensitivity to unchanged alpha versus unchanged beta.
+   Report the share of decisive games where the winner has higher accuracy
+   only as a sanity check. Neither the result nor engine agreement establishes
+   that a particular percentage is correct. Keep draws in all other measures.
+   No choice of new model, threshold or approval based on this evidence.
