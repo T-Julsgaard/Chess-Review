@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="586" viewBox="0 0 1000 586" role="img" aria-labelledby="t desc">
+<title id="t">Predicting recorded strength below 2500</title><desc id="desc">Mean absolute errors in rating points for two engines, comparing four models. Lower is better. See accompanying results for bias, paired intervals and limits.</desc>
+<rect width="100%" height="100%" fill="#f8f6ee"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#163e37">
+<text x="28" y="33" font-size="13" font-weight="700" fill="#163e37">CHESS REVIEW   /   E289    •    MOVES ONLY</text>
+<text x="28" y="73" font-size="30" font-weight="650" fill="#163e37">How close was the estimate to the recorded rating?</text>
+<text x="28" y="104" font-size="18" font-weight="400" fill="#163e37">Mean absolute error in Lichess blitz points. Shorter bars indicate smaller errors.</text>
+<rect x="28" y="129" width="15" height="15" rx="2" fill="#788988"/>
+<text x="51" y="143" font-size="16" font-weight="600" fill="#163e37">Shipped</text>
+<rect x="190" y="129" width="15" height="15" rx="2" fill="#37538b"/>
+<text x="213" y="143" font-size="16" font-weight="600" fill="#163e37">Previous model (E284)</text>
+<rect x="466" y="129" width="15" height="15" rx="2" fill="#ae5218"/>
+<text x="489" y="143" font-size="16" font-weight="600" fill="#163e37">First correction</text>
+<rect x="711" y="129" width="15" height="15" rx="2" fill="#08765a"/>
+<text x="734" y="143" font-size="16" font-weight="600" fill="#163e37">Extra beginner training</text>
+<text x="212" y="181" font-size="18" font-weight="700" fill="#163e37">Stockfish 19</text>
+<text x="28" y="226" font-size="17" font-weight="600" fill="#163e37">Below 800</text>
+<text x="28" y="248" font-size="15" font-weight="400" fill="#163e37">65 players</text>
+<rect x="212" y="198" width="259.35" height="11" rx="2" fill="#788988"/>
+<text x="478.35" y="209" font-size="14" font-weight="650" fill="#163e37">455</text>
+<rect x="212" y="215" width="176.7" height="11" rx="2" fill="#37538b"/>
+<text x="395.7" y="226" font-size="14" font-weight="650" fill="#163e37">310</text>
+<rect x="212" y="232" width="154.47" height="11" rx="2" fill="#ae5218"/>
+<text x="373.47" y="243" font-size="14" font-weight="650" fill="#163e37">271</text>
+<rect x="212" y="249" width="137.94" height="11" rx="2" fill="#08765a"/>
+<text x="356.94" y="260" font-size="14" font-weight="650" fill="#163e37">242</text>
+<text x="28" y="310" font-size="17" font-weight="600" fill="#163e37">800–999</text>
+<text x="28" y="332" font-size="15" font-weight="400" fill="#163e37">35 players</text>
+<rect x="212" y="282" width="266.76" height="11" rx="2" fill="#788988"/>
+<text x="485.76" y="293" font-size="14" font-weight="650" fill="#163e37">468</text>
+<rect x="212" y="299" width="176.7" height="11" rx="2" fill="#37538b"/>
+<text x="395.7" y="310" font-size="14" font-weight="650" fill="#163e37">310</text>
+<rect x="212" y="316" width="163.59" height="11" rx="2" fill="#ae5218"/>
+<text x="382.59000000000003" y="327" font-size="14" font-weight="650" fill="#163e37">287</text>
+<rect x="212" y="333" width="152.19" height="11" rx="2" fill="#08765a"/>
+<text x="371.19" y="344" font-size="14" font-weight="650" fill="#163e37">267</text>
+<text x="28" y="394" font-size="17" font-weight="600" fill="#163e37">1000–1799</text>
+<text x="28" y="416" font-size="15" font-weight="400" fill="#163e37">50 players</text>
+<rect x="212" y="366" width="136.8" height="11" rx="2" fill="#788988"/>
+<text x="355.8" y="377" font-size="14" font-weight="650" fill="#163e37">240</text>
+<rect x="212" y="383" width="116.28" height="11" rx="2" fill="#37538b"/>
+<text x="335.28" y="394" font-size="14" font-weight="650" fill="#163e37">204</text>
+<rect x="212" y="400" width="119.7" height="11" rx="2" fill="#ae5218"/>
+<text x="338.7" y="411" font-size="14" font-weight="650" fill="#163e37">210</text>
+<rect x="212" y="417" width="125.4" height="11" rx="2" fill="#08765a"/>
+<text x="344.4" y="428" font-size="14" font-weight="650" fill="#163e37">220</text>
+<text x="28" y="478" font-size="17" font-weight="600" fill="#163e37">Ordinary sample</text>
+<text x="28" y="500" font-size="15" font-weight="400" fill="#163e37">150 games</text>
+<rect x="212" y="450" width="164.73" height="11" rx="2" fill="#788988"/>
+<text x="383.73" y="461" font-size="14" font-weight="650" fill="#163e37">289</text>
+<rect x="212" y="467" width="129.39" height="11" rx="2" fill="#37538b"/>
+<text x="348.39" y="478" font-size="14" font-weight="650" fill="#163e37">227</text>
+<rect x="212" y="484" width="132.24" height="11" rx="2" fill="#ae5218"/>
+<text x="351.24" y="495" font-size="14" font-weight="650" fill="#163e37">232</text>
+<rect x="212" y="501" width="136.8" height="11" rx="2" fill="#08765a"/>
+<text x="355.8" y="512" font-size="14" font-weight="650" fill="#163e37">240</text>
+<text x="602" y="181" font-size="18" font-weight="700" fill="#163e37">Stockfish 18</text>
+<rect x="602" y="198" width="244.53" height="11" rx="2" fill="#788988"/>
+<text x="853.53" y="209" font-size="14" font-weight="650" fill="#163e37">429</text>
+<rect x="602" y="215" width="172.71" height="11" rx="2" fill="#37538b"/>
+<text x="781.71" y="226" font-size="14" font-weight="650" fill="#163e37">303</text>
+<rect x="602" y="232" width="152.76" height="11" rx="2" fill="#ae5218"/>
+<text x="761.76" y="243" font-size="14" font-weight="650" fill="#163e37">268</text>
+<rect x="602" y="249" width="139.08" height="11" rx="2" fill="#08765a"/>
+<text x="748.08" y="260" font-size="14" font-weight="650" fill="#163e37">244</text>
+<rect x="602" y="282" width="259.92" height="11" rx="2" fill="#788988"/>
+<text x="868.9200000000001" y="293" font-size="14" font-weight="650" fill="#163e37">456</text>
+<rect x="602" y="299" width="173.85" height="11" rx="2" fill="#37538b"/>
+<text x="782.85" y="310" font-size="14" font-weight="650" fill="#163e37">305</text>
+<rect x="602" y="316" width="161.88" height="11" rx="2" fill="#ae5218"/>
+<text x="770.88" y="327" font-size="14" font-weight="650" fill="#163e37">284</text>
+<rect x="602" y="333" width="149.34" height="11" rx="2" fill="#08765a"/>
+<text x="758.34" y="344" font-size="14" font-weight="650" fill="#163e37">262</text>
+<rect x="602" y="366" width="149.34" height="11" rx="2" fill="#788988"/>
+<text x="758.34" y="377" font-size="14" font-weight="650" fill="#163e37">262</text>
+<rect x="602" y="383" width="116.28" height="11" rx="2" fill="#37538b"/>
+<text x="725.28" y="394" font-size="14" font-weight="650" fill="#163e37">204</text>
+<rect x="602" y="400" width="119.7" height="11" rx="2" fill="#ae5218"/>
+<text x="728.7" y="411" font-size="14" font-weight="650" fill="#163e37">210</text>
+<rect x="602" y="417" width="125.4" height="11" rx="2" fill="#08765a"/>
+<text x="734.4" y="428" font-size="14" font-weight="650" fill="#163e37">220</text>
+<rect x="602" y="450" width="164.73" height="11" rx="2" fill="#788988"/>
+<text x="773.73" y="461" font-size="14" font-weight="650" fill="#163e37">289</text>
+<rect x="602" y="467" width="127.11" height="11" rx="2" fill="#37538b"/>
+<text x="736.11" y="478" font-size="14" font-weight="650" fill="#163e37">223</text>
+<rect x="602" y="484" width="129.96" height="11" rx="2" fill="#ae5218"/>
+<text x="738.96" y="495" font-size="14" font-weight="650" fill="#163e37">228</text>
+<rect x="602" y="501" width="133.95" height="11" rx="2" fill="#08765a"/>
+<text x="742.95" y="512" font-size="14" font-weight="650" fill="#163e37">235</text>
+<text x="28" y="558" font-size="15" font-weight="400" fill="#163e37">Each matched player contributed two games. The ordinary sample uses both players in each game.</text>
+</g></svg>

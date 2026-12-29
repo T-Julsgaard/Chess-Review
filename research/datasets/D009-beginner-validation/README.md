@@ -1,5 +1,11 @@
 # D009 · Beginner and same-result games
 
+**Consumed 2026-12-30.** All 980 reviews finished. See the [score
+inventory](scores.json) and [reproduced comparison](../../experiments/E289-beginner-validation/RESULT.md).
+No collection needs resuming. No tuning or second claim of fresh
+model confirmation. Preserve the blinded blocks separately from
+coordinator keys. No participant responses have been collected.
+
 2026-12-30. [Study](../../experiments/E289-beginner-validation/plan.md)
 and [manifest](manifest.json). Derived from 60 guarded CC0 Lichess
 blitz fragments (June–August 2026) in the D006 cache. [Admission](admission.json)

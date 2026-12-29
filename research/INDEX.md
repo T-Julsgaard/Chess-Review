@@ -1,7 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [E289](experiments/E289-beginner-validation/RESULT.md)
-is testing beginner bias and independent tactical evidence.
+reproduced. Extra beginner examples reduced error below 800 but
+exceeded harm limits on ordinary games and at 1000–1799.
+No independent tactical comparison cleared the planned test.
 [E288](experiments/E288-performance-tails/RESULT.md)
 reproduced. Moves only separated contrasting performances more often
 below 2500. The peer comparison missed its improvement target.
@@ -69,8 +71,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | D008 | [Paired wins and losses](datasets/D008-performance-tails/README.md) | consumed by E288 | 200 disjoint pairs, 800 engine reviews | Replay and diagnostics only |
 | E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | reproduced | Moves only passed both primary contrasts. SF19 peers gained 1 of 85. [Breakdown](experiments/E288-performance-tails/report.html) | Hold production, test independent judgments below 1800 |
 | F032 | [Separating performance from strength](findings/F032-performance-tails.md) | recorded | Better prediction of account ratings can reduce sensitivity to exceptional games | Address novice bias separately |
-| E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | running | [Plan](experiments/E289-beginner-validation/plan.md) | Freeze, compare and replay |
-| D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | registered | 150 ordinary games, 170 same-result pairs | Reserved for E289 |
+| E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | reproduced | Below-800 MAE fell 68 and 59 versus E284. Ordinary and middle groups harmed. Closer peers inconclusive. | Hold both changes and review [human validation](experiments/E289-beginner-validation/human.md) |
+| F033 | [Beginner coverage](findings/F033-beginner-validation.md) | recorded | No tactical comparison passed in 67 same-result pairs | [Practice blind review](experiments/E289-beginner-validation/demo.html) |
+| D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | consumed by E289 | 150 ordinary games, 170 same-result pairs | No fitting or tuning |
 | D010 | [Additional beginner training](datasets/D010-beginner-training/README.md) | registered | 1,700 extra games, 3,400 disjoint accounts | E289 training only |
 
 ## Registers (continued)
@@ -201,7 +204,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E290`, `D011`,
-`F033`, `P013`. Tablebase datasets use their separate `T###` series.
+`F034`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

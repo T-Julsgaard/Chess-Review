@@ -11,6 +11,10 @@ reduced average error but still underestimated 2200–2499 players.
 to players below 2500. Both Moves only performance ranks passed the
 paired separation check. SF19 peers missed the required gain. Validate
 against independent judgments and address novice bias separately.
+[E289](experiments/E289-beginner-validation/RESULT.md) found significant
+remaining tradeoffs for both methods. No performance gain cleared a
+same-result tactical test. The [review pilot](experiments/E289-beginner-validation/human.md)
+is prepared, with recruitment and independent ratings pending.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 

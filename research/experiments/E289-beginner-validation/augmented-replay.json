@@ -1,0 +1,43 @@
+{
+  "stage": "replay",
+  "revision": "ead85fab8b936065c8dc9d0419cb7e5bf2331888",
+  "code": {
+    "research/experiments/E284-high-ratings/plan.md": "c839a2213150b275906a317830ccdcec27f83a5b1b8d08a5af73d322ea7edc16",
+    "research/experiments/E284-high-ratings/supplement.md": "ca93d40e61b01bcabaf4005cfa4a544f88bb3838beeaddd303a1717f11485c87",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+    "research/experiments/E284-high-ratings/panel.mjs": "9e75c5dd80c49341f1acadb87227115bc05ade2d809718e3a60d8a43844eb764",
+    "research/experiments/E284-high-ratings/style.mjs": "48ed079018b34e53302c8dee1c5a4fb56ab17e5633fbf9c90b7d25506f56b347",
+    "research/experiments/E284-high-ratings/candidate.mjs": "8181bbfa00e9e04268272a027076ca249518bc933f5dcc1e65d7f547eda10950",
+    "research/experiments/E284-high-ratings/train.mjs": "2ad82e32e9a1ed70278da7b4fa8ebb24f4d50c67a6ea40e3db8e51bf8862ad60",
+    "research/experiments/E282-rating-models/moves.mjs": "93c564f17a33d35c2104fe324842407a306d59fbeea9139e88faa6f65be10920",
+    "research/experiments/E282-rating-models/metrics.mjs": "85b21fdfa906de3480c054ff04b5be1378c93cbb9cbba3aed1a77f55fed11e2b",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+    "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+    "research/datasets/D006-high-ratings/manifest.json": "0973ffa90cfb90a3268ae7f7ebba57590dd870857497ddaf97e7e4d01b450938",
+    "tools/calibration/fit-rating.mjs": "72ab8db3406184cbba121fda7a0e807029464d7228001db7c21fdc055cc5abc0",
+    "tools/calibration/fit-huber.mjs": "36ac87ced1ff71095ef9a5a1b1fad1184bf9af99ccad4c430525162bd570e346",
+    "research/datasets/D010-beginner-training/manifest.json": "924ce0d6a96a428f4686d2316c6d0336d0389249dd2c196fddb38368f46dc120",
+    "research/experiments/E289-beginner-validation/plan.md": "e61bff3bb6256a1bb945492c992169b8adec39a6c1cce53400a0d1b5b403b685",
+    "research/experiments/E289-beginner-validation/supplement.md": "8ef148c80db0cd2e89ec3d212c052969a4a48d2b2c408f0d1b726f2247df6e78",
+    "research/experiments/E289-beginner-validation/candidate.mjs": "a30ab0853e41243d1e1170ca46dea9c9a9b06caccd6baf297a9a040015c6e143",
+    "research/experiments/E289-beginner-validation/extra.mjs": "69112baa567c57e83bdc4dc36d776f5bbe7237665b049c5dd4ccd533928c339a",
+    "research/experiments/E289-beginner-validation/augmented.mjs": "1d94e0435a9c4b276d3d459995b1d997b6ba12cadc58ac30bb6b52a11455e6e3",
+    "research/experiments/E289-beginner-validation/panel.mjs": "cd28450ef9e60775327eb1cc59dad510b32525de5ef15bcee5fb2b5b6180a3d9"
+  },
+  "command": "node research/experiments/E289-beginner-validation/augmented.mjs replay",
+  "seed": 289,
+  "dataset": "924ce0d6a96a428f4686d2316c6d0336d0389249dd2c196fddb38368f46dc120",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "node": "v26.13.0",
+  "result": "34b49b71d901c076b3642358f1f11fd25d2bb18461251791318d2c3c876b0548",
+  "model": {
+    "bytes": 405539,
+    "sha256": "55ac0607d5d8fd65fa8bcfab049740ac9a775ae77f884b9c2d5664922d23e661",
+    "uncompressedSha256": "c79edea1b31e06acc051fef369ac5c10d84d99b38deb0353d793f7100e54472c"
+  },
+  "durationMs": 187359,
+  "peakKiB": 662940
+}
