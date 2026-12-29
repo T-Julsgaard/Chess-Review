@@ -1,7 +1,7 @@
 # Research index
 
-Updated: 2026-12-29. E281 is complete. Both accuracy refits failed.
-Numerical work is paused. P012 records the separately
+Updated: 2026-12-29. E282 is a user-authorized rating study.
+Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
 reflection decisions. Coach expansion retains its separate approved queue.
@@ -14,6 +14,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| E282 | [Both rating models](experiments/E282-rating-models/RESULT.md) | registered | Both engines, disjoint blitz games and later outcomes, 12 workers | Verify selection and resumable pilot |
 | P012 | [Unsupported rating comparisons](promotions/P012-rating-fallback.md) | implemented locally | Per-player Moves only fallback and method disclosure. Preserves supported comparisons and both fitted models | Validate single-game estimates separately by player pool, rating band and game length before making stronger claims |
 | P011 | [Decisive Brilliant verification](promotions/P011-brilliant-verification.md) | implemented locally | Targeted second lines, forced mate exception and two-line Insights. Both engines and four composed Chrome examples checked | Keep forcing checks out of material grading. Real-world precision remains unmeasured |
 | P010 | [Lightweight engine explanations](promotions/P010-lightweight-engine-explanations.md) | implemented locally | 2,024 production tests, source verification and three Chrome layouts pass; saved-PV threats and selected static board facts; research acceptance unchanged | Gather feedback on concise Insights explanations; no extra explanation searches |
