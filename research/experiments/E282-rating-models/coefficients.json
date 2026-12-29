@@ -1,0 +1,57 @@
+{
+  "revision": "9b7c1813866871e9b2cf19fb239b7166c7522bac",
+  "command": "node research/experiments/E282-rating-models/explain.mjs",
+  "code": {
+    "research/experiments/E282-rating-models/train.json": "64425572dc1463fe7847deac146b668337e2240cce3d02c88b097d0e0aead084",
+    "research/experiments/E282-rating-models/development.json": "fc4b6a76ba0056272c8cc3da121a12b831c482633d079f05bdb47897a0948703",
+    "research/experiments/E282-rating-models/explain.mjs": "92a8154b237849373ca79825cc56652c77840f84202dd5179ccf365dbc37e138",
+    "research/datasets/D004-rating-prefix/observations.json": "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+    "research/datasets/D004-rating-prefix/manifest.json": "849d48c88c4ccd4402b420f6d95359d03a8935cad7f120f4d5942b548d7ee7c4"
+  },
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "model": "94838d25bd8f46915a6bcd4acf8c37602dfcf57cff2dda88e5c1d6ffd97cef04",
+  "role": "development explanation only",
+  "node": "v26.13.0",
+  "audit": {
+    "sf19": {
+      "scale": 86.42130294899653,
+      "noClock": {
+        "kind": "huber",
+        "clock": false,
+        "lambda": 10,
+        "delta": 250
+      },
+      "settings": {
+        "kind": "huber",
+        "clock": true,
+        "lambda": 10,
+        "delta": 250
+      },
+      "mean": 0.9651945290331264,
+      "sd": 0.01714683977079325,
+      "slope": 2168.3149364441642,
+      "zeroVsMean": -2092.8457138767185,
+      "oneMissingOfTenVsMean": -141.36227107697067
+    },
+    "sf18": {
+      "scale": 96.61093737172428,
+      "noClock": {
+        "kind": "huber",
+        "clock": false,
+        "lambda": 10,
+        "delta": 250
+      },
+      "settings": {
+        "kind": "huber",
+        "clock": true,
+        "lambda": 10,
+        "delta": 250
+      },
+      "mean": 0.9651945290331264,
+      "sd": 0.01714683977079325,
+      "slope": 2704.8527949940412,
+      "zeroVsMean": -2610.709119568209,
+      "oneMissingOfTenVsMean": -176.34160407357209
+    }
+  }
+}
