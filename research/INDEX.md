@@ -69,7 +69,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | D008 | [Paired wins and losses](datasets/D008-performance-tails/README.md) | consumed by E288 | 200 disjoint pairs, 800 engine reviews | Replay and diagnostics only |
 | E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | reproduced | Moves only passed both primary contrasts. SF19 peers gained 1 of 85. [Breakdown](experiments/E288-performance-tails/report.html) | Hold production, test independent judgments below 1800 |
 | F032 | [Separating performance from strength](findings/F032-performance-tails.md) | recorded | Better prediction of account ratings can reduce sensitivity to exceptional games | Address novice bias separately |
-| E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | registered | [Plan](experiments/E289-beginner-validation/plan.md) | Register D009 and compare |
+| E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | running | [Plan](experiments/E289-beginner-validation/plan.md) | Freeze, compare and replay |
+| D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | registered | 150 ordinary games, 170 same-result pairs | Reserved for E289 |
 
 ## Registers (continued)
 
