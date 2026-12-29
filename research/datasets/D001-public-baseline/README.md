@@ -118,6 +118,7 @@ calibrated statistic. No new engine searches were performed for E001.
 | 2026-10-05 E014 first assessment | Same 40 fixed SF18 training cases, both cached budgets | Code/freeze 4a89e30 precedes one assessment. Mean candidate error increases at both budgets; 35/40 stable and mean-drift guard fails. Full coverage and near-best guards pass; verification pending. No new searches/fits/human labels or confirmation role. |
 | 2026-10-05 E014 verification | Exact/independent equations and external clean replay, dataset-local retained reports | All 85 games / 170 budget comparisons verify jointly. First archive source-byte mismatch retained; exact mixed-EOL checkout reconstruction proves representation-only changes. Fresh clean archive passes; no new searches/fits/human labels or reserved target use. Joint operational gates remain failed. |
 | 2026-10-05 D001 reconstruction | All original archive fragments; structural normalization, selection/split and raw-membership verification | Exact 2,000-game rebuild; no new fitting, engine searches or performance assessment. Earlier exposures and test consumption remain in force. |
+| 2026-12-29 E281 | Exclusion IDs, exact search reuse, full-game comparison on 125 depth games including 250 public scores, and 400 archived legal choices | Additional SF19 searches and descriptive winner/choice checks on development games only. No D001 test outcome assessment. |
 
 Original source metadata saying `finalTestEvaluated: false` predates these later
 local studies; it does not override observed exposure. Keep those public files

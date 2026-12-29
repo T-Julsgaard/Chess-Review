@@ -1,0 +1,786 @@
+{
+  "selection": "d8da238abfbb3a9ffe63fa06224ffba19a0d3b98662a9ebe1250e18b6a093226",
+  "baseline": {
+    "alpha": 0.21367705872097242,
+    "beta": 21.42704255760559
+  },
+  "protocols": {
+    "depth18": {
+      "params": {
+        "alpha": 0.26171713262716556,
+        "beta": 28.386126592254506,
+        "boundary": false,
+        "constant": 0.5113122171945701,
+        "games": 900,
+        "roots": 884
+      },
+      "outcome": {
+        "validation": {
+          "n": 292,
+          "base": 0.6271256889643203,
+          "candidate": 0.6227597405345605,
+          "gain": 0.004365948429759369,
+          "ablation": 0.6227597405345605,
+          "simple": 0.6929382136174015,
+          "baseBrier": 0.2080038359941121,
+          "candidateBrier": 0.2067595312100024
+        },
+        "test": {
+          "n": 585,
+          "base": 0.6572780827524451,
+          "candidate": 0.6587702595541308,
+          "gain": -0.001492176801685988,
+          "ablation": 0.6587702595541308,
+          "simple": 0.6935579019895193,
+          "baseBrier": 0.22496556562936704,
+          "candidateBrier": 0.22552661424034384,
+          "groups": {
+            "2026-06": {
+              "n": 195,
+              "gain": -0.005034695568279069,
+              "status": "pass"
+            },
+            "2026-07": {
+              "n": 195,
+              "gain": 0.0023681298159906,
+              "status": "pass"
+            },
+            "2026-08": {
+              "n": 195,
+              "gain": -0.0018099646527694933,
+              "status": "pass"
+            },
+            "b": {
+              "n": 308,
+              "gain": -0.0022883877074721675,
+              "status": "pass"
+            },
+            "early": {
+              "n": 389,
+              "gain": -0.0015999129620618575,
+              "status": "pass"
+            },
+            "high": {
+              "n": 200,
+              "gain": 0.0032778415579500465,
+              "status": "pass"
+            },
+            "increment": {
+              "n": 184,
+              "gain": 0.0003876373370799339,
+              "status": "pass"
+            },
+            "late": {
+              "n": 196,
+              "gain": -0.001278353503797142,
+              "status": "pass"
+            },
+            "low": {
+              "n": 168,
+              "gain": -0.009662908735191985,
+              "status": "pass"
+            },
+            "mid": {
+              "n": 217,
+              "gain": 0.00043722086145595143,
+              "status": "pass"
+            },
+            "noIncrement": {
+              "n": 401,
+              "gain": -0.0023547349102469094,
+              "status": "pass"
+            },
+            "w": {
+              "n": 277,
+              "gain": -0.0006068592602342057,
+              "status": "pass"
+            }
+          },
+          "ci": [
+            -0.007132321784980108,
+            0.003823601822400958
+          ]
+        },
+        "gates": {
+          "interior": true,
+          "development": true,
+          "practical": false,
+          "interval": false,
+          "brier": false,
+          "control": true,
+          "groups": true
+        },
+        "passed": false
+      },
+      "choice": {
+        "validation": {
+          "n": 300,
+          "base": 0.3433822971764247,
+          "candidate": 0.3333275063102792,
+          "gain": 0.01005479086614537,
+          "ablation": 0.3372570548147534,
+          "simple": 0.6931471805599467,
+          "baseBrier": 0.10905140487111166,
+          "candidateBrier": 0.10183255204746139
+        },
+        "test": {
+          "n": 600,
+          "base": 0.35789970099081103,
+          "candidate": 0.3587282120840468,
+          "gain": -0.0008285110932357451,
+          "ablation": 0.3561210300841807,
+          "simple": 0.6931471805599468,
+          "baseBrier": 0.11210770840120453,
+          "candidateBrier": 0.10576813588674708,
+          "groups": {
+            "2026-06": {
+              "n": 200,
+              "gain": 0.0021188889803925833,
+              "status": "pass"
+            },
+            "2026-07": {
+              "n": 200,
+              "gain": 0.026183891834878344,
+              "status": "pass"
+            },
+            "2026-08": {
+              "n": 200,
+              "gain": -0.030788314094978134,
+              "status": "fail"
+            },
+            "b": {
+              "n": 318,
+              "gain": -0.013963958798852193,
+              "status": "pass"
+            },
+            "early": {
+              "n": 390,
+              "gain": 0.015195127646978916,
+              "status": "pass"
+            },
+            "high": {
+              "n": 203,
+              "gain": 0.022486045011206643,
+              "status": "pass"
+            },
+            "increment": {
+              "n": 189,
+              "gain": -0.012538585980488405,
+              "status": "pass"
+            },
+            "late": {
+              "n": 210,
+              "gain": -0.030586697325062976,
+              "status": "fail"
+            },
+            "low": {
+              "n": 174,
+              "gain": -0.004916109189009077,
+              "status": "pass"
+            },
+            "mid": {
+              "n": 223,
+              "gain": -0.01886264930192294,
+              "status": "pass"
+            },
+            "noIncrement": {
+              "n": 411,
+              "gain": 0.004556413854916947,
+              "status": "pass"
+            },
+            "w": {
+              "n": 282,
+              "gain": 0.01398380227692747,
+              "status": "pass"
+            }
+          },
+          "ci": [
+            -0.03026714523644232,
+            0.022759236943661283
+          ]
+        },
+        "gates": {
+          "interior": true,
+          "development": true,
+          "practical": false,
+          "interval": false,
+          "brier": true,
+          "control": true,
+          "groups": false
+        },
+        "passed": false
+      },
+      "passed": false,
+      "diagnostic": {
+        "allRootBrier": [
+          0.2226747598219662,
+          0.2232217822176686
+        ],
+        "meanMoveQuality": [
+          75.00781931533885,
+          69.32724049683993
+        ],
+        "averageAbsoluteShift": 5.741061501117459,
+        "mates": 15,
+        "top": 233
+      }
+    },
+    "nodes18": {
+      "params": {
+        "alpha": 0.2866909830561194,
+        "beta": 29.253448031044663,
+        "boundary": false,
+        "constant": 0.5113122171945701,
+        "games": 900,
+        "roots": 884
+      },
+      "outcome": {
+        "validation": {
+          "n": 292,
+          "base": 0.6297965191803397,
+          "candidate": 0.622824187481734,
+          "gain": 0.006972331698605304,
+          "ablation": 0.622824187481734,
+          "simple": 0.6929382136174015,
+          "baseBrier": 0.20863293895358587,
+          "candidateBrier": 0.20643106788582152
+        },
+        "test": {
+          "n": 585,
+          "base": 0.6577694363061368,
+          "candidate": 0.659924966765015,
+          "gain": -0.0021555304588781517,
+          "ablation": 0.659924966765015,
+          "simple": 0.6935579019895193,
+          "baseBrier": 0.2251671307449761,
+          "candidateBrier": 0.22605328515317158,
+          "groups": {
+            "2026-06": {
+              "n": 195,
+              "gain": -0.007579939177626277,
+              "status": "pass"
+            },
+            "2026-07": {
+              "n": 195,
+              "gain": 0.003002464318753309,
+              "status": "pass"
+            },
+            "2026-08": {
+              "n": 195,
+              "gain": -0.0018891165177614922,
+              "status": "pass"
+            },
+            "b": {
+              "n": 308,
+              "gain": -0.004119476983363865,
+              "status": "pass"
+            },
+            "early": {
+              "n": 389,
+              "gain": -0.002863392664093216,
+              "status": "pass"
+            },
+            "high": {
+              "n": 200,
+              "gain": 0.005098005596351734,
+              "status": "pass"
+            },
+            "increment": {
+              "n": 184,
+              "gain": 0.0010350827059129187,
+              "status": "pass"
+            },
+            "late": {
+              "n": 196,
+              "gain": -0.0007506406740380562,
+              "status": "pass"
+            },
+            "low": {
+              "n": 168,
+              "gain": -0.013516695844104885,
+              "status": "pass"
+            },
+            "mid": {
+              "n": 217,
+              "gain": -0.00004507620232463453,
+              "status": "pass"
+            },
+            "noIncrement": {
+              "n": 401,
+              "gain": -0.0036195524596800426,
+              "status": "pass"
+            },
+            "w": {
+              "n": 277,
+              "gain": 0.00002820791491823354,
+              "status": "pass"
+            }
+          },
+          "ci": [
+            -0.01015617714729242,
+            0.00555226765564782
+          ]
+        },
+        "gates": {
+          "interior": true,
+          "development": true,
+          "practical": false,
+          "interval": false,
+          "brier": false,
+          "control": true,
+          "groups": true
+        },
+        "passed": false
+      },
+      "choice": {
+        "validation": {
+          "n": 300,
+          "base": 0.3359127152491108,
+          "candidate": 0.3156168432651347,
+          "gain": 0.020295871983976158,
+          "ablation": 0.3222907684751173,
+          "simple": 0.6931471805599467,
+          "baseBrier": 0.10509783263621386,
+          "candidateBrier": 0.09253688573891196
+        },
+        "test": {
+          "n": 600,
+          "base": 0.3461111318881505,
+          "candidate": 0.3381595529344854,
+          "gain": 0.007951578953664938,
+          "ablation": 0.33984299528713585,
+          "simple": 0.6931471805599468,
+          "baseBrier": 0.10772431664533151,
+          "candidateBrier": 0.0984863838631407,
+          "groups": {
+            "2026-06": {
+              "n": 200,
+              "gain": 0.01487297141620279,
+              "status": "pass"
+            },
+            "2026-07": {
+              "n": 200,
+              "gain": 0.03828694311823224,
+              "status": "pass"
+            },
+            "2026-08": {
+              "n": 200,
+              "gain": -0.02930517767344022,
+              "status": "fail"
+            },
+            "b": {
+              "n": 318,
+              "gain": -0.01021200132159073,
+              "status": "pass"
+            },
+            "early": {
+              "n": 390,
+              "gain": 0.0257918215091982,
+              "status": "pass"
+            },
+            "high": {
+              "n": 203,
+              "gain": 0.03388930056168751,
+              "status": "pass"
+            },
+            "increment": {
+              "n": 189,
+              "gain": -0.002081196429960065,
+              "status": "pass"
+            },
+            "late": {
+              "n": 210,
+              "gain": -0.025180300078039685,
+              "status": "fail"
+            },
+            "low": {
+              "n": 174,
+              "gain": -0.0035385007247398896,
+              "status": "pass"
+            },
+            "mid": {
+              "n": 223,
+              "gain": -0.006694535944927637,
+              "status": "pass"
+            },
+            "noIncrement": {
+              "n": 411,
+              "gain": 0.012565190991390304,
+              "status": "pass"
+            },
+            "w": {
+              "n": 282,
+              "gain": 0.02843391415767666,
+              "status": "pass"
+            }
+          },
+          "ci": [
+            -0.028075722631466665,
+            0.03500235499461809
+          ]
+        },
+        "gates": {
+          "interior": true,
+          "development": true,
+          "practical": false,
+          "interval": false,
+          "brier": true,
+          "control": true,
+          "groups": false
+        },
+        "passed": false
+      },
+      "passed": false,
+      "diagnostic": {
+        "allRootBrier": [
+          0.2228124951842043,
+          0.22371352830476154
+        ],
+        "meanMoveQuality": [
+          76.91121772517207,
+          69.96954635384343
+        ],
+        "averageAbsoluteShift": 7.024286009434965,
+        "mates": 11,
+        "top": 235
+      }
+    },
+    "nodes19": {
+      "params": {
+        "alpha": 0.21109934641850803,
+        "beta": 28.236789246942465,
+        "boundary": false,
+        "constant": 0.5113122171945701,
+        "games": 900,
+        "roots": 884
+      },
+      "outcome": {
+        "validation": {
+          "n": 292,
+          "base": 0.6208210258183421,
+          "candidate": 0.6210246282940959,
+          "gain": -0.00020360247575342965,
+          "ablation": 0.6210246282940959,
+          "simple": 0.6929382136174015,
+          "baseBrier": 0.20558201869574205,
+          "candidateBrier": 0.20563480812369409
+        },
+        "test": {
+          "n": 585,
+          "base": 0.6617391205011046,
+          "candidate": 0.6614905573221102,
+          "gain": 0.00024856317899444496,
+          "ablation": 0.6614905573221102,
+          "simple": 0.6935579019895193,
+          "baseBrier": 0.22609244320398392,
+          "candidateBrier": 0.22601391553845865,
+          "groups": {
+            "2026-06": {
+              "n": 195,
+              "gain": 0.0005558021658753497,
+              "status": "pass"
+            },
+            "2026-07": {
+              "n": 195,
+              "gain": -0.000016281881403091313,
+              "status": "pass"
+            },
+            "2026-08": {
+              "n": 195,
+              "gain": 0.00020616925251107625,
+              "status": "pass"
+            },
+            "b": {
+              "n": 308,
+              "gain": 0.00036977400181650773,
+              "status": "pass"
+            },
+            "early": {
+              "n": 389,
+              "gain": 0.0002053694815668425,
+              "status": "pass"
+            },
+            "high": {
+              "n": 200,
+              "gain": -0.00016436356143390395,
+              "status": "pass"
+            },
+            "increment": {
+              "n": 184,
+              "gain": 0.0001815080092182797,
+              "status": "pass"
+            },
+            "late": {
+              "n": 196,
+              "gain": 0.0003342894458277985,
+              "status": "pass"
+            },
+            "low": {
+              "n": 168,
+              "gain": 0.0009291223849445916,
+              "status": "pass"
+            },
+            "mid": {
+              "n": 217,
+              "gain": 0.00010225627340018284,
+              "status": "pass"
+            },
+            "noIncrement": {
+              "n": 401,
+              "gain": 0.00027933163594909423,
+              "status": "pass"
+            },
+            "w": {
+              "n": 277,
+              "gain": 0.00011378724603706088,
+              "status": "pass"
+            }
+          },
+          "ci": [
+            -0.00012711510991596597,
+            0.0006518667994669856
+          ]
+        },
+        "gates": {
+          "interior": true,
+          "development": false,
+          "practical": false,
+          "interval": false,
+          "brier": true,
+          "control": true,
+          "groups": true
+        },
+        "passed": false
+      },
+      "choice": {
+        "validation": {
+          "n": 300,
+          "base": 0.3406424610388435,
+          "candidate": 0.3386190952585729,
+          "gain": 0.0020233657802705865,
+          "ablation": 0.34089934775139186,
+          "simple": 0.6931471805599467,
+          "baseBrier": 0.10653973085477754,
+          "candidateBrier": 0.10257182786884747
+        },
+        "test": {
+          "n": 600,
+          "base": 0.3459839165973692,
+          "candidate": 0.34730742789581753,
+          "gain": -0.0013235112984476564,
+          "ablation": 0.34611616618195107,
+          "simple": 0.6931471805599468,
+          "baseBrier": 0.10861865608840486,
+          "candidateBrier": 0.10567999679360918,
+          "groups": {
+            "2026-06": {
+              "n": 200,
+              "gain": 0.006817311037351481,
+              "status": "pass"
+            },
+            "2026-07": {
+              "n": 200,
+              "gain": 0.009363755390167221,
+              "status": "pass"
+            },
+            "2026-08": {
+              "n": 200,
+              "gain": -0.020151600322861663,
+              "status": "fail"
+            },
+            "b": {
+              "n": 318,
+              "gain": -0.0091423899626917,
+              "status": "pass"
+            },
+            "early": {
+              "n": 390,
+              "gain": 0.008964954609344943,
+              "status": "pass"
+            },
+            "high": {
+              "n": 203,
+              "gain": 0.010544770648149467,
+              "status": "pass"
+            },
+            "increment": {
+              "n": 189,
+              "gain": -0.006829936737379159,
+              "status": "pass"
+            },
+            "late": {
+              "n": 210,
+              "gain": -0.020430662270062492,
+              "status": "fail"
+            },
+            "low": {
+              "n": 174,
+              "gain": -0.005771432011866771,
+              "status": "pass"
+            },
+            "mid": {
+              "n": 223,
+              "gain": -0.008656798433085715,
+              "status": "pass"
+            },
+            "noIncrement": {
+              "n": 411,
+              "gain": 0.0012086405457325327,
+              "status": "pass"
+            },
+            "w": {
+              "n": 282,
+              "gain": 0.00749352208889138,
+              "status": "pass"
+            }
+          },
+          "ci": [
+            -0.01789855766427102,
+            0.01218024923535131
+          ]
+        },
+        "gates": {
+          "interior": true,
+          "development": true,
+          "practical": false,
+          "interval": false,
+          "brier": true,
+          "control": true,
+          "groups": false
+        },
+        "passed": false
+      },
+      "passed": false,
+      "diagnostic": {
+        "allRootBrier": [
+          0.2237835339517334,
+          0.22370666417423582
+        ],
+        "meanMoveQuality": [
+          73.63531690813622,
+          70.20182922204708
+        ],
+        "averageAbsoluteShift": 3.4334876860891557,
+        "mates": 11,
+        "top": 222
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "nodes18",
+      "b": "nodes19",
+      "n": 600,
+      "differentTop": 180,
+      "meanAbsoluteDifference": 9.956382937496798,
+      "refitDifference": 11.66105430475891
+    },
+    {
+      "a": "depth18",
+      "b": "nodes19",
+      "n": 600,
+      "differentTop": 169,
+      "meanAbsoluteDifference": 9.581774524274023,
+      "refitDifference": 11.090963770619384
+    },
+    {
+      "a": "depth18",
+      "b": "nodes18",
+      "n": 600,
+      "differentTop": 157,
+      "meanAbsoluteDifference": 8.030583097070657,
+      "refitDifference": 9.855084401173926
+    }
+  ],
+  "archive": {
+    "legal": {
+      "depth18": {
+        "all": {
+          "games": 100,
+          "decisions": 400,
+          "baseline": 2.4657283645893227,
+          "candidate": 2.5142623213748108,
+          "gain": -0.04853395678548811
+        },
+        "validation": {
+          "games": 20,
+          "decisions": 80,
+          "baseline": 2.5524933201649014,
+          "candidate": 2.596381159270479,
+          "gain": -0.0438878391055777
+        }
+      },
+      "nodes19": {
+        "all": {
+          "games": 600,
+          "decisions": 600,
+          "baseline": 2.3733045383339926,
+          "candidate": 2.3952460053589806,
+          "gain": -0.021941467024988004
+        },
+        "validation": {
+          "games": 150,
+          "decisions": 150,
+          "baseline": 2.3231506758671983,
+          "candidate": 2.3235898478920047,
+          "gain": -0.0004391720248064779
+        }
+      }
+    },
+    "whole": {
+      "sides": 250,
+      "decisive": 124,
+      "publishedScoresMatched": 250,
+      "depth18": {
+        "meanTopRate": 0.3936583086037498,
+        "fixed": {
+          "mean": 75.56145867019644,
+          "meanAbsoluteShift": 0,
+          "winnerHigher": 99
+        },
+        "refit": {
+          "mean": 70.35019715562699,
+          "meanAbsoluteShift": 5.21126151456947,
+          "winnerHigher": 93
+        },
+        "alpha": {
+          "mean": 73.77041985306094,
+          "meanAbsoluteShift": 1.7988995596797284,
+          "winnerHigher": 99
+        },
+        "beta": {
+          "mean": 72.20381345560716,
+          "meanAbsoluteShift": 3.3576452145893803,
+          "winnerHigher": 96
+        }
+      },
+      "nodes19": {
+        "meanTopRate": 0.38363561642080823,
+        "fixed": {
+          "mean": 74.68501428725781,
+          "meanAbsoluteShift": 0,
+          "winnerHigher": 100
+        },
+        "refit": {
+          "mean": 71.54642457588174,
+          "meanAbsoluteShift": 3.1385897113760923,
+          "winnerHigher": 99
+        },
+        "alpha": {
+          "mean": 74.7862313545632,
+          "meanAbsoluteShift": 0.10271642596729802,
+          "winnerHigher": 100
+        },
+        "beta": {
+          "mean": 71.44277317830998,
+          "meanAbsoluteShift": 3.2422411089478356,
+          "winnerHigher": 99
+        }
+      },
+      "disagreement": [
+        2.639141307942465,
+        3.1253418652797245
+      ]
+    }
+  }
+}

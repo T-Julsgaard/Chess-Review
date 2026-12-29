@@ -1,7 +1,7 @@
 # Research index
 
-Updated: 2026-12-29. E281 is a user-requested paired calibration study.
-Other numerical work stays paused. P012 records the separately
+Updated: 2026-12-29. E281 is complete. Both accuracy refits failed.
+Numerical work is paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
 reflection decisions. Coach expansion retains its separate approved queue.
@@ -46,7 +46,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E279 | [Coherent MultiPV emission](experiments/E279-coherent-multipv-emission/RESULT.md) | complete | All gates pass:618 eligible secondary inspections,24/24 MultiPV streams served,54 finals unchanged; Q ties observed frames but fails authored same-depth causality control; exact/independent replay passes | Keep P+C; small timestamped callback/throttle pilot, then user-review shortlist; no implementation |
 | F025 | [Coherent progress producer](findings/F025-coherent-progress-producer.md) | recorded | Fresh groups restore source eligibility offline; timing/human precision unknown | Bound missing integration/timing evidence before promotion |
 | E280 | [Timestamped progress pilot](experiments/E280-timestamped-progress-pilot/RESULT.md) | deferred; registered run unexecuted | Fixed P/C setup frozen; no E280 engine searches; separate production checks in P009 | Do not restart automatically; user selected P009 implementation, not further research |
-| E281 | [Paired human outcomes and choices](experiments/E281-paired-accuracy/plan.md) | planned | D003 from unused verified D002 frames, current accuracy model on both engines | Freeze selection and observations before assessment |
+| E281 | [Paired human outcomes and choices](experiments/E281-paired-accuracy/RESULT.md) | complete | Both refits fail on 600 reserved games. Full-game disagreement grows from 2.64 to 3.13 points. Exact replay passes | Keep published accuracy on both engines |
+| F026 | [Penalty and outcome calibration](findings/F026-paired-accuracy.md) | recorded | Worse primary choice loss despite better choice Brier scores | Assess aggregation independently before adoption |
+
 ## Registers (continued)
 
 | ID | Question / record | State | Outcome / evidence | Next action |
@@ -65,6 +67,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F005 | [Single-game rating ranges](findings/F005-single-game-rating-ranges.md) | recorded | No ±300 cases; stronger-player conditional coverage fails/unresolved | Fresh evidence and distinct hypotheses |
 | E007 | [Fresh evidence pipeline](experiments/E007-fresh-evidence/RESULT.md) | complete | Exact clean reconstruction; provisional status unavailable | Distinct calibration hypothesis |
 | D002 | [Fresh prefix cohort](datasets/D002-fresh-prefix/README.md) | registered | 900 disjoint games 450/150/300; E011 activates reserved outcome panel | Preserve role and exposure ledger |
+| D003 | [Paired prefix view](datasets/D003-paired-prefix/README.md) | registered derivative | 1,800 additional games, 900/300/600, 3,600 distinct players. E281 consumed the test roles | Development reuse only |
 | E008 | [Human quality curves](experiments/E008-human-quality-curves/RESULT.md) | complete | CP passes joint development screen/replay; WDL fails;23,584 cached searches | Preserve gain alongside E010/E011 failures |
 | F006 | [Fresh human curves](findings/F006-fresh-human-curves.md) | recorded | CP prediction gain at development maturity; no display/adoption claim | Read F009; unchanged candidate is not confirmed |
 | E009 | [Search stability](experiments/E009-search-stability/RESULT.md) | complete | Verified overall failure: CP loss/display mean pass, WDL/rank fail | Distinct frozen-candidate probability stability study |
@@ -170,8 +173,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-10-18 maintenance boundary these are `E281`, `D003`,
-`F026`, `P010`; tablebase datasets use their separate `T###` series.
+directory first. At the 2026-12-29 maintenance boundary these are `E282`, `D004`,
+`F027`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

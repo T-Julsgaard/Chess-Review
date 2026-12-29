@@ -40,3 +40,8 @@ queries. No direct file reads of real game content outside those guards.
   parsed for eligibility and assigned before analysis. No manual examples
   or outcome summaries. Reserve 600 games for one terminal assessment.
   No role permits subsequent confirmation after its assessment.
+- 2026-12-29 E281 completed. Frozen selection 59651aa9 and raw evidence
+  7abac537 preceded the only test assessment d52d9fcb. Refit on training
+  only. Validation and reserved results opened together. Archive replay
+  reproduced the result exactly. The 600 reserved games are consumed and
+  cannot confirm any revised candidate. All earlier exclusions remain.

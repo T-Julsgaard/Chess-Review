@@ -10,7 +10,9 @@ in [`tools/calibration/`](../tools/calibration/README.md), the runtime in `lib/`
 and `analysis.js`, and the bundled model in `data/calibration.json`. Research
 results do not become extension behavior automatically.
 
-Current routing is in [INDEX.md](INDEX.md). Numerical research is paused;
+Current routing is in [INDEX.md](INDEX.md). The user-requested
+[paired accuracy study](experiments/E281-paired-accuracy/RESULT.md)
+retains the current scoring on both engines. Numerical research is paused.
 [E280's registered timing run](experiments/E280-timestamped-progress-pilot/RESULT.md)
 remains deferred. [P009](promotions/P009-brilliant-evidence-coherence.md) records
 the separately authorized annotation-evidence implementation. The historical
