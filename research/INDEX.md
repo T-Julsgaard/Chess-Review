@@ -1,6 +1,8 @@
 # Research index
 
-Updated 2026-12-30. [E289](experiments/E289-beginner-validation/RESULT.md)
+Updated 2026-12-30. [E290](experiments/E290-beginner-peers/RESULT.md)
+is testing beginner estimates with intermediate protection and a
+larger peer reference. [E289](experiments/E289-beginner-validation/RESULT.md)
 reproduced. Extra beginner examples reduced error below 800 but
 exceeded harm limits on ordinary games and at 1000–1799.
 No independent tactical comparison cleared the planned test.
@@ -74,7 +76,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E289 | [Beginner bias and independent validation](experiments/E289-beginner-validation/RESULT.md) | reproduced | Below-800 MAE fell 68 and 59 versus E284. Ordinary and middle groups harmed. Closer peers inconclusive. | Hold both changes and review [human validation](experiments/E289-beginner-validation/human.md) |
 | F033 | [Beginner coverage](findings/F033-beginner-validation.md) | recorded | No tactical comparison passed in 67 same-result pairs | [Practice blind review](experiments/E289-beginner-validation/demo.html) |
 | D009 | [Beginner and same-result games](datasets/D009-beginner-validation/README.md) | consumed by E289 | 150 ordinary games, 170 same-result pairs | No fitting or tuning |
-| D010 | [Additional beginner training](datasets/D010-beginner-training/README.md) | registered | 1,700 extra games, 3,400 disjoint accounts | E289 training only |
+| D010 | [Additional beginner training](datasets/D010-beginner-training/README.md) | registered | 1,700 extra games, 3,400 disjoint accounts | E289 and E290 training only |
+| E290 | [Beginner estimates and peer support](experiments/E290-beginner-peers/RESULT.md) | registered | [Plan](experiments/E290-beginner-peers/plan.md) | Register D011 and compare |
 
 ## Registers (continued)
 
@@ -203,8 +206,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-30 maintenance boundary these are `E290`, `D011`,
-`F034`, `P013`. Tablebase datasets use their separate `T###` series.
+directory first. At the 2026-12-30 maintenance boundary these are `E291`, `D012`,
+`F035`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 
