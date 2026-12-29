@@ -1,0 +1,1130 @@
+{
+  "sf19": {
+    "human": {
+      "ordinary": {
+        "sides": 500,
+        "decisions": 16582,
+        "first": 6211,
+        "ties": 103,
+        "near": 10121,
+        "supported": 492,
+        "exactHigh": 0,
+        "high": 3,
+        "mateChanges": 306,
+        "worstAbove10": 484,
+        "allFirst": 0,
+        "moves": {
+          "sides": 500,
+          "exactHeader": 0,
+          "sameBucket": 19,
+          "interventions": 484,
+          "wdlFlat": 3,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 16,
+          "unchanged": 16,
+          "lower": 0,
+          "higher": 468,
+          "change": {
+            "n": 484,
+            "min": 0,
+            "median": 100,
+            "mean": 124.6900826446281,
+            "max": 700
+          }
+        },
+        "context": {
+          "sides": 500,
+          "exactHeader": 1,
+          "sameBucket": 33,
+          "interventions": 484,
+          "wdlFlat": 3,
+          "unchangedRaw": 4,
+          "rawDown": 0,
+          "roundedAway": 4,
+          "unchanged": 8,
+          "lower": 0,
+          "higher": 476,
+          "change": {
+            "n": 484,
+            "min": 0,
+            "median": 150,
+            "mean": 175.41322314049586,
+            "max": 850
+          }
+        },
+        "fallback": 0,
+        "interval": {
+          "games": 250,
+          "lower": 0,
+          "upper": 0.016
+        }
+      },
+      "low": {
+        "sides": 128,
+        "decisions": 4030,
+        "first": 1304,
+        "ties": 15,
+        "near": 2169,
+        "supported": 113,
+        "exactHigh": 0,
+        "high": 0,
+        "mateChanges": 173,
+        "worstAbove10": 126,
+        "allFirst": 0,
+        "moves": {
+          "sides": 128,
+          "exactHeader": 0,
+          "sameBucket": 4,
+          "interventions": 126,
+          "wdlFlat": 3,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 7,
+          "unchanged": 7,
+          "lower": 0,
+          "higher": 119,
+          "change": {
+            "n": 126,
+            "min": 0,
+            "median": 100,
+            "mean": 138.0952380952381,
+            "max": 550
+          }
+        },
+        "context": {
+          "sides": 128,
+          "exactHeader": 0,
+          "sameBucket": 8,
+          "interventions": 126,
+          "wdlFlat": 3,
+          "unchangedRaw": 5,
+          "rawDown": 0,
+          "roundedAway": 1,
+          "unchanged": 6,
+          "lower": 0,
+          "higher": 120,
+          "change": {
+            "n": 126,
+            "min": 0,
+            "median": 150,
+            "mean": 169.04761904761904,
+            "max": 650
+          }
+        },
+        "fallback": 0
+      },
+      "middle": {
+        "sides": 332,
+        "decisions": 10771,
+        "first": 4010,
+        "ties": 84,
+        "near": 6493,
+        "supported": 323,
+        "exactHigh": 0,
+        "high": 2,
+        "mateChanges": 227,
+        "worstAbove10": 324,
+        "allFirst": 0,
+        "moves": {
+          "sides": 332,
+          "exactHeader": 0,
+          "sameBucket": 17,
+          "interventions": 324,
+          "wdlFlat": 2,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 8,
+          "unchanged": 8,
+          "lower": 0,
+          "higher": 316,
+          "change": {
+            "n": 324,
+            "min": 0,
+            "median": 100,
+            "mean": 133.33333333333334,
+            "max": 700
+          }
+        },
+        "context": {
+          "sides": 332,
+          "exactHeader": 1,
+          "sameBucket": 25,
+          "interventions": 324,
+          "wdlFlat": 2,
+          "unchangedRaw": 2,
+          "rawDown": 0,
+          "roundedAway": 2,
+          "unchanged": 4,
+          "lower": 0,
+          "higher": 320,
+          "change": {
+            "n": 324,
+            "min": 0,
+            "median": 150,
+            "mean": 175.15432098765433,
+            "max": 800
+          }
+        },
+        "fallback": 0
+      },
+      "strong": {
+        "sides": 191,
+        "decisions": 6498,
+        "first": 2512,
+        "ties": 38,
+        "near": 4103,
+        "supported": 190,
+        "exactHigh": 0,
+        "high": 1,
+        "mateChanges": 87,
+        "worstAbove10": 184,
+        "allFirst": 0,
+        "moves": {
+          "sides": 191,
+          "exactHeader": 0,
+          "sameBucket": 3,
+          "interventions": 184,
+          "wdlFlat": 4,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 13,
+          "unchanged": 13,
+          "lower": 0,
+          "higher": 171,
+          "change": {
+            "n": 184,
+            "min": 0,
+            "median": 100,
+            "mean": 109.78260869565217,
+            "max": 550
+          }
+        },
+        "context": {
+          "sides": 191,
+          "exactHeader": 0,
+          "sameBucket": 10,
+          "interventions": 184,
+          "wdlFlat": 4,
+          "unchangedRaw": 4,
+          "rawDown": 0,
+          "roundedAway": 1,
+          "unchanged": 5,
+          "lower": 0,
+          "higher": 179,
+          "change": {
+            "n": 184,
+            "min": 0,
+            "median": 150,
+            "mean": 180.43478260869566,
+            "max": 950
+          }
+        },
+        "fallback": 0
+      },
+      "upper": {
+        "sides": 326,
+        "decisions": 12732,
+        "first": 5668,
+        "ties": 84,
+        "near": 9150,
+        "supported": 325,
+        "exactHigh": 0,
+        "high": 6,
+        "mateChanges": 133,
+        "worstAbove10": 308,
+        "allFirst": 0,
+        "moves": {
+          "sides": 326,
+          "exactHeader": 0,
+          "sameBucket": 7,
+          "interventions": 308,
+          "wdlFlat": 6,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 11,
+          "unchanged": 11,
+          "lower": 0,
+          "higher": 297,
+          "change": {
+            "n": 308,
+            "min": 0,
+            "median": 100,
+            "mean": 106.49350649350649,
+            "max": 500
+          }
+        },
+        "context": {
+          "sides": 326,
+          "exactHeader": 1,
+          "sameBucket": 24,
+          "interventions": 308,
+          "wdlFlat": 6,
+          "unchangedRaw": 6,
+          "rawDown": 0,
+          "roundedAway": 1,
+          "unchanged": 7,
+          "lower": 0,
+          "higher": 301,
+          "change": {
+            "n": 308,
+            "min": 0,
+            "median": 150,
+            "mean": 183.92857142857142,
+            "max": 1000
+          }
+        },
+        "fallback": 0
+      },
+      "elite": {
+        "sides": 143,
+        "decisions": 5690,
+        "first": 2701,
+        "ties": 48,
+        "near": 4195,
+        "supported": 143,
+        "exactHigh": 0,
+        "high": 3,
+        "mateChanges": 39,
+        "worstAbove10": 136,
+        "allFirst": 0,
+        "moves": {
+          "sides": 143,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 136,
+          "wdlFlat": 2,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 8,
+          "unchanged": 8,
+          "lower": 0,
+          "higher": 128,
+          "change": {
+            "n": 136,
+            "min": 0,
+            "median": 100,
+            "mean": 106.25,
+            "max": 650
+          }
+        },
+        "context": {
+          "sides": 143,
+          "exactHeader": 0,
+          "sameBucket": 14,
+          "interventions": 136,
+          "wdlFlat": 2,
+          "unchangedRaw": 2,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 2,
+          "lower": 0,
+          "higher": 134,
+          "change": {
+            "n": 136,
+            "min": 0,
+            "median": 150,
+            "mean": 183.8235294117647,
+            "max": 900
+          }
+        },
+        "fallback": 0
+      },
+      "short": {
+        "sides": 62,
+        "decisions": 761,
+        "first": 290,
+        "ties": 3,
+        "near": 447,
+        "supported": 54,
+        "exactHigh": 0,
+        "high": 2,
+        "mateChanges": 20,
+        "worstAbove10": 55,
+        "allFirst": 0,
+        "moves": {
+          "sides": 62,
+          "exactHeader": 0,
+          "sameBucket": 4,
+          "interventions": 55,
+          "wdlFlat": 1,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 55,
+          "change": {
+            "n": 55,
+            "min": 50,
+            "median": 250,
+            "mean": 291.8181818181818,
+            "max": 700
+          }
+        },
+        "context": {
+          "sides": 62,
+          "exactHeader": 1,
+          "sameBucket": 2,
+          "interventions": 55,
+          "wdlFlat": 1,
+          "unchangedRaw": 1,
+          "rawDown": 0,
+          "roundedAway": 3,
+          "unchanged": 4,
+          "lower": 0,
+          "higher": 51,
+          "change": {
+            "n": 55,
+            "min": 0,
+            "median": 300,
+            "mean": 310,
+            "max": 850
+          }
+        },
+        "fallback": 0
+      },
+      "all": {
+        "sides": 1120,
+        "decisions": 39721,
+        "first": 16195,
+        "ties": 269,
+        "near": 26110,
+        "supported": 1094,
+        "exactHigh": 0,
+        "high": 12,
+        "mateChanges": 659,
+        "worstAbove10": 1078,
+        "allFirst": 0,
+        "moves": {
+          "sides": 1120,
+          "exactHeader": 0,
+          "sameBucket": 31,
+          "interventions": 1078,
+          "wdlFlat": 17,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 47,
+          "unchanged": 47,
+          "lower": 0,
+          "higher": 1031,
+          "change": {
+            "n": 1078,
+            "min": 0,
+            "median": 100,
+            "mean": 118.7847866419295,
+            "max": 700
+          }
+        },
+        "context": {
+          "sides": 1120,
+          "exactHeader": 2,
+          "sameBucket": 81,
+          "interventions": 1078,
+          "wdlFlat": 17,
+          "unchangedRaw": 19,
+          "rawDown": 0,
+          "roundedAway": 5,
+          "unchanged": 24,
+          "lower": 0,
+          "higher": 1054,
+          "change": {
+            "n": 1078,
+            "min": 0,
+            "median": 150,
+            "mean": 178.94248608534323,
+            "max": 1000
+          }
+        },
+        "fallback": 0
+      }
+    },
+    "self": {
+      "sides": 24,
+      "decisions": 719,
+      "first": 719,
+      "ties": 0,
+      "near": 719,
+      "supported": 24,
+      "exactHigh": 24,
+      "high": 24,
+      "mateChanges": 0,
+      "worstAbove10": 0,
+      "allFirst": 24,
+      "distinctHistories": 23,
+      "moves": {
+        "n": 24,
+        "min": 2750,
+        "median": 3100,
+        "mean": 3054.1666666666665,
+        "max": 3200
+      },
+      "e284": {
+        "n": 24,
+        "min": 2250,
+        "median": 2375,
+        "mean": 2425,
+        "max": 2750
+      },
+      "headers": {
+        "1500": {
+          "method": "context",
+          "values": {
+            "n": 24,
+            "min": 2700,
+            "median": 2700,
+            "mean": 2700,
+            "max": 2700
+          },
+          "unchanged": 0
+        },
+        "2200": {
+          "method": "context",
+          "values": {
+            "n": 24,
+            "min": 3400,
+            "median": 3400,
+            "mean": 3400,
+            "max": 3400
+          },
+          "unchanged": 0
+        },
+        "2500": {
+          "method": "context",
+          "values": {
+            "n": 24,
+            "min": 3600,
+            "median": 3600,
+            "mean": 3600,
+            "max": 3600
+          },
+          "unchanged": 0
+        },
+        "3200": {
+          "method": "moves",
+          "values": {
+            "n": 24,
+            "min": 2750,
+            "median": 3100,
+            "mean": 3054.1666666666665,
+            "max": 3200
+          },
+          "unchanged": 4
+        }
+      }
+    },
+    "cross": {
+      "sides": 24,
+      "decisions": 706,
+      "first": 478,
+      "ties": 5,
+      "near": 639,
+      "supported": 24,
+      "exactHigh": 0,
+      "high": 9,
+      "mateChanges": 0,
+      "worstAbove10": 14,
+      "allFirst": 0,
+      "distinctHistories": 23,
+      "moves": {
+        "n": 24,
+        "min": 2100,
+        "median": 2550,
+        "mean": 2537.5,
+        "max": 2950
+      },
+      "e284": {
+        "n": 24,
+        "min": 1950,
+        "median": 2150,
+        "mean": 2177.0833333333335,
+        "max": 2450
+      },
+      "headers": {
+        "1500": {
+          "method": "context",
+          "values": {
+            "n": 24,
+            "min": 1700,
+            "median": 2025,
+            "mean": 2052.0833333333335,
+            "max": 2450
+          },
+          "unchanged": 0
+        },
+        "2200": {
+          "method": "context",
+          "values": {
+            "n": 24,
+            "min": 2350,
+            "median": 2600,
+            "mean": 2737.5,
+            "max": 3400
+          },
+          "unchanged": 0
+        },
+        "2500": {
+          "method": "context",
+          "values": {
+            "n": 24,
+            "min": 2600,
+            "median": 2850,
+            "mean": 3006.25,
+            "max": 3600
+          },
+          "unchanged": 0
+        },
+        "3200": {
+          "method": "moves",
+          "values": {
+            "n": 24,
+            "min": 2100,
+            "median": 2550,
+            "mean": 2537.5,
+            "max": 2950
+          },
+          "unchanged": 0
+        }
+      }
+    },
+    "failures": [
+      "cross coverage"
+    ]
+  },
+  "sf18": {
+    "human": {
+      "ordinary": {
+        "sides": 500,
+        "decisions": 16582,
+        "first": 6247,
+        "ties": 126,
+        "near": 10254,
+        "supported": 492,
+        "exactHigh": 0,
+        "high": 1,
+        "mateChanges": 341,
+        "worstAbove10": 483,
+        "allFirst": 0,
+        "moves": {
+          "sides": 500,
+          "exactHeader": 0,
+          "sameBucket": 23,
+          "interventions": 484,
+          "wdlFlat": 4,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 11,
+          "unchanged": 11,
+          "lower": 0,
+          "higher": 473,
+          "change": {
+            "n": 484,
+            "min": 0,
+            "median": 100,
+            "mean": 135.74380165289256,
+            "max": 750
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 0,
+        "interval": {
+          "games": 250,
+          "lower": 0,
+          "upper": 0.006
+        }
+      },
+      "low": {
+        "sides": 128,
+        "decisions": 4030,
+        "first": 1331,
+        "ties": 22,
+        "near": 2247,
+        "supported": 116,
+        "exactHigh": 0,
+        "high": 0,
+        "mateChanges": 182,
+        "worstAbove10": 126,
+        "allFirst": 0,
+        "moves": {
+          "sides": 128,
+          "exactHeader": 0,
+          "sameBucket": 3,
+          "interventions": 126,
+          "wdlFlat": 1,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 1,
+          "unchanged": 1,
+          "lower": 0,
+          "higher": 125,
+          "change": {
+            "n": 126,
+            "min": 0,
+            "median": 100,
+            "mean": 146.42857142857142,
+            "max": 650
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 0
+      },
+      "middle": {
+        "sides": 332,
+        "decisions": 10771,
+        "first": 4034,
+        "ties": 90,
+        "near": 6598,
+        "supported": 324,
+        "exactHigh": 0,
+        "high": 0,
+        "mateChanges": 257,
+        "worstAbove10": 322,
+        "allFirst": 0,
+        "moves": {
+          "sides": 332,
+          "exactHeader": 0,
+          "sameBucket": 15,
+          "interventions": 323,
+          "wdlFlat": 1,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 5,
+          "unchanged": 5,
+          "lower": 0,
+          "higher": 318,
+          "change": {
+            "n": 323,
+            "min": 0,
+            "median": 100,
+            "mean": 146.13003095975233,
+            "max": 750
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 0
+      },
+      "strong": {
+        "sides": 191,
+        "decisions": 6498,
+        "first": 2543,
+        "ties": 39,
+        "near": 4076,
+        "supported": 190,
+        "exactHigh": 0,
+        "high": 1,
+        "mateChanges": 87,
+        "worstAbove10": 185,
+        "allFirst": 0,
+        "moves": {
+          "sides": 191,
+          "exactHeader": 0,
+          "sameBucket": 11,
+          "interventions": 185,
+          "wdlFlat": 3,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 7,
+          "unchanged": 7,
+          "lower": 0,
+          "higher": 178,
+          "change": {
+            "n": 185,
+            "min": 0,
+            "median": 100,
+            "mean": 120.54054054054055,
+            "max": 650
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 0
+      },
+      "upper": {
+        "sides": 326,
+        "decisions": 12732,
+        "first": 5627,
+        "ties": 99,
+        "near": 9038,
+        "supported": 325,
+        "exactHigh": 0,
+        "high": 1,
+        "mateChanges": 128,
+        "worstAbove10": 315,
+        "allFirst": 0,
+        "moves": {
+          "sides": 326,
+          "exactHeader": 0,
+          "sameBucket": 7,
+          "interventions": 315,
+          "wdlFlat": 4,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 8,
+          "unchanged": 8,
+          "lower": 0,
+          "higher": 307,
+          "change": {
+            "n": 315,
+            "min": 0,
+            "median": 100,
+            "mean": 112.53968253968254,
+            "max": 550
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 0
+      },
+      "elite": {
+        "sides": 143,
+        "decisions": 5690,
+        "first": 2697,
+        "ties": 39,
+        "near": 4131,
+        "supported": 143,
+        "exactHigh": 0,
+        "high": 3,
+        "mateChanges": 43,
+        "worstAbove10": 137,
+        "allFirst": 0,
+        "moves": {
+          "sides": 143,
+          "exactHeader": 0,
+          "sameBucket": 1,
+          "interventions": 137,
+          "wdlFlat": 1,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 1,
+          "unchanged": 1,
+          "lower": 0,
+          "higher": 136,
+          "change": {
+            "n": 137,
+            "min": 0,
+            "median": 100,
+            "mean": 109.48905109489051,
+            "max": 650
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 13
+      },
+      "short": {
+        "sides": 62,
+        "decisions": 761,
+        "first": 285,
+        "ties": 1,
+        "near": 440,
+        "supported": 55,
+        "exactHigh": 0,
+        "high": 2,
+        "mateChanges": 21,
+        "worstAbove10": 55,
+        "allFirst": 0,
+        "moves": {
+          "sides": 62,
+          "exactHeader": 0,
+          "sameBucket": 1,
+          "interventions": 55,
+          "wdlFlat": 1,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 55,
+          "change": {
+            "n": 55,
+            "min": 100,
+            "median": 250,
+            "mean": 317.27272727272725,
+            "max": 700
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 0
+      },
+      "all": {
+        "sides": 1120,
+        "decisions": 39721,
+        "first": 16232,
+        "ties": 289,
+        "near": 26090,
+        "supported": 1098,
+        "exactHigh": 0,
+        "high": 5,
+        "mateChanges": 697,
+        "worstAbove10": 1085,
+        "allFirst": 0,
+        "moves": {
+          "sides": 1120,
+          "exactHeader": 0,
+          "sameBucket": 37,
+          "interventions": 1086,
+          "wdlFlat": 10,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 22,
+          "unchanged": 22,
+          "lower": 0,
+          "higher": 1064,
+          "change": {
+            "n": 1086,
+            "min": 0,
+            "median": 100,
+            "mean": 127.44014732965009,
+            "max": 750
+          }
+        },
+        "context": {
+          "sides": 0,
+          "exactHeader": 0,
+          "sameBucket": 0,
+          "interventions": 0,
+          "wdlFlat": 0,
+          "unchangedRaw": 0,
+          "rawDown": 0,
+          "roundedAway": 0,
+          "unchanged": 0,
+          "lower": 0,
+          "higher": 0,
+          "change": {
+            "n": 0
+          }
+        },
+        "fallback": 13
+      }
+    },
+    "cross": {
+      "sides": 24,
+      "decisions": 719,
+      "first": 488,
+      "ties": 2,
+      "near": 648,
+      "supported": 24,
+      "exactHigh": 1,
+      "high": 13,
+      "mateChanges": 0,
+      "worstAbove10": 10,
+      "allFirst": 0,
+      "distinctHistories": 23,
+      "moves": {
+        "n": 24,
+        "min": 2050,
+        "median": 2500,
+        "mean": 2512.5,
+        "max": 2900
+      },
+      "e284": {
+        "n": 24,
+        "min": 2000,
+        "median": 2125,
+        "mean": 2185.4166666666665,
+        "max": 2500
+      },
+      "headers": {
+        "1500": {
+          "method": "requiresDepth",
+          "values": {
+            "n": 0
+          },
+          "unchanged": 0
+        },
+        "2200": {
+          "method": "requiresDepth",
+          "values": {
+            "n": 0
+          },
+          "unchanged": 0
+        },
+        "2500": {
+          "method": "requiresDepth",
+          "values": {
+            "n": 0
+          },
+          "unchanged": 0
+        },
+        "3200": {
+          "method": "moves",
+          "values": {
+            "n": 24,
+            "min": 2050,
+            "median": 2500,
+            "mean": 2512.5,
+            "max": 2900
+          },
+          "unchanged": 0
+        }
+      }
+    },
+    "self": {
+      "sides": 24,
+      "decisions": 706,
+      "first": 706,
+      "ties": 0,
+      "near": 706,
+      "supported": 24,
+      "exactHigh": 24,
+      "high": 24,
+      "mateChanges": 0,
+      "worstAbove10": 0,
+      "allFirst": 24,
+      "distinctHistories": 23,
+      "moves": {
+        "n": 24,
+        "min": 2550,
+        "median": 3100,
+        "mean": 3075,
+        "max": 3200
+      },
+      "e284": {
+        "n": 24,
+        "min": 2250,
+        "median": 2425,
+        "mean": 2427.0833333333335,
+        "max": 2650
+      },
+      "headers": {
+        "1500": {
+          "method": "requiresDepth",
+          "values": {
+            "n": 0
+          },
+          "unchanged": 0
+        },
+        "2200": {
+          "method": "requiresDepth",
+          "values": {
+            "n": 0
+          },
+          "unchanged": 0
+        },
+        "2500": {
+          "method": "requiresDepth",
+          "values": {
+            "n": 0
+          },
+          "unchanged": 0
+        },
+        "3200": {
+          "method": "moves",
+          "values": {
+            "n": 24,
+            "min": 2550,
+            "median": 3100,
+            "mean": 3075,
+            "max": 3200
+          },
+          "unchanged": 3
+        }
+      }
+    },
+    "failures": [
+      "cross coverage"
+    ]
+  }
+}
