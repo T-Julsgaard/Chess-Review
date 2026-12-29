@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "lo": 400,
+      "training": 1719,
+      "validation": 4,
+      "meanScore": 0.4388766996985133,
+      "aboveHalf": 2
+    },
+    {
+      "lo": 800,
+      "training": 2562,
+      "validation": 19,
+      "meanScore": 0.44321453690364576,
+      "aboveHalf": 10
+    },
+    {
+      "lo": 1000,
+      "training": 5369,
+      "validation": 626,
+      "meanScore": 0.20949659027850773,
+      "aboveHalf": 48
+    },
+    {
+      "lo": 1400,
+      "training": 8372,
+      "validation": 1122,
+      "meanScore": 0.12464147016371323,
+      "aboveHalf": 29
+    },
+    {
+      "lo": 1800,
+      "training": 5191,
+      "validation": 629,
+      "meanScore": 0.06787792142724636,
+      "aboveHalf": 6
+    },
+    {
+      "lo": 2200,
+      "training": 187,
+      "validation": 0,
+      "meanScore": null,
+      "aboveHalf": 0
+    },
+    {
+      "lo": 2500,
+      "training": 0,
+      "validation": 0,
+      "meanScore": null,
+      "aboveHalf": 0
+    }
+  ],
+  "prevalence": 0.18294871794871795,
+  "constant": 0.03954704963839691,
+  "model": 0.042305931359716
+}
