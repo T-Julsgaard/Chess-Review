@@ -1,0 +1,124 @@
+{
+  "id": "d238ff7a2954308d98ffec480889b480431033ad512d522cd53fc88e484ddc7c",
+  "code": {
+    "research/experiments/E286-deeper-review/collect.mjs": "117bf8b8447db433256947f437613999ee4c4413fbfdb1ee4748c8aaf67fd207",
+    "research/experiments/E286-deeper-review/verify.mjs": "6e88b6f1d189c146d30aab4b8148ef6b9bdafdd36a70397f0bf1b35a58d5ba0a"
+  },
+  "binding": {
+    "code": {
+      "research/experiments/E286-deeper-review/plan.md": "bb491b243940e32074075bb3065432daf5133bf0fbd09a124429619476a51118",
+      "research/experiments/E286-deeper-review/sample.mjs": "e332c203ee2b6dbcb360cd4af0ef5b73f6a2490a2be2cb443d0a8ce6eaa4f778",
+      "research/experiments/E285-engine-performance/evaluate.json": "f338a658dfac50a7854a803d00b2e8261f63983bada636f2cb26f57c8f8f4086",
+      "research/experiments/E285-engine-performance/observations.json": "886252c6657c6c97222f6a223f9d5422df02caaf6aeab8d71687473aed113ad9",
+      "research/datasets/D006-high-ratings/scores.json": "583cdc9078ac5722995e72a0ca6c8407c9e66a21818926f6f986ea02b52763db",
+      "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+      "research/experiments/E281-paired-accuracy/collect.mjs": "6ef084317c5db1b5b41295c3a71bfb6251ba45471433df98e51f4ec727b157d9",
+      "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+      "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+      "tools/calibration/engine-host.cjs": "1c1c1e635cc1ff43fdff8a1be921292500f79d8bbe1cff5e039934e37837b326",
+      "research/experiments/E282-rating-models/runner.mjs": "6c576049ba3c87b4250b24b1eb7c769b614705ccdc76d44e2f3942298a14f0ec",
+      "research/experiments/E285-engine-performance/study.mjs": "0dcd1ba48e60e2006abe6b141c51f17e1216c94a221cf16623b7f09758437442",
+      "research/experiments/E285-engine-performance/metrics.mjs": "f3d109eba396355e92aea88d77efcabe7d056e84c65b12db4ef42d4d51d189b8",
+      "research/experiments/E285-engine-performance/performance.mjs": "b78b99ad0883339d38e74db1daed0533ea5abf87198a4935f0fbb35c28b7521c",
+      "research/experiments/E285-engine-performance/lines.mjs": "a58b689cbab9522c444360dcacfcc19806f4de51c3b7e3bf3c33fcbffc83d131",
+      "research/experiments/E285-engine-performance/plan.md": "bd1866ae3913289ea6b92ae9ca831e30e1bc984cc8ec74bca79bd0dcf0d20efd",
+      "research/experiments/E284-high-ratings/train.json": "c971ba0523937df434d7bb0de89d05737ab8499aefd60c51402882f2df3041ad",
+      "research/experiments/E283-performance-review/train.json": "63a8caaaa8178a656cdaa2b383fe6437c789d85481bd118247ed43848b3557d4",
+      "lib/calibrated-review.js": "a94c6e27878f8277dfec6906f9d786c7156972c5e12c4ab1f40bce7a4944ed53",
+      "lib/variant.js": "ed8a442a5d394067008e54f7ae6b6d4790c280854d37c52a0aca540c7a0146d2",
+      "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef"
+    },
+    "protocols": {
+      "nodes19": {
+        "path": "engine/stockfish-19-lite-single.js",
+        "config": {
+          "version": "Stockfish 19 (identity verified at UCI startup)",
+          "majorVersion": 19,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-61e7af4bb97d.nnue",
+          "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+          "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+          "budget": {
+            "kind": "nodes",
+            "value": 160000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "bc72d5b25fa8ccff5c3b7c865f7171a0e4ecd3e946c3d4b545f021fce96046e5"
+      },
+      "nodes18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "nodes",
+            "value": 160000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "588549bd631bf1e0f8383018612b288e4f1b17517f73d0e46f42d800fd5578da"
+      }
+    },
+    "jobs": {
+      "nodes19": "b37c48f1a36daffd51bf089ff4a2e9965b0a7c4f7f40878d7e757fec190df3fd",
+      "nodes18": "56386acfcb9228902879220dabb4232acfe4bc6ee4bc9cacfd4fef6249d179e2"
+    },
+    "prior": "f338a658dfac50a7854a803d00b2e8261f63983bada636f2cb26f57c8f8f4086",
+    "seed": 285,
+    "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+    "workers": 12
+  },
+  "session": {
+    "revision": "ef2fd9f4903940013b226fff48f056328e5719fc",
+    "command": "node research/experiments/E286-deeper-review/collect.mjs resume",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "platform": "win32",
+    "node": "v26.13.0",
+    "started": 1798582984013
+  },
+  "artifact": {
+    "sha256": "52d7cbecc48ad022584c5c1a4eedf26978f706860747e1f5a02f9b961cbfa94a",
+    "bytes": 115966,
+    "uncompressedSha256": "73380fd880bd9954ca2c9e33ded0f704fcbd47126c9a29e85e75bc19f835bc19"
+  },
+  "projectedMinutes": 0.33250104166666666,
+  "projectedBytes": 256786.5,
+  "stats": {
+    "phase": "complete",
+    "done": 414,
+    "total": 414,
+    "workers": 0,
+    "calls": 829,
+    "workerMs": 240784
+  },
+  "elapsedMs": 67018
+}

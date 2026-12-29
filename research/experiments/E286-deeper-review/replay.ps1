@@ -1,0 +1,40 @@
+# From the repository root. Read only committed code and evidence in a new
+# export. Keep the existing guarded data snapshot and Git object database.
+$ErrorActionPreference = 'Stop'
+$study = 'research/experiments/E286-deeper-review'
+$oldSource = $env:E281_SOURCE
+$env:E281_SOURCE = if ($oldSource) { (Resolve-Path $oldSource).Path } else { (Resolve-Path 'scratch/verify-d001-qJi4j5').Path }
+$export = Join-Path $PWD.Path ('research/runs/E286/export-' + [guid]::NewGuid().ToString('N'))
+$paths = @('package.json','research/experiments/E285-engine-performance','lib/variant.js','research/experiments/E284-high-ratings','lib/chess.js','lib/public-scoring.js','lib/calibrated-review.js',
+  'data/calibration.json','engine/stockfish-19-lite-single.js','engine/stockfish-19-lite-single.wasm',
+  'engine/stockfish-nnue.js','engine/stockfish-nnue.wasm','tools/calibration/core.mjs',
+  'tools/calibration/io.mjs','tools/calibration/engine.mjs','tools/calibration/engine-host.cjs',
+  'tools/calibration/fit-rating.mjs','tools/calibration/fit-huber.mjs','research/data-policy.mjs',
+  'research/d001-format.mjs','research/fresh-format.mjs','research/datasets/D003-paired-prefix/manifest.json',
+  'research/datasets/D004-rating-prefix','research/datasets/D005-performance-review',
+  'research/experiments/E283-performance-review','research/datasets/D006-high-ratings',
+  'research/experiments/E282-rating-models','research/experiments/E008-human-quality-curves/code/queries.mjs',
+  'research/experiments/E281-paired-accuracy/panel.mjs','research/experiments/E281-paired-accuracy/collect.mjs',$study)
+try {
+  npm.cmd --prefix $env:E281_SOURCE run research:preflight -- D001 D002 --purpose train | Select-String 'passed|purpose|artifactCount'
+  if ($LASTEXITCODE) { throw 'Preflight failed' }
+  $ref = git rev-parse HEAD
+  if ($LASTEXITCODE) { throw 'Missing repository' }
+  New-Item -ItemType Directory -Path $export | Out-Null
+  $tar = "$export.tar"
+  git archive --format=tar -o $tar $ref -- $paths
+  if ($LASTEXITCODE) { throw 'Archive failed' }
+  tar.exe -xf $tar -C $export
+  if ($LASTEXITCODE) { throw 'Extraction failed' }
+  New-Item -ItemType Directory -Path "$export/research/runs/E284" | Out-Null
+  Copy-Item -LiteralPath 'research/runs/E284/frames' -Destination "$export/research/runs/E284/frames" -Recurse
+  Write-Output $export
+  Push-Location $export
+  try {
+    if ((git rev-parse HEAD) -ne $ref) { throw 'Revision changed' }
+    node --test "$study/*.test.mjs"
+    if ($LASTEXITCODE) { throw 'Tests failed' }
+    node "$study/study.mjs" replay
+    if ($LASTEXITCODE) { throw 'Replay failed' }
+  } finally { Pop-Location }
+} finally { $env:E281_SOURCE = $oldSource }
