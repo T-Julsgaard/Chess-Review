@@ -8242,6 +8242,11 @@ const CONTRIBUTORS = [
   { name: "Kakashi21O", username: "Kakashi21O", role: "Contributor" },
   { name: "T-Julsgaard", username: "T-Julsgaard", role: "Creator & lead developer" },
 ];
+// Authors of open and closed GitHub issues through #56. Contributors are credited above.
+const ISSUE_REPORTERS = [
+  "Lwies5170", "neuroflowinfinix", "R23RENNER", "T-Julsgaard", "titiyi",
+  "Trsitamskull", "UnaiZelaia", "vivanotica", "Xyvir",
+];
 const REPO_URL = "https://github.com/T-Julsgaard/Chess-Review";
 let _closeCredits = null;
 function openCredits() {
@@ -8266,6 +8271,14 @@ function openCredits() {
       ),
     ),
   );
+  const contributorLogins = new Set(CONTRIBUTORS.map(person => person.username.toLowerCase()));
+  const reporters = ISSUE_REPORTERS.filter(username => !contributorLogins.has(username.toLowerCase()));
+  const thanks = reporters.length ? el("section", { class: "credits-team credits-thanks", "aria-label": "Thanks to" },
+    el("h4", {}, "Thanks to"),
+    el("ul", { translate: "no" }, reporters.map(username =>
+      el("li", {}, el("a", { href: "https://github.com/" + username, target: "_blank", rel: "noopener noreferrer" }, username)),
+    )),
+  ) : null;
   const entries = [...CREDITS].reverse().map((c) =>
     el("a", { class: "credit-row", href: c.href, target: "_blank", rel: "noopener noreferrer" },
       el("div", { class: "credit-main" },
@@ -8297,7 +8310,7 @@ function openCredits() {
       "or sponsored by Chess.com or Lichess.",
       el("br"),
       "All trademarks belong to their respective owners."),
-    el("div", { class: "credits-list" }, contributors, ...entries),
+    el("div", { class: "credits-list" }, contributors, thanks, ...entries),
     el("div", { class: "credits-foot" },
       el("div", { class: "credits-foot-links" },
         el("a", { href: REPO_URL + "/blob/main/LICENSE", target: "_blank", rel: "noopener noreferrer" }, "Full license (GPLv3)"),

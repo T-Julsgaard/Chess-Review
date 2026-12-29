@@ -34,6 +34,18 @@ test('credits include Stockfish 19, upstream source and contributors',t=>{
   assert.equal(contributor.querySelector('.credit-by').textContent,'Contributor');
 });
 
+test('credits thank issue reporters once and skip contributors', t => {
+  const a = board(t);
+  a.call('openCredits');
+  const list = a.dom.window.document.querySelector('.credits-list');
+  const thanks = list.querySelector('.credits-team + .credits-thanks');
+  assert.equal(thanks.querySelector('h4').textContent, 'Thanks to');
+  const links = [...thanks.querySelectorAll('li a')];
+  assert.deepEqual(links.map(link => link.textContent), ['Lwies5170', 'R23RENNER', 'Trsitamskull', 'vivanotica', 'Xyvir']);
+  const profiles = [...list.querySelectorAll('.credit-person, .credits-thanks a')].map(link => link.href.toLowerCase());
+  assert.equal(new Set(profiles).size, profiles.length);
+});
+
 test('arrow settings remain attributes and cannot inject SVG markup', t => {
   const a = board(t);
   a.state.settings.arrowOpacity = '1"><script>bad()</script><g opacity="1';
