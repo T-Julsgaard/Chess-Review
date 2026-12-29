@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Chess} from '../../../lib/chess.js';
 import {choose} from './panel.mjs';
-import {fit,fitScalar,metric,interval,nll,baseline,quality} from './model.mjs';
+import {assess,fit,fitScalar,metric,interval,nll,baseline,quality} from './model.mjs';
 
 // Authored inputs only. No human labels or archive access.
 test('selection depends on history and ID, not game points or player strength',()=>{
@@ -39,4 +39,22 @@ test('signed mates affect choice but leave paired CP tests together',()=>{
   assert.equal(quality({...rows[1],top:true},baseline),100);
   assert.throws(()=>quality({...rows[1],best:{mate:0}},baseline));
   assert.deepEqual(interval([1,1,1]),[1,1]);
+});
+test('held-out results cannot enter either fit or determine the validation sample',()=>{
+  const rows=['train','validation','test'].flatMap(split=>Array.from({length:8},(_,i)=>({
+    split,cp:true,groups:['w'],y:i===7?0:1,best:{cp:150},top:false,
+    played:{cp:i===7?-50:50},foil:{cp:0},
+  })));
+  const first=assess(rows);
+  assert.equal(first.params.boundary,false);
+  assert(Math.abs(first.params.alpha-Math.log(7)/1.5)<1e-10);
+  const delta=1/(1+Math.exp(-first.params.alpha/2))-.5;
+  assert(Math.abs(first.params.beta-Math.log(7)/delta)<1e-10);
+  const changed=assess(rows.map(r=>r.split==='test'?{...r,y:1-r.y,played:r.foil,foil:r.played}:r));
+  assert.deepEqual(first.params,changed.params);
+  for(const name of ['outcome','choice']){
+    assert.deepEqual(first[name].validation,changed[name].validation);
+    assert.notEqual(first[name].test.candidate,changed[name].test.candidate);
+    assert.equal(changed[name].test.groups.w.status,'sparse');
+  }
 });
