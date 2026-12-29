@@ -1,7 +1,7 @@
 # Research index
 
-Updated: 2026-12-29. E287 reproduced. Grouping small losses with first
-choices increased disagreement on ordinary games.
+Updated: 2026-12-29. E288 compares both methods below 2500 using
+wins and losses by the same players.
 Other numerical work stays paused. P012 records the separately
 authorized production implementation. The usage-monitor schedule is cancelled.
 The [numerical review checkpoints](NUMERICAL-REVIEW.md) track the new batch and
@@ -15,6 +15,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | registered | [Paired protocol](experiments/E288-performance-tails/plan.md) | Register D008 and collect |
 | E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | reproduced | Disagreement rose from 14.34% to 15.79%. Short games also failed. | Keep components separate and test [comprehension](experiments/E287-decision-evidence/comprehension.md) |
 | D007 | [Decision evidence](datasets/D007-decision-evidence/README.md) | consumed by E287 | 270 games, 540 distinct accounts, none at 2500+ | Replay or diagnostics only, no tuning |
 | F031 | [Reviewing a costly move](findings/F031-decision-evidence.md) | recorded | The loss often survives an engine change even when its rank changes | Inspect the [offline preview](experiments/E287-decision-evidence/preview.html) |
@@ -189,7 +190,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-29 maintenance boundary these are `E288`, `D008`,
+directory first. At the 2026-12-29 maintenance boundary these are `E289`, `D009`,
 `F032`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
