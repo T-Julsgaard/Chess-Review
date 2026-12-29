@@ -1,0 +1,132 @@
+{
+  "stage": "train",
+  "revision": "78f4a3f4f15e8ade61aff3a7e08a7769c9687034",
+  "code": {
+    "research/experiments/E283-performance-review/study.mjs": "8774356a8dea89f1e07c3c3587d493f1a95df70555dd9f784b0b473c7cde2ff7",
+    "research/experiments/E283-performance-review/candidate.mjs": "683521f0157cad65ed7bf5fa10e073d3fa547ce39429e13d4f930559677214a9",
+    "research/experiments/E283-performance-review/audit.mjs": "f118d559b781b3d5079c830497cac322b8bd5d4fc2276e91a4238aaeace52168",
+    "research/experiments/E283-performance-review/plan.md": "827b8664384084b6be20559ddc1823e8e02e41918f2cd015acad68d41e6ea6f2",
+    "research/experiments/E283-performance-review/fresh.mjs": "50978b94ec17abad5fb4bfd6527c7d537fe5879efe910dcffeb9c89257e77295",
+    "research/experiments/E283-performance-review/performance.js": "dbe0bcb5beb3a2c8420e1551cabe0f2f9e62bc54599ceef95dfdbf9d05c3a21e",
+    "research/datasets/D004-rating-prefix/observations.json": "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+    "research/experiments/E282-rating-models/train.json": "64425572dc1463fe7847deac146b668337e2240cce3d02c88b097d0e0aead084",
+    "research/datasets/D005-performance-review/manifest.json": "f06cb42f04bdfa795b57d88a734dc1eb50d420cbd50f5d127b27abe155f5492d",
+    "research/experiments/E282-rating-models/features.mjs": "46b60e65362349e6a463db46e4a5455aa73f594251e258bf2eefb00897ebbae1",
+    "research/experiments/E282-rating-models/moves.mjs": "93c564f17a33d35c2104fe324842407a306d59fbeea9139e88faa6f65be10920",
+    "research/experiments/E282-rating-models/metrics.mjs": "85b21fdfa906de3480c054ff04b5be1378c93cbb9cbba3aed1a77f55fed11e2b",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "tools/calibration/fit-rating.mjs": "72ab8db3406184cbba121fda7a0e807029464d7228001db7c21fdc055cc5abc0",
+    "tools/calibration/fit-huber.mjs": "36ac87ced1ff71095ef9a5a1b1fad1184bf9af99ccad4c430525162bd570e346",
+    "data/calibration.json": "22366593977f4f910c060050ec2c6757b74c002924f8bc33cb8ee78792b55781"
+  },
+  "command": "node research/experiments/E283-performance-review/study.mjs train",
+  "seed": 283,
+  "protocols": {
+    "nodes19": {
+      "path": "engine/stockfish-19-lite-single.js",
+      "config": {
+        "version": "Stockfish 19 (identity verified at UCI startup)",
+        "majorVersion": 19,
+        "build": "stockfish.js lite single-threaded",
+        "network": "nn-61e7af4bb97d.nnue",
+        "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+        "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+        "budget": {
+          "kind": "nodes",
+          "value": 20000
+        },
+        "options": {
+          "Threads": 1,
+          "Hash": 32,
+          "MultiPV": 1,
+          "Skill Level": 20,
+          "UCI_LimitStrength": false,
+          "UCI_ShowWDL": true,
+          "UCI_Chess960": false
+        },
+        "reset": "ucinewgame + Clear Hash + isready before every search",
+        "tablebases": "none",
+        "perspective": "side to move at root",
+        "position": "startpos with full move history"
+      },
+      "digest": "fdb09212ed137b44394201739fadaf5a422827a98a182ed45820b89e959486c5"
+    },
+    "nodes18": {
+      "path": "engine/stockfish-nnue.js",
+      "config": {
+        "version": "Stockfish 18 (identity verified at UCI startup)",
+        "majorVersion": 18,
+        "build": "stockfish.js lite single-threaded",
+        "network": "nn-9067e33176e8.nnue",
+        "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+        "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+        "budget": {
+          "kind": "nodes",
+          "value": 20000
+        },
+        "options": {
+          "Threads": 1,
+          "Hash": 32,
+          "MultiPV": 1,
+          "Skill Level": 20,
+          "UCI_LimitStrength": false,
+          "UCI_ShowWDL": true,
+          "UCI_Chess960": false
+        },
+        "reset": "ucinewgame + Clear Hash + isready before every search",
+        "tablebases": "none",
+        "perspective": "side to move at root",
+        "position": "startpos with full move history"
+      },
+      "digest": "4659128c7e837baa9fb1b5131db27cdcaa064bbf09378dab6c5c1817946ce6c3"
+    },
+    "depth18": {
+      "path": "engine/stockfish-nnue.js",
+      "config": {
+        "version": "Stockfish 18 (identity verified at UCI startup)",
+        "majorVersion": 18,
+        "build": "stockfish.js lite single-threaded",
+        "network": "nn-9067e33176e8.nnue",
+        "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+        "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+        "budget": {
+          "kind": "depth",
+          "value": 16
+        },
+        "options": {
+          "Threads": 1,
+          "Hash": 16,
+          "MultiPV": 1,
+          "Skill Level": 20,
+          "UCI_LimitStrength": false,
+          "UCI_ShowWDL": true,
+          "UCI_Chess960": false
+        },
+        "reset": "ucinewgame + Clear Hash + isready before every search",
+        "tablebases": "none",
+        "perspective": "side to move at root",
+        "position": "startpos with full move history"
+      },
+      "digest": "a0b30bac4d4c2130e457dc6b5cbdd9e86845540646c4ff135721ee874a4b1d9b"
+    }
+  },
+  "node": "v26.13.0",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "inputs": {
+    "research/experiments/E282-rating-models/models.json.gz": "94838d25bd8f46915a6bcd4acf8c37602dfcf57cff2dda88e5c1d6ffd97cef04",
+    "research/datasets/D004-rating-prefix/nodes19-train.json.gz": "9653ebc4765373ae5ff0064822b636fb3ed722b88d2760eb299c00106def9c6c",
+    "research/datasets/D004-rating-prefix/nodes19-validation.json.gz": "83254b1087a11540d496ff8ad314b84f788d0656e1075ee63bcb4d8b86839608",
+    "research/datasets/D004-rating-prefix/nodes18-train.json.gz": "cdfee0c24bbadc9072259110a9fdc407317e92d89bc340a38decde5930437639",
+    "research/datasets/D004-rating-prefix/nodes18-validation.json.gz": "c0820df674e5042533c02ab2edd074df7ec181d23cfcd3cf98c0b84d545ae841"
+  },
+  "durationMs": 221361,
+  "peakKiB": 760552,
+  "result": "21f54445e38111822cd9d5a7ed3ab9ee99b29f9bfe9eeb8e50f5560e6b14185f",
+  "model": {
+    "bytes": 5069,
+    "sha256": "ae558747bc7e8210a242841922840a171502bd7a282ba17bcc3ab49baa9f1860",
+    "uncompressedSha256": "ea37931308725ecb133efc7abaafa2dfe65c329c5cfc7ae04d0bb8587760a3d5"
+  }
+}
