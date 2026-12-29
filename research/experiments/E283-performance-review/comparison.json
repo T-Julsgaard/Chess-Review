@@ -1,0 +1,35 @@
+{
+  "revision": "74ecef8706f8b3639ac09b7df40d1f3589c48673",
+  "command": "node research/experiments/E283-performance-review/check-comparison.mjs",
+  "code": {
+    "research/experiments/E283-performance-review/comparison.mjs": "636c9aea7fea1730e21c582e838840eb5e4abdf702aa14cb1dbe8d5b60e4856c",
+    "research/experiments/E283-performance-review/check-comparison.mjs": "30332da7644c4722c9b740ddb23d8dff9c5ddc96c02314e9c6f64cbda26c7072",
+    "research/experiments/E283-performance-review/performance.js": "dbe0bcb5beb3a2c8420e1551cabe0f2f9e62bc54599ceef95dfdbf9d05c3a21e",
+    "research/experiments/E283-performance-review/candidate.mjs": "683521f0157cad65ed7bf5fa10e073d3fa547ce39429e13d4f930559677214a9",
+    "research/experiments/E282-rating-models/train.json": "64425572dc1463fe7847deac146b668337e2240cce3d02c88b097d0e0aead084",
+    "research/datasets/D004-rating-prefix/observations.json": "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53"
+  },
+  "results": {
+    "sf19": {
+      "trainingSides": 5700,
+      "counts": {
+        "comparison": 1732,
+        "support": 25,
+        "easy": 43
+      }
+    },
+    "sf18": {
+      "trainingSides": 1876,
+      "counts": {
+        "comparison": 615,
+        "support": 54,
+        "easy": 7
+      }
+    }
+  },
+  "purpose": "development routing only",
+  "freeze": "64425572dc1463fe7847deac146b668337e2240cce3d02c88b097d0e0aead084",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "node": "v26.13.0",
+  "durationMs": 179571
+}
