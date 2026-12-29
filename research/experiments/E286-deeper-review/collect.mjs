@@ -4,8 +4,8 @@ import {once} from 'node:events';
 import os from 'node:os';
 import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
-import {Engine} from '../../../tools/calibration/engine.mjs';
-import {hash,json,head,fingerprints} from '../E281-paired-accuracy/panel.mjs';
+import {Engine,engineConfig} from '../../../tools/calibration/engine.mjs';
+import {hash,json,head,read,fingerprints} from '../E281-paired-accuracy/panel.mjs';
 import {digest,atomic,pack,unpack} from '../E282-rating-models/evidence.mjs';
 import {acquire} from '../E282-rating-models/runner.mjs';
 import {committed} from '../E282-rating-models/compact.mjs';
@@ -112,7 +112,8 @@ if(['pause','status'].includes(action)){
     const lines=Object.fromEntries(names.map(n=>[n,queries[n].map((_,i)=>saved.get(path(n,i)))]));
     const raw=Buffer.from(JSON.stringify(lines)),gz=gzipSync(raw);
     assert.deepEqual(code,await fingerprints(Object.keys(code)));
-    assert.deepEqual(protocols,await configs());
+    for(const {path,config} of Object.values(protocols))
+      assert.deepEqual(config,await engineConfig(path,{kind:'nodes',value:160000}));
     await atomic(study+'/searches.json.gz',gz);
     const artifact={sha256:hash(gz),bytes:gz.length,uncompressedSha256:hash(raw)};
     await atomic(study+'/observations.json',json({id,code,binding,session,artifact,projectedMinutes,projectedBytes,
