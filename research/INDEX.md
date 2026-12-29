@@ -15,7 +15,8 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
-| E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | registered | [Paired protocol](experiments/E288-performance-tails/plan.md) | Register D008 and collect |
+| E288 | [Exceptional games below 2500](experiments/E288-performance-tails/RESULT.md) | running | [Paired protocol](experiments/E288-performance-tails/plan.md) | Collect, compare and replay |
+| D008 | [Paired wins and losses](datasets/D008-performance-tails/README.md) | registered | 200 disjoint pairs, all quotas filled | Reserved for E288 |
 | E287 | [Decision evidence](experiments/E287-decision-evidence/RESULT.md) | reproduced | Disagreement rose from 14.34% to 15.79%. Short games also failed. | Keep components separate and test [comprehension](experiments/E287-decision-evidence/comprehension.md) |
 | D007 | [Decision evidence](datasets/D007-decision-evidence/README.md) | consumed by E287 | 270 games, 540 distinct accounts, none at 2500+ | Replay or diagnostics only, no tuning |
 | F031 | [Reviewing a costly move](findings/F031-decision-evidence.md) | recorded | The loss often survives an engine change even when its rank changes | Inspect the [offline preview](experiments/E287-decision-evidence/preview.html) |
