@@ -1,6 +1,10 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E312](experiments/E312-gradual-peers/RESULT.md) removed all 164
+best-move drops with gradual weighting. Reducing the adjustment lowered
+852 further cuts to 525 but failed subgroup and responsiveness checks.
+[Explore the changes](experiments/E312-gradual-peers/report.html).
 [E311](experiments/E311-sf19-peers/RESULT.md) improved SF19 Peers on
 same-player tactical comparisons from 60.1% to 66.2%, tying Moves only.
 Strength and absolute rating concerns remain. [Compare groups](experiments/E311-sf19-peers/report.html).
@@ -196,6 +200,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E309 | [Depth-16 context](experiments/E309-depth-context/RESULT.md) | reproduced | Separate SF18 and SF19 effects | Development only |
 | E310 | [Engine switch](experiments/E310-engine-switch/RESULT.md) | reproduced | Paired peer and Moves only changes | Development only, hold default |
 | E311 | [SF19 peers](experiments/E311-sf19-peers/RESULT.md) | reproduced | Accuracy and lost endings | Ending rule passed development performance checks only |
+| E312 | [Gradual peers](experiments/E312-gradual-peers/RESULT.md) | reproduced | Downward changes, stability and engine disagreements | No candidate cleared all checks |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

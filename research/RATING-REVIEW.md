@@ -18,6 +18,13 @@ of already below-account estimates before considering a rollout. This
 model is only in the [offline comparison](experiments/E311-sf19-peers/report.html).
 Developer tools still use the previously approved comparison.
 
+[E312](experiments/E312-gradual-peers/RESULT.md) found 809 of the 852
+further cuts also occurred with full accuracy. Gradual weighting kept
+best moves from lowering estimates. At 75% adjustment it resolved 408
+cuts and introduced 81, leaving 525. All three candidates failed subgroup
+checks. The protective floor penalized 314 best moves. Keep all versions
+in [research](experiments/E312-gradual-peers/report.html).
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.

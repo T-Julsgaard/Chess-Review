@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockfish 19 · Downward changes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b20;color:#eff4f4;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:40px auto}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:12px 0}
+h2{font-size:22px;margin:0 0 7px}p{color:#bdcdd2;margin:8px 0 14px;max-width:85ch}
+header,section{margin-bottom:20px}section{border:1px solid #36444a;border-radius:16px;background:#1a262c;padding:clamp(15px,3vw,26px)}
+strong,a,output{color:#b7ec8e}label,small{font-size:14px;color:#c3d2d7}small{display:block}
+select{font:inherit;background:#253841;color:#fff;border:1px solid #698089;border-radius:7px;padding:8px 12px;max-width:100%}
+input{display:block;width:100%;margin:16px 0;accent-color:#b7ec8e}
+b,td,output{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #37464e}th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:#c3d2d7}.scroll{overflow:auto}footer{margin:24px 0;color:#b9c9d0}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.nums div{padding:14px;background:#22333d;border-radius:10px;flex:1;min-width:135px}
+b{display:block;font-size:26px;color:#dfebf1}tr:nth-child(2){color:#9ed2ed}tr:nth-child(4){color:#b7ec8e}
+@media(max-width:550px){main{margin:20px auto}th,td{font-size:13px}}
+</style>
+<main><header><strong>RESEARCH &nbsp; / &nbsp; E312 &nbsp; / &nbsp; STOCKFISH 19 LITE</strong>
+<h1>What happened to the 852?</h1>
+<p>Current Peers already put these games below the player’s rounded account rating. The previous experiment lowered them further. A poor game can deserve a lower score. This audit asks which changes survive and whether we still recognize the cleaner game.</p>
+<label for="group">Starting rating or sample &nbsp;</label>
+<select id="group"><option value="all">All players</option><option value="general">Unstratified sample</option>
+<option value="below">Below 800</option><option value="lower">800–999</option><option value="midLow">1000–1399</option>
+<option value="midHigh">1400–1799</option><option value="upper">1800–2499</option></select></header>
+<section aria-live="polite"><h2>Which games moved down again?</h2>
+<div class="nums"><div><b id="below"></b>already below</div><div><b id="hard"></b>previous cuts</div><div><b id="players"></b>players affected</div><div><b id="both"></b>still cut at 75%</div></div>
+<div class="scroll"><table><thead><tr><th>Rating method</th><th>Further cuts</th><th>Resolved</th><th>New cuts</th><th>Cut ≥100</th><th>Cleaner game</th></tr></thead><tbody id="changes"></tbody></table></div>
+<p id="note"></p>
+<small>Resolved and new counts compare with the hard cutoff. The size of each cut is measured against current SF19 Peers. A clean game is identified by fewer tactical errors per decision. A tie earns half a point.</small>
+<p id="risk"></p>
+<small>Only 43 pairs qualified below 800. The groups are exploratory and overlap with the unstratified sample.</small></section>
+<section><h2>Did a best move ever lower the score?</h2>
+<p>Across 55,183 best moves appended after at least ten decisions, the hard cutoff lowered 164 displays. Both gradual versions lowered <strong>zero</strong>. Guard lowered 314 when protection switched off.</p>
+<p>The 75% version produced fewer cuts overall but lost ground on the cleaner-game test below 800, at 800–999 and at 1400–1799 versus the hard cutoff. No candidate passed every development check.</p></section>
+<section><h2>How much should one move count?</h2><p>The old experiment dropped an entire ending once it became long enough. Gradual weighting scores each move separately. Drag to see how much a move counts when the best available move gives the player different chances.</p>
+<label for="chance">Expected points before the move</label><input id="chance" type="range" min="0" max="100" step="0.5" value="17.5">
+<output id="weight" for="chance"></output><p>At 0.35 expected points or higher, a move counts fully. At zero, a move cannot inflate the score. A comeback restores weight. This example changes no game data.</p></section>
+<section><h2>Reading the comparison</h2>
+<p><strong>Accuracy</strong> compares the full game’s move quality with similarly rated players. <strong>Hard cutoff</strong> excludes certain long endings after a decisive error. <strong>Gradual</strong> uses the slider formula without revising earlier moves.</p>
+<p><strong>Gradual at 75%</strong> keeps three quarters of the proposed rating change from the account. <strong>Guard</strong> also prevents a further drop if Current is already below the account. This can switch off suddenly. The number of cuts alone cannot choose the best model.</p>
+<p>These are development data. No independent reviewer has judged these games. None of the candidate models is installed.</p></section>
+<footer><a href="RESULT.md">Study results</a> · <a href="../E311-sf19-peers/report.html">Previous comparison</a></footer>
+</main><script>
+const data={"all":{"s":{"games":6645,"below":2847,"accuracy":{"cuts":866,"resolved":43,"newCuts":57,"kept":809,"cut100":680,"aboveToBelow":1059,"players":741},"ending":{"cuts":852,"resolved":0,"newCuts":0,"kept":852,"cut100":666,"aboveToBelow":1047,"players":729},"smooth":{"cuts":757,"resolved":263,"newCuts":168,"kept":589,"cut100":565,"aboveToBelow":932,"players":651},"reduced":{"cuts":525,"resolved":408,"newCuts":81,"kept":444,"cut100":353,"aboveToBelow":899,"players":472},"guard":{"cuts":0,"resolved":852,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":899,"players":0},"shipped":{"cuts":0,"resolved":852,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":1179,"accuracy":{"rate":0.6653944020356234},"ending":{"rate":0.6624257845631891},"smooth":{"rate":0.6395250212044106},"reduced":{"rate":0.6433418150975403},"guard":{"rate":0.6429177268871925},"shipped":{"rate":0.6013570822731128},"moves":{"rate":0.6624257845631891}}},"general":{"s":{"games":4500,"below":1915,"accuracy":{"cuts":563,"resolved":28,"newCuts":35,"kept":528,"cut100":443,"aboveToBelow":700,"players":481},"ending":{"cuts":556,"resolved":0,"newCuts":0,"kept":556,"cut100":434,"aboveToBelow":700,"players":476},"smooth":{"cuts":505,"resolved":178,"newCuts":127,"kept":378,"cut100":369,"aboveToBelow":611,"players":435},"reduced":{"cuts":338,"resolved":277,"newCuts":59,"kept":279,"cut100":233,"aboveToBelow":588,"players":304},"guard":{"cuts":0,"resolved":556,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":588,"players":0},"shipped":{"cuts":0,"resolved":556,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":721,"accuracy":{"rate":0.6664355062413315},"ending":{"rate":0.6643550624133149},"smooth":{"rate":0.6477115117891817},"reduced":{"rate":0.6504854368932039},"guard":{"rate":0.6456310679611651},"shipped":{"rate":0.5998613037447988},"moves":{"rate":0.6636615811373093}}},"below":{"s":{"games":171,"below":81,"accuracy":{"cuts":32,"resolved":3,"newCuts":2,"kept":30,"cut100":27,"aboveToBelow":39,"players":27},"ending":{"cuts":33,"resolved":0,"newCuts":0,"kept":33,"cut100":31,"aboveToBelow":39,"players":27},"smooth":{"cuts":31,"resolved":6,"newCuts":4,"kept":27,"cut100":24,"aboveToBelow":39,"players":26},"reduced":{"cuts":23,"resolved":12,"newCuts":2,"kept":21,"cut100":15,"aboveToBelow":38,"players":21},"guard":{"cuts":0,"resolved":33,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":38,"players":0},"shipped":{"cuts":0,"resolved":33,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":43,"accuracy":{"rate":0.627906976744186},"ending":{"rate":0.6162790697674418},"smooth":{"rate":0.5581395348837209},"reduced":{"rate":0.5465116279069767},"guard":{"rate":0.5697674418604651},"shipped":{"rate":0.5813953488372093},"moves":{"rate":0.6162790697674418}}},"lower":{"s":{"games":852,"below":373,"accuracy":{"cuts":141,"resolved":7,"newCuts":13,"kept":128,"cut100":108,"aboveToBelow":154,"players":115},"ending":{"cuts":135,"resolved":0,"newCuts":0,"kept":135,"cut100":108,"aboveToBelow":150,"players":111},"smooth":{"cuts":115,"resolved":37,"newCuts":17,"kept":98,"cut100":91,"aboveToBelow":141,"players":96},"reduced":{"cuts":84,"resolved":59,"newCuts":8,"kept":76,"cut100":58,"aboveToBelow":136,"players":73},"guard":{"cuts":0,"resolved":135,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":136,"players":0},"shipped":{"cuts":0,"resolved":135,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":207,"accuracy":{"rate":0.714975845410628},"ending":{"rate":0.7028985507246377},"smooth":{"rate":0.6763285024154589},"reduced":{"rate":0.6714975845410628},"guard":{"rate":0.678743961352657},"shipped":{"rate":0.6014492753623188},"moves":{"rate":0.642512077294686}}},"midLow":{"s":{"games":1749,"below":742,"accuracy":{"cuts":233,"resolved":8,"newCuts":14,"kept":219,"cut100":176,"aboveToBelow":267,"players":196},"ending":{"cuts":227,"resolved":0,"newCuts":0,"kept":227,"cut100":168,"aboveToBelow":260,"players":190},"smooth":{"cuts":178,"resolved":84,"newCuts":35,"kept":143,"cut100":134,"aboveToBelow":233,"players":152},"reduced":{"cuts":124,"resolved":122,"newCuts":19,"kept":105,"cut100":87,"aboveToBelow":226,"players":109},"guard":{"cuts":0,"resolved":227,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":226,"players":0},"shipped":{"cuts":0,"resolved":227,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":335,"accuracy":{"rate":0.6537313432835821},"ending":{"rate":0.6582089552238806},"smooth":{"rate":0.6402985074626866},"reduced":{"rate":0.6507462686567164},"guard":{"rate":0.6507462686567164},"shipped":{"rate":0.6},"moves":{"rate":0.6761194029850747}}},"midHigh":{"s":{"games":2568,"below":1082,"accuracy":{"cuts":316,"resolved":14,"newCuts":19,"kept":297,"cut100":259,"aboveToBelow":409,"players":276},"ending":{"cuts":311,"resolved":0,"newCuts":0,"kept":311,"cut100":246,"aboveToBelow":406,"players":273},"smooth":{"cuts":305,"resolved":82,"newCuts":76,"kept":229,"cut100":231,"aboveToBelow":361,"players":267},"reduced":{"cuts":213,"resolved":139,"newCuts":41,"kept":172,"cut100":141,"aboveToBelow":351,"players":195},"guard":{"cuts":0,"resolved":311,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":351,"players":0},"shipped":{"cuts":0,"resolved":311,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":433,"accuracy":{"rate":0.6524249422632794},"ending":{"rate":0.651270207852194},"smooth":{"rate":0.6189376443418014},"reduced":{"rate":0.6235565819861432},"guard":{"rate":0.6177829099307159},"shipped":{"rate":0.6154734411085451},"moves":{"rate":0.6628175519630485}}},"upper":{"s":{"games":1305,"below":569,"accuracy":{"cuts":144,"resolved":11,"newCuts":9,"kept":135,"cut100":110,"aboveToBelow":190,"players":127},"ending":{"cuts":146,"resolved":0,"newCuts":0,"kept":146,"cut100":113,"aboveToBelow":192,"players":128},"smooth":{"cuts":128,"resolved":54,"newCuts":36,"kept":92,"cut100":85,"aboveToBelow":158,"players":110},"reduced":{"cuts":81,"resolved":76,"newCuts":11,"kept":70,"cut100":52,"aboveToBelow":148,"players":74},"guard":{"cuts":0,"resolved":146,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":148,"players":0},"shipped":{"cuts":0,"resolved":146,"newCuts":0,"kept":0,"cut100":0,"aboveToBelow":0,"players":0}},"r":{"pairs":161,"accuracy":{"rate":0.6708074534161491},"ending":{"rate":0.6614906832298136},"smooth":{"rate":0.6677018633540373},"reduced":{"rate":0.6708074534161491},"guard":{"rate":0.6677018633540373},"shipped":{"rate":0.5714285714285714},"moves":{"rate":0.6708074534161491}}}};
+const get=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+const names={accuracy:'Accuracy',ending:'Hard cutoff',smooth:'Gradual',reduced:'Gradual at 75%',guard:'Guard'};
+const rate=x=>(100*x).toFixed(1)+'%';
+function render(){
+ const {s,r}=data[get('group').value];
+ for(const [id,n] of Object.entries({below:s.below,hard:s.ending.cuts,players:s.ending.players,both:s.reduced.kept}))get(id).textContent=fmt(n);
+ const body=get('changes');body.replaceChildren();
+ for(const [k,name] of Object.entries(names)){
+   const t=s[k],tr=body.insertRow();
+   for(const v of [name,fmt(t.cuts),fmt(t.resolved),fmt(t.newCuts),fmt(t.cut100),rate(r[k].rate)])tr.insertCell().textContent=v;
+ }
+ get('note').textContent=fmt(s.games)+' games and '+fmt(r.pairs)+' qualifying pairs. Current SF19 Peers scored '+rate(r.shipped.rate)+' and Moves only scored '+rate(r.moves.rate)+' on these pairs.';
+ get('risk').textContent='Among games starting at or above the rounded account rating, '+fmt(s.reduced.aboveToBelow)+' crossed below it with Gradual at 75%. These are outside the further-cut counts.';
+}
+function curve(){
+ const p=Number(get('chance').value)/100,x=Math.min(p/.35,1);
+ get('weight').textContent=p.toFixed(3)+' expected points → '+rate(x*x*(3-2*x))+' of normal weight';
+}
+get('group').addEventListener('change',render);get('chance').addEventListener('input',curve);render();curve();
+</script></html>
