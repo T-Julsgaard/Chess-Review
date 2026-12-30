@@ -1,8 +1,33 @@
 # Rating research · Readiness checklist
 
 2026-12-30. **Ready for design review. No numerical replacement
-cleared the release checks.** No production changes, invitations
+cleared the release checks.** The owner authorized an opt-in comparison
+in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
+
+## Compare your own games
+
+Open a reviewed game and choose **Settings → Developer tools → Engine**.
+The table shows White and Black side by side. Switch views without
+changing the game or restarting its analysis. The selection persists.
+
+- **Current** shows today's estimate using your regular rating setting.
+  Peers measures this game relative to similarly rated players.
+  Moves only estimates Lichess blitz strength without the account rating.
+- **Preview** keeps the scoring and adds method labels and warnings.
+  Click either estimate for details. Look for an explanation when the
+  estimate equals the recorded rating or the two sides use different methods.
+- **Model test** estimates strength from moves and optional clock data
+  using the experimental E284 model. Compare it directly with **Moves only**
+  in the table. The signed difference compares Model test with **Current**,
+  which can instead be Peers. A larger number does not establish accuracy.
+
+If Stockfish 18 needs extra scores, choose **Calculate comparison**.
+This runs one local worker and can be cancelled. Extra scores are discarded
+on changing games, restarting analysis or closing the tab. Return to
+**Current** to restore the usual display. Change the actual Stockfish build
+or regular rating method under the separate **Settings → Engine** category.
+See [P013](promotions/P013-developer-rating-comparison.md) for reproduction and limits.
 
 [Open the current offline comparison](experiments/E307-rating-details/review.html)
 in a browser from the local checkout. Select either player’s
@@ -45,7 +70,7 @@ rules and the wording still require a product decision.
 | Are beginners protected? | [E304](experiments/E304-under-800/RESULT.md) found 120 large peer estimate rises in 120 qualifying cases among 1,217 new players below 800. Moves only often fell | Avoid a universal correction. Check beginner and intermediate groups separately |
 | Can a single game predict strength? | [E303](experiments/E303-beginner-evidence/RESULT.md) lowered general mean absolute error from 293 to 230 on SF19 and 290 to 229 on SF18. It lowered 173 and 197 already-low or correct predictions. No useful range passed | Reject the substitution. Preserve account strength and separate game evidence |
 | What would a player see? | [E307](experiments/E307-rating-details/RESULT.md) verified the revised overview, details, timing and search parity | Review warning scope, wording and discoverability. Check comprehension, accessibility and translations before release |
-| Is the extension ready? | [Local independent review kit](experiments/E296-protect-strength/review.md) prepared. Zero reviewer judgments claimed | User review before implementation. Separate approval required for recruitment, distribution and handling returns |
+| Is the extension ready? | [Local independent review kit](experiments/E296-protect-strength/review.md) prepared. Zero reviewer judgments claimed | Owner review before general rollout. Separate approval required for recruitment, distribution and handling returns |
 
 ## Limits and review
 

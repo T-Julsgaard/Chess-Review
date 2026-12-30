@@ -7,7 +7,8 @@ peer warning would misrepresent SF18's depth-16 calculation.
 a conservative correction on 2,215 players. Keep the prior scores.
 [E307](experiments/E307-rating-details/RESULT.md) reproduced 2600
 and 3150 on the same 3200 game. [Compare locally](experiments/E307-rating-details/review.html).
-Ready for owner review. No production changes.
+[P013](promotions/P013-developer-rating-comparison.md) adds an opt-in
+comparison in Developer tools. Default scoring remains unchanged.
 [E306](experiments/E306-match-rate/RESULT.md) found agreement ranked
 tactical pairs worse than Moves only. Keep the count in details.
 [E305](experiments/E305-rating-preview/RESULT.md) reproduced the
@@ -85,6 +86,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| P013 | [Developer rating comparison](promotions/P013-developer-rating-comparison.md) | implemented locally | Compare Current, E307 Preview and experimental E284 on the same review. No default change | Owner review. Hold release of numerical changes |
 | P012 | [Unsupported rating comparisons](promotions/P012-rating-fallback.md) | implemented locally | Per-player Moves only fallback and method disclosure. Preserves supported comparisons and both fitted models | Validate single-game estimates separately by player pool, rating band and game length before making stronger claims |
 | P011 | [Decisive Brilliant verification](promotions/P011-brilliant-verification.md) | implemented locally | Targeted second lines, forced mate exception and two-line Insights. Both engines and four composed Chrome examples checked | Keep forcing checks out of material grading. Real-world precision remains unmeasured |
 | P010 | [Lightweight engine explanations](promotions/P010-lightweight-engine-explanations.md) | implemented locally | 2,024 production tests, source verification and three Chrome layouts pass; saved-PV threats and selected static board facts; research acceptance unchanged | Gather feedback on concise Insights explanations; no extra explanation searches |

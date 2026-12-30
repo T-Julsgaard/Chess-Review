@@ -7,6 +7,7 @@ import { BADGE_APPEARANCES, BADGE_FONTS, MOVE_GRADE_CONFIG, moveGrade, gradeText
 import { CATEGORY_SYMBOLS, CATEGORY_SYMBOL_OPTIONS, categoryBadgeSymbol, cleanBadgeSymbols } from '../../lib/category-badges.js';
 import { CATEGORY_LABEL_FONT, categoryLabelPng } from '../../lib/category-label.js';
 import {expectedPoints, SF19_OUTCOME} from '../../lib/public-scoring.js';
+import {createRatingComparison, createButton as ratingButton, ratingViews} from '../../lib/rating-comparison.js';
 import {calibratedReview,scoringEvidenceComplete,ratingEvidenceComplete,ratingSearchPlan} from '../../lib/calibrated-review.js';
 import {gameStatistics,GAME_PHASES,criticalReply,CLEAR_WIN_CP} from '../../lib/game-statistics.js';
 import {PANEL_DESIGNS,panelDesign,normalizePanelDesigns} from '../../lib/panel-designs.js';
@@ -91,7 +92,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     BADGE_APPEARANCES, BADGE_FONTS, MOVE_GRADE_CONFIG, moveGrade, gradeText, gradeLabel, gradeSvg, puzzleResultBadge, CHECKMATE_BADGES, checkmateBadgeSvg, matedKingSquare, mateMark,
     CATEGORY_SYMBOLS, CATEGORY_SYMBOL_OPTIONS, categoryBadgeSymbol, cleanBadgeSymbols,
     moveAnimationDuration, MOVE_ANIMATION_EASING,
-    criticalReply, CLEAR_WIN_CP,
+    criticalReply, CLEAR_WIN_CP, createRatingComparison, ratingButton, ratingViews,
     CATEGORY_LABEL_FONT, categoryLabelPng,
     expectedPoints, SF19_OUTCOME, calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan, gameStatistics, GAME_PHASES, PANEL_DESIGNS, panelDesign, normalizePanelDesigns, createOverviewReveal, createAccuracyNavigation, phasePerformance, analyseCalibratedPosition,
     Engine: class { constructor() { throw Error('Unexpected real engine'); } },

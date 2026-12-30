@@ -16,6 +16,7 @@ import { browserAPI as platformAPI } from "./browser-compat.js";
 import { resetSettingsForRelease } from "./release-settings.js";
 import { expectedPoints, SF19_OUTCOME } from "./lib/public-scoring.js";
 import { calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan } from "./lib/calibrated-review.js";
+import { createRatingComparison, createButton as ratingButton, ratingViews } from "./lib/rating-comparison.js";
 import { gameStatistics, GAME_PHASES, criticalReply, CLEAR_WIN_CP } from "./lib/game-statistics.js";
 import { PANEL_DESIGNS, panelDesign, normalizePanelDesigns } from "./lib/panel-designs.js";
 import { UI_SETUPS, MODERN_LAYOUT } from "./lib/ui-setups.js";
@@ -432,6 +433,7 @@ const DEFAULT_SETTINGS = {
   clsMistakeLoss: 1.2, // minimum eval lost for a move to count as a Mistake / a punishable slip
   clsMissTol: 0.5,     // how close to giving back the whole advantage still counts as a Miss
   ratingMode: "context",
+  devRatingView: "current",
   // Metric ids starred on the Advanced page; they gather in a Starred group at the top.
   starredStats: [],
 };
@@ -1513,6 +1515,18 @@ function estimateElo(acc, rating, side = null) {
   return Number.isFinite(value) ? round50(Math.max(0, Math.min(5000, value))) : null;
 }
 
+const ratingComparison = createRatingComparison(() => {
+  // A different game or view may be active when the local weights arrive.
+  if (S.settings.devRatingView === "model" && UI.stats) renderStats();
+  else refreshRatingComparison();
+});
+
+function refreshRatingComparison() {
+  if (S.settingsTab !== "developer" || !S.setOpen.Engine || !UI.settings || UI.settings.hidden) return;
+  const panel = UI.settings.querySelector(".rating-comparison");
+  if (panel) ratingComparison.fill(panel, S, CALIB, () => new Engine(ENGINE_BUILDS.nnue));
+}
+
 // Show the method actually used for each player, including mixed-mode games.
 function ratingValue(side, busy, {original = false, category} = {}) {
   const props = {class: original ? 'est-rating' : 'acc-elo'};
@@ -1522,6 +1536,13 @@ function ratingValue(side, busy, {original = false, category} = {}) {
     props.style = {color: QUALITY[category].color};
   }
   if (busy) return el(tag, props, accuracyPendingValue());
+  const view = S.settings.devRatingView;
+  if ((view === "preview" || view === "model") && !S.blank && S.calibrated && CALIB) {
+    const detail = ratingComparison.detail(S, CALIB, side, view);
+    const button = ratingButton(document, detail, {original, category, color: side});
+    if (category) button.style.color = QUALITY[category].color;
+    return button;
+  }
   const rating = estimateElo(S.accElo[side], S.players[side]?.rating, side);
   const method = S.calibrated?.[side]?.ratingMethod;
   if (method) {
@@ -5478,6 +5499,7 @@ function renderModernAdvanced(sides, busy) {
 const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band'];
 const SPLIT_SCORE_DESIGNS = ['phases-gauge', 'phases-band'];
 function renderStats() {
+  refreshRatingComparison();
   const design = panelDesign('accuracy', S.settings);
   const phaseReport2 = design === 'phases2';
   const phaseModern = MODERN_ACCURACY_DESIGNS.includes(design);
@@ -5487,7 +5509,8 @@ function renderStats() {
   // those updates must not count the totals up again (revealOnce).
   const revealOnce = JSON.stringify([design, S.batchGen, S.meSide]);
   const revealKey = JSON.stringify([design, S.batchGen, S.meSide, S.acc, S.calibrated?.w.rating, S.calibrated?.b.rating,
-    S.calibrated?.w.ratingMethod, S.calibrated?.b.ratingMethod, i18n.language, S.gameStats]);
+    S.calibrated?.w.ratingMethod, S.calibrated?.b.ratingMethod, i18n.language, S.gameStats,
+    S.settings.devRatingView, S.settings.devRatingView === "model" && [ratingComparison.status, ratingComparison.revision]]);
   const animate = S.settings.uiAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (reveal && !S.analyzing && !S.accuracyPage && animate
       && overviewReveal.matches(UI.stats.firstChild, S.positions, revealKey)) return;
@@ -7341,12 +7364,27 @@ function soundSettings() {
     }}, "Reset all sound settings"),
   );
 }
+function developerEngine() {
+  const panel = el("div", {class:"rating-comparison", "aria-live":"polite"});
+  ratingComparison.fill(panel, S, CALIB, () => new Engine(ENGINE_BUILDS.nnue));
+  const help = {
+    current: "The regular estimate uses your selected rating method. Switching views keeps the same analysis.",
+    preview: "Same scoring, with method labels and warnings for short or inconclusive games. Click an estimate for details.",
+    model: "Experimental Lichess blitz strength from moves and timing, ignoring account ratings. Click an estimate for details.",
+  };
+  return el("div", {class:"rating-lab", lang:"en", translate:"no"},
+    seg("Rating view", "devRatingView", Object.keys(ratingViews), null, key => ratingViews[key]),
+    el("p", {}, help[S.settings.devRatingView] || help.current),
+    panel);
+}
+
 function developerSettings() {
   return el("div", {},
     section("Developer debugger",
       el("button", {class:"set-reset","data-debug":"screen-previews",onclick:openScreenSizePreview}, "Open screen-size preview"),
       el("div", {class:"set-row hint"},el("span",{class:"set-note"},"Preview layouts at different screen sizes. Changes are not saved.")),
     ),
+    section("Engine", S.setOpen.Engine && developerEngine()),
   );
 }
 
@@ -8083,6 +8121,7 @@ async function setSetting(key, value) {
   await writeSettings({ [key]: value, ...setupPatch }, key === "badgeSymbols" ? ["badgeSymbols"] : []);
   applySettings();
   if (key === "reviewMode") { renderCoachAvatar(); paintBoard(); renderReview(); fitViewport(); }
+  if (key === "devRatingView") { statsRefs = null; hideQTip(); renderStats(); }
   if (design?.panel.startsWith('accuracy')) { statsRefs = null; hideQTip(); renderStats(); if(key==='accuracyDesign')reflowAccuracy(accuracyLayoutExpanded()); }
   if (key === 'movesDesign') updateMovesDesign();
   if (key === 'engineDesign') renderEngineCurrent();
@@ -9490,6 +9529,7 @@ function scheduleReanalyze(preserveCompleted = false) {
   }, 400);
 }
 function terminateEngines() {
+  ratingComparison.reset();
   if (S.evalEngines) for (const e of S.evalEngines) { try { e.terminate(); } catch {} }
   S.evalEngines = [];
 }

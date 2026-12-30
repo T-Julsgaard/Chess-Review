@@ -371,6 +371,20 @@ test('closing the tab mid-morph cleans up without a late swap', async t => {
   assert.equal(p.card(), null); assert.deepEqual(p.highlighted(), []);
 });
 
+test('Escape in rating details reaches the dialog and leaves the first-run tour open', async t => {
+  const p = setup(t), controller = p.mount();
+  await controller.ready;
+  await settle();
+  const dialog = p.document.createElement('dialog'), close = p.document.createElement('button');
+  dialog.open = true;
+  dialog.append(close);
+  p.document.body.append(dialog);
+  const event = new p.dom.window.KeyboardEvent('keydown', {key:'Escape', bubbles:true, cancelable:true});
+  assert.equal(close.dispatchEvent(event), true);
+  assert.ok(p.card());
+  controller.dispose();
+});
+
 for (const step of [0, 1, 2, 3]) {
   for (const dismissal of ['[data-section=playstyle]', '[data-section=learn]', '.learn-entry-button', 'Escape', 'pagehide']) {
     test(`closing step ${step + 1} with ${dismissal} cleans up and never repeats on reopen`, async t => {

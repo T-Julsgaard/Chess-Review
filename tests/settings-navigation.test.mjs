@@ -16,7 +16,7 @@ test('category selection mounts only the intended controls without saving or cha
   const sections=()=>[...doc.querySelectorAll('.set-sect-head > span:first-child')].map(n=>n.textContent);
   for(const [id,expected] of [
     ['review',['Review experience','Coach']],['engine',['Engine','Search','Estimated rating']],
-    ['sound',['General','Move','Capture','Check','Castle','Puzzle success','Incorrect puzzle','Puzzle intro']],['developer',['Developer debugger']],
+    ['sound',['General','Move','Capture','Check','Castle','Puzzle success','Incorrect puzzle','Puzzle intro']],['developer',['Developer debugger','Engine']],
   ]){
     trigger().click();choose(id);
     assert.deepEqual(sections(),expected);

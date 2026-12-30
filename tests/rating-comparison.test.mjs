@@ -1,0 +1,194 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {app, loadGame, fakeEngine, deferred, settle} from './helpers/app.mjs';
+import {Chess} from '../lib/chess.js';
+import {calibratedReview} from '../lib/calibrated-review.js';
+import {createRatingComparison} from '../lib/rating-comparison.js';
+import {estimateStrength} from '../lib/developer-strength.js';
+import calibration from '../data/calibration.json' with {type:'json'};
+// Independently run the archived feature extraction and predictors on synthetic evidence.
+import {evidence} from '../research/experiments/E282-rating-models/features.mjs';
+import {inputs, predict} from '../research/experiments/E283-performance-review/candidate.mjs';
+import {position} from '../research/experiments/E284-high-ratings/style.mjs';
+import {apply} from '../research/experiments/E284-high-ratings/candidate.mjs';
+
+const line = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 Nbd7 11. c4 c6 12. Nc3 Qc7';
+function model(id, hash) {
+  const data = readFileSync(new URL('../data/developer/' + id + '.json.gz', import.meta.url));
+  assert.equal(createHash('sha256').update(data).digest('hex'), hash);
+  return JSON.parse(gunzipSync(data));
+}
+const models = {
+  scores: model('e283', 'ae558747bc7e8210a242841922840a171502bd7a282ba17bcc3ab49baa9f1860'),
+  style: model('e284', '3252fb9135609163cbca70751b46eba36e1ca13c281a8f9a2bb8d4fad8c60d69'),
+};
+const score = {cp:20, wdl:[300,500,200]};
+function game(t, build = 'sf19lite', fixed = true) {
+  const a = app(t), s = loadGame(a, line);
+  const engine = build === 'nnue' ? 'sf18' : 'sf19';
+  s.settings.enginePath = build;
+  s.settings.engineDepth = 16;
+  s.players.w.rating = 1300;
+  s.players.b.rating = 1600;
+  s.headers.TimeControl = '180+0';
+  const moves = s.positions.slice(1).map(p => p.from + p.to);
+  const raw = moves.map((played,i) => {
+    const alt = new Chess(s.positions[i].fen).moves({verbose:true}).find(m => m.lan !== played).lan;
+    const actual = {bestmove:played, score:i%3 ? score : {cp:-160,wdl:[100,300,600]}};
+    return i%4 === 1 ? [actual] : [{bestmove:alt,score},actual];
+  });
+  raw.forEach((pair,i) => {
+    const root = s.bests[i], best = pair[0], played = pair.at(-1).score;
+    Object.assign(root,best,{playedScore:played,calibration:{
+      build,version:calibration.version,nodes:build === 'nnue' ? null : 20000,
+      qualityVersion:calibration.quality.candidateVersion,contextVersion:calibration.context.sf19.candidateVersion,
+    }});
+    if (fixed) root.ratingEvidence = {bestmove:best.bestmove,best:best.score,played,
+      candidateVersion:calibration.movesOnly[engine].candidateVersion};
+  });
+  s.calibrated = calibratedReview(s.positions,s.bests,calibration,s.players);
+  return {a,s,raw,moves,engine};
+}
+
+for (const build of ['nnue','sf19lite']) test(build + ' experimental predictions match the archived models, with and without clocks', t => {
+  const {s,raw,moves,engine} = game(t,build);
+  const timed = moves.map((m,i) => 180 - Math.floor(i/2)*1.5);
+  for (const clock of [null,timed,timed.with(5,null)]) {
+    s.clocks = clock && [null,...clock.map(v => v == null ? null : Math.floor(v/60)+':'+v%60)];
+    const rows = evidence(Chess,moves,clock,'180+0',raw,calibration.quality);
+    const styles = position(Chess,moves,'180+0',clock);
+    const result = estimateStrength(s,models);
+    for (const c of ['w','b']) {
+      const prior = predict(models.scores[engine],inputs(rows[c],raw,'180+0',clock));
+      const expected = apply(models.style,styles[c],prior);
+      assert.equal(result[c].used,clock === timed);
+      assert.equal(result[c].value,expected.candidate);
+    }
+    assert.deepEqual(estimateStrength({...s,players:{}},models),result);
+  }
+  s.headers = {};
+  assert.equal(estimateStrength(s,models).w.assumed,true);
+  s.positions[0].fen = 'nonstandard';
+  assert.deepEqual(estimateStrength(s,models),{});
+});
+
+test('developer controls persist the view without changing review, method, or analysis cache', async t => {
+  const {a,s} = game(t,'nnue',false);
+  a.call('computeDerived');
+  a.call('buildUI');
+  const doc = a.dom.window.document;
+  const snapshot = () => structuredClone([a.call('analysisSettingsKey'),s.calibrated,s.bests,s.idx,s.batchGen,s.settings.ratingMode]);
+  const before = snapshot();
+  assert.equal(s.settings.devRatingView,'current');
+  assert.equal(doc.querySelector('.match-count'),null);
+  a.call('toggleSettings');
+  a.call('selectSettingsCategory','developer');
+  assert.equal(doc.querySelector('.rating-comparison'),null);
+  [...doc.querySelectorAll('.set-sect-head')].find(b => b.textContent === 'Engine').click();
+  assert.match(doc.querySelector('.rating-comparison').textContent,/Calculate comparison/);
+  for (const view of ['preview','model','current']) {
+    const selector = '[data-setting="devRatingView"][data-value="'+view+'"]';
+    doc.querySelector(selector).click();
+    await settle();
+    assert.equal(doc.querySelector(selector).getAttribute('aria-pressed'),'true');
+    assert.equal(a.store.settings.devRatingView,view);
+    assert.deepEqual(snapshot(),before);
+    const buttons = [...doc.querySelectorAll('.match-count')];
+    if (view === 'current') assert.equal(buttons.length,0);
+    else {
+      assert.equal(buttons.length,2);
+      assert.match(buttons[0].textContent,view === 'preview' ? /Peers/ : /Unavailable/);
+    }
+  }
+  assert.equal(a.run('ratingComparison.status'),'idle');
+});
+
+test('the SF18 overlay collects only missing sides and never rewrites live scores', async t => {
+  const {a,s,moves} = game(t,'nnue');
+  for (let i=0;i<moves.length;i+=2) delete s.bests[i].ratingEvidence;
+  s.calibrated = calibratedReview(s.positions,s.bests,calibration,s.players);
+  const original = structuredClone([s.bests,s.calibrated]);
+  const panel = a.dom.window.document.createElement('div'), calls = [];
+  const engine = fakeEngine(async (fen,depth,lines,history,progress,options) => {
+    assert.equal(options.budget.value,20000);
+    calls.push(history.moves.length);
+    return {bestmove:moves[history.moves.length],score};
+  });
+  const lab = createRatingComparison(refresh,async () => state => estimateStrength(state,models));
+  function refresh() { lab.fill(panel,s,calibration,() => engine); }
+  refresh();
+  panel.querySelector('button').click();
+  for (let i=0;i<15;i++) await settle();
+  assert.deepEqual(calls,Array.from(moves,(_,i)=>i).filter(i=>i%2===0));
+  assert.equal(engine.dead,true);
+  assert.equal(panel.querySelector('button'),null);
+  assert.ok(lab.detail(s,calibration,'w','model').estimate > 0);
+  assert.deepEqual(structuredClone([s.bests,s.calibrated]),original);
+  s.batchGen++;
+  assert.equal(lab.detail(s,calibration,'w','model').needsMoves,true);
+});
+
+test('a cancelled SF18 comparison discards late results and can be retried', async t => {
+  const {a,s} = game(t,'nnue',false);
+  const wait = deferred(), engine = fakeEngine(() => wait.promise);
+  const panel = a.dom.window.document.createElement('div');
+  const lab = createRatingComparison(refresh);
+  function refresh() { lab.fill(panel,s,calibration,() => engine); }
+  refresh();
+  panel.querySelector('button').click();
+  await settle();
+  assert.equal(panel.querySelector('button').textContent,'Cancel comparison');
+  panel.querySelector('button').click();
+  wait.resolve({bestmove:'e2e4',score});
+  await settle();
+  assert.equal(engine.dead,true);
+  assert.equal(panel.querySelector('button').textContent,'Calculate comparison');
+  assert.equal(lab.status,'idle');
+});
+
+test('preview distinguishes short, limited, and missing evidence, and model load failure never borrows the current rating', async t => {
+  const {s} = game(t), side = s.calibrated.w;
+  const lab = createRatingComparison(()=>{},async () => { throw Error('missing weights'); });
+  const preview = () => lab.detail(s,calibration,'w','preview');
+  const model = () => lab.detail(s,calibration,'w','model');
+  assert.equal(preview().estimate,50*Math.round(side.rating/50));
+  assert.equal(lab.status,'idle');
+  assert.equal(model().pending,true);
+  await settle();
+  assert.equal(model().estimate,null);
+  assert.match(model().note,/Could not load/);
+  Object.assign(side.ratingMoves.at(-4),{bestExpected:.6,loss:.6});
+  for (const row of side.ratingMoves.slice(-3)) row.bestExpected=0;
+  assert.equal(preview().state,'limited');
+  assert.equal(preview().estimate,null);
+  side.ratingMethod='moves';
+  assert.equal(preview().state,'measured');
+  side.decisions=9;
+  assert.equal(preview().state,'short');
+  assert.equal(model().state,'short');
+  side.complete=false;
+  assert.equal(preview().state,'unavailable');
+});
+
+test('Escape and close immediately return focus even when Chrome defers the close event', async t => {
+  const {a} = game(t);
+  a.call('computeDerived');
+  a.call('buildUI');
+  const doc = a.dom.window.document, dialogs = a.dom.window.HTMLDialogElement.prototype;
+  dialogs.showModal = function() { this.open = true; };
+  dialogs.close = function() { this.open = false; };
+  await a.call('setSetting','devRatingView','preview');
+  const button = doc.querySelector('.match-count');
+  for (const escape of [true,false]) {
+    button.click();
+    const modal = doc.querySelector('.match-review');
+    assert.equal(doc.activeElement,modal.querySelector('.match-close'));
+    if (escape) modal.dispatchEvent(new a.dom.window.Event('cancel',{cancelable:true}));
+    else doc.activeElement.click();
+    assert.equal(doc.querySelector('.match-review'),null);
+    assert.equal(doc.activeElement,button);
+  }
+});
