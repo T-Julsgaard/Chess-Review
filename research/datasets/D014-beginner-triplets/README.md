@@ -19,7 +19,24 @@ with invalid and overlap skips counted during quota filling.
 
 916 unique accounts. First three eligible games per selected player.
 No selection by result. Keep the below-800 shortfall. No extra draws.
-Held out for E294 only. Do not train or tune on these groups.
+Consumed by E294. Do not train or tune on these groups or use
+them as fresh confirmation in another study.
+
+## Search and scoring
+
+[Both score archives](test-scores.json) frozen at `0247c394`.
+Same 41,204 plies per build at 20,000 nodes, full history, cold
+resets, exact restrictions and up to 12 concurrent search workers.
+12 games per build in the pilot. Projection 12.64 minutes of
+search and 10,466,556 checkpoint bytes. Full collection including
+input, cache and final checks took 1,020 seconds. 122,722 new
+searches and 14,455 verified hits. 11,113,601 bytes of checkpoints
+and 1,005,392 compressed observation bytes. Reuse compatible
+observations through the [guarded reader](../../experiments/E294-decisive-mistakes/study.mjs).
+The [test](../../experiments/E294-decisive-mistakes/test.json) and
+[replay](../../experiments/E294-decisive-mistakes/replay.json)
+matched, including the 63 local blinded review blocks. No ratings
+from human reviewers were collected.
 
 ## Recovery
 

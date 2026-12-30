@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>After the mistake · Chess Review research</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#f4f3ed;color:#173b35;font:16px/1.55 system-ui,sans-serif;--muted:#506663;--teal:#086956;--rust:#aa4423;--line:#d3dcd4}
+body,h1,h2,h3,p{margin:0}main{max-width:950px;padding:27px 32px 55px;margin:auto}
+header,nav,.split,.legend,.top,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:13px;font-weight:720}
+small,.note,footer{font-size:.875rem;color:var(--muted)}
+h1{font:500 clamp(32px,5vw,51px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:28px 0 10px}
+h2{font-size:1.35rem;line-height:1.3;letter-spacing:-.02em}h3{font-size:1rem}
+p{max-width:72ch;margin:9px 0 14px}a{color:var(--teal);text-underline-offset:3px}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}
+.top{margin-top:24px}nav{gap:3px;justify-content:flex-start;background:#e4e9e3;padding:4px;border-radius:12px}
+button,input{cursor:pointer;accent-color:var(--teal)}
+button{border:none;background:none;border-radius:9px;font:inherit;font-weight:660;font-size:.875rem;padding:10px 14px;color:#234d44}
+button[aria-pressed=true]{color:white;background:#145548}
+button:focus-visible,input:focus-visible{outline:3px solid #e08b36;outline-offset:3px}
+.tag{color:#76551c;background:#faf0d7;font-weight:700;font-size:.8rem;border-radius:6px;padding:4px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.fact{border-left:3px solid var(--teal);padding-left:14px;min-width:0}
+.fact b{font:500 2rem/1.4 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.fact:first-child{border-color:var(--rust)}
+.legend{justify-content:flex-start;font-size:.88rem;margin:14px 0;font-weight:650}
+.legend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--teal)}
+.legend span:first-child:before{background:var(--rust)}
+.chart{margin:14px 0 20px}
+.pair{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.tracks{display:grid;gap:6px}
+.track{display:flex;gap:10px;align-items:center;font-size:.86rem;font-variant-numeric:tabular-nums}
+.track i{height:13px;background:#eef0ec;border-radius:4px;display:block;flex:1}
+.track b{background:var(--teal);height:100%;display:block;border-radius:4px}
+.track:first-child b{background:var(--rust)}
+.track span{text-align:right;min-width:55px}
+hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+#decision{background:#e8f2ed;border-radius:10px;padding:13px 15px}
+#decision strong{display:block}
+.num{font-variant-numeric:tabular-nums}
+label{display:block;font-weight:650;margin-top:12px}
+input{width:100%;margin:12px 0}
+output{color:var(--teal)}
+footer{margin-top:18px}
+@media(max-width:620px){
+ main{padding:16px 13px 35px}section{padding:17px 14px}
+ .grid{grid-template-columns:1fr;gap:14px}.pair{grid-template-columns:1fr;gap:3px}
+ .fact b{font-size:1.65rem}button{padding:10px 8px}nav{gap:1px}
+ h2{font-size:1.2rem}.legend{gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Chess Review &nbsp;/&nbsp; Research</span><small>E294 &nbsp;·&nbsp; 30 Dec 2026</small></header>
+<h1>After the mistake</h1>
+<p>What happens to a game score when a player makes a costly mistake, then plays accurately in a nearly lost position?</p>
+<div class="top">
+<nav aria-label="Comparison group"><button id="moves">Moves only</button><button id="peer">With rating</button></nav>
+<nav aria-label="Analysis engine"><button id="sf19">Stockfish 19</button><button id="sf18">Stockfish 18</button></nav>
+</div>
+<section aria-live="polite">
+<div class="split"><h2>How much did the score rebound?</h2><span class="tag">687 real games</span></div>
+<p id="source"></p>
+<p id="sample" class="note"></p>
+<div class="grid">
+<div class="fact"><small>Equal weight</small><b id="rise"></b><span id="range"></span></div>
+<div class="fact"><small>Reduced weight after a drop</small><b id="newRise"></b><span id="newRange"></span></div>
+</div>
+<hr>
+<p class="note">Ranks run from 0 to 100. We compare the rank just after the first drop with the final rank. A player can recover if the opponent makes a mistake too. Early ranks based on very few moves can be particularly noisy.</p>
+<p id="sustained"></p>
+</section>
+<section aria-live="polite">
+<h2>Did the change identify better play?</h2>
+<p id="pairs"></p>
+<div class="legend"><span>Equal weight</span><span>Reduced weight</span></div>
+<div class="chart" id="ordering"></div>
+<div id="decision"></div>
+<p class="note">A gain can still miss the test if its interval includes zero or a rating group receives more misleading extreme scores. The tactical check uses legal moves and material. A sacrifice can look like a mistake. Review by independent chess coaches is still pending.</p>
+</section>
+<section>
+<div class="split"><h2>Try a single mistake</h2><span class="tag">Illustration only</span></div>
+<p>Imagine nine perfect decisions, then one that costs 40 points on a 100-point move-loss scale. Add more perfect moves while the position stays nearly lost.</p>
+<label for="length">Later decisions &nbsp;<output id="count" for="length"></output></label>
+<input type="range" min="0" max="40" value="20" id="length">
+<div class="legend"><span>Equal weight</span><span>Reduced weight</span></div>
+<div class="chart" id="demo"></div>
+<p class="note">The mistake keeps its full cost. Later decisions receive either full or quarter weight. Both averages fall as more moves are played. These are synthetic loss values, separate from the measured ranks above.</p>
+</section>
+<section aria-live="polite">
+<h2>How close was the strength estimate?</h2>
+<p>Average absolute error in Lichess blitz points against the rating before game one. Lower is better. Each estimate uses three games. The correction requires consistent beginner signals in at least two games and a low average estimate.</p>
+<div class="legend"><span>Three-game average</span><span>With correction</span></div>
+<div class="chart" id="ratings"></div>
+<p id="history" class="note"></p>
+</section>
+<footer>229 players · One continuous sample of August 2026 Lichess blitz · No production changes<br>
+<a href="RESULT.md">Read the methods and limitations</a> &nbsp;·&nbsp; <a href="../E293-strength-performance/preview.html">Explore performance and strength</a></footer>
+</main>
+<script>
+const data={
+  "sf19": {
+    "n": 340,
+    "people": 186,
+    "short": 217,
+    "sustained": 55,
+    "history": [
+      {
+        "band": "Below 800",
+        "n": 59,
+        "control": 331.3508838,
+        "proposed": 252.0360695,
+        "triggered": 44
+      },
+      {
+        "band": "800–999",
+        "n": 70,
+        "control": 323.9806802,
+        "proposed": 291.6590867,
+        "triggered": 27
+      },
+      {
+        "band": "1000–1399",
+        "n": 60,
+        "control": 161.6669708,
+        "proposed": 171.870582,
+        "triggered": 10
+      },
+      {
+        "band": "1400–1799",
+        "n": 40,
+        "control": 129.6684947,
+        "proposed": 129.6684947,
+        "triggered": 0
+      }
+    ],
+    "moves": {
+      "early": {
+        "prefix": 0.15292,
+        "adjustedPrefix": 0.20298,
+        "full": 0.3128647,
+        "adjusted": 0.268569,
+        "rise": 0.1599447,
+        "newRise": 0.065589,
+        "rise20": 0.3852941,
+        "newRise20": 0.2470588,
+        "high": 0.05,
+        "newHigh": 0.0294118,
+        "low": 0.4411765,
+        "newLow": 0.5205882
+      },
+      "stuck": {
+        "prefix": 0.1509936,
+        "adjustedPrefix": 0.2038623,
+        "full": 0.5102141,
+        "adjusted": 0.3660459,
+        "rise": 0.3592205,
+        "newRise": 0.1621836,
+        "rise20": 0.6909091,
+        "newRise20": 0.3272727,
+        "high": 0.1272727,
+        "newHigh": 0,
+        "low": 0.1636364,
+        "newLow": 0.2363636
+      },
+      "n": 168,
+      "old": {
+        "n": 168,
+        "order": 0.625,
+        "separated": 0.422619,
+        "reversed": 0.2202381,
+        "high": 0.1666667,
+        "low": 0.4464286,
+        "both": 0.0714286,
+        "meanGap": 0.1221149,
+        "net": 0.202381,
+        "cleanerLow": 0.3511905,
+        "worseHigh": 0.047619
+      },
+      "next": {
+        "n": 168,
+        "order": 0.6428571,
+        "separated": 0.4404762,
+        "reversed": 0.1964286,
+        "high": 0.1547619,
+        "low": 0.5059524,
+        "both": 0.077381,
+        "meanGap": 0.144263,
+        "net": 0.2440476,
+        "cleanerLow": 0.327381,
+        "worseHigh": 0.0654762
+      },
+      "gain": 0.0416667,
+      "lower": -0.0238095,
+      "upper": 0.1071429,
+      "status": "fail"
+    },
+    "peer": {
+      "early": {
+        "prefix": 0.2615665,
+        "adjustedPrefix": 0.3367504,
+        "full": 0.4258057,
+        "adjusted": 0.3959918,
+        "rise": 0.1642392,
+        "newRise": 0.0592414,
+        "rise20": 0.4294118,
+        "newRise20": 0.2764706,
+        "high": 0.0852941,
+        "newHigh": 0.0735294,
+        "low": 0.2411765,
+        "newLow": 0.2941176
+      },
+      "stuck": {
+        "prefix": 0.2765188,
+        "adjustedPrefix": 0.3569705,
+        "full": 0.6443137,
+        "adjusted": 0.5306871,
+        "rise": 0.3677949,
+        "newRise": 0.1737166,
+        "rise20": 0.7636364,
+        "newRise20": 0.2727273,
+        "high": 0.2181818,
+        "newHigh": 0.0545455,
+        "low": 0.0181818,
+        "newLow": 0.0727273
+      },
+      "n": 168,
+      "old": {
+        "n": 168,
+        "order": 0.6309524,
+        "separated": 0.4345238,
+        "reversed": 0.2261905,
+        "high": 0.2321429,
+        "low": 0.2738095,
+        "both": 0.0535714,
+        "meanGap": 0.1120407,
+        "net": 0.2083333,
+        "cleanerLow": 0.1785714,
+        "worseHigh": 0.1011905
+      },
+      "next": {
+        "n": 168,
+        "order": 0.6428571,
+        "separated": 0.4940476,
+        "reversed": 0.202381,
+        "high": 0.2380952,
+        "low": 0.3214286,
+        "both": 0.0595238,
+        "meanGap": 0.1386632,
+        "net": 0.2916667,
+        "cleanerLow": 0.1785714,
+        "worseHigh": 0.1011905
+      },
+      "gain": 0.0833333,
+      "lower": 0.0119048,
+      "upper": 0.1547619,
+      "status": "fail"
+    }
+  },
+  "sf18": {
+    "n": 286,
+    "people": 173,
+    "short": 163,
+    "sustained": 46,
+    "history": [
+      {
+        "band": "Below 800",
+        "n": 59,
+        "control": 323.252352,
+        "proposed": 251.1107406,
+        "triggered": 43
+      },
+      {
+        "band": "800–999",
+        "n": 70,
+        "control": 318.1564041,
+        "proposed": 283.5029351,
+        "triggered": 28
+      },
+      {
+        "band": "1000–1399",
+        "n": 60,
+        "control": 161.6248615,
+        "proposed": 167.5941832,
+        "triggered": 9
+      },
+      {
+        "band": "1400–1799",
+        "n": 40,
+        "control": 129.0781254,
+        "proposed": 129.0781254,
+        "triggered": 0
+      }
+    ],
+    "moves": {
+      "early": {
+        "prefix": 0.1351803,
+        "adjustedPrefix": 0.1780774,
+        "full": 0.3015571,
+        "adjusted": 0.2488099,
+        "rise": 0.1663768,
+        "newRise": 0.0707325,
+        "rise20": 0.3881119,
+        "newRise20": 0.2097902,
+        "high": 0.034965,
+        "newHigh": 0.0174825,
+        "low": 0.458042,
+        "newLow": 0.548951
+      },
+      "stuck": {
+        "prefix": 0.1675466,
+        "adjustedPrefix": 0.2134506,
+        "full": 0.4876,
+        "adjusted": 0.3429365,
+        "rise": 0.3200534,
+        "newRise": 0.1294859,
+        "rise20": 0.6956522,
+        "newRise20": 0.2173913,
+        "high": 0.0869565,
+        "newHigh": 0,
+        "low": 0.173913,
+        "newLow": 0.3043478
+      },
+      "n": 168,
+      "old": {
+        "n": 168,
+        "order": 0.6220238,
+        "separated": 0.3988095,
+        "reversed": 0.2083333,
+        "high": 0.1666667,
+        "low": 0.4821429,
+        "both": 0.0714286,
+        "meanGap": 0.1255825,
+        "net": 0.1904762,
+        "cleanerLow": 0.327381,
+        "worseHigh": 0.0595238
+      },
+      "next": {
+        "n": 168,
+        "order": 0.625,
+        "separated": 0.4345238,
+        "reversed": 0.202381,
+        "high": 0.1547619,
+        "low": 0.5178571,
+        "both": 0.077381,
+        "meanGap": 0.1470213,
+        "net": 0.2321429,
+        "cleanerLow": 0.3333333,
+        "worseHigh": 0.0714286
+      },
+      "gain": 0.0416667,
+      "lower": -0.0297619,
+      "upper": 0.1130952,
+      "status": "fail"
+    },
+    "peer": {
+      "early": {
+        "prefix": 0.2477707,
+        "adjustedPrefix": 0.3185034,
+        "full": 0.4241286,
+        "adjusted": 0.3823009,
+        "rise": 0.1763579,
+        "newRise": 0.0637975,
+        "rise20": 0.4265734,
+        "newRise20": 0.2622378,
+        "high": 0.0874126,
+        "newHigh": 0.0734266,
+        "low": 0.2797203,
+        "newLow": 0.3076923
+      },
+      "stuck": {
+        "prefix": 0.2821207,
+        "adjustedPrefix": 0.353539,
+        "full": 0.6222657,
+        "adjusted": 0.4990741,
+        "rise": 0.3401449,
+        "newRise": 0.1455351,
+        "rise20": 0.6956522,
+        "newRise20": 0.2608696,
+        "high": 0.2173913,
+        "newHigh": 0.1086957,
+        "low": 0.0652174,
+        "newLow": 0.1521739
+      },
+      "n": 168,
+      "old": {
+        "n": 168,
+        "order": 0.625,
+        "separated": 0.4404762,
+        "reversed": 0.2321429,
+        "high": 0.2440476,
+        "low": 0.3035714,
+        "both": 0.0595238,
+        "meanGap": 0.1160738,
+        "net": 0.2083333,
+        "cleanerLow": 0.202381,
+        "worseHigh": 0.1071429
+      },
+      "next": {
+        "n": 168,
+        "order": 0.625,
+        "separated": 0.4761905,
+        "reversed": 0.2202381,
+        "high": 0.2559524,
+        "low": 0.3035714,
+        "both": 0.0714286,
+        "meanGap": 0.1424782,
+        "net": 0.2559524,
+        "cleanerLow": 0.1964286,
+        "worseHigh": 0.125
+      },
+      "gain": 0.047619,
+      "lower": -0.0178571,
+      "upper": 0.1130952,
+      "status": "fail"
+    }
+  }
+};
+let method='moves',engine='sf19';
+const el=id=>document.getElementById(id);
+const fmt=x=>Number(x).toFixed(1),pts=x=>fmt(100*x),signed=x=>(x>0?'+':'')+pts(x);
+const bar=(label,a,b,max,suffix='',digits=1)=>{
+ const line=(x,text)=>'<div class="track" aria-label="'+text+'"><i><b style="width:'+100*x/max+'%"></b></i><span>'+x.toFixed(digits)+suffix+'</span></div>';
+ return '<div class="pair"><span>'+label+'</span><div class="tracks">'+line(a,'Control')+line(b,'Adjusted')+'</div></div>';
+};
+function render(){
+ for(const id of ['sf19','sf18','moves','peer'])
+   el(id).setAttribute('aria-pressed',String(id===engine||id===method));
+ const r=data[engine],x=r[method],a=x.early;
+ el('source').textContent=method==='moves'?'Ranks compare move quality with the full reference group below 2500. The player’s rating is hidden.':'Ranks compare move quality with similarly rated players. For beginners the reference also accounts for game length and legal choices.';
+ el('sample').textContent=r.n+' games from '+r.people+' players had a large drop in the first 15 decisions and at least five more decisions. '+r.short+' drops came before decision ten.';
+ el('rise').textContent=signed(a.rise)+' pts';
+ el('range').textContent='Mean rank '+pts(a.prefix)+' → '+pts(a.full);
+ el('newRise').textContent=signed(a.newRise)+' pts';
+ el('newRange').textContent='Mean rank '+pts(a.adjustedPrefix)+' → '+pts(a.adjusted);
+ el('sustained').textContent='In '+r.sustained+' games with at least five later decisions near defeat and no recovery, the mean rise changed from '+signed(x.stuck.rise)+' to '+signed(x.stuck.newRise)+' percentile points.';
+ el('pairs').textContent=x.n+' players had two games with a clear difference in tactical errors. We counted a clear lead when ranks differed by at least 20 points.';
+ const row=(name,k)=>bar(name,100*x.old[k],100*x.next[k],100,'%');
+ el('ordering').innerHTML=row('Cleaner game led','separated')+row('Reverse order','reversed')+row('More errors, top fifth','worseHigh')+row('Fewer errors, bottom fifth','cleanerLow');
+ el('decision').innerHTML='<strong>'+({pass:'Passed the tactical test',fail:'Missed the tactical test',unresolved:'Too few pairs'})[x.status]+'</strong>Change in clear leads minus reversals was '+signed(x.gain)+' percentage points. Adjusted interval from '+signed(x.lower)+' to '+signed(x.upper)+'.';
+ const max=Math.ceil(Math.max(...r.history.flatMap(y=>[y.control,y.proposed]))/50)*50;
+ el('ratings').innerHTML=r.history.map(y=>bar(y.band+' · '+y.n,y.control,y.proposed,max,'',0)).join('');
+ el('history').textContent='Groups use starting ratings. Counts are players. '+r.history[0].triggered+' of '+r.history[0].n+' players below 800 triggered the correction. This exploratory comparison cannot establish performance in ordinary traffic.';
+}
+function simulate(){
+ const n=Number(el('length').value);
+ el('count').textContent=n;
+ el('demo').innerHTML=bar('Mean loss',40/(10+n),40/(10+n/4),4,'',2);
+}
+for(const k of ['moves','peer'])el(k).onclick=()=>{method=k;render()};
+for(const k of ['sf19','sf18'])el(k).onclick=()=>{engine=k;render()};
+el('length').oninput=simulate;
+simulate();render();
+</script>
+</body>
+</html>
