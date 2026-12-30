@@ -100,7 +100,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E293 | [Performance and strength](experiments/E293-strength-performance/RESULT.md) | reproduced | Two strength checks passed, four performance checks missed | Review [preview](experiments/E293-strength-performance/preview.html) |
 | F037 | [Three games per player](findings/F037-strength-performance.md) | recorded | Rating history and performance answer different questions | Check early mistakes and beginner sample sizes |
 | D013 | [Repeated players](datasets/D013-repeat-players/README.md) | consumed by E293 | 729 new games and 972 disjoint accounts | No further confirmation |
-| E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | running | [Plan](experiments/E294-decisive-mistakes/plan.md) | Check repeat beginners |
+| E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | collecting | Both reference builds reproduced | Test repeat beginners |
+| D014 | [Contiguous beginner sample](datasets/D014-beginner-triplets/README.md) | locked | 687 games from 229 players, 59 starting below 800 | E294 only |
 
 ## Registers (continued)
 
