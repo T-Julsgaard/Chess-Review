@@ -36,6 +36,12 @@ error by 79 and 72 points but raised 1000–1399 error by 10.2 and
 6.0. Only SF18 passed the exploratory history screen. Keep both
 changes in research. [F038](findings/F038-decisive-mistakes.md)
 records the remaining tests and blind review status.
+[E295](experiments/E295-recovery/RESULT.md) reproduced the sustained
+loss effect on 1,035 fresh games and restored full weight to recovered
+episodes. No performance interval excluded zero. The gradual three-game
+correction cut below-800 error by 68–72 points while increasing general
+error by 7 points. [F039](findings/F039-recovery.md) records limits
+on missed-mate penalties and changes to strength estimation.
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.

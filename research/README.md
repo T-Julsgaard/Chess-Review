@@ -28,6 +28,12 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E295](experiments/E295-recovery/RESULT.md) followed 345 new players,
+120 chosen without rating quotas. The three-game correction improved
+below-800 estimates while raising general error. [Compare both
+methods and engines](experiments/E295-recovery/report.html), including
+what happened after a comeback or a missed mate. No release change.
+
 [E294](experiments/E294-decisive-mistakes/RESULT.md) expanded repeat
 coverage to 59 starters below 800. Both methods showed large score
 rebounds after sustained early losses. [Compare the two weightings
@@ -69,6 +75,7 @@ explains why this cannot establish a game's Elo.
 
 | Question | Evidence | What remains |
 |---|---|---|
+| Should a missed mate always lower a game rating? | [F039](findings/F039-recovery.md) found 132 of 144 still left a forced follow-up or a clear win by both engines. | Distinguish a slower finish from a lost opportunity and validate against independent judgments. |
 | Can later decisions hide a costly error? | [F038](findings/F038-decisive-mistakes.md) found smaller rebounds with reduced weight, but missed tactical safeguards. | Check sustained losses separately from genuine recoveries. |
 | Does matching game conditions improve beginner comparisons? | [F036](findings/F036-peer-confirmation.md) found a 1.11% and 0.95% gain over E290 on fresh players. | Explain the low bottom-fifth rate below 800 and check unusual short games independently. |
 | What does one game tell us about strength? | [F037](findings/F037-strength-performance.md) found large swings and persistent beginner bias even after averaging. | Check repeat beginners in fresh months and independently review exceptional games. |

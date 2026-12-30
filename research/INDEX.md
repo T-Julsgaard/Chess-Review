@@ -1,7 +1,10 @@
 # Research index
 
-Updated 2026-12-30. [E295](experiments/E295-recovery/RESULT.md) is
-testing sustained losses, missed mates and gradual history corrections.
+Updated 2026-12-30. [E295](experiments/E295-recovery/RESULT.md)
+reproduced on 345 players. Three-game strength gains below 800 came
+with higher error in the general sample. No performance pass.
+[Today's seven studies](experiments/E295-recovery/report.html)
+added 5,541 distinct games across training and evaluation.
 [E294](experiments/E294-decisive-mistakes/RESULT.md)
 reproduced on 229 repeat players. Weaker weighting after an early
 drop reduced score rebounds. No performance candidate cleared all
@@ -107,8 +110,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | reproduced | No full performance pass, SF18 history lead only | Review [interactive results](experiments/E294-decisive-mistakes/report.html) |
 | D014 | [Contiguous beginner sample](datasets/D014-beginner-triplets/README.md) | consumed by E294 | 687 games from 229 players, 59 starting below 800 | No further confirmation |
 | F038 | [After an early drop](findings/F038-decisive-mistakes.md) | recorded | Large rebounds in sustained losses, intermediate harm with history | Distinguish recoveries and test consistency on fresh players |
-| E295 | [Recovery and missed mates](experiments/E295-recovery/RESULT.md) | collecting | Both reference builds reproduced | Verify July test |
-| D015 | [July repeat players](datasets/D015-recovery/README.md) | locked | 1,035 games including 120 general-sample triplets | E295 only |
+| E295 | [Recovery and missed mates](experiments/E295-recovery/RESULT.md) | reproduced | No full pass on either method | Review [interactive comparisons](experiments/E295-recovery/report.html) |
+| D015 | [July repeat players](datasets/D015-recovery/README.md) | consumed by E295 | 1,035 games including 120 general-sample triplets | No further confirmation |
+| F039 | [Recovery deserves separate credit](findings/F039-recovery.md) | recorded | Most missed mates retained a win, broader sample exposed strength harm | Check overshooting and independent judgments |
 
 ## Registers (continued)
 
@@ -238,7 +242,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E296`, `D016`,
-`F039`, `P013`. Tablebase datasets use their separate `T###` series.
+`F040`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 
