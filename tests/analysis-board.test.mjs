@@ -270,7 +270,7 @@ async function coachSetup(t,replies) {
   const engine = coachEngine(replies), a = await setup(t,engine);
   a.w.settings = ()=>({uiAnim:false,moveAnim:false});
   await a.w.navigate('play');
-  return {...a,log:engine.log,moves:()=>a.w.puzzleAnalysis?.line.join(' '),status:()=>a.get('.coach-status').textContent};
+  return {...a,log:engine.log,moves:()=>a.w.puzzleAnalysis?.line.join(' '),status:()=>a.get('.coach-status')?.textContent};
 }
 
 test('moving a piece starts a coach game without any engine advice on screen',async t=>{
@@ -283,13 +283,15 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   const frame = get('.coach-live iframe');
   w.submitMove('e2e4');
   assert.equal(status(),'Thinking…');
+  assert.equal(get('.coach-commentary'),null);
   assert.equal(get('[data-focus="study-Flip board"]'),null);
   w.submitMove('d7d5');
   await until(()=>moves()==='e2e4 e7e5','the coach replies');
-  assert.equal(status(),'Your move');
-  const lines=get('.coach-commentary').textContent;
-  assert.match(lines,/You .*center, freeing your bishop on f1/);
-  assert.match(lines,/I .*center, freeing my bishop on f8/);
+  assert.equal(status(),undefined);
+  assert.equal(get('.coach-stage h2, .coach-rating'),null);
+  assert.equal(w.root.querySelectorAll('.coach-commentary').length,1);
+  const lines=get('.coach-stage .coach-copy .coach-commentary').textContent;
+  assert.match(lines,/both claimed space in the center/);
   assert.doesNotMatch(lines,/Stockfish|best move|Nf3/);
   assert.deepEqual(log.options,[{'Skill Level':20,UCI_LimitStrength:true,UCI_Elo:1700}]);
   assert.equal(get('.coach-live iframe'),frame,'redraws must not reload the live portrait');
@@ -297,6 +299,11 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   assert.equal(get('.puzzle-analysis-arrow'),null);
   w.submitMove('g1f3');
   await until(()=>moves()==='e2e4 e7e5 g1f3 b8c6','the second reply');
+  assert.match(get('.coach-commentary').textContent,/pressure on my pawn.*my knight.*defend it/);
+  w.stepPuzzleAnalysis(3);
+  assert.match(get('.coach-commentary').textContent,/attacking my undefended pawn/);
+  assert.doesNotMatch(get('.coach-commentary').textContent,/defend it/);
+  w.stepPuzzleAnalysis(4);
   assert.deepEqual(log.searches[1].moves,['e2e4','e7e5','g1f3']);
   click('Take back');
   assert.equal(get('.coach-commentary').textContent,lines);
@@ -314,9 +321,9 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   assert.equal(w.page,'analysis');
   w.submitMove('f1c4');
   await w.navigate('play');
-  assert.equal(status(),'Your move');
+  assert.equal(get('.coach-commentary').textContent,lines);
   assert.equal(moves(),'e2e4 e7e5','analysing a variation leaves the game unchanged');
-  assert.equal(get('.coach-stage h2').textContent,'Ralph');
+  assert.equal(get('.coach-stage h2'),null);
 });
 
 test('coach premoves preview and play a chain once, starting with Black on a flipped board',async t=>{
@@ -334,7 +341,8 @@ test('coach premoves preview and play a chain once, starting with Black on a fli
   assert.equal(moves(),'');
   await until(()=>moves()==='e2e4 b8c6 g1f3 c6b4 d2d3','one premove per coach reply');
   assert.equal(log.searches.length,3);
-  assert.equal(status(),'Your move');
+  assert.equal(status(),undefined);
+  assert.ok(get('.coach-commentary').textContent);
   assert.equal(get('.premove'),null);
   assert.equal(w.pendingOpponent,null);
 });
@@ -357,7 +365,8 @@ test('a coach check invalidates the premove and its continuation',async t=>{
   w.submitMove('d4e5');
   square('g1');square('f3');square('f3');square('g5');
   assert.equal(w.premove.moves.length,2);
-  await until(()=>status()==='Your move','the coach checks');
+  await until(()=>moves()==='d2d4 e7e5 d4e5 f8b4','the coach checks');
+  assert.equal(status(),undefined);
   assert.equal(moves(),'d2d4 e7e5 d4e5 f8b4');
   assert.ok(w.puzzleAnalysis.chess.isCheck());
   assert.equal(get('.premove'),null);

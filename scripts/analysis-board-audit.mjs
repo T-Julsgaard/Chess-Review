@@ -108,7 +108,8 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await waitFor(review,"document.querySelectorAll('.study-moves button').length===4",'Coach replies before and after the premove');
   assert.equal(await run("document.querySelectorAll('.premove').length"),0);
   assert.ok(await run("window.coachFrame===document.querySelector('.coach-frame')"));
-  assert.equal(await run("document.querySelectorAll('.coach-commentary .study-reason').length"),2);
+  assert.equal(await run("document.querySelectorAll('.coach-stage.is-playing .coach-copy .coach-commentary').length"),1);
+  assert.equal(await run("document.querySelector('.coach-rating, .coach-stage h2, .coach-status, .coach-commentary .study-reason')"),null);
   await shot('coach');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
   await sleep(500);

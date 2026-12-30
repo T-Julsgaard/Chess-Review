@@ -90,9 +90,6 @@
 .study-reason strong { font:700 14px/1.45 var(--font-mono); color:var(--accent); }
 .study-reason strong span { display:block; font:600 12px/1.4 var(--font-ui); color:var(--ink-2); }
 .study-reason + .study-reason { border-top:1px solid var(--line); padding-top:9px; }
-.coach-commentary { gap:7px; }
-.coach-commentary .study-reason { grid-template-columns:4.5em 1fr; gap:6px; }
-.coach-commentary .study-reason + .study-reason { padding-top:7px; }
 .coach-side { justify-content:center; flex-wrap:wrap; gap:12px; }
 .coach-side .study-switch { background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:4px; gap:3px; }
 .study-panel .coach-side .study-switch button { min-width:88px; background:transparent; color:var(--ink-2); border-color:transparent; }
@@ -136,6 +133,11 @@ body > img.setup-drag { position:fixed; z-index:10000; pointer-events:none; tran
 .learn-main .coach-copy h2 { margin:0; overflow-wrap:anywhere; hyphens:auto; font-size:clamp(16px,4.7cqi,20px); line-height:1.15; letter-spacing:-.3px; }
 .coach-rating { font:700 15px var(--font-mono); color:var(--accent); }
 .learn-main .coach-copy p { margin:2px 0 0; font-size:14px; line-height:1.4; color:var(--ink-2); }
+.is-playing .coach-live { max-width:39%; }
+.learn-main .coach-copy .coach-commentary {
+  color:var(--ink); font-size:clamp(15px,4.2cqi,18px); font-weight:550; line-height:1.42;
+  text-wrap:pretty; overflow-wrap:anywhere;
+}
 .learn-main .coach-copy .coach-status { font-weight:650; color:var(--ink); }
 .learn-main .coach-copy .coach-status.is-over { color:var(--accent); font-size:16px; }
 .coach-roster { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }

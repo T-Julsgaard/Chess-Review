@@ -66,7 +66,7 @@ test('a best move can explain a recapture that began in the recorded game', asyn
   a.call('applyUserMove', 'd7', 'c6', false);
   await evaluated();
   assert.equal(S.variation.positions[1].classif, 'best');
-  assert.equal(find('.ip-text').textContent, 'Black recaptures the bishop on c6, accepting doubled pawns.');
+  assert.equal(find('.ip-text').textContent, 'Black recaptures the bishop, accepting doubled pawns.');
 });
 
 test('a variation can complete a threefold repetition from the game history', async t => {
