@@ -1,7 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [E292](experiments/E292-peer-confirmation/RESULT.md)
-is testing the shared contextual peer candidate on new accounts.
+reproduced. On 500 fresh players, peer distribution scores improved
+1.11% and 0.95%. Neither build passed every requirement.
 [E291](experiments/E291-error-direction/RESULT.md) reproduced in
 development. No moves-only correction passed.
 [E290](experiments/E290-beginner-peers/RESULT.md)
@@ -87,7 +88,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | D011 | [Beginner references and test](datasets/D011-beginner-peers/README.md) | consumed by E290 | 300 D010 reference games plus 400 new games | No repeat confirmation |
 | E291 | [Correction costs and peer balance](experiments/E291-error-direction/RESULT.md) | development reproduced | One common peer candidate, no moves-only survivor | Protect both intermediate bands |
 | F035 | [Error direction and game conditions](findings/F035-error-direction.md) | recorded | Only 2–3 points of protected beginner gain | Test the peer model separately |
-| E292 | [Focal peer confirmation](experiments/E292-peer-confirmation/RESULT.md) | running | [Plan](experiments/E292-peer-confirmation/plan.md) | Fresh individual sampling |
+| E292 | [Focal peer confirmation](experiments/E292-peer-confirmation/RESULT.md) | reproduced | Both adjusted intervals positive, combined gates missed | Hold |
+| F036 | [Game conditions and peer scores](findings/F036-peer-confirmation.md) | recorded | Below 800 the bottom fifth is underrepresented | Check short and exceptional games independently |
+| D012 | [Focal beginner games](datasets/D012-peer-confirmation/README.md) | consumed by E292 | 500 new games and 1,000 disjoint accounts | No further confirmation |
 
 ## Registers (continued)
 
@@ -217,7 +220,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E293`, `D013`,
-`F036`, `P013`. Tablebase datasets use their separate `T###` series.
+`F037`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

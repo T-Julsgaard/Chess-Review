@@ -28,6 +28,13 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E292](experiments/E292-peer-confirmation/RESULT.md) found a small
+average benefit from comparing games of similar length and decision
+complexity on 500 new players. SF18 missed the 1% target and SF19
+missed a below-800 frequency check. No candidate is approved.
+[E291](experiments/E291-error-direction/RESULT.md) found little
+safe moves-only improvement and measured [scoring costs](experiments/E291-error-direction/RESULT.md#pc-cost).
+
 [E290](experiments/E290-beginner-peers/RESULT.md) grew the beginner
 peer reference from 364 to 924. The peers were closer but the
 accuracy gain remains uncertain. No moves-only setting passed
@@ -48,6 +55,7 @@ explains why this cannot establish a game's Elo.
 
 | Question | Evidence | What remains |
 |---|---|---|
+| Does matching game conditions improve beginner comparisons? | [F036](findings/F036-peer-confirmation.md) found a 1.11% and 0.95% gain over E290 on fresh players. | Explain the low bottom-fifth rate below 800 and check unusual short games independently. |
 | Can we reduce beginner bias safely? | [E290](findings/F034-beginner-peers.md) found that pooled intermediate gains hid losses at 1000–1399. Peer tail balance worsened at 800–999. | Protect each band and test the effect of opponent mix on fresh accounts. |
 | Does comparing with peers help? | [E282](experiments/E282-rating-models/RESULT.md) improved predicted quality distributions. The adjusted rating failed the later-game test. | Validate the meaning of the comparison separately from any rating adjustment. |
 | Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |

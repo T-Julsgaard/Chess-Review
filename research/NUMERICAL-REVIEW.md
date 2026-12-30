@@ -20,6 +20,11 @@ moves-only settings and expanded the beginner database. Both builds
 gave unchanged local ranks at 1000+ and closer peers below 800.
 Distribution gains below 1000 were inconclusive. Keep separate
 checks for 800–999 and 1000–1399 in future studies.
+[E291](experiments/E291-error-direction/RESULT.md) found no material
+protected moves-only gain. [E292](experiments/E292-peer-confirmation/RESULT.md)
+confirmed a small average distribution gain for the common peer
+setting, with one missed criterion per build. Keep production unchanged.
+Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 

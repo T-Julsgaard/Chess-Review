@@ -1,0 +1,181 @@
+{
+  "games": 500,
+  "option": {
+    "length": 0.65,
+    "legal": 0.5,
+    "amount": 0.5
+  },
+  "sf19": {
+    "all": {
+      "games": 500,
+      "base": {
+        "crps": 1.8261666701539174,
+        "top": 0.182,
+        "bottom": 0.164,
+        "error": 0.05400000000000002,
+        "effective": 193.1706222232808,
+        "minimum": 179.9999999999986
+      },
+      "next": {
+        "crps": 1.805925402789022,
+        "top": 0.178,
+        "bottom": 0.164,
+        "error": 0.058000000000000024,
+        "effective": 182.78002459754867,
+        "minimum": 86.39996333529754
+      },
+      "gain": 0.02024126736489551,
+      "relative": 0.011084019709542425,
+      "switched": 0.02,
+      "meanRankChange": 0.01345523079414251
+    },
+    "below": {
+      "games": 250,
+      "base": {
+        "crps": 1.846006933525235,
+        "top": 0.2,
+        "bottom": 0.152,
+        "error": 0.048000000000000015,
+        "effective": 181.85199999999966,
+        "minimum": 179.9999999999986
+      },
+      "next": {
+        "crps": 1.8175173534695788,
+        "top": 0.192,
+        "bottom": 0.152,
+        "error": 0.05600000000000002,
+        "effective": 169.01106992637415,
+        "minimum": 109.54083266542139
+      },
+      "gain": 0.02848958005565616,
+      "relative": 0.015433083992404617,
+      "switched": 0.04,
+      "meanRankChange": 0.01781494094481065
+    },
+    "lower": {
+      "games": 250,
+      "base": {
+        "crps": 1.8063264067825953,
+        "top": 0.164,
+        "bottom": 0.176,
+        "error": 0.060000000000000026,
+        "effective": 204.48924444656154,
+        "minimum": 179.9999999999986
+      },
+      "next": {
+        "crps": 1.7943334521084655,
+        "top": 0.164,
+        "bottom": 0.176,
+        "error": 0.060000000000000026,
+        "effective": 196.54897926872346,
+        "minimum": 86.39996333529754
+      },
+      "gain": 0.011992954674129752,
+      "relative": 0.006639417233284761,
+      "switched": 0,
+      "meanRankChange": 0.009095520643474384
+    },
+    "ci": {
+      "lower": 0.009787640166578395,
+      "upper": 0.030949777047742977
+    },
+    "checks": {
+      "primary": true,
+      "support": true,
+      "count": true,
+      "belowScore": true,
+      "lowerScore": true,
+      "belowTails": false,
+      "lowerTails": true
+    },
+    "pass": false,
+    "unchanged": 55
+  },
+  "sf18": {
+    "all": {
+      "games": 500,
+      "base": {
+        "crps": 1.6792740910076294,
+        "top": 0.178,
+        "bottom": 0.182,
+        "error": 0.040000000000000036,
+        "effective": 193.1706222232808,
+        "minimum": 179.9999999999986
+      },
+      "next": {
+        "crps": 1.6633307387450103,
+        "top": 0.184,
+        "bottom": 0.18,
+        "error": 0.03600000000000003,
+        "effective": 182.78002459754865,
+        "minimum": 86.39996333529754
+      },
+      "gain": 0.015943352262619115,
+      "relative": 0.00949419296587406,
+      "switched": 0.024,
+      "meanRankChange": 0.012586705238515003
+    },
+    "below": {
+      "games": 250,
+      "base": {
+        "crps": 1.6971300655923813,
+        "top": 0.196,
+        "bottom": 0.148,
+        "error": 0.05600000000000002,
+        "effective": 181.85199999999966,
+        "minimum": 179.9999999999986
+      },
+      "next": {
+        "crps": 1.6761923478169374,
+        "top": 0.204,
+        "bottom": 0.152,
+        "error": 0.05199999999999999,
+        "effective": 169.01106992637418,
+        "minimum": 109.54083266542143
+      },
+      "gain": 0.020937717775443954,
+      "relative": 0.012337132079582647,
+      "switched": 0.028,
+      "meanRankChange": 0.01620685497517632
+    },
+    "lower": {
+      "games": 250,
+      "base": {
+        "crps": 1.6614181164228754,
+        "top": 0.16,
+        "bottom": 0.216,
+        "error": 0.055999999999999994,
+        "effective": 204.48924444656157,
+        "minimum": 179.9999999999986
+      },
+      "next": {
+        "crps": 1.6504691296730842,
+        "top": 0.164,
+        "bottom": 0.208,
+        "error": 0.043999999999999984,
+        "effective": 196.54897926872343,
+        "minimum": 86.39996333529754
+      },
+      "gain": 0.010948986749791167,
+      "relative": 0.006590145275028658,
+      "switched": 0.02,
+      "meanRankChange": 0.008966555501853676
+    },
+    "ci": {
+      "lower": 0.007136748704381714,
+      "upper": 0.024876879329784753
+    },
+    "checks": {
+      "primary": false,
+      "support": true,
+      "count": true,
+      "belowScore": true,
+      "lowerScore": true,
+      "belowTails": true,
+      "lowerTails": true
+    },
+    "pass": false,
+    "unchanged": 55
+  },
+  "pass": false
+}

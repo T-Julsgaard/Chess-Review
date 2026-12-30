@@ -25,3 +25,20 @@ if ($LASTEXITCODE -eq 0) { node "$study/collect.mjs" resume }
 Keep one controller. A saved status may outlive it. Resume checks
 completed games and repeats unfinished games. Preserve registered
 inventories.
+
+## Consumption
+
+[Search inventory](test-scores.json) frozen at `053aaf97`. The 12-game
+pilot per build projected 7.32 minutes and 8,114,643 bytes. Actual
+collection including admission, cache checks and final verification
+took 823 seconds. Each build covered 30,210 plies at 20,000 nodes with
+single-threaded cold resets, full histories and exact restrictions.
+Up to 12 concurrent workers. Total 91,718 new calls, 9,637 hits,
+8,127,582 checkpoint bytes and 728,675 compressed observation bytes.
+Per-game hashes and restart data under `research/runs/E292/search/`.
+Do not rerun searches for compatible comparisons. Use the
+[guarded reader](../../experiments/E292-peer-confirmation/study.mjs).
+
+E292 has consumed the 500 games for confirmation. No further tuning
+or independent confirmation on these players. See the
+[study report](../../experiments/E292-peer-confirmation/RESULT.md).
