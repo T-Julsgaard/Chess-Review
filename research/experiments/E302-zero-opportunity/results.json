@@ -1,0 +1,1570 @@
+{
+  "all": {
+    "games": 6645,
+    "players": 2215,
+    "wins": 3244,
+    "draws": 290,
+    "warn": {
+      "both": {
+        "games": 456,
+        "players": 422,
+        "wins": 2,
+        "draws": 14
+      },
+      "either": {
+        "games": 694,
+        "players": 612,
+        "wins": 4,
+        "draws": 18
+      },
+      "different": 238
+    },
+    "approx": {
+      "both": {
+        "games": 843,
+        "players": 719,
+        "wins": 8,
+        "draws": 23
+      },
+      "either": {
+        "games": 1207,
+        "players": 983,
+        "wins": 12,
+        "draws": 28
+      },
+      "different": 364
+    },
+    "sf19": {
+      "decisions": 211096,
+      "zero": 39128,
+      "any": {
+        "games": 3651,
+        "players": 1976,
+        "wins": 874,
+        "draws": 156
+      },
+      "dropped": {
+        "games": 4605,
+        "players": 2157,
+        "wins": 1635,
+        "draws": 210
+      },
+      "recovered": {
+        "games": 3386,
+        "players": 1936,
+        "wins": 1622,
+        "draws": 197
+      },
+      "approx": {
+        "games": 1066,
+        "players": 887,
+        "wins": 11,
+        "draws": 25
+      },
+      "tail": {
+        "games": 1953,
+        "players": 1383,
+        "wins": 9,
+        "draws": 41,
+        "short": 229,
+        "moves": {
+          "n": 1953,
+          "valid": 1953,
+          "atOrAbove": 892,
+          "comparable": 1724,
+          "up": 318,
+          "up100": 154,
+          "down100": 591,
+          "down": 1060,
+          "crossed": 34,
+          "mean": -43.53248259860789,
+          "median": -50
+        },
+        "context": {
+          "n": 1953,
+          "valid": 1953,
+          "atOrAbove": 1206,
+          "comparable": 1953,
+          "up": 1923,
+          "up100": 1705,
+          "down100": 0,
+          "down": 0,
+          "crossed": 744,
+          "mean": 256.91244239631334,
+          "median": 200
+        },
+        "long": {
+          "n": 1724,
+          "valid": 1724,
+          "atOrAbove": 1005,
+          "comparable": 1724,
+          "up": 1694,
+          "up100": 1476,
+          "down100": 0,
+          "down": 0,
+          "crossed": 557,
+          "mean": 216.9663573085847,
+          "median": 200
+        }
+      },
+      "warn": {
+        "games": 621,
+        "players": 549,
+        "wins": 3,
+        "draws": 17,
+        "short": 115,
+        "moves": {
+          "n": 621,
+          "valid": 621,
+          "atOrAbove": 286,
+          "comparable": 506,
+          "up": 94,
+          "up100": 45,
+          "down100": 228,
+          "down": 324,
+          "crossed": 13,
+          "mean": -60.573122529644266,
+          "median": -50
+        },
+        "context": {
+          "n": 621,
+          "valid": 621,
+          "atOrAbove": 407,
+          "comparable": 621,
+          "up": 621,
+          "up100": 620,
+          "down100": 0,
+          "down": 0,
+          "crossed": 300,
+          "mean": 375.6843800322061,
+          "median": 300
+        },
+        "long": {
+          "n": 506,
+          "valid": 506,
+          "atOrAbove": 311,
+          "comparable": 506,
+          "up": 506,
+          "up100": 505,
+          "down100": 0,
+          "down": 0,
+          "crossed": 210,
+          "mean": 306.8181818181818,
+          "median": 300
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 211096,
+      "zero": 35612,
+      "any": {
+        "games": 3373,
+        "players": 1901,
+        "wins": 698,
+        "draws": 145
+      },
+      "dropped": {
+        "games": 4284,
+        "players": 2108,
+        "wins": 1425,
+        "draws": 204
+      },
+      "recovered": {
+        "games": 2991,
+        "players": 1834,
+        "wins": 1414,
+        "draws": 188
+      },
+      "approx": {
+        "games": 984,
+        "players": 819,
+        "wins": 9,
+        "draws": 26
+      },
+      "tail": {
+        "games": 1892,
+        "players": 1357,
+        "wins": 9,
+        "draws": 41,
+        "short": 180,
+        "moves": {
+          "n": 1892,
+          "valid": 1892,
+          "atOrAbove": 851,
+          "comparable": 1712,
+          "up": 343,
+          "up100": 153,
+          "down100": 638,
+          "down": 1036,
+          "crossed": 30,
+          "mean": -44.59696261682243,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 529,
+        "players": 485,
+        "wins": 3,
+        "draws": 15,
+        "short": 79,
+        "moves": {
+          "n": 529,
+          "valid": 529,
+          "atOrAbove": 233,
+          "comparable": 450,
+          "up": 91,
+          "up100": 50,
+          "down100": 226,
+          "down": 297,
+          "crossed": 10,
+          "mean": -67.55555555555556,
+          "median": -100
+        }
+      }
+    }
+  },
+  "general": {
+    "games": 4500,
+    "players": 1500,
+    "wins": 2170,
+    "draws": 202,
+    "warn": {
+      "both": {
+        "games": 284,
+        "players": 264,
+        "wins": 1,
+        "draws": 8
+      },
+      "either": {
+        "games": 433,
+        "players": 387,
+        "wins": 3,
+        "draws": 11
+      },
+      "different": 149
+    },
+    "approx": {
+      "both": {
+        "games": 531,
+        "players": 455,
+        "wins": 6,
+        "draws": 14
+      },
+      "either": {
+        "games": 790,
+        "players": 642,
+        "wins": 8,
+        "draws": 18
+      },
+      "different": 259
+    },
+    "sf19": {
+      "decisions": 146089,
+      "zero": 25847,
+      "any": {
+        "games": 2450,
+        "players": 1334,
+        "wins": 545,
+        "draws": 103
+      },
+      "dropped": {
+        "games": 3060,
+        "players": 1464,
+        "wins": 1046,
+        "draws": 141
+      },
+      "recovered": {
+        "games": 2234,
+        "players": 1304,
+        "wins": 1038,
+        "draws": 129
+      },
+      "approx": {
+        "games": 684,
+        "players": 572,
+        "wins": 8,
+        "draws": 16
+      },
+      "tail": {
+        "games": 1336,
+        "players": 934,
+        "wins": 7,
+        "draws": 26,
+        "short": 111,
+        "moves": {
+          "n": 1336,
+          "valid": 1336,
+          "atOrAbove": 471,
+          "comparable": 1225,
+          "up": 208,
+          "up100": 101,
+          "down100": 411,
+          "down": 768,
+          "crossed": 16,
+          "mean": -45.30612244897959,
+          "median": -50
+        },
+        "context": {
+          "n": 1336,
+          "valid": 1336,
+          "atOrAbove": 818,
+          "comparable": 1336,
+          "up": 1316,
+          "up100": 1155,
+          "down100": 0,
+          "down": 0,
+          "crossed": 495,
+          "mean": 243.75,
+          "median": 200
+        },
+        "long": {
+          "n": 1225,
+          "valid": 1225,
+          "atOrAbove": 724,
+          "comparable": 1225,
+          "up": 1205,
+          "up100": 1044,
+          "down100": 0,
+          "down": 0,
+          "crossed": 407,
+          "mean": 215.14285714285714,
+          "median": 200
+        }
+      },
+      "warn": {
+        "games": 381,
+        "players": 343,
+        "wins": 2,
+        "draws": 10,
+        "short": 55,
+        "moves": {
+          "n": 381,
+          "valid": 381,
+          "atOrAbove": 125,
+          "comparable": 326,
+          "up": 56,
+          "up100": 23,
+          "down100": 144,
+          "down": 211,
+          "crossed": 5,
+          "mean": -65.6441717791411,
+          "median": -50
+        },
+        "context": {
+          "n": 381,
+          "valid": 381,
+          "atOrAbove": 250,
+          "comparable": 381,
+          "up": 381,
+          "up100": 381,
+          "down100": 0,
+          "down": 0,
+          "crossed": 182,
+          "mean": 363.51706036745406,
+          "median": 300
+        },
+        "long": {
+          "n": 326,
+          "valid": 326,
+          "atOrAbove": 206,
+          "comparable": 326,
+          "up": 326,
+          "up100": 326,
+          "down100": 0,
+          "down": 0,
+          "crossed": 140,
+          "mean": 311.9631901840491,
+          "median": 300
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 146089,
+      "zero": 23431,
+      "any": {
+        "games": 2261,
+        "players": 1278,
+        "wins": 428,
+        "draws": 96
+      },
+      "dropped": {
+        "games": 2833,
+        "players": 1415,
+        "wins": 902,
+        "draws": 134
+      },
+      "recovered": {
+        "games": 1960,
+        "players": 1222,
+        "wins": 893,
+        "draws": 120
+      },
+      "approx": {
+        "games": 637,
+        "players": 528,
+        "wins": 6,
+        "draws": 16
+      },
+      "tail": {
+        "games": 1298,
+        "players": 917,
+        "wins": 8,
+        "draws": 26,
+        "short": 87,
+        "moves": {
+          "n": 1298,
+          "valid": 1298,
+          "atOrAbove": 443,
+          "comparable": 1211,
+          "up": 230,
+          "up100": 97,
+          "down100": 460,
+          "down": 753,
+          "crossed": 18,
+          "mean": -46.77952105697771,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 336,
+        "players": 308,
+        "wins": 2,
+        "draws": 9,
+        "short": 39,
+        "moves": {
+          "n": 336,
+          "valid": 336,
+          "atOrAbove": 104,
+          "comparable": 297,
+          "up": 57,
+          "up100": 27,
+          "down100": 157,
+          "down": 202,
+          "crossed": 5,
+          "mean": -71.04377104377105,
+          "median": -100
+        }
+      }
+    }
+  },
+  "below": {
+    "games": 171,
+    "players": 57,
+    "wins": 75,
+    "draws": 11,
+    "warn": {
+      "both": {
+        "games": 14,
+        "players": 14,
+        "wins": 0,
+        "draws": 1
+      },
+      "either": {
+        "games": 25,
+        "players": 20,
+        "wins": 0,
+        "draws": 1
+      },
+      "different": 11
+    },
+    "approx": {
+      "both": {
+        "games": 30,
+        "players": 24,
+        "wins": 0,
+        "draws": 1
+      },
+      "either": {
+        "games": 43,
+        "players": 30,
+        "wins": 1,
+        "draws": 2
+      },
+      "different": 13
+    },
+    "sf19": {
+      "decisions": 4914,
+      "zero": 1424,
+      "any": {
+        "games": 109,
+        "players": 53,
+        "wins": 28,
+        "draws": 8
+      },
+      "dropped": {
+        "games": 140,
+        "players": 57,
+        "wins": 49,
+        "draws": 10
+      },
+      "recovered": {
+        "games": 103,
+        "players": 55,
+        "wins": 49,
+        "draws": 10
+      },
+      "approx": {
+        "games": 41,
+        "players": 30,
+        "wins": 0,
+        "draws": 1
+      },
+      "tail": {
+        "games": 63,
+        "players": 41,
+        "wins": 0,
+        "draws": 3,
+        "short": 18,
+        "moves": {
+          "n": 63,
+          "valid": 63,
+          "atOrAbove": 53,
+          "comparable": 45,
+          "up": 12,
+          "up100": 5,
+          "down100": 11,
+          "down": 24,
+          "crossed": 0,
+          "mean": -26.666666666666668,
+          "median": -50
+        },
+        "context": {
+          "n": 63,
+          "valid": 63,
+          "atOrAbove": 38,
+          "comparable": 63,
+          "up": 63,
+          "up100": 57,
+          "down100": 0,
+          "down": 0,
+          "crossed": 25,
+          "mean": 296.8253968253968,
+          "median": 300
+        },
+        "long": {
+          "n": 45,
+          "valid": 45,
+          "atOrAbove": 20,
+          "comparable": 45,
+          "up": 45,
+          "up100": 39,
+          "down100": 0,
+          "down": 0,
+          "crossed": 8,
+          "mean": 223.33333333333334,
+          "median": 150
+        }
+      },
+      "warn": {
+        "games": 25,
+        "players": 20,
+        "wins": 0,
+        "draws": 1,
+        "short": 8,
+        "moves": {
+          "n": 25,
+          "valid": 25,
+          "atOrAbove": 20,
+          "comparable": 17,
+          "up": 7,
+          "up100": 3,
+          "down100": 3,
+          "down": 9,
+          "crossed": 0,
+          "mean": 0,
+          "median": -50
+        },
+        "context": {
+          "n": 25,
+          "valid": 25,
+          "atOrAbove": 15,
+          "comparable": 25,
+          "up": 25,
+          "up100": 25,
+          "down100": 0,
+          "down": 0,
+          "crossed": 13,
+          "mean": 388,
+          "median": 300
+        },
+        "long": {
+          "n": 17,
+          "valid": 17,
+          "atOrAbove": 7,
+          "comparable": 17,
+          "up": 17,
+          "up100": 17,
+          "down100": 0,
+          "down": 0,
+          "crossed": 5,
+          "mean": 282.3529411764706,
+          "median": 250
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 4914,
+      "zero": 1313,
+      "any": {
+        "games": 104,
+        "players": 51,
+        "wins": 25,
+        "draws": 7
+      },
+      "dropped": {
+        "games": 125,
+        "players": 56,
+        "wins": 43,
+        "draws": 9
+      },
+      "recovered": {
+        "games": 92,
+        "players": 53,
+        "wins": 43,
+        "draws": 9
+      },
+      "approx": {
+        "games": 32,
+        "players": 24,
+        "wins": 1,
+        "draws": 2
+      },
+      "tail": {
+        "games": 62,
+        "players": 41,
+        "wins": 0,
+        "draws": 3,
+        "short": 15,
+        "moves": {
+          "n": 62,
+          "valid": 62,
+          "atOrAbove": 54,
+          "comparable": 47,
+          "up": 10,
+          "up100": 6,
+          "down100": 14,
+          "down": 30,
+          "crossed": 1,
+          "mean": -34.04255319148936,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 14,
+        "players": 14,
+        "wins": 0,
+        "draws": 1,
+        "short": 4,
+        "moves": {
+          "n": 14,
+          "valid": 14,
+          "atOrAbove": 12,
+          "comparable": 10,
+          "up": 4,
+          "up100": 3,
+          "down100": 2,
+          "down": 5,
+          "crossed": 0,
+          "mean": -5,
+          "median": -25
+        }
+      }
+    }
+  },
+  "lower": {
+    "games": 852,
+    "players": 284,
+    "wins": 432,
+    "draws": 34,
+    "warn": {
+      "both": {
+        "games": 85,
+        "players": 77,
+        "wins": 0,
+        "draws": 2
+      },
+      "either": {
+        "games": 131,
+        "players": 109,
+        "wins": 0,
+        "draws": 3
+      },
+      "different": 46
+    },
+    "approx": {
+      "both": {
+        "games": 151,
+        "players": 122,
+        "wins": 0,
+        "draws": 5
+      },
+      "either": {
+        "games": 189,
+        "players": 148,
+        "wins": 1,
+        "draws": 5
+      },
+      "different": 38
+    },
+    "sf19": {
+      "decisions": 25067,
+      "zero": 5747,
+      "any": {
+        "games": 496,
+        "players": 254,
+        "wins": 138,
+        "draws": 20
+      },
+      "dropped": {
+        "games": 624,
+        "players": 271,
+        "wins": 246,
+        "draws": 26
+      },
+      "recovered": {
+        "games": 470,
+        "players": 251,
+        "wins": 243,
+        "draws": 24
+      },
+      "approx": {
+        "games": 173,
+        "players": 136,
+        "wins": 1,
+        "draws": 5
+      },
+      "tail": {
+        "games": 270,
+        "players": 185,
+        "wins": 1,
+        "draws": 9,
+        "short": 60,
+        "moves": {
+          "n": 270,
+          "valid": 270,
+          "atOrAbove": 227,
+          "comparable": 210,
+          "up": 52,
+          "up100": 30,
+          "down100": 73,
+          "down": 115,
+          "crossed": 10,
+          "mean": -31.904761904761905,
+          "median": -50
+        },
+        "context": {
+          "n": 270,
+          "valid": 270,
+          "atOrAbove": 168,
+          "comparable": 270,
+          "up": 263,
+          "up100": 242,
+          "down100": 0,
+          "down": 0,
+          "crossed": 114,
+          "mean": 285.74074074074076,
+          "median": 250
+        },
+        "long": {
+          "n": 210,
+          "valid": 210,
+          "atOrAbove": 116,
+          "comparable": 210,
+          "up": 203,
+          "up100": 182,
+          "down100": 0,
+          "down": 0,
+          "crossed": 68,
+          "mean": 230.95238095238096,
+          "median": 200
+        }
+      },
+      "warn": {
+        "games": 119,
+        "players": 98,
+        "wins": 0,
+        "draws": 3,
+        "short": 34,
+        "moves": {
+          "n": 119,
+          "valid": 119,
+          "atOrAbove": 96,
+          "comparable": 85,
+          "up": 22,
+          "up100": 16,
+          "down100": 38,
+          "down": 52,
+          "crossed": 6,
+          "mean": -44.705882352941174,
+          "median": -50
+        },
+        "context": {
+          "n": 119,
+          "valid": 119,
+          "atOrAbove": 83,
+          "comparable": 119,
+          "up": 119,
+          "up100": 119,
+          "down100": 0,
+          "down": 0,
+          "crossed": 62,
+          "mean": 379.4117647058824,
+          "median": 350
+        },
+        "long": {
+          "n": 85,
+          "valid": 85,
+          "atOrAbove": 56,
+          "comparable": 85,
+          "up": 85,
+          "up100": 85,
+          "down100": 0,
+          "down": 0,
+          "crossed": 38,
+          "mean": 318.8235294117647,
+          "median": 300
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 25067,
+      "zero": 5351,
+      "any": {
+        "games": 466,
+        "players": 247,
+        "wins": 117,
+        "draws": 19
+      },
+      "dropped": {
+        "games": 598,
+        "players": 272,
+        "wins": 221,
+        "draws": 26
+      },
+      "recovered": {
+        "games": 420,
+        "players": 243,
+        "wins": 219,
+        "draws": 25
+      },
+      "approx": {
+        "games": 167,
+        "players": 135,
+        "wins": 0,
+        "draws": 5
+      },
+      "tail": {
+        "games": 262,
+        "players": 182,
+        "wins": 0,
+        "draws": 9,
+        "short": 49,
+        "moves": {
+          "n": 262,
+          "valid": 262,
+          "atOrAbove": 220,
+          "comparable": 213,
+          "up": 57,
+          "up100": 29,
+          "down100": 74,
+          "down": 116,
+          "crossed": 5,
+          "mean": -33.098591549295776,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 97,
+        "players": 88,
+        "wins": 0,
+        "draws": 2,
+        "short": 27,
+        "moves": {
+          "n": 97,
+          "valid": 97,
+          "atOrAbove": 78,
+          "comparable": 70,
+          "up": 16,
+          "up100": 12,
+          "down100": 33,
+          "down": 42,
+          "crossed": 3,
+          "mean": -52.857142857142854,
+          "median": -50
+        }
+      }
+    }
+  },
+  "midLow": {
+    "games": 1749,
+    "players": 583,
+    "wins": 880,
+    "draws": 67,
+    "warn": {
+      "both": {
+        "games": 125,
+        "players": 115,
+        "wins": 2,
+        "draws": 4
+      },
+      "either": {
+        "games": 182,
+        "players": 162,
+        "wins": 2,
+        "draws": 6
+      },
+      "different": 57
+    },
+    "approx": {
+      "both": {
+        "games": 225,
+        "players": 195,
+        "wins": 5,
+        "draws": 5
+      },
+      "either": {
+        "games": 318,
+        "players": 267,
+        "wins": 5,
+        "draws": 8
+      },
+      "different": 93
+    },
+    "sf19": {
+      "decisions": 52522,
+      "zero": 10037,
+      "any": {
+        "games": 948,
+        "players": 523,
+        "wins": 242,
+        "draws": 43
+      },
+      "dropped": {
+        "games": 1224,
+        "players": 572,
+        "wins": 454,
+        "draws": 54
+      },
+      "recovered": {
+        "games": 912,
+        "players": 513,
+        "wins": 448,
+        "draws": 51
+      },
+      "approx": {
+        "games": 282,
+        "players": 242,
+        "wins": 5,
+        "draws": 6
+      },
+      "tail": {
+        "games": 487,
+        "players": 365,
+        "wins": 6,
+        "draws": 12,
+        "short": 72,
+        "moves": {
+          "n": 487,
+          "valid": 487,
+          "atOrAbove": 325,
+          "comparable": 415,
+          "up": 84,
+          "up100": 32,
+          "down100": 146,
+          "down": 248,
+          "crossed": 14,
+          "mean": -42.7710843373494,
+          "median": -50
+        },
+        "context": {
+          "n": 487,
+          "valid": 487,
+          "atOrAbove": 311,
+          "comparable": 487,
+          "up": 481,
+          "up100": 433,
+          "down100": 0,
+          "down": 0,
+          "crossed": 200,
+          "mean": 291.88911704312113,
+          "median": 250
+        },
+        "long": {
+          "n": 415,
+          "valid": 415,
+          "atOrAbove": 248,
+          "comparable": 415,
+          "up": 409,
+          "up100": 361,
+          "down100": 0,
+          "down": 0,
+          "crossed": 139,
+          "mean": 235.18072289156626,
+          "median": 200
+        }
+      },
+      "warn": {
+        "games": 164,
+        "players": 148,
+        "wins": 2,
+        "draws": 5,
+        "short": 34,
+        "moves": {
+          "n": 164,
+          "valid": 164,
+          "atOrAbove": 101,
+          "comparable": 130,
+          "up": 27,
+          "up100": 10,
+          "down100": 62,
+          "down": 78,
+          "crossed": 5,
+          "mean": -58.07692307692308,
+          "median": -50
+        },
+        "context": {
+          "n": 164,
+          "valid": 164,
+          "atOrAbove": 108,
+          "comparable": 164,
+          "up": 164,
+          "up100": 164,
+          "down100": 0,
+          "down": 0,
+          "crossed": 82,
+          "mean": 409.7560975609756,
+          "median": 350
+        },
+        "long": {
+          "n": 130,
+          "valid": 130,
+          "atOrAbove": 80,
+          "comparable": 130,
+          "up": 130,
+          "up100": 130,
+          "down100": 0,
+          "down": 0,
+          "crossed": 54,
+          "mean": 316.9230769230769,
+          "median": 300
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 52522,
+      "zero": 9266,
+      "any": {
+        "games": 876,
+        "players": 504,
+        "wins": 194,
+        "draws": 41
+      },
+      "dropped": {
+        "games": 1136,
+        "players": 560,
+        "wins": 394,
+        "draws": 55
+      },
+      "recovered": {
+        "games": 797,
+        "players": 483,
+        "wins": 389,
+        "draws": 50
+      },
+      "approx": {
+        "games": 261,
+        "players": 220,
+        "wins": 5,
+        "draws": 7
+      },
+      "tail": {
+        "games": 472,
+        "players": 359,
+        "wins": 6,
+        "draws": 12,
+        "short": 58,
+        "moves": {
+          "n": 472,
+          "valid": 472,
+          "atOrAbove": 301,
+          "comparable": 414,
+          "up": 90,
+          "up100": 39,
+          "down100": 141,
+          "down": 245,
+          "crossed": 10,
+          "mean": -40.94202898550725,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 143,
+        "players": 129,
+        "wins": 2,
+        "draws": 5,
+        "short": 23,
+        "moves": {
+          "n": 143,
+          "valid": 143,
+          "atOrAbove": 80,
+          "comparable": 120,
+          "up": 26,
+          "up100": 13,
+          "down100": 56,
+          "down": 79,
+          "crossed": 1,
+          "mean": -70.83333333333333,
+          "median": -50
+        }
+      }
+    }
+  },
+  "midHigh": {
+    "games": 2568,
+    "players": 856,
+    "wins": 1256,
+    "draws": 108,
+    "warn": {
+      "both": {
+        "games": 165,
+        "players": 154,
+        "wins": 0,
+        "draws": 6
+      },
+      "either": {
+        "games": 245,
+        "players": 222,
+        "wins": 1,
+        "draws": 7
+      },
+      "different": 80
+    },
+    "approx": {
+      "both": {
+        "games": 301,
+        "players": 262,
+        "wins": 2,
+        "draws": 8
+      },
+      "either": {
+        "games": 439,
+        "players": 356,
+        "wins": 4,
+        "draws": 8
+      },
+      "different": 138
+    },
+    "sf19": {
+      "decisions": 83650,
+      "zero": 14792,
+      "any": {
+        "games": 1425,
+        "players": 774,
+        "wins": 361,
+        "draws": 58
+      },
+      "dropped": {
+        "games": 1766,
+        "players": 836,
+        "wins": 626,
+        "draws": 81
+      },
+      "recovered": {
+        "games": 1317,
+        "players": 752,
+        "wins": 623,
+        "draws": 76
+      },
+      "approx": {
+        "games": 381,
+        "players": 317,
+        "wins": 4,
+        "draws": 8
+      },
+      "tail": {
+        "games": 733,
+        "players": 519,
+        "wins": 1,
+        "draws": 13,
+        "short": 56,
+        "moves": {
+          "n": 733,
+          "valid": 733,
+          "atOrAbove": 250,
+          "comparable": 677,
+          "up": 116,
+          "up100": 61,
+          "down100": 234,
+          "down": 432,
+          "crossed": 10,
+          "mean": -43.574593796159526,
+          "median": -50
+        },
+        "context": {
+          "n": 733,
+          "valid": 733,
+          "atOrAbove": 456,
+          "comparable": 733,
+          "up": 723,
+          "up100": 642,
+          "down100": 0,
+          "down": 0,
+          "crossed": 273,
+          "mean": 242.22373806275579,
+          "median": 200
+        },
+        "long": {
+          "n": 677,
+          "valid": 677,
+          "atOrAbove": 407,
+          "comparable": 677,
+          "up": 667,
+          "up100": 586,
+          "down100": 0,
+          "down": 0,
+          "crossed": 228,
+          "mean": 211.37370753323486,
+          "median": 200
+        }
+      },
+      "warn": {
+        "games": 215,
+        "players": 195,
+        "wins": 0,
+        "draws": 7,
+        "short": 30,
+        "moves": {
+          "n": 215,
+          "valid": 215,
+          "atOrAbove": 66,
+          "comparable": 185,
+          "up": 25,
+          "up100": 11,
+          "down100": 83,
+          "down": 118,
+          "crossed": 2,
+          "mean": -64.32432432432432,
+          "median": -50
+        },
+        "context": {
+          "n": 215,
+          "valid": 215,
+          "atOrAbove": 146,
+          "comparable": 215,
+          "up": 215,
+          "up100": 214,
+          "down100": 0,
+          "down": 0,
+          "crossed": 101,
+          "mean": 361.6279069767442,
+          "median": 300
+        },
+        "long": {
+          "n": 185,
+          "valid": 185,
+          "atOrAbove": 122,
+          "comparable": 185,
+          "up": 185,
+          "up100": 184,
+          "down100": 0,
+          "down": 0,
+          "crossed": 79,
+          "mean": 293.2432432432432,
+          "median": 250
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 83650,
+      "zero": 13313,
+      "any": {
+        "games": 1306,
+        "players": 740,
+        "wins": 289,
+        "draws": 52
+      },
+      "dropped": {
+        "games": 1679,
+        "players": 824,
+        "wins": 556,
+        "draws": 80
+      },
+      "recovered": {
+        "games": 1179,
+        "players": 713,
+        "wins": 553,
+        "draws": 73
+      },
+      "approx": {
+        "games": 359,
+        "players": 303,
+        "wins": 2,
+        "draws": 8
+      },
+      "tail": {
+        "games": 716,
+        "players": 511,
+        "wins": 2,
+        "draws": 13,
+        "short": 41,
+        "moves": {
+          "n": 716,
+          "valid": 716,
+          "atOrAbove": 246,
+          "comparable": 675,
+          "up": 122,
+          "up100": 55,
+          "down100": 265,
+          "down": 418,
+          "crossed": 13,
+          "mean": -46.22222222222222,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 195,
+        "players": 181,
+        "wins": 1,
+        "draws": 6,
+        "short": 18,
+        "moves": {
+          "n": 195,
+          "valid": 195,
+          "atOrAbove": 58,
+          "comparable": 177,
+          "up": 36,
+          "up100": 18,
+          "down100": 90,
+          "down": 118,
+          "crossed": 6,
+          "mean": -60.73446327683616,
+          "median": -100
+        }
+      }
+    }
+  },
+  "upper": {
+    "games": 1305,
+    "players": 435,
+    "wins": 601,
+    "draws": 70,
+    "warn": {
+      "both": {
+        "games": 67,
+        "players": 62,
+        "wins": 0,
+        "draws": 1
+      },
+      "either": {
+        "games": 111,
+        "players": 99,
+        "wins": 1,
+        "draws": 1
+      },
+      "different": 44
+    },
+    "approx": {
+      "both": {
+        "games": 136,
+        "players": 116,
+        "wins": 1,
+        "draws": 4
+      },
+      "either": {
+        "games": 218,
+        "players": 182,
+        "wins": 1,
+        "draws": 5
+      },
+      "different": 82
+    },
+    "sf19": {
+      "decisions": 44943,
+      "zero": 7128,
+      "any": {
+        "games": 673,
+        "players": 372,
+        "wins": 105,
+        "draws": 27
+      },
+      "dropped": {
+        "games": 851,
+        "players": 421,
+        "wins": 260,
+        "draws": 39
+      },
+      "recovered": {
+        "games": 584,
+        "players": 365,
+        "wins": 259,
+        "draws": 36
+      },
+      "approx": {
+        "games": 189,
+        "players": 162,
+        "wins": 1,
+        "draws": 5
+      },
+      "tail": {
+        "games": 400,
+        "players": 273,
+        "wins": 1,
+        "draws": 4,
+        "short": 23,
+        "moves": {
+          "n": 400,
+          "valid": 400,
+          "atOrAbove": 37,
+          "comparable": 377,
+          "up": 54,
+          "up100": 26,
+          "down100": 127,
+          "down": 241,
+          "crossed": 0,
+          "mean": -52.785145888594165,
+          "median": -50
+        },
+        "context": {
+          "n": 400,
+          "valid": 400,
+          "atOrAbove": 233,
+          "comparable": 400,
+          "up": 393,
+          "up100": 331,
+          "down100": 0,
+          "down": 0,
+          "crossed": 132,
+          "mean": 215.5,
+          "median": 150
+        },
+        "long": {
+          "n": 377,
+          "valid": 377,
+          "atOrAbove": 214,
+          "comparable": 377,
+          "up": 370,
+          "up100": 308,
+          "down100": 0,
+          "down": 0,
+          "crossed": 114,
+          "mean": 198.40848806366049,
+          "median": 150
+        }
+      },
+      "warn": {
+        "games": 98,
+        "players": 88,
+        "wins": 1,
+        "draws": 1,
+        "short": 9,
+        "moves": {
+          "n": 98,
+          "valid": 98,
+          "atOrAbove": 3,
+          "comparable": 89,
+          "up": 13,
+          "up100": 5,
+          "down100": 42,
+          "down": 67,
+          "crossed": 0,
+          "mean": -83.14606741573034,
+          "median": -50
+        },
+        "context": {
+          "n": 98,
+          "valid": 98,
+          "atOrAbove": 55,
+          "comparable": 98,
+          "up": 98,
+          "up100": 98,
+          "down100": 0,
+          "down": 0,
+          "crossed": 42,
+          "mean": 341.83673469387753,
+          "median": 300
+        },
+        "long": {
+          "n": 89,
+          "valid": 89,
+          "atOrAbove": 46,
+          "comparable": 89,
+          "up": 89,
+          "up100": 89,
+          "down100": 0,
+          "down": 0,
+          "crossed": 34,
+          "mean": 313.4831460674157,
+          "median": 300
+        }
+      }
+    },
+    "sf18": {
+      "decisions": 44943,
+      "zero": 6369,
+      "any": {
+        "games": 621,
+        "players": 359,
+        "wins": 73,
+        "draws": 26
+      },
+      "dropped": {
+        "games": 746,
+        "players": 396,
+        "wins": 211,
+        "draws": 34
+      },
+      "recovered": {
+        "games": 503,
+        "players": 342,
+        "wins": 210,
+        "draws": 31
+      },
+      "approx": {
+        "games": 165,
+        "players": 137,
+        "wins": 1,
+        "draws": 4
+      },
+      "tail": {
+        "games": 380,
+        "players": 264,
+        "wins": 1,
+        "draws": 4,
+        "short": 17,
+        "moves": {
+          "n": 380,
+          "valid": 380,
+          "atOrAbove": 30,
+          "comparable": 363,
+          "up": 64,
+          "up100": 24,
+          "down100": 144,
+          "down": 227,
+          "crossed": 1,
+          "mean": -53.85674931129476,
+          "median": -50
+        }
+      },
+      "warn": {
+        "games": 80,
+        "players": 73,
+        "wins": 0,
+        "draws": 1,
+        "short": 7,
+        "moves": {
+          "n": 80,
+          "valid": 80,
+          "atOrAbove": 5,
+          "comparable": 73,
+          "up": 9,
+          "up100": 4,
+          "down100": 45,
+          "down": 53,
+          "crossed": 0,
+          "mean": -101.36986301369863,
+          "median": -100
+        }
+      }
+    }
+  }
+}

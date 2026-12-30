@@ -1,8 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
-[E302](experiments/E302-zero-opportunity/RESULT.md) is checking
-how often final zero-opportunity decisions move an estimate.
+[E302](experiments/E302-zero-opportunity/RESULT.md) reproduced the
+averaging effect in real SF19 games. Moves only usually fell.
 [E301](experiments/E301-short-reviews/RESULT.md) reconstructed a
 misleading peer estimate. [Trace each decision](experiments/E301-short-reviews/report.html).
 [E300](experiments/E300-browser-ratings/RESULT.md) reproduced the
@@ -153,7 +153,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | F044 | [Bot reviews and short games](findings/F044-browser-ratings.md) | recorded | 2600 cross-build, 1600 for a poor loss | Diagnose the 12-decision case |
 | E301 | [Short-game estimates](experiments/E301-short-reviews/RESULT.md) | reproduced | Nine turns without further loss raised the average | [Local concept](experiments/E301-short-reviews/report.html) |
 | F045 | [A rising average after a loss](findings/F045-short-reviews.md) | recorded | Synthetic diagnosis | Check real games before warning |
-| E302 | [Final decisions after a drop](experiments/E302-zero-opportunity/RESULT.md) | registered | [Plan](experiments/E302-zero-opportunity/plan.md) | Development games only |
+| E302 | [Final decisions after a drop](experiments/E302-zero-opportunity/RESULT.md) | reproduced | 326 general cases with at least ten preceding decisions | Development games only |
+| F046 | [Zero-opportunity gains](findings/F046-zero-opportunity.md) | recorded | Context and Moves only often diverge | Validate disclosure on separate players |
 
 ## Registers (continued)
 

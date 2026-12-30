@@ -1,0 +1,31 @@
+{
+  "stage": "train",
+  "revision": "fe30f16e1be4d63a9afbfaa028dbdf86c004fd8a",
+  "code": {
+    "research/experiments/E302-zero-opportunity/metrics.mjs": "e63e396e0626e2a165a6e2e75b381fb6ec9302894a7e2fb3775519ecc9d9714a",
+    "research/experiments/E302-zero-opportunity/study.mjs": "e7185599e961bd411623078ccd6953566f77041293f058bd811d8283adf9188e",
+    "research/experiments/E302-zero-opportunity/plan.md": "02bac71bf743a96abcca1333fc5e0812e9b3fd77010fdca8ede3a19a03c53230",
+    "research/experiments/E298-performance-loss/test.json": "3e7ea5e1f48c484f4d59a4d9de5cfd48b449bbd064fcbff2c65cc1eaf3f0248e",
+    "research/experiments/E298-performance-loss/results.json": "c38bd7291b0a8f059cb6816cbeb2355319c294dc791a61a198839fd784d25356",
+    "research/experiments/E298-performance-loss/panel.mjs": "b8471d54239927cb9d0132a1e390ad9d28c591395baafe8d9131a6d64ceb9143",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "research/experiments/E294-decisive-mistakes/blind.mjs": "c4db362485e1d2ee132590f4418d768c8a5f6ab74e513141245cc95955972352",
+    "research/experiments/E294-decisive-mistakes/legal.mjs": "9219216b9865031424c1ebfd8bdfee30c24d9b580a4744867b44a705dea095a9"
+  },
+  "artifacts": {
+    "research/datasets/D017-longer-history/first3-nodes19.json.gz": "7ed43968823a7015882d83e539ecf001f3fe78bc3ad3a8c8e368d678f24faec6",
+    "research/datasets/D017-longer-history/first3-nodes18.json.gz": "d50f02add198458bac9eb5bbf46b9fd67826ce2ea38c0fd223f783cb4342b252"
+  },
+  "command": "node research/experiments/E302-zero-opportunity/study.mjs train",
+  "role": "development diagnostic",
+  "seed": null,
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "collection": "9518e73f78ba412d83c996d1e8b5374a1991c7c16acc5586c4dca50dfa1dcb64",
+  "dataset": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+  "parent": "c38bd7291b0a8f059cb6816cbeb2355319c294dc791a61a198839fd784d25356",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "durationMs": 228064,
+  "result": "42076ca985b74c10aef59be5e75dd26ea1e8c45ab0bdeedda8af6bfcbdb25096"
+}

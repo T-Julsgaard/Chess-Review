@@ -28,6 +28,10 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Real-game audit](experiments/E302-zero-opportunity/RESULT.md)
+found large SF19 contextual increases after a decisive drop.
+Moves only often moved down on those same games.
+
 [Inspect the local rating concept](experiments/E301-short-reviews/report.html).
 [E301](experiments/E301-short-reviews/RESULT.md) traces how an early
 mistake produced an above-account estimate without a recovery.
