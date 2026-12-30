@@ -33,3 +33,19 @@ if ($LASTEXITCODE -eq 0) { node "$study/collect.mjs" resume }
 Only one controller. A saved status may outlive it. Resume checks
 completed games and repeats unfinished games. Use the existing
 guarded D006 cache. Preserve registered inventories.
+
+## Consumption
+
+[Observations](test-scores.json) frozen at `c6c7cf5e`. Piloted
+12 games per build. Projected 7.55 minutes of search, 12,159,831
+checkpoint bytes. Actual collection with admission, cache validation
+and final checks took 1,050 seconds. 44,928 plies per build at
+20,000 nodes, single-thread cold resets, exact restrictions and full
+history. Up to 12 concurrent workers. Across both builds 131,685 new
+searches and 15,789 hits, 12,056,418 checkpoint bytes and 1,104,622
+compressed observation bytes. Per-game hashes and restart data under
+`research/runs/E293/search/`. Compatible evidence should be reused
+via the [study reader](../../experiments/E293-strength-performance/study.mjs).
+
+Consumed by E293. Never tune on these groups or treat them as new
+confirmation again. [Results and replay](../../experiments/E293-strength-performance/RESULT.md).

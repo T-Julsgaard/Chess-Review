@@ -46,6 +46,13 @@ try{
   let cases=0;
   for(const [width,height] of [[1200,820],[390,844],[320,720]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,mobile:width<600,deviceScaleFactor:1});
+    for(const key of ['sf18','sf19']){
+      await click(key);
+      assert.deepEqual(await js('Array.from(document.querySelectorAll(".measure b"),x=>Number(x.textContent))'),
+        key==='sf19'?[272,252,236,235]:[268,248,234,233]);
+      assert(await js('document.documentElement.scrollWidth <= innerWidth'));
+      cases++;
+    }
     for(const mode of ['peer','moves']){
       await click(mode);
       for(const [scenario,index] of [['three',0],['three',1],['three',2],['all',0],['short',0]]){

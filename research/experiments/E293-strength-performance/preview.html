@@ -47,6 +47,14 @@ footer{padding-top:8px}a{color:var(--teal)}[hidden]{display:none!important}
 #history{margin:0 0 15px;display:grid;grid-template-columns:1fr 1fr}
 #history[hidden]{display:none}
 #history button{font-size:13px;padding:5px 8px;min-height:34px}
+.study{padding:18px 0;border-top:1px solid var(--rule)}
+.study h2{margin:5px 0 7px}.study .split{margin:0 0 12px}
+.study button{color:var(--muted);padding:4px 11px;font-size:13px;min-height:34px}
+.study .mode{width:auto;margin:0}
+.measure{display:grid;grid-template-columns:125px minmax(0,1fr) 40px;align-items:center;gap:12px;margin:9px 0;font-size:14px}
+.measure b{text-align:right;font-variant-numeric:tabular-nums}.track{height:12px;background:#dfe6de;border-radius:4px}
+.track i{display:block;height:100%;border-radius:4px;background:#669084}
+.measure:last-child i{background:#096654}.study .sub{max-width:780px}
 </style>
 </head>
 <body>
@@ -71,7 +79,16 @@ footer{padding-top:8px}a{color:var(--teal)}[hidden]{display:none!important}
 <details><summary>What does this comparison mean?</summary>
 <p>With rating compares move quality with games by similarly rated players. Moves only uses a broader mix of blitz games and ignores the account rating. A percentile describes your position in that group. It is different from the percentage of moves you got right.</p>
 <p>Both comparisons depend on the positions you faced. Good moves can be easy to spot, and difficult positions can make even strong players slip. Neither a percentile nor a perfect match with one engine establishes a rating.</p>
-<p id="evidence">The research report measures how much estimates vary across games.</p></details>
+</details>
+<section class="study" aria-label="Measured study results">
+<div class="split"><div><div class="eyebrow">Study results · 243 players</div>
+<h2>How much can a single game tell us?</h2></div>
+<div class="mode" role="group" aria-label="Review engine"><button id="sf19">Stockfish 19</button><button id="sf18">Stockfish 18</button></div></div>
+<p class="sub">Average distance from the player’s starting Lichess blitz rating, in rating points. Shorter bars mean less error. These numbers come from 729 real games, separate from the examples above.</p>
+<div id="chart" aria-live="polite"></div>
+<p class="sub" id="results"></p>
+<p class="sub" id="limits"></p>
+</section>
 <footer>Offline concept · No account connection · <a href="RESULT.md">Read the study</a></footer>
 </main>
 <script>
@@ -127,6 +144,23 @@ for(const k of ['peer','moves'])byId(k).onclick=()=>{mode=k;render()};
 byId('example').onchange=render;
 byId('one').onclick=()=>{single=true;render()};
 byId('allThree').onclick=()=>{single=false;render()};
+// Rounded aggregates from E293. No individual scores or histories.
+const observations={sf19:[272,252,236,235,56,334,151],sf18:[268,248,234,233,53,338,161]};
+let engine='sf19';
+function explain(){
+ const a=observations[engine];
+ for(const k of Object.keys(observations))byId(k).setAttribute('aria-pressed',String(engine===k));
+ byId('chart').replaceChildren();
+ ['Any one game','First game','First two games','All three games'].forEach((label,i)=>{
+   const row=document.createElement('div');row.className='measure';
+   row.innerHTML='<span>'+label+'</span><div class="track"><i style="width:'+a[i]/3+'%"></i></div><b>'+a[i]+'</b>';
+   byId('chart').append(row);
+ });
+ text('results','“Any one game” averages the three separate errors. Averaging the three estimates first beat the first game alone for '+a[4]+'% of players. The single-game estimates spanned '+a[5]+' points on average, while recorded ratings spanned 49.');
+ text('limits','The comparison with peers moved at least 40 percentile points for '+a[6]+' players. These scores can distinguish games, but they sometimes disagree with tactical evidence. The study could not validate the extreme labels.');
+}
+for(const k of Object.keys(observations))byId(k).onclick=()=>{engine=k;explain()};
+explain();
 render();
 </script>
 </body>
