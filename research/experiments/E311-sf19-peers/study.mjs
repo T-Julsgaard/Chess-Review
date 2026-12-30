@@ -1,6 +1,6 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
-import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
+import {Worker} from 'node:worker_threads';
 import assert from 'node:assert/strict';
 import {hash,json,head,read,fingerprints} from '../E281-paired-accuracy/panel.mjs';
 import {committed} from '../E282-rating-models/compact.mjs';
@@ -11,25 +11,16 @@ import {pinned} from '../E284-high-ratings/source.mjs';
 import {locked} from '../E289-beginner-validation/scores.mjs';
 import {indices} from '../E294-decisive-mistakes/legal.mjs';
 import {result} from '../E294-decisive-mistakes/blind.mjs';
-import {audit} from '../E294-decisive-mistakes/audit.mjs';
+
 import {study as prior,ledger,panel} from '../E298-performance-loss/panel.mjs';
 import {decisions,measures,fit,evaluate,methods} from './model.mjs';
 import {validation,checks} from './metrics.mjs';
 
-// Workers only receive verified inputs from this file's guarded main thread.
-if(!isMainThread){
-  const {Chess}=await import(pinned('lib/chess.js'));
-  const rates=workerData.map(({moves,color,n})=>{
-    const a=audit(Chess,moves,color);
-    assert.equal(a.n,n);
-    return a.rate;
-  });
-  parentPort.postMessage(rates);
-}else await main();
+await main();
 
 function tactical(jobs){
   return new Promise((resolve,reject)=>{
-    const w=new Worker(new URL(import.meta.url),{workerData:jobs});
+    const w=new Worker(new URL('./audit-worker.mjs',import.meta.url),{workerData:{jobs,chess:pinned('lib/chess.js')}});
     let rates;
     w.once('message',r=>{rates=r});
     w.once('error',reject);
@@ -47,7 +38,8 @@ async function main(){
   const run=await begin('train');
   const {meta,calibration:cal,base}=run;
   const code={...meta.code,...await fingerprints([
-    ...['study.mjs','plan.md','metrics.mjs','model.mjs','metrics.test.mjs','replay.ps1'].map(f=>study+'/'+f),
+    ...['study.mjs','plan.md','metrics.mjs','model.mjs','metrics.test.mjs','replay.ps1',
+      'audit-worker.mjs','worker.test.mjs','RUNNER.md'].map(f=>study+'/'+f),
     'research/experiments/E282-rating-models/display.json','research/experiments/E282-rating-models/peers.mjs',
     'research/experiments/E302-zero-opportunity/metrics.mjs','research/experiments/E285-engine-performance/performance.mjs',
     'research/experiments/E294-decisive-mistakes/audit.mjs','research/experiments/E294-decisive-mistakes/blind.mjs',
