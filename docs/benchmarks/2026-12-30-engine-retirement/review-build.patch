@@ -1,0 +1,48 @@
+diff --git a/analysis.js b/analysis.js
+index 5a5e8af4..70a72e25 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -3162,5 +3162,5 @@ async function createEngine(opts = {}, build = S.settings.enginePath) {
+       await eng.setOptions(opts); // awaits the handshake; throws if this build failed to load
+       eng.buildKey = key;
+-      if (S.settings.enginePath === preferred) {
++      if (S.settings.enginePath === preferred && !S.bests[0]?.calibration?.build) {
+         if (key !== preferred) S.engineFallbackBuild = key;
+         setActiveEngineBuild(key);
+@@ -8217,5 +8217,5 @@ async function setEngineSetting(key, value, {warn = true} = {}) {
+   }
+   const previous = {pgn:S.pgn, settingsKey:analysisSettingsKey(), bests:S.bests, evals:S.evals,
+-    engineBuild:S.engineFallbackBuild || S.activeEngineBuild};
++    engineBuild:S.bests[0]?.calibration?.build || S.engineFallbackBuild || S.activeEngineBuild};
+   // A depth chosen in Settings replaces the open review's own depth, if it had one.
+   if (key === "engineDepth") S.reviewDepth = null;
+@@ -8835,5 +8835,6 @@ function completeAnalysis(saved, count) {
+ function canRestoreAnalysis(saved) {
+   return completeAnalysis(saved, S.total + 1) && saved.pgn === S.pgn
+-    && (!saved.engineBuild || Object.hasOwn(ENGINE_BUILDS, saved.engineBuild))
++    && (saved.engineBuild == null || (Object.hasOwn(ENGINE_BUILDS, saved.engineBuild)
++      && (!S.total || saved.engineBuild === saved.bests[0]?.calibration?.build)))
+     && (saved.settingsKey === analysisSettingsKey() || reusableSf19Analysis(saved))
+     && scoringEvidenceComplete(saved.bests, S.total, CALIB)
+@@ -8932,5 +8933,5 @@ function openScreenSizePreview() {
+   const job=S.blank?{source:"blank",analysis:null}:{pgn:S.pgn,meta:S.meta||{},source:"pgn"};
+   if(!S.blank&&!S.analyzing&&!S.analysisError&&completeAnalysis(S,S.total+1))job.analysis={
+-    pgn:S.pgn,settingsKey:analysisSettingsKey(),engineBuild:S.activeEngineBuild,
++    pgn:S.pgn,settingsKey:analysisSettingsKey(),engineBuild:S.bests[0]?.calibration?.build || S.activeEngineBuild,
+     panelNeedsLive:!!S._panelNeedsLive,evals:S.evals,bests:S.bests,multipv:S.analyzedMultipv,
+   };
+@@ -8974,5 +8975,5 @@ function saveToLibrary() {
+     // stays light, and so re-opening a saved game can render instantly WITHOUT re-analyzing.
+     const analysis = {
+-      pgn: S.pgn, settingsKey: analysisSettingsKey(), engineBuild: S.activeEngineBuild,
++      pgn: S.pgn, settingsKey: analysisSettingsKey(), engineBuild: S.bests[0]?.calibration?.build || S.activeEngineBuild,
+       panelNeedsLive: !!S._panelNeedsLive,
+       evals: S.evals, bests: S.bests, multipv: S.analyzedMultipv,
+@@ -9889,5 +9890,6 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
+     S.bests = saved.bests;
+     S.analyzedMultipv = saved.multipv || null;
+-    S.activeEngineBuild = saved.engineBuild || S.settings.enginePath;
++    S.activeEngineBuild = saved.bests[0]?.calibration?.build || saved.engineBuild || S.settings.enginePath;
++    S.engineFallbackBuild = S.activeEngineBuild === S.settings.enginePath ? null : S.activeEngineBuild;
+     S.analyzing = false;
+     S.progress = S.total;

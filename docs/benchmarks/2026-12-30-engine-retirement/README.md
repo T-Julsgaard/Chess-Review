@@ -4,6 +4,9 @@
 
 **Keep 18 as the default and 19 Lite as the fast option for now.** Switching the default could materially reduce waiting time. Removing the 18 files gives no further speedup to a review already using 19. It saves installation space, but also removes a startup fallback and the engine used to tune practice opponents. Neither action fixes the underlying rating problem.
 
+**Follow-up** — [larger paired results](../../../research/experiments/E310-engine-switch/RESULT.md)
+and [release checks and responsibilities](MIGRATION.md).
+
 ## Waiting time on this PC
 
 Unpacked extension in headless Chrome 159 on an i7-14700K, four active workers, cleared local storage, identical games and ratings. One observation per condition, from review navigation until both numerical results were available and main analysis had finished. The review can continue background work. This excludes fetching the game and does not time the first visible move.

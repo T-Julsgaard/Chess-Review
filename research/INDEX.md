@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E310](experiments/E310-engine-switch/RESULT.md) found peer estimates changed
+by at least 300 on 695 of 2,549 sides below 2500 when switching engines.
 [E309](experiments/E309-depth-context/RESULT.md) found the SF19
 peer warning would misrepresent SF18's depth-16 calculation.
 [E308](experiments/E308-protected-corrections/RESULT.md) rejected
@@ -189,6 +191,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E308 | [Protected corrections](experiments/E308-protected-corrections/RESULT.md) | reproduced | Guard failed on both engines | Development only |
 | F052 | [Large disagreements](findings/F052-protected-corrections.md) | recorded | Bounded correction cannot reach target on D017 | No substitution |
 | E309 | [Depth-16 context](experiments/E309-depth-context/RESULT.md) | reproduced | Separate SF18 and SF19 effects | Development only |
+| E310 | [Engine switch](experiments/E310-engine-switch/RESULT.md) | reproduced | Paired peer and Moves only changes | Development only, hold default |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

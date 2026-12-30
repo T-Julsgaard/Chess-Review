@@ -5,6 +5,10 @@ cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
+[E310](experiments/E310-engine-switch/RESULT.md) found a 300-point or
+larger change on 27.3% of peer comparisons below 2500 versus 2.1% for
+Moves only on the same games. Keep the engine fixed when comparing models.
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.

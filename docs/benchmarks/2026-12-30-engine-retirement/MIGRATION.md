@@ -1,0 +1,34 @@
+# Stockfish 19 Lite migration decisions
+
+2026-12-30 · [Paired ratings](../../../research/experiments/E310-engine-switch/RESULT.md) · [Browser timings and dependency inventory](README.md)
+
+**Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
+
+## What upstream establishes
+
+The [Stockfish 19 announcement](https://stockfishchess.org/blog/2026/stockfish-19/) reports gains up to 44 Elo against 18 for the full release. It also documents stricter position and command validation that can terminate an engine. The [Stockfish.js release](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0) points to separate Lite code. Both [locally pinned pairs](../../../engine/checksums.json) are single-threaded Lite builds. No authoritative matching strength estimate was located for these exact binaries and budgets. Match strength alone cannot validate player performance estimates.
+
+[Issue 124](https://github.com/nmrugg/stockfish.js/issues/124) reports a non-finishing depth-16 search on 19.0.0 Lite. An [upstream recursion fix](https://github.com/official-stockfish/Stockfish/commit/1548538edecc4bd8aae119050c5f853935d25173) postdates the release. The [JavaScript backport proposal](https://github.com/nmrugg/stockfish.js/pull/130) was open at review time. Do not assume a later package number contains it. This is a credible external report, not a local reproduction. A 20,000-node scoring run has a different stopping rule. Live analysis, coach play and background lines still require testing.
+
+## Parallel checks already performed
+
+The lead coordinated data admission, the paired calculation and clean replay with two single-process jobs at most. Three agents reviewed rating inputs, migration paths and upstream evidence. The latter two ran short isolated probes with at most one worker apiece. No new game search pool was needed.
+
+1. `node scripts/bench/engine-migration-uci.mjs` checked the two pinned builds sequentially. Both passed best and restricted 20k queries on the opening, underpromotion, mate in one and Chess960 castling (16 queries). Both advertised 1320–3190 for UCI Elo, stopped an active search and reproduced the initial result after reset. A ten-second deadline bounds each worker. UCI bounds alone say nothing about achieved coach strength. This probe uses synthetic positions and the CLI host, not a full browser worker.
+2. `node scripts/bench/engine-migration-cache.mjs` reproduced a **wrong engine label** with both build preferences, failing the review worker or the helper at startup. The saved scores stayed unchanged in these tests. After helper startup, a second save used the helper's build. Restoration accepted contradictory metadata and could show the wrong engine. In a separate case, a missing build on a fallback review defaulted to the preference. Add `--strict` to fail on these defects.
+3. [Proposed patch for review](review-build.patch) is deliberately outside the runtime. In a temporary source export it passed all four strict cases and 296 tests across engine settings, hardware compatibility, reliability, rating fallback and developer comparison. It takes the saved scoring identity from the calibrated roots, restores the fallback indicator and rejects conflicting metadata. It also limits helper changes to the displayed build. The current incompatible-cache path may start reanalysis and overwrite the old entry. Before shipping, decide how to preserve contradictory legacy records, show live and scoring builds separately, and test the full sequence in a browser. The fixture uses simulated startup failures and an in-memory library.
+
+To verify the candidate in another disposable export with development dependencies available, apply the patch there and run the strict probe and those suites. The working extension has **no change** to its defaults, runtime code or assets. No invitation, release or upload was made.
+
+## Work order and suggested CPU limits
+
+These are proposed responsibilities for the next round. The checks below require review before changing a default. They do not represent scheduled background work.
+
+| Owner | Next test | Acceptance evidence | CPU ceiling |
+|---|---|---|---:|
+| Ratings | Compare two SF19 methods on the same positions. Include an accuracy-based peer distribution fitted specifically on SF19 and the existing WDL-based method. Keep the strength model separate. | Blinded performance rankings, lost-ending controls, subgroup error and already-low checks. Freeze thresholds and splits first. No selection on agreement with 18 alone. | 1 |
+| Integration | Preserve saved reviews, test missing or mismatched tags, worker crashes, critical errors, cancellation, retry and interrupted imports. | No altered historical score or wrong build label. Bound finite jobs even if they keep sending output. Preserve deliberate continuous analysis. No partial score accepted after timeout. | 1 |
+| Engine quality | Check a verified fixed build or tested mitigation. Use paired tactical and ordinary positions, identical histories, both full references and adjudication of disagreements. | Track misses, false alarms, forced mates, only moves and final brilliant decisions. Separate equal-node, equal-time and production-budget comparisons. | 4 |
+| Lead | Reconcile evidence, control shared CPU and isolate timing runs. Review before changing new installs. | Repeated paired Chrome, Firefox and Edge latency and memory measurements including low-memory hardware. Confirm rollback, old preferences and numerical results. | 4, timed alone |
+
+Run a separate coach phase after these checks. Use both colors and paired openings for every level, including the four below the minimum UCI rating. Retest preview caches and profile sampling with the new build. Only retire 18 once those paths, the developer comparison on older reviews, packaging, notices and recovery without another bundled build have a tested replacement. Keep offline reproduction assets available.
