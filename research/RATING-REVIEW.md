@@ -25,6 +25,13 @@ cuts and introduced 81, leaving 525. All three candidates failed subgroup
 checks. The protective floor penalized 314 best moves. Keep all versions
 in [research](experiments/E312-gradual-peers/report.html).
 
+[E313](experiments/E313-narrow-peers/RESULT.md) tested five alternatives.
+The .05 taper with smaller swings reduced further drops to 383 and kept
+best-move penalties at zero. It scored 64.97% overall. All five missed
+the 800–999 subgroup safeguard. The highest new score of 65.27% came
+with inflated lost endings. Check exceptional games and fresh players
+before deciding how much to compress ratings. [Compare locally](experiments/E313-narrow-peers/report.html).
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.

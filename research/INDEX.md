@@ -1,6 +1,10 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E313](experiments/E313-narrow-peers/RESULT.md) narrowed the taper to
+.05 and reduced large swings. Further drops fell to 383. Cleaner-game
+ranking reached 64.97%, short of the hard cutoff. All five candidates
+missed the 800–999 safeguard. [Compare models](experiments/E313-narrow-peers/report.html).
 [E312](experiments/E312-gradual-peers/RESULT.md) removed all 164
 best-move drops with gradual weighting. Reducing the adjustment lowered
 852 further cuts to 525 but failed subgroup and responsiveness checks.
@@ -201,6 +205,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E310 | [Engine switch](experiments/E310-engine-switch/RESULT.md) | reproduced | Paired peer and Moves only changes | Development only, hold default |
 | E311 | [SF19 peers](experiments/E311-sf19-peers/RESULT.md) | reproduced | Accuracy and lost endings | Ending rule passed development performance checks only |
 | E312 | [Gradual peers](experiments/E312-gradual-peers/RESULT.md) | reproduced | Downward changes, stability and engine disagreements | No candidate cleared all checks |
+| E313 | [Narrow peers](experiments/E313-narrow-peers/RESULT.md) | reproduced | Recognition and smaller rating swings | Hold for fresh 800–999 evidence |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
