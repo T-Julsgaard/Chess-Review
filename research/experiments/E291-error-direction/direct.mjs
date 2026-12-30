@@ -62,10 +62,11 @@ function compare(rows,e,shifts){
     middle:r=>r.role==='validation'&&r.y>=1000&&r.y<1800,ordinary:r=>r.role==='validation',
     typicalBelow:r=>r.role==='validation'&&r.y<800,typicalLower:r=>r.role==='validation'&&band(r.y)===1
   })){
-    const a=rows.flatMap((r,i)=>f(r)?[{y:r.y,...(shifts?apply(r[e],shifts[i]):
+    const a=rows.flatMap((r,i)=>f(r)?[{y:r.y,base:r[e].base,...(shifts?apply(r[e],shifts[i]):
       {value:r[e].base,hidden:r[e].plain})}]:[]);
     out[k]={n:a.length,mae:mean(a.map(r=>Math.abs(r.value-r.y))),hidden:mean(a.map(r=>Math.abs(r.hidden-r.y))),
-      bias:mean(a.map(r=>r.value-r.y)),low:mean(a.map(r=>Number(r.value<800)))};
+      bias:mean(a.map(r=>r.value-r.y)),low:mean(a.map(r=>Number(r.value<800))),
+      changed:mean(a.map(r=>Number(r.value!==r.base)))};
   }
   return out;
 }
