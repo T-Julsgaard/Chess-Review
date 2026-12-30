@@ -39,6 +39,12 @@ as the isolated Chrome trial. No engine download or login is needed.
 | What would a player see? | [E305](experiments/E305-rating-preview/RESULT.md) tested the overview and disclosure, including timing and search parity | Decide whether to put first-choice counts in the overview or details. Check comprehension, accessibility and translations before release |
 | Is the extension ready? | [Local independent review kit](experiments/E296-protect-strength/review.md) prepared. Zero reviewer judgments claimed | User review before implementation. Separate approval required for recruitment, distribution and handling returns |
 
+[E306](experiments/E306-match-rate/RESULT.md) found the fraction
+of first choices ordered tactical pairs less reliably than Moves
+only on both engines. Keep these counts as supporting detail.
+The proposed peer warning would affect 17.7% of under-800 games
+in that sample. No claims of improved comprehension.
+
 The latest independent panels [D018](datasets/D018-independent-ranks/README.md),
 [D019](datasets/D019-beginner-evidence/README.md) and
 [D020](datasets/D020-under-800/README.md) add 10,037 distinct games

@@ -1,0 +1,970 @@
+{
+  "all": {
+    "players": 1720,
+    "screen": {
+      "games": 5160,
+      "withheld": 514,
+      "early": 108,
+      "below": 187,
+      "equal": 43,
+      "above": 284,
+      "won": 1,
+      "drawn": 24
+    },
+    "all": {
+      "pairs": 961,
+      "sf19": {
+        "rate": {
+          "wins": 538,
+          "ties": 5,
+          "reversals": 418,
+          "score": 0.5624349635796045,
+          "wideReversals": 184
+        },
+        "moves": {
+          "wins": 604,
+          "ties": 38,
+          "reversals": 319,
+          "score": 0.6482830385015609,
+          "rateMinusRating": {
+            "gain": -0.0858480749219563,
+            "lower": -0.1279916753381894,
+            "upper": -0.043704474505723206
+          }
+        },
+        "context": {
+          "wins": 544,
+          "ties": 45,
+          "reversals": 372,
+          "score": 0.5894901144640999,
+          "rateMinusRating": {
+            "gain": -0.027055150884495317,
+            "lower": -0.07804370447450572,
+            "upper": 0.023413111342351717
+          }
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 554,
+          "ties": 13,
+          "reversals": 394,
+          "score": 0.5832466181061394,
+          "wideReversals": 182
+        },
+        "moves": {
+          "wins": 625,
+          "ties": 38,
+          "reversals": 298,
+          "score": 0.6701352757544224,
+          "rateMinusRating": {
+            "gain": -0.08688865764828303,
+            "lower": -0.12851196670135276,
+            "upper": -0.04526534859521332
+          }
+        }
+      },
+      "rateOpposite": 207,
+      "movesOpposite": 74
+    },
+    "sameResult": {
+      "pairs": 455,
+      "sf19": {
+        "rate": {
+          "wins": 241,
+          "ties": 3,
+          "reversals": 211,
+          "score": 0.532967032967033,
+          "wideReversals": 98
+        },
+        "moves": {
+          "wins": 261,
+          "ties": 17,
+          "reversals": 177,
+          "score": 0.5923076923076923
+        },
+        "context": {
+          "wins": 241,
+          "ties": 23,
+          "reversals": 191,
+          "score": 0.554945054945055
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 246,
+          "ties": 7,
+          "reversals": 202,
+          "score": 0.5483516483516484,
+          "wideReversals": 90
+        },
+        "moves": {
+          "wins": 273,
+          "ties": 18,
+          "reversals": 164,
+          "score": 0.6197802197802198
+        }
+      },
+      "rateOpposite": 106,
+      "movesOpposite": 44
+    },
+    "visible": {
+      "pairs": 758,
+      "sf19": {
+        "rate": {
+          "wins": 427,
+          "ties": 5,
+          "reversals": 326,
+          "score": 0.566622691292876,
+          "wideReversals": 144
+        },
+        "moves": {
+          "wins": 471,
+          "ties": 32,
+          "reversals": 255,
+          "score": 0.6424802110817942
+        },
+        "context": {
+          "wins": 436,
+          "ties": 31,
+          "reversals": 291,
+          "score": 0.5956464379947229
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 444,
+          "ties": 9,
+          "reversals": 305,
+          "score": 0.591688654353562,
+          "wideReversals": 143
+        },
+        "moves": {
+          "wins": 488,
+          "ties": 31,
+          "reversals": 239,
+          "score": 0.6642480211081794
+        }
+      },
+      "rateOpposite": 161,
+      "movesOpposite": 60
+    }
+  },
+  "general": {
+    "players": 1200,
+    "screen": {
+      "games": 3600,
+      "withheld": 309,
+      "early": 52,
+      "below": 93,
+      "equal": 28,
+      "above": 188,
+      "won": 0,
+      "drawn": 15
+    },
+    "all": {
+      "pairs": 607,
+      "sf19": {
+        "rate": {
+          "wins": 330,
+          "ties": 2,
+          "reversals": 275,
+          "score": 0.5453047775947282,
+          "wideReversals": 131
+        },
+        "moves": {
+          "wins": 380,
+          "ties": 24,
+          "reversals": 203,
+          "score": 0.6457990115321252
+        },
+        "context": {
+          "wins": 346,
+          "ties": 31,
+          "reversals": 230,
+          "score": 0.5955518945634267
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 344,
+          "ties": 9,
+          "reversals": 254,
+          "score": 0.5741350906095551,
+          "wideReversals": 127
+        },
+        "moves": {
+          "wins": 397,
+          "ties": 26,
+          "reversals": 184,
+          "score": 0.6754530477759473
+        }
+      },
+      "rateOpposite": 124,
+      "movesOpposite": 51
+    },
+    "sameResult": {
+      "pairs": 293,
+      "sf19": {
+        "rate": {
+          "wins": 147,
+          "ties": 1,
+          "reversals": 145,
+          "score": 0.5034129692832765,
+          "wideReversals": 74
+        },
+        "moves": {
+          "wins": 160,
+          "ties": 12,
+          "reversals": 121,
+          "score": 0.5665529010238908
+        },
+        "context": {
+          "wins": 158,
+          "ties": 15,
+          "reversals": 120,
+          "score": 0.5648464163822525
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 153,
+          "ties": 5,
+          "reversals": 135,
+          "score": 0.5307167235494881,
+          "wideReversals": 65
+        },
+        "moves": {
+          "wins": 176,
+          "ties": 13,
+          "reversals": 104,
+          "score": 0.6228668941979523
+        }
+      },
+      "rateOpposite": 72,
+      "movesOpposite": 30
+    },
+    "visible": {
+      "pairs": 506,
+      "sf19": {
+        "rate": {
+          "wins": 274,
+          "ties": 2,
+          "reversals": 230,
+          "score": 0.5434782608695652,
+          "wideReversals": 109
+        },
+        "moves": {
+          "wins": 315,
+          "ties": 23,
+          "reversals": 168,
+          "score": 0.6452569169960475
+        },
+        "context": {
+          "wins": 292,
+          "ties": 23,
+          "reversals": 191,
+          "score": 0.599802371541502
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 289,
+          "ties": 7,
+          "reversals": 210,
+          "score": 0.5780632411067194,
+          "wideReversals": 106
+        },
+        "moves": {
+          "wins": 330,
+          "ties": 21,
+          "reversals": 155,
+          "score": 0.6729249011857708
+        }
+      },
+      "rateOpposite": 105,
+      "movesOpposite": 40
+    }
+  },
+  "below": {
+    "players": 147,
+    "screen": {
+      "games": 441,
+      "withheld": 78,
+      "early": 26,
+      "below": 40,
+      "equal": 6,
+      "above": 32,
+      "won": 0,
+      "drawn": 6
+    },
+    "all": {
+      "pairs": 124,
+      "sf19": {
+        "rate": {
+          "wins": 69,
+          "ties": 0,
+          "reversals": 55,
+          "score": 0.5564516129032258,
+          "wideReversals": 19
+        },
+        "moves": {
+          "wins": 86,
+          "ties": 4,
+          "reversals": 34,
+          "score": 0.7096774193548387
+        },
+        "context": {
+          "wins": 68,
+          "ties": 6,
+          "reversals": 50,
+          "score": 0.5725806451612904
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 69,
+          "ties": 0,
+          "reversals": 55,
+          "score": 0.5564516129032258,
+          "wideReversals": 19
+        },
+        "moves": {
+          "wins": 85,
+          "ties": 3,
+          "reversals": 36,
+          "score": 0.6975806451612904
+        }
+      },
+      "rateOpposite": 30,
+      "movesOpposite": 10
+    },
+    "sameResult": {
+      "pairs": 64,
+      "sf19": {
+        "rate": {
+          "wins": 36,
+          "ties": 0,
+          "reversals": 28,
+          "score": 0.5625,
+          "wideReversals": 8
+        },
+        "moves": {
+          "wins": 46,
+          "ties": 1,
+          "reversals": 17,
+          "score": 0.7265625
+        },
+        "context": {
+          "wins": 30,
+          "ties": 4,
+          "reversals": 30,
+          "score": 0.5
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 36,
+          "ties": 0,
+          "reversals": 28,
+          "score": 0.5625,
+          "wideReversals": 9
+        },
+        "moves": {
+          "wins": 44,
+          "ties": 1,
+          "reversals": 19,
+          "score": 0.6953125
+        }
+      },
+      "rateOpposite": 14,
+      "movesOpposite": 9
+    },
+    "visible": {
+      "pairs": 80,
+      "sf19": {
+        "rate": {
+          "wins": 48,
+          "ties": 0,
+          "reversals": 32,
+          "score": 0.6,
+          "wideReversals": 15
+        },
+        "moves": {
+          "wins": 53,
+          "ties": 2,
+          "reversals": 25,
+          "score": 0.675
+        },
+        "context": {
+          "wins": 47,
+          "ties": 2,
+          "reversals": 31,
+          "score": 0.6
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 47,
+          "ties": 0,
+          "reversals": 33,
+          "score": 0.5875,
+          "wideReversals": 11
+        },
+        "moves": {
+          "wins": 53,
+          "ties": 2,
+          "reversals": 25,
+          "score": 0.675
+        }
+      },
+      "rateOpposite": 17,
+      "movesOpposite": 9
+    }
+  },
+  "lower": {
+    "players": 199,
+    "screen": {
+      "games": 597,
+      "withheld": 83,
+      "early": 28,
+      "below": 37,
+      "equal": 7,
+      "above": 39,
+      "won": 1,
+      "drawn": 5
+    },
+    "all": {
+      "pairs": 149,
+      "sf19": {
+        "rate": {
+          "wins": 96,
+          "ties": 3,
+          "reversals": 50,
+          "score": 0.6543624161073825,
+          "wideReversals": 17
+        },
+        "moves": {
+          "wins": 94,
+          "ties": 4,
+          "reversals": 51,
+          "score": 0.6442953020134228
+        },
+        "context": {
+          "wins": 85,
+          "ties": 7,
+          "reversals": 57,
+          "score": 0.5939597315436241
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 93,
+          "ties": 3,
+          "reversals": 53,
+          "score": 0.6342281879194631,
+          "wideReversals": 26
+        },
+        "moves": {
+          "wins": 96,
+          "ties": 4,
+          "reversals": 49,
+          "score": 0.6577181208053692
+        }
+      },
+      "rateOpposite": 29,
+      "movesOpposite": 6
+    },
+    "sameResult": {
+      "pairs": 62,
+      "sf19": {
+        "rate": {
+          "wins": 37,
+          "ties": 2,
+          "reversals": 23,
+          "score": 0.6129032258064516,
+          "wideReversals": 8
+        },
+        "moves": {
+          "wins": 33,
+          "ties": 3,
+          "reversals": 26,
+          "score": 0.5564516129032258
+        },
+        "context": {
+          "wins": 33,
+          "ties": 3,
+          "reversals": 26,
+          "score": 0.5564516129032258
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 36,
+          "ties": 1,
+          "reversals": 25,
+          "score": 0.5887096774193549,
+          "wideReversals": 13
+        },
+        "moves": {
+          "wins": 35,
+          "ties": 1,
+          "reversals": 26,
+          "score": 0.5725806451612904
+        }
+      },
+      "rateOpposite": 12,
+      "movesOpposite": 3
+    },
+    "visible": {
+      "pairs": 104,
+      "sf19": {
+        "rate": {
+          "wins": 66,
+          "ties": 3,
+          "reversals": 35,
+          "score": 0.6490384615384616,
+          "wideReversals": 11
+        },
+        "moves": {
+          "wins": 65,
+          "ties": 2,
+          "reversals": 37,
+          "score": 0.6346153846153846
+        },
+        "context": {
+          "wins": 62,
+          "ties": 3,
+          "reversals": 39,
+          "score": 0.6105769230769231
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 66,
+          "ties": 1,
+          "reversals": 37,
+          "score": 0.6394230769230769,
+          "wideReversals": 19
+        },
+        "moves": {
+          "wins": 67,
+          "ties": 3,
+          "reversals": 34,
+          "score": 0.6586538461538461
+        }
+      },
+      "rateOpposite": 18,
+      "movesOpposite": 6
+    }
+  },
+  "midLow": {
+    "players": 461,
+    "screen": {
+      "games": 1383,
+      "withheld": 155,
+      "early": 33,
+      "below": 44,
+      "equal": 12,
+      "above": 99,
+      "won": 0,
+      "drawn": 6
+    },
+    "all": {
+      "pairs": 290,
+      "sf19": {
+        "rate": {
+          "wins": 171,
+          "ties": 1,
+          "reversals": 118,
+          "score": 0.5913793103448276,
+          "wideReversals": 51
+        },
+        "moves": {
+          "wins": 184,
+          "ties": 14,
+          "reversals": 92,
+          "score": 0.6586206896551724
+        },
+        "context": {
+          "wins": 167,
+          "ties": 13,
+          "reversals": 110,
+          "score": 0.5982758620689655
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 172,
+          "ties": 7,
+          "reversals": 111,
+          "score": 0.6051724137931035,
+          "wideReversals": 50
+        },
+        "moves": {
+          "wins": 195,
+          "ties": 12,
+          "reversals": 83,
+          "score": 0.6931034482758621
+        }
+      },
+      "rateOpposite": 62,
+      "movesOpposite": 20
+    },
+    "sameResult": {
+      "pairs": 144,
+      "sf19": {
+        "rate": {
+          "wins": 84,
+          "ties": 0,
+          "reversals": 60,
+          "score": 0.5833333333333334,
+          "wideReversals": 27
+        },
+        "moves": {
+          "wins": 83,
+          "ties": 5,
+          "reversals": 56,
+          "score": 0.59375
+        },
+        "context": {
+          "wins": 80,
+          "ties": 5,
+          "reversals": 59,
+          "score": 0.5729166666666666
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 80,
+          "ties": 4,
+          "reversals": 60,
+          "score": 0.5694444444444444,
+          "wideReversals": 25
+        },
+        "moves": {
+          "wins": 87,
+          "ties": 7,
+          "reversals": 50,
+          "score": 0.6284722222222222
+        }
+      },
+      "rateOpposite": 34,
+      "movesOpposite": 13
+    },
+    "visible": {
+      "pairs": 237,
+      "sf19": {
+        "rate": {
+          "wins": 136,
+          "ties": 1,
+          "reversals": 100,
+          "score": 0.5759493670886076,
+          "wideReversals": 39
+        },
+        "moves": {
+          "wins": 150,
+          "ties": 13,
+          "reversals": 74,
+          "score": 0.6603375527426161
+        },
+        "context": {
+          "wins": 139,
+          "ties": 11,
+          "reversals": 87,
+          "score": 0.609704641350211
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 135,
+          "ties": 5,
+          "reversals": 97,
+          "score": 0.580168776371308,
+          "wideReversals": 45
+        },
+        "moves": {
+          "wins": 156,
+          "ties": 8,
+          "reversals": 73,
+          "score": 0.6751054852320675
+        }
+      },
+      "rateOpposite": 51,
+      "movesOpposite": 14
+    }
+  },
+  "midHigh": {
+    "players": 583,
+    "screen": {
+      "games": 1749,
+      "withheld": 144,
+      "early": 17,
+      "below": 49,
+      "equal": 11,
+      "above": 84,
+      "won": 0,
+      "drawn": 4
+    },
+    "all": {
+      "pairs": 270,
+      "sf19": {
+        "rate": {
+          "wins": 136,
+          "ties": 1,
+          "reversals": 133,
+          "score": 0.5055555555555555,
+          "wideReversals": 63
+        },
+        "moves": {
+          "wins": 162,
+          "ties": 11,
+          "reversals": 97,
+          "score": 0.6203703703703703
+        },
+        "context": {
+          "wins": 146,
+          "ties": 13,
+          "reversals": 111,
+          "score": 0.5648148148148148
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 149,
+          "ties": 3,
+          "reversals": 118,
+          "score": 0.5574074074074075,
+          "wideReversals": 61
+        },
+        "moves": {
+          "wins": 166,
+          "ties": 14,
+          "reversals": 90,
+          "score": 0.6407407407407407
+        }
+      },
+      "rateOpposite": 53,
+      "movesOpposite": 24
+    },
+    "sameResult": {
+      "pairs": 134,
+      "sf19": {
+        "rate": {
+          "wins": 61,
+          "ties": 1,
+          "reversals": 72,
+          "score": 0.458955223880597,
+          "wideReversals": 39
+        },
+        "moves": {
+          "wins": 72,
+          "ties": 6,
+          "reversals": 56,
+          "score": 0.5597014925373134
+        },
+        "context": {
+          "wins": 67,
+          "ties": 6,
+          "reversals": 61,
+          "score": 0.5223880597014925
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 66,
+          "ties": 2,
+          "reversals": 66,
+          "score": 0.5,
+          "wideReversals": 31
+        },
+        "moves": {
+          "wins": 74,
+          "ties": 8,
+          "reversals": 52,
+          "score": 0.582089552238806
+        }
+      },
+      "rateOpposite": 29,
+      "movesOpposite": 11
+    },
+    "visible": {
+      "pairs": 221,
+      "sf19": {
+        "rate": {
+          "wins": 119,
+          "ties": 1,
+          "reversals": 101,
+          "score": 0.5407239819004525,
+          "wideReversals": 48
+        },
+        "moves": {
+          "wins": 134,
+          "ties": 10,
+          "reversals": 77,
+          "score": 0.6289592760180995
+        },
+        "context": {
+          "wins": 119,
+          "ties": 10,
+          "reversals": 92,
+          "score": 0.5610859728506787
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 131,
+          "ties": 3,
+          "reversals": 87,
+          "score": 0.5995475113122172,
+          "wideReversals": 44
+        },
+        "moves": {
+          "wins": 138,
+          "ties": 13,
+          "reversals": 70,
+          "score": 0.6538461538461539
+        }
+      },
+      "rateOpposite": 44,
+      "movesOpposite": 19
+    }
+  },
+  "upper": {
+    "players": 330,
+    "screen": {
+      "games": 990,
+      "withheld": 54,
+      "early": 4,
+      "below": 17,
+      "equal": 7,
+      "above": 30,
+      "won": 0,
+      "drawn": 3
+    },
+    "all": {
+      "pairs": 128,
+      "sf19": {
+        "rate": {
+          "wins": 66,
+          "ties": 0,
+          "reversals": 62,
+          "score": 0.515625,
+          "wideReversals": 34
+        },
+        "moves": {
+          "wins": 78,
+          "ties": 5,
+          "reversals": 45,
+          "score": 0.62890625
+        },
+        "context": {
+          "wins": 78,
+          "ties": 6,
+          "reversals": 44,
+          "score": 0.6328125
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 71,
+          "ties": 0,
+          "reversals": 57,
+          "score": 0.5546875,
+          "wideReversals": 26
+        },
+        "moves": {
+          "wins": 83,
+          "ties": 5,
+          "reversals": 40,
+          "score": 0.66796875
+        }
+      },
+      "rateOpposite": 33,
+      "movesOpposite": 14
+    },
+    "sameResult": {
+      "pairs": 51,
+      "sf19": {
+        "rate": {
+          "wins": 23,
+          "ties": 0,
+          "reversals": 28,
+          "score": 0.45098039215686275,
+          "wideReversals": 16
+        },
+        "moves": {
+          "wins": 27,
+          "ties": 2,
+          "reversals": 22,
+          "score": 0.5490196078431373
+        },
+        "context": {
+          "wins": 31,
+          "ties": 5,
+          "reversals": 15,
+          "score": 0.6568627450980392
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 28,
+          "ties": 0,
+          "reversals": 23,
+          "score": 0.5490196078431373,
+          "wideReversals": 12
+        },
+        "moves": {
+          "wins": 33,
+          "ties": 1,
+          "reversals": 17,
+          "score": 0.6568627450980392
+        }
+      },
+      "rateOpposite": 17,
+      "movesOpposite": 8
+    },
+    "visible": {
+      "pairs": 116,
+      "sf19": {
+        "rate": {
+          "wins": 58,
+          "ties": 0,
+          "reversals": 58,
+          "score": 0.5,
+          "wideReversals": 31
+        },
+        "moves": {
+          "wins": 69,
+          "ties": 5,
+          "reversals": 42,
+          "score": 0.6163793103448276
+        },
+        "context": {
+          "wins": 69,
+          "ties": 5,
+          "reversals": 42,
+          "score": 0.6163793103448276
+        }
+      },
+      "sf18": {
+        "rate": {
+          "wins": 65,
+          "ties": 0,
+          "reversals": 51,
+          "score": 0.5603448275862069,
+          "wideReversals": 24
+        },
+        "moves": {
+          "wins": 74,
+          "ties": 5,
+          "reversals": 37,
+          "score": 0.6594827586206896
+        }
+      },
+      "rateOpposite": 31,
+      "movesOpposite": 12
+    }
+  },
+  "stronger": false
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "replay",
+  "revision": "e57d3b6b0ee8b39a7167b648a9ee1a0b28a0c1c9",
+  "code": {
+    "research/experiments/E306-match-rate/metrics.mjs": "fa275b41e27c1264c71fc53a66f402ff6f0842d1688d78ae833841b58ae1217d",
+    "research/experiments/E306-match-rate/study.mjs": "0697e4cc67fb52369641fc0d7ce812eecefd02cbc129e52f3db910a9decc1102",
+    "research/experiments/E306-match-rate/plan.md": "8428fc49a634f9b7dd11485cb4c791d1a8459b99312bd3e46f36d5851fd78b8c",
+    "research/experiments/E302-zero-opportunity/metrics.mjs": "e63e396e0626e2a165a6e2e75b381fb6ec9302894a7e2fb3775519ecc9d9714a",
+    "research/experiments/E305-rating-preview/summary.mjs": "7e7cf765741847ec5085d4eb2dba44c9f8d900d21cbf2d4e98284568c05f2984",
+    "research/experiments/E294-decisive-mistakes/audit.mjs": "fbc6f9d91190540ebb6bb73e60654836c6af516f8492f4d267ad598b552a946b",
+    "research/experiments/E293-strength-performance/performance.mjs": "5b63aea655a144f819cc209b4f744503b23ea1cc918423fdc43a0effa5f50599",
+    "research/experiments/E299-independent-ranks/test.json": "290fcdfe2847bf7b6cd01e182e5ed8f277bf347befa8cb8a09c1df1ae2e7955a",
+    "research/experiments/E299-independent-ranks/results.json": "3231aff4c88087533e4cfdcc9c45963466a3e84a42e8eca8e77cc538a4fe4458",
+    "research/experiments/E299-independent-ranks/panel.mjs": "fe208c8bbba22b9601e1eff319bdcd1f207eda56d61b3796b3106d3fce263602",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "research/experiments/E294-decisive-mistakes/blind.mjs": "c4db362485e1d2ee132590f4418d768c8a5f6ab74e513141245cc95955972352",
+    "research/experiments/E294-decisive-mistakes/legal.mjs": "9219216b9865031424c1ebfd8bdfee30c24d9b580a4744867b44a705dea095a9"
+  },
+  "artifacts": {
+    "research/datasets/D018-independent-ranks/test-nodes19.json.gz": "6b3e8d819ac2c6e64350c78ae38d50a7718f9e0e64ce4bd9865f59af3b4cd613",
+    "research/datasets/D018-independent-ranks/test-nodes18.json.gz": "b9eb8ae129bfa661d3ce02c21dc52b54b0e134886ffa1b0dcf578baa74b7d46e"
+  },
+  "command": "node research/experiments/E306-match-rate/study.mjs replay",
+  "role": "held-out display diagnostic",
+  "seed": 306,
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "collection": "21d8b2e09715ccee74a37866a337c9d133b1a792a75d7ff40d13c493ab431ac4",
+  "dataset": "ba167720f0e1d78ab9d9924bff010fae850a6034a3c2421ef4408530f78d405e",
+  "parent": "3231aff4c88087533e4cfdcc9c45963466a3e84a42e8eca8e77cc538a4fe4458",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "durationMs": 183496,
+  "result": "d01f09fd317702d287ab500cc7add4d993b5fd279739519173f6bb24e08c3199"
+}

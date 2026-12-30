@@ -1,8 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
-[E306](experiments/E306-match-rate/RESULT.md) checks whether a
-headline count risks implying a misleading grade.
+[E306](experiments/E306-match-rate/RESULT.md) found agreement ranked
+tactical pairs worse than Moves only. Keep the count in details.
 [E305](experiments/E305-rating-preview/RESULT.md) reproduced the
 [offline preview](experiments/E305-rating-preview/review.html)
 in two Chrome exports with unchanged searches.
@@ -173,7 +173,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | F048 | [Under-800 confirmation](findings/F048-under-800.md) | recorded | Contextual condition confirmed | Test a disclosure |
 | E305 | [Rating preview](experiments/E305-rating-preview/RESULT.md) | reproduced | 68 side displays per run | Local browser only |
 | F049 | [Explaining a rating](findings/F049-rating-preview.md) | recorded | No extra search | Check match rates |
-| E306 | [Match rate](experiments/E306-match-rate/RESULT.md) | registered | [Plan](experiments/E306-match-rate/plan.md) | Reuse E299 |
+| E306 | [Match rate](experiments/E306-match-rate/RESULT.md) | reproduced | 961 tactical pairs | Reuse E299 |
+| F050 | [First-choice rates](findings/F050-match-rate.md) | recorded | Worse than Moves only | Use in details |
 
 ## Registers (continued)
 
