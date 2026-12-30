@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E301](experiments/E301-short-reviews/RESULT.md) is reconstructing
+short-game estimates move by move.
 [E300](experiments/E300-browser-ratings/RESULT.md) reproduced the
 2600 cross-engine estimate. Both settings updated. Investigate
 weak play and very short estimates.
@@ -147,6 +149,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F043 | [Independent confirmation](findings/F043-independent-ranks.md) | recorded | Beginner errors and SF19 uncertainty | No promotion |
 | E300 | [Browser rating audit](experiments/E300-browser-ratings/RESULT.md) | reproduced | 34 observations, two builds, both methods | Isolated Chrome, no production changes |
 | F044 | [Bot reviews and short games](findings/F044-browser-ratings.md) | recorded | 2600 cross-build, 1600 for a poor loss | Diagnose the 12-decision case |
+| E301 | [Short-game estimates](experiments/E301-short-reviews/RESULT.md) | registered | [Plan](experiments/E301-short-reviews/plan.md) | Trace evidence, keep strength separate |
 
 ## Registers (continued)
 
