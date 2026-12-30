@@ -1,0 +1,2273 @@
+{
+  "players": 2215,
+  "games": 13290,
+  "withClocks": 13198,
+  "complete": 2124,
+  "plain": {
+    "counts": [
+      {
+        "fold": 0,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 0,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 1,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 1,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 2,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 2,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 3,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 3,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 4,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 4,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      }
+    ],
+    "slices": {
+      "general": {
+        "n": 1500,
+        "first": {
+          "mae": 237.56877016370626,
+          "bias": -11.104535415159335,
+          "large": 475
+        },
+        "base": {
+          "mae": 201.43993671867636,
+          "bias": -15.62981126392394,
+          "large": 352
+        },
+        "six": {
+          "mae": 187.8042606773246,
+          "bias": -18.461314568644475,
+          "large": 304
+        },
+        "direct3": {
+          "mae": 198.74638834812896,
+          "bias": 2.5838121511919625,
+          "large": 342
+        },
+        "direct6": {
+          "mae": 174.50119568458518,
+          "bias": 2.2390677922086377,
+          "large": 257
+        },
+        "gain": 13.635676041351758,
+        "helped": 862,
+        "worse": 638,
+        "loweredLow": 313,
+        "auc3": {
+          "over": 493,
+          "alreadyLow": 784,
+          "auc": 0.6386166535579749
+        },
+        "auc6": {
+          "over": 493,
+          "alreadyLow": 784,
+          "auc": 0.7406186612576064
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 1500,
+            "atRisk": 784,
+            "harmful": 784,
+            "equal": 0,
+            "crossings": 171,
+            "helped": 626,
+            "worse": 874,
+            "harmPoints": 62224.652992203766,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -12.386207367304648
+          },
+          "score3@0.8": {
+            "cuts": 5,
+            "atRisk": 784,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 4,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.12555517426801605
+          },
+          "score3@0.9": {
+            "cuts": 0,
+            "atRisk": 784,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.0038137960199172705,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 784,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.0038137960199172705,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 33,
+            "atRisk": 784,
+            "harmful": 6,
+            "equal": 0,
+            "crossings": 2,
+            "helped": 25,
+            "worse": 8,
+            "harmPoints": 519.5062541092666,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.903662497260489
+          },
+          "score6@0.9": {
+            "cuts": 4,
+            "atRisk": 784,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 2,
+            "worse": 2,
+            "harmPoints": 150,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.95": {
+            "cuts": 1,
+            "atRisk": 784,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.05
+          }
+        }
+      },
+      "below": {
+        "n": 57,
+        "first": {
+          "mae": 461.42610475063805,
+          "bias": 461.42610475063805,
+          "large": 43
+        },
+        "base": {
+          "mae": 442.42983754164555,
+          "bias": 442.42983754164555,
+          "large": 45
+        },
+        "six": {
+          "mae": 435.0146271465632,
+          "bias": 435.0146271465632,
+          "large": 46
+        },
+        "direct3": {
+          "mae": 572.8227782114827,
+          "bias": 572.8227782114827,
+          "large": 57
+        },
+        "direct6": {
+          "mae": 449.776942329618,
+          "bias": 449.776942329618,
+          "large": 53
+        },
+        "gain": 7.41521039508234,
+        "helped": 27,
+        "worse": 30,
+        "loweredLow": 0,
+        "auc3": {
+          "over": 57,
+          "alreadyLow": 0,
+          "auc": null
+        },
+        "auc6": {
+          "over": 57,
+          "alreadyLow": 0,
+          "auc": null
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 57,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 57,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.05119948367703919,
+            "gain": 75
+          },
+          "score3@0.8": {
+            "cuts": 6,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 6,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.39303776899708276,
+            "gain": 7.894736842105263
+          },
+          "score3@0.9": {
+            "cuts": 0,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 25,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 25,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.11292814500684323,
+            "gain": 32.89473684210526
+          },
+          "score6@0.9": {
+            "cuts": 8,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 8,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.31234397806636793,
+            "gain": 10.526315789473685
+          },
+          "score6@0.95": {
+            "cuts": 2,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 2,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.7763932022500211,
+            "gain": 2.6315789473684212
+          }
+        }
+      },
+      "lower": {
+        "n": 284,
+        "first": {
+          "mae": 373.78137160436694,
+          "bias": 366.4029330619867,
+          "large": 176
+        },
+        "base": {
+          "mae": 359.66770923347957,
+          "bias": 359.26133448148056,
+          "large": 187
+        },
+        "six": {
+          "mae": 352.7379216550266,
+          "bias": 352.7379216550266,
+          "large": 176
+        },
+        "direct3": {
+          "mae": 413.5068774580184,
+          "bias": 413.5068774580184,
+          "large": 227
+        },
+        "direct6": {
+          "mae": 330.6090847662726,
+          "bias": 330.6090847662726,
+          "large": 146
+        },
+        "gain": 6.929787578452988,
+        "helped": 151,
+        "worse": 133,
+        "loweredLow": 0,
+        "auc3": {
+          "over": 270,
+          "alreadyLow": 2,
+          "auc": 0.3388888888888889
+        },
+        "auc6": {
+          "over": 270,
+          "alreadyLow": 2,
+          "auc": 0.5444444444444444
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 284,
+            "atRisk": 2,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 7,
+            "helped": 278,
+            "worse": 6,
+            "harmPoints": 258.2065097302709,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 71.88856485754019
+          },
+          "score3@0.8": {
+            "cuts": 13,
+            "atRisk": 2,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 13,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.7763932022500211,
+            "zeroUpperPerCut": 0.20581666518655073,
+            "gain": 3.433098591549296
+          },
+          "score3@0.9": {
+            "cuts": 2,
+            "atRisk": 2,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 2,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.7763932022500211,
+            "zeroUpperPerCut": 0.7763932022500211,
+            "gain": 0.528169014084507
+          },
+          "score3@0.95": {
+            "cuts": 1,
+            "atRisk": 2,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.7763932022500211,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.2640845070422535
+          },
+          "score6@0.8": {
+            "cuts": 48,
+            "atRisk": 2,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 47,
+            "worse": 1,
+            "harmPoints": 18.851324649196613,
+            "maxHarm": 18.851324649196613,
+            "zeroUpperIfAtRisk": 0.7763932022500211,
+            "zeroUpperPerCut": 0.06050340934889431,
+            "gain": 12.345593927291562
+          },
+          "score6@0.9": {
+            "cuts": 18,
+            "atRisk": 2,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 18,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.7763932022500211,
+            "zeroUpperPerCut": 0.1533175539572782,
+            "gain": 4.753521126760563
+          },
+          "score6@0.95": {
+            "cuts": 7,
+            "atRisk": 2,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 7,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.7763932022500211,
+            "zeroUpperPerCut": 0.3481636551311609,
+            "gain": 1.8485915492957747
+          }
+        }
+      },
+      "midLow": {
+        "n": 583,
+        "first": {
+          "mae": 246.25303270290934,
+          "bias": 185.97116377752712,
+          "large": 195
+        },
+        "base": {
+          "mae": 214.39814439692245,
+          "bias": 186.1633093574512,
+          "large": 155
+        },
+        "six": {
+          "mae": 204.04458296000305,
+          "bias": 183.86398380425575,
+          "large": 142
+        },
+        "direct3": {
+          "mae": 228.4081001747302,
+          "bias": 216.4703807182979,
+          "large": 177
+        },
+        "direct6": {
+          "mae": 196.57126193864283,
+          "bias": 173.2850602332127,
+          "large": 130
+        },
+        "gain": 10.353561436919392,
+        "helped": 324,
+        "worse": 259,
+        "loweredLow": 20,
+        "auc3": {
+          "over": 403,
+          "alreadyLow": 85,
+          "auc": 0.4583564443146986
+        },
+        "auc6": {
+          "over": 403,
+          "alreadyLow": 85,
+          "auc": 0.535162749963509
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 583,
+            "atRisk": 85,
+            "harmful": 85,
+            "equal": 0,
+            "crossings": 65,
+            "helped": 471,
+            "worse": 112,
+            "harmPoints": 7363.137025369777,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 45.83737396302543
+          },
+          "score3@0.8": {
+            "cuts": 9,
+            "atRisk": 85,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 2,
+            "helped": 8,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.8159313161656169
+          },
+          "score3@0.9": {
+            "cuts": 1,
+            "atRisk": 85,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.12864493996569468
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 85,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.03463007497068704,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 28,
+            "atRisk": 85,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 27,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 3.3230792382890746
+          },
+          "score6@0.9": {
+            "cuts": 4,
+            "atRisk": 85,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 4,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.03463007497068704,
+            "zeroUpperPerCut": 0.5271291954984121,
+            "gain": 0.49289055904379175
+          },
+          "score6@0.95": {
+            "cuts": 1,
+            "atRisk": 85,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.03463007497068704,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.12864493996569468
+          }
+        }
+      },
+      "midHigh": {
+        "n": 856,
+        "first": {
+          "mae": 190.8543113504877,
+          "bias": -5.21060816640702,
+          "large": 181
+        },
+        "base": {
+          "mae": 151.64078075780992,
+          "bias": -15.459992538322764,
+          "large": 94
+        },
+        "six": {
+          "mae": 134.84826717874734,
+          "bias": -20.032900870234194,
+          "large": 61
+        },
+        "direct3": {
+          "mae": 137.10507806358348,
+          "bias": 11.482505047740586,
+          "large": 67
+        },
+        "direct6": {
+          "mae": 131.4649589294116,
+          "bias": 11.222942119986136,
+          "large": 66
+        },
+        "gain": 16.792513579062586,
+        "helped": 496,
+        "worse": 360,
+        "loweredLow": 176,
+        "auc3": {
+          "over": 235,
+          "alreadyLow": 447,
+          "auc": 0.5639868627730973
+        },
+        "auc6": {
+          "over": 235,
+          "alreadyLow": 447,
+          "auc": 0.6517111714027322
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 856,
+            "atRisk": 447,
+            "harmful": 447,
+            "equal": 0,
+            "crossings": 137,
+            "helped": 337,
+            "worse": 519,
+            "harmPoints": 36248.59308553744,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -15.975380302590622
+          },
+          "score3@0.8": {
+            "cuts": 1,
+            "atRisk": 447,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.08761682242990654
+          },
+          "score3@0.9": {
+            "cuts": 0,
+            "atRisk": 447,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.00667945451801466,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 447,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.00667945451801466,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 7,
+            "atRisk": 447,
+            "harmful": 3,
+            "equal": 0,
+            "crossings": 3,
+            "helped": 2,
+            "worse": 5,
+            "harmPoints": 294.5062541092666,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.18214833111959286
+          },
+          "score6@0.9": {
+            "cuts": 0,
+            "atRisk": 447,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.00667945451801466,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.95": {
+            "cuts": 0,
+            "atRisk": 447,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.00667945451801466,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          }
+        }
+      },
+      "upper": {
+        "n": 435,
+        "first": {
+          "mae": 277.597599468452,
+          "bias": -232.32187466396536,
+          "large": 182
+        },
+        "base": {
+          "mae": 248.49714125707737,
+          "bias": -227.1149027379912,
+          "large": 154
+        },
+        "six": {
+          "mae": 237.48372812997056,
+          "bias": -223.17602547762064,
+          "large": 145
+        },
+        "direct3": {
+          "mae": 241.8768307169523,
+          "bias": -231.01765645284192,
+          "large": 136
+        },
+        "direct6": {
+          "mae": 205.48292381446956,
+          "bias": -186.88185797006864,
+          "large": 104
+        },
+        "gain": 11.013413127106816,
+        "helped": 247,
+        "worse": 188,
+        "loweredLow": 160,
+        "auc3": {
+          "over": 20,
+          "alreadyLow": 382,
+          "auc": 0.5849476439790576
+        },
+        "auc6": {
+          "over": 20,
+          "alreadyLow": 382,
+          "auc": 0.5943717277486911
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 435,
+            "atRisk": 382,
+            "harmful": 382,
+            "equal": 0,
+            "crossings": 25,
+            "helped": 34,
+            "worse": 401,
+            "harmPoints": 29339.749756545185,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -62.23488869175014
+          },
+          "score3@0.8": {
+            "cuts": 0,
+            "atRisk": 382,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007811561014713253,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.9": {
+            "cuts": 0,
+            "atRisk": 382,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007811561014713253,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 382,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007811561014713253,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 3,
+            "atRisk": 382,
+            "harmful": 3,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 3,
+            "harmPoints": 225,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.5172413793103449
+          },
+          "score6@0.9": {
+            "cuts": 2,
+            "atRisk": 382,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 2,
+            "harmPoints": 150,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.3448275862068966
+          },
+          "score6@0.95": {
+            "cuts": 1,
+            "atRisk": 382,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.1724137931034483
+          }
+        }
+      },
+      "pooled": {
+        "n": 2215,
+        "first": {
+          "mae": 252.8880188970732,
+          "bias": 60.16280513472664,
+          "large": 777
+        },
+        "base": {
+          "mae": 221.33589757160343,
+          "bias": 55.870515929651326,
+          "large": 635
+        },
+        "six": {
+          "mae": 208.8789768869562,
+          "bias": 53.24441166030576,
+          "large": 570
+        },
+        "direct3": {
+          "mae": 228.36439825837542,
+          "bias": 83.80380464053238,
+          "large": 664
+        },
+        "direct6": {
+          "mae": 196.86247774244222,
+          "bias": 67.20933911516974,
+          "large": 499
+        },
+        "gain": 12.45692068464723,
+        "helped": 1245,
+        "worse": 970,
+        "loweredLow": 356,
+        "auc3": {
+          "over": 985,
+          "alreadyLow": 916,
+          "auc": 0.683139006494802
+        },
+        "auc6": {
+          "over": 985,
+          "alreadyLow": 916,
+          "auc": 0.7863808658258151
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 2215,
+            "atRisk": 916,
+            "harmful": 916,
+            "equal": 0,
+            "crossings": 234,
+            "helped": 1177,
+            "worse": 1038,
+            "harmPoints": 73209.68637718268,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 4.815999693027696
+          },
+          "score3@0.8": {
+            "cuts": 29,
+            "atRisk": 916,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 2,
+            "helped": 27,
+            "worse": 2,
+            "harmPoints": 150,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.8242383554512662
+          },
+          "score3@0.9": {
+            "cuts": 3,
+            "atRisk": 916,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 2,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.033860045146726865
+          },
+          "score3@0.95": {
+            "cuts": 1,
+            "atRisk": 916,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.003265107983708826,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.033860045146726865
+          },
+          "score6@0.8": {
+            "cuts": 111,
+            "atRisk": 916,
+            "harmful": 7,
+            "equal": 0,
+            "crossings": 5,
+            "helped": 101,
+            "worse": 10,
+            "harmPoints": 613.3575787584632,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 3.1320925055688322
+          },
+          "score6@0.9": {
+            "cuts": 32,
+            "atRisk": 916,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 30,
+            "worse": 2,
+            "harmPoints": 150,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.9423725489492237
+          },
+          "score6@0.95": {
+            "cuts": 11,
+            "atRisk": 916,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 10,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.3047404063205418
+          }
+        }
+      }
+    },
+    "ci": {
+      "players": 1500,
+      "gain": 13.635676041352164,
+      "lower": 9.362122868305969,
+      "upper": 17.91291548610297
+    },
+    "status": "unresolved",
+    "failures": [],
+    "actions": {
+      "always@0": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "general",
+          "midHigh"
+        ]
+      },
+      "score3@0.8": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "coverage",
+          "beginner"
+        ]
+      },
+      "score3@0.9": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "coverage",
+          "general",
+          "beginner"
+        ]
+      },
+      "score3@0.95": {
+        "status": "unresolved",
+        "failures": [
+          "coverage",
+          "general",
+          "beginner"
+        ]
+      },
+      "score6@0.8": {
+        "status": "unresolved",
+        "failures": [
+          "harm"
+        ]
+      },
+      "score6@0.9": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "general",
+          "beginner"
+        ]
+      },
+      "score6@0.95": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "coverage",
+          "general",
+          "beginner"
+        ]
+      }
+    }
+  },
+  "timed": {
+    "counts": [
+      {
+        "fold": 0,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 0,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 1,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 1,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 2,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 2,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 3,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 3,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 4,
+        "n": 3,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      },
+      {
+        "fold": 4,
+        "n": 6,
+        "fit": 1200,
+        "risk": 1772,
+        "validation": 443
+      }
+    ],
+    "slices": {
+      "general": {
+        "n": 1500,
+        "first": {
+          "mae": 235.66841034495698,
+          "bias": -8.15649052490543,
+          "large": 453
+        },
+        "base": {
+          "mae": 197.79543145639607,
+          "bias": -10.866113039565539,
+          "large": 341
+        },
+        "six": {
+          "mae": 183.01073420291124,
+          "bias": -11.482116386683291,
+          "large": 271
+        },
+        "direct3": {
+          "mae": 193.81468727773742,
+          "bias": 1.916829574953241,
+          "large": 325
+        },
+        "direct6": {
+          "mae": 169.74205611005263,
+          "bias": 2.381626545857587,
+          "large": 232
+        },
+        "gain": 14.784697253484836,
+        "helped": 868,
+        "worse": 632,
+        "loweredLow": 284,
+        "auc3": {
+          "over": 493,
+          "alreadyLow": 755,
+          "auc": 0.640890345633572
+        },
+        "auc6": {
+          "over": 493,
+          "alreadyLow": 755,
+          "auc": 0.7371546015071935
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 1500,
+            "atRisk": 755,
+            "harmful": 755,
+            "equal": 0,
+            "crossings": 192,
+            "helped": 646,
+            "worse": 854,
+            "harmPoints": 60314.053412212415,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -10.15676727735185
+          },
+          "score3@0.8": {
+            "cuts": 5,
+            "atRisk": 755,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 5,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.003959995771391833,
+            "zeroUpperPerCut": 0.4507197283469412,
+            "gain": 0.2203161802300565
+          },
+          "score3@0.9": {
+            "cuts": 1,
+            "atRisk": 755,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.003959995771391833,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.05
+          },
+          "score3@0.95": {
+            "cuts": 1,
+            "atRisk": 755,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.003959995771391833,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.05
+          },
+          "score6@0.8": {
+            "cuts": 14,
+            "atRisk": 755,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 12,
+            "worse": 2,
+            "harmPoints": 150,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.5
+          },
+          "score6@0.9": {
+            "cuts": 2,
+            "atRisk": 755,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 2,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.003959995771391833,
+            "zeroUpperPerCut": 0.7763932022500211,
+            "gain": 0.1
+          },
+          "score6@0.95": {
+            "cuts": 1,
+            "atRisk": 755,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.003959995771391833,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.05
+          }
+        }
+      },
+      "below": {
+        "n": 57,
+        "first": {
+          "mae": 407.95330220435727,
+          "bias": 407.8975995482853,
+          "large": 37
+        },
+        "base": {
+          "mae": 400.82736319471127,
+          "bias": 400.82736319471127,
+          "large": 42
+        },
+        "six": {
+          "mae": 396.19366665589195,
+          "bias": 396.19366665589195,
+          "large": 42
+        },
+        "direct3": {
+          "mae": 528.7984336833588,
+          "bias": 528.7984336833588,
+          "large": 57
+        },
+        "direct6": {
+          "mae": 423.3405192010654,
+          "bias": 423.3405192010654,
+          "large": 51
+        },
+        "gain": 4.633696538819322,
+        "helped": 30,
+        "worse": 27,
+        "loweredLow": 0,
+        "auc3": {
+          "over": 57,
+          "alreadyLow": 0,
+          "auc": null
+        },
+        "auc6": {
+          "over": 57,
+          "alreadyLow": 0,
+          "auc": null
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 57,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 57,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.05119948367703919,
+            "gain": 75
+          },
+          "score3@0.8": {
+            "cuts": 6,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 6,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.39303776899708276,
+            "gain": 7.894736842105263
+          },
+          "score3@0.9": {
+            "cuts": 1,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.95,
+            "gain": 1.3157894736842106
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 20,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 20,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.13910834066826516,
+            "gain": 26.31578947368421
+          },
+          "score6@0.9": {
+            "cuts": 7,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 7,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.3481636551311609,
+            "gain": 9.210526315789474
+          },
+          "score6@0.95": {
+            "cuts": 4,
+            "atRisk": 0,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 4,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": 0.5271291954984121,
+            "gain": 5.2631578947368425
+          }
+        }
+      },
+      "lower": {
+        "n": 284,
+        "first": {
+          "mae": 332.1163244375463,
+          "bias": 318.011439859407,
+          "large": 141
+        },
+        "base": {
+          "mae": 321.22092685683776,
+          "bias": 319.31313428098815,
+          "large": 155
+        },
+        "six": {
+          "mae": 317.3000870057904,
+          "bias": 317.0835940039425,
+          "large": 145
+        },
+        "direct3": {
+          "mae": 388.05518595528326,
+          "bias": 388.05518595528326,
+          "large": 206
+        },
+        "direct6": {
+          "mae": 309.3807479575768,
+          "bias": 309.3807479575768,
+          "large": 138
+        },
+        "gain": 3.92083985104739,
+        "helped": 152,
+        "worse": 132,
+        "loweredLow": 0,
+        "auc3": {
+          "over": 256,
+          "alreadyLow": 5,
+          "auc": 0.3765625
+        },
+        "auc6": {
+          "over": 256,
+          "alreadyLow": 5,
+          "auc": 0.63125
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 284,
+            "atRisk": 5,
+            "harmful": 5,
+            "equal": 0,
+            "crossings": 16,
+            "helped": 273,
+            "worse": 11,
+            "harmPoints": 581.7922641108134,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 68.97088715269228
+          },
+          "score3@0.8": {
+            "cuts": 11,
+            "atRisk": 5,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 10,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 2.3767605633802815
+          },
+          "score3@0.9": {
+            "cuts": 3,
+            "atRisk": 5,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 2,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.2640845070422535
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 5,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.4507197283469412,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 29,
+            "atRisk": 5,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 29,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.4507197283469412,
+            "zeroUpperPerCut": 0.0981446276772957,
+            "gain": 7.488684995954379
+          },
+          "score6@0.9": {
+            "cuts": 7,
+            "atRisk": 5,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 7,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.4507197283469412,
+            "zeroUpperPerCut": 0.3481636551311609,
+            "gain": 1.8485915492957747
+          },
+          "score6@0.95": {
+            "cuts": 4,
+            "atRisk": 5,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 4,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.4507197283469412,
+            "zeroUpperPerCut": 0.5271291954984121,
+            "gain": 1.056338028169014
+          }
+        }
+      },
+      "midLow": {
+        "n": 583,
+        "first": {
+          "mae": 243.5398812828771,
+          "bias": 180.9460545427595,
+          "large": 182
+        },
+        "base": {
+          "mae": 210.57728042484675,
+          "bias": 182.77233646544627,
+          "large": 143
+        },
+        "six": {
+          "mae": 200.083061893133,
+          "bias": 182.62345268964856,
+          "large": 133
+        },
+        "direct3": {
+          "mae": 219.590088472124,
+          "bias": 204.81167167100813,
+          "large": 170
+        },
+        "direct6": {
+          "mae": 187.95547867147127,
+          "bias": 166.11939529182501,
+          "large": 118
+        },
+        "gain": 10.494218531713756,
+        "helped": 314,
+        "worse": 269,
+        "loweredLow": 19,
+        "auc3": {
+          "over": 391,
+          "alreadyLow": 81,
+          "auc": 0.4789555113510783
+        },
+        "auc6": {
+          "over": 391,
+          "alreadyLow": 81,
+          "auc": 0.5272015408417795
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 583,
+            "atRisk": 81,
+            "harmful": 81,
+            "equal": 0,
+            "crossings": 80,
+            "helped": 475,
+            "worse": 108,
+            "harmPoints": 7181.0709232415975,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 45.63280819184804
+          },
+          "score3@0.8": {
+            "cuts": 5,
+            "atRisk": 81,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 5,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.036308782091904246,
+            "zeroUpperPerCut": 0.4507197283469412,
+            "gain": 0.6432246998284734
+          },
+          "score3@0.9": {
+            "cuts": 1,
+            "atRisk": 81,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.036308782091904246,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.12864493996569468
+          },
+          "score3@0.95": {
+            "cuts": 1,
+            "atRisk": 81,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.036308782091904246,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.12864493996569468
+          },
+          "score6@0.8": {
+            "cuts": 16,
+            "atRisk": 81,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 2,
+            "helped": 16,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.036308782091904246,
+            "zeroUpperPerCut": 0.17074972298248092,
+            "gain": 1.8910475138688196
+          },
+          "score6@0.9": {
+            "cuts": 3,
+            "atRisk": 81,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 3,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.036308782091904246,
+            "zeroUpperPerCut": 0.6315968501359612,
+            "gain": 0.3026971848299218
+          },
+          "score6@0.95": {
+            "cuts": 1,
+            "atRisk": 81,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.036308782091904246,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.12864493996569468
+          }
+        }
+      },
+      "midHigh": {
+        "n": 856,
+        "first": {
+          "mae": 193.0564905011427,
+          "bias": 5.677325860376992,
+          "large": 177
+        },
+        "base": {
+          "mae": 151.67947981454677,
+          "bias": -5.684193450160191,
+          "large": 93
+        },
+        "six": {
+          "mae": 133.49695951623633,
+          "bias": -8.687887753501956,
+          "large": 51
+        },
+        "direct3": {
+          "mae": 137.09396703658584,
+          "bias": 12.975113224080634,
+          "large": 62
+        },
+        "direct6": {
+          "mae": 129.44465883642584,
+          "bias": 12.513812956725229,
+          "large": 54
+        },
+        "gain": 18.182520298310436,
+        "helped": 509,
+        "worse": 347,
+        "loweredLow": 145,
+        "auc3": {
+          "over": 240,
+          "alreadyLow": 418,
+          "auc": 0.569078947368421
+        },
+        "auc6": {
+          "over": 240,
+          "alreadyLow": 418,
+          "auc": 0.6492523923444976
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 856,
+            "atRisk": 418,
+            "harmful": 418,
+            "equal": 0,
+            "crossings": 155,
+            "helped": 357,
+            "worse": 499,
+            "harmPoints": 34268.889446587455,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -11.978719396168255
+          },
+          "score3@0.8": {
+            "cuts": 3,
+            "atRisk": 418,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 2,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.035600783113416745
+          },
+          "score3@0.9": {
+            "cuts": 0,
+            "atRisk": 418,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007141203182792877,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 418,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007141203182792877,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 3,
+            "atRisk": 418,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 0,
+            "worse": 3,
+            "harmPoints": 186.35304441172912,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -0.21770215468659943
+          },
+          "score6@0.9": {
+            "cuts": 0,
+            "atRisk": 418,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007141203182792877,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.95": {
+            "cuts": 0,
+            "atRisk": 418,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007141203182792877,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          }
+        }
+      },
+      "upper": {
+        "n": 435,
+        "first": {
+          "mae": 270.9827344899378,
+          "bias": -224.1588665368165,
+          "large": 167
+        },
+        "base": {
+          "mae": 238.81424234866444,
+          "bias": -215.55325242029795,
+          "large": 146
+        },
+        "six": {
+          "mae": 225.8896393136082,
+          "bias": -211.3102768499991,
+          "large": 127
+        },
+        "direct3": {
+          "mae": 235.58357855688521,
+          "bias": -222.7317328844068,
+          "large": 137
+        },
+        "direct6": {
+          "mae": 199.42088391939075,
+          "bias": -179.97670836273602,
+          "large": 95
+        },
+        "gain": 12.924603035056236,
+        "helped": 252,
+        "worse": 183,
+        "loweredLow": 156,
+        "auc3": {
+          "over": 22,
+          "alreadyLow": 377,
+          "auc": 0.5840366530021702
+        },
+        "auc6": {
+          "over": 22,
+          "alreadyLow": 377,
+          "auc": 0.6350373764166868
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 435,
+            "atRisk": 377,
+            "harmful": 377,
+            "equal": 0,
+            "crossings": 27,
+            "helped": 41,
+            "worse": 394,
+            "harmPoints": 29003.591071994244,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": -60.50598356277882
+          },
+          "score3@0.8": {
+            "cuts": 0,
+            "atRisk": 377,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007914751550349708,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.9": {
+            "cuts": 0,
+            "atRisk": 377,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007914751550349708,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score3@0.95": {
+            "cuts": 0,
+            "atRisk": 377,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007914751550349708,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.8": {
+            "cuts": 0,
+            "atRisk": 377,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007914751550349708,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.9": {
+            "cuts": 0,
+            "atRisk": 377,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007914751550349708,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          },
+          "score6@0.95": {
+            "cuts": 0,
+            "atRisk": 377,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 0,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.007914751550349708,
+            "zeroUpperPerCut": null,
+            "gain": 0
+          }
+        }
+      },
+      "pooled": {
+        "n": 2215,
+        "first": {
+          "mae": 245.0076616369889,
+          "bias": 57.068914621092595,
+          "large": 704
+        },
+        "base": {
+          "mae": 212.44347068173676,
+          "bias": 54.83387250613432,
+          "large": 579
+        },
+        "six": {
+          "mae": 199.49439243342857,
+          "bias": 54.06205429698569,
+          "large": 498
+        },
+        "direct3": {
+          "mae": 220.40699664382063,
+          "bias": 78.54301635690548,
+          "large": 632
+        },
+        "direct6": {
+          "mae": 189.22135374663483,
+          "bias": 63.776119739373854,
+          "large": 456
+        },
+        "gain": 12.949078248308183,
+        "helped": 1257,
+        "worse": 958,
+        "loweredLow": 320,
+        "auc3": {
+          "over": 966,
+          "alreadyLow": 881,
+          "auc": 0.6804038794612747
+        },
+        "auc6": {
+          "over": 966,
+          "alreadyLow": 881,
+          "auc": 0.7846508884361127
+        },
+        "actions": {
+          "always@0": {
+            "cuts": 2215,
+            "atRisk": 881,
+            "harmful": 881,
+            "equal": 0,
+            "crossings": 278,
+            "helped": 1203,
+            "worse": 1012,
+            "harmPoints": 71035.3437059341,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 6.272132042565781
+          },
+          "score3@0.8": {
+            "cuts": 25,
+            "atRisk": 881,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 23,
+            "worse": 2,
+            "harmPoints": 150,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.6909590385305123
+          },
+          "score3@0.9": {
+            "cuts": 5,
+            "atRisk": 881,
+            "harmful": 1,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 4,
+            "worse": 1,
+            "harmPoints": 75,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 0.10158013544018059
+          },
+          "score3@0.95": {
+            "cuts": 1,
+            "atRisk": 881,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 1,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.0033946024198808766,
+            "zeroUpperPerCut": 0.95,
+            "gain": 0.033860045146726865
+          },
+          "score6@0.8": {
+            "cuts": 68,
+            "atRisk": 881,
+            "harmful": 2,
+            "equal": 0,
+            "crossings": 4,
+            "helped": 65,
+            "worse": 3,
+            "harmPoints": 186.35304441172912,
+            "maxHarm": 75,
+            "zeroUpperIfAtRisk": null,
+            "zeroUpperPerCut": null,
+            "gain": 2.0509770632166306
+          },
+          "score6@0.9": {
+            "cuts": 17,
+            "atRisk": 881,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 1,
+            "helped": 17,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.0033946024198808766,
+            "zeroUpperPerCut": 0.16156611126074016,
+            "gain": 0.5537121709958666
+          },
+          "score6@0.95": {
+            "cuts": 9,
+            "atRisk": 881,
+            "harmful": 0,
+            "equal": 0,
+            "crossings": 0,
+            "helped": 9,
+            "worse": 0,
+            "harmPoints": 0,
+            "maxHarm": 0,
+            "zeroUpperIfAtRisk": 0.0033946024198808766,
+            "zeroUpperPerCut": 0.2831288355631135,
+            "gain": 0.3047404063205418
+          }
+        }
+      }
+    },
+    "ci": {
+      "players": 1500,
+      "gain": 14.784697253484522,
+      "lower": 10.604680542720414,
+      "upper": 18.97242782481041
+    },
+    "status": "unresolved",
+    "failures": [],
+    "actions": {
+      "always@0": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "general",
+          "midHigh"
+        ]
+      },
+      "score3@0.8": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "coverage",
+          "beginner"
+        ]
+      },
+      "score3@0.9": {
+        "status": "unresolved",
+        "failures": [
+          "harm",
+          "coverage",
+          "beginner"
+        ]
+      },
+      "score3@0.95": {
+        "status": "unresolved",
+        "failures": [
+          "coverage",
+          "beginner"
+        ]
+      },
+      "score6@0.8": {
+        "status": "unresolved",
+        "failures": [
+          "harm"
+        ]
+      },
+      "score6@0.9": {
+        "status": "unresolved",
+        "failures": [
+          "coverage",
+          "beginner"
+        ]
+      },
+      "score6@0.95": {
+        "status": "unresolved",
+        "failures": [
+          "coverage",
+          "beginner"
+        ]
+      }
+    }
+  }
+}

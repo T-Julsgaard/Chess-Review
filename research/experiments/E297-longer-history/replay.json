@@ -1,0 +1,27 @@
+{
+  "stage": "replay",
+  "revision": "fa2cd0cc3350c27b0f184c06e12dfa35f223a5d8",
+  "command": "node research/experiments/E297-longer-history/study.mjs replay",
+  "code": {
+    "research/datasets/D017-longer-history/manifest.json": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+    "research/experiments/E297-longer-history/plan.md": "a3aa563edacf9c74480a3b674aa4c1aa2acf0ef5ac34af88bede88c71e80a007",
+    "research/experiments/E297-longer-history/study.mjs": "d9a1224197945686fb60b7c4fc7492559f7474d3821009a5d74da88890666519",
+    "research/experiments/E297-longer-history/metrics.mjs": "80219a8fb74fc7588428cd2eec5675e531d4c1be03085ed0a1e21ac920750382",
+    "research/experiments/E297-longer-history/model.mjs": "1c4e2c915d98d323947504eaf9f41fa90e5e8d2f820c0f91ff23bca0a8a9ab15",
+    "research/experiments/E297-longer-history/features.json": "5a5d2bdade6a839e54bf6708abd4640112543ba9bdbe47cddb6c9e5369466f1b",
+    "research/experiments/E297-longer-history/source.mjs": "6806feb4f87c57147193ed3a21b34e328d96bccf189de02e194de356d592f72e",
+    "research/experiments/E296-protect-strength/metrics.mjs": "7a6f176eca083475232e4820967c07e2b5d4992dab261ad1bed5037a681ae61d",
+    "research/experiments/E282-rating-models/moves.mjs": "93c564f17a33d35c2104fe324842407a306d59fbeea9139e88faa6f65be10920",
+    "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3"
+  },
+  "seed": 297,
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "dataset": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+  "features": "621395cb1264214f1f6192e93f588938b4ee4baa3486ab6b41cda3b6516db5bb",
+  "result": "283e5514ab8718a7c025a55087962810ca20725fe4cd6f974951fcf7dccdf19e",
+  "node": "v26.13.0",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "durationMs": 43482,
+  "peakKiB": 732392
+}

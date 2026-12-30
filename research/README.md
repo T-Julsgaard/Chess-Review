@@ -28,6 +28,11 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E297](experiments/E297-longer-history/RESULT.md) compared three
+and six games in 2,215 player histories. General error improved.
+Beginner coverage remained insufficient. [F041](findings/F041-longer-history.md)
+records why we still reject automatic cuts.
+
 [E296](experiments/E296-protect-strength/RESULT.md) checked both
 methods on 380 fresh players. The guard blocked every harmful cut
 and every helpful one. [Compare samples and engines](experiments/E296-protect-strength/report.html)

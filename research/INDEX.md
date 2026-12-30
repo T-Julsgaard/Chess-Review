@@ -1,7 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [E297](experiments/E297-longer-history/RESULT.md)
-is testing whether six games identify already-low estimates.
+reproduced across 2,215 development players. Six games improved
+general error. Only 57 starters below 800. No safe reduction.
 [E296](experiments/E296-protect-strength/RESULT.md)
 reproduced on 380 test players after 600 separate calibration players.
 The guard prevented all harmful and all useful reductions.
@@ -125,7 +126,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E296 | [Protect already-low estimates](experiments/E296-protect-strength/RESULT.md) | reproduced | No cuts or strength gain. Neither performance method passed | [Explore the tradeoff](experiments/E296-protect-strength/report.html) |
 | D016 | [June triplets](datasets/D016-protected-history/README.md) | consumed by E296 | 1,800 calibration games, 1,140 test games | No further confirmation |
 | F040 | [Protection and useful corrections](findings/F040-protected-history.md) | recorded | Only two calibration players below 800 | Check additional history before further searches |
-| E297 | [Longer histories](experiments/E297-longer-history/RESULT.md) | registered | [Plan](experiments/E297-longer-history/plan.md) | Compare three and six games before new searches |
+| E297 | [Longer histories](experiments/E297-longer-history/RESULT.md) | reproduced | General error down 14–15 points, beginner coverage unresolved | No rating cuts |
+| D017 | [Six-game groups](datasets/D017-longer-history/README.md) | development | 13,290 games, no new searches in E297 | No independent confirmation |
+| F041 | [Strength from history](findings/F041-longer-history.md) | recorded | Three more games helped on average but cannot protect individuals | Evaluate game quality separately |
 
 ## Registers (continued)
 
@@ -255,7 +258,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E298`, `D018`,
-`F041`, `P013`. Tablebase datasets use their separate `T###` series.
+`F042`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

@@ -48,6 +48,10 @@ blocked every cut. The earlier rule lowered 70 / 74 estimates
 already below target. Both performance methods failed the full
 criteria. [F040](findings/F040-protected-history.md) records the
 decision and [local review guide](experiments/E296-protect-strength/review.md).
+[E297](experiments/E297-longer-history/RESULT.md) found lower
+general error in six-game histories. Its 57 under-800 players
+missed the 75-player requirement. [F041](findings/F041-longer-history.md)
+records the protection failures and limits on strength claims.
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
