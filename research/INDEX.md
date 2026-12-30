@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E308](experiments/E308-protected-corrections/RESULT.md) tests
+whether large prediction disagreements support safe corrections.
 [E307](experiments/E307-rating-details/RESULT.md) reproduced 2600
 and 3150 on the same 3200 game. [Compare locally](experiments/E307-rating-details/review.html).
 Ready for owner review. No production changes.
@@ -180,6 +182,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F050 | [First-choice rates](findings/F050-match-rate.md) | recorded | Worse than Moves only | Use in details |
 | E307 | [Rating details](experiments/E307-rating-details/RESULT.md) | reproduced | 52 player displays per run | Owner review |
 | F051 | [3200 header and 2600 estimate](findings/F051-rating-details.md) | recorded | Both builds and methods | No release |
+| E308 | [Protected corrections](experiments/E308-protected-corrections/RESULT.md) | registered | [Plan](experiments/E308-protected-corrections/plan.md) | Development only |
 
 ## Registers (continued)
 
