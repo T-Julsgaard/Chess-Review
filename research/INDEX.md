@@ -1,6 +1,8 @@
 # Research index
 
-Updated 2026-12-30. [E290](experiments/E290-beginner-peers/RESULT.md)
+Updated 2026-12-30. [E291](experiments/E291-error-direction/RESULT.md)
+is testing error direction and balanced peer sampling in development.
+[E290](experiments/E290-beginner-peers/RESULT.md)
 reproduced. No new moves-only correction passed. Below 800, average
 peer cutoff distance fell 63%. Distribution gains remain uncertain.
 [E289](experiments/E289-beginner-validation/RESULT.md)
@@ -81,6 +83,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E290 | [Beginner estimates and peer support](experiments/E290-beginner-peers/RESULT.md) | reproduced | No eligible correction in 240 settings per build. 924 beginner peers. | Keep E284 and shipped controls |
 | F034 | [Closer beginner peers](findings/F034-beginner-peers.md) | recorded | CRPS improved about 1.6% with inconclusive intervals. | Test opponent mix and 800–999 tails |
 | D011 | [Beginner references and test](datasets/D011-beginner-peers/README.md) | consumed by E290 | 300 D010 reference games plus 400 new games | No repeat confirmation |
+| E291 | [Correction costs and peer balance](experiments/E291-error-direction/RESULT.md) | running | [Development plan](experiments/E291-error-direction/plan.md) | Separate intermediate bands and measure scoring cost |
 
 ## Registers (continued)
 
@@ -209,7 +212,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-30 maintenance boundary these are `E291`, `D012`,
+directory first. At the 2026-12-30 maintenance boundary these are `E292`, `D012`,
 `F035`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
