@@ -45,7 +45,7 @@ test('both buttons show one clue and switch to the saved review without duplicat
   const summaries=p.buttons().map(b=>b.querySelector('.chess-review-button-summary'));
   assert.equal(summaries.length,2);
   for(const s of summaries){
-    assert.equal(s.textContent,'How did your queen sacrifice set up mate?');
+    assert.equal(s.textContent,'How did your queen sacrifice lead to mate?');
     assert.match(s.title,/You played with 91.2% accuracy/);
     assert.equal(s.querySelectorAll('img,br').length,0);
     assert.equal(s.querySelector('strong').textContent,'queen sacrifice');
