@@ -69,7 +69,8 @@ for(const role of ['train','reference']){
         const [key,packed]=scores[n][i];
         assert.equal(key,digest(g));assert.equal(packed.length,g.moves.length);
         const x=measure(decisions(packed,moves[color],outcome));
-        assert.equal(x.quality,old[e].quality);
+        // JSON converts negative zero to zero. Still require exact numeric equality.
+        assert(x.quality===old[e].quality);
         const {length,legal}=old[e].stats;
         assert(Math.abs(length-Math.log1p(x.n))<1e-10);
         record[e]={quality:x.quality,adjusted:x.adjusted,stats:{length,legal}};
