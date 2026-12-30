@@ -107,7 +107,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | reproduced | No full performance pass, SF18 history lead only | Review [interactive results](experiments/E294-decisive-mistakes/report.html) |
 | D014 | [Contiguous beginner sample](datasets/D014-beginner-triplets/README.md) | consumed by E294 | 687 games from 229 players, 59 starting below 800 | No further confirmation |
 | F038 | [After an early drop](findings/F038-decisive-mistakes.md) | recorded | Large rebounds in sustained losses, intermediate harm with history | Distinguish recoveries and test consistency on fresh players |
-| E295 | [Recovery and missed mates](experiments/E295-recovery/RESULT.md) | running | [Plan](experiments/E295-recovery/plan.md) | Register July triplets |
+| E295 | [Recovery and missed mates](experiments/E295-recovery/RESULT.md) | collecting | Both reference builds reproduced | Verify July test |
+| D015 | [July repeat players](datasets/D015-recovery/README.md) | locked | 1,035 games including 120 general-sample triplets | E295 only |
 
 ## Registers (continued)
 
