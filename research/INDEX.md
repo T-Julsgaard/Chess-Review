@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E300](experiments/E300-browser-ratings/RESULT.md) is checking
+bot imports, both rating settings and visible browser results.
 [E299](experiments/E299-independent-ranks/RESULT.md) reproduced
 on 5,160 fresh games. No variant passed both engines. Three-game
 strength improved on average and still overestimated beginners.
@@ -142,6 +144,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | D018 | [Independent triplets](datasets/D018-independent-ranks/README.md) | independent test | 1,720 groups, 6,880 disjoint accounts | Exclude from training |
 | E299 | [Independent ranking and stability](experiments/E299-independent-ranks/RESULT.md) | reproduced | No variant passed both engines | Test browser behavior |
 | F043 | [Independent confirmation](findings/F043-independent-ranks.md) | recorded | Beginner errors and SF19 uncertainty | No promotion |
+| E300 | [Browser rating audit](experiments/E300-browser-ratings/RESULT.md) | registered | [Plan](experiments/E300-browser-ratings/plan.md) | Isolated Chrome, no production changes |
 
 ## Registers (continued)
 
