@@ -1,6 +1,9 @@
 # Research index
 
-Updated 2026-12-30. [E298](experiments/E298-performance-loss/RESULT.md)
+Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E299](experiments/E299-independent-ranks/RESULT.md) is testing
+both game ranks on independent July players.
+[E298](experiments/E298-performance-loss/RESULT.md)
 reproduced on 6,645 D017 games. Moves only cleared both development
 checks. With rating failed below 800. Cross-build disagreement grew.
 [Compare scores and history](experiments/E298-performance-loss/report.html).
@@ -135,6 +138,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F041 | [Strength from history](findings/F041-longer-history.md) | recorded | Three more games helped on average but cannot protect individuals | Evaluate game quality separately |
 | E298 | [One-sided positions](experiments/E298-performance-loss/RESULT.md) | reproduced | Moves only passed development, With rating failed below 800 | [Compare methods](experiments/E298-performance-loss/report.html) |
 | F042 | [Game ranks and beginner tails](findings/F042-performance-loss.md) | recorded | Better tactical separation with worse cross-engine stability | Verify independently before promotion |
+| E299 | [Independent ranking and stability](experiments/E299-independent-ranks/RESULT.md) | registered | [Plan](experiments/E299-independent-ranks/plan.md) | Check both methods and builds on disjoint players |
 
 ## Registers (continued)
 
@@ -263,7 +267,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-30 maintenance boundary these are `E299`, `D018`,
+directory first. At the 2026-12-30 maintenance boundary these are `E300`, `D019`,
 `F043`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
