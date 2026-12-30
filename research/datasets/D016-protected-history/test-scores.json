@@ -1,0 +1,218 @@
+{
+  "stage": "test",
+  "binding": {
+    "dataset": "008f8b69f629b7cebbf1382beb09f79d154bbcea806cac1a0917baa722d45890",
+    "code": {
+      "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+      "research/experiments/E281-paired-accuracy/collect.mjs": "6ef084317c5db1b5b41295c3a71bfb6251ba45471433df98e51f4ec727b157d9",
+      "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+      "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+      "tools/calibration/engine-host.cjs": "1c1c1e635cc1ff43fdff8a1be921292500f79d8bbe1cff5e039934e37837b326",
+      "research/experiments/E296-protect-strength/source.mjs": "2261fbd1100a78ff35ffa504cc22d50453fbbe53e14a373e511851116476667f",
+      "research/experiments/E295-recovery/panel.mjs": "0ee4e6cea250c55376a77b6a5aa2a36c8b5bacb7e18e9e9d9e1a51087cbc781b",
+      "research/experiments/E295-recovery/source.mjs": "3f9d3a0bbc998fea1c27ee4d72ce75ea5fef1120850fa5ca9f2a191c813824ee",
+      "research/datasets/D015-recovery/test-scores.json": "fe011422abbaeb9968f62a4e10f89898a1a628a87433ff5effc1bfccc385824b",
+      "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+      "research/experiments/E294-decisive-mistakes/source.mjs": "f648b9612b061ab3c38004d677b399df99a94d9593208ce29390cc4c607f8c87",
+      "research/datasets/D014-beginner-triplets/test-scores.json": "05b7bc3b942e81aadf1c6938b43ae6003ce6bbb2d3c023f77fe08985bbb8ac2f",
+      "research/datasets/D013-repeat-players/test-scores.json": "174fc85d82719252f0487db335a1cd555d8945742b4a6bc7910b5338f79e39fe",
+      "research/experiments/E293-strength-performance/panel.mjs": "1df747e79ccdee9f81cb98cc7bd8d1e31d86498df0c957dcd798b7cdd3d80c18",
+      "research/datasets/D012-peer-confirmation/test-scores.json": "23a420ebf82cf7f654aea645bb7b5e8ff871a9786cc4f5ee3d49f64cf9b1e1ac",
+      "research/experiments/E292-peer-confirmation/panel.mjs": "013248b11cd9306ee4a64e05bfbfc4f790f6b9412aac81588aed561ffeb904c5",
+      "research/datasets/D011-beginner-peers/reference-scores.json": "ab6829ff9c481327840a722cab339ee0dc5510aa04b8dc2ba90c8d47477d1d6d",
+      "research/datasets/D011-beginner-peers/test-scores.json": "3bc7f8eb6d275e3e3cf8ebddf4628a7f281089ba207e3d9195e379e37c37bf06",
+      "research/experiments/E290-beginner-peers/panel.mjs": "410c03a1f5e7dca109e77ed0d168e9c298616e59f06019c93962009f241b4409",
+      "research/datasets/D009-beginner-validation/scores.json": "84e8201045cf54867b2bd386384a5823bdbe43b579b292e409577dda8db38d91",
+      "research/experiments/E289-beginner-validation/panel.mjs": "cd28450ef9e60775327eb1cc59dad510b32525de5ef15bcee5fb2b5b6180a3d9",
+      "research/experiments/E289-beginner-validation/extra.mjs": "69112baa567c57e83bdc4dc36d776f5bbe7237665b049c5dd4ccd533928c339a",
+      "research/datasets/D008-performance-tails/scores.json": "90447e4a1c37815dca0d9f3681eb952a5e368f15ea69dfbd57804c0a68314139",
+      "research/experiments/E288-performance-tails/panel.mjs": "3b7d2bc7c7fabc0bc28376e55c23132dd9a8a7deb197b453636b1d3d799cb7a6",
+      "research/datasets/D007-decision-evidence/scores.json": "10b2bb225a9b9f282d5be8e91c094d03633b898474419704daa5587af78e2a9f",
+      "research/experiments/E287-decision-evidence/panel.mjs": "6585761a87a41b1de168b4c4de7fe8f493cbf0ee69648f22ecc4de589c7270f7",
+      "research/experiments/E296-protect-strength/panel.mjs": "71ceb8a55978c4517677534dc42f42a3433e4b7c3a9189bf1240eee19fe665c4",
+      "research/experiments/E296-protect-strength/collect.mjs": "0461a997bbda16e5bd9ebe9f22ab6335a3e0538e34d2ce51483d4a0471abee15",
+      "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+      "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+      "research/experiments/E282-rating-models/runner.mjs": "6c576049ba3c87b4250b24b1eb7c769b614705ccdc76d44e2f3942298a14f0ec",
+      "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e",
+      "research/experiments/E283-performance-review/fresh.mjs": "50978b94ec17abad5fb4bfd6527c7d537fe5879efe910dcffeb9c89257e77295",
+      "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+      "research/experiments/E284-high-ratings/panel.mjs": "9e75c5dd80c49341f1acadb87227115bc05ade2d809718e3a60d8a43844eb764",
+      "research/experiments/E285-engine-performance/lines.mjs": "a58b689cbab9522c444360dcacfcc19806f4de51c3b7e3bf3c33fcbffc83d131",
+      "research/experiments/E285-engine-performance/cache.mjs": "60de917a561407c506c5da6febc4a490eb49a64fb62e3c568dd5894d5cf12779",
+      "research/experiments/E285-engine-performance/observations.json": "886252c6657c6c97222f6a223f9d5422df02caaf6aeab8d71687473aed113ad9",
+      "research/experiments/E008-human-quality-curves/code/queries.mjs": "d4859256401cdc1918f71cd5a1aa7d77d9ed0aa37782f010c5267730e7970758"
+    },
+    "protocols": {
+      "nodes19": {
+        "path": "engine/stockfish-19-lite-single.js",
+        "config": {
+          "version": "Stockfish 19 (identity verified at UCI startup)",
+          "majorVersion": 19,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-61e7af4bb97d.nnue",
+          "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+          "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+          "budget": {
+            "kind": "nodes",
+            "value": 20000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "fdb09212ed137b44394201739fadaf5a422827a98a182ed45820b89e959486c5"
+      },
+      "nodes18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "nodes",
+            "value": 20000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "4659128c7e837baa9fb1b5131db27cdcaa064bbf09378dab6c5c1817946ce6c3"
+      },
+      "depth18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "depth",
+            "value": 16
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 16,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "a0b30bac4d4c2130e457dc6b5cbdd9e86845540646c4ff135721ee874a4b1d9b"
+      }
+    },
+    "parents": [
+      "417f5ac84ae1f93375ed4922fcf3d84904db3fa137a3d930d8a2dd12f07b648f",
+      "445b4d29311882e7262649721670c3b5a06d74fa1b823bc095a0f105ebc0c09f",
+      "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+      "227692193122c0ee03470d0c7959b0a67dbed5641fade1a65e982822276dfca8",
+      "583cdc9078ac5722995e72a0ca6c8407c9e66a21818926f6f986ea02b52763db"
+    ],
+    "seed": 296,
+    "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+    "workers": 12,
+    "role": "blind raw collection"
+  },
+  "id": "0795bf3202cd36d94ab06a59d6c6d03acf21633b8c07a3e62dad9dfb8f1b9928",
+  "session": {
+    "revision": "b2786e6925e2a5d3d02290a135991f88ace6ad6e",
+    "command": "node research/experiments/E296-protect-strength/collect.mjs run",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "node": "v26.13.0",
+    "platform": "win32",
+    "started": 1798600452789
+  },
+  "files": {
+    "research/datasets/D016-protected-history/test-nodes19.json.gz": {
+      "bytes": 866595,
+      "sha256": "811853c2d43060a69b54b40a5ce7a3b2b5e131cd38f9bdf2917dc5322f27069c",
+      "uncompressedSha256": "f2f77351d4740c86eba2ea864dca8971410e4201ec8f7ccaf2ae5aa54197a717"
+    },
+    "research/datasets/D016-protected-history/test-nodes18.json.gz": {
+      "bytes": 879263,
+      "sha256": "314a46ce299015b3d8d42a4f4ec0dc6eedac8fb6d793c864e7b004fc7614b384",
+      "uncompressedSha256": "081759b31c8ab917ab4e1e87056b918e02a486ba2c22b075f27b80d762ff1562"
+    }
+  },
+  "stats": {
+    "nodes19": {
+      "done": 1140,
+      "compressed": 9570403,
+      "workerMs": 7670721,
+      "plies": 72119,
+      "calls": 106309,
+      "hits": 12515,
+      "totalPlies": 72119
+    },
+    "nodes18": {
+      "done": 1140,
+      "compressed": 9608219,
+      "workerMs": 6489305,
+      "plies": 72119,
+      "calls": 105907,
+      "hits": 12605,
+      "totalPlies": 72119
+    }
+  },
+  "pilot": {
+    "id": "0795bf3202cd36d94ab06a59d6c6d03acf21633b8c07a3e62dad9dfb8f1b9928",
+    "stats": {
+      "nodes19": {
+        "done": 12,
+        "compressed": 116360,
+        "workerMs": 80307,
+        "plies": 862,
+        "calls": 1305,
+        "hits": 118,
+        "totalPlies": 72119
+      },
+      "nodes18": {
+        "done": 12,
+        "compressed": 118931,
+        "workerMs": 77890,
+        "plies": 862,
+        "calls": 1302,
+        "hits": 123,
+        "totalPlies": 72119
+      }
+    },
+    "projection": {
+      "hours": 0.3063775415431383,
+      "bytes": 19685559,
+      "pass": true
+    }
+  },
+  "checks": "ac83628e76e7365c30f70c0d1265bb590285b5aa89965440f2c563071e48bf37",
+  "elapsedMs": 1596132
+}
