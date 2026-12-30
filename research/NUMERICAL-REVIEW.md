@@ -72,6 +72,9 @@ records how the average improved despite zero further opportunity.
 [E302](experiments/E302-zero-opportunity/RESULT.md) found the
 same mechanism in development games. [F046](findings/F046-zero-opportunity.md)
 records why the two methods need separate safeguards.
+[E303](experiments/E303-beginner-evidence/RESULT.md) independently
+confirmed the general SF19 effect. [F047](findings/F047-beginner-evidence.md)
+records inconclusive beginner counts and rejected rating ranges.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 

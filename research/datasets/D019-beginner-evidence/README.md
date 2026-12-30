@@ -39,3 +39,15 @@ membership use the [replay script](../../experiments/E303-beginner-evidence/repl
 with `-Task panel`. Keep D019 and D018 out of calibration. For
 interrupted searches follow the [study record](../../experiments/E303-beginner-evidence/RESULT.md).
 Do not overwrite existing inventories.
+
+## Observation reuse
+
+[Inventory](test-scores.json) at `f8b17713`. Full history, cold
+single-threaded Stockfish 19 and 18, 20,000 nodes, exact played
+restrictions, 12 workers. 230,125 plies per engine. 24 pilot
+reviews projected 51.64 minutes and 60,274,550 checkpoint bytes.
+Collection including admission and verification took 4,331
+seconds. 60,936,405 checkpoint bytes, 5,611,544 bytes in both
+archives. SF19 used 337,087 calls and 43,127 hits. SF18 used
+335,654 calls and 43,443 hits. Reuse matching observations only.
+Do not use these evaluation accounts to fit or calibrate.

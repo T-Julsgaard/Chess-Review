@@ -1,8 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
-[E303](experiments/E303-beginner-evidence/RESULT.md) is testing
-evidence limits and uncertainty on separate single-game players.
+[E303](experiments/E303-beginner-evidence/RESULT.md) reproduced the
+general effect. Of 564 players below 800 only 65 met all eligibility
+requirements. All single-game strength ranges failed.
 [E302](experiments/E302-zero-opportunity/RESULT.md) reproduced the
 averaging effect in real SF19 games. Moves only usually fell.
 [E301](experiments/E301-short-reviews/RESULT.md) reconstructed a
@@ -157,7 +158,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | F045 | [A rising average after a loss](findings/F045-short-reviews.md) | recorded | Synthetic diagnosis | Check real games before warning |
 | E302 | [Final decisions after a drop](experiments/E302-zero-opportunity/RESULT.md) | reproduced | 326 general cases with at least ten preceding decisions | Development games only |
 | F046 | [Zero-opportunity gains](findings/F046-zero-opportunity.md) | recorded | Context and Moves only often diverge | Validate disclosure on separate players |
-| E303 | [Dedicated beginner evidence](experiments/E303-beginner-evidence/RESULT.md) | registered | [Plan](experiments/E303-beginner-evidence/plan.md) | New single-game accounts, no production changes |
+| D019 | [Single-game test](datasets/D019-beginner-evidence/README.md) | independent test | 3,660 new games, 7,320 unique accounts | No calibration |
+| E303 | [Dedicated beginner evidence](experiments/E303-beginner-evidence/RESULT.md) | reproduced | General evidence confirmed, below 800 unresolved | Reject all one-game ranges |
+| F047 | [Strength and harm](findings/F047-beginner-evidence.md) | recorded | Lower average errors, further cuts to already-low estimates | Separate evidence from strength |
 
 ## Registers (continued)
 

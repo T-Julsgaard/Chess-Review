@@ -28,6 +28,10 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Independent single-game test](experiments/E303-beginner-evidence/RESULT.md)
+on 3,660 players. [F047](findings/F047-beginner-evidence.md)
+explains why lower average error cannot justify a replacement.
+
 [Real-game audit](experiments/E302-zero-opportunity/RESULT.md)
 found large SF19 contextual increases after a decisive drop.
 Moves only often moved down on those same games.
