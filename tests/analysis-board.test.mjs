@@ -229,27 +229,90 @@ test('stale image reads are discarded and the detected placement stays editable'
   assert.ok(worker.stopped);
 });
 
+function boardPointer({w,get}) {
+  const view = w.doc.defaultView;
+  const cell = (x,y)=>get('.learn-board').children[Math.floor(y/10)*8+Math.floor(x/10)];
+  w.doc.elementFromPoint = cell;
+  return (type,x,y,buttons=1,pointerId=1)=>{
+    get('.learn-board').getBoundingClientRect = ()=>({width:80,height:80,left:0,top:0});
+    const event = new view.PointerEvent(type,{bubbles:true,clientX:x,clientY:y,button:buttons===2?2:0,
+      buttons:type==='pointerup'?0:buttons,pointerId,isPrimary:true});
+    (type==='pointerdown'?cell(x,y):view).dispatchEvent(event);
+  };
+}
+
 test('holding the eraser clears every square the pointer crosses',async t=>{
   const {w,get,click} = await setup(t);
-  const view = w.doc.defaultView, board = get('.learn-board');
-  const cell = (x,y)=>get('[data-square='+'abcdefgh'[Math.floor(x/10)]+(8-Math.floor(y/10))+']');
-  w.doc.elementFromPoint = cell;
-  board.getBoundingClientRect = ()=>({width:80,height:80,left:0,top:0});
-  const fire = (target,type,x,y,o={})=>{
-    const event = new view.MouseEvent(type,{bubbles:true,clientX:x,clientY:y,button:0,...o});
-    Object.defineProperties(event,{pointerId:{value:1},isPrimary:{value:true}});
-    target.dispatchEvent(event);
-  };
+  const fire = boardPointer({w,get});
   click('Eraser');
   assert.ok(get('.setup-erase'));
-  fire(cell(5,65),'pointerdown',5,65);
+  fire('pointerdown',5,65);
   assert.equal(get('[data-square=a2] img'),null,'the first square clears on press');
-  fire(view,'pointermove',75,65); // One event across the whole rank.
-  fire(view,'pointerup',75,65);
+  fire('pointermove',75,65); // One event across the whole rank.
+  fire('pointerup',75,65);
   assert.equal(w.currentFen().split(' ')[0],'rnbqkbnr/pppppppp/8/8/8/8/8/RNBQKBNR');
   assert.ok(get('.setup-erase'),'the eraser stays selected');
-  fire(view,'pointermove',75,75);
+  fire('pointermove',75,75);
   assert.ok(get('[data-square=h1] img'),'moving without the button held erases nothing');
+});
+
+test('a selected piece paints over occupied squares and right-drag temporarily erases',async t=>{
+  const {w,get,click} = await setup(t);
+  const fire = boardPointer({w,get});
+  assert.equal(get('.study-palette [title]'),null);
+  assert.equal(get('[data-focus=piece-b]').getAttribute('aria-label'),'Black bishop');
+  click('Flip board');
+  get('[data-focus=piece-b]').click();
+  fire('pointerdown',5,15);
+  assert.equal(w.study.draft.pieces.get('h2'),'b');
+  fire('pointermove',55,15);
+  fire('pointerup',75,15);
+  assert.equal(get('.study-input input').value.split('/')[6],'bbbbbbbb');
+  fire('pointerdown',5,25,2); // Start on empty h3.
+  fire('pointermove',5,15,2);
+  fire('pointermove',75,15,2);
+  assert.equal(get('[data-square=a2] img'),null);
+  fire('pointerup',75,15,2);
+  assert.equal(get('[data-focus=piece-b]').getAttribute('aria-pressed'),'true');
+  fire('pointerdown',5,25);
+  assert.ok(get('[data-square=h3] img'));
+  fire('pointermove',75,25,1,2);
+  fire('pointercancel',75,25);
+  fire('pointermove',75,25);
+  assert.equal(w.currentFen().split('/').slice(5,7).join('/'),'7b/8');
+});
+
+test('painting a king keeps a single live image and removes its castling rights',async t=>{
+  const {w,get} = await setup(t);
+  const fire = boardPointer({w,get});
+  get('[data-focus=piece-K]').click();
+  fire('pointerdown',45,45);
+  assert.equal(get('[data-square=e1] img'),null);
+  fire('pointermove',75,45);
+  assert.equal(get('[data-square=e4] img'),null);
+  assert.ok(get('[data-square=h4] img'));
+  fire('pointermove',75,35,0);
+  assert.equal(w.cancelBoardInput,null);
+  assert.equal(w.currentFen().split(' ')[2],'kq');
+  assert.ok(get('[data-focus=castle-K]').disabled && get('[data-focus=castle-Q]').disabled);
+});
+
+test('castling checkboxes map each color and side to an independent FEN right',async t=>{
+  const {w,get} = await setup(t);
+  const fire = boardPointer({w,get});
+  const box = r=>get('[data-focus=castle-'+r+']');
+  for (const [r,name] of [['K','White Kingside'],['Q','White Queenside'],['k','Black Kingside'],['q','Black Queenside']]) {
+    assert.equal(box(r).getAttribute('aria-labelledby').split(' ').map(id=>get('#'+id).textContent).join(' '),name);
+    assert.ok(box(r).checked);
+    box(r).click();
+    assert.equal(w.currentFen().split(' ')[2],'KQkq'.replace(r,''));
+    box(r).click();
+    assert.equal(w.currentFen(),DEFAULT_POSITION);
+  }
+  fire('pointerdown',5,5,2);
+  fire('pointerup',5,5,2);
+  assert.ok(box('q').disabled && !box('q').checked);
+  assert.equal(w.currentFen().split(' ')[2],'KQk');
 });
 
 // A coach that answers from a list of replies and records how it was asked.
@@ -466,7 +529,8 @@ test('every coach has a rig, a portrait and translated copy',()=>{
   for (const coach of COACHES) assert.match(readFileSync(new URL('../data/coaches-anim/thumbnails/'+coach.id+'.svg',import.meta.url),'utf8'),/<svg/);
   for (const language of WORKSPACE_LANGUAGES) {
     const messages = workspaceMessages(language);
-    for (const text of [...COACHES.flatMap(c=>[c.about,'Coach: '+c.name]),'Learn: Play','You play as','Back to analysis','Back to game','Analyse new position','Arrange the pieces or start analysis to play legal moves.','Start game','New game','Analyse game','Take back',
+    for (const text of [...COACHES.flatMap(c=>[c.about,'Coach: '+c.name]),'Learn: Play','You play as','Back to analysis','Back to game','Analyse new position','Start game','New game','Analyse game','Take back',
+      'Select a piece, then drag to fill squares. Right-drag to erase.','Castling rights','Kingside','Queenside','Check each side where the king and rook have never moved.',
       'Your move','Thinking…','Looking back','The coach could not move.','Checkmate. You won!','Checkmate. You lost.','Stalemate','Draw']) {
       assert.ok(messages[text],language+': '+text);
     }

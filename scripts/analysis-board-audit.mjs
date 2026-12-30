@@ -19,12 +19,12 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
     const node=document.querySelector('${selector}'), box=node?.getBoundingClientRect();
     return box?.width>0 && node.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
   })()`,'Pointer access to '+selector);
-  const drag = async (source,destination)=>{
+  const drag = async (source,destination,button='left')=>{
     await ready(source);
     await ready(destination);
     const from = await rect(source), to = await rect(destination);
     for(const [type,r] of [['mousePressed',from],['mouseMoved',to],['mouseReleased',to]]) {
-      await cdp('Input.dispatchMouseEvent',{type,button:'left',buttons:type==='mouseReleased'?0:1,x:r.x+r.width/2,y:r.y+r.height/2});
+      await cdp('Input.dispatchMouseEvent',{type,button,buttons:type==='mouseReleased'?0:button==='right'?2:1,x:r.x+r.width/2,y:r.y+r.height/2});
     }
   };
   console.log(out);
@@ -75,6 +75,14 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await click('[data-focus=study-Eraser]');
   await drag('[data-square=a2]','[data-square=h2]');
   assert.equal(await run("document.querySelectorAll('.learn-square .piece-img').length"),24);
+  await click('[data-focus=piece-B]');
+  await drag('[data-square=h2]','[data-square=a2]');
+  assert.equal(await run("document.querySelectorAll('.learn-square [data-piece=wB]').length"),10);
+  await drag('[data-square=a2]','[data-square=h2]','right');
+  assert.equal(await run("document.querySelectorAll('.learn-square .piece-img').length"),24);
+  assert.equal(await run("document.querySelector('[data-focus=piece-B]').getAttribute('aria-pressed')"),'true');
+  await click('[data-focus=castle-K]');
+  assert.equal(await run("document.querySelector('.study-input input').value.split(' ')[2]"),'Qkq');
   await click('[data-focus="study-Start position"]');
   await click('.study-primary');
   await waitFor(review,"document.querySelector('.study-best')?.disabled===false",'Stockfish');
