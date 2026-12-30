@@ -4,6 +4,18 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Fourth round · 2026-12-31
+
+* [Narrow weighting](../../../research/experiments/E313-narrow-peers/RESULT.md) and [interactive comparison](../../../research/experiments/E313-narrow-peers/report.html). The universal .05 taper with smaller swings reduced 852 further drops to 383 with zero best-move penalties. It scored 64.97%, below the 66.24% target. Every candidate missed the 800–999 safeguard. Hold for fresh comparisons.
+* [Neutral feedback](LOST-FEEDBACK.md). The cautious wording check suggested a change for five of 32 constructed 19 Lite cases. A mating resource exposed a hole in the earlier rule. The added safeguard still needs independent validation. Among 62,530 nonforced validation decisions, seven met the preliminary score and exposed-piece screen before contextual labels and rescue checks. This cannot establish the true number of incorrect labels.
+* [Preserving saved reviews](PRESERVATION.md). In isolated Chrome and Firefox tests the candidate recovered trustworthy scoring evidence despite a wrong engine header, without starting an engine on open. It protected damaged records through temporary reanalysis. Edge remains unverified. Keep the candidate outside the extension.
+
+After applying both earlier proposals and the preservation proposal to an isolated export of `05b9e701`, 77 tests passed in the following suites with their existing fixtures. Counts can overlap other runs. These are development checks.
+
+```powershell
+node --test --test-concurrency=1 --test-timeout=30000 tests/cache-coordination.test.mjs tests/settings-calibration.test.mjs tests/settings-coordination.test.mjs tests/settings-preview.test.mjs tests/annotation-evidence.test.mjs tests/panel-cache.test.mjs tests/pending-navigation.test.mjs tests/best-walk-reuse.test.mjs tests/rating-comparison.test.mjs tests/rating-fallback.test.mjs
+```
+
 ## Third round · 2026-12-31
 
 * [Gradual rating comparison](../../../research/experiments/E312-gradual-peers/report.html) · [Study and real-game disagreements](../../../research/experiments/E312-gradual-peers/RESULT.md). The 75% adjustment reduced 852 further cuts to 525 and removed 164 best-move penalties, but failed subgroup and responsiveness checks. At review budgets 844 of 22,144 real decisions crossed a .25 loss threshold. No new model qualified.

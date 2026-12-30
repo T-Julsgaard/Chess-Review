@@ -1,0 +1,25 @@
+diff --git a/tests/library-import.test.mjs b/tests/library-import.test.mjs
+index 5569242b..bcb08acf 100644
+--- a/tests/library-import.test.mjs
++++ b/tests/library-import.test.mjs
+@@ -1,4 +1,5 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
++import {Chess} from '../lib/chess.js';
+ import {app, loadGame, fakeEngine, deferred} from './helpers/app.mjs';
+ import {formatDuration, approx, estimateMs, recordSpeed, workerMs, workerSpeed, guessWorkerMs, speedKey, createRate, recentGames,
+@@ -209,7 +210,12 @@ test('picking another depth for an import does not ask about calibration', async
+ test('an imported review reopens at its own depth without analyzing again', async t => {
+   let searches = 0;
+-  const {a, S, select, open, choose} = review(t, {search: async () => { searches++; return {score: {cp: 0}, lines: [], bestmove: 'a1a1'}; }});
++  const {a, S, select, open, choose} = review(t, {search: async (_engine, {fen, played, calibration}) => {
++    searches++;
++    if (!played) return {score: {cp: 0}, lines: [], bestmove: new Chess(fen).moves({verbose: true})[0].lan};
++    // A six-ply depth-12 SF18 import needs legal top moves and the current search protocol.
++    return {score: {cp: 0}, playedScore: {cp: 0}, lines: [], bestmove: played,
++      calibration: {version: calibration.version, build: 'nnue', nodes: null, qualityVersion: null, contextVersion: null}};
++  }});
+   Object.assign(a.state.settings, {enginePath: 'nnue', engineDepth: 16});
+-  a.replace('scoringEvidenceComplete', () => true);   // the stub search records no rating evidence
+   await open('River', [row(61, 2000), row(62, 1000)]);
+   choose('Depth', '12 Fast');

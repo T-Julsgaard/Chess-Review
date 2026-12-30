@@ -1,0 +1,132 @@
+diff --git a/analysis.js b/analysis.js
+index 70a72e25..a6e9b93e 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -8842,4 +8842,58 @@ function canRestoreAnalysis(saved) {
+ }
+
++// A known conflicting build label can come from an auxiliary worker. Consult
++// the scoring roots only after validating their evidence and the saved context.
++function canMountSavedReview(saved) {
++  try {
++    if (!saved || !S.total || (saved.engineBuild != null &&
++      (typeof saved.engineBuild !== "string" || !Object.hasOwn(ENGINE_BUILDS, saved.engineBuild)))) return false;
++    const build = saved.bests?.[0]?.calibration?.build;
++    if (!Object.hasOwn(ENGINE_BUILDS, build) || !canRestoreAnalysis({...saved, engineBuild:build})) return false;
++    const key = JSON.parse(saved.settingsKey);
++    if (!Array.isArray(key) || key.length !== 9 || !["context","moves"].includes(key[3]) ||
++      !Object.hasOwn(ENGINE_BUILDS, key[4]) || !validReviewDepth(key[5]) || key[6] !== 1 ||
++      !Number.isSafeInteger(key[7]) || key[7] <= 0 || !Number.isInteger(key[8]) || key[8] < 0 || key[8] > 20 ||
++      (saved.depth != null && saved.depth !== key[5])) return false;
++    const standard = S.positions[0].fen === new Chess().fen();
++    const lite = build === "sf19lite";
++    const quality = !lite && standard && key[5] === 16 && key[7] === 16 && key[8] === 20
++      ? CALIB.quality.candidateVersion : null;
++    const context = lite && standard ? CALIB.context.sf19.candidateVersion : null;
++    const fixed = CALIB.movesOnly[lite ? "sf19" : "sf18"].candidateVersion;
++    const same = (a,b) => a && b && a.cp === b.cp && a.mate === b.mate &&
++      JSON.stringify(a.wdl) === JSON.stringify(b.wdl);
++    const validScore = score => score && (score.mate != null
++      ? Number.isSafeInteger(score.mate) && score.mate !== 0 && score.cp == null
++      : Number.isSafeInteger(score.cp));
++    const validFixed = score => score && (score.mate != null
++      ? Number.isSafeInteger(score.mate) && score.mate !== 0 && score.cp == null
++      : Number.isSafeInteger(score.cp) && Array.isArray(score.wdl) && score.wdl.length === 3 &&
++        score.wdl.every(n => Number.isInteger(n) && n >= 0) && score.wdl.reduce((s,n)=>s+n,0) === 1000);
++    for (let i=0; i<S.total; i++) {
++      const root = saved.bests[i], tag = root.calibration, rating = root.ratingEvidence;
++      if (tag.qualityVersion !== quality || tag.contextVersion !== context ||
++        tag.nodes !== (lite ? 20000 : null) || (lite && !rating)) return false;
++      const fen = S.positions[i].fen;
++      const legal = new Chess(fen).moves({verbose:true}).map(move => move.lan);
++      const p = S.positions[i+1], played = p.from + p.to + (p.promotion || "");
++      if (!validScore(root.score) || !validScore(root.playedScore) ||
++        !legal.includes(root.bestmove) || !legal.includes(played) ||
++        !same(whiteRel(root.score,fen),saved.evals[i]) ||
++        (root.bestmove === played && !same(root.score,root.playedScore))) return false;
++      if (rating && (rating.candidateVersion !== fixed || !legal.includes(rating.bestmove) ||
++        !validFixed(rating.best) || !validFixed(rating.played) ||
++        (rating.bestmove === played && !same(rating.best,rating.played)) ||
++        (lite && (!same(root.score,rating.best) || !same(root.playedScore,rating.played))))) return false;
++    }
++    // The final board has no played move and is not a calibrated scoring root.
++    const last = saved.bests[S.total], fen = S.positions[S.total].fen;
++    const terminal = terminalScore(fen, S.total);
++    if (!validScore(last.score) || last.calibration || last.ratingEvidence) return false;
++    if (terminal) return !last.bestmove && same(last.score, terminal) && same(terminal, saved.evals[S.total]);
++    return new Chess(fen).moves({verbose:true}).some(m => m.lan === last.bestmove)
++      && same(whiteRel(last.score, fen), saved.evals[S.total]);
++  } catch { return false; }
++}
++
+ let _libraryWriteQueue = Promise.resolve();
+ const _libraryCleanup = new Set();
+@@ -8855,12 +8909,13 @@ function renderReviewSaveStatus() {
+   const failures = [..._pendingReviewSaves.values()].filter(snapshot => snapshot.failed);
+   const hadFocus = UI.saveStatus.contains(document.activeElement);
+-  UI.saveStatus.hidden = failures.length === 0;
++  UI.saveStatus.hidden = failures.length === 0 && !S.protectSavedReview;
+   if (!failures.length) {
+     UI.saveStatus.replaceChildren();
++    if (S.protectSavedReview) UI.saveStatus.textContent = "Saved review protected. New analysis stays in this tab.";
+     if (hadFocus) UI.controls?.querySelector("button")?.focus({preventScroll:true});
+     return;
+   }
+   const busy = !!_reviewSaveRetry || failures.some(snapshot => _savingReviewSnapshots.has(snapshot));
+-  if (!UI.saveStatus.firstChild) UI.saveStatus.append(el("span"), el("button", {type:"button", onclick:retryReviewSaves}));
++  if (!UI.saveStatus.querySelector("button")) UI.saveStatus.replaceChildren(el("span"), el("button", {type:"button", onclick:retryReviewSaves}));
+   UI.saveStatus.firstChild.textContent = failures.length === 1 ? "1 review has not been saved." : failures.length + " reviews have not been saved.";
+   const retry = UI.saveStatus.querySelector("button");
+@@ -8951,4 +9006,6 @@ function openScreenSizePreview() {
+ }
+ function saveToLibrary() {
++  // Includes background annotation saves and retries of a temporary reanalysis.
++  if (S.protectSavedReview) return false;
+   try {
+     if (!S.pgn || S.total === 0 || S.analyzing || S.analysisError
+@@ -9017,5 +9074,6 @@ async function openLibraryGame(rec, brilliantMove = null) {
+   // Pull the stored analysis so the re-opened game shows up already analyzed (no re-run).
+   let analysis = null;
+-  try { const s = await browserAPI.storage.local.get("analysis:" + rec.id); analysis = s["analysis:" + rec.id] || null; } catch {}
++  try { const s = await browserAPI.storage.local.get("analysis:" + rec.id); analysis = s["analysis:" + rec.id] ?? null; }
++  catch { analysis = {unreadable:true}; }
+   if (selection !== _librarySelection) return;
+   // Switch in place — no page reload, no black flash. The sidebar stays open (it only closes when
+@@ -9839,5 +9897,6 @@ async function applyGame(payload) {
+   if (!("analysis" in payload)) {
+     const key = "analysis:" + currentGameId(payload);
+-    try { saved = (await browserAPI.storage.local.get(key))[key]; } catch {}
++    try { saved = (await browserAPI.storage.local.get(key))[key]; }
++    catch { saved = {unreadable:true}; }
+     if (selection !== _librarySelection) return;
+   }
+@@ -9879,5 +9938,14 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
+   // An imported review brings its depth; a saved one reopens at the depth it was analyzed at.
+   S.reviewDepth = validReviewDepth(payload.depth) ?? (saved?.pgn === payload.pgn ? validReviewDepth(saved.depth) : null);
+-  const restored = canRestoreAnalysis(saved);
++  const restored = canMountSavedReview(saved);
++  // A hash collision on a plain pasted PGN resolves to a new suffix on save.
++  const collision = !S.meta.gameId && !S.meta.libraryId && typeof saved?.pgn === "string" && saved.pgn !== S.pgn
++    && S.library?.some(rec => rec.id === currentGameId() && rec.pgn === saved.pgn);
++  S.protectSavedReview = saved != null && !restored && !collision;
++  if (S.protectSavedReview) {
++    S.analyzing = false;
++    S.analysisError = "the saved scores could not be verified. Retry to analyze only in this tab.";
++  }
++  renderReviewSaveStatus();
+   S.restoredAnalysis = restored;
+   S.progressiveAccuracy = false;
+@@ -9904,9 +9972,12 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
+   requestAnimationFrame(alignPlayers);
+   rememberReviewJob();
+-  if (!restored) startAnalysis();
++  if (S.protectSavedReview) libraryImport?.analysisFailed({pgn:S.pgn, message:S.analysisError});
++  else if (!restored) startAnalysis();
+   if(wasBlank)initTabZoom();
+ }
+
+ function resetReviewGame() {
++  S.protectSavedReview = false;
++  renderReviewSaveStatus();
+   _pendingBrilliantPly = null;
+   libraryImport?.gameReset();
