@@ -1,0 +1,49 @@
+{
+  "id": "D017",
+  "revision": "684915b79dfb878a53ee56d10571c137af2aa1fc",
+  "code": {
+    "research/datasets/D017-longer-history/prior.json": "bb76b22b98ab247ba922ebe334c9d2cfe974b2ad453be2ada3bf2f91b32f16d3",
+    "research/datasets/D017-longer-history/acquisition.json": "70524233b30a8aaa39e88577363d1bb547cc3120e18f097064df33ce43fd487a",
+    "research/experiments/E297-longer-history/panel.mjs": "653587b547128eaac54352bb291c96f8b222ec1cbd96181fdb62f5789a95d145",
+    "research/experiments/E297-longer-history/plan.md": "a3aa563edacf9c74480a3b674aa4c1aa2acf0ef5ac34af88bede88c71e80a007",
+    "research/experiments/E297-longer-history/source.mjs": "6806feb4f87c57147193ed3a21b34e328d96bccf189de02e194de356d592f72e",
+    "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8"
+  },
+  "seed": 297,
+  "command": "node research/experiments/E297-longer-history/panel.mjs register",
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "counts": {
+    "frames": 143,
+    "complete": 2060307,
+    "metadata": 1193138,
+    "ineligible": 213725,
+    "prior": 253225,
+    "duplicate": 0,
+    "retained": 400219,
+    "invalid": 1035,
+    "overlapSkips": 8471
+  },
+  "quotas": {
+    "general": 1500,
+    "below": 55,
+    "lower": 240,
+    "midLow": 240,
+    "midHigh": 180,
+    "upper": 0
+  },
+  "accounts": 15505,
+  "games": 13290,
+  "role": "development",
+  "file": {
+    "bytes": 4538891,
+    "sha256": "60e596dc5a70c001c685841ad91d2a92fedaa4386bc52a5d28034dda723431c0",
+    "uncompressedSha256": "1a1bb25f7f74abf949a1fc0d4ed3faa88c6b04bdd9d13c2417c6a86572ee8efd"
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 310128,
+  "peakKiB": 2145252
+}
