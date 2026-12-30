@@ -122,79 +122,21 @@ button.chess-analyzer-review .chess-review-button-summary {
   overflow-wrap: anywhere !important;
   text-transform: none !important;
 }
-/* Keep the logo beside the action and give the numbers the full second row.
-   The available width depends on the site's panel, not the viewport. */
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-highlights] {
-  flex-wrap: wrap !important;
-  gap: 9px 7px !important;
-  padding: 10px 6px !important;
+/* Leave room for a short observation and an optional follow-up question. */
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-insight] {
   font-size: 14px !important;
+  padding: 11px 12px !important;
 }
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-highlights] .chess-review-button-copy {
-  display: contents !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-highlights] :is(.chess-analyzer-free-review-label,.chess-analyzer-review-label) {
-  max-width: calc(100% - 32px) !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-highlights] .chess-review-button-summary {
-  flex: 0 0 100% !important;
-  min-width: 0 !important;
-  container-type: inline-size !important;
-  text-align: center !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-player {
-  display: block !important;
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-insight] .chess-review-button-summary {
+  color: #d3d1cd !important;
   font-size: 13px !important;
-  margin-bottom: 5px !important;
+  line-height: 1.4 !important;
+  text-wrap: pretty !important;
 }
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlights {
-  display: flex !important;
-  justify-content: center !important;
-  direction: ltr !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight {
-  display: flex !important;
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-  max-width: 96px !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 4px 3px !important;
-  font: 600 13px/1.2 var(--chess-review-font) !important;
-  color: #e3e1dc !important;
-  text-align: center !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-grade {
-  display: grid !important;
-  place-items: center !important;
-  background: var(--grade-color,#696763) !important;
-  color: #181715 !important;
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 50% !important;
-  font: 800 14px/1 var(--chess-review-font) !important;
-  font-variant-numeric: tabular-nums !important;
-  letter-spacing: -.5px !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight strong {
-  color: #fff !important;
-  font: 700 16px/1 var(--chess-review-font) !important;
-  white-space: nowrap !important;
-}
-:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-category {
-  flex-basis: 100% !important;
-  letter-spacing: -.25px !important;
-}
-@container (width < 346px) {
-  :is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight[data-rank="5"] { display: none !important; }
-}
-@container (width < 272px) {
-  :is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight[data-rank="4"] { display: none !important; }
-}
-@container (width < 215px) {
-  :is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-category { font-size: 12px !important; }
-  :is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight strong { font-size: 14px !important; }
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-insight] .chess-review-button-summary strong {
+  color: #b6df8a !important;
+  font: inherit !important;
+  font-weight: 700 !important;
 }
 button.chess-analyzer-free-review .chess-review-button-accuracy,
 button.chess-analyzer-review .chess-review-button-accuracy {

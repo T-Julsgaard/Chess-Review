@@ -81,8 +81,8 @@ test('saving a reviewed game records its brilliant moves', async t => {
   a.state.classif[6] = 'brilliant';
   await a.call('saveToLibrary');
   const [saved] = a.store.library;
-  assert.equal(saved.buttonSummary.counts.b.brilliant, 1);
-  assert.equal(saved.buttonSummary.counts.w.brilliant, undefined);
+  assert.equal(saved.buttonSummary.insights.b.kind, 'brilliant');
+  assert.notEqual(saved.buttonSummary.insights.w.kind, 'brilliant');
   assert.deepEqual(saved.brilliants.map(move => [move.ply, move.san, move.side]), [[6, 'Nd4', 'b']]);
 });
 

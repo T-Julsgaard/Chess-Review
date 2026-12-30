@@ -56,9 +56,9 @@
   }
   function number(value) {return Number.isFinite(value) && value >= 0 && value <= 100 ? value.toFixed(1) + '%' : null;}
   function setSummary(entry, text, score = '', tail = '') {
-    if (entry.highlights) {
-      entry.highlights = null;
-      delete entry.button.dataset.highlights;
+    if (entry.insight) {
+      entry.insight = null;
+      delete entry.button.dataset.insight;
     }
     const value = text + score + tail;
     if (entry.summary.textContent === value) return;
@@ -66,39 +66,24 @@
     const highlight = document.createElement('strong'); highlight.className = 'chess-review-button-accuracy'; highlight.textContent = score;
     entry.summary.replaceChildren(document.createTextNode(text),highlight,document.createTextNode(tail));
   }
-  function showHighlights(entry, items, player) {
-    if (entry.highlights === items && entry.language === labels) return;
-    entry.highlights = items;
+  function showInsight(entry, insight) {
+    if (entry.insight === insight && entry.language === labels) return;
+    entry.insight = insight;
     entry.language = labels;
-    entry.button.dataset.highlights = 'on';
-    const row = document.createElement('span');
-    row.className = 'chess-review-highlights';
+    entry.button.dataset.insight = 'on';
     const nodes = [];
-    if (player) {
-      const name = document.createElement('bdi');
-      name.className = 'chess-review-player';
-      name.textContent = player;
-      nodes.push(name);
+    for (const source of insight.lines) {
+      if (nodes.length) nodes.push(document.createElement('br'));
+      const sentence = text(source).replaceAll('{0}',insight.move).replaceAll('{1}',insight.n);
+      // Emphasize the clue, without embedding HTML from the game or translation.
+      const match = sentence.match(/\b(?:mate in \d+|move \d+|queen sacrifice|brilliant|knight fork|time pressure|winning position|\d+ top moves)\b/i) || sentence.match(/\d+/);
+      if (!match) {nodes.push(document.createTextNode(sentence)); continue;}
+      const strong = document.createElement('strong');
+      strong.textContent = match[0];
+      nodes.push(document.createTextNode(sentence.slice(0,match.index)),strong,
+        document.createTextNode(sentence.slice(match.index+match[0].length)));
     }
-    for (const {name,count,grade,color,rank} of items) {
-      const item = document.createElement('span');
-      item.className = 'chess-review-highlight';
-      item.dataset.rank = rank;
-      item.setAttribute('role','img');
-      item.setAttribute('aria-label',name + ' · ' + count + ' ' + text('Moves') + (grade ? ' · ' + text('Average score') + ' ' + grade : ''));
-      const badge = document.createElement('span');
-      badge.className = 'chess-review-grade';
-      badge.textContent = grade || '–';
-      if (grade) badge.style.setProperty('--grade-color',color);
-      const amount = document.createElement('strong');
-      amount.textContent = '×' + count;
-      const label = document.createElement('span');
-      label.className = 'chess-review-category';
-      label.textContent = name;
-      item.append(badge,amount,label);
-      row.append(item);
-    }
-    entry.summary.replaceChildren(...nodes,row);
+    entry.summary.replaceChildren(...nodes);
   }
   function setMotion(settings) {
     motion = settings?.uiAnim !== false;
@@ -146,17 +131,15 @@
     const source = text(result.estimated ? 'Estimated locally at depth 8. The full review may give a different score.' : 'From your saved full review.');
     const player = !side ? text('White') + ' + ' + text('Black')
       : own ? text('You') : result.players?.[side] || text(side === 'w' ? 'White' : 'Black');
-    const items = result.highlights?.[side || 'both'];
     const score = number(result.accuracy?.[side]);
     const both = !side && ['w','b'].map(color => {
       const value = number(result.accuracy?.[color]);
       return text(color === 'w' ? 'White' : 'Black') + ' ' + (value ? prefix + value : '—');
     }).join(' · ');
-    if (items?.length) {
-      showHighlights(entry,items,own ? null : player);
+    if (result.insight?.lines?.length) {
+      showInsight(entry,result.insight);
       const accuracy = both || (score && text('{0} played with {1} accuracy').replace('{1}',score).replace('{0}', () => player));
-      const key = text('Average score') + ' × ' + text('Moves');
-      summary.title = [key,accuracy,source].filter(Boolean).join('\n');
+      summary.title = [accuracy,source].filter(Boolean).join('\n');
       return;
     }
     if (both) setSummary(entry,both);

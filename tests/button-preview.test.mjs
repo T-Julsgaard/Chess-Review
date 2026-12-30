@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {previewGameKey, savedButtonSummary, reviewButtonSummary, highlightCategories} from '../lib/button-preview.js';
+import {previewGameKey, savedButtonSummary} from '../lib/button-preview.js';
 import {finishedPreviewGame, PreviewPositions, analyseButtonPreview} from '../lib/preview-analysis.js';
 import {createButtonPreviewService, storedPreview, rememberedPreviews, BUTTON_PREVIEW_CACHE_KEY} from '../lib/button-preview-service.js';
 import {createPreviewRunner} from '../lib/preview-runner.js';
@@ -8,7 +8,8 @@ import {createPreviewRunner} from '../lib/preview-runner.js';
 const pgn = '[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 1-0';
 const key = 'chesscom:12345678', url = 'https://www.chess.com/game/live/12345678';
 const payload = {pgn,meta:{url}};
-const summary = {version:3,estimated:true,accuracy:{w:90,b:80},counts:{w:{best:1},b:{miss:1}},totals:{w:{best:90},b:{miss:14}}};
+const summary = {version:4,estimated:true,accuracy:{w:90,b:80},insights:{
+  w:{kind:'turn',move:2}, b:{kind:'turn',move:1}, both:{kind:'opening',move:1}}};
 const deferred = () => {let resolve; const promise = new Promise(r => {resolve = r;}); return {promise,resolve};};
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
@@ -58,7 +59,7 @@ const calibration = {quality:{outcome:{slopePerPawn:1},choice:{temperature:5}}};
 test('preview covers both sides at depth 8, scores played moves at the same root and returns no full-review evidence', async () => {
   const engine=fakeEngine();
   const result=await analyseButtonPreview(pgn,{createEngine:()=>engine,loadCalibration:async()=>calibration});
-  assert.equal(result.estimated,true); assert.equal(result.version,3);
+  assert.equal(result.estimated,true); assert.equal(result.version,4);
   assert.deepEqual(result.players,{w:'Alice',b:'Bob'});
   assert.ok(result.accuracy.w>0 && result.accuracy.w<100);
   assert.equal(result.accuracy.w,result.accuracy.b);
@@ -70,48 +71,24 @@ test('preview covers both sides at depth 8, scores played moves at the same root
     assert.equal(best.depth,8); assert.equal(best.options.requireExact,true); assert.equal(best.options.cold,false);
     assert.equal(played.options.searchMove,finishedPreviewGame(pgn).moves[i/2]);
   }
-  assert.deepEqual(result.counts,{w:{blunder:2},b:{miss:2}});
-  assert.deepEqual(Object.keys(result).sort(),['accuracy','counts','estimated','players','totals','version']);
+  assert.deepEqual(Object.keys(result.insights),['w','b','both']);
+  assert.deepEqual(Object.keys(result).sort(),['accuracy','estimated','insights','players','version']);
 });
 
-test('one-line highlights skip book moves, count missed mate and never award special grades',async()=>{
-  const {moves}=finishedPreviewGame(pgn), {roots}=new PreviewPositions(moves);
-  const book={[roots[0].after.split(' ',4).join(' ')]:0};
+test('the preview finds a missed mate using the same paired searches',async()=>{
+  const {moves}=finishedPreviewGame(pgn);
   const engine=fakeEngine();
+  let calls=0;
   engine.analyse=async (fen,depth,lines,history,progress,options)=>{
+    calls++;
     const i=history.moves.length;
     if(i===1 && !options.searchMove)return {bestmove:'a7a5',score:{mate:3}};
     return {bestmove:moves[i],score:{cp:0}};
   };
-  const result=await analyseButtonPreview(pgn,{createEngine:()=>engine,loadCalibration:async()=>calibration,loadBook:async()=>book});
-  assert.deepEqual(result.counts,{w:{best:1},b:{miss:1,best:1}});
-});
-
-test('saved counts and grade totals follow the actual mover and exclude opening theory',()=>{
-  const positions=[{},...['b','w','b','w','b','b','b','b'].map(color=>({color}))];
-  const saved=reviewButtonSummary(summary.accuracy,positions,[null,'brilliant','book','great','best','best','miss','blunder','best'],
-    [null,10,null,9.7,9,9,3.8,1.3,9]);
-  assert.deepEqual(saved.counts,{w:{best:1},b:{brilliant:1,great:1,best:2,miss:1,blunder:1}});
-  assert.deepEqual(saved.totals,{w:{best:90},b:{brilliant:100,great:97,best:180,miss:38,blunder:13}});
-});
-test('highlights keep severe moves, reward frequent categories, and always fill three slots',()=>{
-  const picks=(counts,limit=5,estimated=false)=>highlightCategories(counts,estimated).filter(item=>item.rank<=limit).map(item=>item.key);
-  const busy={brilliant:1,great:1,best:15,excellent:14,good:16,inacc:4,mistake:2,miss:1,blunder:1};
-  assert.deepEqual(picks(busy,3),['brilliant','best','blunder']);
-  assert.deepEqual(picks(busy),['brilliant','great','best','excellent','blunder']);
-  assert.deepEqual(picks({...busy,mistake:10},3,true),['best','mistake','blunder']);
-  assert.deepEqual(picks({excellent:2,good:1}),['best','excellent','good']);
-  assert.deepEqual(picks({best:0,great:2.5,blunder:-1,miss:Infinity,brilliant:'1'}),['best','mistake','blunder']);
-});
-test('ordinary categories and numerical grades use the same paired preview searches',async()=>{
-  const engine=fakeEngine();
-  engine.analyse=async (fen,depth,lines,history,progress,options)=>{
-    const cp=options.searchMove ? -[4,14,30,50][history.moves.length] : 0;
-    return {bestmove:options.searchMove || 'a2a3',score:{cp}};
-  };
   const result=await analyseButtonPreview(pgn,{createEngine:()=>engine,loadCalibration:async()=>calibration,loadBook:async()=>({})});
-  assert.deepEqual(result.counts,{w:{excellent:1,inacc:1},b:{good:1,mistake:1}});
-  assert.deepEqual(result.totals,{w:{excellent:80,inacc:40},b:{good:60,mistake:27}});
+  assert.deepEqual(result.insights.b,{kind:'mate',move:1,n:3});
+  assert.equal(result.insights.w.kind,'escapeMate');
+  assert.equal(calls,5);
 });
 
 for (const stage of ['calibration','options','analysis']) test(`preview cancels a stalled ${stage} and terminates its worker`,async t => {
@@ -140,7 +117,7 @@ test('preview rejects live games and already canceled requests before creating a
 
 test('saved summaries require the exact game, PGN and valid scores and omit all legacy move counts', () => {
   const record={url,pgn,meSide:'b',myAcc:80,opAcc:90};
-  assert.deepEqual(savedButtonSummary(record,payload,key),{version:3,key,estimated:false,accuracy:{b:80,w:90}});
+  assert.deepEqual(savedButtonSummary(record,payload,key),{version:4,key,estimated:false,accuracy:{b:80,w:90}});
   assert.equal(savedButtonSummary({...record,pgn:pgn+' '},payload,key),null);
   assert.equal(savedButtonSummary({...record,url:'https://lichess.org/12345678'},payload,key),null);
   assert.equal(savedButtonSummary({...record,myAcc:NaN},payload,key),null);
@@ -178,34 +155,26 @@ test('the page-reported signed-in account outranks history in the preview',async
   const s=service({loadGame:async()=>loaded,api:{storage:{local:{get:async()=>history}}}});
   const result=await s.get(1,key);assert.equal(result.me,'b');assert.equal(result.meSource,'account');
 });
-test('accuracy-only reviews use a cached preview for counts and preserve saved scores',async () => {
+test('accuracy-only reviews use a cached preview for prompts and preserve saved scores',async () => {
   const counts={w:{brilliant:1,great:2},b:{brilliant:0,great:0}};
   const api={storage:{local:{get:async()=>({library:[{url,pgn,buttonSummary:{version:1,accuracy:{w:98,b:75},counts}}]})}}};
   const s=service({api});
   const result=await s.get(1,key);
   assert.equal(result.estimated,true);assert.equal(result.accuracy.w,98);
-  assert.deepEqual(result.highlights.w.map(item=>item.name),['Best','Mistake','Blunder']);
+  assert.equal(result.insight.move,1);
   await s.get(2,key);assert.equal(s.runs.length,1);
   const fallback=await service({api,runPreview:async()=>{throw Error('timeout');}}).get(1,key);
   assert.equal(fallback.estimated,false);assert.equal(fallback.accuracy.w,98);
 });
-test('saved highlights supersede the estimate and send only selected counts and average grades',async()=>{
+test('a saved review supersedes the estimate and sends only the selected prompt',async()=>{
   const library=[];
   const s=service({api:{storage:{local:{get:async()=>({library})}}}});
-  assert.equal((await s.get(1,key)).highlights.w[0].name,'Best');
-  library.push({url,pgn,buttonSummary:{version:3,accuracy:summary.accuracy,counts:{w:{brilliant:2,great:1,best:3,miss:2},b:{}},totals:{w:{miss:43,great:98}}}});
+  assert.equal((await s.get(1,key)).insight.move,1);
+  library.push({url,pgn,buttonSummary:{version:4,accuracy:summary.accuracy,insights:{both:{kind:'brilliant',move:2}}}});
   const result=await s.get(1,key);
   assert.equal(result.estimated,false);assert.equal(s.runs.length,1);
-  assert.deepEqual(result.highlights.w.map(h=>[h.name,h.count,h.grade]),[['Brilliant',2,'10.0'],['Great',1,'9.8'],['Best',3,'9.0'],['Miss',2,'2.2']]);
-  assert.equal(result.highlights.b.length,3);assert.ok(result.highlights.b.every(h=>h.count===0 && h.grade===null));
-  assert.ok(!result.counts && !result.totals);
-});
-test('older count-only records keep verified grades and omit unavailable averages',async()=>{
-  const saved={version:2,accuracy:summary.accuracy,counts:{w:{best:4,blunder:2},b:{}}};
-  const s=service({api:{storage:{local:{get:async()=>({library:[{url,pgn,buttonSummary:saved}]})}}}});
-  const result=await s.get(1,key);
-  assert.equal(s.runs.length,0);
-  assert.deepEqual(result.highlights.w.map(h=>[h.name,h.count,h.grade]),[['Best',4,'9.0'],['Miss',0,null],['Blunder',2,null]]);
+  assert.deepEqual(result.insight.lines,['Move {0} was brilliant.','Why did it work?']);
+  assert.ok(!result.insights && !result.counts && !result.totals);
 });
 test('live PGNs and game-identity mismatches never start a preview worker',async () => {
   for(const loaded of [{...payload,pgn:pgn.replaceAll('1-0','*')},{...payload,meta:{url:'https://lichess.org/12345678'}}]) {

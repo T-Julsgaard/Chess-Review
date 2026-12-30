@@ -161,7 +161,7 @@ try {
     const previewButton = "document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')";
     try {
       await wait(t, previewButton+".dataset.preview === 'ready'", name+' engine preview');
-      await wait(t,"document.querySelectorAll('.chess-review-grade').length >= 3",name+' grade badges');
+      await wait(t, previewButton+".dataset.insight === 'on'",name+' game insight');
     } catch (error) {
       console.error(await evaluate(t,"({hidden:document.hidden,preview:"+previewButton+".dataset.preview,summary:document.querySelector('.chess-review-button-summary').textContent})"));
       throw error;
@@ -169,7 +169,8 @@ try {
     const elapsedMs=Date.now()-started;
     const text=await evaluate(t,"document.querySelector('.chess-review-button-summary').textContent");
     // The test may have inferred the viewer's account after opening another fixture.
-    assert.match(text,/9\.0×\d+Best/);
+    if (!isLi) assert.match(text,/queen sacrifice/i);
+    assert.ok(await evaluate(t,"document.querySelector('.chess-review-button-summary').querySelectorAll('br').length <= 1"));
     assert.doesNotMatch(text,/≈/);
     const tooltip = await evaluate(t,"document.querySelector('.chess-review-button-summary').title");
     assert.match(tooltip,isLi?/(?:Bob|You) played with \d/ : /(?:Alice|You) played with \d/);
@@ -203,7 +204,7 @@ try {
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')).outlineStyle"),'solid');
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]},t.sessionId);
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review'),'::after').animationName"),'none');
-    assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-review-highlight')).animationName"),'none');
+    assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-review-button-summary')).animationName"),'none');
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')).transitionDuration"),'0s');
     await call('Emulation.setEmulatedMedia',{features:[]},t.sessionId);
     await call('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]},t.sessionId);
@@ -226,13 +227,14 @@ try {
         ['en', 'Analyze with Chess Review'],
       ];
       const label = "document.querySelector('.chess-review-button-copy > :first-child').textContent";
-      const highlights = "document.querySelector('.chess-review-highlights').textContent";
-      const initial = await evaluate(t, highlights);
+      const copy = "document.querySelector('.chess-review-button-summary').textContent";
+      const initial = await evaluate(t, copy);
       await evaluate(t, "document.querySelector('.fixture').style.setProperty('--width','220px');dispatchEvent(new Event('resize'))");
       for (const [language, expected] of languages) {
         await evaluate(audit, `api.storage.local.set(${JSON.stringify({language})})`);
         await wait(t, `${label} === ${JSON.stringify(expected)}`, `${name} button language ${language}`);
-        assert.equal(await evaluate(t, highlights), initial);
+        if (language === 'en') assert.equal(await evaluate(t, copy), initial);
+        else assert.notEqual(await evaluate(t,copy),initial);
         const fits = await evaluate(t, `(()=>{
           const button=document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review');
           const bounds=button.getBoundingClientRect();
@@ -251,7 +253,7 @@ try {
   assert.deepEqual(await evaluate(audit,"api.storage.local.get('settings').then(x=>x.settings)"),settings);
   await evaluate(audit,`api.storage.local.set({settings:${JSON.stringify({...settings,uiAnim:false})}})`);
   await wait(clickTab,"document.querySelector('.chess-analyzer-free-review').dataset.motion==='off'",'Interface motion preference');
-  assert.equal(await evaluate(clickTab,"getComputedStyle(document.querySelector('.chess-review-highlight')).animationName"),'none');
+  assert.equal(await evaluate(clickTab,"getComputedStyle(document.querySelector('.chess-review-button-summary')).animationName"),'none');
   assert.equal(await evaluate(clickTab,"getComputedStyle(document.querySelector('.chess-analyzer-free-review')).transitionDuration"),'0s');
   await evaluate(audit,`api.storage.local.set({settings:${JSON.stringify(settings)}})`);
   await wait(clickTab,"document.querySelector('.chess-analyzer-free-review').dataset.motion==='on'",'Interface motion restored');
@@ -264,21 +266,38 @@ try {
   const jobs=await evaluate(audit,"api.storage.local.get(null).then(x=>Object.entries(x).filter(([k])=>k.startsWith('job:')).map(([,v])=>v))");
   assert.ok(jobs.some(job=>job.pgn===pgn && !job.estimated && !job.accuracy));
   await call('Target.closeTarget',{targetId:opened.targetId});
-  await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:3,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:1,best:8,excellent:5,mistake:2,blunder:1},b:{miss:1}},totals:{w:{excellent:410,mistake:48,blunder:8}}}}]})`);
-  await wait(clickTab,"document.querySelector('.chess-review-highlights')?.textContent === '10.0×1Brilliant9.0×8Best8.2×5Excellent2.4×2Mistake0.8×1Blunder'",'Saved highlights replace estimates');
-  for (const width of [220,288,360]) {
+  // Play a second ending from the same real position. White overlooks mate
+  // in two, drops the queen and resigns. Both examples use the WASM preview.
+  const missed = pgn.replaceAll('1-0','0-1').replace('16. Qb8+ Nxb8 17. Rd8#','16. Qc4 Qxc4');
+  const summarySelector = "document.querySelector('.chess-review-button-summary')";
+  const shotOfButton = async (label, width) => {
     await evaluate(clickTab,"document.querySelector('.fixture').style.setProperty('--width','"+width+"px');dispatchEvent(new Event('resize'))");await sleep(100);
-    const visible=await evaluate(clickTab,"[...document.querySelectorAll('.chess-review-highlight')].filter(i=>i.offsetWidth).map(i=>({label:i.lastChild.textContent,width:i.firstChild.offsetWidth,overflow:i.scrollWidth>i.clientWidth+1}))");
-    assert.equal(visible.length,width===220?3:width===288?4:5);
-    assert.ok(visible.every(item=>item.width>=30&&!item.overflow));
-    assert.ok(visible.some(item=>item.label==='Blunder'));
-    const clip=await evaluate(clickTab,"(()=>{const r=document.querySelector('.fixture').getBoundingClientRect();return {x:r.x-8,y:r.y-8,width:r.width+16,height:r.height+16,scale:1};})()");
-    const saved=await call('Page.captureScreenshot',{format:'png',clip},clickTab.sessionId);
-    await fs.writeFile(path.join(out,'saved-highlights-'+width+'.png'),Buffer.from(saved.data,'base64'));
-  }
+    const clip=await evaluate(clickTab,"(()=>{const r=document.querySelector('.chess-analyzer-free-review').getBoundingClientRect();return {x:r.x-12,y:r.y-12,width:r.width+24,height:r.height+24,scale:2};})()");
+    const shot=await call('Page.captureScreenshot',{format:'png',clip},clickTab.sessionId);
+    await fs.writeFile(path.join(out,label+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+  };
+  await call('Page.bringToFront',{},clickTab.sessionId);
+  await wait(clickTab,summarySelector+"?.textContent.includes('queen sacrifice')",'Queen sacrifice');
+  assert.equal(await evaluate(clickTab,summarySelector+".querySelectorAll('br').length"),0);
+  for(const width of [220,360])await shotOfButton('one-sentence',width);
+  const alternate = {data:{...seed['gamecache:chesscom:12345678'].data,url:'https://www.chess.com/game/live/45678901',pgn:missed}};
+  await evaluate(audit,"api.storage.local.set("+JSON.stringify({'gamecache:chesscom:45678901':alternate})+")");
+  const visit = game => evaluate(clickTab,"history.replaceState({},'', '/game/live/"+game+"');document.querySelector('.game-review-buttons-component a').href='/analysis/game/live/"+game+"?tab=review'");
+  await visit('45678901');
+  await wait(clickTab,summarySelector+"?.textContent.includes('mate in 2')",'Missed mate in two').catch(async error=>{
+    console.error(await evaluate(clickTab,summarySelector+"?.textContent"),await evaluate(audit,"api.storage.local.get('buttonPreviewCache:v1').then(data=>data['buttonPreviewCache:v1'].at(-1).summary.insights)"));
+    throw error;
+  });
+  assert.equal(await evaluate(clickTab,summarySelector+".querySelectorAll('br').length"),1);
+  for(const width of [220,360])await shotOfButton('two-sentences',width);
+  await visit('12345678');
+  await wait(clickTab,summarySelector+"?.textContent.includes('queen sacrifice')",'Original game');
+  const savedSummary={version:4,accuracy:{w:98.1,b:73.2},insights:{w:{kind:'brilliant',move:16},both:{kind:'brilliant',move:16}}};
+  await evaluate(audit,"api.storage.local.set("+JSON.stringify({library:[{url:'https://www.chess.com/game/live/12345678',pgn,buttonSummary:savedSummary}]})+")");
+  await wait(clickTab,summarySelector+"?.textContent.includes('brilliant')",'Saved insight replaces estimate');
   // Ignore incomplete legacy counts. Pair saved accuracy with local estimates.
   await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:1,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:0}}}}]})`);
-  await wait(clickTab,"document.querySelector('.chess-review-button-summary').title.includes('98.1%') && !document.querySelector('.chess-review-highlights')?.textContent.includes('Brilliant')",'Saved review refresh');
+  await wait(clickTab,"document.querySelector('.chess-review-button-summary').title.includes('98.1%') && document.querySelector('.chess-review-button-summary').textContent.includes('queen sacrifice')",'Saved review refresh');
   for(const width of [220,360]) {
     await evaluate(clickTab,`document.querySelector('.fixture').style.setProperty('--width','${width}px');dispatchEvent(new Event('resize'))`);await sleep(60);
     assert.ok(await evaluate(clickTab,"(()=>{const b=document.querySelector('.chess-analyzer-free-review'),s=b.querySelector('.chess-review-button-summary'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return sr.bottom<=r.bottom&&b.scrollWidth<=b.clientWidth+1;})()"));
@@ -359,8 +378,7 @@ try {
     await wait(delayed,'!!'+button+' && location.pathname.endsWith("98765432")','New review button');
     await wait(delayed,button+".dataset.preview==='ready'",'Direct game accuracy');
     const preview=await evaluate(delayed,button+".querySelector('.chess-review-button-summary').innerText");
-    assert.equal(await evaluate(delayed,button+".querySelectorAll('.chess-review-grade').length"),3);
-    assert.match(preview,/Mistake/);
+    assert.match(preview,/mate/i);
     if(localArchive)assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/,'Preview leaves click diagnostic intact');
     results.push({browser:'chrome',fixture:'direct-game-preview',preview});
     await evaluate(delayed,button+'.click()');
@@ -399,7 +417,7 @@ try{for(let i=0;i<200;i++){if((await api.storage.local.get('introTour:seen'))['i
     firefoxProfile:await fs.mkdtemp(path.join(out,'firefox-profile-')),keepProfileChanges:true,target:['firefox-desktop'],args:['-headless'],noReload:true,noInput:true,startUrl:[endpoint+'/abcdefgh']});
   for(let i=0;i<300&&(!firefoxReport||!firefoxFontReport);i++)await sleep(100);
   assert.ok(firefoxReport?.ok,JSON.stringify(firefoxReport));assert.equal(firefoxReport.summary.estimated,true);
-  assert.ok(firefoxReport.summary.accuracy.w>0);assert.ok(firefoxReport.summary.counts.w.best>0);assert.deepEqual(firefoxReport.settings,settings);results.push(firefoxReport);
+  assert.ok(firefoxReport.summary.accuracy.w>0);assert.ok(firefoxReport.summary.insights.w.kind === 'queenMate');assert.deepEqual(firefoxReport.settings,settings);results.push(firefoxReport);
   assert.ok(firefoxFontReport?.ok,JSON.stringify(firefoxFontReport));assert.match(firefoxFontReport.font,/Noto Sans/);results.push({browser:'firefox',...firefoxFontReport});
   }
   await fs.writeFile(path.join(out,'results.json'),JSON.stringify(results,null,2));console.log(JSON.stringify({out,results},null,2));

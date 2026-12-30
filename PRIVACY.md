@@ -23,10 +23,10 @@ services, as described below. Their own privacy notices explain that processing.
   inside the extension** and runs in your browser. It then shows accuracy scores,
   move classifications, an evaluation graph, and an estimated rating.
 - When an extension review button appears on a completed Chess.com or Lichess
-  game, it automatically looks up that game and estimates move counts, grades and
-  accuracy locally. This does not require opening the extension. It uses one
+  game, the extension automatically looks up that game. It estimates accuracy
+  and picks a moment to review locally, even before you open it. It uses one
   bundled engine worker with a bounded runtime, and does not analyse an ongoing
-  game. A saved full review can supply its move counts, grades and accuracy.
+  game. A saved full review can supply its own insight and accuracy.
   Chrome uses a hidden extension document (`offscreen` permission) to host the
   worker; Firefox uses its extension background page. No new visible tab opens.
 - Game lookup for full reviews and automatic post-game previews calls the
@@ -88,9 +88,9 @@ browser's `chrome.storage.local`:
   as that review stays in your library. Share links do not include it.
 - A cache of public game/API responses, their source, PGNs, and computed analysis, so
   re-opening a game does not require re-downloading or re-analyzing it.
-- Small summaries of accuracy, move counts and grade totals alongside completed saved reviews.
+- Accuracy and a short game insight (type, move number or count) alongside completed saved reviews.
   Automatic estimates for the 50 most recently previewed finished games
-  are also kept locally (game id, PGN, accuracy, move counts and grade totals for each side), so revisiting
+  are also kept locally (game id, PGN, accuracy and selected insights for each side), so revisiting
   a game page does not rerun the preview engine. They are separate from
   full-review evidence and engine preferences.
 - Chess.com monthly archive responses can contain other games and optional
