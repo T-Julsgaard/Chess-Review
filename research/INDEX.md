@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E303](experiments/E303-beginner-evidence/RESULT.md) is testing
+evidence limits and uncertainty on separate single-game players.
 [E302](experiments/E302-zero-opportunity/RESULT.md) reproduced the
 averaging effect in real SF19 games. Moves only usually fell.
 [E301](experiments/E301-short-reviews/RESULT.md) reconstructed a
@@ -155,6 +157,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F045 | [A rising average after a loss](findings/F045-short-reviews.md) | recorded | Synthetic diagnosis | Check real games before warning |
 | E302 | [Final decisions after a drop](experiments/E302-zero-opportunity/RESULT.md) | reproduced | 326 general cases with at least ten preceding decisions | Development games only |
 | F046 | [Zero-opportunity gains](findings/F046-zero-opportunity.md) | recorded | Context and Moves only often diverge | Validate disclosure on separate players |
+| E303 | [Dedicated beginner evidence](experiments/E303-beginner-evidence/RESULT.md) | registered | [Plan](experiments/E303-beginner-evidence/plan.md) | New single-game accounts, no production changes |
 
 ## Registers (continued)
 
