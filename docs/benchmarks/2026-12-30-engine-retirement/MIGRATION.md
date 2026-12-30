@@ -4,6 +4,28 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Second round · 2026-12-30
+
+| Work | Evidence | Status |
+|---|---|---|
+| Dedicated 19 Lite peer models | [E311 interactive comparison](../../../research/experiments/E311-sf19-peers/report.html) · [Study and limits](../../../research/experiments/E311-sf19-peers/RESULT.md) | Ending rule scored 66.2% against 60.1% for existing SF19 Peers and tied Moves only. Validate the cutoff, downward shifts and independent performance labels. No strength improvement. |
+| Reliability | [Simulated failures and pinned worker](RELIABILITY.md) · [Isolated patch](uci-reliability.patch) | Nine gaps in the current wrapper. Candidate passed all 18 applicable checks in isolation. Finite and stop time limits need slower-device testing. |
+| Tactical objectives | [Short tactics](TACTICS.md) · [Quiet mates](DEEPER-TACTICS.md) | Both solved 26 short objectives. 19 found a shortest mate on four of four harder boards and 18 on three of four. These are two related positions with color reversals. |
+| Release | Historical data, coach levels, browser recovery and device limits | Pending. Neither patch is active and both engine builds remain bundled. |
+
+### Combined verification · 2026-12-31
+
+Applied both proposals together to a disposable export of `05b68767`. Both strict probes passed, covering four simulated engine-label failures and 18 applicable reliability checks. All 341 tests passed without skips. The cache probe uses a simulated engine. Passing both probes in one tree still leaves the browser failure and recovery sequence to test end to end.
+
+To repeat, use a fresh disposable export including these benchmark scripts and the usual test dependencies. From that export only, run the following commands.
+
+```powershell
+git apply docs/benchmarks/2026-12-30-engine-retirement/review-build.patch docs/benchmarks/2026-12-30-engine-retirement/uci-reliability.patch
+node scripts/bench/engine-migration-cache.mjs --strict
+node scripts/bench/engine-reliability.mjs --strict
+node --test --test-concurrency=1 --test-timeout=30000 tests/engine.test.mjs tests/chess960.test.mjs tests/hardware-compatibility.test.mjs tests/reliability.test.mjs tests/exact-scoring-recovery.test.mjs tests/analysis-reuse.test.mjs tests/engine-setting-scores.test.mjs tests/rating-comparison.test.mjs tests/rating-fallback.test.mjs
+```
+
 ## What upstream establishes
 
 The [Stockfish 19 announcement](https://stockfishchess.org/blog/2026/stockfish-19/) reports gains up to 44 Elo against 18 for the full release. It also documents stricter position and command validation that can terminate an engine. The [Stockfish.js release](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0) points to separate Lite code. Both [locally pinned pairs](../../../engine/checksums.json) are single-threaded Lite builds. No authoritative matching strength estimate was located for these exact binaries and budgets. Match strength alone cannot validate player performance estimates.
@@ -26,7 +48,7 @@ These are proposed responsibilities for the next round. The checks below require
 
 | Owner | Next test | Acceptance evidence | CPU ceiling |
 |---|---|---|---:|
-| Ratings | Compare two SF19 methods on the same positions. Include an accuracy-based peer distribution fitted specifically on SF19 and the existing WDL-based method. Keep the strength model separate. | Blinded performance rankings, lost-ending controls, subgroup error and already-low checks. Freeze thresholds and splits first. No selection on agreement with 18 alone. | 1 |
+| Ratings | Compare E311 with gradual weighting near lost endings. Check whether one extra best move can lower the estimate. Keep strength prediction separate. | Blinded performance rankings, lost-ending controls, subgroup error and already-low checks. Freeze thresholds and splits first. No selection on agreement with 18 alone. | 1 |
 | Integration | Preserve saved reviews, test missing or mismatched tags, worker crashes, critical errors, cancellation, retry and interrupted imports. | No altered historical score or wrong build label. Bound finite jobs even if they keep sending output. Preserve deliberate continuous analysis. No partial score accepted after timeout. | 1 |
 | Engine quality | Check a verified fixed build or tested mitigation. Use paired tactical and ordinary positions, identical histories, both full references and adjudication of disagreements. | Track misses, false alarms, forced mates, only moves and final brilliant decisions. Separate equal-node, equal-time and production-budget comparisons. | 4 |
 | Lead | Reconcile evidence, control shared CPU and isolate timing runs. Review before changing new installs. | Repeated paired Chrome, Firefox and Edge latency and memory measurements including low-memory hardware. Confirm rollback, old preferences and numerical results. | 4, timed alone |

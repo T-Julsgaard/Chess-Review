@@ -1,0 +1,236 @@
+diff --git a/engine/uci.js b/engine/uci.js
+index 79a184f7..b65b1a5c 100644
+--- a/engine/uci.js
++++ b/engine/uci.js
+@@ -10,5 +10,12 @@ import { CoherentProgress } from "./progress.js";
+ // initial board; requiring the replayed FEN to match prevents mixing a branch with its mainline.
+ export function positionCommand(fen, history = null) {
+-  if (!history) return `position fen ${fen}`;
++  if (!history) {
++    try {
++      if (typeof fen !== "string" || /[\r\n]/.test(fen)) throw Error();
++      return "position fen " + new Chess(fen).fen();
++    } catch {
++      throw Object.assign(Error("Invalid engine position"), {code: "ENGINE_POSITION_INVALID"});
++    }
++  }
+   if (!history.initialFen || !Array.isArray(history.moves)) throw new Error("Invalid search history");
+   const chess = new Chess(history.initialFen);
+@@ -72,4 +79,7 @@ const HANDSHAKE_TIMEOUT_MS = 60000;
+ // so a deep search that is still reporting progress is allowed to continue.
+ const SEARCH_SILENCE_TIMEOUT_MS = 120000;
++// Provisional limits. Validate against slow hardware and deep multi-line jobs.
++const FINITE_SEARCH_TIMEOUT_MS = 600000;
++const STOP_TIMEOUT_MS = 10000;
+
+ // Both bundled builds use SIMD. Trying the other build cannot fix a missing
+@@ -113,7 +123,7 @@ export class Engine {
+     try {
+       this.worker = new Worker(`${scriptPath}#${wasmUrl}`);
+-    } catch (e) {
++    } catch {
+       this.dead = true;
+-      this._ready = Promise.reject(new Error(`engine worker could not be created (${scriptPath}): ${e?.message || e}`));
++      this._ready = Promise.reject(new Error("engine worker could not be created"));
+       this._ready.catch(() => {}); // pre-attach so an unconsumed rejection never warns
+       return;
+@@ -124,13 +134,23 @@ export class Engine {
+     // During the handshake it rejects _ready (→ fall back); after readiness it fails any in-flight
+     // job so a Promise.all over the batch can't hang forever on a dead worker.
+-    this.worker.onerror = (e) => this._onWorkerError(e?.message || "engine worker error");
++    // Worker diagnostics may include the position and move history.
++    this.worker.onerror = () => this._onWorkerError("engine worker crashed");
+     this._ready = this._handshake();
+   }
+
+-  _onWorkerError(message) {
+-    this.dead = true;
++  _clearSearchTimers() {
+     clearTimeout(this._searchTimer);
++    clearTimeout(this._finiteTimer);
++    clearTimeout(this._stopTimer);
++    this._stopTimer = null;
++  }
++
++  _onWorkerError(message, code = "ENGINE_WORKER_FAILED") {
++    if (this.dead) return;
++    this.dead = true;
++    this._clearSearchTimers();
++    this.positionCommands.clear();
+     try { this.worker?.terminate(); } catch {}
+-    const err = new Error(message);
++    const err = Object.assign(new Error(message), {code});
+     if (this._onFail) { this._failHandshake(err); return; }
+     // Past the handshake: reject the running job and everything queued behind it.
+@@ -151,5 +171,5 @@ export class Engine {
+   _send(cmd) {
+     if (this.dead || !this.worker) return;
+-    try { this.worker.postMessage(cmd); } catch (e) { this._onWorkerError(e?.message || "engine message failed"); }
++    try { this.worker.postMessage(cmd); } catch { this._onWorkerError("engine message failed"); }
+   }
+
+@@ -169,5 +189,11 @@ export class Engine {
+   /** Abort the ongoing search (bestmove comes quickly) — used by live analysis. */
+   stop() {
+-    try { this._send("stop"); } catch {}
++    const job = this.current;
++    if (job && this._stopTimer == null) {
++      this._stopTimer = setTimeout(() => {
++        if (this.current === job) this._onWorkerError("engine stop timed out", "ENGINE_STOP_TIMEOUT");
++      }, STOP_TIMEOUT_MS);
++    }
++    this._send("stop");
+   }
+
+@@ -180,5 +206,5 @@ export class Engine {
+   _watchSearch() {
+     clearTimeout(this._searchTimer);
+-    this._searchTimer = setTimeout(() => this._onWorkerError("engine search timed out"), SEARCH_SILENCE_TIMEOUT_MS);
++    this._searchTimer = setTimeout(() => this._onWorkerError("engine search timed out", "ENGINE_SILENT"), SEARCH_SILENCE_TIMEOUT_MS);
+   }
+
+@@ -197,4 +223,8 @@ export class Engine {
+   _onLine(line) {
+     if (!line || this.dead) return;
++    if (/^\s*info\s+string\s+CRITICAL ERROR\b/i.test(line)) {
++      this._onWorkerError("engine reported a critical error", "ENGINE_CRITICAL");
++      return;
++    }
+     if (line.startsWith("id name ")) this.identity = line.slice(8);
+     if (line.includes("uciok")) {
+@@ -248,5 +278,5 @@ export class Engine {
+       const job = this.current;
+       this.current = null;
+-      clearTimeout(this._searchTimer);
++      this._clearSearchTimers();
+       const lines = Object.keys(job.lines)
+         .sort((a, b) => +a - +b)
+@@ -287,4 +317,11 @@ export class Engine {
+     const job = this.current;
+     this._watchSearch();
++    // Bound a finite job once, including cold readiness. Do not extend this
++    // timer on worker output or apply it to continuous analysis.
++    if (job.budget ? ["nodes", "depth"].includes(job.budget.kind) : Number.isSafeInteger(job.depth)) {
++      this._finiteTimer = setTimeout(() => {
++        if (this.current === job) this._onWorkerError("finite engine search timed out", "ENGINE_SEARCH_TIMEOUT");
++      }, FINITE_SEARCH_TIMEOUT_MS);
++    }
+     if (this.current.multipv !== this.multipv) {
+       this.multipv = this.current.multipv;
+@@ -343,5 +380,5 @@ export class Engine {
+     try { this._send("quit"); } catch {}
+     this.dead = true;
+-    clearTimeout(this._searchTimer);
++    this._clearSearchTimers();
+     const err = new Error("engine terminated");
+     // Reject the current job if any
+diff --git a/tests/engine.test.mjs b/tests/engine.test.mjs
+index ac6dc867..1fb02739 100644
+--- a/tests/engine.test.mjs
++++ b/tests/engine.test.mjs
+@@ -103,6 +103,8 @@ test('terminate rejects an unfinished handshake',async t=>{
+ });
+
++const startBoard = new Chess().fen();
++const nextBoard = new Chess().move('e4').after;
+ test('a crashed worker rejects the current and queued positions',async t=>{
+-  const eng=engine(t);const one=eng.analyse('position1'),two=eng.analyse('position2');
++  const eng=engine(t);const one=eng.analyse(startBoard),two=eng.analyse(nextBoard);
+   const results=Promise.allSettled([one,two]);await Promise.resolve();
+   eng.worker.onerror({message:'crash'});
+@@ -112,17 +114,17 @@ test('a crashed worker rejects the current and queued positions',async t=>{
+
+ test('stale queued searches can be cancelled and later searches still run',async t=>{
+-  const eng=engine(t);const one=eng.analyse('position1'),two=eng.analyse('position2');
++  const eng=engine(t);const one=eng.analyse(startBoard),two=eng.analyse(nextBoard);
+   const cancelled=assert.rejects(two,/superseded/);await Promise.resolve();eng.cancelPending();
+   eng.worker.line('info depth 4 score cp 32 pv e2e4 e7e5');eng.worker.line('bestmove e2e4');
+   assert.equal((await one).score.cp,32);await cancelled;
+-  const three=eng.analyse('position3');await Promise.resolve();
++  const three=eng.analyse('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1');await Promise.resolve();
+   eng.worker.line('info depth 4 score mate 2 pv f7g7');eng.worker.line('bestmove f7g7');
+   assert.equal((await three).score.mate,2);
+-  assert.ok(!eng.worker.commands.includes('position fen position2'));
++  assert.ok(!eng.worker.commands.includes('position fen ' + nextBoard));
+ });
+
+ test('a silent search fails instead of hanging forever',async t=>{
+   t.mock.timers.enable({apis:['setTimeout']});const eng=engine(t);
+-  const failed=assert.rejects(eng.analyse('position'),/timed out/);await Promise.resolve();
++  const failed=assert.rejects(eng.analyse(startBoard),/timed out/);await Promise.resolve();
+   t.mock.timers.tick(120001);await failed;assert.equal(eng.dead,true);
+ });
+@@ -130,5 +132,5 @@ test('a silent search fails instead of hanging forever',async t=>{
+ test('ongoing engine output extends the search timeout',async t=>{
+   t.mock.timers.enable({apis:['setTimeout']});const eng=engine(t);
+-  const result=eng.analyse('position');await Promise.resolve();
++  const result=eng.analyse(startBoard);await Promise.resolve();
+   t.mock.timers.tick(119000);eng.worker.line('info depth 4 score cp 12 pv e2e4');
+   t.mock.timers.tick(119000);assert.equal(eng.dead,false);
+@@ -136,4 +138,52 @@ test('ongoing engine output extends the search timeout',async t=>{
+ });
+
++test('status updates cannot keep a finite job and its queue alive forever',async t=>{
++  t.mock.timers.enable({apis:['setTimeout']});
++  const eng=engine(t);
++  const pending=[eng.analyse(startBoard),eng.analyse(nextBoard)].map(p=>assert.rejects(p,{code:'ENGINE_SEARCH_TIMEOUT'}));
++  await Promise.resolve();
++  for(let i=0;i<10;i++){
++    eng.worker.line('info depth 5 score cp 10 pv e2e4');
++    t.mock.timers.tick(60000);
++  }
++  await Promise.all(pending);
++  assert(eng.worker.terminated);
++});
++
++test('repeating stop cannot postpone recovery and an old stop cannot kill the next job',async t=>{
++  t.mock.timers.enable({apis:['setTimeout']});
++  const eng=engine(t);
++  const live=eng.analyse(startBoard);
++  await Promise.resolve();
++  eng.stop();
++  t.mock.timers.tick(9000);
++  eng.worker.line('bestmove e2e4');
++  await live;
++  const next=assert.rejects(eng.analyse(nextBoard),{code:'ENGINE_STOP_TIMEOUT'});
++  await Promise.resolve();
++  t.mock.timers.tick(5000);
++  assert(!eng.dead);
++  eng.stop();
++  t.mock.timers.tick(9000);
++  eng.stop();
++  t.mock.timers.tick(1000);
++  await next;
++  assert(eng.worker.terminated);
++});
++
++test('critical diagnostics take precedence over control tokens and omit private text',async t=>{
++  const eng=engine(t,{noReady:true});
++  const pending=assert.rejects(eng.setOptions(),e=>e.code==='ENGINE_CRITICAL'&&!e.message.includes('PRIVATE'));
++  eng.worker.line('info string CRITICAL ERROR: Command PRIVATE readyok failed');
++  await pending;
++  assert(eng.worker.terminated);
++});
++
++test('a malformed bare position never reaches the worker',async t=>{
++  const eng=engine(t);
++  await assert.rejects(eng.analyse('PRIVATE'),{code:'ENGINE_POSITION_INVALID'});
++  assert(!eng.worker.commands.some(c=>c.includes('PRIVATE')));
++});
++
+ test('Stockfish 19 Lite fails cleanly if its startup is silent',async t=>{
+   t.mock.timers.enable({apis:['setTimeout']});
+@@ -152,5 +202,5 @@ test('slow cold startup has time to compile before the recovery deadline',async
+
+ test('MultiPV retains ranking, depth and score bounds without changing scalar evaluation', async t => {
+-  const eng = engine(t), result = eng.analyse('position', 16, 2);
++  const eng = engine(t), result = eng.analyse(startBoard, 16, 2);
+   await Promise.resolve();
+   eng.worker.line('info depth 15 multipv 2 score cp 20 upperbound pv d2d4 d7d5');
+@@ -163,5 +213,5 @@ test('MultiPV retains ranking, depth and score bounds without changing scalar ev
+     { score: { cp: 20 }, pv: 'd2d4 d7d5', depth: 15, bound: 'upperbound', multipv: 2 },
+   ]);
+-  const next = eng.analyse('next', 16, 2); await Promise.resolve();
++  const next = eng.analyse(startBoard, 16, 2); await Promise.resolve();
+   eng.worker.line('info depth 16 multipv 1 score mate 3 pv e2e4');
+   eng.worker.line('info depth 16 multipv 2 score cp 0 pv d2d4');
