@@ -1,0 +1,40 @@
+{
+  "stage": "train",
+  "revision": "b2786e6925e2a5d3d02290a135991f88ace6ad6e",
+  "command": "node research/experiments/E296-protect-strength/calibrate.mjs train",
+  "code": {
+    "research/experiments/E290-beginner-peers/board.mjs": "259b37ad9017bd267e69819481f71c0eedced20fbb805c6adab7b694b093a6c9",
+    "research/experiments/E290-beginner-peers/train.json": "90eacf7cca6f7bff62562d31bd5f77d119bae8585be95e903bd500f0a068f317",
+    "research/experiments/E284-high-ratings/style.mjs": "48ed079018b34e53302c8dee1c5a4fb56ab17e5633fbf9c90b7d25506f56b347",
+    "research/experiments/E282-rating-models/moves.mjs": "93c564f17a33d35c2104fe324842407a306d59fbeea9139e88faa6f65be10920",
+    "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3",
+    "research/experiments/E293-strength-performance/strength.mjs": "d44ce73481b4ab32fea87ec44e3d7d4cf4f08dfd39880edb4c3ef7d0d25a9b1b",
+    "research/datasets/D016-protected-history/manifest.json": "008f8b69f629b7cebbf1382beb09f79d154bbcea806cac1a0917baa722d45890",
+    "research/datasets/D016-protected-history/acquisition.json": "c12c7cf1f83d8824ac7d7efaa5d63853927a84c25cacdf9d6a696ff1af3ff2ec",
+    "research/experiments/E296-protect-strength/calibrate.mjs": "eabae867de34a177ee3f3b572e988e7857eea073ea8329145845d97fe2aec6d8",
+    "research/experiments/E296-protect-strength/plan.md": "9538069b7d06e54058141df8b30cbd7aa5c84c2a3df959bcf9d1f0a22584d188",
+    "research/experiments/E296-protect-strength/source.mjs": "2261fbd1100a78ff35ffa504cc22d50453fbbe53e14a373e511851116476667f",
+    "research/experiments/E296-protect-strength/panel.mjs": "71ceb8a55978c4517677534dc42f42a3433e4b7c3a9189bf1240eee19fe665c4",
+    "research/experiments/E296-protect-strength/board.mjs": "f8409cc044b1ff05474a0e636af82e002d2f0ac5180dd895a681a22c4f609a1c",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db"
+  },
+  "artifacts": {
+    "research/datasets/D016-protected-history/calibrate.json.gz": "a4565bd2716cb992a120691a2c4bc3686ade86dd39dd9de321bd55fcbe9a5140",
+    "research/experiments/E290-beginner-peers/model.json.gz": "253c1d72e49cab8e57db4d2f81367765db67be50616423f55b74acf0e1e8e08e"
+  },
+  "dataset": "008f8b69f629b7cebbf1382beb09f79d154bbcea806cac1a0917baa722d45890",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "reference": {
+    "bytes": 7587,
+    "sha256": "5209d47cfead94151b7e03c2f3183580f05370774a56658b541cf1088bc1e6c3",
+    "uncompressedSha256": "04a828623024c6a89063141e33b4ac65c7618d13b4b6789c9266227453c85358"
+  },
+  "rows": 600,
+  "seed": 296,
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "node": "v26.13.0",
+  "durationMs": 65819,
+  "peakKiB": 558960
+}
