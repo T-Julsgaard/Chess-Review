@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Rating research · Game scores and playing strength</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:#122f29;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1030px);margin:0 auto 60px}
+header,.row,.controls,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:5px solid #185747;padding:18px 0}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font:normal clamp(36px,6vw,60px)/1.07 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(22px,3vw,26px);line-height:1.28}
+h3{font-size:17px}
+p{max-width:78ch;color:#495c57}
+small{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.controls{margin:24px 0 14px;padding:14px 0;border-top:1px solid #c9d4cd;border-bottom:1px solid #c9d4cd}
+.options{gap:4px;justify-content:start}
+select,button{font:inherit;font-weight:600;cursor:pointer;background:#fffefa;color:#173c35;border:1px solid #bfcdc6;border-radius:8px;max-width:100%;padding:10px 12px;font-size:15px}
+button[aria-pressed=true]{background:#174d42;color:#fff;border-color:#174d42}
+button:focus-visible,select:focus-visible{outline:3px solid #bc7833;outline-offset:3px}
+section{padding:clamp(14px,3vw,30px);margin:16px 0;background:#fffefa;border:1px solid #dfe4db;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.stat{border-top:3px solid #aaaea7;padding:12px 0 0}
+.stat strong{display:block;font:normal 37px/1.3 Georgia,serif;margin:3px 0}
+.stat span{color:#455c55;font-size:15px}
+.stat:nth-child(2){border-color:#b14a2c}
+.stat:nth-child(3){border-color:#19765f}
+.track{height:15px;border-radius:4px;background:#eeeee9;overflow:hidden;display:flex}
+.track b{display:block;background:#1a705c}
+.track i{display:block;background:#bc5032}
+.track em{display:block;background:#dbad50}
+.chart{margin:18px 0}
+.chart .row{margin-bottom:5px;font-weight:600}
+.details{font-size:14px;margin:5px 0 10px}
+#note,.callout{background:#eef4ee;color:#153e34;border-radius:8px;padding:14px;max-width:none;margin-top:16px}
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.method article{border-top:2px solid #285848;margin-top:12px;padding-top:12px}
+.method strong{font:normal 32px/1.3 Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid #dde4de;padding:11px 6px}
+th:first-child{text-align:left}
+tbody tr[data-selected=true]{background:#e8f1eb}
+hr{margin:20px 0;border:none;border-top:1px solid #d9e2d9}
+footer{color:#566860;font-size:14px}
+@media(max-width:680px){
+.grid,.method{grid-template-columns:1fr;gap:12px}
+.stat strong{display:inline-block;margin:0 12px 0 0;font-size:29px}
+.stat small{display:block}
+.chart .row{gap:3px}
+table{font-size:13px}th,td{padding:9px 3px}
+section{padding:13px}
+}
+
+.track{height:19px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:#425650;font-size:14px;margin:12px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.good{background:#1a705c}.bad{background:#bc5032}.neutral{background:#e5e6df}
+button:disabled{opacity:.55}
+.bar{margin:18px 0}
+.bar .row span{color:#425650;font-size:15px}
+#key{display:inline-block;background:#174d42;color:white;padding:6px 12px;border-radius:24px}
+#sample{margin-bottom:20px}
+.choice{background:#123d36;border:0;color:#fffefa}
+.choice p{color:#dfe9e1}.choice strong{color:#fffefa}
+ol{padding-left:22px}
+@media(max-width:500px){
+table{font-size:12px}th,td{padding:10px 1px}
+.controls{align-items:flex-start}
+.options button{font-size:14px;padding:8px}
+}
+</style>
+<main>
+<header><small>♞ &nbsp; Chess Review &nbsp; / &nbsp; Research</small><small>30 December 2026 · Development only</small></header>
+<h1>Game scores and playing strength</h1>
+<p>One question is how well you played today. Another is how accurately several games reveal your usual strength. We tested both on the same 2,215 blitz players.</p>
+<div class="controls">
+<div class="options" role="group" aria-label="Game score model">
+<button id="moves" aria-pressed="true">Moves only</button>
+<button id="peer" aria-pressed="false">With rating</button>
+</div>
+<label>Sample &nbsp;<select id="group">
+<option value="all">All players</option>
+<option value="general">General</option>
+<option value="below">Below 800</option>
+<option value="lower">800–999</option>
+<option value="midLow">1000–1399</option>
+<option value="midHigh">1400–1799</option>
+<option value="upper">1800–2499</option>
+</select></label>
+</div>
+<p class="details" id="sample"></p>
+<section>
+<div class="row"><small>01 &nbsp; Performance · First three games</small>
+<div class="options" role="group" aria-label="Engine">
+<button id="sf19" aria-pressed="true">Stockfish 19</button>
+<button id="sf18" aria-pressed="false">Stockfish 18</button>
+</div></div>
+<h2>Which game gets the higher score?</h2>
+<p id="method"></p>
+<p>For each player, compare the two games with the biggest gap in tactical mistakes. Keep gaps of at least five percentage points. A clear lead means the cleaner game ranks at least 20 percentile points higher. A reversal means it ranks that far lower.</p>
+<div class="legend"><span><i class="dot good"></i>Clear lead</span><span><i class="dot neutral"></i>Closer scores</span><span><i class="dot bad"></i>Reversal</span></div>
+<div id="bars"></div>
+<div id="stats" class="grid" aria-live="polite"></div>
+<p id="note"></p>
+<details><summary>How the scores differ</summary>
+<ol>
+<li>Original uses changes in expected points. Big errors can have little effect in one-sided positions.</li>
+<li>The new rule gives half the weight to a capped centipawn loss. It ignores the first 20 centipawns and reaches full penalty at 300.</li>
+<li>Net separation subtracts the reversal rate from the clear lead rate. A positive change favors the new rule. Watch for extra cases where the cleaner game falls into the bottom fifth or the other game rises into the top fifth.</li>
+</ol></details>
+<hr>
+<h3>How often did the extremes go the wrong way?</h3>
+<table><thead><tr><th>Proxy warning</th><th>Original</th><th>New</th><th>Change</th></tr></thead><tbody id="tails"></tbody></table>
+<p class="details">Tactical checks can miss strategy and intentional sacrifices. A warning does not prove a human reviewer would disagree.</p>
+</section>
+<section>
+<div class="row"><small>02 &nbsp; Strength · No engine searches</small>
+<div class="options" role="group" aria-label="Clock features">
+<button id="timed" aria-pressed="true">With clocks</button>
+<button id="plain" aria-pressed="false">No clocks</button>
+</div></div>
+<h2>How much does history help?</h2>
+<p>Compare each estimate with the rating before game one. Lower average absolute error is better. The first three rows average a frozen model’s predictions. The last row uses a new model fitted to other players’ six-game histories.</p>
+<div id="history"></div>
+<p id="risk" class="callout"></p>
+<p class="details">Only 57 players started below 800, short of the required 75. More history can help on average while lowering individual estimates that were already too low.</p>
+</section>
+<section class="choice">
+<small>03 &nbsp; Research decision</small>
+<h2>Keep the profile rating separate</h2>
+<p>When the rating is known it can be shown unchanged beside a game percentile. Without a rating, none of the tested reductions cleared all safeguards. An exceptional game does not establish a new long-term rating.</p>
+<p id="outcome"></p>
+</section>
+<footer>6,645 games analyzed with two engines · 13,290 games used for the history study, including those same games. No independent reviewer judgments or extension changes.</footer>
+</main>
+<script>
+'use strict';
+const data={"conclusion":"Moves only passed both development comparisons. With rating failed the below-800 safeguard on both engines. Scores also varied more between engines. No version is ready to ship.","history":{"timed":{"general":{"n":1500,"helped":868,"worse":632,"loweredLow":284,"first":235.66841034495698,"base":197.79543145639607,"six":183.01073420291124,"direct6":169.74205611005263},
+"below":{"n":57,"helped":30,"worse":27,"loweredLow":0,"first":407.95330220435727,"base":400.82736319471127,"six":396.19366665589195,"direct6":423.3405192010654},
+"lower":{"n":284,"helped":152,"worse":132,"loweredLow":0,"first":332.1163244375463,"base":321.22092685683776,"six":317.3000870057904,"direct6":309.3807479575768},
+"midLow":{"n":583,"helped":314,"worse":269,"loweredLow":19,"first":243.5398812828771,"base":210.57728042484675,"six":200.083061893133,"direct6":187.95547867147127},
+"midHigh":{"n":856,"helped":509,"worse":347,"loweredLow":145,"first":193.0564905011427,"base":151.67947981454677,"six":133.49695951623633,"direct6":129.44465883642584},
+"upper":{"n":435,"helped":252,"worse":183,"loweredLow":156,"first":270.9827344899378,"base":238.81424234866444,"six":225.8896393136082,"direct6":199.42088391939075},
+"all":{"n":2215,"helped":1257,"worse":958,"loweredLow":320,"first":245.0076616369889,"base":212.44347068173676,"six":199.49439243342857,"direct6":189.22135374663483}},
+"plain":{"general":{"n":1500,"helped":862,"worse":638,"loweredLow":313,"first":237.56877016370626,"base":201.43993671867636,"six":187.8042606773246,"direct6":174.50119568458518},
+"below":{"n":57,"helped":27,"worse":30,"loweredLow":0,"first":461.42610475063805,"base":442.42983754164555,"six":435.0146271465632,"direct6":449.776942329618},
+"lower":{"n":284,"helped":151,"worse":133,"loweredLow":0,"first":373.78137160436694,"base":359.66770923347957,"six":352.7379216550266,"direct6":330.6090847662726},
+"midLow":{"n":583,"helped":324,"worse":259,"loweredLow":20,"first":246.25303270290934,"base":214.39814439692245,"six":204.04458296000305,"direct6":196.57126193864283},
+"midHigh":{"n":856,"helped":496,"worse":360,"loweredLow":176,"first":190.8543113504877,"base":151.64078075780992,"six":134.84826717874734,"direct6":131.4649589294116},
+"upper":{"n":435,"helped":247,"worse":188,"loweredLow":160,"first":277.597599468452,"base":248.49714125707737,"six":237.48372812997056,"direct6":205.48292381446956},
+"all":{"n":2215,"helped":1245,"worse":970,"loweredLow":356,"first":252.8880188970732,"base":221.33589757160343,"six":208.8789768869562,"direct6":196.86247774244222}}},
+"sf19":{"moves":{"status":"pass","lower":0.015267175572519083,"upper":0.09245122985581,"rows":{"all":{"n":1179,"gain":0.0534351145038168,"old":{"separated":0.44698897370653096,"reversed":0.2010178117048346,"cleanerLow":0.20865139949109415,"worseHigh":0.11195928753180662},
+"next":{"separated":0.4681933842239186,"reversed":0.16878710771840544,"cleanerLow":0.1993214588634436,"worseHigh":0.09245122985581}},
+"general":{"n":721,"gain":0.07212205270457692,"old":{"separated":0.44382801664355065,"reversed":0.1941747572815534,"cleanerLow":0.18307905686546463,"worseHigh":0.11095700416088766},
+"next":{"separated":0.478502080443828,"reversed":0.15672676837725383,"cleanerLow":0.15672676837725383,"worseHigh":0.10402219140083217}},
+"below":{"n":43,"gain":0.06976744186046507,"old":{"separated":0.46511627906976744,"reversed":0.13953488372093023,"cleanerLow":0.3488372093023256,"worseHigh":0.023255813953488372},
+"next":{"separated":0.4883720930232558,"reversed":0.09302325581395349,"cleanerLow":0.37209302325581395,"worseHigh":0}},
+"lower":{"n":207,"gain":0.05314009661835753,"old":{"separated":0.4492753623188406,"reversed":0.20772946859903382,"cleanerLow":0.30434782608695654,"worseHigh":0.09178743961352658},
+"next":{"separated":0.46859903381642515,"reversed":0.17391304347826086,"cleanerLow":0.30434782608695654,"worseHigh":0.05314009661835749}},
+"midLow":{"n":335,"gain":0.03880597014925374,"old":{"separated":0.4597014925373134,"reversed":0.21492537313432836,"cleanerLow":0.20597014925373133,"worseHigh":0.11940298507462686},
+"next":{"separated":0.4597014925373134,"reversed":0.1761194029850746,"cleanerLow":0.20597014925373133,"worseHigh":0.11343283582089553}},
+"midHigh":{"n":433,"gain":0.05080831408775979,"old":{"separated":0.44341801385681295,"reversed":0.19399538106235567,"cleanerLow":0.19399538106235567,"worseHigh":0.09930715935334873},
+"next":{"separated":0.4665127020785219,"reversed":0.16628175519630484,"cleanerLow":0.16397228637413394,"worseHigh":0.08775981524249422}},
+"upper":{"n":161,"gain":0.08695652173913043,"old":{"separated":0.422360248447205,"reversed":0.19875776397515527,"cleanerLow":0.09316770186335403,"worseHigh":0.18012422360248448},
+"next":{"separated":0.484472049689441,"reversed":0.17391304347826086,"cleanerLow":0.09937888198757763,"worseHigh":0.13664596273291926}}}},
+"peer":{"status":"fail","lower":0.026293469041560644,"upper":0.10347752332485156,"rows":{"all":{"n":1179,"gain":0.06446140797285838,"old":{"separated":0.4529262086513995,"reversed":0.21119592875318066,"cleanerLow":0.1636980491942324,"worseHigh":0.1297709923664122},
+"next":{"separated":0.48091603053435117,"reversed":0.17472434266327397,"cleanerLow":0.1594571670907549,"worseHigh":0.11704834605597965}},
+"general":{"n":721,"gain":0.08737864077669896,"old":{"separated":0.4549237170596394,"reversed":0.20527045769764216,"cleanerLow":0.17059639389736478,"worseHigh":0.11650485436893204},
+"next":{"separated":0.49653259361997226,"reversed":0.15950069348127602,"cleanerLow":0.15811373092926492,"worseHigh":0.11095700416088766}},
+"below":{"n":43,"gain":-0.023255813953488413,"old":{"separated":0.5116279069767442,"reversed":0.20930232558139536,"cleanerLow":0.11627906976744186,"worseHigh":0.06976744186046512},
+"next":{"separated":0.4883720930232558,"reversed":0.20930232558139536,"cleanerLow":0.23255813953488372,"worseHigh":0.023255813953488372}},
+"lower":{"n":207,"gain":0.08212560386473428,"old":{"separated":0.45410628019323673,"reversed":0.22705314009661837,"cleanerLow":0.15942028985507245,"worseHigh":0.13526570048309178},
+"next":{"separated":0.4830917874396135,"reversed":0.17391304347826086,"cleanerLow":0.1642512077294686,"worseHigh":0.10144927536231885}},
+"midLow":{"n":335,"gain":0.05970149253731344,"old":{"separated":0.45671641791044776,"reversed":0.208955223880597,"cleanerLow":0.14328358208955225,"worseHigh":0.14029850746268657},
+"next":{"separated":0.48059701492537316,"reversed":0.17313432835820897,"cleanerLow":0.11044776119402985,"worseHigh":0.15522388059701492}},
+"midHigh":{"n":433,"gain":0.04849884526558887,"old":{"separated":0.44803695150115475,"reversed":0.20323325635103925,"cleanerLow":0.17551963048498845,"worseHigh":0.11547344110854503},
+"next":{"separated":0.4665127020785219,"reversed":0.17321016166281755,"cleanerLow":0.17782909930715934,"worseHigh":0.11085450346420324}},
+"upper":{"n":161,"gain":0.11801242236024842,"old":{"separated":0.4409937888198758,"reversed":0.21739130434782608,"cleanerLow":0.19254658385093168,"worseHigh":0.15527950310559005},
+"next":{"separated":0.515527950310559,"reversed":0.17391304347826086,"cleanerLow":0.18633540372670807,"worseHigh":0.09937888198757763}}}}},
+"sf18":{"moves":{"status":"pass","lower":0.06870229007633588,"upper":0.1433418150975403,"rows":{"all":{"n":1179,"gain":0.10602205258693806,"old":{"separated":0.44189991518235794,"reversed":0.20780322307039864,"cleanerLow":0.21204410517387617,"worseHigh":0.10602205258693809},
+"next":{"separated":0.48770144189991516,"reversed":0.1475826972010178,"cleanerLow":0.19592875318066158,"worseHigh":0.07972858354537744}},
+"general":{"n":721,"gain":0.09708737864077668,"old":{"separated":0.44660194174757284,"reversed":0.20110957004160887,"cleanerLow":0.18723994452149792,"worseHigh":0.10540915395284327},
+"next":{"separated":0.49514563106796117,"reversed":0.15256588072122051,"cleanerLow":0.17059639389736478,"worseHigh":0.09015256588072122}},
+"below":{"n":43,"gain":0.09302325581395343,"old":{"separated":0.4186046511627907,"reversed":0.13953488372093023,"cleanerLow":0.4418604651162791,"worseHigh":0.046511627906976744},
+"next":{"separated":0.4186046511627907,"reversed":0.046511627906976744,"cleanerLow":0.4186046511627907,"worseHigh":0}},
+"lower":{"n":207,"gain":0.14492753623188404,"old":{"separated":0.4492753623188406,"reversed":0.2222222222222222,"cleanerLow":0.2995169082125604,"worseHigh":0.08695652173913043},
+"next":{"separated":0.4830917874396135,"reversed":0.1111111111111111,"cleanerLow":0.30434782608695654,"worseHigh":0.057971014492753624}},
+"midLow":{"n":335,"gain":0.1164179104477612,"old":{"separated":0.44776119402985076,"reversed":0.21791044776119403,"cleanerLow":0.2,"worseHigh":0.10746268656716418},
+"next":{"separated":0.4955223880597015,"reversed":0.14925373134328357,"cleanerLow":0.18208955223880596,"worseHigh":0.07462686567164178}},
+"midHigh":{"n":433,"gain":0.0900692840646651,"old":{"separated":0.43648960739030024,"reversed":0.19861431870669746,"cleanerLow":0.19399538106235567,"worseHigh":0.09237875288683603},
+"next":{"separated":0.49653579676674364,"reversed":0.16859122401847576,"cleanerLow":0.16628175519630484,"worseHigh":0.07621247113163972}},
+"upper":{"n":161,"gain":0.08074534161490687,"old":{"separated":0.4409937888198758,"reversed":0.2111801242236025,"cleanerLow":0.11180124223602485,"worseHigh":0.18012422360248448},
+"next":{"separated":0.4720496894409938,"reversed":0.16149068322981366,"cleanerLow":0.10559006211180125,"worseHigh":0.14906832298136646}}}},
+"peer":{"status":"fail","lower":0.07888040712468193,"upper":0.15351993214588636,"rows":{"all":{"n":1179,"gain":0.11620016963528407,"old":{"separated":0.448685326547922,"reversed":0.21034775233248515,"cleanerLow":0.16539440203562342,"worseHigh":0.12383375742154368},
+"next":{"separated":0.5072094995759118,"reversed":0.15267175572519084,"cleanerLow":0.15182357930449533,"worseHigh":0.09838846480067855}},
+"general":{"n":721,"gain":0.10402219140083213,"old":{"separated":0.4507628294036061,"reversed":0.19972260748959778,"cleanerLow":0.17614424410540916,"worseHigh":0.10679611650485436},
+"next":{"separated":0.5145631067961165,"reversed":0.15950069348127602,"cleanerLow":0.1664355062413315,"worseHigh":0.09292649098474341}},
+"below":{"n":43,"gain":0.06976744186046507,"old":{"separated":0.46511627906976744,"reversed":0.18604651162790697,"cleanerLow":0.16279069767441862,"worseHigh":0.046511627906976744},
+"next":{"separated":0.4883720930232558,"reversed":0.13953488372093023,"cleanerLow":0.23255813953488372,"worseHigh":0.023255813953488372}},
+"lower":{"n":207,"gain":0.17391304347826086,"old":{"separated":0.46859903381642515,"reversed":0.2222222222222222,"cleanerLow":0.1642512077294686,"worseHigh":0.1497584541062802},
+"next":{"separated":0.5314009661835749,"reversed":0.1111111111111111,"cleanerLow":0.13043478260869565,"worseHigh":0.09178743961352658}},
+"midLow":{"n":335,"gain":0.1552238805970149,"old":{"separated":0.43582089552238806,"reversed":0.21791044776119403,"cleanerLow":0.13134328358208955,"worseHigh":0.14029850746268657},
+"next":{"separated":0.5134328358208955,"reversed":0.14029850746268657,"cleanerLow":0.09850746268656717,"worseHigh":0.11044776119402985}},
+"midHigh":{"n":433,"gain":0.07159353348729791,"old":{"separated":0.44803695150115475,"reversed":0.20092378752886836,"cleanerLow":0.17782909930715934,"worseHigh":0.10623556581986143},
+"next":{"separated":0.49191685912240185,"reversed":0.17321016166281755,"cleanerLow":0.16859122401847576,"worseHigh":0.09468822170900693}},
+"upper":{"n":161,"gain":0.09316770186335399,"old":{"separated":0.4472049689440994,"reversed":0.2111801242236025,"cleanerLow":0.20496894409937888,"worseHigh":0.12422360248447205},
+"next":{"separated":0.5093167701863354,"reversed":0.18012422360248448,"cleanerLow":0.2236024844720497,"worseHigh":0.11180124223602485}}}}}};
+const el=id=>document.getElementById(id);
+let engine='sf19',clock='timed',method='moves';
+const pct=n=>(100*n).toFixed(1)+'%';
+const signed=n=>(n>0?'+':'')+(100*n).toFixed(1);
+const stat=(title,n,desc)=>'<div class="stat"><small>'+title+'</small><strong>'+n+'</strong><span>'+desc+'</span></div>';
+function render(){
+  const k=el('group').value;
+  const s=data.history[clock][k],m=data[engine][method],p=m.rows[k];
+  el('sample').textContent=el('group').selectedOptions[0].text+' · '+s.n.toLocaleString('en-US')+' players. The general sample was taken first. The full sample includes extra lower-rated players. Rating bands include players from both groups.';
+  el('method').textContent=method==='moves'?'Moves only ranks game quality against the full training reference below 2500 without using the player’s rating.':'With rating ranks game quality against similar-rated peers. The player’s recorded strength is kept separate.';
+  el('bars').innerHTML=[['Original',p.old],['New rule',p.next]].map(([label,v])=>
+    '<div class="bar"><div class="row"><b>'+label+'</b><span>'+Math.round(v.separated*p.n)+' clear leads · '+Math.round(v.reversed*p.n)+' reversals</span></div>'+
+    '<div class="track" aria-hidden="true"><b style="width:'+pct(v.separated)+'"></b><i style="margin-left:auto;width:'+pct(v.reversed)+'"></i></div></div>').join('');
+  el('stats').innerHTML=stat('Eligible pairs',p.n,'one per player')+stat('Reversals',signed(p.next.reversed-p.old.reversed),'percentage point change')+
+    stat('Net separation',signed(p.gain),'percentage point change');
+  el('note').textContent=k==='all'?'Adjusted interval from '+signed(m.lower)+' to '+signed(m.upper)+' points. Full comparison status for this method and engine — '+m.status+'.':'This is a descriptive subgroup. Select All players to see the adjusted uncertainty interval.';
+  el('tails').innerHTML=[['Cleaner game low','cleanerLow'],['Other game high','worseHigh']].map(([label,key])=>
+    '<tr><th scope="row">'+label+'</th><td>'+pct(p.old[key])+'</td><td>'+pct(p.next[key])+'</td><td>'+signed(p.next[key]-p.old[key])+' pts</td></tr>').join('');
+  el('history').innerHTML=[['First game','first'],['Three games','base'],['Six games','six'],['Direct six-game fit','direct6']].map(([label,key])=>
+    '<div class="bar"><div class="row"><b>'+label+'</b><span>'+s[key].toFixed(1)+' points</span></div><div class="track" aria-hidden="true"><b style="width:'+pct(s[key]/500)+'"></b></div></div>').join('');
+  el('risk').textContent='Using six games instead of three brought '+s.helped+' players closer and moved '+s.worse+' farther away. '+s.loweredLow+' already-low or correct estimates fell further.';
+  el('outcome').textContent=data.conclusion;
+}
+for(const ids of [['sf19','sf18'],['timed','plain'],['moves','peer']]){
+  for(const id of ids)el(id).onclick=()=>{
+    if(ids[0]==='sf19')engine=id;else if(ids[0]==='timed')clock=id;else method=id;
+    for(const k of ids)el(k).setAttribute('aria-pressed',String(k===id));
+    render();
+  };
+}
+el('group').onchange=render;
+render();
+</script>
+</html>
