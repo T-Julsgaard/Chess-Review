@@ -1,0 +1,22 @@
+{
+  "revision": "255071d3c91af7536ae25d8c727413921c151276",
+  "code": {
+    "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+    "research/experiments/E296-protect-strength/panel.mjs": "71ceb8a55978c4517677534dc42f42a3433e4b7c3a9189bf1240eee19fe665c4",
+    "research/datasets/D016-protected-history/manifest.json": "008f8b69f629b7cebbf1382beb09f79d154bbcea806cac1a0917baa722d45890",
+    "research/datasets/D006-high-ratings/manifest.json": "0973ffa90cfb90a3268ae7f7ebba57590dd870857497ddaf97e7e4d01b450938",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8"
+  },
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "accounts": 68284,
+  "games": 41877,
+  "file": {
+    "bytes": 3902545,
+    "sha256": "665c2ca5cdd55706ff9e55de3f131792734be661ca10cda961f65f6e979582b2",
+    "uncompressedSha256": "19c2d3deaf7058e974445d90801e18ac12f453d44ed5c88d4ae6a73c59f568f3"
+  },
+  "command": "node research/experiments/E297-longer-history/prior.mjs register",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 216687
+}
