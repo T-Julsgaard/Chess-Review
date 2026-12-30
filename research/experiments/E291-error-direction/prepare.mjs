@@ -107,7 +107,10 @@ for(const role of ['train','validation','reference']){
   }
 }
 const peers=rows.filter(r=>r.role==='train'?r.y<2500:r.role==='reference'&&r.y<1000);
-assert.deepEqual(peers.map(r=>({rating:r.y,sf19:r.sf19.quality,sf18:r.sf18.quality})),database.rows);
+// JSON serializes a loss of -0 as 0. Compare identical serializations
+// and emit only digests on failure.
+const actual=peers.map(r=>({rating:r.y,sf19:r.sf19.quality,sf18:r.sf18.quality}));
+assert.equal(hash(json(actual)),hash(json(database.rows)));
 for(const e of engines){
   crossfit(rows,e,e3[e]);
   console.log('Cross-fitted',e);
