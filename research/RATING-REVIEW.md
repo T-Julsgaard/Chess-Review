@@ -1,6 +1,6 @@
 # Rating research · Readiness checklist
 
-2026-12-30. **Ready for design review. No numerical replacement
+2026-12-31. **Ready for design review. No numerical replacement
 cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
@@ -8,6 +8,15 @@ or external sharing.
 [E310](experiments/E310-engine-switch/RESULT.md) found a 300-point or
 larger change on 27.3% of peer comparisons below 2500 versus 2.1% for
 Moves only on the same games. Keep the engine fixed when comparing models.
+
+[E311](experiments/E311-sf19-peers/RESULT.md) found an SF19-specific
+accuracy model with a rule for lost endings scored 66.2% on tactical
+comparisons versus 60.1% for current SF19 Peers. It tied Moves only
+and passed the performance checks. It did worse than the account rating
+for predicting later results. Test the cutoff and 852 further reductions
+of already below-account estimates before considering a rollout. This
+model is only in the [offline comparison](experiments/E311-sf19-peers/report.html).
+Developer tools still use the previously approved comparison.
 
 ## Compare your own games
 

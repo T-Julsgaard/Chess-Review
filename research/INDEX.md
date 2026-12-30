@@ -1,6 +1,9 @@
 # Research index
 
-Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E311](experiments/E311-sf19-peers/RESULT.md) improved SF19 Peers on
+same-player tactical comparisons from 60.1% to 66.2%, tying Moves only.
+Strength and absolute rating concerns remain. [Compare groups](experiments/E311-sf19-peers/report.html).
 [E310](experiments/E310-engine-switch/RESULT.md) found peer estimates changed
 by at least 300 on 695 of 2,549 sides below 2500 when switching engines.
 [E309](experiments/E309-depth-context/RESULT.md) found the SF19
@@ -192,6 +195,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F052 | [Large disagreements](findings/F052-protected-corrections.md) | recorded | Bounded correction cannot reach target on D017 | No substitution |
 | E309 | [Depth-16 context](experiments/E309-depth-context/RESULT.md) | reproduced | Separate SF18 and SF19 effects | Development only |
 | E310 | [Engine switch](experiments/E310-engine-switch/RESULT.md) | reproduced | Paired peer and Moves only changes | Development only, hold default |
+| E311 | [SF19 peers](experiments/E311-sf19-peers/RESULT.md) | reproduced | Accuracy and lost endings | Ending rule passed development performance checks only |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

@@ -1,0 +1,1256 @@
+{
+  "training": {
+    "sides": 5700,
+    "trimmed": 414
+  },
+  "validation": {
+    "sides": 1800,
+    "later": 150,
+    "loss": {
+      "account": {
+        "logLoss": 0.6893942336273151,
+        "brier": 0.23641311540033486
+      },
+      "shipped": {
+        "logLoss": 0.9690789980916155,
+        "brier": 0.3111759985593146
+      },
+      "wdl": {
+        "logLoss": 0.9951790257817231,
+        "brier": 0.31566188445213145,
+        "account": {
+          "gain": -0.3057847921544077,
+          "lower": -0.47149751063764983,
+          "upper": -0.14628283149407773
+        },
+        "shipped": {
+          "gain": -0.026100027690108017,
+          "lower": -0.044294192685141724,
+          "upper": -0.009356114326551276
+        },
+        "pass": false
+      },
+      "accuracy": {
+        "logLoss": 1.0067184703141887,
+        "brier": 0.3242971129011021,
+        "account": {
+          "gain": -0.317324236686873,
+          "lower": -0.49259816965976333,
+          "upper": -0.15835664315246337
+        },
+        "shipped": {
+          "gain": -0.037639472222573446,
+          "lower": -0.17637753599969166,
+          "upper": 0.09473141520145939
+        },
+        "pass": false
+      },
+      "ending": {
+        "logLoss": 0.9949226277685852,
+        "brier": 0.3195784915001549,
+        "account": {
+          "gain": -0.3055283941412702,
+          "lower": -0.4785072591227544,
+          "upper": -0.14750953052811483
+        },
+        "shipped": {
+          "gain": -0.02584362967697058,
+          "lower": -0.16978494520032755,
+          "upper": 0.10893629398632347
+        },
+        "pass": false
+      }
+    },
+    "quality": {
+      "wdl": {
+        "marginal": 2.037929034957213,
+        "local": 2.0080676650789164,
+        "gain": 0.029861369878291646,
+        "lower": 0.010090977789161007,
+        "upper": 0.04951143191478367,
+        "pass": false
+      },
+      "accuracy": {
+        "marginal": 4.6512623194636005,
+        "local": 4.388281334765421,
+        "gain": 0.26298098469817954,
+        "lower": 0.193136941853344,
+        "upper": 0.3336998257513252,
+        "pass": true
+      },
+      "ending": {
+        "marginal": 4.756834198835881,
+        "local": 4.488117320984168,
+        "gain": 0.26871687785172654,
+        "lower": 0.1973660010844502,
+        "upper": 0.3407881427344228,
+        "pass": true
+      }
+    },
+    "distribution": {
+      "games": 1800,
+      "shipped": {
+        "supported": 1800,
+        "deciles": [
+          165,
+          140,
+          203,
+          188,
+          189,
+          183,
+          183,
+          220,
+          190,
+          139
+        ],
+        "minEffective": 189.77630589546567,
+        "same": 130,
+        "up300": 0,
+        "down300": 0,
+        "alreadyBelow": 808,
+        "lowerAgain": 0,
+        "tails": 147,
+        "up100": 147,
+        "down100": 0,
+        "samePrefix": 0,
+        "meanShift": 347.9591836734694
+      },
+      "wdl": {
+        "supported": 1800,
+        "deciles": [
+          180,
+          186,
+          201,
+          182,
+          175,
+          173,
+          169,
+          187,
+          188,
+          159
+        ],
+        "minEffective": 253.68188971690066,
+        "same": 120,
+        "up300": 0,
+        "down300": 3,
+        "alreadyBelow": 808,
+        "lowerAgain": 436,
+        "tails": 147,
+        "up100": 147,
+        "down100": 0,
+        "samePrefix": 0,
+        "meanShift": 360.8843537414966
+      },
+      "accuracy": {
+        "supported": 1800,
+        "deciles": [
+          169,
+          180,
+          184,
+          173,
+          214,
+          178,
+          187,
+          179,
+          173,
+          163
+        ],
+        "minEffective": 253.68188971690066,
+        "same": 130,
+        "up300": 238,
+        "down300": 264,
+        "alreadyBelow": 808,
+        "lowerAgain": 220,
+        "tails": 147,
+        "up100": 76,
+        "down100": 23,
+        "samePrefix": 15,
+        "meanShift": 105.10204081632654
+      },
+      "ending": {
+        "supported": 1800,
+        "deciles": [
+          178,
+          167,
+          193,
+          169,
+          201,
+          197,
+          187,
+          173,
+          173,
+          162
+        ],
+        "minEffective": 253.68188971690066,
+        "same": 130,
+        "up300": 238,
+        "down300": 267,
+        "alreadyBelow": 808,
+        "lowerAgain": 217,
+        "tails": 147,
+        "up100": 0,
+        "down100": 0,
+        "samePrefix": 147,
+        "meanShift": 0
+      }
+    },
+    "fullCoverage": true
+  },
+  "performance": {
+    "all": {
+      "pairs": 1179,
+      "account": {
+        "wins": 71,
+        "ties": 972,
+        "rate": 0.4724342663273961
+      },
+      "moves": {
+        "wins": 754,
+        "ties": 54,
+        "rate": 0.6624257845631891
+      },
+      "shipped": {
+        "wins": 680,
+        "ties": 58,
+        "rate": 0.6013570822731128
+      },
+      "wdl": {
+        "wins": 686,
+        "ties": 49,
+        "rate": 0.602629346904156
+      },
+      "accuracy": {
+        "wins": 757,
+        "ties": 55,
+        "rate": 0.6653944020356234,
+        "shipped": {
+          "gain": 0.0640373197625106,
+          "lower": 0.02714164546225615,
+          "upper": 0.10008481764206956
+        },
+        "wdl": {
+          "gain": 0.06276505513146735,
+          "lower": 0.02544529262086514,
+          "upper": 0.0996607294317218
+        }
+      },
+      "ending": {
+        "wins": 757,
+        "ties": 48,
+        "rate": 0.6624257845631891,
+        "shipped": {
+          "gain": 0.061068702290076333,
+          "lower": 0.02374893977947413,
+          "upper": 0.09754028837998303
+        },
+        "wdl": {
+          "gain": 0.05979643765903308,
+          "lower": 0.022476675148430873,
+          "upper": 0.09669211195928754
+        }
+      }
+    },
+    "subsets": {
+      "sameResult": {
+        "pairs": 530,
+        "account": {
+          "wins": 42,
+          "ties": 438,
+          "rate": 0.49245283018867925
+        },
+        "moves": {
+          "wins": 317,
+          "ties": 24,
+          "rate": 0.620754716981132
+        },
+        "shipped": {
+          "wins": 292,
+          "ties": 22,
+          "rate": 0.5716981132075472
+        },
+        "wdl": {
+          "wins": 294,
+          "ties": 22,
+          "rate": 0.5754716981132075
+        },
+        "accuracy": {
+          "wins": 305,
+          "ties": 27,
+          "rate": 0.6009433962264151
+        },
+        "ending": {
+          "wins": 305,
+          "ties": 24,
+          "rate": 0.5981132075471698
+        }
+      },
+      "general": {
+        "pairs": 721,
+        "account": {
+          "wins": 33,
+          "ties": 610,
+          "rate": 0.46879334257975036
+        },
+        "moves": {
+          "wins": 458,
+          "ties": 41,
+          "rate": 0.6636615811373093
+        },
+        "shipped": {
+          "wins": 414,
+          "ties": 37,
+          "rate": 0.5998613037447988
+        },
+        "wdl": {
+          "wins": 418,
+          "ties": 35,
+          "rate": 0.6040221914008321
+        },
+        "accuracy": {
+          "wins": 461,
+          "ties": 39,
+          "rate": 0.6664355062413315
+        },
+        "ending": {
+          "wins": 464,
+          "ties": 30,
+          "rate": 0.6643550624133149
+        }
+      },
+      "below": {
+        "pairs": 43,
+        "account": {
+          "wins": 3,
+          "ties": 32,
+          "rate": 0.4418604651162791
+        },
+        "moves": {
+          "wins": 26,
+          "ties": 1,
+          "rate": 0.6162790697674418
+        },
+        "shipped": {
+          "wins": 25,
+          "ties": 0,
+          "rate": 0.5813953488372093
+        },
+        "wdl": {
+          "wins": 25,
+          "ties": 0,
+          "rate": 0.5813953488372093
+        },
+        "accuracy": {
+          "wins": 26,
+          "ties": 2,
+          "rate": 0.627906976744186
+        },
+        "ending": {
+          "wins": 26,
+          "ties": 1,
+          "rate": 0.6162790697674418
+        }
+      },
+      "lower": {
+        "pairs": 207,
+        "account": {
+          "wins": 19,
+          "ties": 164,
+          "rate": 0.48792270531400966
+        },
+        "moves": {
+          "wins": 131,
+          "ties": 4,
+          "rate": 0.642512077294686
+        },
+        "shipped": {
+          "wins": 120,
+          "ties": 9,
+          "rate": 0.6014492753623188
+        },
+        "wdl": {
+          "wins": 119,
+          "ties": 8,
+          "rate": 0.5942028985507246
+        },
+        "accuracy": {
+          "wins": 145,
+          "ties": 6,
+          "rate": 0.714975845410628
+        },
+        "ending": {
+          "wins": 141,
+          "ties": 9,
+          "rate": 0.7028985507246377
+        }
+      },
+      "midLow": {
+        "pairs": 335,
+        "account": {
+          "wins": 18,
+          "ties": 282,
+          "rate": 0.4746268656716418
+        },
+        "moves": {
+          "wins": 216,
+          "ties": 21,
+          "rate": 0.6761194029850747
+        },
+        "shipped": {
+          "wins": 193,
+          "ties": 16,
+          "rate": 0.6
+        },
+        "wdl": {
+          "wins": 194,
+          "ties": 16,
+          "rate": 0.6029850746268657
+        },
+        "accuracy": {
+          "wins": 211,
+          "ties": 16,
+          "rate": 0.6537313432835821
+        },
+        "ending": {
+          "wins": 215,
+          "ties": 11,
+          "rate": 0.6582089552238806
+        }
+      },
+      "midHigh": {
+        "pairs": 433,
+        "account": {
+          "wins": 24,
+          "ties": 356,
+          "rate": 0.4665127020785219
+        },
+        "moves": {
+          "wins": 277,
+          "ties": 20,
+          "rate": 0.6628175519630485
+        },
+        "shipped": {
+          "wins": 254,
+          "ties": 25,
+          "rate": 0.6154734411085451
+        },
+        "wdl": {
+          "wins": 259,
+          "ties": 18,
+          "rate": 0.6189376443418014
+        },
+        "accuracy": {
+          "wins": 271,
+          "ties": 23,
+          "rate": 0.6524249422632794
+        },
+        "ending": {
+          "wins": 272,
+          "ties": 20,
+          "rate": 0.651270207852194
+        }
+      },
+      "upper": {
+        "pairs": 161,
+        "account": {
+          "wins": 7,
+          "ties": 138,
+          "rate": 0.4720496894409938
+        },
+        "moves": {
+          "wins": 104,
+          "ties": 8,
+          "rate": 0.6708074534161491
+        },
+        "shipped": {
+          "wins": 88,
+          "ties": 8,
+          "rate": 0.5714285714285714
+        },
+        "wdl": {
+          "wins": 89,
+          "ties": 7,
+          "rate": 0.5745341614906833
+        },
+        "accuracy": {
+          "wins": 104,
+          "ties": 8,
+          "rate": 0.6708074534161491
+        },
+        "ending": {
+          "wins": 103,
+          "ties": 7,
+          "rate": 0.6614906832298136
+        }
+      }
+    },
+    "screens": {
+      "all": {
+        "games": 6645,
+        "shipped": {
+          "supported": 6645,
+          "deciles": [
+            582,
+            574,
+            648,
+            659,
+            629,
+            767,
+            688,
+            777,
+            708,
+            613
+          ],
+          "minEffective": 172.21233991048936,
+          "same": 522,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 2847,
+          "lowerAgain": 0,
+          "tails": 506,
+          "up100": 505,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 306.8181818181818
+        },
+        "wdl": {
+          "supported": 6645,
+          "deciles": [
+            661,
+            689,
+            686,
+            646,
+            651,
+            623,
+            700,
+            655,
+            653,
+            681
+          ],
+          "minEffective": 220.6936057391477,
+          "same": 450,
+          "up300": 0,
+          "down300": 5,
+          "alreadyBelow": 2847,
+          "lowerAgain": 1696,
+          "tails": 506,
+          "up100": 502,
+          "down100": 0,
+          "samePrefix": 1,
+          "meanShift": 317.39130434782606
+        },
+        "accuracy": {
+          "supported": 6645,
+          "deciles": [
+            742,
+            577,
+            612,
+            717,
+            649,
+            653,
+            588,
+            663,
+            711,
+            733
+          ],
+          "minEffective": 220.6936057391477,
+          "same": 450,
+          "up300": 912,
+          "down300": 1048,
+          "alreadyBelow": 2847,
+          "lowerAgain": 866,
+          "tails": 506,
+          "up100": 243,
+          "down100": 124,
+          "samePrefix": 52,
+          "meanShift": 58.99209486166008
+        },
+        "ending": {
+          "supported": 6645,
+          "deciles": [
+            736,
+            553,
+            617,
+            707,
+            645,
+            659,
+            613,
+            669,
+            713,
+            733
+          ],
+          "minEffective": 220.6936057391477,
+          "same": 431,
+          "up300": 930,
+          "down300": 1038,
+          "alreadyBelow": 2847,
+          "lowerAgain": 852,
+          "tails": 506,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 506,
+          "meanShift": 0
+        }
+      },
+      "general": {
+        "games": 4500,
+        "shipped": {
+          "supported": 4500,
+          "deciles": [
+            398,
+            378,
+            429,
+            450,
+            426,
+            535,
+            496,
+            541,
+            453,
+            394
+          ],
+          "minEffective": 342.0622901050876,
+          "same": 347,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 1915,
+          "lowerAgain": 0,
+          "tails": 326,
+          "up100": 326,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 311.9631901840491
+        },
+        "wdl": {
+          "supported": 4500,
+          "deciles": [
+            437,
+            467,
+            452,
+            433,
+            433,
+            437,
+            497,
+            455,
+            432,
+            457
+          ],
+          "minEffective": 572.5604196951732,
+          "same": 311,
+          "up300": 0,
+          "down300": 3,
+          "alreadyBelow": 1915,
+          "lowerAgain": 1056,
+          "tails": 326,
+          "up100": 326,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 326.99386503067484
+        },
+        "accuracy": {
+          "supported": 4500,
+          "deciles": [
+            482,
+            370,
+            424,
+            467,
+            442,
+            446,
+            414,
+            464,
+            487,
+            504
+          ],
+          "minEffective": 572.5604196951732,
+          "same": 311,
+          "up300": 631,
+          "down300": 653,
+          "alreadyBelow": 1915,
+          "lowerAgain": 563,
+          "tails": 326,
+          "up100": 160,
+          "down100": 77,
+          "samePrefix": 32,
+          "meanShift": 59.355828220858896
+        },
+        "ending": {
+          "supported": 4500,
+          "deciles": [
+            482,
+            361,
+            418,
+            480,
+            434,
+            436,
+            423,
+            467,
+            493,
+            506
+          ],
+          "minEffective": 572.5604196951732,
+          "same": 290,
+          "up300": 636,
+          "down300": 648,
+          "alreadyBelow": 1915,
+          "lowerAgain": 556,
+          "tails": 326,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 326,
+          "meanShift": 0
+        }
+      },
+      "below": {
+        "games": 171,
+        "shipped": {
+          "supported": 171,
+          "deciles": [
+            20,
+            9,
+            24,
+            17,
+            18,
+            21,
+            15,
+            11,
+            22,
+            14
+          ],
+          "minEffective": 172.21233991048936,
+          "same": 18,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 81,
+          "lowerAgain": 0,
+          "tails": 17,
+          "up100": 17,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 282.3529411764706
+        },
+        "wdl": {
+          "supported": 171,
+          "deciles": [
+            27,
+            14,
+            23,
+            18,
+            22,
+            11,
+            18,
+            12,
+            15,
+            11
+          ],
+          "minEffective": 220.6936057391477,
+          "same": 9,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 81,
+          "lowerAgain": 67,
+          "tails": 17,
+          "up100": 15,
+          "down100": 0,
+          "samePrefix": 1,
+          "meanShift": 282.3529411764706
+        },
+        "accuracy": {
+          "supported": 171,
+          "deciles": [
+            31,
+            21,
+            19,
+            21,
+            17,
+            14,
+            7,
+            15,
+            13,
+            13
+          ],
+          "minEffective": 220.6936057391477,
+          "same": 9,
+          "up300": 12,
+          "down300": 43,
+          "alreadyBelow": 81,
+          "lowerAgain": 32,
+          "tails": 17,
+          "up100": 10,
+          "down100": 4,
+          "samePrefix": 2,
+          "meanShift": 135.2941176470588
+        },
+        "ending": {
+          "supported": 171,
+          "deciles": [
+            33,
+            19,
+            18,
+            16,
+            21,
+            15,
+            9,
+            15,
+            12,
+            13
+          ],
+          "minEffective": 220.6936057391477,
+          "same": 7,
+          "up300": 13,
+          "down300": 42,
+          "alreadyBelow": 81,
+          "lowerAgain": 33,
+          "tails": 17,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 17,
+          "meanShift": 0
+        }
+      },
+      "lower": {
+        "games": 852,
+        "shipped": {
+          "supported": 852,
+          "deciles": [
+            71,
+            88,
+            84,
+            86,
+            72,
+            97,
+            73,
+            78,
+            105,
+            98
+          ],
+          "minEffective": 354.87210228265263,
+          "same": 65,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 373,
+          "lowerAgain": 0,
+          "tails": 85,
+          "up100": 85,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 318.8235294117647
+        },
+        "wdl": {
+          "supported": 852,
+          "deciles": [
+            91,
+            92,
+            85,
+            86,
+            86,
+            78,
+            93,
+            63,
+            87,
+            91
+          ],
+          "minEffective": 720.9018615831345,
+          "same": 61,
+          "up300": 0,
+          "down300": 1,
+          "alreadyBelow": 373,
+          "lowerAgain": 270,
+          "tails": 85,
+          "up100": 84,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 325.29411764705884
+        },
+        "accuracy": {
+          "supported": 852,
+          "deciles": [
+            115,
+            89,
+            79,
+            100,
+            87,
+            72,
+            71,
+            84,
+            80,
+            75
+          ],
+          "minEffective": 720.9018615831345,
+          "same": 52,
+          "up300": 91,
+          "down300": 178,
+          "alreadyBelow": 373,
+          "lowerAgain": 141,
+          "tails": 85,
+          "up100": 40,
+          "down100": 23,
+          "samePrefix": 9,
+          "meanShift": 86.47058823529412
+        },
+        "ending": {
+          "supported": 852,
+          "deciles": [
+            116,
+            77,
+            94,
+            82,
+            89,
+            77,
+            79,
+            86,
+            77,
+            75
+          ],
+          "minEffective": 720.9018615831345,
+          "same": 54,
+          "up300": 97,
+          "down300": 187,
+          "alreadyBelow": 373,
+          "lowerAgain": 135,
+          "tails": 85,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 85,
+          "meanShift": 0
+        }
+      },
+      "midLow": {
+        "games": 1749,
+        "shipped": {
+          "supported": 1749,
+          "deciles": [
+            163,
+            151,
+            173,
+            154,
+            165,
+            186,
+            140,
+            215,
+            223,
+            179
+          ],
+          "minEffective": 390.03544208274593,
+          "same": 138,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 742,
+          "lowerAgain": 0,
+          "tails": 130,
+          "up100": 130,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 316.9230769230769
+        },
+        "wdl": {
+          "supported": 1749,
+          "deciles": [
+            186,
+            173,
+            181,
+            163,
+            170,
+            149,
+            166,
+            178,
+            183,
+            200
+          ],
+          "minEffective": 866.6234147635575,
+          "same": 107,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 742,
+          "lowerAgain": 410,
+          "tails": 130,
+          "up100": 130,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 320.7692307692308
+        },
+        "accuracy": {
+          "supported": 1749,
+          "deciles": [
+            198,
+            146,
+            161,
+            192,
+            173,
+            165,
+            155,
+            156,
+            193,
+            210
+          ],
+          "minEffective": 866.6234147635575,
+          "same": 119,
+          "up300": 247,
+          "down300": 293,
+          "alreadyBelow": 742,
+          "lowerAgain": 233,
+          "tails": 130,
+          "up100": 64,
+          "down100": 26,
+          "samePrefix": 14,
+          "meanShift": 73.46153846153847
+        },
+        "ending": {
+          "supported": 1749,
+          "deciles": [
+            192,
+            146,
+            149,
+            195,
+            171,
+            174,
+            156,
+            164,
+            196,
+            206
+          ],
+          "minEffective": 866.6234147635575,
+          "same": 124,
+          "up300": 254,
+          "down300": 293,
+          "alreadyBelow": 742,
+          "lowerAgain": 227,
+          "tails": 130,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 130,
+          "meanShift": 0
+        }
+      },
+      "midHigh": {
+        "games": 2568,
+        "shipped": {
+          "supported": 2568,
+          "deciles": [
+            222,
+            216,
+            229,
+            267,
+            253,
+            325,
+            307,
+            322,
+            230,
+            197
+          ],
+          "minEffective": 561.9410374036177,
+          "same": 213,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 1082,
+          "lowerAgain": 0,
+          "tails": 185,
+          "up100": 184,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 293.2432432432432
+        },
+        "wdl": {
+          "supported": 2568,
+          "deciles": [
+            254,
+            273,
+            263,
+            254,
+            257,
+            260,
+            271,
+            270,
+            235,
+            231
+          ],
+          "minEffective": 2964.7648304243357,
+          "same": 186,
+          "up300": 0,
+          "down300": 4,
+          "alreadyBelow": 1082,
+          "lowerAgain": 796,
+          "tails": 185,
+          "up100": 184,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 312.7027027027027
+        },
+        "accuracy": {
+          "supported": 2568,
+          "deciles": [
+            276,
+            224,
+            234,
+            270,
+            253,
+            265,
+            233,
+            264,
+            271,
+            278
+          ],
+          "minEffective": 2964.7648304243357,
+          "same": 182,
+          "up300": 358,
+          "down300": 367,
+          "alreadyBelow": 1082,
+          "lowerAgain": 316,
+          "tails": 185,
+          "up100": 84,
+          "down100": 49,
+          "samePrefix": 18,
+          "meanShift": 38.91891891891892
+        },
+        "ending": {
+          "supported": 2568,
+          "deciles": [
+            269,
+            214,
+            238,
+            274,
+            248,
+            266,
+            250,
+            260,
+            269,
+            280
+          ],
+          "minEffective": 2964.7648304243357,
+          "same": 169,
+          "up300": 365,
+          "down300": 355,
+          "alreadyBelow": 1082,
+          "lowerAgain": 311,
+          "tails": 185,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 185,
+          "meanShift": 0
+        }
+      },
+      "upper": {
+        "games": 1305,
+        "shipped": {
+          "supported": 1305,
+          "deciles": [
+            106,
+            110,
+            138,
+            135,
+            121,
+            138,
+            153,
+            151,
+            128,
+            125
+          ],
+          "minEffective": 347.5694371661829,
+          "same": 88,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 569,
+          "lowerAgain": 0,
+          "tails": 89,
+          "up100": 89,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 313.4831460674157
+        },
+        "wdl": {
+          "supported": 1305,
+          "deciles": [
+            103,
+            137,
+            134,
+            125,
+            116,
+            125,
+            152,
+            132,
+            133,
+            148
+          ],
+          "minEffective": 572.5604196951732,
+          "same": 87,
+          "up300": 0,
+          "down300": 0,
+          "alreadyBelow": 569,
+          "lowerAgain": 153,
+          "tails": 89,
+          "up100": 89,
+          "down100": 0,
+          "samePrefix": 0,
+          "meanShift": 321.34831460674155
+        },
+        "accuracy": {
+          "supported": 1305,
+          "deciles": [
+            122,
+            97,
+            119,
+            134,
+            119,
+            137,
+            122,
+            144,
+            154,
+            157
+          ],
+          "minEffective": 572.5604196951732,
+          "same": 88,
+          "up300": 204,
+          "down300": 167,
+          "alreadyBelow": 569,
+          "lowerAgain": 144,
+          "tails": 89,
+          "up100": 45,
+          "down100": 22,
+          "samePrefix": 9,
+          "meanShift": 38.764044943820224
+        },
+        "ending": {
+          "supported": 1305,
+          "deciles": [
+            126,
+            97,
+            118,
+            140,
+            116,
+            127,
+            119,
+            144,
+            159,
+            159
+          ],
+          "minEffective": 572.5604196951732,
+          "same": 77,
+          "up300": 201,
+          "down300": 161,
+          "alreadyBelow": 569,
+          "lowerAgain": 146,
+          "tails": 89,
+          "up100": 0,
+          "down100": 0,
+          "samePrefix": 89,
+          "meanShift": 0
+        }
+      }
+    },
+    "decision": {
+      "accuracy": {
+        "rank": true,
+        "blocked": [],
+        "tails": false,
+        "coverage": true,
+        "responsiveness": true,
+        "pass": false
+      },
+      "ending": {
+        "rank": true,
+        "blocked": [],
+        "tails": true,
+        "coverage": true,
+        "responsiveness": true,
+        "pass": true
+      }
+    }
+  }
+}

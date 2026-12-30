@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockfish 19 Lite • Peer model comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b20;color:#eff4f4;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:40px auto}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:12px 0}
+h2{font-size:22px;margin:0 0 7px}p{color:#bdcdd2;margin:6px 0 14px;max-width:85ch}
+header,section{margin-bottom:20px}section{border:1px solid #36444a;border-radius:16px;background:#1a262c;padding:clamp(15px,3vw,26px)}
+strong,a{color:#b7ec8e}label,small{font-size:14px;color:#c3d2d7}small{display:block}
+select{font:inherit;background:#253841;color:#fff;border:1px solid #698089;border-radius:7px;padding:8px 12px;max-width:100%}
+.row{display:grid;grid-template-columns:145px 1fr 65px;align-items:center;gap:14px;margin:14px 0}
+.track{height:16px;background:#0d191e;border-radius:3px;overflow:hidden}.track div{height:100%;background:#a6d982}
+.row:nth-child(-n+2) .track div{background:#87b8d2}.row:nth-child(5) .track div{background:#c9b0ee}
+b,td{font-variant-numeric:tabular-nums}b{text-align:right}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #37464e}th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:#c3d2d7}.scroll{overflow:auto}footer{margin:24px 0;color:#b9c9d0}
+@media(max-width:550px){.row{grid-template-columns:98px 1fr 55px;gap:8px;font-size:14px}main{margin:20px auto}}
+</style>
+<main><header><strong>RESEARCH &nbsp; / &nbsp; E311 &nbsp; / &nbsp; STOCKFISH 19 LITE</strong>
+<h1>Which game was played better?</h1>
+<p>Compare two games by the same player. An automated legal-move check picks the one with a lower tactical error rate. It can miss strategy and misread sacrifices. These results are for development only. “Current” always means the existing Stockfish 19 Lite Peers calculation, even if your extension uses Stockfish 18.</p>
+<label for="group">Starting rating or sample &nbsp;</label>
+<select id="group"><option value="all">All players</option><option value="general">Unstratified sample</option>
+<option value="below">Below 800</option><option value="lower">800–999</option><option value="midLow">1000–1399</option>
+<option value="midHigh">1400–1799</option><option value="upper">1800–2499</option></select></header>
+<div id="results" aria-live="polite">
+<section><h2>How often did the cleaner game score higher?</h2><p id="pairs"></p><div id="chart"></div>
+<small>Each bar runs from 0 to 100%. A tie earns half a point. The target was a gain of at least three percentage points over both blue bars in the full sample, with statistical support. Only pairs separated by at least five percentage points in tactical error rate qualify.</small></section>
+<section><h2>How much does the ending matter?</h2><p id="tails"></p>
+<div class="scroll"><table><thead><tr><th>Peer model</th><th>Up ≥100</th><th>Down ≥100</th><th>Unchanged</th></tr></thead><tbody id="changes"></tbody></table></div>
+<p>The ending rule excludes qualifying final moves by design. An unchanged number here does not establish that it was the right estimate.</p>
+</section>
+<section><h2>How far did ratings move?</h2>
+<p id="risk"></p><div class="scroll"><table><thead><tr><th>Against Current</th><th>Up ≥300</th><th>Down ≥300</th><th>Lower again</th></tr></thead><tbody id="shifts"></tbody></table></div>
+<p>A below-account estimate can be justified by a poor game. The tactical check cannot tell us whether the number is too low.</p>
+<small id="frequency"></small></section></div>
+<section><h2>Which result can we trust?</h2><p>Only the ending rule passed all the performance checks in the full sample. It tied Moves only overall. There were just 43 qualifying pairs below 800, so treat that group cautiously.</p>
+<p>The separate test of 150 later game outcomes favored the recorded rating over every peer model. Keep a single game’s performance separate from a forecast of playing strength.</p></section>
+<section><h2>What changed?</h2>
+<p><strong>Current</strong> compares retained expected points from win/draw/loss probabilities. <strong>WDL refit</strong> uses that statistic with the same 5,700 training performances used by the two new models.</p>
+<p><strong>Accuracy</strong> compares displayed move quality against similarly rated players. <strong>Ending rule</strong> uses the same formula after setting aside a qualifying final stretch. Both retain the decisive mistake.</p>
+<p><strong>Moves only</strong> estimates strength without using the account rating. It is included as a separate benchmark. None of these comparisons establishes a player's long-term strength.</p></section>
+<footer><a href="RESULT.md">Full results and limits</a> &nbsp; · &nbsp; <a href="plan.md">Frozen protocol</a> &nbsp; · &nbsp; Local only, no production changes</footer>
+</main><script>
+const data={"all":{"pairs":{"pairs":1179,"shipped":{"rate":0.6013570822731128},"wdl":{"rate":0.602629346904156},"accuracy":{"rate":0.6653944020356234},"ending":{"rate":0.6624257845631891},"moves":{"rate":0.6624257845631891}},"screen":{"games":6645,"shipped":{"up100":505,"down100":0,"samePrefix":0,"tails":506,"same":522,"alreadyBelow":2847,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":502,"down100":0,"samePrefix":1,"tails":506,"same":450,"alreadyBelow":2847,"lowerAgain":1696,"up300":0,"down300":5},"accuracy":{"up100":243,"down100":124,"samePrefix":52,"tails":506,"same":450,"alreadyBelow":2847,"lowerAgain":866,"up300":912,"down300":1048},"ending":{"up100":0,"down100":0,"samePrefix":506,"tails":506,"same":431,"alreadyBelow":2847,"lowerAgain":852,"up300":930,"down300":1038}}},"general":{"pairs":{"pairs":721,"shipped":{"rate":0.5998613037447988},"wdl":{"rate":0.6040221914008321},"accuracy":{"rate":0.6664355062413315},"ending":{"rate":0.6643550624133149},"moves":{"rate":0.6636615811373093}},"screen":{"games":4500,"shipped":{"up100":326,"down100":0,"samePrefix":0,"tails":326,"same":347,"alreadyBelow":1915,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":326,"down100":0,"samePrefix":0,"tails":326,"same":311,"alreadyBelow":1915,"lowerAgain":1056,"up300":0,"down300":3},"accuracy":{"up100":160,"down100":77,"samePrefix":32,"tails":326,"same":311,"alreadyBelow":1915,"lowerAgain":563,"up300":631,"down300":653},"ending":{"up100":0,"down100":0,"samePrefix":326,"tails":326,"same":290,"alreadyBelow":1915,"lowerAgain":556,"up300":636,"down300":648}}},"below":{"pairs":{"pairs":43,"shipped":{"rate":0.5813953488372093},"wdl":{"rate":0.5813953488372093},"accuracy":{"rate":0.627906976744186},"ending":{"rate":0.6162790697674418},"moves":{"rate":0.6162790697674418}},"screen":{"games":171,"shipped":{"up100":17,"down100":0,"samePrefix":0,"tails":17,"same":18,"alreadyBelow":81,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":15,"down100":0,"samePrefix":1,"tails":17,"same":9,"alreadyBelow":81,"lowerAgain":67,"up300":0,"down300":0},"accuracy":{"up100":10,"down100":4,"samePrefix":2,"tails":17,"same":9,"alreadyBelow":81,"lowerAgain":32,"up300":12,"down300":43},"ending":{"up100":0,"down100":0,"samePrefix":17,"tails":17,"same":7,"alreadyBelow":81,"lowerAgain":33,"up300":13,"down300":42}}},"lower":{"pairs":{"pairs":207,"shipped":{"rate":0.6014492753623188},"wdl":{"rate":0.5942028985507246},"accuracy":{"rate":0.714975845410628},"ending":{"rate":0.7028985507246377},"moves":{"rate":0.642512077294686}},"screen":{"games":852,"shipped":{"up100":85,"down100":0,"samePrefix":0,"tails":85,"same":65,"alreadyBelow":373,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":84,"down100":0,"samePrefix":0,"tails":85,"same":61,"alreadyBelow":373,"lowerAgain":270,"up300":0,"down300":1},"accuracy":{"up100":40,"down100":23,"samePrefix":9,"tails":85,"same":52,"alreadyBelow":373,"lowerAgain":141,"up300":91,"down300":178},"ending":{"up100":0,"down100":0,"samePrefix":85,"tails":85,"same":54,"alreadyBelow":373,"lowerAgain":135,"up300":97,"down300":187}}},"midLow":{"pairs":{"pairs":335,"shipped":{"rate":0.6},"wdl":{"rate":0.6029850746268657},"accuracy":{"rate":0.6537313432835821},"ending":{"rate":0.6582089552238806},"moves":{"rate":0.6761194029850747}},"screen":{"games":1749,"shipped":{"up100":130,"down100":0,"samePrefix":0,"tails":130,"same":138,"alreadyBelow":742,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":130,"down100":0,"samePrefix":0,"tails":130,"same":107,"alreadyBelow":742,"lowerAgain":410,"up300":0,"down300":0},"accuracy":{"up100":64,"down100":26,"samePrefix":14,"tails":130,"same":119,"alreadyBelow":742,"lowerAgain":233,"up300":247,"down300":293},"ending":{"up100":0,"down100":0,"samePrefix":130,"tails":130,"same":124,"alreadyBelow":742,"lowerAgain":227,"up300":254,"down300":293}}},"midHigh":{"pairs":{"pairs":433,"shipped":{"rate":0.6154734411085451},"wdl":{"rate":0.6189376443418014},"accuracy":{"rate":0.6524249422632794},"ending":{"rate":0.651270207852194},"moves":{"rate":0.6628175519630485}},"screen":{"games":2568,"shipped":{"up100":184,"down100":0,"samePrefix":0,"tails":185,"same":213,"alreadyBelow":1082,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":184,"down100":0,"samePrefix":0,"tails":185,"same":186,"alreadyBelow":1082,"lowerAgain":796,"up300":0,"down300":4},"accuracy":{"up100":84,"down100":49,"samePrefix":18,"tails":185,"same":182,"alreadyBelow":1082,"lowerAgain":316,"up300":358,"down300":367},"ending":{"up100":0,"down100":0,"samePrefix":185,"tails":185,"same":169,"alreadyBelow":1082,"lowerAgain":311,"up300":365,"down300":355}}},"upper":{"pairs":{"pairs":161,"shipped":{"rate":0.5714285714285714},"wdl":{"rate":0.5745341614906833},"accuracy":{"rate":0.6708074534161491},"ending":{"rate":0.6614906832298136},"moves":{"rate":0.6708074534161491}},"screen":{"games":1305,"shipped":{"up100":89,"down100":0,"samePrefix":0,"tails":89,"same":88,"alreadyBelow":569,"lowerAgain":0,"up300":0,"down300":0},"wdl":{"up100":89,"down100":0,"samePrefix":0,"tails":89,"same":87,"alreadyBelow":569,"lowerAgain":153,"up300":0,"down300":0},"accuracy":{"up100":45,"down100":22,"samePrefix":9,"tails":89,"same":88,"alreadyBelow":569,"lowerAgain":144,"up300":204,"down300":167},"ending":{"up100":0,"down100":0,"samePrefix":89,"tails":89,"same":77,"alreadyBelow":569,"lowerAgain":146,"up300":201,"down300":161}}}};
+const names={shipped:'Current',wdl:'WDL refit',accuracy:'Accuracy',ending:'Ending rule',moves:'Moves only'};
+const get=id=>document.getElementById(id);
+function tag(parent,type,text,cls){
+ const e=document.createElement(type);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.append(e);return e;
+}
+function render(){
+ const k=get('group').value,p=data[k].pairs,s=data[k].screen;
+ get('pairs').textContent=p.pairs.toLocaleString('en-US')+' pairs from '+(s.games/3).toLocaleString('en-US')+' players. Each player contributes at most one pair.';
+ get('chart').replaceChildren();get('changes').replaceChildren();
+ for(const [key,name] of Object.entries(names)){
+   const r=tag(get('chart'),'div',null,'row');tag(r,'span',name);
+   const v=(p[key].rate*100).toFixed(1)+'%';
+   tag(tag(r,'div',null,'track'),'div').style.width=v;tag(r,'b',v);
+   if(key==='moves')continue;
+   const tr=tag(get('changes'),'tr');
+   for(const x of [name,s[key].up100,s[key].down100,s[key].samePrefix])tag(tr,'td',x);
+ }
+ get('tails').textContent='In '+s.shipped.tails+' games the engine gave the best move at each turn in a long final stretch zero expected points after a decisive error. Compare the estimate before that stretch with the whole game.';
+ get('risk').textContent='Current was below the rounded account rating in '+s.shipped.alreadyBelow.toLocaleString('en-US')+' of '+s.games.toLocaleString('en-US')+' games. “Lower again” counts how many of those estimates fell further.';
+ get('shifts').replaceChildren();
+ for(const key of ['wdl','accuracy','ending']){
+   const tr=tag(get('shifts'),'tr');
+   for(const v of [names[key],s[key].up300,s[key].down300,s[key].lowerAgain])tag(tr,'td',v);
+ }
+ get('frequency').textContent='Across all '+s.games+' games in this group, the estimate matched the rounded account rating this often. '+Object.keys(names).slice(0,4).map(n=>names[n]+' '+(100*s[n].same/s.games).toFixed(1)+'%').join(' · ');
+}
+get('group').addEventListener('change',render);render();
+</script></html>
