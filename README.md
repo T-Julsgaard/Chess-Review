@@ -20,7 +20,7 @@ Click the image below to watch the introduction video.
 ## Features
 
 - **One-click review** of any Chess.com or Lichess game — or paste a game URL / raw PGN.
-- **Post-game highlights** show up to three move counts on the review button. The ≈ symbol marks a quick estimate of Best moves, Blunders and Misses. Saved full reviews can also show Brilliant and Great moves. Hover over the highlights for accuracy.
+- **Post-game highlights** show three to five move categories on the review button. Each circle shows the average grade for that category, with the move count beside it. The quick preview estimates both sides locally and shows your side when known. Saved full reviews can also show Brilliant and Great moves. Hover over the highlights for accuracy.
 - **Accuracy estimates** for both players, calculated from local Stockfish analysis using the extension's scoring rules. Scores can differ from other review tools.
 - **Move classifications** from Brilliant to Blunder, with an evaluation graph and best-move arrows.
 - **Estimated rating** — compare this game with peers or estimate a Lichess blitz rating from the moves.

@@ -161,7 +161,7 @@ try {
     const previewButton = "document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')";
     try {
       await wait(t, previewButton+".dataset.preview === 'ready'", name+' engine preview');
-      await wait(t,"document.querySelector('.chess-review-highlight img')?.naturalWidth > 0",name+' preview emblem');
+      await wait(t,"document.querySelectorAll('.chess-review-grade').length >= 3",name+' grade badges');
     } catch (error) {
       console.error(await evaluate(t,"({hidden:document.hidden,preview:"+previewButton+".dataset.preview,summary:document.querySelector('.chess-review-button-summary').textContent})"));
       throw error;
@@ -169,9 +169,10 @@ try {
     const elapsedMs=Date.now()-started;
     const text=await evaluate(t,"document.querySelector('.chess-review-button-summary').textContent");
     // The test may have inferred the viewer's account after opening another fixture.
-    assert.match(text,/≈ .*?\d+ Best/);
+    assert.match(text,/9\.0×\d+Best/);
+    assert.doesNotMatch(text,/≈/);
     const tooltip = await evaluate(t,"document.querySelector('.chess-review-button-summary').title");
-    assert.match(tooltip,isLi?/(?:Bob|You) played with ~/ : /(?:Alice|You) played with ~/);
+    assert.match(tooltip,isLi?/(?:Bob|You) played with \d/ : /(?:Alice|You) played with \d/);
     await sleep(350);
     const widths=name==='completed-emphasis'?[220,288,585]:[220,288,360];
     for(const width of widths) {
@@ -263,18 +264,21 @@ try {
   const jobs=await evaluate(audit,"api.storage.local.get(null).then(x=>Object.entries(x).filter(([k])=>k.startsWith('job:')).map(([,v])=>v))");
   assert.ok(jobs.some(job=>job.pgn===pgn && !job.estimated && !job.accuracy));
   await call('Target.closeTarget',{targetId:opened.targetId});
-  await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:2,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:1,best:12,blunder:1},b:{miss:1}}}}]})`);
-  await wait(clickTab,"document.querySelector('.chess-review-highlights')?.textContent === '1 Brilliant 12 Best 1 Blunder'",'Saved highlights replace estimates');
+  await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:3,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:1,best:8,excellent:5,mistake:2,blunder:1},b:{miss:1}},totals:{w:{excellent:410,mistake:48,blunder:8}}}}]})`);
+  await wait(clickTab,"document.querySelector('.chess-review-highlights')?.textContent === '10.0×1Brilliant9.0×8Best8.2×5Excellent2.4×2Mistake0.8×1Blunder'",'Saved highlights replace estimates');
   for (const width of [220,288,360]) {
     await evaluate(clickTab,"document.querySelector('.fixture').style.setProperty('--width','"+width+"px');dispatchEvent(new Event('resize'))");await sleep(100);
-    assert.ok(await evaluate(clickTab,"[...document.querySelectorAll('.chess-review-highlight img')].every(i => i.naturalWidth && i.closest('button').scrollWidth <= i.closest('button').clientWidth + 1)"));
+    const visible=await evaluate(clickTab,"[...document.querySelectorAll('.chess-review-highlight')].filter(i=>i.offsetWidth).map(i=>({label:i.lastChild.textContent,width:i.firstChild.offsetWidth,overflow:i.scrollWidth>i.clientWidth+1}))");
+    assert.equal(visible.length,width===220?3:width===288?4:5);
+    assert.ok(visible.every(item=>item.width>=30&&!item.overflow));
+    assert.ok(visible.some(item=>item.label==='Blunder'));
     const clip=await evaluate(clickTab,"(()=>{const r=document.querySelector('.fixture').getBoundingClientRect();return {x:r.x-8,y:r.y-8,width:r.width+16,height:r.height+16,scale:1};})()");
     const saved=await call('Page.captureScreenshot',{format:'png',clip},clickTab.sessionId);
     await fs.writeFile(path.join(out,'saved-highlights-'+width+'.png'),Buffer.from(saved.data,'base64'));
   }
-  // Legacy saved counts must be ignored: only the completed accuracy is displayed.
+  // Ignore incomplete legacy counts. Pair saved accuracy with local estimates.
   await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:1,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:0}}}}]})`);
-  await wait(clickTab,"/^(Alice|You) played with 98\\.1% accuracy$/.test(document.querySelector('.chess-review-button-summary').textContent)",'Saved review refresh');
+  await wait(clickTab,"document.querySelector('.chess-review-button-summary').title.includes('98.1%') && !document.querySelector('.chess-review-highlights')?.textContent.includes('Brilliant')",'Saved review refresh');
   for(const width of [220,360]) {
     await evaluate(clickTab,`document.querySelector('.fixture').style.setProperty('--width','${width}px');dispatchEvent(new Event('resize'))`);await sleep(60);
     assert.ok(await evaluate(clickTab,"(()=>{const b=document.querySelector('.chess-analyzer-free-review'),s=b.querySelector('.chess-review-button-summary'),r=b.getBoundingClientRect(),sr=s.getBoundingClientRect();return sr.bottom<=r.bottom&&b.scrollWidth<=b.clientWidth+1;})()"));
@@ -293,23 +297,23 @@ try {
   await evaluate(audit,`api.storage.local.set(${JSON.stringify(nextData)})`);
   const line="document.querySelector('.chess-review-button-summary')";
   const action="document.querySelector('.game-review-buttons-component a')";
-  await wait(clickTab,line+".textContent.includes('98.1%')",'First game score');
+  await wait(clickTab,line+".title.includes('98.1%')",'First game score');
   await evaluate(clickTab,"history.pushState({},'', '/game/23456789')");
   await sleep(250);
-  assert.doesNotMatch(await evaluate(clickTab,line+'.innerText'),/98\.1%/,'Navigation alone clears the old score');
+  assert.doesNotMatch(await evaluate(clickTab,line+'.title'),/98\.1%/,'Navigation alone clears the old score');
   await evaluate(clickTab,action+".href='/analysis/game/live/23456789?tab=review'");
-  await wait(clickTab,line+".innerText.includes('42.3%')",'URL changed before review link');
+  await wait(clickTab,line+".title.includes('42.3%')",'URL changed before review link');
   await evaluate(clickTab,action+".href='/analysis/game/live/34567890?tab=review'");
   await sleep(250);
-  assert.doesNotMatch(await evaluate(clickTab,line+'.innerText'),/42\.3%/,'Review link alone clears the old score');
+  assert.doesNotMatch(await evaluate(clickTab,line+'.title'),/42\.3%/,'Review link alone clears the old score');
   await evaluate(clickTab,"history.replaceState({},'', '/game/live/34567890')");
-  await wait(clickTab,line+".innerText.includes('76.4%')",'Review link changed before URL');
+  await wait(clickTab,line+".title.includes('76.4%')",'Review link changed before URL');
   await evaluate(clickTab,line+'.remove()');
-  await wait(clickTab,line+"?.innerText.includes('76.4%')",'Repaired accuracy line');
+  await wait(clickTab,line+"?.title.includes('76.4%')",'Repaired accuracy line');
   await evaluate(clickTab,"(()=>{const row=document.querySelector('.sidebar-content');row.replaceWith(row.cloneNode(true))})()");
   await sleep(250);
   assert.equal(await evaluate(clickTab,"document.querySelectorAll('.chess-review-button-summary').length"),1);
-  await wait(clickTab,line+"?.innerText.includes('76.4%')",'Cloned sidebar accuracy');
+  await wait(clickTab,line+"?.title.includes('76.4%')",'Cloned sidebar accuracy');
   results.push({browser:'chrome',fixture:'consecutive-games',scores:[98.1,42.3,76.4]});
   await call('Target.closeTarget',{targetId:clickTab.targetId});
   await sleep(300);
@@ -355,8 +359,8 @@ try {
     await wait(delayed,'!!'+button+' && location.pathname.endsWith("98765432")','New review button');
     await wait(delayed,button+".dataset.preview==='ready'",'Direct game accuracy');
     const preview=await evaluate(delayed,button+".querySelector('.chess-review-button-summary').innerText");
-    // This two-move loss has no selected highlights. Keep the accuracy fallback.
-    assert.match(preview,/(?:Alice|You) played with ~\d+\.\d% accuracy/);
+    assert.equal(await evaluate(delayed,button+".querySelectorAll('.chess-review-grade').length"),3);
+    assert.match(preview,/Mistake/);
     if(localArchive)assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/,'Preview leaves click diagnostic intact');
     results.push({browser:'chrome',fixture:'direct-game-preview',preview});
     await evaluate(delayed,button+'.click()');

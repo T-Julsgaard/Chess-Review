@@ -42,23 +42,35 @@ const result=(key='chesscom:12345678')=>({ok:true,key,estimated:true,accuracy:{w
 test('highlights switch with the board and a saved review replaces estimates on both buttons',async t=>{
   const p=page(t,'<wc-chess-board></wc-chess-board>'+modal+profile);await p.flush();
   const counts={w:{best:12,miss:2,blunder:1},b:{best:4}};
-  p.resolve(buttonResponse({...result(),counts}));await p.flush();
+  const totals={w:{miss:46,blunder:8},b:{best:360}};
+  p.resolve(buttonResponse({...result(),counts,totals}));await p.flush();
   const summaries=p.buttons().map(b=>b.querySelector('.chess-review-button-summary'));
   assert.equal(summaries.length,2);
   for(const s of summaries){
-    assert.equal(s.textContent,'Alice ≈ 12 Best 1 Blunder 2 Misses');
-    assert.match(s.title,/Alice played with ~91.2% accuracy/);
-    assert.equal(s.querySelectorAll('img').length,3);
+    assert.equal(s.textContent,'Alice9.0×12Best2.3×2Miss0.8×1Blunder');
+    assert.match(s.title,/Average score × Moves\nAlice played with 91.2% accuracy/);
+    assert.equal(s.querySelectorAll('img').length,0);
+    assert.equal(s.querySelectorAll('.chess-review-grade').length,3);
+    assert.equal(s.querySelector('.chess-review-highlight').getAttribute('aria-label'),'Best · 12 Moves · Average score 9.0');
     const row=s.firstChild;p.refresh();assert.equal(s.firstChild,row);
   }
   p.w.document.querySelector('wc-chess-board').classList.add('flipped');p.refresh();
-  for(const s of summaries)assert.equal(s.textContent,'Bob ≈ 4 Best');
+  for(const s of summaries)assert.equal(s.textContent,'Bob9.0×4Best–×0Mistake–×0Blunder');
   p.changes[0]({library:{newValue:[]}},'local');await p.flush();
-  p.resolve(buttonResponse({...result(),me:'w',estimated:false,counts:{w:{...counts.w,brilliant:1},b:{}}}),1);await p.flush();
+  p.resolve(buttonResponse({...result(),me:'w',estimated:false,counts:{w:{...counts.w,brilliant:1},b:{}},totals}),1);await p.flush();
   for(const s of summaries){
-    assert.equal(s.textContent,'1 Brilliant 12 Best 1 Blunder');
+    assert.equal(s.textContent,'10.0×1Brilliant9.0×12Best2.3×2Miss0.8×1Blunder');
     assert.match(s.title,/From your saved full review/);
   }
+});
+
+test('a spectator with no board orientation gets labelled totals and weighted grades',async t=>{
+  const p=page(t,profile);await p.flush();
+  p.resolve(buttonResponse({...result(),counts:{w:{excellent:3},b:{excellent:1}},totals:{w:{excellent:240},b:{excellent:72}}}));
+  await p.flush();
+  const s=p.buttons()[0].querySelector('.chess-review-button-summary');
+  assert.equal(s.textContent,'White + Black–×0Best7.8×4Excellent–×0Mistake');
+  assert.match(s.title,/White ~91.2% · Black ~72.1%/);
 });
 
 test('returning to the game after saving a full review replaces the estimate',async t=>{
