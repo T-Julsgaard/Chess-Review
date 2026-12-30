@@ -30,6 +30,33 @@ async function register(replay){
   const code=await fingerprints([study+'/prior.mjs',E296+'/panel.mjs',D16+'/manifest.json',
     D6+'/manifest.json','research/experiments/E291-error-direction/base.mjs']);
   committed(code,revision);
+  const june=await previous('collect'),july=june.prior,recent=july.prior,last=recent.prior,prior=last.prior;
+  const {data,roster}=prior.prior,people=new Set(),ids=new Set();
+  const manifest=await read(D6+'/manifest.json');
+  assert.equal(hash(json(manifest)),prior.manifest.parentD006);
+  function ban(g){ids.add(g.id);for(const p of g.players)people.add(p.id.toLowerCase())}
+  for(const g of [...prior.games,...prior.prior.games,...prior.prior.fit,...prior.prior.prior.games,...prior.prior.prior.prior.prior.games,
+    ...prior.prior.prior.prior.games,...Object.values(roster).flat()])ban(g);
+  for(const g of await data.readJson('tools/calibration/public/dataset.json.gz'))ban(g);
+  for(const s of (await data.readJson('research/datasets/D002-fresh-prefix/sources.json')).sources){
+    const frame=await data.readFrame(s.frames[0].artifact);
+    for(const {start,end} of recordsIn(frame)){
+      let g;
+      try{g=metadata(frame.subarray(start,end),s.month)}catch{continue}
+      ban(g);
+    }
+  }
+  assert.equal(people.size,prior.manifest.counts.priorPlayers+prior.manifest.accounts);
+  assert.equal(ids.size,prior.manifest.counts.priorGames+prior.manifest.games);
+  last.games.forEach(ban);
+  assert.equal(people.size,last.manifest.counts.priorPlayers+last.manifest.accounts);
+  assert.equal(ids.size,last.manifest.counts.priorGames+last.manifest.games);
+  recent.games.forEach(ban);
+  assert.equal(people.size,recent.manifest.counts.priorPlayers+recent.manifest.accounts);
+  assert.equal(ids.size,recent.manifest.counts.priorGames+recent.manifest.games);
+  july.games.forEach(ban);
+  assert.equal(people.size,july.manifest.counts.priorPlayers+july.manifest.accounts);
+  assert.equal(ids.size,july.manifest.counts.priorGames+july.manifest.games);
   [...june.calibration,...june.games].forEach(ban);
   assert.equal(people.size,june.manifest.counts.priorPlayers+june.manifest.accounts);
   assert.equal(ids.size,june.manifest.counts.priorGames+june.manifest.games);
