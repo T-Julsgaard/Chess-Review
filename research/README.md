@@ -28,6 +28,10 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Independent under-800 confirmation](experiments/E304-under-800/RESULT.md)
+found a median 300-point rise in 120 qualifying SF19 peer
+estimates. [F048](findings/F048-under-800.md) records the limits.
+
 [Independent single-game test](experiments/E303-beginner-evidence/RESULT.md)
 on 3,660 players. [F047](findings/F047-beginner-evidence.md)
 explains why lower average error cannot justify a replacement.

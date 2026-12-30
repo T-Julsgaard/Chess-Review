@@ -1,0 +1,1541 @@
+{
+  "groups": {
+    "all": {
+      "evidence": {
+        "games": 1217,
+        "players": 1217,
+        "wins": 548,
+        "draws": 63,
+        "warn": {
+          "both": {
+            "games": 164,
+            "players": 164,
+            "wins": 4,
+            "draws": 7
+          },
+          "either": {
+            "games": 215,
+            "players": 215,
+            "wins": 4,
+            "draws": 9
+          },
+          "different": 51
+        },
+        "approx": {
+          "both": {
+            "games": 250,
+            "players": 250,
+            "wins": 6,
+            "draws": 12
+          },
+          "either": {
+            "games": 325,
+            "players": 325,
+            "wins": 8,
+            "draws": 16
+          },
+          "different": 75
+        },
+        "sf19": {
+          "decisions": 34055,
+          "zero": 8959,
+          "any": {
+            "games": 749,
+            "players": 749,
+            "wins": 170,
+            "draws": 42
+          },
+          "dropped": {
+            "games": 940,
+            "players": 940,
+            "wins": 328,
+            "draws": 55
+          },
+          "recovered": {
+            "games": 706,
+            "players": 706,
+            "wins": 321,
+            "draws": 51
+          },
+          "approx": {
+            "games": 297,
+            "players": 297,
+            "wins": 8,
+            "draws": 14
+          },
+          "tail": {
+            "games": 445,
+            "players": 445,
+            "wins": 10,
+            "draws": 18,
+            "short": 137,
+            "moves": {
+              "n": 445,
+              "valid": 445,
+              "atOrAbove": 393,
+              "comparable": 308,
+              "up": 85,
+              "up100": 44,
+              "down100": 93,
+              "down": 155,
+              "crossed": 7,
+              "mean": -23.7012987012987,
+              "median": -50
+            },
+            "context": {
+              "n": 445,
+              "valid": 445,
+              "atOrAbove": 266,
+              "comparable": 445,
+              "up": 441,
+              "up100": 411,
+              "down100": 0,
+              "down": 0,
+              "crossed": 192,
+              "mean": 313.70786516853934,
+              "median": 250
+            },
+            "long": {
+              "n": 308,
+              "valid": 308,
+              "atOrAbove": 154,
+              "comparable": 308,
+              "up": 304,
+              "up100": 274,
+              "down100": 0,
+              "down": 0,
+              "crossed": 98,
+              "mean": 237.5,
+              "median": 200
+            }
+          },
+          "warn": {
+            "games": 202,
+            "players": 202,
+            "wins": 4,
+            "draws": 9,
+            "short": 82,
+            "moves": {
+              "n": 202,
+              "valid": 202,
+              "atOrAbove": 170,
+              "comparable": 120,
+              "up": 34,
+              "up100": 15,
+              "down100": 44,
+              "down": 63,
+              "crossed": 2,
+              "mean": -38.75,
+              "median": -50
+            },
+            "context": {
+              "n": 202,
+              "valid": 202,
+              "atOrAbove": 129,
+              "comparable": 202,
+              "up": 202,
+              "up100": 202,
+              "down100": 0,
+              "down": 0,
+              "crossed": 107,
+              "mean": 408.16831683168317,
+              "median": 350
+            },
+            "long": {
+              "n": 120,
+              "valid": 120,
+              "atOrAbove": 64,
+              "comparable": 120,
+              "up": 120,
+              "up100": 120,
+              "down100": 0,
+              "down": 0,
+              "crossed": 50,
+              "mean": 320.8333333333333,
+              "median": 300
+            }
+          }
+        },
+        "sf18": {
+          "decisions": 34055,
+          "zero": 8342,
+          "any": {
+            "games": 714,
+            "players": 714,
+            "wins": 148,
+            "draws": 40
+          },
+          "dropped": {
+            "games": 917,
+            "players": 917,
+            "wins": 312,
+            "draws": 51
+          },
+          "recovered": {
+            "games": 672,
+            "players": 672,
+            "wins": 305,
+            "draws": 44
+          },
+          "approx": {
+            "games": 278,
+            "players": 278,
+            "wins": 6,
+            "draws": 14
+          },
+          "tail": {
+            "games": 425,
+            "players": 425,
+            "wins": 10,
+            "draws": 17,
+            "short": 123,
+            "moves": {
+              "n": 425,
+              "valid": 425,
+              "atOrAbove": 359,
+              "comparable": 302,
+              "up": 78,
+              "up100": 40,
+              "down100": 104,
+              "down": 161,
+              "crossed": 8,
+              "mean": -30.132450331125828,
+              "median": -50
+            }
+          },
+          "warn": {
+            "games": 177,
+            "players": 177,
+            "wins": 4,
+            "draws": 7,
+            "short": 69,
+            "moves": {
+              "n": 177,
+              "valid": 177,
+              "atOrAbove": 142,
+              "comparable": 108,
+              "up": 26,
+              "up100": 13,
+              "down100": 45,
+              "down": 64,
+              "crossed": 3,
+              "mean": -49.53703703703704,
+              "median": -50
+            }
+          }
+        }
+      },
+      "strength": {
+        "sf19": {
+          "shipped": {
+            "n": 1217,
+            "mae": 485.19645714032436,
+            "bias": 459.51098414488325,
+            "above": 840,
+            "below": 13,
+            "low": 98,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 742,
+              "tooLow": 3,
+              "tooHigh": 472,
+              "coverage": 0.6096959737058341,
+              "width": 1114.2495655561802
+            },
+            "local": {
+              "covered": 710,
+              "tooLow": 0,
+              "tooHigh": 507,
+              "coverage": 0.5834018077239113,
+              "width": 1365.9327550900966
+            }
+          },
+          "plain": {
+            "n": 1217,
+            "mae": 380.7384897457236,
+            "bias": 369.71214602669176,
+            "above": 714,
+            "below": 1,
+            "low": 98,
+            "worseLow": 15,
+            "crosses": 38,
+            "harm": 416,
+            "global": {
+              "covered": 776,
+              "tooLow": 0,
+              "tooHigh": 441,
+              "coverage": 0.637633525061627,
+              "width": 898.6521564086644
+            },
+            "local": {
+              "covered": 876,
+              "tooLow": 0,
+              "tooHigh": 341,
+              "coverage": 0.7198027937551356,
+              "width": 1130.9505286738834
+            }
+          },
+          "strength": {
+            "n": 1217,
+            "mae": 350.68804599944986,
+            "bias": 334.247596641025,
+            "above": 648,
+            "below": 2,
+            "low": 98,
+            "worseLow": 22,
+            "crosses": 60,
+            "harm": 360,
+            "global": {
+              "covered": 837,
+              "tooLow": 0,
+              "tooHigh": 380,
+              "coverage": 0.6877567789646672,
+              "width": 906.0463255763694
+            },
+            "local": {
+              "covered": 922,
+              "tooLow": 0,
+              "tooHigh": 295,
+              "coverage": 0.7576006573541495,
+              "width": 1169.3647900755968
+            }
+          }
+        },
+        "sf18": {
+          "shipped": {
+            "n": 1217,
+            "mae": 471.56403205529216,
+            "bias": 435.2264558632259,
+            "above": 798,
+            "below": 20,
+            "low": 132,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 753,
+              "tooLow": 4,
+              "tooHigh": 460,
+              "coverage": 0.61873459326212,
+              "width": 1104.645740997982
+            },
+            "local": {
+              "covered": 751,
+              "tooLow": 0,
+              "tooHigh": 466,
+              "coverage": 0.6170912078882498,
+              "width": 1446.9421323028307
+            }
+          },
+          "plain": {
+            "n": 1217,
+            "mae": 376.2075958429957,
+            "bias": 363.14970487053404,
+            "above": 723,
+            "below": 2,
+            "low": 132,
+            "worseLow": 16,
+            "crosses": 38,
+            "harm": 433,
+            "global": {
+              "covered": 795,
+              "tooLow": 0,
+              "tooHigh": 422,
+              "coverage": 0.6532456861133936,
+              "width": 915.4691332626509
+            },
+            "local": {
+              "covered": 898,
+              "tooLow": 0,
+              "tooHigh": 319,
+              "coverage": 0.7378800328677074,
+              "width": 1138.0324764755374
+            }
+          },
+          "strength": {
+            "n": 1217,
+            "mae": 346.3700608995492,
+            "bias": 327.23770890723836,
+            "above": 652,
+            "below": 3,
+            "low": 132,
+            "worseLow": 19,
+            "crosses": 62,
+            "harm": 372,
+            "global": {
+              "covered": 874,
+              "tooLow": 1,
+              "tooHigh": 342,
+              "coverage": 0.7181594083812654,
+              "width": 929.0111000237506
+            },
+            "local": {
+              "covered": 953,
+              "tooLow": 0,
+              "tooHigh": 264,
+              "coverage": 0.7830731306491372,
+              "width": 1207.8144379312816
+            }
+          }
+        }
+      }
+    },
+    "2026-06": {
+      "evidence": {
+        "games": 943,
+        "players": 943,
+        "wins": 432,
+        "draws": 49,
+        "warn": {
+          "both": {
+            "games": 130,
+            "players": 130,
+            "wins": 4,
+            "draws": 5
+          },
+          "either": {
+            "games": 171,
+            "players": 171,
+            "wins": 4,
+            "draws": 6
+          },
+          "different": 41
+        },
+        "approx": {
+          "both": {
+            "games": 200,
+            "players": 200,
+            "wins": 5,
+            "draws": 8
+          },
+          "either": {
+            "games": 257,
+            "players": 257,
+            "wins": 6,
+            "draws": 11
+          },
+          "different": 57
+        },
+        "sf19": {
+          "decisions": 26350,
+          "zero": 6929,
+          "any": {
+            "games": 587,
+            "players": 587,
+            "wins": 139,
+            "draws": 34
+          },
+          "dropped": {
+            "games": 721,
+            "players": 721,
+            "wins": 253,
+            "draws": 41
+          },
+          "recovered": {
+            "games": 539,
+            "players": 539,
+            "wins": 248,
+            "draws": 38
+          },
+          "approx": {
+            "games": 235,
+            "players": 235,
+            "wins": 6,
+            "draws": 9
+          },
+          "tail": {
+            "games": 344,
+            "players": 344,
+            "wins": 8,
+            "draws": 13,
+            "short": 110,
+            "moves": {
+              "n": 344,
+              "valid": 344,
+              "atOrAbove": 302,
+              "comparable": 234,
+              "up": 63,
+              "up100": 29,
+              "down100": 72,
+              "down": 120,
+              "crossed": 6,
+              "mean": -27.136752136752136,
+              "median": -50
+            },
+            "context": {
+              "n": 344,
+              "valid": 344,
+              "atOrAbove": 203,
+              "comparable": 344,
+              "up": 340,
+              "up100": 316,
+              "down100": 0,
+              "down": 0,
+              "crossed": 150,
+              "mean": 313.8081395348837,
+              "median": 250
+            },
+            "long": {
+              "n": 234,
+              "valid": 234,
+              "atOrAbove": 115,
+              "comparable": 234,
+              "up": 230,
+              "up100": 206,
+              "down100": 0,
+              "down": 0,
+              "crossed": 74,
+              "mean": 235.04273504273505,
+              "median": 200
+            }
+          },
+          "warn": {
+            "games": 160,
+            "players": 160,
+            "wins": 4,
+            "draws": 6,
+            "short": 69,
+            "moves": {
+              "n": 160,
+              "valid": 160,
+              "atOrAbove": 135,
+              "comparable": 91,
+              "up": 26,
+              "up100": 10,
+              "down100": 36,
+              "down": 49,
+              "crossed": 2,
+              "mean": -42.30769230769231,
+              "median": -50
+            },
+            "context": {
+              "n": 160,
+              "valid": 160,
+              "atOrAbove": 103,
+              "comparable": 160,
+              "up": 160,
+              "up100": 160,
+              "down100": 0,
+              "down": 0,
+              "crossed": 87,
+              "mean": 413.4375,
+              "median": 350
+            },
+            "long": {
+              "n": 91,
+              "valid": 91,
+              "atOrAbove": 49,
+              "comparable": 91,
+              "up": 91,
+              "up100": 91,
+              "down100": 0,
+              "down": 0,
+              "crossed": 38,
+              "mean": 321.42857142857144,
+              "median": 300
+            }
+          }
+        },
+        "sf18": {
+          "decisions": 26350,
+          "zero": 6467,
+          "any": {
+            "games": 561,
+            "players": 561,
+            "wins": 124,
+            "draws": 32
+          },
+          "dropped": {
+            "games": 706,
+            "players": 706,
+            "wins": 242,
+            "draws": 39
+          },
+          "recovered": {
+            "games": 516,
+            "players": 516,
+            "wins": 236,
+            "draws": 34
+          },
+          "approx": {
+            "games": 222,
+            "players": 222,
+            "wins": 5,
+            "draws": 10
+          },
+          "tail": {
+            "games": 329,
+            "players": 329,
+            "wins": 8,
+            "draws": 13,
+            "short": 98,
+            "moves": {
+              "n": 329,
+              "valid": 329,
+              "atOrAbove": 276,
+              "comparable": 231,
+              "up": 57,
+              "up100": 30,
+              "down100": 77,
+              "down": 124,
+              "crossed": 6,
+              "mean": -29.437229437229437,
+              "median": -50
+            }
+          },
+          "warn": {
+            "games": 141,
+            "players": 141,
+            "wins": 4,
+            "draws": 5,
+            "short": 57,
+            "moves": {
+              "n": 141,
+              "valid": 141,
+              "atOrAbove": 113,
+              "comparable": 84,
+              "up": 18,
+              "up100": 9,
+              "down100": 33,
+              "down": 49,
+              "crossed": 2,
+              "mean": -45.23809523809524,
+              "median": -50
+            }
+          }
+        }
+      },
+      "strength": {
+        "sf19": {
+          "shipped": {
+            "n": 943,
+            "mae": 483.64499357857846,
+            "bias": 455.11636320219145,
+            "above": 645,
+            "below": 12,
+            "low": 82,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 576,
+              "tooLow": 3,
+              "tooHigh": 364,
+              "coverage": 0.6108165429480382,
+              "width": 1114.2495655561802
+            },
+            "local": {
+              "covered": 552,
+              "tooLow": 0,
+              "tooHigh": 391,
+              "coverage": 0.5853658536585366,
+              "width": 1369.3625913327987
+            }
+          },
+          "plain": {
+            "n": 943,
+            "mae": 373.84834437465787,
+            "bias": 361.8403675792555,
+            "above": 540,
+            "below": 1,
+            "low": 82,
+            "worseLow": 11,
+            "crosses": 32,
+            "harm": 312,
+            "global": {
+              "covered": 610,
+              "tooLow": 0,
+              "tooHigh": 333,
+              "coverage": 0.6468716861081655,
+              "width": 898.6521564086704
+            },
+            "local": {
+              "covered": 689,
+              "tooLow": 0,
+              "tooHigh": 254,
+              "coverage": 0.7306468716861082,
+              "width": 1135.0065600358457
+            }
+          },
+          "strength": {
+            "n": 943,
+            "mae": 343.86360759286237,
+            "bias": 326.61583452999696,
+            "above": 490,
+            "below": 2,
+            "low": 82,
+            "worseLow": 17,
+            "crosses": 49,
+            "harm": 277,
+            "global": {
+              "covered": 658,
+              "tooLow": 0,
+              "tooHigh": 285,
+              "coverage": 0.6977730646871686,
+              "width": 906.0463255763751
+            },
+            "local": {
+              "covered": 729,
+              "tooLow": 0,
+              "tooHigh": 214,
+              "coverage": 0.7730646871686108,
+              "width": 1175.7979421446653
+            }
+          }
+        },
+        "sf18": {
+          "shipped": {
+            "n": 943,
+            "mae": 469.37759867305704,
+            "bias": 430.4021405262292,
+            "above": 616,
+            "below": 17,
+            "low": 106,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 588,
+              "tooLow": 3,
+              "tooHigh": 352,
+              "coverage": 0.623541887592789,
+              "width": 1104.6457409979835
+            },
+            "local": {
+              "covered": 582,
+              "tooLow": 0,
+              "tooHigh": 361,
+              "coverage": 0.6171792152704135,
+              "width": 1448.438212351251
+            }
+          },
+          "plain": {
+            "n": 943,
+            "mae": 369.3917909195178,
+            "bias": 355.4547910458967,
+            "above": 552,
+            "below": 2,
+            "low": 106,
+            "worseLow": 11,
+            "crosses": 33,
+            "harm": 330,
+            "global": {
+              "covered": 623,
+              "tooLow": 0,
+              "tooHigh": 320,
+              "coverage": 0.6606574761399788,
+              "width": 915.4691332626456
+            },
+            "local": {
+              "covered": 705,
+              "tooLow": 0,
+              "tooHigh": 238,
+              "coverage": 0.7476139978791092,
+              "width": 1141.3411854277426
+            }
+          },
+          "strength": {
+            "n": 943,
+            "mae": 340.1613694711677,
+            "bias": 319.8280742168086,
+            "above": 497,
+            "below": 3,
+            "low": 106,
+            "worseLow": 14,
+            "crosses": 54,
+            "harm": 280,
+            "global": {
+              "covered": 686,
+              "tooLow": 1,
+              "tooHigh": 256,
+              "coverage": 0.7274655355249204,
+              "width": 929.0111000237503
+            },
+            "local": {
+              "covered": 745,
+              "tooLow": 0,
+              "tooHigh": 198,
+              "coverage": 0.7900318133616119,
+              "width": 1212.606477494748
+            }
+          }
+        }
+      }
+    },
+    "2026-07": {
+      "evidence": {
+        "games": 130,
+        "players": 130,
+        "wins": 48,
+        "draws": 10,
+        "warn": {
+          "both": {
+            "games": 17,
+            "players": 17,
+            "wins": 0,
+            "draws": 2
+          },
+          "either": {
+            "games": 22,
+            "players": 22,
+            "wins": 0,
+            "draws": 3
+          },
+          "different": 5
+        },
+        "approx": {
+          "both": {
+            "games": 24,
+            "players": 24,
+            "wins": 1,
+            "draws": 3
+          },
+          "either": {
+            "games": 34,
+            "players": 34,
+            "wins": 2,
+            "draws": 3
+          },
+          "different": 10
+        },
+        "sf19": {
+          "decisions": 3664,
+          "zero": 981,
+          "any": {
+            "games": 84,
+            "players": 84,
+            "wins": 20,
+            "draws": 4
+          },
+          "dropped": {
+            "games": 107,
+            "players": 107,
+            "wins": 34,
+            "draws": 10
+          },
+          "recovered": {
+            "games": 84,
+            "players": 84,
+            "wins": 33,
+            "draws": 9
+          },
+          "approx": {
+            "games": 30,
+            "players": 30,
+            "wins": 2,
+            "draws": 3
+          },
+          "tail": {
+            "games": 51,
+            "players": 51,
+            "wins": 2,
+            "draws": 3,
+            "short": 11,
+            "moves": {
+              "n": 51,
+              "valid": 51,
+              "atOrAbove": 47,
+              "comparable": 40,
+              "up": 10,
+              "up100": 8,
+              "down100": 15,
+              "down": 22,
+              "crossed": 0,
+              "mean": -31.25,
+              "median": -50
+            },
+            "context": {
+              "n": 51,
+              "valid": 51,
+              "atOrAbove": 33,
+              "comparable": 51,
+              "up": 51,
+              "up100": 48,
+              "down100": 0,
+              "down": 0,
+              "crossed": 24,
+              "mean": 290.19607843137254,
+              "median": 250
+            },
+            "long": {
+              "n": 40,
+              "valid": 40,
+              "atOrAbove": 23,
+              "comparable": 40,
+              "up": 40,
+              "up100": 37,
+              "down100": 0,
+              "down": 0,
+              "crossed": 15,
+              "mean": 228.75,
+              "median": 200
+            }
+          },
+          "warn": {
+            "games": 20,
+            "players": 20,
+            "wins": 0,
+            "draws": 3,
+            "short": 5,
+            "moves": {
+              "n": 20,
+              "valid": 20,
+              "atOrAbove": 18,
+              "comparable": 15,
+              "up": 3,
+              "up100": 3,
+              "down100": 6,
+              "down": 8,
+              "crossed": 0,
+              "mean": -43.333333333333336,
+              "median": -50
+            },
+            "context": {
+              "n": 20,
+              "valid": 20,
+              "atOrAbove": 14,
+              "comparable": 20,
+              "up": 20,
+              "up100": 20,
+              "down100": 0,
+              "down": 0,
+              "crossed": 12,
+              "mean": 342.5,
+              "median": 300
+            },
+            "long": {
+              "n": 15,
+              "valid": 15,
+              "atOrAbove": 10,
+              "comparable": 15,
+              "up": 15,
+              "up100": 15,
+              "down100": 0,
+              "down": 0,
+              "crossed": 9,
+              "mean": 296.6666666666667,
+              "median": 250
+            }
+          }
+        },
+        "sf18": {
+          "decisions": 3664,
+          "zero": 902,
+          "any": {
+            "games": 79,
+            "players": 79,
+            "wins": 16,
+            "draws": 4
+          },
+          "dropped": {
+            "games": 101,
+            "players": 101,
+            "wins": 31,
+            "draws": 8
+          },
+          "recovered": {
+            "games": 73,
+            "players": 73,
+            "wins": 31,
+            "draws": 6
+          },
+          "approx": {
+            "games": 28,
+            "players": 28,
+            "wins": 1,
+            "draws": 3
+          },
+          "tail": {
+            "games": 49,
+            "players": 49,
+            "wins": 2,
+            "draws": 3,
+            "short": 11,
+            "moves": {
+              "n": 49,
+              "valid": 49,
+              "atOrAbove": 43,
+              "comparable": 38,
+              "up": 12,
+              "up100": 4,
+              "down100": 14,
+              "down": 18,
+              "crossed": 0,
+              "mean": -31.57894736842105,
+              "median": 0
+            }
+          },
+          "warn": {
+            "games": 19,
+            "players": 19,
+            "wins": 0,
+            "draws": 2,
+            "short": 6,
+            "moves": {
+              "n": 19,
+              "valid": 19,
+              "atOrAbove": 15,
+              "comparable": 13,
+              "up": 4,
+              "up100": 1,
+              "down100": 7,
+              "down": 8,
+              "crossed": 0,
+              "mean": -80.76923076923077,
+              "median": -100
+            }
+          }
+        }
+      },
+      "strength": {
+        "sf19": {
+          "shipped": {
+            "n": 130,
+            "mae": 495.1602965779405,
+            "bias": 480.77345446235245,
+            "above": 96,
+            "below": 1,
+            "low": 5,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 83,
+              "tooLow": 0,
+              "tooHigh": 47,
+              "coverage": 0.6384615384615384,
+              "width": 1114.2495655561822
+            },
+            "local": {
+              "covered": 75,
+              "tooLow": 0,
+              "tooHigh": 55,
+              "coverage": 0.5769230769230769,
+              "width": 1356.5459012708707
+            }
+          },
+          "plain": {
+            "n": 130,
+            "mae": 423.32215185178507,
+            "bias": 421.5999474016173,
+            "above": 85,
+            "below": 0,
+            "low": 5,
+            "worseLow": 0,
+            "crosses": 1,
+            "harm": 49,
+            "global": {
+              "covered": 78,
+              "tooLow": 0,
+              "tooHigh": 52,
+              "coverage": 0.6,
+              "width": 898.6521564086726
+            },
+            "local": {
+              "covered": 88,
+              "tooLow": 0,
+              "tooHigh": 42,
+              "coverage": 0.676923076923077,
+              "width": 1109.1770797666536
+            }
+          },
+          "strength": {
+            "n": 130,
+            "mae": 389.50290827956417,
+            "bias": 383.2628080479674,
+            "above": 77,
+            "below": 0,
+            "low": 5,
+            "worseLow": 1,
+            "crosses": 4,
+            "harm": 39,
+            "global": {
+              "covered": 80,
+              "tooLow": 0,
+              "tooHigh": 50,
+              "coverage": 0.6153846153846154,
+              "width": 906.0463255763751
+            },
+            "local": {
+              "covered": 86,
+              "tooLow": 0,
+              "tooHigh": 44,
+              "coverage": 0.6615384615384615,
+              "width": 1135.4998402667657
+            }
+          }
+        },
+        "sf18": {
+          "shipped": {
+            "n": 130,
+            "mae": 482.11334150679244,
+            "bias": 458.70072610821137,
+            "above": 87,
+            "below": 1,
+            "low": 9,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 81,
+              "tooLow": 1,
+              "tooHigh": 48,
+              "coverage": 0.6230769230769231,
+              "width": 1104.645740997996
+            },
+            "local": {
+              "covered": 82,
+              "tooLow": 0,
+              "tooHigh": 48,
+              "coverage": 0.6307692307692307,
+              "width": 1438.4703800985988
+            }
+          },
+          "plain": {
+            "n": 130,
+            "mae": 417.23300619303666,
+            "bias": 413.3679232598801,
+            "above": 86,
+            "below": 0,
+            "low": 9,
+            "worseLow": 0,
+            "crosses": 1,
+            "harm": 51,
+            "global": {
+              "covered": 81,
+              "tooLow": 0,
+              "tooHigh": 49,
+              "coverage": 0.6230769230769231,
+              "width": 915.4691332626537
+            },
+            "local": {
+              "covered": 91,
+              "tooLow": 0,
+              "tooHigh": 39,
+              "coverage": 0.7,
+              "width": 1131.6936525437486
+            }
+          },
+          "strength": {
+            "n": 130,
+            "mae": 382.0479298834413,
+            "bias": 373.77828488003337,
+            "above": 75,
+            "below": 0,
+            "low": 9,
+            "worseLow": 0,
+            "crosses": 4,
+            "harm": 41,
+            "global": {
+              "covered": 87,
+              "tooLow": 0,
+              "tooHigh": 43,
+              "coverage": 0.6692307692307692,
+              "width": 929.0111000237406
+            },
+            "local": {
+              "covered": 96,
+              "tooLow": 0,
+              "tooHigh": 34,
+              "coverage": 0.7384615384615385,
+              "width": 1182.100698399859
+            }
+          }
+        }
+      }
+    },
+    "2026-08": {
+      "evidence": {
+        "games": 144,
+        "players": 144,
+        "wins": 68,
+        "draws": 4,
+        "warn": {
+          "both": {
+            "games": 17,
+            "players": 17,
+            "wins": 0,
+            "draws": 0
+          },
+          "either": {
+            "games": 22,
+            "players": 22,
+            "wins": 0,
+            "draws": 0
+          },
+          "different": 5
+        },
+        "approx": {
+          "both": {
+            "games": 26,
+            "players": 26,
+            "wins": 0,
+            "draws": 1
+          },
+          "either": {
+            "games": 34,
+            "players": 34,
+            "wins": 0,
+            "draws": 2
+          },
+          "different": 8
+        },
+        "sf19": {
+          "decisions": 4041,
+          "zero": 1049,
+          "any": {
+            "games": 78,
+            "players": 78,
+            "wins": 11,
+            "draws": 4
+          },
+          "dropped": {
+            "games": 112,
+            "players": 112,
+            "wins": 41,
+            "draws": 4
+          },
+          "recovered": {
+            "games": 83,
+            "players": 83,
+            "wins": 40,
+            "draws": 4
+          },
+          "approx": {
+            "games": 32,
+            "players": 32,
+            "wins": 0,
+            "draws": 2
+          },
+          "tail": {
+            "games": 50,
+            "players": 50,
+            "wins": 0,
+            "draws": 2,
+            "short": 16,
+            "moves": {
+              "n": 50,
+              "valid": 50,
+              "atOrAbove": 44,
+              "comparable": 34,
+              "up": 12,
+              "up100": 7,
+              "down100": 6,
+              "down": 13,
+              "crossed": 1,
+              "mean": 8.823529411764707,
+              "median": 0
+            },
+            "context": {
+              "n": 50,
+              "valid": 50,
+              "atOrAbove": 30,
+              "comparable": 50,
+              "up": 50,
+              "up100": 47,
+              "down100": 0,
+              "down": 0,
+              "crossed": 18,
+              "mean": 337,
+              "median": 300
+            },
+            "long": {
+              "n": 34,
+              "valid": 34,
+              "atOrAbove": 16,
+              "comparable": 34,
+              "up": 34,
+              "up100": 31,
+              "down100": 0,
+              "down": 0,
+              "crossed": 9,
+              "mean": 264.70588235294116,
+              "median": 200
+            }
+          },
+          "warn": {
+            "games": 22,
+            "players": 22,
+            "wins": 0,
+            "draws": 0,
+            "short": 8,
+            "moves": {
+              "n": 22,
+              "valid": 22,
+              "atOrAbove": 17,
+              "comparable": 14,
+              "up": 5,
+              "up100": 2,
+              "down100": 2,
+              "down": 6,
+              "crossed": 0,
+              "mean": -10.714285714285714,
+              "median": 0
+            },
+            "context": {
+              "n": 22,
+              "valid": 22,
+              "atOrAbove": 12,
+              "comparable": 22,
+              "up": 22,
+              "up100": 22,
+              "down100": 0,
+              "down": 0,
+              "crossed": 8,
+              "mean": 429.54545454545456,
+              "median": 400
+            },
+            "long": {
+              "n": 14,
+              "valid": 14,
+              "atOrAbove": 5,
+              "comparable": 14,
+              "up": 14,
+              "up100": 14,
+              "down100": 0,
+              "down": 0,
+              "crossed": 3,
+              "mean": 342.85714285714283,
+              "median": 325
+            }
+          }
+        },
+        "sf18": {
+          "decisions": 4041,
+          "zero": 973,
+          "any": {
+            "games": 74,
+            "players": 74,
+            "wins": 8,
+            "draws": 4
+          },
+          "dropped": {
+            "games": 110,
+            "players": 110,
+            "wins": 39,
+            "draws": 4
+          },
+          "recovered": {
+            "games": 83,
+            "players": 83,
+            "wins": 38,
+            "draws": 4
+          },
+          "approx": {
+            "games": 28,
+            "players": 28,
+            "wins": 0,
+            "draws": 1
+          },
+          "tail": {
+            "games": 47,
+            "players": 47,
+            "wins": 0,
+            "draws": 1,
+            "short": 14,
+            "moves": {
+              "n": 47,
+              "valid": 47,
+              "atOrAbove": 40,
+              "comparable": 33,
+              "up": 9,
+              "up100": 6,
+              "down100": 13,
+              "down": 19,
+              "crossed": 2,
+              "mean": -33.333333333333336,
+              "median": -50
+            }
+          },
+          "warn": {
+            "games": 17,
+            "players": 17,
+            "wins": 0,
+            "draws": 0,
+            "short": 6,
+            "moves": {
+              "n": 17,
+              "valid": 17,
+              "atOrAbove": 14,
+              "comparable": 11,
+              "up": 4,
+              "up100": 3,
+              "down100": 5,
+              "down": 7,
+              "crossed": 1,
+              "mean": -45.45454545454545,
+              "median": -50
+            }
+          }
+        }
+      },
+      "strength": {
+        "sf19": {
+          "shipped": {
+            "n": 144,
+            "mae": 486.3612558336304,
+            "bias": 469.094361976044,
+            "above": 99,
+            "below": 0,
+            "low": 11,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 83,
+              "tooLow": 0,
+              "tooHigh": 61,
+              "coverage": 0.5763888888888888,
+              "width": 1114.249565556182
+            },
+            "local": {
+              "covered": 83,
+              "tooLow": 0,
+              "tooHigh": 61,
+              "coverage": 0.5763888888888888,
+              "width": 1351.9463343931284
+            }
+          },
+          "plain": {
+            "n": 144,
+            "mae": 387.41578843410457,
+            "bias": 374.4182078127482,
+            "above": 89,
+            "below": 0,
+            "low": 11,
+            "worseLow": 4,
+            "crosses": 5,
+            "harm": 55,
+            "global": {
+              "covered": 88,
+              "tooLow": 0,
+              "tooHigh": 56,
+              "coverage": 0.6111111111111112,
+              "width": 898.6521564086726
+            },
+            "local": {
+              "covered": 99,
+              "tooLow": 0,
+              "tooHigh": 45,
+              "coverage": 0.6875,
+              "width": 1124.0457424488923
+            }
+          },
+          "strength": {
+            "n": 144,
+            "mae": 360.3374440619267,
+            "bias": 339.9751951673915,
+            "above": 81,
+            "below": 0,
+            "low": 11,
+            "worseLow": 4,
+            "crosses": 7,
+            "harm": 44,
+            "global": {
+              "covered": 99,
+              "tooLow": 0,
+              "tooHigh": 45,
+              "coverage": 0.6875,
+              "width": 906.0463255763751
+            },
+            "local": {
+              "covered": 107,
+              "tooLow": 0,
+              "tooHigh": 37,
+              "coverage": 0.7430555555555556,
+              "width": 1157.8091030897024
+            }
+          }
+        },
+        "sf18": {
+          "shipped": {
+            "n": 144,
+            "mae": 476.35845185218,
+            "bias": 445.6269713558593,
+            "above": 95,
+            "below": 2,
+            "low": 17,
+            "worseLow": 0,
+            "crosses": 0,
+            "harm": 0,
+            "global": {
+              "covered": 84,
+              "tooLow": 0,
+              "tooHigh": 60,
+              "coverage": 0.5833333333333334,
+              "width": 1104.6457409979969
+            },
+            "local": {
+              "covered": 87,
+              "tooLow": 0,
+              "tooHigh": 57,
+              "coverage": 0.6041666666666666,
+              "width": 1444.7929955034635
+            }
+          },
+          "plain": {
+            "n": 144,
+            "mae": 383.80482290782066,
+            "bias": 368.2048114401058,
+            "above": 85,
+            "below": 0,
+            "low": 17,
+            "worseLow": 5,
+            "crosses": 4,
+            "harm": 52,
+            "global": {
+              "covered": 91,
+              "tooLow": 0,
+              "tooHigh": 53,
+              "coverage": 0.6319444444444444,
+              "width": 915.4691332626537
+            },
+            "local": {
+              "covered": 102,
+              "tooLow": 0,
+              "tooHigh": 42,
+              "coverage": 0.7083333333333334,
+              "width": 1122.0875776506018
+            }
+          },
+          "strength": {
+            "n": 144,
+            "mae": 354.819179295786,
+            "bias": 333.7447272170419,
+            "above": 80,
+            "below": 0,
+            "low": 17,
+            "worseLow": 5,
+            "crosses": 4,
+            "harm": 51,
+            "global": {
+              "covered": 101,
+              "tooLow": 0,
+              "tooHigh": 43,
+              "coverage": 0.7013888888888888,
+              "width": 929.0111000237406
+            },
+            "local": {
+              "covered": 112,
+              "tooLow": 0,
+              "tooHigh": 32,
+              "coverage": 0.7777777777777778,
+              "width": 1199.6470270335656
+            }
+          }
+        }
+      }
+    }
+  },
+  "warning": {
+    "total": 120,
+    "p": 1,
+    "lower": 0.9689808335812966,
+    "upper": 1,
+    "median": 300,
+    "cross": 0.4166666666666667,
+    "status": "pass"
+  }
+}
