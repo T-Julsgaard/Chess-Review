@@ -1,6 +1,8 @@
 # Research index
 
-Updated 2026-12-30. [E296](experiments/E296-protect-strength/RESULT.md)
+Updated 2026-12-30. [E297](experiments/E297-longer-history/RESULT.md)
+is testing whether six games identify already-low estimates.
+[E296](experiments/E296-protect-strength/RESULT.md)
 reproduced on 380 test players after 600 separate calibration players.
 The guard prevented all harmful and all useful reductions.
 [Compare samples](experiments/E296-protect-strength/report.html).
@@ -123,6 +125,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E296 | [Protect already-low estimates](experiments/E296-protect-strength/RESULT.md) | reproduced | No cuts or strength gain. Neither performance method passed | [Explore the tradeoff](experiments/E296-protect-strength/report.html) |
 | D016 | [June triplets](datasets/D016-protected-history/README.md) | consumed by E296 | 1,800 calibration games, 1,140 test games | No further confirmation |
 | F040 | [Protection and useful corrections](findings/F040-protected-history.md) | recorded | Only two calibration players below 800 | Check additional history before further searches |
+| E297 | [Longer histories](experiments/E297-longer-history/RESULT.md) | registered | [Plan](experiments/E297-longer-history/plan.md) | Compare three and six games before new searches |
 
 ## Registers (continued)
 
@@ -251,7 +254,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-30 maintenance boundary these are `E297`, `D017`,
+directory first. At the 2026-12-30 maintenance boundary these are `E298`, `D018`,
 `F041`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
