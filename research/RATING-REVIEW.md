@@ -49,6 +49,12 @@ rules and the wording still require a product decision.
 
 ## Limits and review
 
+[E308](experiments/E308-protected-corrections/RESULT.md) tested
+conservative single-game reductions where models strongly disagree.
+Each engine still reduced an already-low or equal displayed value.
+The sample bound rules out reaching the beginner target by adjusting
+this class of thresholds. Retain the published estimate.
+
 [E306](experiments/E306-match-rate/RESULT.md) found the fraction
 of first choices ordered tactical pairs less reliably than Moves
 only on both engines. That ruled out recommending the first
