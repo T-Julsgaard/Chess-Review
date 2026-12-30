@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Third round · 2026-12-31
+
+* [Gradual rating comparison](../../../research/experiments/E312-gradual-peers/report.html) · [Study and real-game disagreements](../../../research/experiments/E312-gradual-peers/RESULT.md). The 75% adjustment reduced 852 further cuts to 525 and removed 164 best-move penalties, but failed subgroup and responsiveness checks. At review budgets 844 of 22,144 real decisions crossed a .25 loss threshold. No new model qualified.
+* [Browser recovery](BROWSER-RECOVERY.md). Chrome and Firefox reproduced the control after three injected faults. Both also overwrote a conflicting legacy review on ordinary reopen once automatic analysis completed under the combined proposals. A separate Chrome trial preserved internally consistent roots with no searches. Confirm preservation across browsers and reject incomplete or mixed roots without silently replacing historical scores. Edge failed before extension startup. Real slow hardware and interrupted imports remain open.
+* [Move labels and Brilliant verification](GAME-QUALITY.md). Both builds agreed on the 16 targeted synthetic verification outcomes across builds. In one already-lost position and its reflection 19 called a queen giveaway Excellent. Check whether neutral language would be more defensible in these cases. Evaluate material consequences, practical resources and search sensitivity before changing a label.
+
+Keep the extension and the two earlier patch files unchanged. Never use these findings to silently replace saved scores.
+
 ## Second round · 2026-12-30
 
 | Work | Evidence | Status |
