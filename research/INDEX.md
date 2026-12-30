@@ -1,8 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
-[E309](experiments/E309-depth-context/RESULT.md) checks the
-SF18 primary comparison with actual depth-16 evidence.
+[E309](experiments/E309-depth-context/RESULT.md) found the SF19
+peer warning would misrepresent SF18's depth-16 calculation.
 [E308](experiments/E308-protected-corrections/RESULT.md) rejected
 a conservative correction on 2,215 players. Keep the prior scores.
 [E307](experiments/E307-rating-details/RESULT.md) reproduced 2600
@@ -186,7 +186,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | F051 | [3200 header and 2600 estimate](findings/F051-rating-details.md) | recorded | Both builds and methods | No release |
 | E308 | [Protected corrections](experiments/E308-protected-corrections/RESULT.md) | reproduced | Guard failed on both engines | Development only |
 | F052 | [Large disagreements](findings/F052-protected-corrections.md) | recorded | Bounded correction cannot reach target on D017 | No substitution |
-| E309 | [Depth-16 context](experiments/E309-depth-context/RESULT.md) | registered | [Plan](experiments/E309-depth-context/plan.md) | Development only |
+| E309 | [Depth-16 context](experiments/E309-depth-context/RESULT.md) | reproduced | Separate SF18 and SF19 effects | Development only |
+| F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
 

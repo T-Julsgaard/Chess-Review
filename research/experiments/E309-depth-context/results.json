@@ -1,0 +1,392 @@
+{
+  "depthGames": 1276,
+  "validation": {
+    "sides": 676,
+    "sameBand": 38,
+    "exactHeader": 2,
+    "below": 296,
+    "above": 342
+  },
+  "groups": {
+    "all": {
+      "sf18": {
+        "sides": 2549,
+        "supported": 2549,
+        "games": 1275,
+        "sameBand": 138,
+        "strict": 206,
+        "fixed": 181,
+        "onlyPrimary": 40,
+        "onlyFixed": 15,
+        "eligible": 171,
+        "eligibleGames": 171,
+        "crossed": 23,
+        "positiveLoss": 171,
+        "wins": 12,
+        "draws": 6,
+        "peer": {
+          "up100": 71,
+          "up": 87,
+          "same": 25,
+          "down": 59,
+          "median": 50
+        },
+        "moves": {
+          "up100": 23,
+          "up": 36,
+          "same": 30,
+          "down": 105,
+          "median": -50
+        }
+      },
+      "sf19": {
+        "sides": 2549,
+        "supported": 2549,
+        "games": 1275,
+        "sameBand": 215,
+        "strict": 225,
+        "fixed": 225,
+        "onlyPrimary": 0,
+        "onlyFixed": 0,
+        "eligible": 183,
+        "eligibleGames": 183,
+        "crossed": 86,
+        "positiveLoss": 0,
+        "wins": 13,
+        "draws": 7,
+        "peer": {
+          "up100": 183,
+          "up": 183,
+          "same": 0,
+          "down": 0,
+          "median": 300
+        },
+        "moves": {
+          "up100": 27,
+          "up": 46,
+          "same": 25,
+          "down": 112,
+          "median": -50
+        }
+      }
+    },
+    "train": {
+      "sf18": {
+        "sides": 1876,
+        "supported": 1876,
+        "games": 938,
+        "sameBand": 100,
+        "strict": 154,
+        "fixed": 131,
+        "onlyPrimary": 33,
+        "onlyFixed": 10,
+        "eligible": 124,
+        "eligibleGames": 124,
+        "crossed": 17,
+        "positiveLoss": 124,
+        "wins": 8,
+        "draws": 5,
+        "peer": {
+          "up100": 52,
+          "up": 60,
+          "same": 19,
+          "down": 45,
+          "median": 0
+        },
+        "moves": {
+          "up100": 17,
+          "up": 26,
+          "same": 20,
+          "down": 78,
+          "median": -50
+        }
+      },
+      "sf19": {
+        "sides": 1876,
+        "supported": 1876,
+        "games": 938,
+        "sameBand": 163,
+        "strict": 166,
+        "fixed": 166,
+        "onlyPrimary": 0,
+        "onlyFixed": 0,
+        "eligible": 131,
+        "eligibleGames": 131,
+        "crossed": 63,
+        "positiveLoss": 0,
+        "wins": 10,
+        "draws": 6,
+        "peer": {
+          "up100": 131,
+          "up": 131,
+          "same": 0,
+          "down": 0,
+          "median": 300
+        },
+        "moves": {
+          "up100": 19,
+          "up": 31,
+          "same": 15,
+          "down": 85,
+          "median": -50
+        }
+      }
+    },
+    "validation": {
+      "sf18": {
+        "sides": 673,
+        "supported": 673,
+        "games": 337,
+        "sameBand": 38,
+        "strict": 52,
+        "fixed": 50,
+        "onlyPrimary": 7,
+        "onlyFixed": 5,
+        "eligible": 47,
+        "eligibleGames": 47,
+        "crossed": 6,
+        "positiveLoss": 47,
+        "wins": 4,
+        "draws": 1,
+        "peer": {
+          "up100": 19,
+          "up": 27,
+          "same": 6,
+          "down": 14,
+          "median": 50
+        },
+        "moves": {
+          "up100": 6,
+          "up": 10,
+          "same": 10,
+          "down": 27,
+          "median": -50
+        }
+      },
+      "sf19": {
+        "sides": 673,
+        "supported": 673,
+        "games": 337,
+        "sameBand": 52,
+        "strict": 59,
+        "fixed": 59,
+        "onlyPrimary": 0,
+        "onlyFixed": 0,
+        "eligible": 52,
+        "eligibleGames": 52,
+        "crossed": 23,
+        "positiveLoss": 0,
+        "wins": 3,
+        "draws": 1,
+        "peer": {
+          "up100": 52,
+          "up": 52,
+          "same": 0,
+          "down": 0,
+          "median": 350
+        },
+        "moves": {
+          "up100": 8,
+          "up": 15,
+          "same": 10,
+          "down": 27,
+          "median": -50
+        }
+      }
+    },
+    "beginner": {
+      "sf18": {
+        "sides": 157,
+        "supported": 157,
+        "games": 92,
+        "sameBand": 9,
+        "strict": 20,
+        "fixed": 21,
+        "onlyPrimary": 4,
+        "onlyFixed": 5,
+        "eligible": 13,
+        "eligibleGames": 13,
+        "crossed": 2,
+        "positiveLoss": 13,
+        "wins": 2,
+        "draws": 0,
+        "peer": {
+          "up100": 6,
+          "up": 8,
+          "same": 2,
+          "down": 3,
+          "median": 50
+        },
+        "moves": {
+          "up100": 1,
+          "up": 2,
+          "same": 3,
+          "down": 8,
+          "median": -50
+        }
+      },
+      "sf19": {
+        "sides": 157,
+        "supported": 157,
+        "games": 92,
+        "sameBand": 13,
+        "strict": 26,
+        "fixed": 26,
+        "onlyPrimary": 0,
+        "onlyFixed": 0,
+        "eligible": 15,
+        "eligibleGames": 15,
+        "crossed": 6,
+        "positiveLoss": 0,
+        "wins": 1,
+        "draws": 0,
+        "peer": {
+          "up100": 15,
+          "up": 15,
+          "same": 0,
+          "down": 0,
+          "median": 200
+        },
+        "moves": {
+          "up100": 2,
+          "up": 2,
+          "same": 4,
+          "down": 9,
+          "median": -50
+        }
+      }
+    },
+    "intermediate": {
+      "sf18": {
+        "sides": 1600,
+        "supported": 1600,
+        "games": 829,
+        "sameBand": 84,
+        "strict": 142,
+        "fixed": 121,
+        "onlyPrimary": 26,
+        "onlyFixed": 5,
+        "eligible": 115,
+        "eligibleGames": 115,
+        "crossed": 15,
+        "positiveLoss": 115,
+        "wins": 8,
+        "draws": 5,
+        "peer": {
+          "up100": 48,
+          "up": 60,
+          "same": 12,
+          "down": 43,
+          "median": 50
+        },
+        "moves": {
+          "up100": 16,
+          "up": 24,
+          "same": 20,
+          "down": 71,
+          "median": -50
+        }
+      },
+      "sf19": {
+        "sides": 1600,
+        "supported": 1600,
+        "games": 829,
+        "sameBand": 130,
+        "strict": 154,
+        "fixed": 154,
+        "onlyPrimary": 0,
+        "onlyFixed": 0,
+        "eligible": 124,
+        "eligibleGames": 124,
+        "crossed": 60,
+        "positiveLoss": 0,
+        "wins": 9,
+        "draws": 6,
+        "peer": {
+          "up100": 124,
+          "up": 124,
+          "same": 0,
+          "down": 0,
+          "median": 300
+        },
+        "moves": {
+          "up100": 18,
+          "up": 35,
+          "same": 12,
+          "down": 77,
+          "median": -50
+        }
+      }
+    },
+    "high": {
+      "sf18": {
+        "sides": 792,
+        "supported": 792,
+        "games": 412,
+        "sameBand": 45,
+        "strict": 44,
+        "fixed": 39,
+        "onlyPrimary": 10,
+        "onlyFixed": 5,
+        "eligible": 43,
+        "eligibleGames": 43,
+        "crossed": 6,
+        "positiveLoss": 43,
+        "wins": 2,
+        "draws": 1,
+        "peer": {
+          "up100": 17,
+          "up": 19,
+          "same": 11,
+          "down": 13,
+          "median": 0
+        },
+        "moves": {
+          "up100": 6,
+          "up": 10,
+          "same": 7,
+          "down": 26,
+          "median": -50
+        }
+      },
+      "sf19": {
+        "sides": 792,
+        "supported": 792,
+        "games": 412,
+        "sameBand": 72,
+        "strict": 45,
+        "fixed": 45,
+        "onlyPrimary": 0,
+        "onlyFixed": 0,
+        "eligible": 44,
+        "eligibleGames": 44,
+        "crossed": 20,
+        "positiveLoss": 0,
+        "wins": 3,
+        "draws": 1,
+        "peer": {
+          "up100": 44,
+          "up": 44,
+          "same": 0,
+          "down": 0,
+          "median": 300
+        },
+        "moves": {
+          "up100": 7,
+          "up": 9,
+          "same": 9,
+          "down": 26,
+          "median": -50
+        }
+      }
+    }
+  },
+  "decision": {
+    "pass": false,
+    "failures": [
+      "up100",
+      "median",
+      "crossed"
+    ]
+  }
+}

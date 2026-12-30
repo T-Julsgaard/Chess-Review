@@ -36,6 +36,11 @@ alone ordered games less reliably than Moves only. The revised
 [prototype](experiments/E307-rating-details/RESULT.md) puts agreement
 in details. It runs offline from the saved file. No release changes.
 
+[E308](experiments/E308-protected-corrections/RESULT.md) rejected
+automatic cuts even under a conservative rule. [E309](experiments/E309-depth-context/RESULT.md)
+verified that the SF19 late-game warning does not transfer to
+SF18's default depth-based comparison.
+
 [Independent under-800 confirmation](experiments/E304-under-800/RESULT.md)
 found a median 300-point rise in 120 qualifying SF19 peer
 estimates. [F048](findings/F048-under-800.md) records the limits.

@@ -65,6 +65,12 @@ prevents an overconfident comparison in either direction. It does
 not prove a change in player understanding. The test did not cover
 short games or SF18's depth-based peer comparison.
 
+[E309](experiments/E309-depth-context/RESULT.md) separately tested
+the default SF18 depth-16 calculation. Of 171 qualifying endings,
+71 peer estimates rose at least 100 and 59 fell. Its accuracy curve
+still measured losses where the engine reported zero expected
+points. Keep the late-game warning specific to SF19 peer estimates.
+
 The [comprehension protocol](experiments/E287-decision-evidence/comprehension.md)
 and [blind coordinator guide](experiments/E296-protect-strength/review.md)
 address different questions. Do not give the offline explanation

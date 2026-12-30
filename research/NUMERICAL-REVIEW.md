@@ -86,7 +86,10 @@ separates search cost from comprehension and accuracy.
 agreement as a grade. [E307](experiments/E307-rating-details/RESULT.md)
 tested a more explicit disclosure on identical games with both
 engines. [Review the proposal](RATING-REVIEW.md) before considering
-a production change. The [index](INDEX.md) tracks decisions. No change
+a production change. [E308](experiments/E308-protected-corrections/RESULT.md)
+failed to protect all already-low estimates. [E309](experiments/E309-depth-context/RESULT.md)
+rejected extending the SF19 warning to SF18 at depth 16.
+The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 
 Historical status, 2026-10-18: numerical research was paused and its usage-monitor
