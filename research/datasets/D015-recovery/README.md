@@ -21,7 +21,21 @@ visits while filling the quotas.
 1,380 accounts. The general sample can also include players in
 these bands. Use the first eligible three games per player as
 specified in the plan. No outcome filter or replacement. Held out
-for E295 only. No tuning on these groups.
+for E295 only. Now consumed. No tuning or further confirmation.
+
+## Verification
+
+[Both search archives](test-scores.json) frozen at `8014350f`.
+20,000 nodes per query, full history, cold resets, exact restrictions
+and 12 single-thread workers. 63,745 plies per build. Pilot of 12
+games each projected 15.99 minutes search and 16,494,786 checkpoint
+bytes. Full collection with admission, cache and final checks took
+1,427 seconds. 188,253 new searches and 22,142 verified hits,
+17,058,401 checkpoint bytes, 1,555,303 compressed observation bytes.
+Use the [guarded reader](../../experiments/E295-recovery/study.mjs)
+to verify compatible evidence. Both [test](../../experiments/E295-recovery/test.json)
+and [replay](../../experiments/E295-recovery/replay.json) reproduced
+the same result hash. No ongoing searches.
 
 ## Recovery
 

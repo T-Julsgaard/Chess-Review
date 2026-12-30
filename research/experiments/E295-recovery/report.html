@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Recovery and playing strength · Chess Review research</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#f4f3ed;color:#173b35;font:16px/1.55 system-ui,sans-serif;--muted:#506663;--teal:#086956;--rust:#aa4423;--line:#d3dcd4}
+body,h1,h2,h3,p{margin:0}main{max-width:950px;padding:27px 32px 55px;margin:auto}
+header,nav,.split,.legend,.top,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:13px;font-weight:720}
+small,.note,footer{font-size:.875rem;color:var(--muted)}
+h1{font:500 clamp(32px,5vw,51px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:28px 0 10px}
+h2{font-size:1.35rem;line-height:1.3;letter-spacing:-.02em}h3{font-size:1rem}
+p{max-width:72ch;margin:9px 0 14px}a{color:var(--teal);text-underline-offset:3px}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}
+.top{margin-top:24px}nav{gap:3px;justify-content:flex-start;background:#e4e9e3;padding:4px;border-radius:12px}
+button,input{cursor:pointer;accent-color:var(--teal)}
+button{border:none;background:none;border-radius:9px;font:inherit;font-weight:660;font-size:.875rem;padding:10px 14px;color:#234d44}
+button[aria-pressed=true]{color:white;background:#145548}
+button:focus-visible,input:focus-visible{outline:3px solid #e08b36;outline-offset:3px}
+.tag{color:#76551c;background:#faf0d7;font-weight:700;font-size:.8rem;border-radius:6px;padding:4px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.fact{border-left:3px solid var(--teal);padding-left:14px;min-width:0}
+.fact b{font:500 2rem/1.4 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.fact:first-child{border-color:var(--rust)}
+.legend{justify-content:flex-start;font-size:.88rem;margin:14px 0;font-weight:650}
+.legend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--teal)}
+.legend span:first-child:before{background:var(--rust)}
+.chart{margin:14px 0 20px}
+.pair{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.tracks{display:grid;gap:6px}
+.track{display:flex;gap:10px;align-items:center;font-size:.86rem;font-variant-numeric:tabular-nums}
+.track i{height:13px;background:#eef0ec;border-radius:4px;display:block;flex:1}
+.track b{background:var(--teal);height:100%;display:block;border-radius:4px}
+.track:first-child b{background:var(--rust)}
+.track span{text-align:right;min-width:55px}
+hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+#decision{background:#e8f2ed;border-radius:10px;padding:13px 15px}
+#decision strong{display:block}
+.num{font-variant-numeric:tabular-nums}
+label{display:block;font-weight:650;margin-top:12px}
+input{width:100%;margin:12px 0}
+output{color:var(--teal)}
+footer{margin-top:18px}
+@media(max-width:620px){
+ main{padding:16px 13px 35px}section{padding:17px 14px}
+ .grid{grid-template-columns:1fr;gap:14px}.pair{grid-template-columns:1fr;gap:3px}
+ .fact b{font-size:1.65rem}button{padding:10px 8px}nav{gap:1px}
+ h2{font-size:1.2rem}.legend{gap:8px}
+}
+
+.stats{background:#123f37;color:#f6fff8;border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stats small{display:block;color:#ceeee5}.stats b{font:500 2.4rem/1.2 Georgia,serif}
+.stats a{color:#fff}.stats p{grid-column:1/-1;color:#e5f7ef;margin:0;font-size:.92rem}
+fieldset{border:0;padding:0;margin:6px 0 0;min-width:0}
+legend{font-size:.875rem;color:var(--muted);margin-bottom:5px}
+fieldset nav{width:fit-content}
+.pair{grid-template-columns:195px 1fr}.track span{min-width:60px}
+#key{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#key div{border-top:1px solid var(--line);padding-top:8px}
+#key b{display:block;font-size:1.55rem;font-weight:650}
+#key span{font-size:.91rem}
+#verdict,#cost{background:#f7f4e9;padding:12px 15px;border-radius:10px}
+h3{margin-top:16px}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:12px}.stats b{font-size:1.9rem}.stats div:last-of-type{grid-column:1/-1}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Chess Review &nbsp;/&nbsp; Research</span><small>E295 &nbsp;·&nbsp; 30 Dec 2026</small></header>
+<h1>How much credit for a comeback?</h1>
+<p>Seven studies separated two questions. How well did someone play this game? How accurately can we estimate their usual strength from three games?</p>
+<section class="stats">
+<div><b>5,541</b><small>New games on 30 Dec</small></div>
+<div><b>817</b><small>Players with three games</small></div>
+<div><b>924</b><small>Beginner reference performances, up from 364</small></div>
+<p>Training and evaluation combined, counting each game once. The comparisons below use only the latest 1,035 games from 345 new players.</p>
+</section>
+<div class="top">
+<fieldset><legend>Game comparison</legend><nav aria-label="Game comparison"><button id="moves">Moves only</button><button id="peer">With rating</button></nav></fieldset>
+<fieldset><legend>Analysis engine</legend><nav aria-label="Analysis engine"><button id="sf19">Stockfish 19</button><button id="sf18">Stockfish 18</button></nav></fieldset>
+</div>
+<section aria-live="polite">
+<div class="split"><h2>Which games earned back credit?</h2><span class="tag">Game performance</span></div>
+<p id="source"></p>
+<p>The first rule reduced the weight of later decisions near defeat. The new rule counts them in full when a recovery becomes possible. It reduces weight only after a sustained setback.</p>
+<fieldset><legend>Games after an early mistake</legend><nav aria-label="Type of game"><button id="recovered">Recovery possible</button><button id="earlySustained">Stayed near defeat</button></nav></fieldset>
+<p id="sample" class="note"></p>
+<div class="chart" id="ranks"></div>
+<p class="note">Mean final percentile, from 0 to 100. Higher means the game ranked better among its peers. Each method compares games scored the same way, so ranks can shift even if a game’s raw score stays the same.</p>
+<hr>
+<h2>Did the ordering improve?</h2>
+<p id="pairs"></p>
+<div class="legend"><span>Equal weight</span><span>New rule</span></div>
+<div class="chart" id="ordering"></div>
+<div id="verdict"></div>
+<p class="note">A clear lead means a gap of at least 20 percentile points. All four intervals include zero. The tactical check counts missed captures and avoidable material losses. It can misread sacrifices. Human judgments are pending.</p>
+</section>
+<section aria-live="polite">
+<div class="split"><h2>Where did the estimate improve?</h2><span class="tag">Playing strength</span></div>
+<p>Mean absolute error in Lichess blitz points over three games. Lower is better. The model never sees the player’s rating. Switching the game comparison above leaves this test unchanged.</p>
+<fieldset><legend>Compare the original three-game estimate with</legend><nav aria-label="Strength correction"><button id="history">Hard cutoff</button><button id="gradual">Gradual correction</button></nav></fieldset>
+<div class="legend"><span>Original average</span><span>Selected correction</span></div>
+<div class="chart" id="ratings"></div>
+<div id="cost"></div>
+<p class="note">Counts are players. The general sample was selected first without rating quotas. Its players also appear in their starting bands. Only active repeat players qualified.</p>
+</section>
+<section>
+<div class="split"><h2>What did a missed mate cost?</h2><span class="tag">Both engines</span></div>
+<p id="misses"></p>
+<div id="key"></div>
+<p class="note">Legal moves establish a forced follow-up, stalemate or immediate counter-mate. For other moves we check both engines. The engines can disagree or miss a winning line.</p>
+</section>
+<footer>July 2026 Lichess blitz · Research only · No production changes<br>
+<a href="RESULT.md">Study methods and limitations</a> &nbsp;·&nbsp; <a href="../E294-decisive-mistakes/report.html">Earlier mistake experiment</a></footer>
+</main>
+<script>
+const data={
+  "sf19": {
+    "history": [
+      {
+        "players": 120,
+        "control": 176.56793294,
+        "history": 183.90511037,
+        "gradual": 183.35989488
+      },
+      {
+        "players": 76,
+        "control": 320.83422897,
+        "history": 270.56390665,
+        "gradual": 252.54991189
+      },
+      {
+        "players": 65,
+        "control": 271.04558972,
+        "history": 254.72871471,
+        "gradual": 236.6247151
+      },
+      {
+        "players": 90,
+        "control": 193.61963366,
+        "history": 210.20127352,
+        "gradual": 206.38091965
+      },
+      {
+        "players": 78,
+        "control": 146.06921613,
+        "history": 148.09774683,
+        "gradual": 152.31876336
+      },
+      {
+        "players": 36,
+        "control": 201.81264605,
+        "history": 201.81264605,
+        "gradual": 201.92740812
+      }
+    ],
+    "moves": {
+      "earlySustained": {
+        "players": 64,
+        "games": 69,
+        "means": [
+          0.51910177,
+          0.35901321,
+          0.33032613
+        ]
+      },
+      "recovered": {
+        "players": 227,
+        "games": 319,
+        "means": [
+          0.30904997,
+          0.32847942,
+          0.34315647
+        ]
+      },
+      "n": 227,
+      "gain": 0.03964758,
+      "lower": -0.00881057,
+      "upper": 0.09251101,
+      "status": "fail",
+      "leads": [
+        0.47136564,
+        0.50660793
+      ],
+      "reversed": [
+        0.1277533,
+        0.12334802
+      ]
+    },
+    "peer": {
+      "earlySustained": {
+        "players": 64,
+        "games": 69,
+        "means": [
+          0.62001453,
+          0.49768936,
+          0.46520688
+        ]
+      },
+      "recovered": {
+        "players": 227,
+        "games": 319,
+        "means": [
+          0.39769957,
+          0.42547486,
+          0.44273407
+        ]
+      },
+      "n": 227,
+      "gain": 0.03964758,
+      "lower": -0.01321586,
+      "upper": 0.09251101,
+      "status": "fail",
+      "leads": [
+        0.50660793,
+        0.54185022
+      ],
+      "reversed": [
+        0.14537445,
+        0.14096916
+      ]
+    }
+  },
+  "sf18": {
+    "history": [
+      {
+        "players": 120,
+        "control": 175.37502657,
+        "history": 183.45315006,
+        "gradual": 182.74423785
+      },
+      {
+        "players": 76,
+        "control": 311.24210321,
+        "history": 256.16865766,
+        "gradual": 239.51341694
+      },
+      {
+        "players": 65,
+        "control": 271.35352365,
+        "history": 245.88848109,
+        "gradual": 231.82776141
+      },
+      {
+        "players": 90,
+        "control": 191.08511704,
+        "history": 201.04734165,
+        "gradual": 200.93318147
+      },
+      {
+        "players": 78,
+        "control": 140.51710429,
+        "history": 144.7964038,
+        "gradual": 146.6249343
+      },
+      {
+        "players": 36,
+        "control": 208.13916748,
+        "history": 208.13916748,
+        "gradual": 208.19984312
+      }
+    ],
+    "moves": {
+      "earlySustained": {
+        "players": 64,
+        "games": 73,
+        "means": [
+          0.5134696,
+          0.34633281,
+          0.31958407
+        ]
+      },
+      "recovered": {
+        "players": 189,
+        "games": 250,
+        "means": [
+          0.2704597,
+          0.28414291,
+          0.3020176
+        ]
+      },
+      "n": 227,
+      "gain": 0.030837,
+      "lower": -0.030837,
+      "upper": 0.09251101,
+      "status": "fail",
+      "leads": [
+        0.52863436,
+        0.54625551
+      ],
+      "reversed": [
+        0.14537445,
+        0.13215859
+      ]
+    },
+    "peer": {
+      "earlySustained": {
+        "players": 64,
+        "games": 73,
+        "means": [
+          0.61119973,
+          0.47612805,
+          0.44252356
+        ]
+      },
+      "recovered": {
+        "players": 189,
+        "games": 250,
+        "means": [
+          0.36892585,
+          0.39266628,
+          0.41385888
+        ]
+      },
+      "n": 227,
+      "gain": 0.04405286,
+      "lower": -0.02202643,
+      "upper": 0.11453744,
+      "status": "fail",
+      "leads": [
+        0.53744493,
+        0.56387665
+      ],
+      "reversed": [
+        0.16740088,
+        0.14977974
+      ]
+    }
+  },
+  "events": {
+    "countermate": 0,
+    "stalemate": 3,
+    "lostChance": 8,
+    "uncertain": 1,
+    "winning": 92,
+    "forced": 40
+  },
+  "missed": 64
+};
+let method='moves',engine='sf19',subset='recovered',model='gradual';
+const el=id=>document.getElementById(id);
+const fmt=x=>Number(x).toFixed(1),pts=x=>fmt(100*x),signed=x=>(x>0?'+':'')+pts(x);
+const track=(x,max,text,suffix='',digits=1,color='')=>'<div class="track" aria-label="'+text+'"><i><b style="width:'+100*x/max+'%;background:'+color+'"></b></i><span>'+x.toFixed(digits)+suffix+'</span></div>';
+const row=(label,content)=>'<div class="pair"><span>'+label+'</span><div class="tracks">'+content+'</div></div>';
+const bar=(label,a,b,max,suffix='',digits=1)=>row(label,track(a,max,'Control',suffix,digits,'var(--rust)')+track(b,max,'Adjusted',suffix,digits,'var(--teal)'));
+function render(){
+ for(const id of ['sf19','sf18','moves','peer','recovered','earlySustained','history','gradual'])
+   el(id).setAttribute('aria-pressed',String([engine,method,subset,model].includes(id)));
+ const r=data[engine],x=r[method],a=x[subset];
+ el('source').textContent=method==='moves'?'Moves only compares with the full reference group below 2500. The player’s rating is hidden.':'With rating compares with similarly rated players. For beginners the reference also accounts for game length and legal choices.';
+ el('sample').textContent=a.games+' games from '+a.players+' players. '+(subset==='recovered'?'A recovery was available with no further sustained drop.':'At least five later decisions near defeat, with no recovery.')+(a.players<30?' Too few players for a conclusion.':'');
+ el('ranks').innerHTML=a.means.map((v,i)=>row(['Equal weight','First rule','New rule'][i],track(100*v,100,'Mean rank','',1,['var(--rust)','#6f808c','var(--teal)'][i]))).join('');
+ el('pairs').textContent=x.n+' players had two games with a clear difference in tactical errors. We counted how often the game with fewer errors ranked clearly higher or lower.';
+ el('ordering').innerHTML=bar('Fewer errors, ranked higher',x.leads[0]*100,x.leads[1]*100,100,'%')+bar('Fewer errors, ranked lower',x.reversed[0]*100,x.reversed[1]*100,100,'%');
+ el('verdict').innerHTML='<strong>'+({pass:'Passed the tactical test',fail:'Missed the tactical test',unresolved:'Too few pairs'})[x.status]+'</strong><br>Net change after subtracting reversals was '+signed(x.gain)+' percentage points. Adjusted interval from '+signed(x.lower)+' to '+signed(x.upper)+'.';
+ const labels=['General sample','Below 800','800–999','1000–1399','1400–1799','1800–2499'];
+ const max=Math.ceil(Math.max(...r.history.flatMap(y=>[y.control,y.gradual,y.history]))/50)*50;
+ el('ratings').innerHTML=r.history.map((y,i)=>bar(labels[i]+' · '+y.players,y.control,y[model],max,'',1)).join('');
+ const change=i=>{const y=r.history[i],d=y[model]-y.control;return (Math.abs(d)<.05?'unchanged':fmt(Math.abs(d))+' points '+(d<0?'lower':'higher'))};
+ el('cost').textContent='Error was '+change(1)+' below 800, '+change(3)+' at 1000–1399 and '+change(0)+' in the general sample.';
+}
+const facts={forced:'Mate available after every reply',winning:'Both engines still saw a clear win',stalemate:'Immediate stalemate',countermate:'Opponent could mate immediately',lostChance:'Both saw at most even chances',uncertain:'Other or uncertain'};
+el('misses').textContent=Object.values(data.events).reduce((a,b)=>a+b,0)+' missed opportunities to mate in one across '+data.missed+' games. A player can miss more than one in the same game. In 132 of 144 cases a forced mate on the following turn or a clear win remained.';
+el('key').innerHTML=Object.entries(facts).map(([k,v])=>'<div><b>'+data.events[k]+'</b><span>'+v+'</span></div>').join('');
+for(const k of ['moves','peer'])el(k).onclick=()=>{method=k;render()};
+for(const k of ['sf19','sf18'])el(k).onclick=()=>{engine=k;render()};
+for(const k of ['recovered','earlySustained'])el(k).onclick=()=>{subset=k;render()};
+for(const k of ['history','gradual'])el(k).onclick=()=>{model=k;render()};
+render();
+</script>
+</body>
+</html>
