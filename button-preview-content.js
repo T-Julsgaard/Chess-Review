@@ -71,19 +71,15 @@
     entry.insight = insight;
     entry.language = labels;
     entry.button.dataset.insight = 'on';
-    const nodes = [];
-    for (const source of insight.lines) {
-      if (nodes.length) nodes.push(document.createElement('br'));
-      const sentence = text(source).replaceAll('{0}',insight.move).replaceAll('{1}',insight.n);
-      // Emphasize the clue, without embedding HTML from the game or translation.
-      const match = sentence.match(/\b(?:mate in \d+|move \d+|queen sacrifice|brilliant|knight fork|time pressure|winning position|\d+ top moves)\b/i) || sentence.match(/\d+/);
-      if (!match) {nodes.push(document.createTextNode(sentence)); continue;}
-      const strong = document.createElement('strong');
-      strong.textContent = match[0];
-      nodes.push(document.createTextNode(sentence.slice(0,match.index)),strong,
-        document.createTextNode(sentence.slice(match.index+match[0].length)));
-    }
-    entry.summary.replaceChildren(...nodes);
+    const sentence = text(insight.sentence).replaceAll('{0}',insight.move).replaceAll('{1}',insight.n);
+    // Emphasize the chess idea first, then the move number if needed.
+    const match = sentence.match(/\b(?:mate in (?:\d+|one)|queen sacrifice|queen trade|queen|rook|brilliant|knight fork|fork|pin|skewer|time pressure|winning position|\d+ top moves)\b/i)
+      || sentence.match(/\bmove \d+\b/i) || sentence.match(/\d+/);
+    if (!match) {entry.summary.textContent = sentence; return;}
+    const strong = document.createElement('strong');
+    strong.textContent = match[0];
+    entry.summary.replaceChildren(document.createTextNode(sentence.slice(0,match.index)),strong,
+      document.createTextNode(sentence.slice(match.index+match[0].length)));
   }
   function setMotion(settings) {
     motion = settings?.uiAnim !== false;
@@ -136,7 +132,7 @@
       const value = number(result.accuracy?.[color]);
       return text(color === 'w' ? 'White' : 'Black') + ' ' + (value ? prefix + value : '—');
     }).join(' · ');
-    if (result.insight?.lines?.length) {
+    if (result.insight?.sentence) {
       showInsight(entry,result.insight);
       const accuracy = both || (score && text('{0} played with {1} accuracy').replace('{1}',score).replace('{0}', () => player));
       summary.title = [accuracy,source].filter(Boolean).join('\n');

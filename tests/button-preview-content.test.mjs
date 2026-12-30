@@ -45,7 +45,7 @@ test('both buttons show one clue and switch to the saved review without duplicat
   const summaries=p.buttons().map(b=>b.querySelector('.chess-review-button-summary'));
   assert.equal(summaries.length,2);
   for(const s of summaries){
-    assert.equal(s.textContent,'How did your queen sacrifice lead to mate?');
+    assert.equal(s.textContent,'Your queen sacrifice led to mate.');
     assert.match(s.title,/You played with 91.2% accuracy/);
     assert.equal(s.querySelectorAll('img,br').length,0);
     assert.equal(s.querySelector('strong').textContent,'queen sacrifice');
@@ -54,8 +54,8 @@ test('both buttons show one clue and switch to the saved review without duplicat
   p.changes[0]({library:{newValue:[]}},'local');await p.flush();
   p.resolve(buttonResponse({...result(),me:'w',estimated:false,insights:{w:{kind:'mate',move:16,n:2}}}),1);await p.flush();
   for(const s of summaries){
-    assert.equal(s.textContent,'You had mate in 2 on move 16.Can you find it?');
-    assert.equal(s.querySelectorAll('br').length,1);
+    assert.equal(s.textContent,'You had mate in 2 on move 16.');
+    assert.equal(s.querySelectorAll('br').length,0);
     assert.match(s.title,/From your saved full review/);
   }
 });
@@ -65,7 +65,7 @@ test('a spectator gets a neutral clue and both scores on hover',async t=>{
   p.resolve(buttonResponse({...result(),insights:{both:{kind:'mate',move:16,n:2}}}));
   await p.flush();
   const s=p.buttons()[0].querySelector('.chess-review-button-summary');
-  assert.equal(s.textContent,'Can you spot mate in 2 on move 16?');
+  assert.equal(s.textContent,'There was mate in 2 on move 16.');
   assert.match(s.title,/White ~91.2% · Black ~72.1%/);
 });
 

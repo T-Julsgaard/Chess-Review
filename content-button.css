@@ -122,7 +122,7 @@ button.chess-analyzer-review .chess-review-button-summary {
   overflow-wrap: anywhere !important;
   text-transform: none !important;
 }
-/* Leave room for a short observation and an optional follow-up question. */
+/* One sentence, wrapping naturally on narrow buttons. */
 :is(button.chess-analyzer-free-review,button.chess-analyzer-review)[data-insight] {
   font-size: 14px !important;
   padding: 11px 12px !important;

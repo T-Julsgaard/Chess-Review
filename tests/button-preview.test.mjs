@@ -8,8 +8,8 @@ import {createPreviewRunner} from '../lib/preview-runner.js';
 const pgn = '[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 1-0';
 const key = 'chesscom:12345678', url = 'https://www.chess.com/game/live/12345678';
 const payload = {pgn,meta:{url}};
-const summary = {version:4,estimated:true,accuracy:{w:90,b:80},insights:{
-  w:{kind:'turn',move:2}, b:{kind:'turn',move:1}, both:{kind:'opening',move:1}}};
+const summary = {version:5,estimated:true,accuracy:{w:90,b:80},insights:{
+  w:{kind:'mistake',move:2}, b:{kind:'mistake',move:1}, both:{kind:'book',move:1}}};
 const deferred = () => {let resolve; const promise = new Promise(r => {resolve = r;}); return {promise,resolve};};
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
@@ -59,7 +59,7 @@ const calibration = {quality:{outcome:{slopePerPawn:1},choice:{temperature:5}}};
 test('preview covers both sides at depth 8, scores played moves at the same root and returns no full-review evidence', async () => {
   const engine=fakeEngine();
   const result=await analyseButtonPreview(pgn,{createEngine:()=>engine,loadCalibration:async()=>calibration});
-  assert.equal(result.estimated,true); assert.equal(result.version,4);
+  assert.equal(result.estimated,true); assert.equal(result.version,5);
   assert.deepEqual(result.players,{w:'Alice',b:'Bob'});
   assert.ok(result.accuracy.w>0 && result.accuracy.w<100);
   assert.equal(result.accuracy.w,result.accuracy.b);
@@ -117,7 +117,7 @@ test('preview rejects live games and already canceled requests before creating a
 
 test('saved summaries require the exact game, PGN and valid scores and omit all legacy move counts', () => {
   const record={url,pgn,meSide:'b',myAcc:80,opAcc:90};
-  assert.deepEqual(savedButtonSummary(record,payload,key),{version:4,key,estimated:false,accuracy:{b:80,w:90}});
+  assert.deepEqual(savedButtonSummary(record,payload,key),{version:5,key,estimated:false,accuracy:{b:80,w:90}});
   assert.equal(savedButtonSummary({...record,pgn:pgn+' '},payload,key),null);
   assert.equal(savedButtonSummary({...record,url:'https://lichess.org/12345678'},payload,key),null);
   assert.equal(savedButtonSummary({...record,myAcc:NaN},payload,key),null);
@@ -170,11 +170,20 @@ test('a saved review supersedes the estimate and sends only the selected prompt'
   const library=[];
   const s=service({api:{storage:{local:{get:async()=>({library})}}}});
   assert.equal((await s.get(1,key)).insight.move,1);
-  library.push({url,pgn,buttonSummary:{version:4,accuracy:summary.accuracy,insights:{both:{kind:'brilliant',move:2}}}});
+  library.push({url,pgn,buttonSummary:{version:5,accuracy:summary.accuracy,insights:{both:{kind:'brilliant',move:2}}}});
   const result=await s.get(1,key);
   assert.equal(result.estimated,false);assert.equal(s.runs.length,1);
-  assert.deepEqual(result.insight.lines,['Move {0} was brilliant.','Why did it work?']);
+  assert.equal(result.insight.sentence,'Move {0} was brilliant.');
   assert.ok(!result.insights && !result.counts && !result.totals);
+});
+test('old cached questions are reranked while saved accuracy survives the upgrade',async()=>{
+  const old={version:4,estimated:true,accuracy:{w:97,b:84},insights:{both:{kind:'turn',move:15}}};
+  const store={library:[{url,pgn,buttonSummary:old}],[BUTTON_PREVIEW_CACHE_KEY]:[{key,pgn,summary:old}]};
+  const s=service({api:{storage:{local:{get:async()=>store}}}});
+  const result=await s.get(1,key);
+  assert.equal(s.runs.length,1);
+  assert.deepEqual(result.accuracy,old.accuracy);
+  assert.equal(result.insight.sentence,'Move {0} followed opening theory.');
 });
 test('live PGNs and game-identity mismatches never start a preview worker',async () => {
   for(const loaded of [{...payload,pgn:pgn.replaceAll('1-0','*')},{...payload,meta:{url:'https://lichess.org/12345678'}}]) {

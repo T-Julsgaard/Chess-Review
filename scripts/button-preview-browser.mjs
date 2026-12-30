@@ -170,8 +170,8 @@ try {
     const text=await evaluate(t,"document.querySelector('.chess-review-button-summary').textContent");
     // The test may have inferred the viewer's account after opening another fixture.
     if (!isLi) assert.match(text,/queen sacrifice/i);
-    assert.ok(await evaluate(t,"document.querySelector('.chess-review-button-summary').querySelectorAll('br').length <= 1"));
-    assert.doesNotMatch(text,/≈/);
+    assert.equal(await evaluate(t,"document.querySelector('.chess-review-button-summary').querySelectorAll('br').length"),0);
+    assert.doesNotMatch(text,/[≈?\r\n]/);
     const tooltip = await evaluate(t,"document.querySelector('.chess-review-button-summary').title");
     assert.match(tooltip,isLi?/(?:Bob|You) played with \d/ : /(?:Alice|You) played with \d/);
     await sleep(350);
@@ -279,20 +279,34 @@ try {
   await call('Page.bringToFront',{},clickTab.sessionId);
   await wait(clickTab,summarySelector+"?.textContent.includes('queen sacrifice')",'Queen sacrifice');
   assert.equal(await evaluate(clickTab,summarySelector+".querySelectorAll('br').length"),0);
-  for(const width of [220,360])await shotOfButton('one-sentence',width);
-  const alternate = {data:{...seed['gamecache:chesscom:12345678'].data,url:'https://www.chess.com/game/live/45678901',pgn:missed}};
-  await evaluate(audit,"api.storage.local.set("+JSON.stringify({'gamecache:chesscom:45678901':alternate})+")");
+  for(const width of [220,360])await shotOfButton('queen-sacrifice',width);
   const visit = game => evaluate(clickTab,"history.replaceState({},'', '/game/live/"+game+"');document.querySelector('.game-review-buttons-component a').href='/analysis/game/live/"+game+"?tab=review'");
-  await visit('45678901');
-  await wait(clickTab,summarySelector+"?.textContent.includes('mate in 2')",'Missed mate in two').catch(async error=>{
-    console.error(await evaluate(clickTab,summarySelector+"?.textContent"),await evaluate(audit,"api.storage.local.get('buttonPreviewCache:v1').then(data=>data['buttonPreviewCache:v1'].at(-1).summary.insights)"));
-    throw error;
-  });
-  assert.equal(await evaluate(clickTab,summarySelector+".querySelectorAll('br').length"),1);
-  for(const width of [220,360])await shotOfButton('two-sentences',width);
+  const checkInsight = async (id, game, label, expected, flipped=false) => {
+    const data={url:'https://www.chess.com/game/live/'+id,pgn:game,
+      white:{username:flipped?'Bob':'Alice'},black:{username:flipped?'Alice':'Bob'}};
+    await evaluate(audit,"api.storage.local.set("+JSON.stringify({['gamecache:chesscom:'+id]:{data}})+")");
+    await evaluate(clickTab,"document.querySelector('wc-chess-board').classList.toggle('flipped',"+flipped+")");
+    await visit(id);
+    await wait(clickTab,summarySelector+"?.textContent === "+JSON.stringify(expected),label).catch(async error=>{
+      console.error(label,await evaluate(clickTab,summarySelector+"?.textContent"));
+      throw error;
+    });
+    assert.equal(await evaluate(clickTab,summarySelector+".querySelectorAll('br').length"),0);
+    for(const width of [220,360])await shotOfButton(label,width);
+  };
+  await checkInsight('45678901',missed,'mate-in-two','You had mate in 2 on move 16.');
+  // Black was already losing when 17...Qxe8 allowed mate in one. White
+  // captured the queen instead. Prefer the less obvious tactical fact.
+  const defense = '[White "Bob"]\n[Black "Alice"]\n[Result "1-0"]\n[Termination "Bob won by resignation"]\n\n' +
+    '1. c4 e5 2. Nc3 Bc5 3. e3 d6 4. d4 exd4 5. exd4 Bb6 6. Nf3 a6 7. a3 Nd7 8. Be2 Ba7 9. O-O Ne7 10. Be3 O-O 11. Re1 f6 12. Qc2 Ng6 13. Bd3 Re8 14. Bxg6 hxg6 15. Qxg6 Qe7 16. Bh6 Qf7 17. Rxe8+ Qxe8 18. Qxe8+ Kh7 19. Be3 b6 20. Qh5+ Kg8 21. Nh4 Nf8 22. Ng6 Nxg6 23. Qxg6 Bd7 24. Bh6 1-0';
+  await checkInsight('56789012',defense,'hidden-mate','Your opponent had mate in 1 on move 18.',true);
+  const fork = "[White \"Alice\"]\n[Black \"Bob\"]\n[Result \"0-1\"]\n[SetUp \"1\"]\n[FEN \"4k3/8/8/7q/4N3/8/8/4K3 w - - 0 41\"]\n\n41. Kd2 Qd5+ 0-1";
+  await checkInsight('67890123',fork,'knight-fork','You missed a knight fork on move 41.');
+  const queen = "[White \"Alice\"]\n[Black \"Bob\"]\n[Result \"0-1\"]\n\n1. e4 e5 2. Qg4 Nf6 3. d3 Nxg4 0-1";
+  await checkInsight('78901234',queen,'lost-queen','You blundered your queen on move 3.');
   await visit('12345678');
   await wait(clickTab,summarySelector+"?.textContent.includes('queen sacrifice')",'Original game');
-  const savedSummary={version:4,accuracy:{w:98.1,b:73.2},insights:{w:{kind:'brilliant',move:16},both:{kind:'brilliant',move:16}}};
+  const savedSummary={version:5,accuracy:{w:98.1,b:73.2},insights:{w:{kind:'brilliant',move:16},both:{kind:'brilliant',move:16}}};
   await evaluate(audit,"api.storage.local.set("+JSON.stringify({library:[{url:'https://www.chess.com/game/live/12345678',pgn,buttonSummary:savedSummary}]})+")");
   await wait(clickTab,summarySelector+"?.textContent.includes('brilliant')",'Saved insight replaces estimate');
   // Ignore incomplete legacy counts. Pair saved accuracy with local estimates.
