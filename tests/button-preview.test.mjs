@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {previewGameKey, savedButtonSummary} from '../lib/button-preview.js';
+import {previewGameKey, savedButtonSummary, reviewButtonSummary, highlightCategories} from '../lib/button-preview.js';
 import {finishedPreviewGame, PreviewPositions, analyseButtonPreview} from '../lib/preview-analysis.js';
 import {createButtonPreviewService, storedPreview, rememberedPreviews, BUTTON_PREVIEW_CACHE_KEY} from '../lib/button-preview-service.js';
 import {createPreviewRunner} from '../lib/preview-runner.js';
@@ -8,7 +8,7 @@ import {createPreviewRunner} from '../lib/preview-runner.js';
 const pgn = '[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 1-0';
 const key = 'chesscom:12345678', url = 'https://www.chess.com/game/live/12345678';
 const payload = {pgn,meta:{url}};
-const summary = {version:1,estimated:true,accuracy:{w:90,b:80}};
+const summary = {version:2,estimated:true,accuracy:{w:90,b:80},counts:{w:{best:1},b:{miss:1}}};
 const deferred = () => {let resolve; const promise = new Promise(r => {resolve = r;}); return {promise,resolve};};
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
@@ -58,7 +58,7 @@ const calibration = {quality:{outcome:{slopePerPawn:1},choice:{temperature:5}}};
 test('preview covers both sides at depth 8, scores played moves at the same root and returns no full-review evidence', async () => {
   const engine=fakeEngine();
   const result=await analyseButtonPreview(pgn,{createEngine:()=>engine,loadCalibration:async()=>calibration});
-  assert.equal(result.estimated,true); assert.equal(result.version,1);
+  assert.equal(result.estimated,true); assert.equal(result.version,2);
   assert.deepEqual(result.players,{w:'Alice',b:'Bob'});
   assert.ok(result.accuracy.w>0 && result.accuracy.w<100);
   assert.equal(result.accuracy.w,result.accuracy.b);
@@ -70,7 +70,31 @@ test('preview covers both sides at depth 8, scores played moves at the same root
     assert.equal(best.depth,8); assert.equal(best.options.requireExact,true); assert.equal(best.options.cold,false);
     assert.equal(played.options.searchMove,finishedPreviewGame(pgn).moves[i/2]);
   }
-  assert.deepEqual(Object.keys(result).sort(),['accuracy','estimated','players','version']);
+  assert.deepEqual(result.counts,{w:{blunder:2},b:{miss:2}});
+  assert.deepEqual(Object.keys(result).sort(),['accuracy','counts','estimated','players','version']);
+});
+
+test('one-line highlights skip book moves, count missed mate and never award special grades',async()=>{
+  const {moves}=finishedPreviewGame(pgn), {roots}=new PreviewPositions(moves);
+  const book={[roots[0].after.split(' ',4).join(' ')]:0};
+  const engine=fakeEngine();
+  engine.analyse=async (fen,depth,lines,history,progress,options)=>{
+    const i=history.moves.length;
+    if(i===1 && !options.searchMove)return {bestmove:'a7a5',score:{mate:3}};
+    return {bestmove:moves[i],score:{cp:0}};
+  };
+  const result=await analyseButtonPreview(pgn,{createEngine:()=>engine,loadCalibration:async()=>calibration,loadBook:async()=>book});
+  assert.deepEqual(result.counts,{w:{best:1},b:{miss:1,best:1}});
+});
+
+test('saved counts use the actual mover, skip ordinary categories and reserve room for errors',()=>{
+  const positions=[{},...['b','w','b','w','b','b','b','b'].map(color=>({color}))];
+  const saved=reviewButtonSummary(summary.accuracy,positions,[null,'brilliant','book','great','best','best','miss','blunder','best']);
+  assert.deepEqual(saved.counts,{w:{best:1},b:{brilliant:1,great:1,best:2,miss:1,blunder:1}});
+  assert.deepEqual(highlightCategories(saved.counts.b,false),['brilliant','great','blunder']);
+  assert.deepEqual(highlightCategories(saved.counts.b,true),['best','blunder','miss']);
+  assert.deepEqual(highlightCategories({brilliant:1,best:2,great:1,miss:0}),['brilliant','great','best']);
+  assert.deepEqual(highlightCategories({best:0,great:2.5,blunder:-1,miss:Infinity,brilliant:'1'}),[]);
 });
 
 for (const stage of ['calibration','options','analysis']) test(`preview cancels a stalled ${stage} and terminates its worker`,async t => {
@@ -99,7 +123,7 @@ test('preview rejects live games and already canceled requests before creating a
 
 test('saved summaries require the exact game, PGN and valid scores and omit all legacy move counts', () => {
   const record={url,pgn,meSide:'b',myAcc:80,opAcc:90};
-  assert.deepEqual(savedButtonSummary(record,payload,key),{version:1,key,estimated:false,accuracy:{b:80,w:90}});
+  assert.deepEqual(savedButtonSummary(record,payload,key),{version:2,key,estimated:false,accuracy:{b:80,w:90}});
   assert.equal(savedButtonSummary({...record,pgn:pgn+' '},payload,key),null);
   assert.equal(savedButtonSummary({...record,url:'https://lichess.org/12345678'},payload,key),null);
   assert.equal(savedButtonSummary({...record,myAcc:NaN},payload,key),null);
@@ -142,6 +166,17 @@ test('saved full-review summaries bypass the preview worker',async () => {
   const s=service({api:{storage:{local:{get:async()=>({library:[{url,pgn,buttonSummary:{version:1,accuracy:summary.accuracy,counts}}]})}}}});
   const result=await s.get(1,key);
   assert.equal(result.estimated,false);assert.equal(Object.hasOwn(result,'counts'),false);assert.equal(s.runs.length,0);
+});
+test('saved highlights supersede the estimate and send only selected counts and extension badges',async()=>{
+  const library=[];
+  const s=service({api:{storage:{local:{get:async()=>({library})}}}});
+  assert.equal((await s.get(1,key)).highlights.w[0].name,'Best');
+  library.push({url,pgn,buttonSummary:{version:2,accuracy:summary.accuracy,counts:{w:{brilliant:2,great:1,best:3,miss:2},b:{}}}});
+  const result=await s.get(1,key);
+  assert.equal(result.estimated,false);assert.equal(s.runs.length,1);
+  assert.deepEqual(result.highlights.w.map(h=>[h.name,h.count]),[['Brilliant',2],['Great',1],['Miss',2]]);
+  assert.match(decodeURIComponent(result.highlights.w[0].icon),/data-symbol="comet"/);
+  assert.deepEqual(result.highlights.b,[]);assert.ok(!result.counts);
 });
 test('live PGNs and game-identity mismatches never start a preview worker',async () => {
   for(const loaded of [{...payload,pgn:pgn.replaceAll('1-0','*')},{...payload,meta:{url:'https://lichess.org/12345678'}}]) {

@@ -56,11 +56,37 @@
   }
   function number(value) {return Number.isFinite(value) && value >= 0 && value <= 100 ? value.toFixed(1) + '%' : null;}
   function setSummary(entry, text, score = '', tail = '') {
+    entry.highlights = null;
     const value = text + score + tail;
     if (entry.summary.textContent === value) return;
     if (!score) {entry.summary.textContent = text; return;}
     const highlight = document.createElement('strong'); highlight.className = 'chess-review-button-accuracy'; highlight.textContent = score;
     entry.summary.replaceChildren(document.createTextNode(text),highlight,document.createTextNode(tail));
+  }
+  function showHighlights(entry, items, estimated, player) {
+    if (entry.highlights === items) return;
+    entry.highlights = items;
+    const row = document.createElement('span');
+    row.className = 'chess-review-highlights';
+    if (player) {
+      const name = document.createElement('bdi');
+      name.textContent = player;
+      row.append(name);
+    }
+    for (const [index,{name,count,icon}] of items.entries()) {
+      const item = document.createElement('span');
+      item.className = 'chess-review-highlight';
+      const badge = document.createElement('img');
+      badge.alt = ''; badge.src = icon;
+      const number = document.createElement('strong');
+      number.textContent = count;
+      const label = count === 1 ? name : name === 'Blunder' ? 'Blunders' : name === 'Miss' ? 'Misses' : name;
+      if (estimated && index === 0) item.append('≈ ');
+      item.append(badge,number,' ' + label);
+      if (row.childNodes.length) row.append(' ');
+      row.append(item);
+    }
+    entry.summary.replaceChildren(row);
   }
   function setMotion(settings) {
     motion = settings?.uiAnim !== false;
@@ -97,7 +123,7 @@
       // Failure to estimate accuracy says nothing about a user-initiated review.
       // It can use additional sources and the archive can still be publishing.
       if (result?.publicationPending && retryTimer !== null) setSummary(entry,text('Waiting for Chess.com…'));
-      else setSummary(entry,text(current?.done ? 'Open your full game review' : 'Estimating your game’s accuracy…'));
+      else setSummary(entry,text(current?.done ? 'Open your full game review' : 'Analyzing…'));
       return;
     }
     button.dataset.preview = 'ready';
@@ -105,18 +131,25 @@
     const own = result.me === 'w' || result.me === 'b' ? result.me : null;
     const side = own || (context.flip === true ? 'b' : context.flip === false ? 'w' : null);
     const prefix = result.estimated ? '~' : '';
+    const source = text(result.estimated ? 'Estimated locally at depth 8. The full review may give a different score.' : 'From your saved full review.');
     if (!side) {
       setSummary(entry,['w','b'].map(color => text(color === 'w' ? 'White' : 'Black') + ' ' + (number(result.accuracy?.[color]) ? prefix + number(result.accuracy[color]) : '—')).join(' · '));
     } else {
       const score = number(result.accuracy?.[side]);
       const player = own ? text('You') : result.players?.[side] || text(side === 'w' ? 'White' : 'Black');
-      if (score) {
+      const items = result.highlights?.[side];
+      if (items?.length) {
+        showHighlights(entry,items,result.estimated,own ? null : player);
+        const accuracy = text('{0} played with {1} accuracy').replace('{1}',prefix + score).replace('{0}', () => player);
+        summary.title = score ? accuracy + '\n' + source : source;
+        return;
+      } else if (score) {
         const [before, after] = text('{0} played with {1} accuracy').split('{1}');
         const withPlayer = part => part.replace('{0}', () => player);
         setSummary(entry,withPlayer(before),prefix + score,withPlayer(after));
       } else setSummary(entry,text('{0} · No scored decisions').replace('{0}', () => player));
     }
-    summary.title = text(result.estimated ? 'Estimated locally at depth 8. The full review may give a different score.' : 'From your saved full review.');
+    summary.title = source;
   }
   function activeContext() {
     for (const entry of entries) if (!entry.button.isConnected) entries.delete(entry);
@@ -180,7 +213,7 @@
     loadButtonFont();
     const copy = document.createElement('span'); copy.className = 'chess-review-button-copy';
     const summary = document.createElement('span'); summary.className = 'chess-review-button-summary';
-    summary.setAttribute('aria-live','polite'); summary.setAttribute('aria-atomic','true'); summary.textContent = text('Estimating your game’s accuracy…');
+    summary.setAttribute('aria-live','polite'); summary.setAttribute('aria-atomic','true'); summary.textContent = text('Analyzing…');
     setLabel(label, label.textContent);
     label.replaceWith(copy); copy.append(label,summary);
     button.dataset.motion = motion ? 'on' : 'off';

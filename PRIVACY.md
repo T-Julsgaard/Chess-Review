@@ -23,10 +23,10 @@ services, as described below. Their own privacy notices explain that processing.
   inside the extension** and runs in your browser. It then shows accuracy scores,
   move classifications, an evaluation graph, and an estimated rating.
 - When an extension review button appears on a completed Chess.com or Lichess
-  game, it automatically looks up that game and calculates a local estimated
-  accuracy preview. This does not require opening the extension. It uses one
+  game, it automatically looks up that game and estimates move counts and
+  accuracy locally. This does not require opening the extension. It uses one
   bundled engine worker with a bounded runtime, and does not analyse an ongoing
-  game. A saved full review can supply its accuracy.
+  game. A saved full review can supply its move counts and accuracy.
   Chrome uses a hidden extension document (`offscreen` permission) to host the
   worker; Firefox uses its extension background page. No new visible tab opens.
 - Game lookup for full reviews and automatic post-game previews calls the
@@ -37,7 +37,7 @@ services, as described below. Their own privacy notices explain that processing.
   start can also check up to two public archives by time control and recheck the current
   month for up to two players. Archive matches require the exact game ID.
   Automatic previews skip these extra lookups.
-- On finished Chess.com live-game pages, automatic accuracy previews and reviews
+- On finished Chess.com live-game pages, automatic previews and reviews
   can send the numeric game ID to www.chess.com to request the game directly
   before checking the public archives. This website endpoint is outside the public
   API. The request omits cookies and the referring page. A review can reuse the
@@ -49,7 +49,7 @@ services, as described below. Their own privacy notices explain that processing.
   and board orientation from the page to detect games and display review controls.
   On Lichess it also reads the available replay PGN and moves as a fallback if the
   export fails. For finished Chess.com bot games, it reads the main moves and
-  result from the page to build a PGN locally for reviews and accuracy previews.
+  result from the page to build a PGN locally for reviews and button previews.
   This requires no game lookup request. It does not read the Chess.com Share dialog.
 - Lookup requests disclose the requested username/game identifier to the relevant
   platform, which also receives normal network information such as your IP address.
@@ -88,9 +88,9 @@ browser's `chrome.storage.local`:
   as that review stays in your library. Share links do not include it.
 - A cache of public game/API responses, their source, PGNs, and computed analysis, so
   re-opening a game does not require re-downloading or re-analyzing it.
-- Small accuracy summaries alongside completed saved reviews.
-  Automatic accuracy estimates for the 50 most recently previewed finished games
-  are also kept locally (game id, PGN and the two accuracy numbers), so revisiting
+- Small summaries of accuracy and move counts alongside completed saved reviews.
+  Automatic estimates for the 50 most recently previewed finished games
+  are also kept locally (game id, PGN, accuracy and move counts for each side), so revisiting
   a game page does not rerun the preview engine. They are separate from
   full-review evidence and engine preferences.
 - Chess.com monthly archive responses can contain other games and optional

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import {workspaceMessages} from '../lib/i18n/workspace-messages.js';
+import {buttonResponse} from '../lib/button-preview-service.js';
 
 const controller=readFileSync(new URL('../button-preview-content.js',import.meta.url),'utf8');
 const chess=readFileSync(new URL('../content.js',import.meta.url),'utf8');
@@ -37,6 +38,28 @@ function page(t,html,{site='chess',path,reply,prepare}={}) {
   };
 }
 const result=(key='chesscom:12345678')=>({ok:true,key,estimated:true,accuracy:{w:91.24,b:72.06},players:{w:'Alice',b:'Bob'},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:3}}});
+
+test('highlights switch with the board and a saved review replaces estimates on both buttons',async t=>{
+  const p=page(t,'<wc-chess-board></wc-chess-board>'+modal+profile);await p.flush();
+  const counts={w:{best:12,miss:2,blunder:1},b:{best:4}};
+  p.resolve(buttonResponse({...result(),counts}));await p.flush();
+  const summaries=p.buttons().map(b=>b.querySelector('.chess-review-button-summary'));
+  assert.equal(summaries.length,2);
+  for(const s of summaries){
+    assert.equal(s.textContent,'Alice ≈ 12 Best 1 Blunder 2 Misses');
+    assert.match(s.title,/Alice played with ~91.2% accuracy/);
+    assert.equal(s.querySelectorAll('img').length,3);
+    const row=s.firstChild;p.refresh();assert.equal(s.firstChild,row);
+  }
+  p.w.document.querySelector('wc-chess-board').classList.add('flipped');p.refresh();
+  for(const s of summaries)assert.equal(s.textContent,'Bob ≈ 4 Best');
+  p.changes[0]({library:{newValue:[]}},'local');await p.flush();
+  p.resolve(buttonResponse({...result(),me:'w',estimated:false,counts:{w:{...counts.w,brilliant:1},b:{}}}),1);await p.flush();
+  for(const s of summaries){
+    assert.equal(s.textContent,'1 Brilliant 12 Best 1 Blunder');
+    assert.match(s.title,/From your saved full review/);
+  }
+});
 
 test('returning to the game after saving a full review replaces the estimate',async t=>{
   const p=page(t,modal);await p.flush();

@@ -1,7 +1,7 @@
 # Who is "you"?
 
-The review page ("Your accuracy", your mistakes, practice) and the in-page button ("You played
-with 91% accuracy") need to know which side of a game the user played. No single source is
+The review page ("Your accuracy", your mistakes, practice) and the in-page button (move
+highlights and accuracy) need to know which side of a game the user played. No single source is
 reliable forever: site markup changes, people review friends' games, and new installs know
 nothing. `lib/identity.js` therefore combines independent layers, resolved per site
 (Chess.com and Lichess are learned separately).

@@ -16,6 +16,7 @@ import {createAccuracyNavigation} from '../../lib/accuracy-navigation.js';
 import {createReviewArchive} from '../../lib/review-archive.js';
 import {createLibraryImport} from '../../lib/library-import.js';
 import {trimLibrary} from '../../lib/library-capacity.js';
+import {reviewButtonSummary} from '../../lib/button-preview.js';
 import {brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, imageFileName} from '../../lib/brilliant-moves.js';
 import {phasePerformance} from '../../lib/phase-performance.js';
 import {analyseCalibratedPosition} from '../../lib/calibrated-search.js';
@@ -84,7 +85,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     loadProfileWorkspace:async () => ({ProfileWorkspace}),
     loadProfileStory:async () => ({StoryWorkspace}),
     createReviewEffects, createSectionRail, createReviewArchive, createLibraryImport, trimLibrary,
-    brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, imageFileName,
+    brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, imageFileName, reviewButtonSummary,
     renderBrilliantImage: async () => { throw Error('No canvas in tests'); }, canvasPng: async () => null,
     explainMove, explanationPv, createMovePreview, assertReviewableVariant, variantByName,
     BADGE_APPEARANCES, BADGE_FONTS, MOVE_GRADE_CONFIG, moveGrade, gradeText, gradeLabel, gradeSvg, puzzleResultBadge, CHECKMATE_BADGES, checkmateBadgeSvg, matedKingSquare, mateMark,

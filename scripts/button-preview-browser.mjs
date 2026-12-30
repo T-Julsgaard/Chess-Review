@@ -90,7 +90,9 @@ try {
   await fs.appendFile(path.join(source,'background.js'),'\n('+delayedArchive.toString()+')('+JSON.stringify(pgn)+');\n');
   const profile=path.join(out,'chrome-profile');
   chrome=spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',[
-    '--headless=new','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',
+    // Keep the audit tab and offscreen preview responsive while the fixture is in front.
+    '--headless=new','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling',
+    '--no-first-run','--no-default-browser-check','--remote-debugging-port=0',
     '--remote-debugging-pipe','--enable-unsafe-extension-debugging',`--user-data-dir=${profile}`,'about:blank'],
     {windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
   let info;for(let i=0;i<100;i++){try{info=await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8');break;}catch{await sleep(100);}}
@@ -156,12 +158,21 @@ try {
     // Chess.com loads the bundled Manrope; Lichess reuses the page's own Noto Sans.
     if(!isLi)await wait(t,"[...document.fonts].some(f=>f.family==='Chess Review Manrope'&&f.status==='loaded')",name+' local Manrope font');
     assert.match(await evaluate(t,"getComputedStyle(document.querySelector('.chess-review-button-summary')).fontFamily"),isLi?/Noto Sans/:/Chess Review Manrope/);
-    await wait(t,"/\\d+\\.\\d% accuracy/.test(document.querySelector('.chess-review-button-summary').textContent)",name+' engine preview');
+    const previewButton = "document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')";
+    try {
+      await wait(t, previewButton+".dataset.preview === 'ready'", name+' engine preview');
+      await wait(t,"document.querySelector('.chess-review-highlight img')?.naturalWidth > 0",name+' preview emblem');
+    } catch (error) {
+      console.error(await evaluate(t,"({hidden:document.hidden,preview:"+previewButton+".dataset.preview,summary:document.querySelector('.chess-review-button-summary').textContent})"));
+      throw error;
+    }
     const elapsedMs=Date.now()-started;
     const text=await evaluate(t,"document.querySelector('.chess-review-button-summary').textContent");
     // The test may have inferred the viewer's account after opening another fixture.
-    assert.match(text,isLi?/(?:Bob|You) played with ~/ : /(?:Alice|You) played with ~/);
-    await sleep(350); // Let the one-shot accuracy reveal settle before measuring.
+    assert.match(text,/≈ .*?\d+ Best/);
+    const tooltip = await evaluate(t,"document.querySelector('.chess-review-button-summary').title");
+    assert.match(tooltip,isLi?/(?:Bob|You) played with ~/ : /(?:Alice|You) played with ~/);
+    await sleep(350);
     const widths=name==='completed-emphasis'?[220,288,585]:[220,288,360];
     for(const width of widths) {
       await evaluate(t,`document.querySelector('.fixture').style.setProperty('--width','${width}px');dispatchEvent(new Event('resize'))`);await sleep(60);
@@ -191,7 +202,7 @@ try {
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')).outlineStyle"),'solid');
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]},t.sessionId);
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review'),'::after').animationName"),'none');
-    assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-review-button-accuracy')).animationName"),'none');
+    assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-review-highlight')).animationName"),'none');
     assert.equal(await evaluate(t,"getComputedStyle(document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review')).transitionDuration"),'0s');
     await call('Emulation.setEmulatedMedia',{features:[]},t.sessionId);
     await call('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]},t.sessionId);
@@ -214,13 +225,13 @@ try {
         ['en', 'Analyze with Chess Review'],
       ];
       const label = "document.querySelector('.chess-review-button-copy > :first-child').textContent";
-      const score = "document.querySelector('.chess-review-button-accuracy').textContent";
-      const accuracy = await evaluate(t, score);
+      const highlights = "document.querySelector('.chess-review-highlights').textContent";
+      const initial = await evaluate(t, highlights);
       await evaluate(t, "document.querySelector('.fixture').style.setProperty('--width','220px');dispatchEvent(new Event('resize'))");
       for (const [language, expected] of languages) {
         await evaluate(audit, `api.storage.local.set(${JSON.stringify({language})})`);
         await wait(t, `${label} === ${JSON.stringify(expected)}`, `${name} button language ${language}`);
-        assert.equal(await evaluate(t, score), accuracy);
+        assert.equal(await evaluate(t, highlights), initial);
         const fits = await evaluate(t, `(()=>{
           const button=document.querySelector('.chess-analyzer-free-review,.chess-analyzer-review');
           const bounds=button.getBoundingClientRect();
@@ -239,7 +250,7 @@ try {
   assert.deepEqual(await evaluate(audit,"api.storage.local.get('settings').then(x=>x.settings)"),settings);
   await evaluate(audit,`api.storage.local.set({settings:${JSON.stringify({...settings,uiAnim:false})}})`);
   await wait(clickTab,"document.querySelector('.chess-analyzer-free-review').dataset.motion==='off'",'Interface motion preference');
-  assert.equal(await evaluate(clickTab,"getComputedStyle(document.querySelector('.chess-review-button-accuracy')).animationName"),'none');
+  assert.equal(await evaluate(clickTab,"getComputedStyle(document.querySelector('.chess-review-highlight')).animationName"),'none');
   assert.equal(await evaluate(clickTab,"getComputedStyle(document.querySelector('.chess-analyzer-free-review')).transitionDuration"),'0s');
   await evaluate(audit,`api.storage.local.set({settings:${JSON.stringify(settings)}})`);
   await wait(clickTab,"document.querySelector('.chess-analyzer-free-review').dataset.motion==='on'",'Interface motion restored');
@@ -252,6 +263,15 @@ try {
   const jobs=await evaluate(audit,"api.storage.local.get(null).then(x=>Object.entries(x).filter(([k])=>k.startsWith('job:')).map(([,v])=>v))");
   assert.ok(jobs.some(job=>job.pgn===pgn && !job.estimated && !job.accuracy));
   await call('Target.closeTarget',{targetId:opened.targetId});
+  await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:2,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:1,best:12,blunder:1},b:{miss:1}}}}]})`);
+  await wait(clickTab,"document.querySelector('.chess-review-highlights')?.textContent === '1 Brilliant 12 Best 1 Blunder'",'Saved highlights replace estimates');
+  for (const width of [220,288,360]) {
+    await evaluate(clickTab,"document.querySelector('.fixture').style.setProperty('--width','"+width+"px');dispatchEvent(new Event('resize'))");await sleep(100);
+    assert.ok(await evaluate(clickTab,"[...document.querySelectorAll('.chess-review-highlight img')].every(i => i.naturalWidth && i.closest('button').scrollWidth <= i.closest('button').clientWidth + 1)"));
+    const clip=await evaluate(clickTab,"(()=>{const r=document.querySelector('.fixture').getBoundingClientRect();return {x:r.x-8,y:r.y-8,width:r.width+16,height:r.height+16,scale:1};})()");
+    const saved=await call('Page.captureScreenshot',{format:'png',clip},clickTab.sessionId);
+    await fs.writeFile(path.join(out,'saved-highlights-'+width+'.png'),Buffer.from(saved.data,'base64'));
+  }
   // Legacy saved counts must be ignored: only the completed accuracy is displayed.
   await evaluate(audit,`api.storage.local.set({library:[{url:'https://www.chess.com/game/live/12345678',pgn:${JSON.stringify(pgn)},buttonSummary:{version:1,accuracy:{w:98.1,b:73.2},counts:{w:{brilliant:2,great:1},b:{brilliant:0,great:0}}}}]})`);
   await wait(clickTab,"/^(Alice|You) played with 98\\.1% accuracy$/.test(document.querySelector('.chess-review-button-summary').textContent)",'Saved review refresh');
@@ -335,6 +355,7 @@ try {
     await wait(delayed,'!!'+button+' && location.pathname.endsWith("98765432")','New review button');
     await wait(delayed,button+".dataset.preview==='ready'",'Direct game accuracy');
     const preview=await evaluate(delayed,button+".querySelector('.chess-review-button-summary').innerText");
+    // This two-move loss has no selected highlights. Keep the accuracy fallback.
     assert.match(preview,/(?:Alice|You) played with ~\d+\.\d% accuracy/);
     if(localArchive)assert.match(await lastSource(),/^Public API \(monthly\).*Direct HTTP 404$/,'Preview leaves click diagnostic intact');
     results.push({browser:'chrome',fixture:'direct-game-preview',preview});
@@ -374,7 +395,7 @@ try{for(let i=0;i<200;i++){if((await api.storage.local.get('introTour:seen'))['i
     firefoxProfile:await fs.mkdtemp(path.join(out,'firefox-profile-')),keepProfileChanges:true,target:['firefox-desktop'],args:['-headless'],noReload:true,noInput:true,startUrl:[endpoint+'/abcdefgh']});
   for(let i=0;i<300&&(!firefoxReport||!firefoxFontReport);i++)await sleep(100);
   assert.ok(firefoxReport?.ok,JSON.stringify(firefoxReport));assert.equal(firefoxReport.summary.estimated,true);
-  assert.ok(firefoxReport.summary.accuracy.w>0);assert.deepEqual(firefoxReport.settings,settings);results.push(firefoxReport);
+  assert.ok(firefoxReport.summary.accuracy.w>0);assert.ok(firefoxReport.summary.counts.w.best>0);assert.deepEqual(firefoxReport.settings,settings);results.push(firefoxReport);
   assert.ok(firefoxFontReport?.ok,JSON.stringify(firefoxFontReport));assert.match(firefoxFontReport.font,/Noto Sans/);results.push({browser:'firefox',...firefoxFontReport});
   }
   await fs.writeFile(path.join(out,'results.json'),JSON.stringify(results,null,2));console.log(JSON.stringify({out,results},null,2));

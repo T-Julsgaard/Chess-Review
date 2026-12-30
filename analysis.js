@@ -25,6 +25,7 @@ import { createReviewArchive } from "./lib/review-archive.js";
 import { createLibraryImport } from "./lib/library-import.js";
 import { trimLibrary } from "./lib/library-capacity.js";
 import { brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, imageFileName } from "./lib/brilliant-moves.js";
+import { reviewButtonSummary } from "./lib/button-preview.js";
 import { renderBrilliantImage, canvasPng } from "./lib/brilliant-image.js";
 import { phasePerformance } from "./lib/phase-performance.js";
 import { analyseCalibratedPosition } from "./lib/calibrated-search.js";
@@ -8911,7 +8912,7 @@ function saveToLibrary() {
       meSide: S.meSide, playerKnown: S.playerKnown === true,
       myName: S.players[S.meSide].name, opName: S.players[opSide].name,
       myAcc: S.acc[S.meSide], opAcc: S.acc[opSide],
-      buttonSummary: {version:1,accuracy:{...S.acc}},
+      buttonSummary: reviewButtonSummary(S.acc, S.positions, S.classif),
       myRating: parseInt(S.players[S.meSide].rating, 10) || null,
       opRating: parseInt(S.players[opSide].rating, 10) || null,
       result: myResult(), type: gameType(),

@@ -122,6 +122,26 @@ button.chess-analyzer-review .chess-review-button-summary {
   overflow-wrap: anywhere !important;
   text-transform: none !important;
 }
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlights {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 3px 9px !important;
+  direction: ltr !important;
+}
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
+  color: #d3d1cd !important;
+}
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight img {
+  all: initial;
+  width: 16px !important;
+  height: 16px !important;
+}
+:is(button.chess-analyzer-free-review,button.chess-analyzer-review) .chess-review-highlight strong,
 button.chess-analyzer-free-review .chess-review-button-accuracy,
 button.chess-analyzer-review .chess-review-button-accuracy {
   display: inline-block !important;
