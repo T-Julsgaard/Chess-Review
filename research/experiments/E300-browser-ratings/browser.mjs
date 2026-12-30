@@ -39,6 +39,16 @@ globalThis.__trace=()=>{
   status.plan=ratingSearchPlan(S.positions,S.players,S.settings.ratingMode,CALIB,status.engine);
   const elements=[...UI.stats.querySelectorAll('.acc-elo,.est-rating')].filter(el=>el.checkVisibility({visibilityProperty:true}));
   status.visible=elements.length;
+  if(elements.length!==2){
+    status.panel=UI.stats.className;
+    status.page=S.accuracyPage;
+    status.count=UI.stats.querySelectorAll('.acc-elo,.est-rating').length;
+    status.diagnostics=[];
+    for(let el=UI.stats.querySelector('.acc-elo,.est-rating')||UI.stats;el;el=el.parentElement){
+      const {display,visibility}=getComputedStyle(el);
+      status.diagnostics.push([el.tagName,el.id,el.className,display,visibility,el.offsetWidth,el.offsetHeight]);
+    }
+  }
   for(const [i,side] of [S.meSide,S.meSide==='w'?'b':'w'].entries()){
     const el=elements[i],s=S.calibrated[side];
     const moves=s.ratingMoves.filter(m=>m.eligible);
@@ -114,7 +124,13 @@ async function review(item){
   assert.equal(await js('chrome.storage.local.get('+key+').then(x=>!!x['+key+'])'),false);
   const trace='document.querySelector("iframe")?.contentWindow?.__trace?.()';
   async function save(label,expected,start){
-    const t=await until(trace,x=>x?.w&&x.mode===expected&&x.total===plies&&x.visible===2,300000);
+    const ready=x=>x?.w&&x.mode===expected&&x.total===plies;
+    await until(trace,ready,300000);
+    const t=await until(trace,x=>ready(x)&&x.visible===2,5000).catch(async e=>{
+      const shot=await send('Page.captureScreenshot',{format:'png'});
+      await writeFile(root+'/visibility.png',Buffer.from(shot.data,'base64'));
+      throw e;
+    });
     const elapsedMs=Date.now()-start;
     assert.equal(t.engine,build);assert.equal(t.depth,depth);assert.equal(t.workers,1);
     const saved=await until('chrome.storage.local.get('+key+').then(x=>{const a=x['+key+'];return a&&[a.engineBuild,a.evals.length,a.evals.every(Boolean),JSON.parse(a.settingsKey)[3]]})',
