@@ -28,6 +28,11 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Browser audit](experiments/E300-browser-ratings/RESULT.md) traces
+the 2600 cross-engine example, automatic fallback, method changes
+and measured timing. [F044](findings/F044-browser-ratings.md)
+records a misleading weak-game estimate.
+
 [Independent test](experiments/E299-independent-ranks/RESULT.md)
 on 1,720 fresh players. No ranking change passed both engines.
 [F043](findings/F043-independent-ranks.md) separates the three-game

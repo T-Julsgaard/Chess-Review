@@ -62,7 +62,10 @@ between engines. Keep changes in research.
 tested both variants on 5,160 games. Neither passed both builds.
 [F043](findings/F043-independent-ranks.md) reports the remaining
 beginner bias despite lower three-game strength errors.
-Full browser analysis timing and independent ratings remain open.
+[E300](experiments/E300-browser-ratings/RESULT.md) timed controlled
+games on both engines and checked the visible rating in Chrome.
+[F044](findings/F044-browser-ratings.md) documents the remaining
+short-game risk. Independent judgments and candidate timing remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 
