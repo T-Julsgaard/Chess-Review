@@ -1,0 +1,87 @@
+{
+  "id": "D015",
+  "revision": "187ebf9956d4ad78482900aacd419379abdc6f5e",
+  "code": {
+    "research/experiments/E295-recovery/plan.md": "cd300831ed8ecb62d58f873dd7f530a393be5a3bf012218c9f0f0a3829ab8e29",
+    "research/experiments/E295-recovery/panel.mjs": "0ee4e6cea250c55376a77b6a5aa2a36c8b5bacb7e18e9e9d9e1a51087cbc781b",
+    "research/experiments/E295-recovery/source.mjs": "3f9d3a0bbc998fea1c27ee4d72ce75ea5fef1120850fa5ca9f2a191c813824ee",
+    "research/datasets/D015-recovery/acquisition.json": "062445d943afec1887affdb628d10e927c399426bbb1784b0a0b64f50c7a94ae",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/datasets/D014-beginner-triplets/manifest.json": "8fd104b6ee40713951a5391a4a0b34e17a6955b9cb416729abb9976e357385bb",
+    "research/datasets/D006-high-ratings/manifest.json": "0973ffa90cfb90a3268ae7f7ebba57590dd870857497ddaf97e7e4d01b450938",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01"
+  },
+  "command": "node research/experiments/E295-recovery/panel.mjs register",
+  "seed": 295,
+  "parentD014": "8fd104b6ee40713951a5391a4a0b34e17a6955b9cb416729abb9976e357385bb",
+  "sourceIds": [
+    "lichess-standard-2026-summer"
+  ],
+  "parentD006": "0973ffa90cfb90a3268ae7f7ebba57590dd870857497ddaf97e7e4d01b450938",
+  "admission": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "counts": {
+    "priorPlayers": 62984,
+    "priorGames": 37902,
+    "complete": 457920,
+    "metadata": 263086,
+    "ineligible": 29648,
+    "prior": 69575,
+    "duplicate": 0,
+    "invalid": 121,
+    "overlapSkips": 676
+  },
+  "quotas": {
+    "general": 120,
+    "below": 75,
+    "lower": 60,
+    "midLow": 60,
+    "midHigh": 30,
+    "upper": 0
+  },
+  "games": 1035,
+  "accounts": 1380,
+  "durationMs": 188672,
+  "peakKiB": 2467200,
+  "files": {
+    "research/datasets/D015-recovery/test.json.gz": {
+      "kind": "games",
+      "parents": [
+        "research/runs/E295/frames/0.zst",
+        "research/runs/E295/frames/1.zst",
+        "research/runs/E295/frames/10.zst",
+        "research/runs/E295/frames/11.zst",
+        "research/runs/E295/frames/12.zst",
+        "research/runs/E295/frames/13.zst",
+        "research/runs/E295/frames/14.zst",
+        "research/runs/E295/frames/15.zst",
+        "research/runs/E295/frames/16.zst",
+        "research/runs/E295/frames/17.zst",
+        "research/runs/E295/frames/18.zst",
+        "research/runs/E295/frames/19.zst",
+        "research/runs/E295/frames/2.zst",
+        "research/runs/E295/frames/20.zst",
+        "research/runs/E295/frames/21.zst",
+        "research/runs/E295/frames/22.zst",
+        "research/runs/E295/frames/23.zst",
+        "research/runs/E295/frames/24.zst",
+        "research/runs/E295/frames/25.zst",
+        "research/runs/E295/frames/26.zst",
+        "research/runs/E295/frames/27.zst",
+        "research/runs/E295/frames/28.zst",
+        "research/runs/E295/frames/29.zst",
+        "research/runs/E295/frames/3.zst",
+        "research/runs/E295/frames/30.zst",
+        "research/runs/E295/frames/31.zst",
+        "research/runs/E295/frames/4.zst",
+        "research/runs/E295/frames/5.zst",
+        "research/runs/E295/frames/6.zst",
+        "research/runs/E295/frames/7.zst",
+        "research/runs/E295/frames/8.zst",
+        "research/runs/E295/frames/9.zst"
+      ],
+      "sha256": "68747e9dbeddc5dd291a4f9962e5254e075452bcfdb1286e3e816a42f338b654",
+      "bytes": 348380,
+      "uncompressedSha256": "afbe1ccdc2bb0e1a249eb04f420f34d84a750ce84e7ed048df92d4bdded4b61c"
+    }
+  }
+}
