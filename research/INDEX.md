@@ -1,11 +1,16 @@
 # Research index
 
 Updated 2026-12-30. [E296](experiments/E296-protect-strength/RESULT.md)
-is testing protection against reductions to already-low estimates.
+reproduced on 380 test players after 600 separate calibration players.
+The guard prevented all harmful and all useful reductions.
+[Compare samples](experiments/E296-protect-strength/report.html).
+The [local blind review kit](experiments/E296-protect-strength/review.md)
+is ready. No human judgments or release change. Eight studies
+since E289 have added 8,481 distinct games across training and evaluation.
 [E295](experiments/E295-recovery/RESULT.md)
 reproduced on 345 players. Three-game strength gains below 800 came
 with higher error in the general sample. No performance pass.
-[Today's seven studies](experiments/E295-recovery/report.html)
+[The first seven studies](experiments/E295-recovery/report.html)
 added 5,541 distinct games across training and evaluation.
 [E294](experiments/E294-decisive-mistakes/RESULT.md)
 reproduced on 229 repeat players. Weaker weighting after an early
@@ -115,7 +120,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E295 | [Recovery and missed mates](experiments/E295-recovery/RESULT.md) | reproduced | No full pass on either method | Review [interactive comparisons](experiments/E295-recovery/report.html) |
 | D015 | [July repeat players](datasets/D015-recovery/README.md) | consumed by E295 | 1,035 games including 120 general-sample triplets | No further confirmation |
 | F039 | [Recovery deserves separate credit](findings/F039-recovery.md) | recorded | Most missed mates retained a win, broader sample exposed strength harm | Check overshooting and independent judgments |
-| E296 | [Protect already-low estimates](experiments/E296-protect-strength/RESULT.md) | registered | [Plan](experiments/E296-protect-strength/plan.md) | Separate calibration, test and local blind review |
+| E296 | [Protect already-low estimates](experiments/E296-protect-strength/RESULT.md) | reproduced | No cuts or strength gain. Neither performance method passed | [Explore the tradeoff](experiments/E296-protect-strength/report.html) |
+| D016 | [June triplets](datasets/D016-protected-history/README.md) | consumed by E296 | 1,800 calibration games, 1,140 test games | No further confirmation |
+| F040 | [Protection and useful corrections](findings/F040-protected-history.md) | recorded | Only two calibration players below 800 | Check additional history before further searches |
 
 ## Registers (continued)
 
@@ -245,7 +252,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E297`, `D017`,
-`F040`, `P013`. Tablebase datasets use their separate `T###` series.
+`F041`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

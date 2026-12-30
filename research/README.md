@@ -28,6 +28,12 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E296](experiments/E296-protect-strength/RESULT.md) checked both
+methods on 380 fresh players. The guard blocked every harmful cut
+and every helpful one. [Compare samples and engines](experiments/E296-protect-strength/report.html)
+or read the [local review guide](experiments/E296-protect-strength/review.md).
+No human judgments or production changes.
+
 [E295](experiments/E295-recovery/RESULT.md) followed 345 new players,
 120 chosen without rating quotas. The three-game correction improved
 below-800 estimates while raising general error. [Compare both
@@ -76,6 +82,7 @@ explains why this cannot establish a game's Elo.
 | Question | Evidence | What remains |
 |---|---|---|
 | Should a missed mate always lower a game rating? | [F039](findings/F039-recovery.md) found 132 of 144 still left a forced follow-up or a clear win by both engines. | Distinguish a slower finish from a lost opportunity and validate against independent judgments. |
+| How can we avoid lowering an already-low estimate? | [F040](findings/F040-protected-history.md) found the guard blocked all cuts, including 184 helpful ones per build. | Keep known ratings separate and test more history on fresh development players. |
 | Can later decisions hide a costly error? | [F038](findings/F038-decisive-mistakes.md) found smaller rebounds with reduced weight, but missed tactical safeguards. | Check sustained losses separately from genuine recoveries. |
 | Does matching game conditions improve beginner comparisons? | [F036](findings/F036-peer-confirmation.md) found a 1.11% and 0.95% gain over E290 on fresh players. | Explain the low bottom-fifth rate below 800 and check unusual short games independently. |
 | What does one game tell us about strength? | [F037](findings/F037-strength-performance.md) found large swings and persistent beginner bias even after averaging. | Check repeat beginners in fresh months and independently review exceptional games. |

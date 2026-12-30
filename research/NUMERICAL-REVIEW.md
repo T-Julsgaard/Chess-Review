@@ -42,6 +42,12 @@ episodes. No performance interval excluded zero. The gradual three-game
 correction cut below-800 error by 68–72 points while increasing general
 error by 7 points. [F039](findings/F039-recovery.md) records limits
 on missed-mate penalties and changes to strength estimation.
+[E296](experiments/E296-protect-strength/RESULT.md) separated
+600 calibration players and 380 test players. The safeguard
+blocked every cut. The earlier rule lowered 70 / 74 estimates
+already below target. Both performance methods failed the full
+criteria. [F040](findings/F040-protected-history.md) records the
+decision and [local review guide](experiments/E296-protect-strength/review.md).
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.

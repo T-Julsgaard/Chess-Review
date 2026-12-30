@@ -23,6 +23,22 @@ accounts in total.
 General players can also contribute to band results. No tuning
 on the test panel. Only test games receive fresh engine searches.
 
+## Frozen observations
+
+[Both builds](test-scores.json) frozen at `9d3dc660`. Stockfish 19
+and 18, 20,000 nodes per query, cold resets, full histories,
+exact move restrictions, 12 single-thread workers. 72,119 plies
+each. The first 12 games per build projected 18.38 minutes of
+search and 19,685,559 checkpoint bytes. Full collection including
+admission, cache and final checks took 1,596 seconds. There were
+212,216 new searches and 25,120 verified hits. Checkpoints used
+19,178,622 bytes and frozen compressed observations 1,745,858 bytes.
+
+[E296 findings](../../experiments/E296-protect-strength/RESULT.md)
+and [guarded scoring](../../experiments/E296-protect-strength/study.mjs).
+Calibration and test both reproduced. D016 is consumed. No tuning
+or further independent confirmation on these games.
+
 ## Recovery
 
 One controller at a time. From the repository root in PowerShell,
