@@ -13,13 +13,14 @@ import {study,ledger,panel,targets,band} from './panel.mjs';
 import {strength,avg} from './strength.mjs';
 import {performance,describe} from './performance.mjs';
 import {mix} from './mix.mjs';
+import {check} from './uncertainty.mjs';
 
 const stage=process.argv[2],start=Date.now(),revision=head();
 assert(['test','replay'].includes(stage));
 const code=await fingerprints([...dependencies,study+'/performance.mjs',study+'/strength.mjs',study+'/mix.mjs',
   'research/experiments/E289-beginner-validation/tactics.mjs','research/experiments/E292-peer-confirmation/metrics.mjs',
   'research/experiments/E288-performance-tails/measure.mjs','research/experiments/E282-rating-models/peers.mjs',
-  study+'/plan.md',study+'/study.mjs',study+'/panel.mjs',
+  study+'/plan.md',study+'/study.mjs',study+'/panel.mjs',study+'/supplement.md',study+'/uncertainty.mjs',
   ledger+'/test-scores.json',ledger+'/manifest.json','data/calibration.json',
   'research/experiments/E289-beginner-validation/scores.mjs',
   'research/experiments/E285-engine-performance/performance.mjs',
@@ -99,7 +100,7 @@ for(const e of Object.keys(builds)){
   }));
   const support=groups.flat().filter(r=>r[e].effectivePeers<30).length;
   results[e]={strength:strength(groups,e,true),performance:performance(groups,e,true),supportBelow30:support,
-    byBand,tails:describe(groups,e),mix:mix(rows,groups.flat(),e)};
+    byBand,tails:describe(groups,e),mix:mix(rows,groups.flat(),e),uncertainty:check(rows,groups,e,Object.keys(targets))};
 }
 assert.deepEqual(code,await fingerprints(Object.keys(code)));
 const meta={stage,revision,code,artifacts,seed:293,command:'node '+study+'/study.mjs '+stage,
