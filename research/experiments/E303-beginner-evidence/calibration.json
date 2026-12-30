@@ -1,0 +1,36 @@
+{
+  "stage": "train",
+  "revision": "96e9b6b529cdfa31b1bc4beb4302dafeb5ec1be1",
+  "code": {
+    "research/experiments/E303-beginner-evidence/ranges.mjs": "a3034fc32dbf703584f08c7cf32df6c8f2a6ca002fc74e31284de715cc41d185",
+    "research/experiments/E303-beginner-evidence/calibrate.mjs": "c503fd196d63a8d07bf7a354be4776e20d8dfe9dec781e084b7da4c9ba897f8a",
+    "research/experiments/E303-beginner-evidence/plan.md": "0881d5ca41886b8976e1d208c37078d149180558d5f9b35eab9fc3ffb8cab342",
+    "research/experiments/E298-performance-loss/test.json": "3e7ea5e1f48c484f4d59a4d9de5cfd48b449bbd064fcbff2c65cc1eaf3f0248e",
+    "research/experiments/E298-performance-loss/results.json": "c38bd7291b0a8f059cb6816cbeb2355319c294dc791a61a198839fd784d25356",
+    "research/experiments/E298-performance-loss/panel.mjs": "b8471d54239927cb9d0132a1e390ad9d28c591395baafe8d9131a6d64ceb9143",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "research/experiments/E294-decisive-mistakes/blind.mjs": "c4db362485e1d2ee132590f4418d768c8a5f6ab74e513141245cc95955972352",
+    "research/experiments/E294-decisive-mistakes/legal.mjs": "9219216b9865031424c1ebfd8bdfee30c24d9b580a4744867b44a705dea095a9"
+  },
+  "artifacts": {
+    "research/experiments/E283-performance-review/models.json.gz": "ae558747bc7e8210a242841922840a171502bd7a282ba17bcc3ab49baa9f1860",
+    "research/experiments/E284-high-ratings/models.json.gz": "3252fb9135609163cbca70751b46eba36e1ca13c281a8f9a2bb8d4fad8c60d69",
+    "research/experiments/E289-beginner-validation/model.json.gz": "91ffd16905f6b3ed423f35fecbed57184a0073f9b57378445440c26ff7ba50c1",
+    "research/experiments/E289-beginner-validation/augmented.json.gz": "55ac0607d5d8fd65fa8bcfab049740ac9a775ae77f884b9c2d5664922d23e661",
+    "research/experiments/E288-performance-tails/reference.json.gz": "e498b41e3ebcd6dc83b24ae6c7f84366be9f750a7319ba62f07a46dbd18f92ee",
+    "research/datasets/D017-longer-history/first3-nodes19.json.gz": "7ed43968823a7015882d83e539ecf001f3fe78bc3ad3a8c8e368d678f24faec6",
+    "research/datasets/D017-longer-history/first3-nodes18.json.gz": "d50f02add198458bac9eb5bbf46b9fd67826ce2ea38c0fd223f783cb4342b252"
+  },
+  "command": "node research/experiments/E303-beginner-evidence/calibrate.mjs train",
+  "role": "development range calibration",
+  "seed": null,
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "collection": "9518e73f78ba412d83c996d1e8b5374a1991c7c16acc5586c4dca50dfa1dcb64",
+  "dataset": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+  "parent": "c38bd7291b0a8f059cb6816cbeb2355319c294dc791a61a198839fd784d25356",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "durationMs": 279458,
+  "result": "18c3551a7a14cbfebe3c74c99b10f107ce07b07a450cb78d813c55fa2e80c8fd"
+}

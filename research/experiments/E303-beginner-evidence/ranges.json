@@ -1,0 +1,162 @@
+{
+  "sf19": {
+    "shipped": {
+      "n": 1500,
+      "global": 557.1247827780921,
+      "bands": [
+        {
+          "n": 147,
+          "value": 838.1486118632491,
+          "fallback": false
+        },
+        {
+          "n": 568,
+          "value": 504.86459863936034,
+          "fallback": false
+        },
+        {
+          "n": 640,
+          "value": 524.2334053202133,
+          "fallback": false
+        },
+        {
+          "n": 145,
+          "value": 667.5898355620593,
+          "fallback": false
+        }
+      ]
+    },
+    "plain": {
+      "n": 1500,
+      "global": 449.3260782043367,
+      "bands": [
+        {
+          "n": 112,
+          "value": 613.3718594203156,
+          "fallback": false
+        },
+        {
+          "n": 662,
+          "value": 464.48275399111435,
+          "fallback": false
+        },
+        {
+          "n": 631,
+          "value": 415.1386869039993,
+          "fallback": false
+        },
+        {
+          "n": 95,
+          "value": 449.3260782043367,
+          "fallback": true
+        }
+      ]
+    },
+    "strength": {
+      "n": 1500,
+      "global": 453.02316278818716,
+      "bands": [
+        {
+          "n": 122,
+          "value": 626.8487062722509,
+          "fallback": false
+        },
+        {
+          "n": 634,
+          "value": 471.0719228108135,
+          "fallback": false
+        },
+        {
+          "n": 628,
+          "value": 419.6827748348644,
+          "fallback": false
+        },
+        {
+          "n": 116,
+          "value": 432.5197276889121,
+          "fallback": false
+        }
+      ]
+    }
+  },
+  "sf18": {
+    "shipped": {
+      "n": 1500,
+      "global": 552.3228704989983,
+      "bands": [
+        {
+          "n": 152,
+          "value": 886.5890351221152,
+          "fallback": false
+        },
+        {
+          "n": 576,
+          "value": 519.639059290934,
+          "fallback": false
+        },
+        {
+          "n": 627,
+          "value": 510.8097855053968,
+          "fallback": false
+        },
+        {
+          "n": 145,
+          "value": 689.5444911481422,
+          "fallback": false
+        }
+      ]
+    },
+    "plain": {
+      "n": 1500,
+      "global": 457.7345666313274,
+      "bands": [
+        {
+          "n": 120,
+          "value": 608.5449585936974,
+          "fallback": false
+        },
+        {
+          "n": 644,
+          "value": 484.61086732694275,
+          "fallback": false
+        },
+        {
+          "n": 645,
+          "value": 410.74710820477617,
+          "fallback": false
+        },
+        {
+          "n": 91,
+          "value": 457.7345666313274,
+          "fallback": true
+        }
+      ]
+    },
+    "strength": {
+      "n": 1500,
+      "global": 464.50555001187104,
+      "bands": [
+        {
+          "n": 125,
+          "value": 647.076635777463,
+          "fallback": false
+        },
+        {
+          "n": 622,
+          "value": 487.4207525970471,
+          "fallback": false
+        },
+        {
+          "n": 643,
+          "value": 401.2346208833394,
+          "fallback": false
+        },
+        {
+          "n": 110,
+          "value": 429.242489687791,
+          "fallback": false
+        }
+      ]
+    }
+  }
+}
