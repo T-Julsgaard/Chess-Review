@@ -29,6 +29,13 @@ strength gains against a uniformly selected single game on 243 players.
 The advantage over the first game alone remains uncertain. Neither
 performance method cleared the tactical check. Keep game evidence and
 recorded rating separate in [design review](experiments/E293-strength-performance/preview.html).
+[E294](experiments/E294-decisive-mistakes/RESULT.md) reduced large
+score rebounds in 687 fresh games. Neither performance method met
+all tactical checks. A three-game correction reduced below-800
+error by 79 and 72 points but raised 1000–1399 error by 10.2 and
+6.0. Only SF18 passed the exploratory history screen. Keep both
+changes in research. [F038](findings/F038-decisive-mistakes.md)
+records the remaining tests and blind review status.
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.

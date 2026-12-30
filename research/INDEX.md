@@ -1,7 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [E294](experiments/E294-decisive-mistakes/RESULT.md)
-is testing whether later easy moves hide a decisive mistake.
+reproduced on 229 repeat players. Weaker weighting after an early
+drop reduced score rebounds. No performance candidate cleared all
+checks. [Explore the results](experiments/E294-decisive-mistakes/report.html).
 [E293](experiments/E293-strength-performance/RESULT.md)
 reproduced on 243 players. Three-game averages reduced error compared
 with selecting one game uniformly. Neither performance method passed
@@ -100,8 +102,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E293 | [Performance and strength](experiments/E293-strength-performance/RESULT.md) | reproduced | Two strength checks passed, four performance checks missed | Review [preview](experiments/E293-strength-performance/preview.html) |
 | F037 | [Three games per player](findings/F037-strength-performance.md) | recorded | Rating history and performance answer different questions | Check early mistakes and beginner sample sizes |
 | D013 | [Repeated players](datasets/D013-repeat-players/README.md) | consumed by E293 | 729 new games and 972 disjoint accounts | No further confirmation |
-| E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | collecting | Both reference builds reproduced | Test repeat beginners |
-| D014 | [Contiguous beginner sample](datasets/D014-beginner-triplets/README.md) | locked | 687 games from 229 players, 59 starting below 800 | E294 only |
+| E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | reproduced | No full performance pass, SF18 history lead only | Review [interactive results](experiments/E294-decisive-mistakes/report.html) |
+| D014 | [Contiguous beginner sample](datasets/D014-beginner-triplets/README.md) | consumed by E294 | 687 games from 229 players, 59 starting below 800 | No further confirmation |
+| F038 | [After an early drop](findings/F038-decisive-mistakes.md) | recorded | Large rebounds in sustained losses, intermediate harm with history | Distinguish recoveries and test consistency on fresh players |
 
 ## Registers (continued)
 
@@ -231,7 +234,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E295`, `D015`,
-`F038`, `P013`. Tablebase datasets use their separate `T###` series.
+`F039`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

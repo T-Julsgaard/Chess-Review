@@ -28,6 +28,13 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E294](experiments/E294-decisive-mistakes/RESULT.md) expanded repeat
+coverage to 59 starters below 800. Both methods showed large score
+rebounds after sustained early losses. [Compare the two weightings
+and estimated strength](experiments/E294-decisive-mistakes/report.html).
+Three-game corrections helped beginners while increasing error at
+1000–1399. No change is ready for production.
+
 [E293](experiments/E293-strength-performance/RESULT.md) followed 243
 players over three games each. Recorded rating spanned 49 points on
 average while estimated strength spanned 334–338. The [offline
@@ -62,6 +69,7 @@ explains why this cannot establish a game's Elo.
 
 | Question | Evidence | What remains |
 |---|---|---|
+| Can later decisions hide a costly error? | [F038](findings/F038-decisive-mistakes.md) found smaller rebounds with reduced weight, but missed tactical safeguards. | Check sustained losses separately from genuine recoveries. |
 | Does matching game conditions improve beginner comparisons? | [F036](findings/F036-peer-confirmation.md) found a 1.11% and 0.95% gain over E290 on fresh players. | Explain the low bottom-fifth rate below 800 and check unusual short games independently. |
 | What does one game tell us about strength? | [F037](findings/F037-strength-performance.md) found large swings and persistent beginner bias even after averaging. | Check repeat beginners in fresh months and independently review exceptional games. |
 | Can we reduce beginner bias safely? | [E290](findings/F034-beginner-peers.md) found that pooled intermediate gains hid losses at 1000–1399. Peer tail balance worsened at 800–999. | Protect each band and test the effect of opponent mix on fresh accounts. |
