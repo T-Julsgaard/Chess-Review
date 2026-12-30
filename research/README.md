@@ -28,6 +28,10 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Inspect the local rating concept](experiments/E301-short-reviews/report.html).
+[E301](experiments/E301-short-reviews/RESULT.md) traces how an early
+mistake produced an above-account estimate without a recovery.
+
 [Browser audit](experiments/E300-browser-ratings/RESULT.md) traces
 the 2600 cross-engine example, automatic fallback, method changes
 and measured timing. [F044](findings/F044-browser-ratings.md)

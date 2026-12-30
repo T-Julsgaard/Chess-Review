@@ -66,6 +66,9 @@ beginner bias despite lower three-game strength errors.
 games on both engines and checked the visible rating in Chrome.
 [F044](findings/F044-browser-ratings.md) documents the remaining
 short-game risk. Independent judgments and candidate timing remain open.
+[E301](experiments/E301-short-reviews/RESULT.md) reconstructed
+the early queen loss. [F045](findings/F045-short-reviews.md)
+records how the average improved despite zero further opportunity.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 

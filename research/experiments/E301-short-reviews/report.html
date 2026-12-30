@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Game performance · Local review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101419;--surface:#191f26;--ink:#f4f6f7;--dim:#b0beca;--line:#36414d;--lime:#bced91;--amber:#ffd29a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(920px,94%);margin:38px auto 50px}
+header,.pair,.tabs,.rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.pair{justify-content:space-between}
+header,.eyebrow,label,small{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:var(--dim)}
+header b,.eyebrow{color:var(--lime)}
+h1{font-size:clamp(1.75rem,4.6vw,2.7rem);letter-spacing:-.043em;line-height:1.1;margin:.6em 0}
+h2{font-size:1.3rem;letter-spacing:-.015em;margin:0}
+p{margin:.5em 0;color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--lime)}
+button[aria-pressed=true]{color:var(--bg);background:var(--lime);font-weight:650;border-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.tabs{gap:4px}
+.tabs button{font-size:.9rem;padding:8px 11px;background:transparent}
+.tabs button[aria-pressed=true]{background:#364350;color:white}
+.box{padding:clamp(15px,3vw,26px);border:1px solid var(--line);background:var(--surface);border-radius:15px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:12px}
+#headline{letter-spacing:-.025em;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.22;margin:.35em 0}
+#explain{max-width:51ch}
+#badge{color:var(--amber);margin-top:13px;font-weight:560}
+aside{border-left:1px solid var(--line);padding-left:22px}
+aside .value{font-size:1.85rem;font-weight:700;letter-spacing:-.03em}
+#old{color:var(--dim)}
+.pair strong{font-size:1.35rem}
+.caption{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:.94rem}
+#bars{height:124px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;margin:18px 0 0;border-bottom:1px solid #6f7e8d}
+#bars button{display:flex;align-items:flex-end;justify-content:center;height:100%;padding:0 0 5px;width:100%;border:0;border-radius:4px 4px 0 0;background:#60768a;color:white;font-size:.82rem}
+#bars button[aria-pressed=true]{background:var(--lime);color:var(--bg)}
+#bars button[data-drop=true]{background:var(--amber);color:var(--bg)}
+#bars button[aria-pressed=true],#bars button:hover{outline:2px solid white;outline-offset:1px}
+input{width:100%;accent-color:var(--lime);margin:14px 0}
+#details{min-height:3em}
+#details b{color:var(--ink)}
+footer{color:var(--dim);font-size:.85rem;margin:20px auto}
+[hidden]{display:none!important}
+@media(max-width:640px){.grid{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line);padding:12px 0 0}.rail{gap:6px}nav button{font-size:.88rem;padding:8px}main{margin:18px auto 24px}#bars{gap:3px}header{font-size:.67rem}}
+</style>
+<main>
+<header><b>Chess Review &nbsp; / &nbsp; Rating research</b><span>Local concept · E301</span></header>
+<h1>What did this game tell us?</h1>
+<p>Choose a controlled game, then change the engine or rating setting. Each case follows White.</p>
+<nav aria-label="Game example" id="cases">
+<button id="loss">Early queen loss</button><button id="mate">Two moves</button><button id="native">Engine line</button>
+<button id="high">3200 header</button><button id="sheet">Bot score sheet</button>
+</nav>
+<div class="rail">
+<div class="tabs" role="group" aria-label="Review engine" id="build">
+<button id="sf19lite">SF19 Lite</button><button id="nnue">SF18 NNUE</button></div>
+<div class="tabs" role="group" aria-label="Rating setting" id="setting">
+<button id="context">Use recorded rating</button><button id="moves">Moves only</button></div></div>
+<section class="box" aria-live="polite">
+<div class="pair"><span class="eyebrow">Game performance</span><small id="sample"></small></div>
+<div class="grid">
+<div><h2 id="headline"></h2><p id="explain"></p><div id="badge"></div></div>
+<aside>
+<div class="pair"><span>Recorded rating</span><strong id="account"></strong></div>
+<div class="pair"><span>Accuracy</span><strong id="accuracy"></strong></div>
+<p class="caption">One game gives limited evidence about long-term strength.</p>
+</aside>
+</div>
+<div class="caption">
+<div class="pair"><span>Current extension estimate</span><strong id="old"></strong></div>
+<p id="method"></p>
+</div>
+</section>
+<section class="box" id="diagnostic">
+<div class="pair"><h2>After the queen loss</h2><small>Research detail</small></div>
+<p id="why"></p>
+<div id="bars" role="group" aria-label="Peer quality after each decision"></div>
+<input aria-label="Number of White decisions included" id="step" type="range" min="1" max="12" value="12">
+<div class="pair"><label for="step" id="position"></label><strong id="quality"></strong></div>
+<p id="details" aria-live="polite"></p>
+<p class="caption">Bars show cumulative quality used for peer comparison. The orange bar marks the mistake. Select a bar or drag to inspect the calculation. Applying a full-game model to a short prefix is a diagnostic only.</p>
+</section>
+<footer>Controlled examples from two clean Chrome runs. SF18 primary searches used depth 8. The rating search uses 20,000 nodes. Native lines differ by engine. The bot example uses the same native line without rating headers. No user games or network requests.</footer>
+</main>
+<script>
+const data={"sf19lite":{"each":{"loss":{"context":{"account":1500,"active":"context","old":"≈ 1600","first":3,"n":12,"decisions":12,"accuracy":71.81357594246931,"fixed":true},"moves":{"account":1500,"active":"moves","old":"≈ 800","first":3,"n":12,"decisions":12,"accuracy":71.81357594246931,"fixed":true}},"mate":{"context":{"account":1500,"active":"context","old":"≈ 300","first":0,"n":2,"decisions":2,"accuracy":15.585540430042638,"fixed":true},"moves":{"account":1500,"active":"moves","old":"—","first":0,"n":2,"decisions":2,"accuracy":15.585540430042638,"fixed":true}},"native":{"context":{"account":1500,"active":"context","old":"≈ 2700","first":29,"n":29,"decisions":29,"accuracy":100,"fixed":true},"moves":{"account":1500,"active":"moves","old":"≈ 2900","first":29,"n":29,"decisions":29,"accuracy":100,"fixed":true}},"high":{"context":{"account":3200,"active":"moves","old":"≈ 2900","first":29,"n":29,"decisions":29,"accuracy":100,"fixed":true},"moves":{"account":3200,"active":"moves","old":"≈ 2900","first":29,"n":29,"decisions":29,"accuracy":100,"fixed":true}},"sheet":{"context":{"account":null,"active":"moves","old":"≈ 2900","first":29,"n":29,"decisions":29,"accuracy":100,"fixed":true},"moves":{"account":null,"active":"moves","old":"≈ 2900","first":29,"n":29,"decisions":29,"accuracy":100,"fixed":true}}},"trace":[{"q":100,"raw":2724.0412918591855,"rank":0.9991300009665668,"best":0.528,"loss":0},{"q":95.675,"raw":1625.609687153884,"rank":0.6732821397383422,"best":0.559,"loss":0.08650000000000008},{"q":82,"raw":640.796640059655,"rank":0.007061774257987396,"best":0.4535,"loss":0.4535},{"q":86.5,"raw":976.1869962481018,"rank":0.04673898972223904,"best":0,"loss":0},{"q":89.2,"raw":1177.370634846371,"rank":0.13502929120374646,"best":0,"loss":0},{"q":91,"raw":1311.167791760038,"rank":0.25218256847054854,"best":0,"loss":0},{"q":92.28571428571429,"raw":1387.2591918973585,"rank":0.3432175667656107,"best":0,"loss":0},{"q":93.25,"raw":1450.8281576332192,"rank":0.42970474660897673,"best":0,"loss":0},{"q":94,"raw":1507.8566929941965,"rank":0.5113047632178251,"best":0,"loss":0},{"q":94.6,"raw":1542.1808634633674,"rank":0.5604066457285372,"best":0,"loss":0},{"q":95.0909090909091,"raw":1572.5947486140287,"rank":0.6029779875331261,"best":0,"loss":0},{"q":95.5,"raw":1609.7047120583875,"rank":0.6528320174799837,"best":0,"loss":0}]},"nnue":{"each":{"loss":{"context":{"account":1500,"active":"context","old":"≈ 1300","first":4,"n":12,"decisions":12,"accuracy":68.97270947745027,"fixed":false},"moves":{"account":1500,"active":"moves","old":"≈ 700","first":3,"n":12,"decisions":12,"accuracy":68.97270947745027,"fixed":true}},"mate":{"context":{"account":1500,"active":"context","old":"≈ 600","first":0,"n":2,"decisions":2,"accuracy":21.45174242090625,"fixed":false},"moves":{"account":1500,"active":"moves","old":"—","first":0,"n":0,"decisions":2,"accuracy":21.45174242090625,"fixed":true}},"native":{"context":{"account":1500,"active":"context","old":"≈ 2350","first":24,"n":30,"decisions":30,"accuracy":96.47965914073113,"fixed":false},"moves":{"account":1500,"active":"moves","old":"≈ 3150","first":30,"n":30,"decisions":30,"accuracy":96.47965914073113,"fixed":true}},"high":{"context":{"account":3200,"active":"moves","old":"≈ 3150","first":30,"n":30,"decisions":30,"accuracy":96.47965914073113,"fixed":true},"moves":{"account":3200,"active":"moves","old":"≈ 3150","first":30,"n":30,"decisions":30,"accuracy":96.47965914073113,"fixed":true}},"sheet":{"context":{"account":null,"active":"moves","old":"≈ 3150","first":30,"n":30,"decisions":30,"accuracy":96.47965914073113,"fixed":true},"moves":{"account":null,"active":"moves","old":"≈ 3150","first":30,"n":30,"decisions":30,"accuracy":96.47965914073113,"fixed":true}}},"trace":[{"q":100,"raw":2352.213810778285,"rank":0.992650432058363,"best":0.5385,"loss":0},{"q":68.48520275726067,"raw":1246.6303457997199,"rank":0.188694867646112,"best":0.5615,"loss":0.08600000000000002},{"q":45.713544874084384,"raw":796.758304578914,"rank":0.01715461455524756,"best":0.474,"loss":0.474},{"q":54.96905772909235,"raw":914.1369104060847,"rank":0.03316608078709468,"best":0,"loss":0},{"q":60.32724753614103,"raw":1016.3067167445076,"rank":0.05817507748332417,"best":0,"loss":0},{"q":66.93937294678419,"raw":1208.1412074663626,"rank":0.1570856355743074,"best":0,"loss":0},{"q":71.66231966867217,"raw":1368.120360995943,"rank":0.31882861775721805,"best":0,"loss":0},{"q":68.43278905595032,"raw":1246.6303457997199,"rank":0.188694867646112,"best":0,"loss":0},{"q":71.94025693862251,"raw":1401.2324497632803,"rank":0.3615710745294731,"best":0,"loss":0},{"q":71.36546273331737,"raw":1345.6382739207859,"rank":0.2914034638512045,"best":0,"loss":0},{"q":72.74470319533133,"raw":1448.75325522074,"rank":0.42678023307334045,"best":0,"loss":0},{"q":68.97270947745027,"raw":1286.0063610461275,"rank":0.22585842460625738,"best":0,"loss":0}]}};
+const el=id=>document.getElementById(id);
+let sample='loss',build='sf19lite',mode='context';
+function trace(){
+  const n=Number(el('step').value),x=data[build].trace[n-1];
+  el('position').textContent='White decision '+n+' of 12';
+  el('quality').textContent=x.q.toFixed(2)+' / 100';
+  el('details').innerHTML='Peer percentile <b>'+(100*x.rank).toFixed(1)+'</b> · Context estimate <b>'+Math.round(x.raw)+'</b><br>Fixed-node expected points before this move <b>'+x.best.toFixed(4)+'</b> · Loss <b>'+x.loss.toFixed(4)+'</b>';
+  [...el('bars').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n-1)));
+}
+function render(){
+  const r=data[build].each[sample][mode];
+  for(const [key,value] of [['cases',sample],['build',build],['setting',mode]]){
+    for(const b of el(key).children)b.setAttribute('aria-pressed',String(b.id===value));
+  }
+  const short=r.decisions<10,weak=sample==='loss',fallback=mode==='context'&&r.active==='moves';
+  el('account').textContent=r.account??'Missing';
+  el('accuracy').textContent=r.accuracy.toFixed(1)+'%';
+  el('sample').textContent=r.decisions+' nonforced decisions';
+  el('headline').textContent=short?'Too short to rate':r.first+' of '+r.n+' matched the engine’s first choice';
+  el('explain').textContent=short?'Only two decisions before mate. Look at the moves instead of drawing a strength conclusion.':
+    (r.fixed?'The rating search checked 20,000 nodes per position.':'Compared with the primary depth-8 search.')+
+    (weak?' White gave up the queen on move three.':' The player followed the fixed-node engine. Different searches can prefer different moves.');
+  el('badge').textContent=short?'No strength estimate':weak?
+    (build==='sf19lite'?'Nine later turns had no additional expected points to lose.':'The mistake came early. The final average includes nine more turns.') :
+    (r.first===r.n?'Every decision matched this search.':'Search depth and move budget differ.');
+  el('old').textContent=r.old;
+  el('method').textContent=(fallback?(sample==='sheet'?'No rating on the bot sheet. ':'Too few comparable peers at 3200. '):'')+
+    (r.active==='moves'?'Moves only. The prediction uses no rating input.':'With rating. This comparison uses similar-rated players.')+
+    (short&&r.active==='context'?' The displayed number is a short-game extrapolation.':'');
+  el('diagnostic').hidden=!weak;
+  if(!weak)return;
+  el('why').textContent=(mode==='moves'?'For comparison, the contextual model uses a different calculation. ':'')+
+    (build==='sf19lite'?'The peer score rose from 82 to 95.5 while the engine still gave White zero expected points.':'The contextual score uses the primary accuracy curve. The separate fixed-node trace shows how little was left to lose.');
+  el('bars').replaceChildren(...data[build].trace.map((x,i)=>{
+    const b=document.createElement('button');b.textContent=i+1;b.style.height=Math.max(24,x.q)+'%';b.dataset.drop=i===2;
+    b.setAttribute('aria-label','Decision '+(i+1)+', quality '+x.q.toFixed(2));
+    b.onclick=()=>{el('step').value=i+1;trace()};return b;
+  }));
+  trace();
+}
+for(const key of ['cases','build','setting'])for(const b of el(key).children)b.onclick=()=>{
+  if(key==='cases')sample=b.id;else if(key==='build')build=b.id;else mode=b.id;
+  render();
+};
+el('step').oninput=trace;render();
+</script>
+</html>

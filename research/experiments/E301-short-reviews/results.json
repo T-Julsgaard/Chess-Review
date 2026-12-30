@@ -1,0 +1,1245 @@
+{
+  "rows": [
+    {
+      "build": "sf19lite",
+      "name": "loss-moves",
+      "mode": "moves",
+      "header": 1500,
+      "side": "w",
+      "source": "loss",
+      "depth": 8,
+      "plies": 24,
+      "game": "04c00d772eebf4cb14ea37ae987d4e66c3774ba7c59e7edbe6df4ba473d0eafc",
+      "observed": {
+        "moves": [
+          {
+            "ply": 1,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 1,
+              "legalChoices": 20,
+              "top": true,
+              "eligible": true,
+              "bestExpected": 0.528,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 3,
+            "top": false,
+            "quality": 39.59504478018263,
+            "fixed": {
+              "ply": 3,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0.559,
+              "loss": 0.08650000000000008,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 5,
+            "top": false,
+            "quality": 0.08828911188903843,
+            "fixed": {
+              "ply": 5,
+              "legalChoices": 39,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0.4535,
+              "loss": 0.4535,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 7,
+            "top": false,
+            "quality": 90.79096912527193,
+            "fixed": {
+              "ply": 7,
+              "legalChoices": 26,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 9,
+            "top": false,
+            "quality": 71.25997553623311,
+            "fixed": {
+              "ply": 9,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 11,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 11,
+              "legalChoices": 26,
+              "top": true,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 13,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 13,
+              "legalChoices": 26,
+              "top": true,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 15,
+            "top": false,
+            "quality": 79.67609202342396,
+            "fixed": {
+              "ply": 15,
+              "legalChoices": 30,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 17,
+            "top": false,
+            "quality": 87.00339038604305,
+            "fixed": {
+              "ply": 17,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 19,
+            "top": false,
+            "quality": 94.76790398312585,
+            "fixed": {
+              "ply": 19,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 21,
+            "top": false,
+            "quality": 85.24322716175207,
+            "fixed": {
+              "ply": 21,
+              "legalChoices": 30,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 23,
+            "top": false,
+            "quality": 13.3380192017101,
+            "fixed": {
+              "ply": 23,
+              "legalChoices": 31,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf19"
+            }
+          }
+        ],
+        "text": "≈ 800",
+        "method": "moves",
+        "raw": 797.4066312083303,
+        "rated": 1500,
+        "count": 12,
+        "depth": 8,
+        "workers": 1,
+        "engine": "sf19lite",
+        "accuracy": 71.81357594246931
+      },
+      "computed": {
+        "n": 12,
+        "accuracy": 71.81357594246931,
+        "quality": 95.5,
+        "percentile": 0.6528320174799837,
+        "support": 573.713282182366,
+        "short": false,
+        "context": 1609.7047120583875,
+        "moves": 797.4066312083303,
+        "display": {
+          "context": "≈ 1600",
+          "moves": "≈ 800"
+        },
+        "prefix": [
+          {
+            "n": 1,
+            "accuracy": 100,
+            "quality": 100,
+            "percentile": 0.9991300009665668,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 2724.0412918591855,
+            "moves": null,
+            "display": {
+              "context": "≈ 2700",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 2,
+            "accuracy": 69.79752239009132,
+            "quality": 95.675,
+            "percentile": 0.6732821397383422,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 1625.609687153884,
+            "moves": null,
+            "display": {
+              "context": "≈ 1650",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 3,
+            "accuracy": 46.56111129735722,
+            "quality": 82,
+            "percentile": 0.007061774257987396,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 640.796640059655,
+            "moves": null,
+            "display": {
+              "context": "≈ 650",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 4,
+            "accuracy": 57.61857575433589,
+            "quality": 86.5,
+            "percentile": 0.04673898972223904,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 976.1869962481018,
+            "moves": null,
+            "display": {
+              "context": "≈ 1000",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 5,
+            "accuracy": 60.34685571071534,
+            "quality": 89.2,
+            "percentile": 0.13502929120374646,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 1177.370634846371,
+            "moves": null,
+            "display": {
+              "context": "≈ 1200",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 6,
+            "accuracy": 66.95571309226278,
+            "quality": 91,
+            "percentile": 0.25218256847054854,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 1311.167791760038,
+            "moves": null,
+            "display": {
+              "context": "≈ 1300",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 7,
+            "accuracy": 71.67632550765381,
+            "quality": 92.28571428571429,
+            "percentile": 0.3432175667656107,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 1387.2591918973585,
+            "moves": null,
+            "display": {
+              "context": "≈ 1400",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 8,
+            "accuracy": 72.67629632212508,
+            "quality": 93.25,
+            "percentile": 0.42970474660897673,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 1450.8281576332192,
+            "moves": null,
+            "display": {
+              "context": "≈ 1450",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 9,
+            "accuracy": 74.26819566256042,
+            "quality": 94,
+            "percentile": 0.5113047632178251,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 1507.8566929941965,
+            "moves": null,
+            "display": {
+              "context": "≈ 1500",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 10,
+            "accuracy": 76.31816649461696,
+            "quality": 94.6,
+            "percentile": 0.5604066457285372,
+            "support": 573.713282182366,
+            "short": false,
+            "context": 1542.1808634633674,
+            "moves": 800.1709652562406,
+            "display": {
+              "context": "≈ 1550",
+              "moves": "≈ 800"
+            }
+          },
+          {
+            "n": 11,
+            "accuracy": 77.1295356461747,
+            "quality": 95.0909090909091,
+            "percentile": 0.6029779875331261,
+            "support": 573.713282182366,
+            "short": false,
+            "context": 1572.5947486140287,
+            "moves": 796.291364014343,
+            "display": {
+              "context": "≈ 1550",
+              "moves": "≈ 800"
+            }
+          },
+          {
+            "n": 12,
+            "accuracy": 71.81357594246931,
+            "quality": 95.5,
+            "percentile": 0.6528320174799837,
+            "support": 573.713282182366,
+            "short": false,
+            "context": 1609.7047120583875,
+            "moves": 797.4066312083303,
+            "display": {
+              "context": "≈ 1600",
+              "moves": "≈ 800"
+            }
+          }
+        ],
+        "episode": {
+          "at": 3,
+          "ply": 5,
+          "later": 9,
+          "low": 9,
+          "highest": 0
+        },
+        "primaryMatches": 3,
+        "fixedMatches": 3
+      }
+    },
+    {
+      "build": "sf19lite",
+      "name": "mate-context",
+      "mode": "context",
+      "header": 1500,
+      "side": "w",
+      "source": "mate",
+      "depth": 8,
+      "plies": 4,
+      "game": "20fd9b6f68f289ba506faa3a1016d7d470f5e6cf01d707088bd7c4a6825a7b1a",
+      "observed": {
+        "moves": [
+          {
+            "ply": 1,
+            "top": false,
+            "quality": 31.166563035812654,
+            "fixed": {
+              "ply": 1,
+              "legalChoices": 20,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0.528,
+              "loss": 0.14600000000000002,
+              "engine": "sf19"
+            }
+          },
+          {
+            "ply": 3,
+            "top": false,
+            "quality": 0.004517824272623012,
+            "fixed": {
+              "ply": 3,
+              "legalChoices": 19,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0.4095,
+              "loss": 0.4095,
+              "engine": "sf19"
+            }
+          }
+        ],
+        "text": "≈ 300",
+        "method": "context",
+        "raw": 277.05948743715885,
+        "rated": 1500,
+        "count": 2,
+        "depth": 8,
+        "workers": 1,
+        "engine": "sf19lite",
+        "accuracy": 15.585540430042638
+      },
+      "computed": {
+        "n": 2,
+        "accuracy": 15.585540430042638,
+        "quality": 72.225,
+        "percentile": 0.0008755245262524536,
+        "support": 573.713282182366,
+        "short": true,
+        "context": 277.05948743715885,
+        "moves": null,
+        "display": {
+          "context": "≈ 300",
+          "moves": "—"
+        },
+        "prefix": [
+          {
+            "n": 1,
+            "accuracy": 31.166563035812654,
+            "quality": 85.39999999999999,
+            "percentile": 0.03404209285377654,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 918.8232200315185,
+            "moves": null,
+            "display": {
+              "context": "≈ 900",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 2,
+            "accuracy": 15.585540430042638,
+            "quality": 72.225,
+            "percentile": 0.0008755245262524536,
+            "support": 573.713282182366,
+            "short": true,
+            "context": 277.05948743715885,
+            "moves": null,
+            "display": {
+              "context": "≈ 300",
+              "moves": "—"
+            }
+          }
+        ],
+        "episode": {
+          "at": 2,
+          "ply": 3,
+          "later": 0,
+          "low": 0,
+          "highest": null
+        },
+        "primaryMatches": 0,
+        "fixedMatches": 0
+      }
+    },
+    {
+      "build": "nnue",
+      "name": "loss-moves",
+      "mode": "moves",
+      "header": 1500,
+      "side": "w",
+      "source": "loss",
+      "depth": 8,
+      "plies": 24,
+      "game": "04c00d772eebf4cb14ea37ae987d4e66c3774ba7c59e7edbe6df4ba473d0eafc",
+      "observed": {
+        "moves": [
+          {
+            "ply": 1,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 1,
+              "legalChoices": 20,
+              "top": true,
+              "eligible": true,
+              "bestExpected": 0.5385,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 3,
+            "top": false,
+            "quality": 36.97040551452133,
+            "fixed": {
+              "ply": 3,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0.5615,
+              "loss": 0.08600000000000002,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 5,
+            "top": false,
+            "quality": 0.17022910773181474,
+            "fixed": {
+              "ply": 5,
+              "legalChoices": 39,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0.474,
+              "loss": 0.474,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 7,
+            "top": false,
+            "quality": 82.73559629411625,
+            "fixed": {
+              "ply": 7,
+              "legalChoices": 26,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 9,
+            "top": false,
+            "quality": 81.76000676433576,
+            "fixed": {
+              "ply": 9,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 11,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 11,
+              "legalChoices": 26,
+              "top": true,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 13,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 13,
+              "legalChoices": 26,
+              "top": true,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 15,
+            "top": false,
+            "quality": 45.82607476689742,
+            "fixed": {
+              "ply": 15,
+              "legalChoices": 30,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 17,
+            "top": true,
+            "quality": 100,
+            "fixed": {
+              "ply": 17,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 19,
+            "top": false,
+            "quality": 66.19231488557111,
+            "fixed": {
+              "ply": 19,
+              "legalChoices": 29,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 21,
+            "top": false,
+            "quality": 86.53710781547095,
+            "fixed": {
+              "ply": 21,
+              "legalChoices": 30,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          },
+          {
+            "ply": 23,
+            "top": false,
+            "quality": 27.480778580758624,
+            "fixed": {
+              "ply": 23,
+              "legalChoices": 31,
+              "top": false,
+              "eligible": true,
+              "bestExpected": 0,
+              "loss": 0,
+              "engine": "sf18"
+            }
+          }
+        ],
+        "text": "≈ 700",
+        "method": "moves",
+        "raw": 715.7784241890579,
+        "rated": 1500,
+        "count": 12,
+        "depth": 8,
+        "workers": 1,
+        "engine": "nnue",
+        "accuracy": 68.97270947745027
+      },
+      "computed": {
+        "n": 12,
+        "accuracy": 68.97270947745027,
+        "quality": 68.97270947745027,
+        "percentile": 0.22585842460625738,
+        "support": 76.53554839234498,
+        "short": false,
+        "context": 1286.0063610461275,
+        "moves": 715.7784241890579,
+        "display": {
+          "context": "≈ 1300",
+          "moves": "≈ 700"
+        },
+        "prefix": [
+          {
+            "n": 1,
+            "accuracy": 100,
+            "quality": 100,
+            "percentile": 0.992650432058363,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 2352.213810778285,
+            "moves": null,
+            "display": {
+              "context": "≈ 2350",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 2,
+            "accuracy": 68.48520275726067,
+            "quality": 68.48520275726067,
+            "percentile": 0.188694867646112,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1246.6303457997199,
+            "moves": null,
+            "display": {
+              "context": "≈ 1250",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 3,
+            "accuracy": 45.713544874084384,
+            "quality": 45.713544874084384,
+            "percentile": 0.01715461455524756,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 796.758304578914,
+            "moves": null,
+            "display": {
+              "context": "≈ 800",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 4,
+            "accuracy": 54.96905772909235,
+            "quality": 54.96905772909235,
+            "percentile": 0.03316608078709468,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 914.1369104060847,
+            "moves": null,
+            "display": {
+              "context": "≈ 900",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 5,
+            "accuracy": 60.32724753614103,
+            "quality": 60.32724753614103,
+            "percentile": 0.05817507748332417,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1016.3067167445076,
+            "moves": null,
+            "display": {
+              "context": "≈ 1000",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 6,
+            "accuracy": 66.93937294678419,
+            "quality": 66.93937294678419,
+            "percentile": 0.1570856355743074,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1208.1412074663626,
+            "moves": null,
+            "display": {
+              "context": "≈ 1200",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 7,
+            "accuracy": 71.66231966867217,
+            "quality": 71.66231966867217,
+            "percentile": 0.31882861775721805,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1368.120360995943,
+            "moves": null,
+            "display": {
+              "context": "≈ 1350",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 8,
+            "accuracy": 68.43278905595032,
+            "quality": 68.43278905595032,
+            "percentile": 0.188694867646112,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1246.6303457997199,
+            "moves": null,
+            "display": {
+              "context": "≈ 1250",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 9,
+            "accuracy": 71.94025693862251,
+            "quality": 71.94025693862251,
+            "percentile": 0.3615710745294731,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1401.2324497632803,
+            "moves": null,
+            "display": {
+              "context": "≈ 1400",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 10,
+            "accuracy": 71.36546273331737,
+            "quality": 71.36546273331737,
+            "percentile": 0.2914034638512045,
+            "support": 76.53554839234498,
+            "short": false,
+            "context": 1345.6382739207859,
+            "moves": 729.9189417080479,
+            "display": {
+              "context": "≈ 1350",
+              "moves": "≈ 750"
+            }
+          },
+          {
+            "n": 11,
+            "accuracy": 72.74470319533133,
+            "quality": 72.74470319533133,
+            "percentile": 0.42678023307334045,
+            "support": 76.53554839234498,
+            "short": false,
+            "context": 1448.75325522074,
+            "moves": 719.7998474464099,
+            "display": {
+              "context": "≈ 1450",
+              "moves": "≈ 700"
+            }
+          },
+          {
+            "n": 12,
+            "accuracy": 68.97270947745027,
+            "quality": 68.97270947745027,
+            "percentile": 0.22585842460625738,
+            "support": 76.53554839234498,
+            "short": false,
+            "context": 1286.0063610461275,
+            "moves": 715.7784241890579,
+            "display": {
+              "context": "≈ 1300",
+              "moves": "≈ 700"
+            }
+          }
+        ],
+        "episode": {
+          "at": 3,
+          "ply": 5,
+          "later": 9,
+          "low": 9,
+          "highest": 0
+        },
+        "primaryMatches": 4,
+        "fixedMatches": 3
+      }
+    },
+    {
+      "build": "nnue",
+      "name": "mate-context",
+      "mode": "context",
+      "header": 1500,
+      "side": "w",
+      "source": "mate",
+      "depth": 8,
+      "plies": 4,
+      "game": "20fd9b6f68f289ba506faa3a1016d7d470f5e6cf01d707088bd7c4a6825a7b1a",
+      "observed": {
+        "moves": [
+          {
+            "ply": 1,
+            "top": false,
+            "quality": 42.89870221318534,
+            "fixed": null
+          },
+          {
+            "ply": 3,
+            "top": false,
+            "quality": 0.004782628627159805,
+            "fixed": null
+          }
+        ],
+        "text": "≈ 600",
+        "method": "context",
+        "raw": 624.9115303250882,
+        "rated": 1500,
+        "count": 2,
+        "depth": 8,
+        "workers": 1,
+        "engine": "nnue",
+        "accuracy": 21.45174242090625
+      },
+      "computed": {
+        "n": 2,
+        "accuracy": 21.45174242090625,
+        "quality": 21.45174242090625,
+        "percentile": 0.006448654976552208,
+        "support": 76.53554839234498,
+        "short": true,
+        "context": 624.9115303250882,
+        "moves": null,
+        "display": {
+          "context": "≈ 600",
+          "moves": "—"
+        },
+        "prefix": [
+          {
+            "n": 1,
+            "accuracy": 42.89870221318534,
+            "quality": 42.89870221318534,
+            "percentile": 0.006448654976552208,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 624.9115303250882,
+            "moves": null,
+            "display": {
+              "context": "≈ 600",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 2,
+            "accuracy": 21.45174242090625,
+            "quality": 21.45174242090625,
+            "percentile": 0.006448654976552208,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 624.9115303250882,
+            "moves": null,
+            "display": {
+              "context": "≈ 600",
+              "moves": "—"
+            }
+          }
+        ],
+        "episode": null,
+        "primaryMatches": 0,
+        "fixedMatches": null
+      }
+    },
+    {
+      "build": "nnue",
+      "name": "loss-context",
+      "mode": "context",
+      "header": 1500,
+      "side": "w",
+      "source": "loss",
+      "depth": 16,
+      "plies": 24,
+      "game": "04c00d772eebf4cb14ea37ae987d4e66c3774ba7c59e7edbe6df4ba473d0eafc",
+      "observed": {
+        "moves": [
+          {
+            "ply": 1,
+            "top": true,
+            "quality": 100,
+            "fixed": null
+          },
+          {
+            "ply": 3,
+            "top": false,
+            "quality": 50.33363321213351,
+            "fixed": null
+          },
+          {
+            "ply": 5,
+            "top": false,
+            "quality": 0.3706741142818484,
+            "fixed": null
+          },
+          {
+            "ply": 7,
+            "top": false,
+            "quality": 96.1938453113922,
+            "fixed": null
+          },
+          {
+            "ply": 9,
+            "top": false,
+            "quality": 77.18121365490802,
+            "fixed": null
+          },
+          {
+            "ply": 11,
+            "top": true,
+            "quality": 100,
+            "fixed": null
+          },
+          {
+            "ply": 13,
+            "top": true,
+            "quality": 100,
+            "fixed": null
+          },
+          {
+            "ply": 15,
+            "top": false,
+            "quality": 82.79038242633115,
+            "fixed": null
+          },
+          {
+            "ply": 17,
+            "top": false,
+            "quality": 71.30294819249696,
+            "fixed": null
+          },
+          {
+            "ply": 19,
+            "top": false,
+            "quality": 49.961450095302055,
+            "fixed": null
+          },
+          {
+            "ply": 21,
+            "top": false,
+            "quality": 68.67508863484146,
+            "fixed": null
+          },
+          {
+            "ply": 23,
+            "top": false,
+            "quality": 39.71785344784195,
+            "fixed": null
+          }
+        ],
+        "text": "≈ 1300",
+        "method": "context",
+        "raw": 1308.8725769741761,
+        "rated": 1500,
+        "count": 12,
+        "depth": 16,
+        "workers": 1,
+        "engine": "nnue",
+        "accuracy": 69.71059075746076
+      },
+      "computed": {
+        "n": 12,
+        "accuracy": 69.71059075746076,
+        "quality": 69.71059075746076,
+        "percentile": 0.24969907101948294,
+        "support": 76.53554839234498,
+        "short": false,
+        "context": 1308.8725769741761,
+        "moves": null,
+        "display": {
+          "context": "≈ 1300",
+          "moves": "—"
+        },
+        "prefix": [
+          {
+            "n": 1,
+            "accuracy": 100,
+            "quality": 100,
+            "percentile": 0.992650432058363,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 2352.213810778285,
+            "moves": null,
+            "display": {
+              "context": "≈ 2350",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 2,
+            "accuracy": 75.16681660606676,
+            "quality": 75.16681660606676,
+            "percentile": 0.5523884490830169,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1536.5373213075495,
+            "moves": null,
+            "display": {
+              "context": "≈ 1550",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 3,
+            "accuracy": 50.234769108805125,
+            "quality": 50.234769108805125,
+            "percentile": 0.01715461455524756,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 796.758304578914,
+            "moves": null,
+            "display": {
+              "context": "≈ 800",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 4,
+            "accuracy": 61.724538159451896,
+            "quality": 61.724538159451896,
+            "percentile": 0.08153751729533923,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1079.3184250717554,
+            "moves": null,
+            "display": {
+              "context": "≈ 1100",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 5,
+            "accuracy": 64.81587325854312,
+            "quality": 64.81587325854312,
+            "percentile": 0.13299347998789524,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1174.3231946941264,
+            "moves": null,
+            "display": {
+              "context": "≈ 1150",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 6,
+            "accuracy": 70.67989438211926,
+            "quality": 70.67989438211926,
+            "percentile": 0.2681288768940476,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1325.563590882436,
+            "moves": null,
+            "display": {
+              "context": "≈ 1350",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 7,
+            "accuracy": 74.86848089895936,
+            "quality": 74.86848089895936,
+            "percentile": 0.49876823916812574,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1499.1440831768027,
+            "moves": null,
+            "display": {
+              "context": "≈ 1500",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 8,
+            "accuracy": 75.85871858988084,
+            "quality": 75.85871858988084,
+            "percentile": 0.626532955623315,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1589.8766540612346,
+            "moves": null,
+            "display": {
+              "context": "≈ 1600",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 9,
+            "accuracy": 75.3525218790604,
+            "quality": 75.3525218790604,
+            "percentile": 0.5563468417725442,
+            "support": 76.53554839234498,
+            "short": true,
+            "context": 1539.320819819779,
+            "moves": null,
+            "display": {
+              "context": "≈ 1550",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 10,
+            "accuracy": 72.81341470068458,
+            "quality": 72.81341470068458,
+            "percentile": 0.42678023307334045,
+            "support": 76.53554839234498,
+            "short": false,
+            "context": 1448.75325522074,
+            "moves": null,
+            "display": {
+              "context": "≈ 1450",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 11,
+            "accuracy": 72.43720324015338,
+            "quality": 72.43720324015338,
+            "percentile": 0.4227862038315795,
+            "support": 76.53554839234498,
+            "short": false,
+            "context": 1445.9136417643158,
+            "moves": null,
+            "display": {
+              "context": "≈ 1450",
+              "moves": "—"
+            }
+          },
+          {
+            "n": 12,
+            "accuracy": 69.71059075746076,
+            "quality": 69.71059075746076,
+            "percentile": 0.24969907101948294,
+            "support": 76.53554839234498,
+            "short": false,
+            "context": 1308.8725769741761,
+            "moves": null,
+            "display": {
+              "context": "≈ 1300",
+              "moves": "—"
+            }
+          }
+        ],
+        "episode": null,
+        "primaryMatches": 3,
+        "fixedMatches": null
+      }
+    }
+  ]
+}
