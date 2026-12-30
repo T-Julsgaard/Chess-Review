@@ -39,6 +39,7 @@ globalThis.__trace=()=>{
   status.plan=ratingSearchPlan(S.positions,S.players,S.settings.ratingMode,CALIB,status.engine);
   const elements=[...UI.stats.querySelectorAll('.acc-elo,.est-rating')].filter(el=>el.checkVisibility({visibilityProperty:true}));
   status.visible=elements.length;
+  status.visibility=document.visibilityState;
   if(elements.length!==2){
     status.panel=UI.stats.className;
     status.page=S.accuracyPage;
@@ -120,12 +121,15 @@ async function review(item){
   const handoff={settings:{enginePath:build,ratingMode:mode,engineDepth:depth,engineWorkers:1,
     depthBumped:true,sound:false,coachPlain:true,uiAnim:false},['job:'+id]:{pgn,meta:{gameId:id},source:'pgn'}};
   const key=JSON.stringify('analysis:'+id);
+  await send('Page.bringToFront');
   await js('chrome.storage.local.set('+JSON.stringify(handoff)+')');
   assert.equal(await js('chrome.storage.local.get('+key+').then(x=>!!x['+key+'])'),false);
   const trace='document.querySelector("iframe")?.contentWindow?.__trace?.()';
   async function save(label,expected,start){
     const ready=x=>x?.w&&x.mode===expected&&x.total===plies;
+    await send('Page.bringToFront');
     await until(trace,ready,300000);
+    await send('Page.bringToFront');
     const t=await until(trace,x=>ready(x)&&x.visible===2,5000).catch(async e=>{
       const shot=await send('Page.captureScreenshot',{format:'png'});
       await writeFile(root+'/visibility.png',Buffer.from(shot.data,'base64'));
@@ -165,6 +169,7 @@ try{
   sessionId=(await send('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await send('Runtime.enable');
   await send('Page.enable');
+  await send('Page.bringToFront');
   await send('Page.navigate',{url:'chrome-extension://'+extension.id+'/local-audit.html'});
   await until('document.title==="Local ratings audit"&&!!document.body&&!!chrome.storage',Boolean,15000);
   for(const build of Object.keys(builds)){
