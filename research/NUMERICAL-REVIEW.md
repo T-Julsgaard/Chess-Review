@@ -52,6 +52,12 @@ decision and [local review guide](experiments/E296-protect-strength/review.md).
 general error in six-game histories. Its 57 under-800 players
 missed the 75-player requirement. [F041](findings/F041-longer-history.md)
 records the protection failures and limits on strength claims.
+[E298](experiments/E298-performance-loss/RESULT.md) reused the first
+three games per player for performance research. Moves only met
+both development checks but With rating failed below 800. The
+[report](experiments/E298-performance-loss/report.html) and
+[F042](findings/F042-performance-loss.md) record disagreement
+between engines. Keep changes in research.
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.

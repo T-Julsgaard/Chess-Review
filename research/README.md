@@ -28,6 +28,12 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Compare game scores and playing strength](experiments/E298-performance-loss/report.html).
+[E298](experiments/E298-performance-loss/RESULT.md) improved tactical
+separation for Moves only. With rating failed the under-800 safeguard.
+[F042](findings/F042-performance-loss.md) records increased engine
+disagreement. Development evidence only. No release change.
+
 [E297](experiments/E297-longer-history/RESULT.md) compared three
 and six games in 2,215 player histories. General error improved.
 Beginner coverage remained insufficient. [F041](findings/F041-longer-history.md)

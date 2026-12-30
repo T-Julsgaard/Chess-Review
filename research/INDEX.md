@@ -1,7 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [E298](experiments/E298-performance-loss/RESULT.md)
-is testing game scores in one-sided positions.
+reproduced on 6,645 D017 games. Moves only cleared both development
+checks. With rating failed below 800. Cross-build disagreement grew.
+[Compare scores and history](experiments/E298-performance-loss/report.html).
 [E297](experiments/E297-longer-history/RESULT.md)
 reproduced across 2,215 development players. Six games improved
 general error. Only 57 starters below 800. No safe reduction.
@@ -131,7 +133,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E297 | [Longer histories](experiments/E297-longer-history/RESULT.md) | reproduced | General error down 14–15 points, beginner coverage unresolved | No rating cuts |
 | D017 | [Six-game groups](datasets/D017-longer-history/README.md) | development | 13,290 games, no new searches in E297 | No independent confirmation |
 | F041 | [Strength from history](findings/F041-longer-history.md) | recorded | Three more games helped on average but cannot protect individuals | Evaluate game quality separately |
-| E298 | [One-sided positions](experiments/E298-performance-loss/RESULT.md) | registered | [Plan](experiments/E298-performance-loss/plan.md) | Compare both performance rankings on D017 development games |
+| E298 | [One-sided positions](experiments/E298-performance-loss/RESULT.md) | reproduced | Moves only passed development, With rating failed below 800 | [Compare methods](experiments/E298-performance-loss/report.html) |
+| F042 | [Game ranks and beginner tails](findings/F042-performance-loss.md) | recorded | Better tactical separation with worse cross-engine stability | Verify independently before promotion |
 
 ## Registers (continued)
 
@@ -261,7 +264,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E299`, `D018`,
-`F042`, `P013`. Tablebase datasets use their separate `T###` series.
+`F043`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 

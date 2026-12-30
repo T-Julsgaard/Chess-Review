@@ -36,6 +36,22 @@ time control against six distinct opponents, both ratings below
 no bot titles, at least ten nonforced decisions each. Do not mix
 these development examples into an independent test.
 
+## E298 game-performance observations
+
+[E298](../../experiments/E298-performance-loss/RESULT.md) subsequently
+used the first three games of every group, 6,645 games already in D017.
+The dataset remains development only. No new players. [Observation
+inventory](first3-scores.json) at `eab22035` records 426,536 plies
+per build, 20,000 nodes, complete histories, single-thread cold
+Stockfish 19 and 18, exact played restrictions and 12 workers.
+The 12-game pilot per engine projected 94.58 minutes of search and
+117,601,659 checkpoint bytes. Full collection including provenance,
+cache checks and verification took 6,610 seconds. 1,244,888 search
+calls, 154,233 verified hits, 113,104,265 bytes in checkpoints and
+10,423,906 bytes in frozen observation archives. Reuse these exact
+observations for compatible development work. See the [recovery
+instructions](../../experiments/E298-performance-loss/RESULT.md).
+
 ## Recovery
 
 Preserve the older cache directories for E284, E294, E295 and E296,

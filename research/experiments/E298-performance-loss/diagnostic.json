@@ -1,0 +1,50 @@
+{
+  "stage": "train",
+  "revision": "b3a096f73d4d61f06512302c0e8b071c85cd87fd",
+  "code": {
+    "research/experiments/E298-performance-loss/diagnostic.mjs": "1c49922de042a8137973ddfa8ca47738d2faf60a9e62e808593b93e92f77c252",
+    "research/experiments/E298-performance-loss/diagnostic.md": "bfee1ca5588fb07012e2262b0b2a73839cb7ecd211f24e4c1bc12fd27492465d",
+    "research/experiments/E298-performance-loss/test.json": "3e7ea5e1f48c484f4d59a4d9de5cfd48b449bbd064fcbff2c65cc1eaf3f0248e",
+    "research/experiments/E298-performance-loss/results.json": "c38bd7291b0a8f059cb6816cbeb2355319c294dc791a61a198839fd784d25356",
+    "research/experiments/E298-performance-loss/loss.mjs": "f412899e9bcabaef7a22245280d190dab90546ee4708e6d29c5e3cdb1e727a94"
+  },
+  "command": "node research/experiments/E298-performance-loss/diagnostic.mjs train",
+  "role": "post-result diagnostic",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "collection": "9518e73f78ba412d83c996d1e8b5374a1991c7c16acc5586c4dca50dfa1dcb64",
+  "parent": "c38bd7291b0a8f059cb6816cbeb2355319c294dc791a61a198839fd784d25356",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 227572,
+  "checksum": "130056ea2e80ce5831730ad9418ecdcad3573d5ad03b95038fab3c560e1f70ab",
+  "result": {
+    "lower": 0.05123543015275811,
+    "stats": {
+      "sf19": {
+        "decisions": 211096,
+        "heavy": 9269,
+        "wdlZero": 1238,
+        "wdlSmall": 2026,
+        "oldSmall": 0,
+        "minOld": 0.05178831046832856,
+        "lopsided": 6155,
+        "smallAndLopsided": 2026
+      },
+      "sf18": {
+        "decisions": 211096,
+        "heavy": 6743,
+        "wdlZero": 1042,
+        "wdlSmall": 1442,
+        "oldSmall": 0,
+        "minOld": 0.053417927542905475,
+        "lopsided": 4483,
+        "smallAndLopsided": 1442
+      }
+    },
+    "joint": {
+      "both": 5975,
+      "either": 10037,
+      "neither": 201059
+    }
+  }
+}
