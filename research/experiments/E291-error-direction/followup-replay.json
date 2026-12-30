@@ -1,0 +1,36 @@
+{
+  "revision": "1002d49b38ccc02908457f0dd914ff02de800162",
+  "stage": "replay",
+  "code": {
+    "research/experiments/E291-error-direction/direct.mjs": "885e7ffde60b5c642d49c62eb5f2a73a02e919c9b1290631b5f40939669d3abd",
+    "research/experiments/E291-error-direction/context.mjs": "0f168c3d3e9df469472ec476e238167b6dbedce06886ba8d5c0b03ea96aa1530",
+    "research/experiments/E291-error-direction/supplement.md": "1a76a6ca67a621509c2acb843eb14ac293ba3282c147007b4d94735958b14b9b",
+    "research/experiments/E291-error-direction/results.json": "838842eb9d01bc99dfa3e2dbb89bd607539bedc41628ea146b61287aac272f31",
+    "research/experiments/E291-error-direction/study.json": "28badccb4a6e09974533c0df2def5cddcdc0ef9ee6bc79ee9ad4b7e208dee52c",
+    "research/experiments/E291-error-direction/direction.mjs": "8044a2c3911049a177b4c81dc69712beab096e1f1c642f070fd67d21db6af1a2",
+    "research/experiments/E291-error-direction/folds.mjs": "36f5e597a87afcfd829263181ce3ed8b60036758131f3e3d858de51d3841b4f8",
+    "research/experiments/E291-error-direction/prepare.json": "5a38911839e48d47e2d623a7d8e0739e009e8b6fee424a06484bd98918117efb",
+    "research/experiments/E282-rating-models/peers.mjs": "535b4467d84cff5341934c069da6ea86b4dad3bf30992444e7d3797d548f7de5",
+    "research/experiments/E290-beginner-peers/peers.mjs": "e8a701fc78c6a51bc96300e413086a012443815631a72990e4d0c715c7b130ac",
+    "research/experiments/E288-performance-tails/measure.mjs": "32a334eb7d165684c66c26dea02fa46b657cfcf89fa5da4ab38a13d7dba6e808",
+    "research/experiments/E291-error-direction/plan.md": "03de6503df8fa60bc5256ff7ff8aa6b178d82b421f1f6f3da283c89b75262862",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8",
+    "research/experiments/E291-error-direction/followup.mjs": "e650117d6add40ffeeaab8550b284e35d938b4d89ce24d18dd728d0dc01d7fe3"
+  },
+  "command": "node research/experiments/E291-error-direction/followup.mjs replay",
+  "seed": 291,
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "durationMs": 46684,
+  "peakKiB": 529056,
+  "source": "2c39cab3100223fa208ead0d447999f80693a838e5e9d483e3253bd5d2e8588d",
+  "alternatives": {
+    "bytes": 52659,
+    "sha256": "d431d5738fe1547de78e2dfaa408c33d84d4b6154b541bd61666743937c471d1",
+    "uncompressedSha256": "fc6dc272e3f3e5f88d91e2c0e517e5fc376acbd871068d8b6cfca647446d48a5"
+  },
+  "result": "100f4b4b0b4a26238cd30a9d38f63d6107acaf09389fd5ef3c45dc1349727d76",
+  "timing": "653caf252bdaa881904ee5302af3360c24323ff05ae609d64c3aad4cab9c7a65"
+}
