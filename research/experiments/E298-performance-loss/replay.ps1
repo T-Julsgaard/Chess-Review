@@ -1,6 +1,6 @@
 # From the repository root. Read only committed code and evidence in a new
 # export. Keep the existing guarded data snapshot and Git object database.
-param([ValidateSet('study','reference')][string]$Task='study')
+param([ValidateSet('study','reference','diagnostic')][string]$Task='study')
 $ErrorActionPreference = 'Stop'
 $study = 'research/experiments/E298-performance-loss'
 $oldSource = $env:E281_SOURCE
@@ -30,7 +30,7 @@ try {
   tar.exe -xf $tar -C $export
   if ($LASTEXITCODE) { throw 'Extraction failed' }
   New-Item -ItemType Directory -Path "$export/research/runs/E298" -Force | Out-Null
-  if ($Task -eq 'study') {
+  if ($Task -ne 'reference') {
     New-Item -ItemType Directory -Path "$export/research/runs/E297" -Force | Out-Null
     Copy-Item -LiteralPath 'research/runs/E297/prior.json.gz' -Destination "$export/research/runs/E297/prior.json.gz"
     Copy-Item -LiteralPath 'research/runs/E297/frames' -Destination "$export/research/runs/E297/frames" -Recurse
