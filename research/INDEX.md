@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E307](experiments/E307-rating-details/RESULT.md) is testing
+a method label and a fixed 3200 game across reviewers.
 [E306](experiments/E306-match-rate/RESULT.md) found agreement ranked
 tactical pairs worse than Moves only. Keep the count in details.
 [E305](experiments/E305-rating-preview/RESULT.md) reproduced the
@@ -175,6 +177,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | F049 | [Explaining a rating](findings/F049-rating-preview.md) | recorded | No extra search | Check match rates |
 | E306 | [Match rate](experiments/E306-match-rate/RESULT.md) | reproduced | 961 tactical pairs | Reuse E299 |
 | F050 | [First-choice rates](findings/F050-match-rate.md) | recorded | Worse than Moves only | Use in details |
+| E307 | [Rating details](experiments/E307-rating-details/RESULT.md) | registered | [Plan](experiments/E307-rating-details/plan.md) | Local browser only |
 
 ## Registers (continued)
 
