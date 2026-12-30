@@ -28,6 +28,11 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Independent test](experiments/E299-independent-ranks/RESULT.md)
+on 1,720 fresh players. No ranking change passed both engines.
+[F043](findings/F043-independent-ranks.md) separates the three-game
+strength improvement from the remaining beginner errors.
+
 [Compare game scores and playing strength](experiments/E298-performance-loss/report.html).
 [E298](experiments/E298-performance-loss/RESULT.md) improved tactical
 separation for Moves only. With rating failed the under-800 safeguard.

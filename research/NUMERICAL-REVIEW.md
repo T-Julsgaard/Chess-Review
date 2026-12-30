@@ -58,6 +58,10 @@ both development checks but With rating failed below 800. The
 [report](experiments/E298-performance-loss/report.html) and
 [F042](findings/F042-performance-loss.md) record disagreement
 between engines. Keep changes in research.
+[E299](experiments/E299-independent-ranks/RESULT.md) independently
+tested both variants on 5,160 games. Neither passed both builds.
+[F043](findings/F043-independent-ranks.md) reports the remaining
+beginner bias despite lower three-game strength errors.
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.

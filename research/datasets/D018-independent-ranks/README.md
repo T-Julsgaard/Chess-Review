@@ -43,3 +43,16 @@ restores missing frames against the saved inventory. Do not overwrite
 completed registration. For verification run the [replay script](../../experiments/E299-independent-ranks/replay.ps1)
 with `-Task panel`. See [the study record](../../experiments/E299-independent-ranks/RESULT.md)
 for search recovery.
+
+## Paired observations
+
+[Search inventory](test-scores.json) at `e0a337b6`. On each engine
+335,164 plies, 20,000 nodes, full histories, cold single-threaded
+search and exact played restrictions. 12 workers. The pilot on
+12 games per build projected 59 minutes and 88,804,070 bytes.
+Actual collection, including checks before and after the searches,
+took 5,029 seconds. 88,855,992 checkpoint bytes. Stockfish 19
+used 489,331 calls and 61,039 hits. Stockfish 18 used 487,012 calls
+and 61,465 hits. Both observation archives together use 8,151,731
+bytes. Reuse for identical search requests. Keep D018 reserved as
+test data even after opening the results.

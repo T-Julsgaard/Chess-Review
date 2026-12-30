@@ -7,8 +7,8 @@ No deployment until user review. No invitations or external sharing.
 
 | Question | Strongest evidence | Remaining work |
 |---|---|---|
-| Can either method recognize an unusually good or bad game? | [E298 development](experiments/E298-performance-loss/RESULT.md) | [E299 independent comparison](experiments/E299-independent-ranks/plan.md), stability and independent human review |
-| Can beginners get a fair peer comparison? | [F042](findings/F042-performance-loss.md) identified lower-tail failures | Check independently, develop a remedy on separate players and require intermediate safety |
+| Can either method recognize an unusually good or bad game? | [E299](experiments/E299-independent-ranks/RESULT.md) independently rejected both changes for both methods | Retain control. Check independent human judgments when authorized |
+| Can beginners get a fair peer comparison? | [F043](findings/F043-independent-ranks.md) confirmed under-800 risk on 124 pairs | Develop a remedy on separate players and require intermediate safety |
 | Can we estimate playing strength without lowering estimates already too low? | [E296](experiments/E296-protect-strength/RESULT.md) and [E297](experiments/E297-longer-history/RESULT.md) | No blanket deductions. Evaluate additional beginner data and uncertainty, including missing clocks |
 | What happens with perfect moves and deliberately poor play? | [E285](experiments/E285-engine-performance/RESULT.md) | Trace controlled full games to visible results, including a strong bot profile |
 | Can players tell performance from strength? | [Local review materials](experiments/E296-protect-strength/review.md) | Independent judgments and comprehension work need separate authorization |

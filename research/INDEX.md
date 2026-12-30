@@ -1,8 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
-[E299](experiments/E299-independent-ranks/RESULT.md) is testing
-both game ranks on independent July players.
+[E299](experiments/E299-independent-ranks/RESULT.md) reproduced
+on 5,160 fresh games. No variant passed both engines. Three-game
+strength improved on average and still overestimated beginners.
 [E298](experiments/E298-performance-loss/RESULT.md)
 reproduced on 6,645 D017 games. Moves only cleared both development
 checks. With rating failed below 800. Cross-build disagreement grew.
@@ -138,7 +139,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | F041 | [Strength from history](findings/F041-longer-history.md) | recorded | Three more games helped on average but cannot protect individuals | Evaluate game quality separately |
 | E298 | [One-sided positions](experiments/E298-performance-loss/RESULT.md) | reproduced | Moves only passed development, With rating failed below 800 | [Compare methods](experiments/E298-performance-loss/report.html) |
 | F042 | [Game ranks and beginner tails](findings/F042-performance-loss.md) | recorded | Better tactical separation with worse cross-engine stability | Verify independently before promotion |
-| E299 | [Independent ranking and stability](experiments/E299-independent-ranks/RESULT.md) | registered | [Plan](experiments/E299-independent-ranks/plan.md) | Check both methods and builds on disjoint players |
+| D018 | [Independent triplets](datasets/D018-independent-ranks/README.md) | independent test | 1,720 groups, 6,880 disjoint accounts | Exclude from training |
+| E299 | [Independent ranking and stability](experiments/E299-independent-ranks/RESULT.md) | reproduced | No variant passed both engines | Test browser behavior |
+| F043 | [Independent confirmation](findings/F043-independent-ranks.md) | recorded | Beginner errors and SF19 uncertainty | No promotion |
 
 ## Registers (continued)
 
