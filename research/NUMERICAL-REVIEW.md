@@ -24,6 +24,11 @@ checks for 800–999 and 1000–1399 in future studies.
 protected moves-only gain. [E292](experiments/E292-peer-confirmation/RESULT.md)
 confirmed a small average distribution gain for the common peer
 setting, with one missed criterion per build. Keep production unchanged.
+[E293](experiments/E293-strength-performance/RESULT.md) reproduced two
+strength gains against a uniformly selected single game on 243 players.
+The advantage over the first game alone remains uncertain. Neither
+performance method cleared the tactical check. Keep game evidence and
+recorded rating separate in [design review](experiments/E293-strength-performance/preview.html).
 Full browser analysis timing and independent ratings remain open.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.

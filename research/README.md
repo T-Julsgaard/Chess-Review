@@ -28,6 +28,13 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E293](experiments/E293-strength-performance/RESULT.md) followed 243
+players over three games each. Recorded rating spanned 49 points on
+average while estimated strength spanned 334–338. The [offline
+preview](experiments/E293-strength-performance/preview.html) separates
+this game's evidence from playing strength. Neither performance method
+cleared the new tactical check. Only three players started below 800.
+
 [E292](experiments/E292-peer-confirmation/RESULT.md) found a small
 average benefit from comparing games of similar length and decision
 complexity on 500 new players. SF18 missed the 1% target and SF19
@@ -56,6 +63,7 @@ explains why this cannot establish a game's Elo.
 | Question | Evidence | What remains |
 |---|---|---|
 | Does matching game conditions improve beginner comparisons? | [F036](findings/F036-peer-confirmation.md) found a 1.11% and 0.95% gain over E290 on fresh players. | Explain the low bottom-fifth rate below 800 and check unusual short games independently. |
+| What does one game tell us about strength? | [F037](findings/F037-strength-performance.md) found large swings and persistent beginner bias even after averaging. | Check repeat beginners in fresh months and independently review exceptional games. |
 | Can we reduce beginner bias safely? | [E290](findings/F034-beginner-peers.md) found that pooled intermediate gains hid losses at 1000–1399. Peer tail balance worsened at 800–999. | Protect each band and test the effect of opponent mix on fresh accounts. |
 | Does comparing with peers help? | [E282](experiments/E282-rating-models/RESULT.md) improved predicted quality distributions. The adjusted rating failed the later-game test. | Validate the meaning of the comparison separately from any rating adjustment. |
 | Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |

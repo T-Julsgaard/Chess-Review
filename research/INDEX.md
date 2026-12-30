@@ -1,7 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [E293](experiments/E293-strength-performance/RESULT.md)
-is testing performance and strength separately on repeated players.
+reproduced on 243 players. Three-game averages reduced error compared
+with selecting one game uniformly. Neither performance method passed
+the tactical comparison. [Review the separate displays](experiments/E293-strength-performance/preview.html).
 [E292](experiments/E292-peer-confirmation/RESULT.md)
 reproduced. On 500 fresh players, peer distribution scores improved
 1.11% and 0.95%. Neither build passed every requirement.
@@ -93,7 +95,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E292 | [Focal peer confirmation](experiments/E292-peer-confirmation/RESULT.md) | reproduced | Both adjusted intervals positive, combined gates missed | Hold |
 | F036 | [Game conditions and peer scores](findings/F036-peer-confirmation.md) | recorded | Below 800 the bottom fifth is underrepresented | Check short and exceptional games independently |
 | D012 | [Focal beginner games](datasets/D012-peer-confirmation/README.md) | consumed by E292 | 500 new games and 1,000 disjoint accounts | No further confirmation |
-| E293 | [Performance and strength](experiments/E293-strength-performance/RESULT.md) | running | [Plan](experiments/E293-strength-performance/plan.md) | Verify repeated-player comparisons |
+| E293 | [Performance and strength](experiments/E293-strength-performance/RESULT.md) | reproduced | Two strength checks passed, four performance checks missed | Review [preview](experiments/E293-strength-performance/preview.html) |
+| F037 | [Three games per player](findings/F037-strength-performance.md) | recorded | Rating history and performance answer different questions | Check early mistakes and beginner sample sizes |
+| D013 | [Repeated players](datasets/D013-repeat-players/README.md) | consumed by E293 | 729 new games and 972 disjoint accounts | No further confirmation |
 
 ## Registers (continued)
 
@@ -223,7 +227,7 @@ them separate from the coach lineage, even when their E-number is higher.
 
 Allocate the next unused ID by checking this register and the corresponding
 directory first. At the 2026-12-30 maintenance boundary these are `E294`, `D014`,
-`F037`, `P013`. Tablebase datasets use their separate `T###` series.
+`F038`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
 
