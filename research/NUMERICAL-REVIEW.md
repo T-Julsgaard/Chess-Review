@@ -82,7 +82,11 @@ the evidence for a disclosure. No rating cut or model change.
 [proposed display](experiments/E305-rating-preview/review.html)
 in isolated Chrome exports. [F049](findings/F049-rating-preview.md)
 separates search cost from comprehension and accuracy.
-The [index](INDEX.md) tracks decisions. No change
+[E306](experiments/E306-match-rate/RESULT.md) rejected treating
+agreement as a grade. [E307](experiments/E307-rating-details/RESULT.md)
+tested a more explicit disclosure on identical games with both
+engines. [Review the proposal](RATING-REVIEW.md) before considering
+a production change. The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 
 Historical status, 2026-10-18: numerical research was paused and its usage-monitor

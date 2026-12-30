@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Chess Review · Try the rating preview</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0f1418;--card:#1a2229;--line:#35414a;--sub:#b6c5cf;--accent:#beed99;--white:#f4f7f9}
+body{margin:0;background:var(--base);color:var(--white);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,92%);margin:38px auto}
+main header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main header,small,.overline{color:var(--sub);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+main header b,.overline{color:var(--accent)}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.6em 0 .28em;letter-spacing:-.04em;line-height:1.12}
+h2{font-size:1.5rem;margin:.5em 0;letter-spacing:-.02em}
+main p{color:var(--sub);margin:.45em 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.panel{padding:clamp(15px,3vw,28px);background:var(--card);border-radius:16px;border:1px solid var(--line);min-width:0}
+main button,select{border:1px solid var(--line);font:inherit;border-radius:8px;padding:9px 13px;background:var(--card);color:var(--sub);cursor:pointer}
+main button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main button[aria-pressed=true]{background:var(--accent);color:var(--base);font-weight:650}
+nav{margin:26px 0 18px;gap:16px}
+nav div{display:flex;flex-wrap:wrap;gap:6px}
+select{max-width:100%;width:100%;background:#101820;color:var(--white);margin-top:8px}
+.player{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.player strong,.match-count{display:inline-block;color:var(--white);font-size:clamp(1.2rem,4vw,1.7rem);font-weight:700}
+.player strong.chosen{color:var(--accent)}
+.player .match-count{color:var(--accent);line-height:1.45}
+.player .match-count:hover{background:#364933}
+.caption{margin-top:18px;text-align:center;color:var(--sub);font-size:.94rem}
+.info{margin-top:18px;border-left:3px solid var(--accent);padding-left:16px}
+main footer{border-top:1px solid var(--line);margin-top:30px;padding:14px 0;font-size:.88rem;color:var(--sub)}
+@media(max-width:770px){.grid{grid-template-columns:1fr;gap:14px}nav{gap:10px;margin:17px 0 12px}main{margin:22px auto}main button{font-size:.88rem;padding:8px 10px}.player{padding:12px 0}}
+nav button:disabled{opacity:.5;cursor:default}
+.player{padding:10px 0}
+.caption{margin-top:12px}
+#matches button span:first-child{font-size:clamp(1.05rem,3vw,1.55rem)}
+#matches button span:last-child{font-size:.87rem}
+#matches button{padding:6px;border-radius:6px;background:#23372b}
+#matches button:hover{background:#324e39}
+#matches{border:0}
+#published strong,#recorded strong{font-size:1.32rem}
+#recorded strong{font-size:1.1rem;color:#cfdae1}
+/*STYLE*/
+</style>
+<main>
+<header><b>Chess Review &nbsp; / &nbsp; Research</b><span>Local preview · English</span></header>
+<h1>One game, two estimates</h1>
+<p>Switch reviewers without changing the moves. Open a proposed estimate to see how it was calculated.</p>
+<nav aria-label="Review settings">
+<div id="engines" role="group" aria-label="Review engine"><button id="sf19lite">Stockfish 19 Lite</button><button id="nnue">Stockfish 18 NNUE</button></div>
+<div id="modes" role="group" aria-label="Requested method"><button id="context">With rating</button><button id="moves">Moves only</button></div>
+</nav>
+<div class="grid">
+<section class="panel">
+<label class="overline" for="example">Controlled game</label>
+<select id="example">
+<option value="line18">3200 · Stockfish 18 moves</option>
+<option value="line19">3200 · Stockfish 19 moves</option>
+<option value="loss">1500 · Early queen loss</option>
+<option value="mate">1500 · Mate in two moves</option>
+<option value="rated18">1500 · Stockfish 18 moves</option>
+<option value="rated19">1500 · Stockfish 19 moves</option>
+<option value="sheet18">No rating · Stockfish 18 score sheet</option>
+<option value="sheet19">No rating · Stockfish 19 score sheet</option>
+</select>
+<div id="explanation" aria-live="polite">
+<h2 id="title"></h2>
+<p id="story"></p>
+<div class="info"><strong id="method"></strong><p id="reason"></p></div>
+<p id="restriction"></p>
+</div>
+</section>
+<section class="panel" aria-label="Game review" id="comparison">
+<div class="row"><span class="overline">Game review</span><small id="build"></small></div>
+<div class="player" id="players"></div>
+<div class="caption">Recorded rating</div>
+<div class="player" id="recorded"></div>
+<div class="caption">Current estimate</div>
+<div class="player" id="published"></div>
+<div class="caption">Proposed display</div>
+<div class="player" id="matches"></div>
+<p class="caption">Select either estimate for details.</p>
+</section>
+</div>
+<footer>These are controlled examples from two isolated browser runs. They use the same detail view as the test extension. The surrounding page is a review tool. No analysis runs here. The 3200 rating is hypothetical. Only settings tested on the same game are enabled. No account is connected and no rating is changed.</footer>
+</main>
+<script>
+/*CONTROLS*/
+const rows=/*CASES*/[];
+const el=id=>document.getElementById(id);
+const native=['high','independentHigh'],other=['crossHigh','crossMoves'];
+const loss=['loss-context','loss-moves'],mate=['mate-context','mate-moves'];
+const rated=['rated','switch-moves'],sheet=['sheet',null];
+const cases={
+  line18:[other,native,'Why does 3200 become 2600?','White followed Stockfish 18’s first choice on all 30 decisions. Switch reviewers to compare the same moves. The ratings in this example are hypothetical.'],
+  line19:[native,other,'When reviewers disagree','White followed all 29 first choices from Stockfish 19 Lite. Stockfish 18 favored other moves in ten positions.'],
+  loss:[loss,loss,'White loses a queen','After move three, even White’s best move scored zero expected points for nine decisions in the fixed-node search. Stockfish 19’s peer estimate rose while the position stayed poor.'],
+  mate:[mate,mate,'Only two decisions','A very short game offers little evidence. The proposal explains why a precise estimate would be misleading.'],
+  rated18:[null,rated,'The same line at 1500','The peer estimate uses the primary depth search. Moves only uses a separate fixed search budget.'],
+  rated19:[rated,null,'The same line at 1500','The recorded rating changes the peer comparison. Moves only ignores that rating.'],
+  sheet18:[null,sheet,'No rating on the score sheet','The bot game converter supplied the moves and names. The review has no account rating to compare with.'],
+  sheet19:[sheet,null,'No rating on the score sheet','The bot game converter supplied the moves and names. The review has no account rating to compare with.']
+};
+let engine='sf19lite',mode='context';
+function render(){
+  const [sf19,sf18,title,story]=cases[el('example').value];
+  el('sf19lite').disabled=!sf19;
+  el('nnue').disabled=!sf18;
+  if(!sf19)engine='nnue';
+  if(!sf18)engine='sf19lite';
+  const [a,b]=engine==='nnue'?sf18:sf19;
+  if(!b)mode='context';
+  for(const key of ['sf19lite','nnue','context','moves'])el(key).setAttribute('aria-pressed',String(key===mode||key===engine));
+  el('context').disabled=!a;el('moves').disabled=!b;
+  const r=rows.find(x=>x.build===engine&&x.name===(mode==='moves'?b:a));
+  const d=r.contents[r.side];
+  el('restriction').textContent=sf19&&sf18?'':'Only the settings captured for this exact game are available.';
+  el('title').textContent=title;
+  el('story').textContent=story;
+  el('build').textContent=engine==='nnue'?'SF18 NNUE':'SF19 Lite';
+  el('method').textContent='White · '+d.label;
+  el('reason').textContent=d.fallback||d.note;
+  for(const id of ['players','recorded','published','matches'])el(id).replaceChildren();
+  for(const color of ['w','b']){
+    function add(id,value){
+      const label=document.createElement('strong');
+      label.textContent=value;
+      el(id).append(label);
+    }
+    add('players',color==='w'?'White':'Black');
+    add('recorded',r.contents[color].account??'Missing');
+    add('published',r.published[color]??'—');
+    el('matches').append(createButton(document,r.contents[color],{color}));
+  }
+}
+el('example').onchange=render;
+for(const b of el('engines').children)b.onclick=()=>{engine=b.id;render()};
+for(const b of el('modes').children)b.onclick=()=>{mode=b.id;render()};
+render();
+</script>
+</html>
