@@ -18,6 +18,9 @@ $paths = @('research/datasets/D016-protected-history','research/experiments/E295
   'research/experiments/E281-paired-accuracy/panel.mjs','research/experiments/E281-paired-accuracy/collect.mjs',$study)
 try {
   $paths += @('research/experiments/E299-independent-ranks','research/experiments/E302-zero-opportunity','research/datasets/D019-beginner-evidence','research/experiments/E298-performance-loss','research/datasets/D018-independent-ranks','research/datasets/D010-beginner-training','research/datasets/D017-longer-history','research/experiments/E296-protect-strength','research/experiments/E297-longer-history')
+  if ($Task -eq 'calibrate') {
+    $paths = $paths | Where-Object { $_ -notmatch 'D018-|D019-' }
+  }
   $purpose = if ($Task -eq 'panel') { 'collect' } elseif ($Task -eq 'calibrate') { 'train' } else { 'test' }
   npm.cmd --prefix $env:E281_SOURCE run research:preflight -- D001 D002 --purpose $purpose | Select-String 'passed|purpose|artifactCount'
   if ($LASTEXITCODE) { throw 'Preflight failed' }
