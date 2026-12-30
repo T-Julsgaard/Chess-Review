@@ -1,0 +1,32 @@
+{
+  "revision": "83bc26d9d5cafee2c8da562cd149f592930f720c",
+  "stage": "study",
+  "code": {
+    "research/experiments/E291-error-direction/direction.mjs": "8044a2c3911049a177b4c81dc69712beab096e1f1c642f070fd67d21db6af1a2",
+    "research/experiments/E291-error-direction/balance.mjs": "f58426a3d63e20f049ec7f1f79e172a0e32996294eef698ea6a2f173db6fc017",
+    "research/experiments/E291-error-direction/folds.mjs": "36f5e597a87afcfd829263181ce3ed8b60036758131f3e3d858de51d3841b4f8",
+    "research/experiments/E291-error-direction/prepare.json": "5a38911839e48d47e2d623a7d8e0739e009e8b6fee424a06484bd98918117efb",
+    "research/experiments/E282-rating-models/peers.mjs": "535b4467d84cff5341934c069da6ea86b4dad3bf30992444e7d3797d548f7de5",
+    "research/experiments/E290-beginner-peers/peers.mjs": "e8a701fc78c6a51bc96300e413086a012443815631a72990e4d0c715c7b130ac",
+    "research/experiments/E288-performance-tails/measure.mjs": "32a334eb7d165684c66c26dea02fa46b657cfcf89fa5da4ab38a13d7dba6e808",
+    "research/experiments/E291-error-direction/plan.md": "03de6503df8fa60bc5256ff7ff8aa6b178d82b421f1f6f3da283c89b75262862",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8",
+    "research/experiments/E291-error-direction/study.mjs": "489e325846e44b3653b183ef84bfcc613e02949ef04282ca60ed9be789e86cfc"
+  },
+  "command": "node research/experiments/E291-error-direction/study.mjs study",
+  "seed": 291,
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "durationMs": 68109,
+  "peakKiB": 596500,
+  "source": "2c39cab3100223fa208ead0d447999f80693a838e5e9d483e3253bd5d2e8588d",
+  "alternatives": {
+    "bytes": 124603,
+    "sha256": "362fbb0759f8be4e3740e2e0dc77ca4be810610297bc7b7f5f9df7273043efaf",
+    "uncompressedSha256": "d5ea562137b363f55820d6e18161b4ba7de1c0ccb52034569be27be950a9f989"
+  },
+  "result": "838842eb9d01bc99dfa3e2dbb89bd607539bedc41628ea146b61287aac272f31",
+  "timing": "bd8d2ae843c1c13a5786fabb3a59a9a33fa7027cd3a8881b5b4bf5924c6efa8f"
+}
