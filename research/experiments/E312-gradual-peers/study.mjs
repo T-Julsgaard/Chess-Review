@@ -36,7 +36,7 @@ async function main(){
   const {meta,calibration:cal,base}=run;
   const code={...meta.code,...await fingerprints([
     ...['study.mjs','plan.md','metrics.mjs','model.mjs','metrics.test.mjs','replay.ps1',
-      'tactics.mjs'].map(f=>study+'/'+f),
+      'tactics.mjs','RUNNER.md'].map(f=>study+'/'+f),
     ...['audit-worker.mjs','model.mjs','metrics.mjs'].map(f=>'research/experiments/E311-sf19-peers/'+f),
     'research/experiments/E289-beginner-validation/tactics.mjs',
     'research/experiments/E282-rating-models/display.json','research/experiments/E282-rating-models/peers.mjs',
@@ -88,10 +88,30 @@ async function main(){
   const models=trainPeers(train),raw=Buffer.from(JSON.stringify(models)),bytes=gzipSync(raw);
   await save('models.json.gz',bytes);
   console.log('Trained',train.length,'SF19 sides',hash(raw));
+  for(const name of Object.keys(tactics)){
+    const file=d4+'/'+name+'-validation.json.gz',entry=inventory.files[file];
+    assert.equal(old.inputs[file],entry.sha256);
+    meta.inputs[file]=entry.sha256;
+    const packed=JSON.parse(base.verifyArtifact(await readFile(file),entry,file));
+    const games=queue(base.games,name).filter(g=>g.split==='validation');
+    assert.equal(games.length,name==='nodes18'?900:338);
+    assert.equal(packed.length,games.length);
+    others[name]=new Map(games.map((g,i)=>{
+      assert.equal(packed[i][0],digest(g));
+      return [g.id,packed[i][1]];
+    }));
+    assert.equal(others[name].size,games.length);
+  }
   const dev=await sides('validation',models);
   assert.equal(dev.length,1800);
-  const val=validation(dev,models);
-  assert.equal(val.distribution.shipped.same,130);
+  const val=laterOutcomes(dev);
+  assert.equal(dev.filter(r=>r.shipped.shown===r.account).length,130);
+  for(const [name,counts] of Object.entries(tactics)){
+    const n=queue(base.games,name).filter(g=>g.split==='validation')
+      .reduce((sum,g)=>sum+g.decisionCounts.w+g.decisionCounts.b,0);
+    assert.equal(counts.all.n,n);
+    assert.equal(counts.capture.n+counts.other.n,n);
+  }
   console.log('Validation checked',dev.length);
   const parent=await read(prior+'/test.json');
   await locked(parent.code,parent.revision);
