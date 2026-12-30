@@ -83,6 +83,34 @@ for(const mode of ['timeAttack','knockout'])test(`${mode} result replays accept 
   assert.equal(a.state.analysisMode,false);
 });
 
+test('coach drag premoves support right-click and Escape, then play after the reply animation',async t=>{
+  const {a,w,board,down,up,event}=await setup(t);
+  await w.navigate('analysis');
+  const started=Promise.withResolvers(),animation=Promise.withResolvers();
+  t.mock.method(w,'animatePuzzleReply',()=>{started.resolve();return animation.promise;});
+  t.mock.method(w,'interfaceMotionEnabled',()=>false);
+  w.createAnalysisEngine=()=>({async setOptions(){},async analyse(){return {bestmove:'e7e5'};},terminate(){}});
+  w.study.startMatch();
+  w.submitMove('e2e4');
+  const drag=()=>{down('g1');a.dom.window.dispatchEvent(event('pointermove','f3'));up('f3');};
+  drag();
+  assert.ok(board.querySelector('[data-square=f3].premove img'));
+  down('a1',2);up('a1',2);
+  assert.equal(w.premove,null);
+  drag();
+  a.dom.window.document.dispatchEvent(new a.dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(board.querySelector('.premove'),null);
+  drag();
+  const turn=w.analysisRequest;
+  await started.promise;
+  assert.deepEqual(w.puzzleAnalysis.line,['e2e4','e7e5']);
+  assert.deepEqual(w.premove.moves,['g1f3']);
+  animation.resolve();
+  await turn;
+  assert.deepEqual(w.puzzleAnalysis.line,['e2e4','e7e5','g1f3']);
+  assert.equal(board.querySelector('.premove'),null);
+});
+
 test('the learning library board supports independent moves, arrows, marks and piece pickup',async t=>{
   const {a,w,doc,board,down,up,event}=await setup(t);await w.navigate('puzzles');
   const reviewFen=a.call('activePos').fen,reviewPositions=a.state.positions,progress=JSON.stringify(w.store.value);

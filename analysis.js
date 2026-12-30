@@ -3413,6 +3413,7 @@ function rightPointerDown(e) {
 function startDrag(e, from, input = null) {
   let squares = input?.squares || sqByName;
   const fen = () => typeof input?.fen === 'function' ? input.fen() : input?.fen || activePos().fen;
+  const canDrop = to => input?.canDrop ? input.canDrop(to) : isLegalTarget(fen(), from, to);
   const squareAt = input?.squareAt || squareFromEvent;
   const deselect = () => {if(input)input.deselect();else {S.selectedSq=null;renderSelection();}};
   _cancelBoardDrag?.();
@@ -3435,7 +3436,7 @@ function startDrag(e, from, input = null) {
   let moved = false, lastHover = null, done = false;
   const setHover = (sq) => {
     if (lastHover && squares[lastHover]) squares[lastHover].classList.remove("drag-over");
-    if (sq && squares[sq] && isLegalTarget(fen(), from, sq)) { squares[sq].classList.add("drag-over"); lastHover = sq; }
+    if (sq && squares[sq] && canDrop(sq)) { squares[sq].classList.add("drag-over"); lastHover = sq; }
     else lastHover = null;
   };
   // Shared cleanup (idempotent): remove listeners + ghost, show the original piece again.
@@ -3482,7 +3483,7 @@ function startDrag(e, from, input = null) {
     finish();
     const target = squareAt(ev);
     if (moved) {
-      if (target && target !== from && isLegalTarget(fen(), from, target)) {
+      if (target && target !== from && canDrop(target)) {
         if(input)input.move(from,target);else {S.selectedSq = null; applyUserMove(from, target, false);}   // drag → no animation
       } else { deselect(); }   // drag without a legal target → deselect
     }

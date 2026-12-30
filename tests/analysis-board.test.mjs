@@ -290,6 +290,78 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   assert.equal(moves(),'e2e4 e7e5');
 });
 
+test('coach premoves preview and play a chain once, starting with Black on a flipped board',async t=>{
+  const {w,get,click,square,log,moves,status} = await coachSetup(t,['e2e4','g1f3','d2d3']);
+  const queued = [];
+  w.onPuzzlePremove = ()=>queued.push('move');
+  click('Black');
+  click('Start game');
+  square('a2');square('a4');
+  assert.ok(!w.premove,'the coach’s pieces cannot be queued');
+  square('b8');square('c6');square('c6');square('b4');
+  assert.deepEqual(w.premove.moves,['b8c6','c6b4']);
+  assert.deepEqual(queued,['move','move']);
+  assert.ok(get('[data-square=b4].premove img'));
+  assert.equal(moves(),'');
+  await until(()=>moves()==='e2e4 b8c6 g1f3 c6b4 d2d3','one premove per coach reply');
+  assert.equal(log.searches.length,3);
+  assert.equal(status(),'Your move');
+  assert.equal(get('.premove'),null);
+  assert.equal(w.pendingOpponent,null);
+});
+
+for(const reply of ['d7d5','e7e5'])test(`a queued pawn capture waits for the coach to occupy the square after ${reply}`,async t=>{
+  const {w,get,square,moves} = await coachSetup(t,[reply,'g8f6']);
+  w.submitMove('e2e4');
+  square('e4');square('d5');
+  assert.ok(get('[data-square=d5].premove img'));
+  assert.equal(moves(),'e2e4');
+  await w.analysisRequest;
+  assert.equal(moves(),reply==='d7d5'?'e2e4 d7d5 e4d5':'e2e4 e7e5');
+  assert.equal(get('.premove'),null);
+});
+
+test('a coach check invalidates the premove and its continuation',async t=>{
+  const {w,get,square,moves,status} = await coachSetup(t,['e7e5','f8b4']);
+  w.submitMove('d2d4');
+  await until(()=>moves()==='d2d4 e7e5','first reply');
+  w.submitMove('d4e5');
+  square('g1');square('f3');square('f3');square('g5');
+  assert.equal(w.premove.moves.length,2);
+  await until(()=>status()==='Your move','the coach checks');
+  assert.equal(moves(),'d2d4 e7e5 d4e5 f8b4');
+  assert.ok(w.puzzleAnalysis.chess.isCheck());
+  assert.equal(get('.premove'),null);
+  assert.equal(w.premove,null);
+  square('c2');square('c3');
+  assert.ok(moves().endsWith('c2c3'));
+});
+
+test('coach premoves are cleared on history navigation, takeback and switching to analysis',async t=>{
+  const {w,get,click,square,moves} = await coachSetup(t,['e7e5']);
+  w.submitMove('e2e4');
+  square('g1');square('f3');
+  assert.ok(w.premove);
+  w.stepPuzzleAnalysis(0);
+  square('g1');square('f3');
+  assert.equal(get('.premove'),null);
+  assert.equal(w.pendingOpponent,null);
+  w.stepPuzzleAnalysis(1);
+  square('g1');square('f3');
+  assert.ok(w.premove);
+  click('Take back');
+  assert.equal(moves(),'');
+  assert.equal(w.premove,null);
+  w.submitMove('d2d4');
+  square('g1');square('f3');
+  assert.ok(w.premove);
+  click('Analyse game');
+  await w.analysisRequest;
+  assert.equal(moves(),'d2d4');
+  assert.equal(w.pendingOpponent,null);
+  assert.equal(get('.premove'),null);
+});
+
 test('playing Black lets the coach open, and a finished game offers a rematch from the same position',async t=>{
   const {w,get,click,log,moves,status} = await coachSetup(t,['f2f3','g2g4']);
   click('Black');

@@ -99,7 +99,11 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await waitFor(review,"!!document.querySelector('.coach-frame')",'Coach portrait');
   await run("window.coachFrame=document.querySelector('.coach-frame'); true");
   await drag('[data-square=e2]','[data-square=e4]');
-  await waitFor(review,"document.querySelectorAll('.study-moves button').length===2",'Coach reply');
+  await drag('[data-square=g1]','[data-square=f3]');
+  assert.equal(await run("document.querySelector('[data-square=f3].premove img')?.dataset.piece"),'wN');
+  await shot('coach-premove');
+  await waitFor(review,"document.querySelectorAll('.study-moves button').length===4",'Coach replies before and after the premove');
+  assert.equal(await run("document.querySelectorAll('.premove').length"),0);
   assert.ok(await run("window.coachFrame===document.querySelector('.coach-frame')"));
   assert.equal(await run("document.querySelectorAll('.coach-commentary .study-reason').length"),2);
   await shot('coach');
