@@ -10,4 +10,8 @@ test('archive range admits bounded consecutive frames only',()=>{
   for(const x of [{url:'other'},{archiveBytes:42},{bytes:49},{bytes:9*2**20},{start:1,end:50}])
     assert.throws(()=>frame(s,{...f,...x}));
   assert.throws(()=>frame({...s,frames:[{...f}]},f));
+  const saved={...s,frames:[{...f,sha256:'example'}]};
+  frame(saved,{...f,skip:'registered',sha256:'example'});
+  assert.throws(()=>frame(saved,{...f,skip:'registered',sha256:'wrong'}));
+  assert.throws(()=>frame(saved,{...f,skip:'registered',sha256:'example',bytes:49,end:f.end-1}));
 });

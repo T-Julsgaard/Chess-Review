@@ -14,3 +14,12 @@ Use exact HTTPS ranges, compressed and decoded hashes and guarded
 receipts. Retain the local frame cache. No replacement windows.
 Exclude all games and accounts through D016. Development only,
 no production changes or external communication.
+
+## 2026-12-30 · Before enrollment
+
+The range guard stopped at frame 8, the previously registered
+76.25% source frame. Keep the same 144-frame window. Exclude that
+one frame entirely by exact source offset, length and registered
+hash, without fetching or decoding it or adding a replacement.
+143 fresh frames remain. The first seven cached frames are
+reverified. No game selection or measurements preceded this change.
