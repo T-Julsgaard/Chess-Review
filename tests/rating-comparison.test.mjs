@@ -82,6 +82,14 @@ test('developer controls persist the view without changing review, method, or an
   const doc = a.dom.window.document;
   const snapshot = () => structuredClone([a.call('analysisSettingsKey'),s.calibrated,s.bests,s.idx,s.batchGen,s.settings.ratingMode]);
   const before = snapshot();
+  const waiting = deferred(), workers = [];
+  a.context.Engine = class {
+    constructor() {
+      const worker = fakeEngine(() => waiting.promise);
+      workers.push(worker);
+      return worker;
+    }
+  };
   assert.equal(s.settings.devRatingView,'current');
   assert.equal(doc.querySelector('.match-count'),null);
   a.call('toggleSettings');
@@ -100,10 +108,119 @@ test('developer controls persist the view without changing review, method, or an
     if (view === 'current') assert.equal(buttons.length,0);
     else {
       assert.equal(buttons.length,2);
-      assert.match(buttons[0].textContent,view === 'preview' ? /Peers/ : /Unavailable/);
+      if (view === 'preview') {
+        assert.match(buttons[0].textContent,/Peers/);
+        assert.equal(workers.length,0);
+      } else {
+        assert.equal(workers.length,1);
+        assert.ok(buttons.every(b => b.disabled && b.querySelector('.rating-progress')));
+        const cancel = doc.querySelector('.rating-comparison button');
+        assert.equal(cancel.textContent,'Cancel comparison');
+        cancel.click();
+        a.call('renderStats');
+        assert.equal(workers.length,1);
+        assert.ok(workers[0].dead);
+        const retry = doc.querySelector('.match-count');
+        assert.match(retry.textContent,/Retry/);
+        retry.click();
+        assert.equal(workers.length,2);
+        assert.equal(doc.querySelectorAll('.rating-progress').length,2);
+      }
     }
   }
+  assert.ok(workers[1].dead);
+  waiting.resolve({bestmove:'e2e4',score});
+  await settle();
   assert.equal(a.run('ratingComparison.status'),'idle');
+  assert.deepEqual(snapshot(),before);
+});
+
+test('saved Model test starts once on a completed SF18 review without opening Settings', async t => {
+  const {s,moves} = game(t,'nnue',false);
+  const original = structuredClone([s.bests,s.calibrated]);
+  let starts=0, completed=0;
+  const lab = createRatingComparison(refresh,async () => state => estimateStrength(state,models));
+  function refresh() {
+    lab.prepare(s,calibration,() => {
+      starts++;
+      return fakeEngine(async (fen,depth,lines,history) => ({bestmove:moves[history.moves.length],score}));
+    }, done => { completed=done; });
+  }
+  s.settings.devRatingView='model';
+  s.analyzing=true;
+  refresh();
+  assert.equal(starts,0);
+  s.analyzing=false;
+  refresh();
+  refresh();
+  assert.equal(starts,1);
+  assert.equal(lab.status,'calculating');
+  for(let i=0;i<20;i++) await settle();
+  for(const c of ['w','b']) lab.detail(s,calibration,c,'model');
+  await settle();
+  assert.equal(completed,moves.length);
+  assert.ok(lab.detail(s,calibration,'w','model').estimate > 0);
+  assert.ok(lab.detail(s,calibration,'b','model').estimate > 0);
+  s.settings.devRatingView='current';
+  refresh();
+  s.settings.devRatingView='model';
+  refresh();
+  assert.equal(starts,1);
+  assert.deepEqual(structuredClone([s.bests,s.calibrated]),original);
+});
+
+test('switching reviews discards an unfinished comparison before it can update the next game', async t => {
+  const {s} = game(t,'nnue',false);
+  const wait = deferred(), engine = fakeEngine(() => wait.promise);
+  s.settings.devRatingView='model';
+  let refreshes=0, progress=0;
+  const lab = createRatingComparison(()=>refreshes++);
+  lab.prepare(s,calibration,()=>engine,()=>progress++);
+  await settle();
+  assert.equal(lab.status,'calculating');
+  s.batchGen++;
+  s.positions=s.positions.slice();
+  lab.reset();
+  wait.resolve({bestmove:'e2e4',score});
+  await settle();
+  assert.equal(engine.dead,true);
+  assert.equal(progress,0);
+  assert.equal(refreshes,0);
+  assert.equal(lab.detail(s,calibration,'w','model').needsMoves,true);
+});
+
+test('Model test skips complete fixed scores, short games, and other reviewers', t => {
+  const {s} = game(t,'nnue');
+  const lab = createRatingComparison(()=>{});
+  let starts=0;
+  s.settings.devRatingView='model';
+  const refresh = () => lab.prepare(s,calibration,()=>{starts++;return fakeEngine()});
+  refresh();
+  for (const c of ['w','b']) {
+    s.calibrated[c].ratingMoves=[];
+    s.calibrated[c].decisions=9;
+  }
+  refresh();
+  s.bests[0].calibration.build='sf19lite';
+  s.calibrated.w.decisions=12;
+  refresh();
+  assert.equal(starts,0);
+});
+
+test('failed automatic comparison waits for retry and never restarts in a render loop', async t => {
+  const {s} = game(t,'nnue',false);
+  s.settings.devRatingView='model';
+  let starts=0;
+  const lab = createRatingComparison(refresh);
+  function refresh(){ lab.prepare(s,calibration,()=>{starts++;throw Error('worker unavailable')}); }
+  refresh();
+  await settle();
+  refresh();
+  assert.equal(starts,1);
+  assert.equal(lab.detail(s,calibration,'w','model').retry,true);
+  lab.retry();
+  await settle();
+  assert.equal(starts,2);
 });
 
 test('the SF18 overlay collects only missing sides and never rewrites live scores', async t => {

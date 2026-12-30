@@ -1539,7 +1539,7 @@ function ratingValue(side, busy, {original = false, category} = {}) {
   const view = S.settings.devRatingView;
   if ((view === "preview" || view === "model") && !S.blank && S.calibrated && CALIB) {
     const detail = ratingComparison.detail(S, CALIB, side, view);
-    const button = ratingButton(document, detail, {original, category, color: side});
+    const button = ratingButton(document, detail, {original, category, color: side, onRetry: ratingComparison.retry});
     if (category) button.style.color = QUALITY[category].color;
     return button;
   }
@@ -5498,7 +5498,16 @@ function renderModernAdvanced(sides, busy) {
 // compact overview; phases-gauge was phases-band without the colours.
 const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band'];
 const SPLIT_SCORE_DESIGNS = ['phases-gauge', 'phases-band'];
+function updateRatingProgress(done, total) {
+  for (const bar of UI.stats.querySelectorAll(".rating-progress")) {
+    bar.value = done;
+    bar.title = "Calculating comparison · " + done + " / " + total;
+  }
+}
 function renderStats() {
+  if (S.settings.devRatingView !== "model" || !libraryImport?.running()) {
+    ratingComparison.prepare(S, CALIB, () => new Engine(ENGINE_BUILDS.nnue), updateRatingProgress);
+  }
   refreshRatingComparison();
   const design = panelDesign('accuracy', S.settings);
   const phaseReport2 = design === 'phases2';
@@ -7370,7 +7379,7 @@ function developerEngine() {
   const help = {
     current: "The regular estimate uses your selected rating method. Switching views keeps the same analysis.",
     preview: "Same scoring, with method labels and warnings for short or inconclusive games. Click an estimate for details.",
-    model: "Experimental Lichess blitz strength from moves and timing, ignoring account ratings. Click an estimate for details.",
+    model: "Experimental blitz strength from moves and timing. Stockfish 18 automatically calculates missing scores while this view is selected.",
   };
   return el("div", {class:"rating-lab", lang:"en", translate:"no"},
     seg("Rating view", "devRatingView", Object.keys(ratingViews), null, key => ratingViews[key]),

@@ -46,10 +46,20 @@ this integration leaves the extra preference inert.
 load on demand for eligible comparisons. Inference is local. No new
 permissions, network service, or permanent per-game storage. Stockfish 19
 Lite and existing Moves only observations can be reused. For Stockfish 18
-the user can explicitly run a cancellable worker to obtain missing
-observations with the same 20,000-node protocol in `lib/calibrated-search.js`.
+selecting Model test starts one cancellable worker when observations are
+missing. Current and Preview retain the manual Calculate comparison action.
+Both use the same 20,000-node protocol in `lib/calibrated-search.js`.
 That worker keeps a separate copy of the roots for the open review.
-Failure leaves the comparison unavailable and the ordinary scores intact.
+Cancellation and search failure leave a Retry action and the ordinary
+scores intact. The persistent Model test preference also applies when
+opening a saved review. Bulk imports skip automatic comparison work.
+
+Chrome 159 verification used the synthetic game below with WhiteElo changed
+to 1802. Selecting Model test directly and reloading the saved review gave
+2100 / 2050 on SF18 and 2150 / 2250 on SF19 Lite. The SF18 check also
+cancelled the calculation, retried it from the review, then opened a fresh
+game with Settings closed (WhiteElo 1840, append 13. a3 Re8). Both estimates
+appeared automatically. These are synthetic checks of the interaction only.
 
 ## Reproduction
 

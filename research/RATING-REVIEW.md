@@ -22,8 +22,11 @@ changing the game or restarting its analysis. The selection persists.
   in the table. The signed difference compares Model test with **Current**,
   which can instead be Peers. A larger number does not establish accuracy.
 
-If Stockfish 18 needs extra scores, choose **Calculate comparison**.
-This runs one local worker and can be cancelled. Extra scores are discarded
+**Model test** automatically collects missing Stockfish 18 scores with one
+local worker after the review finishes, including on saved reviews. The
+progress bars turn into estimates when ready. Choose **Cancel comparison**
+to stop or click **Retry** on an estimate to try again. In Current or Preview,
+**Calculate comparison** can still fill the table on demand. Extra scores are discarded
 on changing games, restarting analysis or closing the tab. Return to
 **Current** to restore the usual display. Change the actual Stockfish build
 or regular rating method under the separate **Settings → Engine** category.
