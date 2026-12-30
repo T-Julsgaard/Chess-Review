@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One game, two questions · Chess Review research</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;color:#142e2d;background:#f4f3ed;--teal:#086956;--muted:#506663;--rule:#d8e0db}
+body{margin:0}main{max-width:970px;margin:auto;padding:30px 32px 48px}
+header,.brand,.top,.split,nav,.legend,.mode{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #cdd7cf}.brand{font-weight:730;font-size:17px;gap:10px}
+.logo{width:32px;height:32px;color:#fff4d6;background:#123f37;border-radius:10px;padding:5px}
+header small{font-weight:600;color:#52675f}.top{margin:32px 0 17px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font:500 clamp(31px,4.2vw,45px)/1.13 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:20px;line-height:1.28;letter-spacing:-.02em}
+button,select{cursor:pointer;color:inherit;font:inherit}button{border:none;background:none;min-height:42px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b87515;outline-offset:3px}
+button,select,.mode,.bar,.tile{border-radius:10px}
+.mode{gap:2px;background:#dfe6de;padding:4px}.mode button{padding:9px 16px;font-weight:650;font-size:14px}
+.mode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #182f2420}
+.mode button:hover{color:var(--teal)}
+.split{margin:25px 0 14px;flex-wrap:wrap}select{font-weight:620;font-size:14px;border:1px solid #cbd6cf;padding:9px;background:#fff}
+.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+.sub,footer,details{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.card{border-radius:19px;padding:26px;background:#fff;border:1px solid #dee5dd;min-width:0}
+.game{background:#123e35;color:white;border-color:#123e35;position:relative;overflow:hidden}
+.game:after{content:'';position:absolute;top:-15px;right:-20px;width:144px;height:125px;background:repeating-conic-gradient(#ffffff09 0 25%,transparent 0 50%) 0 0/52px 52px;transform:rotate(12deg);mask-image:linear-gradient(210deg,#000 10%,transparent 82%);pointer-events:none}
+.game .eyebrow,.game .sub{color:#c4e7d8}.game .big{color:#ffdc95}.game .legend{color:#bdd9ce}
+.card h2{margin:9px 0 14px}.big{font-size:clamp(34px,5vw,53px);letter-spacing:-.045em;font-weight:650;line-height:1.14;font-variant-numeric:tabular-nums}
+.big.words{font-size:33px}.big small{font-size:15px;letter-spacing:0;font-weight:550;margin-left:6px}
+.meaning{margin-top:8px;font-size:15px}.explain{margin-top:19px;padding-top:16px;border-top:1px solid var(--rule)}
+.game .explain{border-color:#ffffff30}.bar{height:8px;margin:24px 0 8px;background:#ffffff30;position:relative}
+.bar i{display:block;height:100%;border-radius:inherit;background:#f4cc7b}
+.bar i:after{content:'';width:13px;height:13px;border:2px solid #113d35;border-radius:50%;background:#ffdf9e;position:absolute;top:50%;left:var(--level);transform:translate(-50%,-50%)}
+.legend{font-size:12px;gap:5px}.rating .eyebrow{color:var(--teal)}
+.rating .note{font-size:13px;color:#315d50;font-weight:650;background:#edf5ee;border-radius:8px;padding:10px 12px;margin:18px 0 0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:10px}nav button{background:#fff;text-align:left;border:1px solid var(--rule);padding:14px 17px;display:grid;gap:4px}
+nav button[aria-pressed=true]{border-color:#176854;box-shadow:inset 0 0 0 1px #176854;background:#e4f0e5}
+nav button:hover{border-color:#176854}nav small{font-size:13px;color:var(--muted)}
+nav strong{font-size:16px}.strip{height:5px;background:#cbd9ce;border-radius:3px;margin-top:8px}.strip span{display:block;height:100%;border-radius:3px;background:var(--teal)}
+details{padding:16px 0;margin-top:12px;border-top:1px solid var(--rule)}
+summary{font-weight:650;color:#23483f;cursor:pointer}details p{max-width:820px;margin-top:10px}
+footer{padding-top:8px}a{color:var(--teal)}[hidden]{display:none!important}
+@media(max-width:690px){main{padding:16px 14px 28px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:20px}.top{margin:20px 0 12px}.mode{width:100%}.mode button{flex:1;padding:8px 4px}.split{margin:16px 0 10px}.split select{max-width:100%}nav{gap:5px}nav button{padding:10px 8px}nav small{font-size:12px}nav strong{font-size:13px}header{gap:5px}.brand{font-size:15px}header small{font-size:11px}}
+#history{margin:0 0 15px;display:grid;grid-template-columns:1fr 1fr}
+#history[hidden]{display:none}
+#history button{font-size:13px;padding:5px 8px;min-height:34px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M5 3h5v5h4V3h4v5h4V3h5v10l-4 3v7H9v-7l-4-3zM6 25h20v4H6z"/></svg>Chess Review</div><small>Research preview</small></header>
+<div class="top"><h1>One game, two questions</h1>
+<div class="mode" role="group" aria-label="Comparison method"><button id="peer">With rating</button><button id="moves">Moves only</button></div></div>
+<p class="sub">Illustrative games with invented numbers. Switch games to see which parts of the review change.</p>
+<div class="split"><span class="eyebrow" id="series">One player · Blitz</span><select id="example" aria-label="Example">
+<option value="three">Three games by one player</option><option value="all">Every top choice against a bot</option><option value="short">Short game</option></select></div>
+<nav aria-label="Select a game" id="games"></nav>
+<div class="grid" aria-live="polite" aria-atomic="true">
+<section class="card game"><div class="eyebrow">01 &nbsp; This game</div><h2 id="heading"></h2>
+<p class="big" id="quality"></p><p class="meaning" id="comparison"></p>
+<div id="meter"><div class="bar"><i></i></div><div class="legend"><span>Lower quality</span><span>Higher quality</span></div></div>
+<p class="sub explain" id="detail"></p></section>
+<section class="card rating"><div class="eyebrow">02 &nbsp; Playing strength</div><h2 id="label"></h2>
+<div class="mode" id="history" role="group" aria-label="Games used to estimate strength" hidden><button id="one">This game</button><button id="allThree">All three</button></div>
+<p class="big" id="rating"></p><p class="meaning" id="interpretation"></p>
+<p class="note" id="note"></p>
+<p class="sub explain" id="caution"></p></section></div>
+<details><summary>What does this comparison mean?</summary>
+<p>With rating compares move quality with games by similarly rated players. Moves only uses a broader mix of blitz games and ignores the account rating. A percentile describes your position in that group. It is different from the percentage of moves you got right.</p>
+<p>Both comparisons depend on the positions you faced. Good moves can be easy to spot, and difficult positions can make even strong players slip. Neither a percentile nor a perfect match with one engine establishes a rating.</p>
+<p id="evidence">The research report measures how much estimates vary across games.</p></details>
+<footer>Offline concept · No account connection · <a href="RESULT.md">Read the study</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const examples=[
+ {result:'Loss',name:'Strong play',peer:92,moves:77,detail:'You matched the engine in 8 of 10 positions with at least 30 legal moves. One late mistake decided the game.'},
+ {result:'Win',name:'Typical play',peer:54,moves:39,detail:'You converted a material lead. Several missed chances kept the game close.'},
+ {result:'Win',name:'Costly errors',peer:9,moves:5,detail:'You left pieces undefended twice. Your opponent missed both chances.'}
+];
+let mode='peer',selected=0,single=false;
+function text(id,v){byId(id).textContent=v}
+function ordinal(n){return n+([11,12,13].includes(n%100)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))}
+function render(){
+ const scenario=byId('example').value,three=scenario==='three',all=scenario==='all',peer=mode==='peer';
+ const g=examples[selected],rank=g[mode];
+ for(const k of ['peer','moves'])byId(k).setAttribute('aria-pressed',String(k===mode));
+ text('series',three?'One player · Blitz':all?'Bot game · 32 decisions':'Blitz · 6 decisions');
+ byId('games').hidden=!three;
+ examples.forEach((v,i)=>{
+   const b=byId('g'+i);
+   b.setAttribute('aria-pressed',String(i===selected));
+   b.querySelector('span').style.width=v[mode]+'%';
+   b.setAttribute('aria-label','Game '+(i+1)+', '+v.result+', '+v[mode]+' percentile');
+ });
+ text('heading',three?g.name:all?'Every top choice matched':'Too few decisions');
+ text('quality',three?ordinal(rank):all?'32 of 32':'6 of 10');
+ if(three)byId('quality').insertAdjacentHTML('beforeend','<small>percentile</small>');
+ text('comparison',three?'Higher move quality than '+rank+'% of '+(peer?'games by similarly rated players.':'games in the full blitz sample.'):
+   all?'You played the reviewing engine’s first choice at every nonforced decision.':'There were only six positions with more than one legal move.');
+ byId('meter').hidden=!three;
+ byId('meter').style.setProperty('--level',rank+'%');
+ byId('meter').querySelector('i').style.width=rank+'%';
+ text('detail',three?g.detail:all?'A perfect match describes these moves. A different engine or search budget can prefer other moves.':'Review the individual moves. A comparison needs at least ten decisions.');
+ byId('history').hidden=peer||!three;
+ byId('one').setAttribute('aria-pressed',String(single));
+ byId('allThree').setAttribute('aria-pressed',String(!single));
+ text('label',peer?'Recorded blitz rating':three?(single?'One-game estimate':'Three-game estimate'):'Strength estimate');
+ const show=peer||three;
+ byId('rating').classList.toggle('words',!show);
+ text('rating',peer?'1,280':three?(single?['≈ 1,550','≈ 1,250','≈ 1,100'][selected]:'≈ 1,300'):'Unavailable');
+ text('interpretation',peer?'From the player’s profile. It stays separate from the quality of this game.':
+ three?(single?'A rough estimate from these moves alone. Try switching games to see how much it can vary.':'A rough estimate from all three example games. No profile rating was used.'):'This example does not support a reliable estimate.');
+ text('note',peer?'Recorded before play':three?(single?'Limited evidence · One game':'Three games · Same time control'):all?'No estimate for a perfect engine match':'More decisions needed');
+ text('caution',all?'A bot game cannot establish a human rating or an upper limit on playing strength.':
+ three?'One exceptional game can move your performance percentile a long way while your typical strength changes very little.':'One short game tells us little about typical strength.');
+}
+examples.forEach((v,i)=>{
+ const b=document.createElement('button');b.id='g'+i;
+ b.innerHTML='<small>Game '+(i+1)+' · '+v.result+'</small><strong>'+v.name+'</strong><div class="strip"><span></span></div>';
+ b.onclick=()=>{selected=i;render()};byId('games').append(b);
+});
+for(const k of ['peer','moves'])byId(k).onclick=()=>{mode=k;render()};
+byId('example').onchange=render;
+byId('one').onclick=()=>{single=true;render()};
+byId('allThree').onclick=()=>{single=false;render()};
+render();
+</script>
+</body>
+</html>
