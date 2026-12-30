@@ -1,6 +1,6 @@
 # From the repository root. Read only committed code and evidence in a new
 # export. Keep the existing guarded data snapshot and Git object database.
-param([ValidateSet('study','calibrate')][string]$Task='study')
+param([ValidateSet('study','calibrate','diagnose')][string]$Task='study')
 $ErrorActionPreference = 'Stop'
 $study = 'research/experiments/E296-protect-strength'
 $oldSource = $env:E281_SOURCE
@@ -18,7 +18,7 @@ $paths = @('research/datasets/D016-protected-history','research/experiments/E295
   'research/experiments/E281-paired-accuracy/panel.mjs','research/experiments/E281-paired-accuracy/collect.mjs',$study)
 try {
   $paths += 'research/datasets/D010-beginner-training'
-  $purpose = if ($Task -eq 'study') { 'test' } else { 'train' }
+  $purpose = if ($Task -eq 'study') { 'test' } elseif ($Task -eq 'diagnose') { 'inspect' } else { 'train' }
   npm.cmd --prefix $env:E281_SOURCE run research:preflight -- D001 D002 --purpose $purpose | Select-String 'passed|purpose|artifactCount'
   if ($LASTEXITCODE) { throw 'Preflight failed' }
   $ref = git rev-parse HEAD
@@ -29,10 +29,12 @@ try {
   if ($LASTEXITCODE) { throw 'Archive failed' }
   tar.exe -xf $tar -C $export
   if ($LASTEXITCODE) { throw 'Extraction failed' }
-  New-Item -ItemType Directory -Path "$export/research/runs/E284" | Out-Null
-  Copy-Item -LiteralPath 'research/runs/E284/frames' -Destination "$export/research/runs/E284/frames" -Recurse
-  New-Item -ItemType Directory -Path "$export/research/runs/E296" -Force | Out-Null
-  Copy-Item -LiteralPath 'research/runs/E296/frames' -Destination "$export/research/runs/E296/frames" -Recurse
+  if ($Task -ne 'diagnose') {
+    foreach ($id in 'E284','E296') {
+      New-Item -ItemType Directory -Path "$export/research/runs/$id" -Force | Out-Null
+      Copy-Item -LiteralPath "research/runs/$id/frames" -Destination "$export/research/runs/$id/frames" -Recurse
+    }
+  }
   if ($Task -eq 'study') {
     New-Item -ItemType Directory -Path "$export/research/runs/E295" -Force | Out-Null
     Copy-Item -LiteralPath 'research/runs/E295/frames' -Destination "$export/research/runs/E295/frames" -Recurse

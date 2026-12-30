@@ -1,0 +1,91 @@
+{
+  "revision": "90ff9f9a5ddbf9af6d76c331ee9452b9c4933454",
+  "code": {
+    "research/experiments/E296-protect-strength/diagnose.mjs": "445bee879c6f628b4a56c6d24b5b2b80bb260ea68a8dd8953d28391c8e4423e9",
+    "research/experiments/E296-protect-strength/train.json": "c9e0648e54abc87c2bc7d24eb0e5090d15e6e9bba36168c6d28d6712b6034838",
+    "research/experiments/E296-protect-strength/protect.mjs": "0900c0ef2fad24114fe500406dc2d8b7e94321a7d082047af753e40534e69b43",
+    "research/experiments/E296-protect-strength/source.mjs": "2261fbd1100a78ff35ffa504cc22d50453fbbe53e14a373e511851116476667f"
+  },
+  "command": "node research/experiments/E296-protect-strength/diagnose.mjs",
+  "role": "descriptive calibration only",
+  "source": "5209d47cfead94151b7e03c2f3183580f05370774a56658b541cf1088bc1e6c3",
+  "receipt": "fc61f6f25f6ae9f4006241ec0c3596f0b31fb49551cc30c5e68b4787cb4110b0",
+  "durationMs": 68873,
+  "platform": "win32",
+  "node": "v26.13.0",
+  "result": {
+    "all": {
+      "n": 600,
+      "signal": [
+        1254.7761592023405,
+        1576.1121740069111,
+        1901.4614459217855
+      ],
+      "rating": [
+        1149,
+        1632,
+        2046
+      ],
+      "misses": 62,
+      "margin": [
+        295.37101655294214,
+        335.5588242644028,
+        411.6525730765536
+      ],
+      "margin75": [
+        166.49615264122258,
+        213.41602004553806,
+        255.38925122800197
+      ],
+      "cap": [
+        1641.5023094323171,
+        1925.4620436791713,
+        2201.8874452264754
+      ],
+      "cap75": [
+        1497.8868260021352,
+        1804.523605967527,
+        2091.772521095175
+      ],
+      "below800": 2,
+      "below1000": 22
+    },
+    "lowest60": {
+      "n": 60,
+      "signal": [
+        1037.9782001706492,
+        1170.2839725602396,
+        1245.9640706609478
+      ],
+      "rating": [
+        925,
+        1215,
+        1628
+      ],
+      "misses": 9,
+      "margin": [
+        416.67694801852554,
+        457.65730938148204,
+        498.64322819306403
+      ],
+      "margin75": [
+        190.20596526350505,
+        222.37765836293568,
+        286.77658087497593
+      ],
+      "cap": [
+        1536.6214283637132,
+        1612.7273484639175,
+        1664.062775470311
+      ],
+      "cap75": [
+        1260.3558585335848,
+        1392.7203489814535,
+        1495.8216136110395
+      ],
+      "below800": 1,
+      "below1000": 10
+    }
+  },
+  "checksum": "ffa03aa908d7ea1c1b3523c79580a9c3f919fc1f7789f141de92b31037a05e09"
+}

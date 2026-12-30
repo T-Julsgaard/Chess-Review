@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Rating research · Protecting low estimates</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:#122f29;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1030px);margin:0 auto 60px}
+header,.row,.controls,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:5px solid #185747;padding:18px 0}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font:normal clamp(36px,6vw,60px)/1.07 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(22px,3vw,26px);line-height:1.28}
+h3{font-size:17px}
+p{max-width:78ch;color:#495c57}
+small{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.controls{margin:24px 0 14px;padding:14px 0;border-top:1px solid #c9d4cd;border-bottom:1px solid #c9d4cd}
+.options{gap:4px;justify-content:start}
+select,button{font:inherit;font-weight:600;cursor:pointer;background:#fffefa;color:#173c35;border:1px solid #bfcdc6;border-radius:8px;max-width:100%;padding:10px 12px;font-size:15px}
+button[aria-pressed=true]{background:#174d42;color:#fff;border-color:#174d42}
+button:focus-visible,select:focus-visible{outline:3px solid #bc7833;outline-offset:3px}
+section{padding:clamp(14px,3vw,30px);margin:16px 0;background:#fffefa;border:1px solid #dfe4db;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.stat{border-top:3px solid #aaaea7;padding:12px 0 0}
+.stat strong{display:block;font:normal 37px/1.3 Georgia,serif;margin:3px 0}
+.stat span{color:#455c55;font-size:15px}
+.stat:nth-child(2){border-color:#b14a2c}
+.stat:nth-child(3){border-color:#19765f}
+.track{height:15px;border-radius:4px;background:#eeeee9;overflow:hidden;display:flex}
+.track b{display:block;background:#1a705c}
+.track i{display:block;background:#bc5032}
+.track em{display:block;background:#dbad50}
+.chart{margin:18px 0}
+.chart .row{margin-bottom:5px;font-weight:600}
+.details{font-size:14px;margin:5px 0 10px}
+#note,.callout{background:#eef4ee;color:#153e34;border-radius:8px;padding:14px;max-width:none;margin-top:16px}
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.method article{border-top:2px solid #285848;margin-top:12px;padding-top:12px}
+.method strong{font:normal 32px/1.3 Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid #dde4de;padding:11px 6px}
+th:first-child{text-align:left}
+tbody tr[data-selected=true]{background:#e8f1eb}
+hr{margin:20px 0;border:none;border-top:1px solid #d9e2d9}
+footer{color:#566860;font-size:14px}
+@media(max-width:680px){
+.grid,.method{grid-template-columns:1fr;gap:12px}
+.stat strong{display:inline-block;margin:0 12px 0 0;font-size:29px}
+.stat small{display:block}
+.chart .row{gap:3px}
+table{font-size:13px}th,td{padding:9px 3px}
+section{padding:13px}
+}
+</style>
+<main>
+<header><small>♞ &nbsp; Chess Review &nbsp; / &nbsp; E296</small><small>Research only · June 2026 blitz</small></header>
+<h1>When should a rating stay put?</h1>
+<p>We tested a safeguard for three-game strength estimates on 380 players. A separate test asks whether the two game scores recognize better and worse play by the same person.</p>
+<div class="controls">
+<div class="options" role="group" aria-label="Engine">
+<button id="sf19" aria-pressed="true">Stockfish 19</button>
+<button id="sf18" aria-pressed="false">Stockfish 18</button>
+</div>
+<label>Sample &nbsp;<select id="group">
+<option value="general">General</option>
+<option value="below">Below 800</option>
+<option value="lower">800–999</option>
+<option value="midLow">1000–1399</option>
+<option value="midHigh">1400–1799</option>
+<option value="upper">1800–2499</option>
+<option value="all">All test players</option>
+</select></label>
+</div>
+<p class="details">General players were selected before adding extra players in lower bands. Each band includes eligible general players. The full sample overrepresents beginners.</p>
+<section>
+<div class="row"><small>01 &nbsp; Moves only · Estimated strength</small>
+<div class="options" role="group" aria-label="Clock features">
+<button id="timed" aria-pressed="true">With clocks</button>
+<button id="hidden" aria-pressed="false">No clocks</button>
+</div></div>
+<h2 id="heading"></h2>
+<p>A harmful reduction starts at or below the recorded rating before game one. A reduction that starts too high and overshoots can also increase the error.</p>
+<div aria-live="polite">
+<div class="grid" id="stats"></div>
+<h3>What happened to the estimates?</h3>
+<p class="details">Each bar covers every player in the selected sample. Green means closer, red means farther away, gold means a reduction with unchanged error. Gray means no reduction.</p>
+<div id="bars"></div>
+<p id="note"></p>
+</div>
+<hr>
+<h3>Average absolute error in rating points</h3>
+<p class="details">Lower is better. Gain measures points saved by the safeguard versus the original estimate.</p>
+<table><thead><tr><th>Sample</th><th>Base</th><th>Previous</th><th>Guard</th><th>Gain</th></tr></thead><tbody id="errors"></tbody></table>
+<p class="details">Base averages three estimates. Previous applies the gradual correction. Guard requires supporting evidence from a second model using the same moves. The recorded rating is a proxy for strength.</p>
+</section>
+<section>
+<small>02 &nbsp; Game performance · Both methods</small>
+<h2>Did the cleaner game stand out?</h2>
+<p>Compare two games by the same player with different rates of tactical mistakes. A clear win means the cleaner game ranked at least 20 percentile points higher. Net separation subtracts the reverse cases. The change below compares recovery weighting with equal weighting.</p>
+<div id="performance" class="method"></div>
+<p class="callout" id="decision"></p>
+<p class="details">Intervals apply only to the full paired test. An automatic check cannot establish which game a human reviewer would prefer. No human judgments have been collected.</p>
+</section>
+<footer>600 separate calibration players · 380 test players · 1,140 test games · Two engine builds on identical games. The supplied profile rating stays separate from performance. A game percentile is not an Elo estimate.</footer>
+</main>
+<script>
+'use strict';
+const data={"sf19":{"strength":{"status":"fail","all":{"players":380,"base":{"mae":226.547072777083},
+"plain":{"mae":234.02275009453405},
+"previous":{"mae":205.73995953045076,"gain":20.807113246632035,"cuts":264,"helped":184,"worse":80,"harmful":70,"crossings":24,"maxHarm":194.33311729383718,"atRisk":125},
+"previousPlain":{"mae":210.3943062609017,"gain":23.62844383363198,"cuts":264,"helped":188,"worse":76,"harmful":68,"crossings":21,"maxHarm":191.0465945785611,"atRisk":124},
+"guard":{"mae":226.547072777083,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":70,"lostHelp":184,"maxHarm":0,"atRisk":125},
+"hidden":{"mae":234.02275009453405,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":68,"lostHelp":188,"maxHarm":0,"atRisk":124}},
+"general":{"players":200,"base":{"mae":189.25164420352172},
+"plain":{"mae":187.2576262383561},
+"previous":{"mae":193.4677471457726,"gain":-4.216102942250974,"cuts":95,"helped":42,"worse":53,"harmful":51,"crossings":2,"maxHarm":155.0475184955602,"atRisk":104},
+"previousPlain":{"mae":191.33995228353098,"gain":-4.082326045175075,"cuts":95,"helped":41,"worse":54,"harmful":51,"crossings":4,"maxHarm":146.3835179237351,"atRisk":106},
+"guard":{"mae":189.25164420352172,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":51,"lostHelp":42,"maxHarm":0,"atRisk":104},
+"hidden":{"mae":187.2576262383561,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":51,"lostHelp":41,"maxHarm":0,"atRisk":106}},
+"strata":{"below":{"players":70,"base":{"mae":344.24390069155015},
+"plain":{"mae":376.6154477785115},
+"previous":{"mae":251.6595135951788,"gain":92.58438709637156,"cuts":70,"helped":64,"worse":6,"harmful":2,"crossings":9,"maxHarm":172.064779358564,"atRisk":2},
+"previousPlain":{"mae":273.59251574959933,"gain":103.02293202891222,"cuts":70,"helped":67,"worse":3,"harmful":1,"crossings":7,"maxHarm":172.064779358564,"atRisk":1},
+"guard":{"mae":344.24390069155015,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":2,"lostHelp":64,"maxHarm":0,"atRisk":2},
+"hidden":{"mae":376.6154477785115,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":1,"lostHelp":67,"maxHarm":0,"atRisk":1}},
+"lower":{"players":54,"base":{"mae":276.05171439717435},
+"plain":{"mae":291.35628606092973},
+"previous":{"mae":233.4972714533213,"gain":42.55444294385301,"cuts":54,"helped":48,"worse":6,"harmful":4,"crossings":6,"maxHarm":194.33311729383718,"atRisk":4},
+"previousPlain":{"mae":246.53801776555358,"gain":44.818268295376214,"cuts":54,"helped":49,"worse":5,"harmful":1,"crossings":8,"maxHarm":191.0465945785611,"atRisk":1},
+"guard":{"mae":276.05171439717435,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":4,"lostHelp":48,"maxHarm":0,"atRisk":4},
+"hidden":{"mae":291.35628606092973,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":1,"lostHelp":49,"maxHarm":0,"atRisk":1}},
+"midLow":{"players":90,"base":{"mae":184.16758957175804},
+"plain":{"mae":185.2982983536551},
+"previous":{"mae":186.71164177870406,"gain":-2.544052206945963,"cuts":78,"helped":63,"worse":15,"harmful":11,"crossings":9,"maxHarm":145.61862774262988,"atRisk":11},
+"previousPlain":{"mae":185.39944877188367,"gain":-0.10115041822855725,"cuts":78,"helped":63,"worse":15,"harmful":13,"crossings":6,"maxHarm":143.163233216535,"atRisk":13},
+"guard":{"mae":184.16758957175804,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":11,"lostHelp":63,"maxHarm":0,"atRisk":11},
+"hidden":{"mae":185.2982983536551,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":13,"lostHelp":63,"maxHarm":0,"atRisk":13}},
+"midHigh":{"players":116,"base":{"mae":155.28623588449716},
+"plain":{"mae":155.15270686266442},
+"previous":{"mae":160.0581366633435,"gain":-4.771900778846312,"cuts":55,"helped":9,"worse":46,"harmful":46,"crossings":0,"maxHarm":146.3835179237351,"atRisk":67},
+"previousPlain":{"mae":159.93064429827524,"gain":-4.777937435610824,"cuts":55,"helped":9,"worse":46,"harmful":46,"crossings":0,"maxHarm":146.3835179237351,"atRisk":66},
+"guard":{"mae":155.28623588449716,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":46,"lostHelp":9,"maxHarm":0,"atRisk":67},
+"hidden":{"mae":155.15270686266442,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":46,"lostHelp":9,"maxHarm":0,"atRisk":66}},
+"upper":{"players":50,"base":{"mae":249.91471210751308},
+"plain":{"mae":243.15526792477627},
+"previous":{"mae":251.70748796796485,"gain":-1.7927758604517794,"cuts":7,"helped":0,"worse":7,"harmful":7,"crossings":0,"maxHarm":71.6124131375052,"atRisk":41},
+"previousPlain":{"mae":244.94804378522804,"gain":-1.7927758604517794,"cuts":7,"helped":0,"worse":7,"harmful":7,"crossings":0,"maxHarm":71.6124131375052,"atRisk":43},
+"guard":{"mae":249.91471210751308,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":7,"lostHelp":0,"maxHarm":0,"atRisk":41},
+"hidden":{"mae":243.15526792477627,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":7,"lostHelp":0,"maxHarm":0,"atRisk":43}}}},
+"moves":{"all":{"n":203,"gain":0.004926108374384286,"old":{"net":0.22167487684729062,"separated":0.4236453201970443,"reversed":0.2019704433497537},
+"next":{"net":0.2266009852216749,"separated":0.43842364532019706,"reversed":0.21182266009852216}},
+"checks":{"general":{"n":87,"gain":0.034482758620689696,"old":{"net":0.21839080459770113,"separated":0.42528735632183906,"reversed":0.20689655172413793},
+"next":{"net":0.25287356321839083,"separated":0.4482758620689655,"reversed":0.19540229885057472}},
+"below":{"n":56,"gain":0,"old":{"net":0.10714285714285715,"separated":0.35714285714285715,"reversed":0.25},
+"next":{"net":0.10714285714285715,"separated":0.35714285714285715,"reversed":0.25}},
+"lower":{"n":34,"gain":-0.08823529411764708,"old":{"net":0.23529411764705882,"separated":0.4411764705882353,"reversed":0.20588235294117646},
+"next":{"net":0.14705882352941174,"separated":0.4411764705882353,"reversed":0.29411764705882354}},
+"midLow":{"n":50,"gain":0,"old":{"net":0.32,"separated":0.46,"reversed":0.14},
+"next":{"net":0.32,"separated":0.5,"reversed":0.18}},
+"midHigh":{"n":49,"gain":0.061224489795918324,"old":{"net":0.326530612244898,"separated":0.5102040816326531,"reversed":0.1836734693877551},
+"next":{"net":0.3877551020408163,"separated":0.4897959183673469,"reversed":0.10204081632653061}},
+"upper":{"n":14,"gain":0.07142857142857142,"old":{"net":-0.07142857142857142,"separated":0.21428571428571427,"reversed":0.2857142857142857},
+"next":{"net":0,"separated":0.35714285714285715,"reversed":0.35714285714285715}}},
+"ci":{"players":203,"gain":0.0049261083743842365,"lower":-0.06403940886699508,"upper":0.07389162561576355},
+"status":"fail"},
+"peer":{"all":{"n":203,"gain":0.024630541871921235,"old":{"net":0.2068965517241379,"separated":0.4236453201970443,"reversed":0.21674876847290642},
+"next":{"net":0.23152709359605914,"separated":0.4433497536945813,"reversed":0.21182266009852216}},
+"checks":{"general":{"n":87,"gain":0.03448275862068967,"old":{"net":0.21839080459770116,"separated":0.4482758620689655,"reversed":0.22988505747126436},
+"next":{"net":0.25287356321839083,"separated":0.4482758620689655,"reversed":0.19540229885057472}},
+"below":{"n":56,"gain":0.01785714285714285,"old":{"net":0.125,"separated":0.375,"reversed":0.25},
+"next":{"net":0.14285714285714285,"separated":0.39285714285714285,"reversed":0.25}},
+"lower":{"n":34,"gain":-0.05882352941176472,"old":{"net":0.1764705882352941,"separated":0.38235294117647056,"reversed":0.20588235294117646},
+"next":{"net":0.11764705882352938,"separated":0.4117647058823529,"reversed":0.29411764705882354}},
+"midLow":{"n":50,"gain":0.019999999999999962,"old":{"net":0.28,"separated":0.46,"reversed":0.18},
+"next":{"net":0.3,"separated":0.5,"reversed":0.2}},
+"midHigh":{"n":49,"gain":0.08163265306122447,"old":{"net":0.30612244897959184,"separated":0.5102040816326531,"reversed":0.20408163265306123},
+"next":{"net":0.3877551020408163,"separated":0.4897959183673469,"reversed":0.10204081632653061}},
+"upper":{"n":14,"gain":0.07142857142857145,"old":{"net":0,"separated":0.2857142857142857,"reversed":0.2857142857142857},
+"next":{"net":0.07142857142857145,"separated":0.35714285714285715,"reversed":0.2857142857142857}}},
+"ci":{"players":203,"gain":0.024630541871921183,"lower":-0.04926108374384237,"upper":0.09852216748768473},
+"status":"fail"}},
+"sf18":{"strength":{"status":"fail","all":{"players":380,"base":{"mae":222.15176497614863},
+"plain":{"mae":230.23107786787043},
+"previous":{"mae":201.57407098611995,"gain":20.57769399002861,"cuts":269,"helped":184,"worse":85,"harmful":74,"crossings":25,"maxHarm":196.69428070246363,"atRisk":127},
+"previousPlain":{"mae":206.2546615150033,"gain":23.97641635286719,"cuts":269,"helped":187,"worse":82,"harmful":76,"crossings":22,"maxHarm":194.33311729383718,"atRisk":126},
+"guard":{"mae":222.15176497614863,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":74,"lostHelp":184,"maxHarm":0,"atRisk":127},
+"hidden":{"mae":230.23107786787043,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":76,"lostHelp":187,"maxHarm":0,"atRisk":126}},
+"general":{"players":200,"base":{"mae":186.22885816279086},
+"plain":{"mae":185.26304785584244},
+"previous":{"mae":189.95365684944295,"gain":-3.7247986866519613,"cuts":100,"helped":46,"worse":54,"harmful":53,"crossings":3,"maxHarm":154.44792807139584,"atRisk":105},
+"previousPlain":{"mae":189.22583796968502,"gain":-3.962790113842611,"cuts":100,"helped":41,"worse":59,"harmful":55,"crossings":5,"maxHarm":140.3605628753411,"atRisk":104},
+"guard":{"mae":186.22885816279086,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":53,"lostHelp":46,"maxHarm":0,"atRisk":105},
+"hidden":{"mae":185.26304785584244,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":55,"lostHelp":41,"maxHarm":0,"atRisk":104}},
+"strata":{"below":{"players":70,"base":{"mae":334.15443046667735},
+"plain":{"mae":366.1195646336984},
+"previous":{"mae":241.703849812423,"gain":92.45058065425435,"cuts":70,"helped":64,"worse":6,"harmful":2,"crossings":9,"maxHarm":196.69428070246363,"atRisk":2},
+"previousPlain":{"mae":262.5158454750328,"gain":103.60371915866565,"cuts":70,"helped":67,"worse":3,"harmful":1,"crossings":8,"maxHarm":187.98094331985305,"atRisk":1},
+"guard":{"mae":334.15443046667735,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":2,"lostHelp":64,"maxHarm":0,"atRisk":2},
+"hidden":{"mae":366.1195646336984,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":1,"lostHelp":67,"maxHarm":0,"atRisk":1}},
+"lower":{"players":54,"base":{"mae":271.4050740110423},
+"plain":{"mae":290.1893319778915},
+"previous":{"mae":230.59244370371354,"gain":40.8126303073288,"cuts":54,"helped":48,"worse":6,"harmful":2,"crossings":9,"maxHarm":194.33311729383718,"atRisk":2},
+"previousPlain":{"mae":243.29348117705754,"gain":46.89585080083395,"cuts":54,"helped":50,"worse":4,"harmful":3,"crossings":6,"maxHarm":194.33311729383718,"atRisk":3},
+"guard":{"mae":271.4050740110423,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":2,"lostHelp":48,"maxHarm":0,"atRisk":2},
+"hidden":{"mae":290.1893319778915,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":3,"lostHelp":50,"maxHarm":0,"atRisk":3}},
+"midLow":{"players":90,"base":{"mae":182.2869737960517},
+"plain":{"mae":183.41939293725304},
+"previous":{"mae":184.85033934969215,"gain":-2.5633655536404185,"cuts":78,"helped":62,"worse":16,"harmful":13,"crossings":7,"maxHarm":143.163233216535,"atRisk":13},
+"previousPlain":{"mae":183.95219047444743,"gain":-0.5327975371944149,"cuts":78,"helped":61,"worse":17,"harmful":14,"crossings":8,"maxHarm":143.163233216535,"atRisk":14},
+"guard":{"mae":182.2869737960517,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":13,"lostHelp":62,"maxHarm":0,"atRisk":13},
+"hidden":{"mae":183.41939293725304,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":14,"lostHelp":61,"maxHarm":0,"atRisk":14}},
+"midHigh":{"players":116,"base":{"mae":151.34344578488341},
+"plain":{"mae":151.2352058437262},
+"previous":{"mae":156.08966621923415,"gain":-4.746220434350676,"cuts":59,"helped":10,"worse":49,"harmful":49,"crossings":0,"maxHarm":140.3605628753411,"atRisk":67},
+"previousPlain":{"mae":155.98530753290063,"gain":-4.7501016891743895,"cuts":59,"helped":9,"worse":50,"harmful":50,"crossings":0,"maxHarm":140.3605628753411,"atRisk":67},
+"guard":{"mae":151.34344578488341,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":49,"lostHelp":10,"maxHarm":0,"atRisk":67},
+"hidden":{"mae":151.2352058437262,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":50,"lostHelp":9,"maxHarm":0,"atRisk":67}},
+"upper":{"players":50,"base":{"mae":248.18638417963254},
+"plain":{"mae":242.7637379280134},
+"previous":{"mae":249.67907409903998,"gain":-1.492689919407403,"cuts":8,"helped":0,"worse":8,"harmful":8,"crossings":0,"maxHarm":58.038403204287306,"atRisk":43},
+"previousPlain":{"mae":244.25642784742075,"gain":-1.492689919407403,"cuts":8,"helped":0,"worse":8,"harmful":8,"crossings":0,"maxHarm":58.038403204287306,"atRisk":41},
+"guard":{"mae":248.18638417963254,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":8,"lostHelp":0,"maxHarm":0,"atRisk":43},
+"hidden":{"mae":242.7637379280134,"gain":0,"cuts":0,"helped":0,"worse":0,"harmful":0,"crossings":0,"harmAvoided":8,"lostHelp":0,"maxHarm":0,"atRisk":41}}}},
+"moves":{"all":{"n":203,"gain":0.0049261083743842304,"old":{"net":0.26108374384236455,"separated":0.43842364532019706,"reversed":0.17733990147783252},
+"next":{"net":0.2660098522167488,"separated":0.4433497536945813,"reversed":0.17733990147783252}},
+"checks":{"general":{"n":87,"gain":0,"old":{"net":0.31034482758620685,"separated":0.45977011494252873,"reversed":0.14942528735632185},
+"next":{"net":0.31034482758620685,"separated":0.47126436781609193,"reversed":0.16091954022988506}},
+"below":{"n":56,"gain":-0.035714285714285754,"old":{"net":0.10714285714285715,"separated":0.3392857142857143,"reversed":0.23214285714285715},
+"next":{"net":0.0714285714285714,"separated":0.30357142857142855,"reversed":0.23214285714285715}},
+"lower":{"n":34,"gain":0.05882352941176466,"old":{"net":0.20588235294117646,"separated":0.4411764705882353,"reversed":0.23529411764705882},
+"next":{"net":0.2647058823529411,"separated":0.4411764705882353,"reversed":0.17647058823529413}},
+"midLow":{"n":50,"gain":0.019999999999999962,"old":{"net":0.3,"separated":0.44,"reversed":0.14},
+"next":{"net":0.31999999999999995,"separated":0.48,"reversed":0.16}},
+"midHigh":{"n":49,"gain":-0.04081632653061229,"old":{"net":0.5102040816326531,"separated":0.6122448979591837,"reversed":0.10204081632653061},
+"next":{"net":0.4693877551020408,"separated":0.5918367346938775,"reversed":0.12244897959183673}},
+"upper":{"n":14,"gain":0.14285714285714288,"old":{"net":0,"separated":0.21428571428571427,"reversed":0.21428571428571427},
+"next":{"net":0.14285714285714288,"separated":0.35714285714285715,"reversed":0.21428571428571427}}},
+"ci":{"players":203,"gain":0.0049261083743842365,"lower":-0.054187192118226604,"upper":0.06403940886699508},
+"status":"fail"},
+"peer":{"all":{"n":203,"gain":0.05418719211822659,"old":{"net":0.2561576354679803,"separated":0.4482758620689655,"reversed":0.1921182266009852},
+"next":{"net":0.3103448275862069,"separated":0.4876847290640394,"reversed":0.17733990147783252}},
+"checks":{"general":{"n":87,"gain":0.06896551724137928,"old":{"net":0.2988505747126437,"separated":0.4827586206896552,"reversed":0.1839080459770115},
+"next":{"net":0.367816091954023,"separated":0.5172413793103449,"reversed":0.14942528735632185}},
+"below":{"n":56,"gain":0.0357142857142857,"old":{"net":0.14285714285714285,"separated":0.375,"reversed":0.23214285714285715},
+"next":{"net":0.17857142857142855,"separated":0.4107142857142857,"reversed":0.23214285714285715}},
+"lower":{"n":34,"gain":0.02941176470588236,"old":{"net":0.20588235294117646,"separated":0.4117647058823529,"reversed":0.20588235294117646},
+"next":{"net":0.23529411764705882,"separated":0.4411764705882353,"reversed":0.20588235294117646}},
+"midLow":{"n":50,"gain":0.12,"old":{"net":0.21999999999999997,"separated":0.42,"reversed":0.2},
+"next":{"net":0.33999999999999997,"separated":0.5,"reversed":0.16}},
+"midHigh":{"n":49,"gain":0,"old":{"net":0.4897959183673469,"separated":0.6122448979591837,"reversed":0.12244897959183673},
+"next":{"net":0.4897959183673469,"separated":0.5918367346938775,"reversed":0.10204081632653061}},
+"upper":{"n":14,"gain":0.14285714285714282,"old":{"net":0.14285714285714288,"separated":0.35714285714285715,"reversed":0.21428571428571427},
+"next":{"net":0.2857142857142857,"separated":0.5,"reversed":0.21428571428571427}}},
+"ci":{"players":203,"gain":0.054187192118226604,"lower":-0.0049261083743842365,"upper":0.11822660098522167},
+"status":"fail"}}};
+const el=id=>document.getElementById(id);
+let engine='sf19',clock='timed';
+const signed=n=>(n>0?'+':'')+n.toFixed(1),pct=n=>(100*n).toFixed(1)+'%';
+const stat=(title,n,desc)=>'<div class="stat"><small>'+title+'</small><strong>'+n+'</strong><span>'+desc+'</span></div>';
+function render(){
+  const group=el('group').value,d=data[engine],s=d.strength;
+  const row=k=>s.strata[k]||s[k],r=row(group);
+  const [base,old,guard]=clock==='timed'?['base','previous','guard']:['plain','previousPlain','hidden'];
+  const b=r[base],p=r[old],g=r[guard];
+  el('heading').textContent=el('group').selectedOptions[0].text+' · '+r.players+' players';
+  el('stats').innerHTML=stat('Already low or correct',g.atRisk,'before any reduction')+
+    stat('Harmful reductions',p.harmful+' → '+g.harmful,'previous → guard')+
+    stat('Closer to target',p.helped+' → '+g.helped,'previous → guard');
+  el('bars').innerHTML=[['Previous correction',p],['With safeguard',g]].map(([label,x])=>{
+    const tied=x.cuts-x.helped-x.worse;
+    const w=n=>'style="width:'+100*n/r.players+'%"';
+    return '<div class="chart"><div class="row"><span>'+label+'</span><span>'+x.cuts+' reductions</span></div>'+
+      '<div class="track" aria-hidden="true"><b '+w(x.helped)+'></b><i '+w(x.worse)+'></i><em '+w(tied)+'></em></div>'+
+      '<p class="details">'+x.helped+' closer · '+x.worse+' farther · '+tied+' tied · '+(r.players-x.cuts)+' unchanged</p></div>';
+  }).join('');
+  el('note').textContent='The guard blocked '+g.harmAvoided+' harmful reductions and skipped '+g.lostHelp+
+    ' helpful ones. Of the '+g.cuts+' reductions it made, '+g.crossings+' crossed below the target. '+
+    (g.cuts?'Largest increase in error was '+g.maxHarm.toFixed(1)+' points. ':'')+
+    (g.harmful?'The zero-harm requirement failed in this sample.':'Zero observed harms cannot establish safety.');
+  el('errors').innerHTML=Array.from(el('group').options,o=>{
+    const v=row(o.value);
+    return '<tr data-selected="'+(o.value===group)+'"><th scope="row">'+(o.value==='all'?'All':o.text)+'</th>'+
+      [base,old,guard].map(k=>'<td>'+v[k].mae.toFixed(1)+'</td>').join('')+'<td>'+signed(v[guard].gain)+'</td></tr>';
+  }).join('');
+  el('performance').innerHTML=[['Moves only','moves'],['With rating','peer']].map(([label,key])=>{
+    const t=d[key],a=group==='all'?t.all:t.checks[group];
+    if(!a.n)return '<article><h3>'+label+'</h3>No qualifying pairs</article>';
+    return '<article><h3>'+label+' · '+a.n+' pairs</h3><strong>'+signed(100*a.gain)+' pts</strong>'+
+      '<p class="details">Net separation changed from '+pct(a.old.net)+' to '+pct(a.next.net)+'.</p>'+
+      '<p>Clear wins &nbsp; '+pct(a.old.separated)+' → '+pct(a.next.separated)+'<br>Reversals &nbsp; '+pct(a.old.reversed)+' → '+pct(a.next.reversed)+'</p>'+
+      '<p class="details">'+(group==='all'?'Adjusted interval from '+signed(100*t.ci.lower)+' to '+signed(100*t.ci.upper)+' points.':'Descriptive sample. Select All test players for uncertainty.')+'</p></article>';
+  }).join('');
+  el('decision').textContent='Full study checks for this engine · Strength '+s.status+' · Moves only '+d.moves.status+' · With rating '+d.peer.status+'.';
+}
+for(const ids of [['sf19','sf18'],['timed','hidden']]){
+  for(const id of ids)el(id).onclick=()=>{
+    if(ids[0]==='sf19')engine=id;else clock=id;
+    for(const k of ids)el(k).setAttribute('aria-pressed',String(k===id));
+    render();
+  };
+}
+el('group').onchange=render;
+render();
+</script>
+</html>
