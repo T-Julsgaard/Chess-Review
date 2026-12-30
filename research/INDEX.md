@@ -1,6 +1,8 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
+[E304](experiments/E304-under-800/RESULT.md) is checking the same
+under-800 decision on a separate panel without pooling earlier cases.
 [E303](experiments/E303-beginner-evidence/RESULT.md) reproduced the
 general effect. Of 564 players below 800 only 65 met all eligibility
 requirements. All single-game strength ranges failed.
@@ -161,6 +163,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | D019 | [Single-game test](datasets/D019-beginner-evidence/README.md) | independent test | 3,660 new games, 7,320 unique accounts | No calibration |
 | E303 | [Dedicated beginner evidence](experiments/E303-beginner-evidence/RESULT.md) | reproduced | General evidence confirmed, below 800 unresolved | Reject all one-game ranges |
 | F047 | [Strength and harm](findings/F047-beginner-evidence.md) | recorded | Lower average errors, further cuts to already-low estimates | Separate evidence from strength |
+| E304 | [Standalone under-800 check](experiments/E304-under-800/RESULT.md) | registered | [Plan](experiments/E304-under-800/plan.md) | Separate new accounts |
 
 ## Registers (continued)
 
