@@ -1,11 +1,14 @@
-/* Keep all four destinations reachable even in a narrow review column. */
-.learning-workspace .learn-nav[data-fluid] { container-type:inline-size; }
+/* Keep all five destinations reachable even in a narrow review column. */
+.learning-workspace .learn-nav[data-fluid] { container-type:inline-size; flex-wrap:wrap; }
 .learning-workspace .learn-nav[data-fluid] .learn-button {
-  flex:1 1 0; padding-inline:clamp(3px,1.7cqi,14px); font-size:clamp(12px,3.34cqi,15px);
-  white-space:normal; min-width:min-content; overflow-wrap:break-word;
+  flex:1 1 auto; padding-inline:clamp(2px,1.2cqi,12px); font-size:clamp(11px,3.2cqi,15px);
+  white-space:normal; min-width:min-content;
 }
 @container (max-width:355px) {
   .learning-workspace .learn-nav[data-fluid] .learn-button { padding:5px 2px; }
+}
+@container (max-width:320px) {
+  .learning-workspace .learn-nav[data-fluid] .learn-button { flex-basis:29%; }
 }
 /* Line the panel up with the right edge of the destinations above it. */
 .learning-embedded .learn-main:has(.study-board) { padding-top:14px; padding-right:0; scrollbar-gutter:auto; scrollbar-width:thin; }
@@ -37,10 +40,6 @@
 .study-actions > :not(.study-primary) { min-height:46px; padding-inline:18px; }
 .study-actions:not(:has(.study-primary)) > button { flex:1; }
 .study-panel .study-icon { flex:none; padding:0; width:38px; min-height:38px; }
-.study-tabs { display:flex; flex:1; gap:4px; padding:4px; background:var(--panel); border:1px solid var(--line); border-radius:11px; }
-.study-panel .study-tabs button { flex:1; min-height:32px; padding:5px 8px; font-size:14px; border-color:transparent; background:transparent; color:var(--ink-2); }
-.study-panel .study-tabs button:hover { color:var(--ink); }
-.study-panel .study-tabs button[aria-pressed="true"] { color:var(--accent); background:color-mix(in srgb,var(--accent) 14%,var(--panel)); }
 @media (max-height:850px) {
   .study-panel, .study-block { gap:8px; }
   .study-block { padding:9px 12px; }
@@ -115,6 +114,7 @@ body > img.setup-drag { position:fixed; z-index:10000; pointer-events:none; tran
   .study-panel .study-edit-tools .learn-button { padding-inline:2px; gap:3px; }
   .study-panel .study-edit-tools .study-icon { width:32px; }
   .study-panel .coach-side .study-switch button { min-width:64px; }
+  .study-panel .coach-stage:not(.is-playing) { max-height:55cqi; }
   .study-panel .study-actions > button { padding-inline:6px; }
   .study-reason { grid-template-columns:74px 1fr; gap:6px; }
 }
@@ -122,7 +122,7 @@ body > img.setup-drag { position:fixed; z-index:10000; pointer-events:none; tran
 /* Coaches: the live portrait stands on the lower edge of its card. */
 .coach-stage {
   display:flex; align-items:flex-end; gap:16px; flex:0 1 auto; min-height:min-content; overflow:hidden; box-sizing:border-box;
-  height:clamp(96px,calc(var(--learn-panel-height,600px)*.72 - 245px),300px); padding:0 16px 0 10px; border:1px solid var(--line); border-radius:14px;
+  height:clamp(96px,calc(var(--learn-panel-height,600px)*.72 - 185px),350px); padding:0 16px 0 10px; border:1px solid var(--line); border-radius:14px;
   background:radial-gradient(circle at 22% 100%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),var(--panel);
   transition:height .45s cubic-bezier(.2,.8,.2,1);
 }
@@ -133,7 +133,7 @@ body > img.setup-drag { position:fixed; z-index:10000; pointer-events:none; tran
 /* Let translated text set the minimum card height without the iframe's intrinsic size. */
 .coach-live { contain:size; flex:none; height:100%; aspect-ratio:680/760; max-width:46%; }
 .coach-copy { padding-block:6px; flex:1; min-width:0; align-self:center; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
-.learn-main .coach-copy h2 { margin:0; overflow-wrap:anywhere; font-size:20px; line-height:1.15; letter-spacing:-.3px; }
+.learn-main .coach-copy h2 { margin:0; overflow-wrap:anywhere; hyphens:auto; font-size:clamp(16px,4.7cqi,20px); line-height:1.15; letter-spacing:-.3px; }
 .coach-rating { font:700 15px var(--font-mono); color:var(--accent); }
 .learn-main .coach-copy p { margin:2px 0 0; font-size:14px; line-height:1.4; color:var(--ink-2); }
 .learn-main .coach-copy .coach-status { font-weight:650; color:var(--ink); }

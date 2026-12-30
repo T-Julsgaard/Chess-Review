@@ -137,8 +137,16 @@
  }
  // Expire finished owners before drawing; a vignette also yields to speech and pointer attention.
  function advance(now){
-  if(act&&now-act.start>=act.spec.duration)endAct();
-  else if(act&&act.idle&&(!canIdle()||window.coachPointerGaze))finishIdle();
+  while(act&&now-act.start>=act.spec.duration){
+   var next=act.next,start=act.start+act.spec.duration;
+   endAct();
+   if(next&&next.length&&!(motion&&motion.matches)){
+    var name=next.shift();
+    act={name:name,spec:ACTS[name],start:start,next:next};
+    mark(name,true);
+   }
+  }
+  if(act&&act.idle&&(!canIdle()||window.coachPointerGaze))finishIdle();
   Object.keys(gestures).forEach(function(n){if(now-gestures[n]>=GESTURES[n].dur)delete gestures[n];});
  }
  function f(n){return n.toFixed(1);}
@@ -220,8 +228,10 @@
  function doBlink(){var t0=performance.now();(function s(){var e=performance.now()-t0,v=0;if(e<80)v=e/80;else if(e<180)v=1-(e-80)/100;blink=Math.max(0,Math.min(1,v));if(e<180)requestAnimationFrame(s);else blink=0;})();}
  (function loop(){setTimeout(function(){doBlink();loop();},2400+Math.random()*2400);})();
  function setEmotion(n){if(!E[n])return;interruptIdle(1800);tgt=Object.assign({},E[n]);var b=document.querySelectorAll('.coach-ctrl [data-emo]');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-emo')===n);}
- // prop action = the big sip, so the viewer's "Toggle prop" works on him too
- function raiseCup(v){if(v!==false)sip();}
+ // Chain the greeting on the rig's own clock. Review's standalone sip stays short.
+ function raiseCup(v){
+  if(v!==false&&perform('sip'))act.next=['burp','throwCan'];
+ }
  var cyc=null,order=['neutral','happy','skeptical','angry','sad','surprised'],ci=0;
  function startCycle(){if(cyc)return;var c=gid(PRE+'cycle');if(c){c.textContent='Auto-cycle: on';c.classList.add('on');}cyc=setInterval(function(){ci=(ci+1)%order.length;setEmotion(order[ci]);},2500);}
  function stopCycle(){if(cyc){clearInterval(cyc);cyc=null;}var c=gid(PRE+'cycle');if(c){c.textContent='Auto-cycle: off';c.classList.remove('on');}}

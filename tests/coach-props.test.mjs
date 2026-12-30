@@ -74,3 +74,21 @@ test('the drinking forearm is painted in front of the sleeve throughout the sip'
   p.advance(2600);
   assert.equal(p.transform('sleeve'), lowered);
 });
+
+test('the uncle greets with one drink, burp and can throw, even when clicked twice', t => {
+  const p = portrait(t, 'drunk_uncle');
+  const active = name => p.node('u-'+name).classList.contains('on');
+  p.raise(true);
+  p.advance(1000);
+  assert.ok(active('sip'));
+  p.raise(true);
+  p.advance(3400);
+  assert.ok(active('burp') && !active('sip'));
+  assert.ok(+p.node('burpfx').getAttribute('opacity') > 0);
+  p.advance(1900);
+  assert.ok(active('throw') && !active('burp'));
+  assert.ok(p.transform('beercan'));
+  p.advance(3000);
+  assert.ok(!active('throw') && !active('sip'));
+  assert.equal(p.transform('beercan'), null);
+});

@@ -90,7 +90,10 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   assert.ok(await run("!!document.querySelector('.study-error')"));
   // Against a coach: the first move starts the game, and the portrait survives the redraws.
   await click('[data-focus="study-Start position"]');
-  await click('[data-focus="study-Play a coach"]');
+  await click('.learn-nav [data-focus=play]');
+  await waitFor(review,"!!document.querySelector('.coach-roster')",'Play');
+  assert.equal(await run("document.querySelector('.learn-nav [aria-current]').textContent"),'Play');
+  assert.equal(await run("document.querySelector('.study-tabs, .study-palette')"),null);
   await click('[data-focus=coach-nature_documentarian]');
   await waitFor(review,"!!document.querySelector('.coach-frame.ready')",'Naturalist');
   await sleep(1280);

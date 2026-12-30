@@ -127,11 +127,13 @@ test('editing leaves the original line and orientation intact until a new positi
   w.submitMove('e2e4');
   const fen=w.currentFen();
   click('Edit position');
+  assert.equal(get('.study-tabs'),null);
   assert.equal(get('.study-actions').children.length,1);
   click('Start position');
   assert.ok(get('[data-focus="study-Analyse new position"]'));
-  click('Play a coach');click('Black');
+  await w.navigate('play');click('Black');
   assert.match(get('.coach-side').textContent,/You play as/);
+  await w.navigate('analysis');
   click('Back to analysis');
   assert.equal(w.flipped,false);
   assert.equal(w.currentFen(),fen);
@@ -141,13 +143,33 @@ test('editing leaves the original line and orientation intact until a new positi
   assert.equal(w.puzzleAnalysis.index,0);
 });
 
+test('Play can use a position from Analysis or reset it without changing the original',async t=>{
+  const {w,get,click}=await setup(t);
+  const fen='r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 18';
+  w.study.typeFen(fen);
+  assert.equal(get('.coach-roster'),null);
+  await w.navigate('play');
+  assert.equal(get('.learn-nav [aria-current]').textContent,'Play');
+  assert.equal(get('.study-tabs, .study-palette'),null);
+  assert.equal(w.currentFen(),fen);
+  assert.equal(w.flipped,true);
+  click('Start position');
+  assert.equal(w.currentFen(),DEFAULT_POSITION);
+  assert.equal(w.flipped,false);
+  await w.navigate('analysis');
+  assert.equal(w.currentFen(),fen);
+  assert.equal(get('.learn-nav [aria-current]').textContent,'Analysis');
+  assert.ok(get('.study-palette'));
+});
+
 test('coach names switch language in place, including the rating label and live portrait',async t=>{
   const {w,get,click}=await setup(t);
-  click('Play a coach');
+  await w.navigate('play');
   const localization=createWorkspaceLocalization(w.root);
   const frame=get('.coach-frame'), first=get('.coach-roster button');
   await loadLanguage('zh-Hans');
   localization.setLanguage(createTranslator('zh-Hans'));
+  assert.equal(get('.learn-nav [aria-current]').textContent,'对弈');
   assert.equal(first.title,'苏联老将');
   assert.equal(first.getAttribute('aria-label'),'苏联老将, 2700');
   assert.equal(get('.coach-stage h2').textContent,first.title);
@@ -164,7 +186,7 @@ test('coach names switch language in place, including the rating label and live 
 
 test('coach selection replays a greeting only on request, respecting motion preferences',async t=>{
   const {w,get,click}=await setup(t);
-  click('Play a coach');
+  await w.navigate('play');
   const portrait=w.study.portrait, events=[];
   t.mock.method(portrait,'send',(...args)=>events.push(args));
   get('[data-focus=coach-professor]').click();
@@ -247,7 +269,7 @@ const until = async (check,what)=>{
 async function coachSetup(t,replies) {
   const engine = coachEngine(replies), a = await setup(t,engine);
   a.w.settings = ()=>({uiAnim:false,moveAnim:false});
-  a.click('Play a coach');
+  await a.w.navigate('play');
   return {...a,log:engine.log,moves:()=>a.w.puzzleAnalysis?.line.join(' '),status:()=>a.get('.coach-status').textContent};
 }
 
@@ -285,9 +307,16 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   assert.equal(log.searches.length,2,'looking back never makes the coach move');
   w.stepPuzzleAnalysis(2);
   click('Analyse game');
+  await until(()=>get('.study-engine'),'the game opens in Analysis');
   assert.ok(log.terminated,'the limited engine is not reused for analysis');
   assert.ok(get('.study-engine'));
   assert.equal(moves(),'e2e4 e7e5');
+  assert.equal(w.page,'analysis');
+  w.submitMove('f1c4');
+  await w.navigate('play');
+  assert.equal(status(),'Your move');
+  assert.equal(moves(),'e2e4 e7e5','analysing a variation leaves the game unchanged');
+  assert.equal(get('.coach-stage h2').textContent,'Ralph');
 });
 
 test('coach premoves preview and play a chain once, starting with Black on a flipped board',async t=>{
@@ -356,6 +385,7 @@ test('coach premoves are cleared on history navigation, takeback and switching t
   square('g1');square('f3');
   assert.ok(w.premove);
   click('Analyse game');
+  await until(()=>get('.study-engine'),'the game opens in Analysis');
   await w.analysisRequest;
   assert.equal(moves(),'d2d4');
   assert.equal(w.pendingOpponent,null);
@@ -390,14 +420,14 @@ test('leaving Learn mid-think resumes the coach’s turn, and an engine failure 
   await until(()=>status()==='The coach could not move.','the failure is shown');
   await w.navigate('openings');
   fail = false;
-  await w.navigate('analysis');
+  await w.navigate('play');
   await until(()=>moves()==='e2e4 e7e5','the coach moves after returning');
   assert.equal(log.searches.length,1);
 });
 
 test('unfinished positions explain why a coach game cannot start',async t=>{
   const {w,get,click} = await coachSetup(t,[]);
-  click('Set up position');click('Clear board');click('Play a coach');
+  await w.navigate('analysis');click('Clear board');await w.navigate('play');
   click('Start game');
   assert.match(get('.study-error').textContent,/king/);
   assert.ok(!w.puzzleAnalysis);
@@ -427,7 +457,7 @@ test('every coach has a rig, a portrait and translated copy',()=>{
   for (const coach of COACHES) assert.match(readFileSync(new URL('../data/coaches-anim/thumbnails/'+coach.id+'.svg',import.meta.url),'utf8'),/<svg/);
   for (const language of WORKSPACE_LANGUAGES) {
     const messages = workspaceMessages(language);
-    for (const text of [...COACHES.flatMap(c=>[c.about,'Coach: '+c.name]),'Play a coach','You play as','Back to analysis','Back to game','Analyse new position','Arrange the pieces or start analysis to play legal moves.','Start game','New game','Analyse game','Take back',
+    for (const text of [...COACHES.flatMap(c=>[c.about,'Coach: '+c.name]),'Learn: Play','You play as','Back to analysis','Back to game','Analyse new position','Arrange the pieces or start analysis to play legal moves.','Start game','New game','Analyse game','Take back',
       'Your move','Thinking…','Looking back','The coach could not move.','Checkmate. You won!','Checkmate. You lost.','Stalemate','Draw']) {
       assert.ok(messages[text],language+': '+text);
     }

@@ -54,10 +54,13 @@ Play moves for both sides and use the arrow keys to revisit positions. Trying a
 different move keeps the original continuation under **Other lines** at the fork.
 Copy the current FEN or the active line as PGN before leaving Learn.
 
-**Play a coach** starts a game from the same position against one of ten coaches,
-rated from 300 to 2700. Stockfish limits its own strength for ratings of 1320 and
-up; the weaker coaches pick from a shallow search and slip more often. Ratings are
-approximate. Take moves back at any time, or open the game in the analysis board.
+Open **Learn → Play** to choose one of ten coaches, rated from 2700 to 300.
+Switch directly from **Analysis** to **Play** to use the position on the board
+for a new game. **Start position** restores the standard starting position.
+You can leave a game and return to it during the same Learn session. Choose
+**Analyse game** to explore a copy of the moves without changing the game.
+Stockfish limits its own strength for ratings of 1320 and up. The weaker coaches
+pick from a shallow search and slip more often. Ratings are approximate.
 
 For **Chess.com bot games**, open the finished game with its move list and result
 visible and choose **Analyze with Chess Review**. The extension replays the moves
