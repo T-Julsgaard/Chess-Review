@@ -1,6 +1,6 @@
 # From the repository root. Read only committed code and evidence in a new
 # export. Keep the existing guarded data snapshot and Git object database.
-param([ValidateSet('study','prepare')][string]$Task='study')
+param([ValidateSet('study','prepare','followup')][string]$Task='study')
 $ErrorActionPreference = 'Stop'
 $study = 'research/experiments/E291-error-direction'
 $oldSource = $env:E281_SOURCE
