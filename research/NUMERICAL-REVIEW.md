@@ -15,6 +15,11 @@ against independent judgments and address novice bias separately.
 remaining tradeoffs for both methods. No performance gain cleared a
 same-result tactical test. The [review pilot](experiments/E289-beginner-validation/human.md)
 is prepared, with recruitment and independent ratings pending.
+[E290](experiments/E290-beginner-peers/RESULT.md) rejected all new
+moves-only settings and expanded the beginner database. Both builds
+gave unchanged local ranks at 1000+ and closer peers below 800.
+Distribution gains below 1000 were inconclusive. Keep separate
+checks for 800–999 and 1000–1399 in future studies.
 The [index](INDEX.md) tracks decisions. No change
 to production scoring or monitoring is authorized by these studies.
 

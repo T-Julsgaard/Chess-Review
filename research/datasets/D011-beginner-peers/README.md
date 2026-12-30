@@ -31,3 +31,26 @@ if ($LASTEXITCODE -eq 0) { node "$study/collect.mjs" resume }
 Status is a saved checkpoint and can outlive the controller. Only
 run one controller at a time. Restart rechecks signatures and repeats
 unfinished games only. Do not overwrite registered inventories.
+
+## Consumption
+
+E290 used both stages. The 400 games are consumed as confirmation.
+Do not select models on this panel. [Reference](reference-scores.json)
+covers 300 D010 training games. [Test](test-scores.json) covers the 400
+new games. Its search counters are cumulative over both stages. The
+[compact peer database](../../experiments/E290-beginner-peers/expanded.json.gz)
+contains the original 5,682 E288 rows, followed by 560 below-1000
+rows from the reference games only. Preserve the prefix boundary.
+Each row holds a rating and two quality scores, with no account or game ID.
+Use only under the same source guard, with the [development hashes](../../experiments/E290-beginner-peers/develop.json).
+
+The pilot used 12 games per build and projected 15.06 minutes of search
+and 11,829,462 checkpoint bytes. Collection took 1,116 seconds including
+admission, cache validation and final checks. Both builds covered 42,227
+plies each at 20,000 nodes with single-thread cold resets, full histories
+and exact restrictions. Up to 12 concurrent workers, 126,692 calls and
+13,879 cache hits, 11,475,587 checkpoint bytes and 1,035,609 compressed
+observation bytes across the four files. Receipt and per-game hashes in
+`research/runs/E290/search/`. A completed run reuses the registered
+inventories via the [study reader](../../experiments/E290-beginner-peers/source.mjs).
+See the [study report](../../experiments/E290-beginner-peers/RESULT.md).

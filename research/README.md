@@ -28,6 +28,10 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[E290](experiments/E290-beginner-peers/RESULT.md) grew the beginner
+peer reference from 364 to 924. The peers were closer but the
+accuracy gain remains uncertain. No moves-only setting passed
+intermediate safeguards. See the [development tradeoffs](experiments/E290-beginner-peers/tradeoffs.svg).
 [E289](experiments/E289-beginner-validation/RESULT.md) reduced beginner
 overestimation with more training games but exceeded error limits
 for ordinary and intermediate players. Neither closer peers nor the
@@ -44,6 +48,7 @@ explains why this cannot establish a game's Elo.
 
 | Question | Evidence | What remains |
 |---|---|---|
+| Can we reduce beginner bias safely? | [E290](findings/F034-beginner-peers.md) found that pooled intermediate gains hid losses at 1000–1399. Peer tail balance worsened at 800–999. | Protect each band and test the effect of opponent mix on fresh accounts. |
 | Does comparing with peers help? | [E282](experiments/E282-rating-models/RESULT.md) improved predicted quality distributions. The adjusted rating failed the later-game test. | Validate the meaning of the comparison separately from any rating adjustment. |
 | Do estimates survive absent clocks and sparse peers? | [E283](experiments/E283-performance-review/RESULT.md) bounded the clock effect and prototyped separate views. | Test actual missing clocks, short games and whether people understand each view. |
 | Can we better predict high ratings? | [E284](experiments/E284-high-ratings/RESULT.md) reduced 2200+ error across both engines. For 2500+ players, estimates still averaged about 446 points low with clocks. | Keep elite cases as regression checks. Prioritize beginner bias, ordinary players and coverage below 2500. |
