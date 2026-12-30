@@ -9,3 +9,7 @@ Decision scope is a default change versus asset removal. Neither is authorized b
 * Audit install bytes, startup fallback, settings, saved and imported games, rating experiments, annotation paths, previews, profile analysis, coaches, packaging and rollback. Run the repository checks. Block removal for uncovered dependencies or unvalidated regressions. Faster alone cannot justify switching. A default change also needs representative paired user-level latency and independent quality evidence across rating bands, particularly beginners.
 
 Store the data admission receipt, environment, code and engine hashes and per-run evidence locally. Publish compact aggregates and limitations. No game uploads or runtime dependency changes.
+
+## Additional integration check
+
+Added during CLI timing, before the Chrome test. Use an isolated unpacked copy in headless Chrome with four workers, cleared local storage, the same three games in context mode and the first also in Moves only. Alternate engine order, record navigation to both numerical results with analysis complete, check actual build, depth, worker count and fallback, and compare the results with the single-worker replay. One observation per condition. Run timed Chrome jobs separately from the other engine benchmarks.

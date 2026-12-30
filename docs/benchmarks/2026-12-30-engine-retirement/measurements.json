@@ -1,0 +1,514 @@
+{
+  "revision": "ee7bd851194e30c4d59c40c643f49157130309b3",
+  "node": "v26.13.0",
+  "started": "2026-12-30T20:04:40.197Z",
+  "hashes": {
+    "scripts/bench/engine-retirement.mjs": "2121ed288cf12f859bf30d7a38924872696b24d3634b1d7ad953ebae48f905f7",
+    "analysis.js": "f8d785a397eec667844c09d5b605bbfdda359507d36285bbcb850a4aab4269c3",
+    "lib/chess.js": "65c729b7655f39511bf87c6de26c5656dc451550edd7f516c456e75c5363bbf9",
+    "data/book.json": "5979cc4d38dc4a28368db1077167eae175650497c30a35cd754aaa2cc7ab98b2",
+    "data/calibration.json": "89b58ec7bcf3275141ec84a1af6c148602dc11ffa196c14d2e7d023088f2c5ed",
+    "lib/public-scoring.js": "8153fb5fc01f11538036a4f6c365fda047a2c6f9425be1d5e594d620f10d1ca3",
+    "lib/calibrated-review.js": "147fd118031afe932763e247b12c764be1a66e95fb06a1181ad6f8fe1658c739",
+    "lib/calibrated-search.js": "7ac614d20dcff78db4acde5f83e91a366b001984641fce44943d39ec00fc4a89",
+    "tests/helpers/app.mjs": "119251c90f4bb2d933b83def3c442ed55510d0992a1d8b3ed051f8c405f7ba1e",
+    "tools/calibration/engine.mjs": "bdabbbd34fd625ab9f946a3caac59a8f8275c4fe3d7ad5bb1a66d8b1cc911afe",
+    "tools/calibration/engine-host.cjs": "550a0ecd1a13ab12401ddc3c979b2aadc6a0c2d2efebda9f2f4816e742e3b95c",
+    "engine/stockfish-nnue.js": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+    "engine/stockfish-nnue.wasm": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+    "engine/stockfish-19-lite-single.js": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "engine/stockfish-19-lite-single.wasm": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "scratch/stockfish-reference/package/src/stockfish-18-single.js": "0c745dded6825d54a925095aa2698b38d95895b02e4c3560e9dc4e2af36163af",
+    "scratch/stockfish-reference/package/src/stockfish-18-single.wasm": "f611ac05ddb248fe975a4f180ac9fec7f7fb650f8f17f5fe4230fcc0fe6419c7",
+    "scratch/stockfish-reference/package/bin/stockfish-19-single.js": "72772f8bdd7353e4e24245d946bb831f56bcccf02fa16a779c1b92a6c00e5cc2",
+    "scratch/stockfish-reference/package/bin/stockfish-19-single.wasm": "8725c26572762617fd96b2ea83ff130e6640b85815890d682bf8c49db0820721"
+  },
+  "games": [
+    {
+      "id": "oneIHkm8",
+      "moves": "260f516671478632e0286d8bab684869138e8b37479051eee40a9fca64ffd484"
+    },
+    {
+      "id": "aQ903hcx",
+      "moves": "6bb404eebe6f6242b153376926dd9ccd755271700a33ee2bb4560809b9e2f177"
+    },
+    {
+      "id": "nhuWmN0z",
+      "moves": "fdce0e6e991a4b0ab849956833840d289b4ecb23138378ee250cb4606916c49f"
+    }
+  ],
+  "cli": {
+    "pilot": false,
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "workers": 10,
+    "bytes": {
+      "nnue": {
+        "raw": 7316081,
+        "deflate": 5622719
+      },
+      "sf19lite": {
+        "raw": 1808986,
+        "deflate": 1188617
+      }
+    },
+    "timings": [
+      [
+        {
+          "key": "nnue",
+          "startup": 247.97450000000026,
+          "ms": 76983.7797,
+          "searches": 155,
+          "recoveries": 0
+        },
+        {
+          "key": "sf19lite",
+          "startup": 208.53570000000764,
+          "ms": 9259.578300000008,
+          "searches": 158,
+          "recoveries": 5
+        },
+        {
+          "key": "extra",
+          "startup": 263.14860000000044,
+          "ms": 6206.1829,
+          "searches": 156,
+          "recoveries": 2
+        }
+      ],
+      [
+        {
+          "key": "sf19lite",
+          "startup": 178.92840000000433,
+          "ms": 12368.453999999998,
+          "searches": 145,
+          "recoveries": 4
+        },
+        {
+          "key": "nnue",
+          "startup": 538.676999999996,
+          "ms": 60351.03570000001,
+          "searches": 144,
+          "recoveries": 0
+        },
+        {
+          "key": "extra",
+          "startup": 545.4812000000093,
+          "ms": 13473.755400000024,
+          "searches": 147,
+          "recoveries": 1
+        }
+      ],
+      [
+        {
+          "key": "nnue",
+          "startup": 430.8442000000214,
+          "ms": 45681.7291,
+          "searches": 113,
+          "recoveries": 0
+        },
+        {
+          "key": "sf19lite",
+          "startup": 317.2307000000146,
+          "ms": 10792.649399999995,
+          "searches": 119,
+          "recoveries": 3
+        },
+        {
+          "key": "extra",
+          "startup": 341.1982999999891,
+          "ms": 6884.683400000009,
+          "searches": 113,
+          "recoveries": 1
+        }
+      ]
+    ],
+    "shifts": {
+      "accuracy": [
+        -0.7892035978369947,
+        -1.7236140160063655,
+        -0.8152831709994786,
+        -3.857548078662006,
+        -2.9329269948751033,
+        0.6842952552037076
+      ],
+      "context": [
+        748.6177278731293,
+        586.7828190915486,
+        459.339858227743,
+        389.94954764426666,
+        727.517201648458,
+        1151.6494701832416
+      ],
+      "moves": [
+        -13.340706628973294,
+        24.064819114423244,
+        7.910252214447382,
+        -58.15941457897475,
+        -168.1688227018849,
+        7.549904887206594
+      ]
+    },
+    "methods": [
+      [
+        [
+          [
+            "context",
+            false
+          ],
+          [
+            "context",
+            false
+          ]
+        ],
+        [
+          [
+            "context",
+            false
+          ],
+          [
+            "context",
+            false
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "context",
+            false
+          ],
+          [
+            "context",
+            false
+          ]
+        ],
+        [
+          [
+            "context",
+            false
+          ],
+          [
+            "context",
+            false
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "moves",
+            true
+          ],
+          [
+            "moves",
+            true
+          ]
+        ],
+        [
+          [
+            "context",
+            false
+          ],
+          [
+            "context",
+            false
+          ]
+        ]
+      ]
+    ],
+    "roots": 251,
+    "recommendationsChanged": 85,
+    "mateSignChanged": 3,
+    "categoriesChanged": 92,
+    "seriousChanged": 17,
+    "referenceDisagreement": 53,
+    "referenceChecks": {
+      "full18": {
+        "searches": 522,
+        "recovered": 2,
+        "depth": {
+          "mean": 23.3544061302682,
+          "max": 245
+        },
+        "largePlayedLoss": 17
+      },
+      "full19": {
+        "searches": 519,
+        "recovered": 6,
+        "depth": {
+          "mean": 23.909441233140655,
+          "max": 245
+        },
+        "largePlayedLoss": 4
+      }
+    },
+    "nnue": {
+      "serious": 36,
+      "brilliantChecks": 0,
+      "bothRegret": 0,
+      "bothMiss": 0,
+      "bothExtra": 1,
+      "full18": {
+        "match": 169,
+        "regret": {
+          "mean": 0.004219522331726192,
+          "max": 0.1321025683772237
+        },
+        "large": 3,
+        "lossError": {
+          "mean": 0.010735135602840593,
+          "max": 0.1321025683772237
+        },
+        "miss": 3,
+        "extra": 1
+      },
+      "full19": {
+        "match": 173,
+        "regret": {
+          "mean": 0.0029548402135834008,
+          "max": 0.053639134925315246
+        },
+        "large": 0,
+        "lossError": {
+          "mean": 0.013505462473578648,
+          "max": 0.12237789368395424
+        },
+        "miss": 0,
+        "extra": 11
+      }
+    },
+    "sf19lite": {
+      "serious": 35,
+      "brilliantChecks": 0,
+      "bothRegret": 0,
+      "bothMiss": 0,
+      "bothExtra": 1,
+      "full18": {
+        "match": 173,
+        "regret": {
+          "mean": 0.004847581015115435,
+          "max": 0.11327563625070665
+        },
+        "large": 2,
+        "lossError": {
+          "mean": 0.014258336102681545,
+          "max": 0.20749055651484336
+        },
+        "miss": 6,
+        "extra": 1
+      },
+      "full19": {
+        "match": 177,
+        "regret": {
+          "mean": 0.004279678192879251,
+          "max": 0.07439272192549445
+        },
+        "large": 0,
+        "lossError": {
+          "mean": 0.013788112334414905,
+          "max": 0.15638163030540564
+        },
+        "miss": 0,
+        "extra": 8
+      }
+    }
+  },
+  "chrome": {
+    "browser": "Chrome/159.0.8154.113",
+    "smoke": false,
+    "rows": [
+      {
+        "index": 0,
+        "mode": "context",
+        "build": "nnue",
+        "ms": 17863.5032,
+        "active": 4,
+        "plies": 88,
+        "methods": [
+          "context",
+          "context"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "mode": "context",
+        "build": "sf19lite",
+        "ms": 3644.562600000001,
+        "active": 4,
+        "plies": 88,
+        "methods": [
+          "context",
+          "context"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -2.2737367544323206e-13
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "mode": "moves",
+        "build": "sf19lite",
+        "ms": 3648.762300000002,
+        "active": 4,
+        "plies": 88,
+        "methods": [
+          "moves",
+          "moves"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "mode": "moves",
+        "build": "nnue",
+        "ms": 12924.606699999997,
+        "active": 4,
+        "plies": 88,
+        "methods": [
+          "moves",
+          "moves"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "mode": "context",
+        "build": "sf19lite",
+        "ms": 5843.303599999999,
+        "active": 4,
+        "plies": 81,
+        "methods": [
+          "context",
+          "context"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            -1.4210854715202004e-14,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "mode": "context",
+        "build": "nnue",
+        "ms": 14820.181899999996,
+        "active": 4,
+        "plies": 81,
+        "methods": [
+          "context",
+          "context"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "mode": "context",
+        "build": "nnue",
+        "ms": 18920.111500000006,
+        "active": 4,
+        "plies": 82,
+        "methods": [
+          "moves",
+          "moves"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "mode": "context",
+        "build": "sf19lite",
+        "ms": 4722.611700000009,
+        "active": 4,
+        "plies": 82,
+        "methods": [
+          "context",
+          "context"
+        ],
+        "changedChoices": 0,
+        "changedLabels": 0,
+        "differences": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+}
