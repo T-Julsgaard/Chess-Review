@@ -27,7 +27,10 @@ This runs one local worker and can be cancelled. Extra scores are discarded
 on changing games, restarting analysis or closing the tab. Return to
 **Current** to restore the usual display. Change the actual Stockfish build
 or regular rating method under the separate **Settings → Engine** category.
-See [P013](promotions/P013-developer-rating-comparison.md) for reproduction and limits.
+See the [22-review check](promotions/P013-developer-rating-comparison.md#owner-comparison-check)
+for the figures from the extension. In the SF19 queen-loss example, Model test
+is 500 below Current and 300 above Moves only. Use Moves only as the baseline
+when comparing strength estimates.
 
 [Open the current offline comparison](experiments/E307-rating-details/review.html)
 in a browser from the local checkout. Select either player’s

@@ -91,3 +91,54 @@ and no errors.
 
 These are regression examples only. See the local commit introducing this
 record for the implementation. No model replacement approved.
+
+## Owner comparison check
+
+2026-12-30. Replayed the developer controls in Chrome 159 at `d764e0be`. The two
+Stockfish builds are reviewers. Current, Preview and Model test are views
+of the estimates. To compare the two strength models, hold the game and
+reviewer fixed and read **Moves only → Model test**.
+
+| White's example | Reviewer | Current | Preview | Moves only | Model test |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 3200 header, SF18 choices | SF19 Lite | 2600 | 2600 | 2600 | 2200 |
+| Same game | SF18 NNUE | 3150 | 3150 | 3150 | 2450 |
+| 3200 header, SF19 choices | SF19 Lite | 2900 | 2900 | 2900 | 2350 |
+| Same game | SF18 NNUE | 2250 | 2250 | 2250 | 2050 |
+| Early queen loss, 1500 | SF19 Lite | 1600 | Limited | 800 | 1100 |
+| Same game | SF18 NNUE | 1300 | 1300 | 700 | 1100 |
+| Two-move mate, 1500 | SF19 Lite | 300 | Too short | — | Too short |
+| Same game | SF18 NNUE | 600 | Too short | — | Too short |
+
+The table uses the regular recorded-rating setting. In the 3200 examples
+both builds fell back to Moves only. E284 gave lower numbers even on the
+reviewer's own perfect first-choice line. The 3200 headers are hypothetical,
+so these examples test responsiveness and cannot measure prediction error.
+For the queen loss on SF19, the panel's difference from Current is −500
+but the strength-model difference is **+300**. They answer different questions.
+
+**Coverage.** Reused the [E307 case matrix](../experiments/E307-rating-details/check.mjs)
+and the [E300 beginner case](../experiments/E300-browser-ratings/cases.mjs)
+on each build, one worker, depth setting 8, no clocks, E284 assumed 3+0.
+The guarded loader checked the synthetic lines and receipt. Compared the
+20 matching runs with the archived [E307 results](../experiments/E307-rating-details/test-results.json)
+by PGN hash. Both sides matched raw baseline ratings, accuracy, decision counts,
+methods, preview estimates, first-choice counts, sources, warnings and fallback
+explanations. Across all 22 runs the three views preserved the review batch,
+analysis key, selected move, raw ratings, rating method and presence of saved
+fixed-node scores. Three SF18 reviews needed the separate calculation.
+
+In eight pairs with identical games the Moves only row matched selecting
+Moves only directly, and the experimental estimates did not depend on the
+regular rating setting. On each reviewer's own line, substituting 700, 1500,
+3200 or missing headers left both strength estimates unchanged. These checks
+cover repeated inputs and settings, not 22 independent human games.
+
+**Still outside the switch.** The expanded beginner peer proposal
+([E292](../experiments/E292-peer-confirmation/RESULT.md)), exceptional-play
+rankings ([E299](../experiments/E299-independent-ranks/RESULT.md)), multi-game
+estimates ([E297](../experiments/E297-longer-history/RESULT.md)) and
+downward corrections ([E308](../experiments/E308-protected-corrections/RESULT.md))
+remain separate experiments. No replacement peer model passed all checks.
+The [E303 results](../experiments/E303-beginner-evidence/RESULT.md#can-one-game-predict-strength)
+are the appropriate reference for average strength error on real games.
