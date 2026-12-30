@@ -127,8 +127,6 @@
  <!-- ======== DRINKING ARM + BEER CAN (engine poses arm, sleeve and grip together) ======== -->
  <g id="props">
   <path id="upperarm" d="M131.3 595.9 A27 27 0 0 1 184.9 602.5 L170.8 699.1 A25 25 0 0 1 121.2 692.9 Z" fill="#ECC39C"/>
-  <path id="forearm" d="M158.0 717.9 A25 25 0 0 1 134.0 674.1 L291.4 596.2 A18 18 0 0 1 308.6 627.8 Z" fill="#ECC39C"/>
-  <path id="armshade" d="M172.1 700.0 L259.5 647.7" stroke="#D89A6E" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.4"/>
   <g id="sleeve" transform="translate(168 520) rotate(7.1) scale(1 1.000) translate(-168 -520)">
    <path d="M120 520 A48 48 0 0 1 216 520 L220 630 Q168 644 114 630 Z" fill="#2E5E8C"/>
    <path d="M114 630 Q168 644 220 630" stroke="#27517A" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -136,6 +134,9 @@
    <g transform="translate(164 548) scale(1)"><circle r="11" fill="#D85A6A"/><circle cx="-13" cy="-7" r="9" fill="#D85A6A"/><circle cx="12" cy="-9" r="9" fill="#D85A6A"/><circle cx="-8" cy="11" r="9" fill="#D85A6A"/><circle cx="9" cy="11" r="9" fill="#D85A6A"/><circle r="4.5" fill="#F0C04A"/></g>
    <path d="M144 602 Q164 586 186 594 M152 610 Q168 600 184 605" stroke="#5E8A4A" stroke-width="5" fill="none" stroke-linecap="round"/>
   </g>
+  <!-- The bent forearm crosses in front of the short sleeve. -->
+  <path id="forearm" d="M158.0 717.9 A25 25 0 0 1 134.0 674.1 L291.4 596.2 A18 18 0 0 1 308.6 627.8 Z" fill="#ECC39C"/>
+  <path id="armshade" d="M172.1 700.0 L259.5 647.7" stroke="#D89A6E" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.4"/>
   <g id="cangrip">
    <path d="M294 582 Q282 606 292 630 Q304 648 330 644 L330 576 Q306 568 294 582 Z" fill="#DFAF85"/>
    <g id="beercan">

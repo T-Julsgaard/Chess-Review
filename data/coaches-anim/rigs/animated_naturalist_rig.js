@@ -118,12 +118,12 @@
   move(headrig,b.headY||b.headR,'translate(0 '+n(b.headY)+') rotate('+n(b.headR)+' 340 450)');
   var y=b.torsoY,k=b.camK,lift='translate(0 '+n(y)+')';
   move(torso,y,lift);move(collarrig,y,lift);move(shoulders,y,lift);
-  var x=26-66*k+b.camX,cy=16-346*k+y*.5+b.camY,r=b.camR-3*k,rad=r*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
+  var x=26-50*k+b.camX,cy=16-305*k+y*.5+b.camY,r=b.camR-1.5*k,rad=r*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
   // Same mapping as the camera's transform, for points that must meet it.
   function onCam(px,py){px-=320;py-=642;return [320+x+px*cos-py*sin,642+cy+px*sin+py*cos];}
   attr(cam,'transform','translate('+n(x)+' '+n(cy)+') rotate('+n(r)+' 320 642)');
-  drawArm(lensArm,[186,518+y],[lerp(144,92,k),lerp(760,520,k)+y*.5],onCam(246,730));
-  drawArm(gripArm,[494,518+y],[lerp(548,556,k),lerp(720,476,k)+y*.5],onCam(438,670));
+  drawArm(lensArm,[186,518+y],[lerp(144,136,k),lerp(730,610,k)+y*.5],onCam(244,713));
+  drawArm(gripArm,[494,518+y],[lerp(548,550,k),lerp(720,565,k)+y*.5],onCam(436,664));
   var l=onCam(256,610),t=onCam(390,614);
   attr(strap,'d','M'+pt([300,470+y])+' Q'+pt([lerp(278,250,k),lerp(560,500,k)+y*.7])+' '+pt(l)+' M'+pt([380,470+y])+' Q'+pt([lerp(408,396,k),lerp(560,500,k)+y*.7])+' '+pt(t));
   var f=Math.max(0,b.flash),s=1+.5*f;

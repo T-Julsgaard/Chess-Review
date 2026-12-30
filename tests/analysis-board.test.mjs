@@ -6,7 +6,8 @@ import {PositionEditor, checkedPosition, EMPTY} from '../lib/learning/position-e
 import {LearningWorkspace} from '../lib/learning/workspace.js';
 import {COACHES, chooseMove, engineOptions, searchPlan} from '../lib/learning/coaches.js';
 import {workspaceMessages} from '../lib/i18n/workspace-messages.js';
-import {WORKSPACE_LANGUAGES} from '../lib/i18n/languages.js';
+import {WORKSPACE_LANGUAGES, createTranslator, loadLanguage} from '../lib/i18n/index.js';
+import {createWorkspaceLocalization} from '../lib/i18n/workspace.js';
 import {readFileSync} from 'node:fs';
 
 async function setup(t,engine) {
@@ -140,6 +141,27 @@ test('editing leaves the original line and orientation intact until a new positi
   assert.equal(w.puzzleAnalysis.index,0);
 });
 
+test('coach names switch language in place, including the rating label and live portrait',async t=>{
+  const {w,get,click}=await setup(t);
+  click('Play a coach');
+  const localization=createWorkspaceLocalization(w.root);
+  const frame=get('.coach-frame'), first=get('.coach-roster button');
+  await loadLanguage('zh-Hans');
+  localization.setLanguage(createTranslator('zh-Hans'));
+  assert.equal(first.title,'苏联老将');
+  assert.equal(first.getAttribute('aria-label'),'苏联老将, 2700');
+  assert.equal(get('.coach-stage h2').textContent,first.title);
+  assert.equal(frame.title,first.title);
+  get('[data-focus=coach-life_coach]').click();
+  await Promise.resolve();
+  assert.equal(get('.coach-stage h2').textContent,'朱莉');
+  const julie=get('.coach-frame');
+  localization.setLanguage(createTranslator('en'));
+  assert.equal(get('.coach-frame'),julie);
+  assert.equal(julie.title,'Julie');
+  assert.equal(get('.coach-stage h2').textContent,'Julie');
+});
+
 test('coach selection replays a greeting only on request, respecting motion preferences',async t=>{
   const {w,get,click}=await setup(t);
   click('Play a coach');
@@ -231,12 +253,15 @@ async function coachSetup(t,replies) {
 
 test('moving a piece starts a coach game without any engine advice on screen',async t=>{
   const {w,get,click,log,moves,status} = await coachSetup(t,['e7e5','b8c6']);
-  assert.equal(w.root.querySelectorAll('.coach-roster button').length,COACHES.length);
+  assert.deepEqual([...w.root.querySelectorAll('.coach-roster button')].map(b=>b.title),COACHES.map(c=>c.name));
+  assert.equal(get('.coach-stage h2').textContent,'Old Soviet');
+  assert.equal(get('[data-focus="study-Flip board"]'),null);
   get('[data-focus=coach-mentor]').click();
   assert.equal(get('.coach-stage h2').textContent,'Ralph');
   const frame = get('.coach-live iframe');
   w.submitMove('e2e4');
   assert.equal(status(),'Thinking…');
+  assert.equal(get('[data-focus="study-Flip board"]'),null);
   w.submitMove('d7d5');
   await until(()=>moves()==='e2e4 e7e5','the coach replies');
   assert.equal(status(),'Your move');
@@ -308,12 +333,14 @@ test('unfinished positions explain why a coach game cannot start',async t=>{
 
 test('coaches are ordered by rating, and weaker ones slip further from the best move',()=>{
   const ratings = COACHES.map(c=>c.rating);
-  assert.deepEqual(ratings,ratings.toSorted((a,b)=>a-b));
-  assert.equal(COACHES[0].id,'drunk_uncle');
+  assert.deepEqual(ratings,ratings.toSorted((a,b)=>b-a));
+  assert.equal(COACHES[0].id,'old_soviet');
+  assert.equal(COACHES[1].id,'kid_prodigy');
+  assert.equal(COACHES.at(-1).id,'drunk_uncle');
   const lines = [[100,'e2e4'],[60,'d2d4'],[-300,'g2g4']].map(([cp,pv])=>({score:{cp},pv}));
   const share = (coach,move)=>Array.from({length:1000},(_,i)=>chooseMove(coach,{bestmove:'e2e4',lines},()=>i/1000)).filter(m=>m===move).length;
   const weak = COACHES.filter(c=>c.slip);
-  for (let i=1;i<weak.length;i++) assert.ok(share(weak[i],'g2g4')<share(weak[i-1],'g2g4'));
+  for (let i=1;i<weak.length;i++) assert.ok(share(weak[i],'g2g4')>share(weak[i-1],'g2g4'));
   for (const coach of COACHES) {
     assert.equal(engineOptions(coach).UCI_LimitStrength,!coach.slip);
     assert.ok(searchPlan(coach).depth<=20);
@@ -328,7 +355,7 @@ test('every coach has a rig, a portrait and translated copy',()=>{
   for (const coach of COACHES) assert.match(readFileSync(new URL('../data/coaches-anim/thumbnails/'+coach.id+'.svg',import.meta.url),'utf8'),/<svg/);
   for (const language of WORKSPACE_LANGUAGES) {
     const messages = workspaceMessages(language);
-    for (const text of [...COACHES.map(c=>c.about),'Play a coach','You play as','Back to analysis','Back to game','Analyse new position','Arrange the pieces or start analysis to play legal moves.','Start game','New game','Analyse game','Take back',
+    for (const text of [...COACHES.flatMap(c=>[c.about,'Coach: '+c.name]),'Play a coach','You play as','Back to analysis','Back to game','Analyse new position','Arrange the pieces or start analysis to play legal moves.','Start game','New game','Analyse game','Take back',
       'Your move','Thinking…','Looking back','The coach could not move.','Checkmate. You won!','Checkmate. You lost.','Stalemate','Draw']) {
       assert.ok(messages[text],language+': '+text);
     }

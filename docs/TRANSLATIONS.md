@@ -43,12 +43,14 @@ Run `node --test tests/manifest-locales.test.mjs` to check package coverage.
   are worded by a phrasebook for each language; see below. The coach's own
   replies are not part of them.
 
+Learn and Settings share the `Coach: ` rows in `workspace-messages.js`. Translate character titles and use the local spelling of Julie and Ralph. Player names are left alone.
+
 Some text inside Settings stays English on purpose:
 
 - **Move grades** (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake,
   Miss, Blunder). These names match the review badges.
   `tests/i18n.test.mjs` fails if one is added to a catalog.
-- **Names**: coach characters, piece sets, font families, Lichess and the Stockfish builds.
+- **Names**: piece sets, font families, Lichess and the Stockfish builds.
 - **Numbers with units** (px, ms, MB, %).
 
 Arabic uses the existing layout for Settings and the rest of the interface.

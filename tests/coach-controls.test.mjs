@@ -261,7 +261,7 @@ test('removing or switching coaches cancels pending reactions and old prop timer
   const S = loadGame(a, '1. e4 e5');
   S.idx = 1; S.classif[1] = 'brilliant';
   const old = mountedCoach(a, ui, 'professor');
-  advance(250); // Raise the professor's book; its lowering timer is now pending.
+  advance(250); // Raise the professor's pipe; its lowering timer is now pending.
   S.idx = 2; S.classif[2] = 'blunder'; a.call('coachReactPly', 2);
   S.settings.coach = ''; a.call('renderCoachAvatar');
   const oldCount = old.messages.length;

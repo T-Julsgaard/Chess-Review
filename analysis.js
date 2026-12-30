@@ -4637,7 +4637,7 @@ const COACH_SPECIAL = {
   drunk_uncle: { cmd: "sip" },
   conspiracy_theorist: { cmd: "findThread" },
   nature_documentarian: { cmd: "takePhoto" },
-  professor: { toggle: true },     // raise book, then lower
+  professor: { toggle: true },     // lift the pipe, then put it away
   kid_prodigy: { toggle: true },   // hoist trophy, then lower
   life_coach: { journal: true },   // open journal, then close
 };
@@ -7364,7 +7364,7 @@ function coachPicker() {
   const opts = [["", "No coach"], ...COACH_LIST.filter(([id]) => COACH_RIGS[id])];
   const portrait = (id, label) => el("span", { class: "coach-choice" },
     id ? el("img", { class: "coach-thumbnail", src: browserAPI.runtime.getURL("data/coaches-anim/thumbnails/" + id + ".svg"), alt: "", width: 28, height: 32 }) : null,
-    el("span", {}, label));
+    el("span", {}, i18n.workspaceExact("Coach: " + label) ?? label));
   const dropdown = ddField(cur, opts, (v) => setCoach(v), portrait);
   dropdown.classList.add("coach-dropdown", "set-dropdown-down");
   return el("div", { class: "set-row" }, el("span", { class: "set-lbl" }, "Coach"), dropdown);

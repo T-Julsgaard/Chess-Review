@@ -60,19 +60,19 @@
 
   <!-- drawn around the spine at x=0 -->
   <g id="book" transform="translate(300 552) rotate(-4)">
-   <rect x="-3" y="0" width="87" height="148" rx="8" fill="#8A5A34"/>
-   <path d="M0 6 Q40 -1 78 6 L78 142 Q40 135 0 142 Z" fill="#F6EFDC"/>
-   <path d="M10 26 Q40 19 68 25 M10 42 Q40 35 68 41 M10 58 Q40 51 68 57 M10 74 Q40 67 68 73" stroke="#C9BFA8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-   <path d="M10 92 Q26 86 42 89" stroke="#A98F5E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-   <g id="jopen" transform="scale(0 1)">
-    <rect x="-84" y="0" width="87" height="148" rx="8" fill="#8A5A34"/>
-    <path d="M0 6 Q-40 -1 -78 6 L-78 142 Q-40 135 0 142 Z" fill="#F6EFDC"/>
-    <path d="M-68 25 Q-40 19 -10 26 M-68 41 Q-40 35 -10 42 M-68 57 Q-40 51 -10 58 M-68 73 Q-40 67 -10 74 M-68 89 Q-40 83 -10 90 M-68 105 Q-40 99 -28 101" stroke="#C9BFA8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M0 6 L0 142" stroke="#D9CFB4" stroke-width="3"/>
+   <!-- From the viewer's side only the leather and the top edges of the pages show. -->
+   <g id="jback" transform="scale(0 1)">
+    <path d="M0 4 Q-40 -16 -79 -12 L-79 12 H0Z" fill="#F6EFDC"/>
+    <path d="M0 5 Q-40 -11 -78 -7" stroke="#C9BFA8" stroke-width="2" fill="none"/>
+    <rect x="-84" width="85" height="148" rx="7" fill="#98623B"/>
+    <rect x="-76" y="8" width="64" height="132" rx="5" fill="none" stroke="#6E4426" stroke-width="1.8" stroke-dasharray="4 5"/>
+    <path d="M-50 -10 V16 L-44 10 L-38 16 V-8Z" fill="#BB5851"/>
    </g>
-   <g id="jclosed">
+   <g id="jfront">
+    <path d="M0 4 Q40 -16 79 -12 L79 12 H0Z" fill="#F6EFDC"/>
+    <path d="M0 5 Q40 -11 78 -7" stroke="#C9BFA8" stroke-width="2" fill="none"/>
     <rect x="-3" y="0" width="87" height="148" rx="8" fill="#8A5A34"/>
-    <path d="M5 0 L11 0 L11 148 L5 148 Q-3 148 -3 140 L-3 8 Q-3 0 5 0 Z" fill="#6E4426"/>
+    <rect x="-3" width="12" height="148" rx="5" fill="#6E4426"/>
     <rect x="17" y="8" width="59" height="132" rx="5" fill="none" stroke="#6E4426" stroke-width="1.8" stroke-dasharray="4 5"/>
     <rect x="62" y="16" width="8" height="88" rx="4" fill="#2A2A2E"/>
     <rect x="60" y="20" width="12" height="20" rx="3" fill="#C9A24A"/>

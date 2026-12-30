@@ -137,6 +137,16 @@
   var now=performance.now(),dt=Math.min(50,now-last)/16.667,i,k;last=now;
   var pose=Object.assign({},REST,tgt);
   pose.propY=lifted(now);
+  // A quick wink as the trophy catches the light at the top of the lift.
+  if(raised){
+   var beat=(now-lift.t0-750)/600;
+   if(beat>0&&beat<1){
+    var shine=Math.sin(Math.PI*beat);
+    pose.gleam=shine;
+    pose.sqR=Math.max(pose.sqR,Math.pow(shine,4));
+    pose.headR+=3*shine;
+   }
+  }
   addIdle(pose,now);
   if(gesture){
    var p=(now-gesture.t0)/gesture.dur;

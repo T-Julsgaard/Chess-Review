@@ -14,6 +14,7 @@
  var lidL=gid('lidL'),lidR=gid('lidR'),bL=gid('browL'),bR=gid('browR'),
      mouth=gid('mouth'),eyeL=gid('eyeL'),eyeR=gid('eyeR'),
      headrig=gid('headrig'),torso=gid('torso'),book=gid('bookarms'),stacherig=gid('stacherig'),
+     pipe=gid('pipe'),stem=gid('stem'),pocket=gid('pocket'),hand=gid('pipehand'),smoke=gid('smoke'),ember=gid('ember'),
      leftArm={back:gid('leftsleeveB'),sleeve:gid('leftsleeve'),cuff:gid('leftcuff')},
      rightArm={back:gid('rightsleeveB'),sleeve:gid('rightsleeve'),cuff:gid('rightcuff')};
  function lerp(a,b,t){return a+(b-a)*t;}
@@ -110,18 +111,45 @@
   attr(arm.cuff,'d','M'+pt(wrist)+' L'+pt(toward(wrist,elbow,20)));
   return Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI;
  }
- // The raised book is a held state, eased on its own clock; vignettes may lift it a little as well.
+ // Advance the same path in reverse when putting the pipe away, even mid-reach.
  var CHANNELS=['headY','headR','torsoY','lift','stacheX','stacheR'],hoist=null;
- function hoistAt(now){return hoist?lerp(hoist.from,hoist.to,smooth((now-hoist.start)/800)):0;}
- function drawBody(b){
+ function hoistAt(now){
+  if(!hoist)return 0;
+  return Math.max(0,Math.min(1,hoist.from+(raised?1:-1)*(now-hoist.start)/1000));
+ }
+ function drawPipe(b,now,bookY){
+  var p=hoistAt(now),reach=smooth(p/.36),lift=smooth((p-.36)/.64);
+  var mouthX=350+1.2*b.headR;
+  // The stem unfolds in perspective as the bowl clears the pocket.
+  var x=lerp(431,mouthX+84,lift)+22*Math.sin(Math.PI*lift),
+      y=lerp(558+b.torsoY,405+b.headY,lift);
+  attr(pocket,'transform','translate(-6 '+n(b.torsoY)+')');
+  attr(pipe,'transform','translate('+n(x)+' '+n(y)+')');
+  attr(stem,'transform','scale('+n(.56+.44*lift)+' 1)');
+  var wrist=[lerp(456,x+43,reach)+24*Math.sin(Math.PI*reach),lerp(706+bookY,y+46,reach)];
+  attr(hand,'transform','translate('+pt(wrist)+') rotate('+n(22*reach)+') translate(-456 -706)');
+  drawArm(rightArm,[490,518+b.torsoY],[534+26*reach,724+bookY*.35-55*reach-100*lift],wrist);
+
+  // A single puff per lift. Let the curl detach and fade as his hand comes down.
+  var age=hoist?now-hoist.puff:-1;
+  var glow=smooth(age/220)*(1-smooth((age-450)/350));
+  attr(ember,'opacity',n(glow));
+  var rise=smooth((age-120)/900),drift=smooth((age-720)/920);
+  attr(smoke,'opacity',n(.9*smooth((age-120)/240)*(1-drift)));
+  if(age>120&&age<1640){
+   attr(smoke,'transform','translate('+n(434+30*drift)+' '+n(383-88*drift)+') scale('+n(Math.sqrt(rise))+' '+n(rise)+')');
+  }
+  return glow;
+ }
+ function drawBody(b,now){
   move(headrig,b.headY||b.headR,'translate(0 '+n(b.headY)+') rotate('+n(b.headR)+' 340 430)');
   move(torso,b.torsoY,'translate(0 '+n(b.torsoY)+')');
   move(stacherig,b.stacheX||b.stacheR,'translate('+n(b.stacheX)+' 0) rotate('+n(b.stacheR)+' 340 338)');
-  // The book rises with both wrists; the sleeves bend to follow.
+  // His other hand continues to support the book, including during reading idles.
   var y=-46*b.lift;
   move(book,y,'translate(0 '+n(y)+')');
   drawArm(leftArm,[190,518],[146-6*b.lift,724+y*.35],[224,706+y]);
-  drawArm(rightArm,[490,518],[534+6*b.lift,724+y*.35],[456,706+y]);
+  return drawPipe(b,now,y);
  }
 
  // Sparse vignettes that return to the current review expression.
@@ -157,9 +185,9 @@
   var left=rest?1-smooth((now-restAt)/FADE):0;if(!left)rest=null;
   var body={};
   CHANNELS.forEach(function(c){body[c]=(pose?pose[c]:0)+(g&&g[c]||0)+(rest?rest[c]*left:0);});
-  body.lift+=hoistAt(now);
-  drawBody(body);
+  var puff=drawBody(body,now);
   var eff=pose||tgt;
+  if(puff)eff=Object.assign({},eff,{sqL:lerp(eff.sqL,.5,puff),sqR:lerp(eff.sqR,.5,puff),mw:lerp(eff.mw,12,puff)});
   for(i=0;i<FACE.length;i++){cur[FACE[i]]=lerp(cur[FACE[i]],eff[FACE[i]],.16);}
   if(roll)roll(now);
   var gaze=window.coachPointerGaze;
@@ -184,11 +212,14 @@
  if(motion&&motion.addEventListener)motion.addEventListener('change',function(){if(motion.matches)interruptIdle(0);});
  document.addEventListener('visibilitychange',function(){if(document.hidden)interruptIdle(0);});
  function setEmotion(n){if(!E[n])return;interruptIdle(1800);tgt=Object.assign({},E[n]);var b=document.querySelectorAll('.coach-ctrl [data-emo]');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-emo')===n);}
- // prop toggle = the raised book
+ // The shared raise command drives the pipe in Learn and Review.
  function raiseCup(v){
   var to=(v===undefined)?!raised:!!v,now=performance.now();
   interruptIdle(1800);
-  if(to!==raised)hoist={from:hoistAt(now),to:to?1:0,start:now};
+  if(to!==raised){
+   var from=hoistAt(now);
+   hoist={from:from,start:now,puff:to?now+1000*(1-from):from===1?hoist.puff:Infinity};
+  }
   raised=to;mark('raise',raised);setLook(raised?'down':'center');
  }
  var cyc=null,order=['neutral','happy','skeptical','angry','sad','surprised'],ci=0;

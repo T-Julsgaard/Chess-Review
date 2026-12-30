@@ -106,7 +106,7 @@
  <!-- ======== CAMERA (raises to the eye for a photo); the hands ride with it ======== -->
  <g id="camgroup" transform="translate(26 16)">
   <!-- supporting palm behind the lens -->
-  <path d="M236 725 Q226 688 251 674 L304 674 Q316 706 276 728 Z" fill="#DDAF88"/>
+  <path d="M238 700 Q232 677 246 659 L274 653 L333 696 Q328 719 294 724 L254 726 Z" fill="#DDAF88"/>
   <!-- gripping palm behind the body -->
   <path d="M388 634 Q412 630 432 648 L444 672 Q428 694 404 692 L388 690 Z" fill="#DDAF88"/>
   <!-- camera body -->
@@ -137,19 +137,16 @@
    <circle cx="332" cy="590" r="13" fill="#FFF8E0"/>
    <path d="M332 568 V550 M309 590 H292 M355 590 H372 M316 574 L304 562 M348 574 L360 562" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- Fingers cup the near edge of the lens and wrap the shutter grip. -->
-  <g transform="translate(56 4) rotate(-17 209 694)">
-   <path d="M190 700 L188 664 M205 704 L204 658 M220 702 L220 658 M234 696 L235 664" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
-   <path d="M172 716 Q176 700 184 692 L240 692 Q240 706 226 716 Q206 726 190 730 Z" fill="#EFC4A0"/>
-   <path d="M197.5 698 L196.5 670 M212.5 700 L212 666 M227.5 698 L227.5 668" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
-  </g>
-  <path d="M414 634 Q404 608 384 596" stroke="#EFC4A0" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M410 640 L382 636 M412 654 L378 652 M412 668 L379 668 M410 681 L384 683" stroke="#EFC4A0" stroke-width="14.5" fill="none" stroke-linecap="round"/>
-  <path d="M406 632 Q426 634 436 648 L448 668 L430 692 Q418 692 404 687 Z" fill="#EFC4A0"/>
-  <path d="M406 645 L382 644 M408 661 L380 660 M406 675 L383 676" stroke="#D29B70" stroke-width="2.2" fill="none" opacity="0.55" stroke-linecap="round"/>
+  <!-- The support hand cups the barrel from below, clear of the glass. -->
+  <path d="M230 700 Q246 696 252 674 Q255 662 262 666 Q269 669 266 682 L262 693 Q290 708 321 697 Q337 693 335 705 Q330 719 302 725 Q279 734 244 726 Z" fill="#EFC4A0"/>
+  <path d="M286 709 Q318 710 331 700 M285 718 Q311 719 324 710 M272 702 Q258 704 254 717" stroke="#D29B70" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <!-- Index on the shutter, three fingers curled around the grip. -->
+  <path d="M444 655 Q429 628 417 608 Q409 591 386 589 Q372 588 375 600 Q378 605 392 606 L398 622 L395 681 Q417 692 435 682 L448 670Z" fill="#EFC4A0"/>
+  <path d="M414 627 Q394 619 376 624 M415 648 Q392 641 375 646 M414 667 Q398 664 380 668" stroke="#EFC4A0" stroke-width="19" fill="none" stroke-linecap="round"/>
+  <path d="M406 634 Q391 630 375 634 M406 655 Q391 652 377 656 M398 616 L403 619" stroke="#D29B70" stroke-width="2.4" fill="none" stroke-linecap="round"/>
  </g>
- <path id="lenscuff" d="M272 746 L252 748" stroke="#C0B28D" stroke-width="47" fill="none"/>
- <path id="gripcuff" d="M464 686 L482.5 693.5" stroke="#C0B28D" stroke-width="47" fill="none"/>
+ <path id="lenscuff" d="M270 729 L250 731" stroke="#C0B28D" stroke-width="47" fill="none"/>
+ <path id="gripcuff" d="M462 680 L480 689" stroke="#C0B28D" stroke-width="47" fill="none"/>
 
 </g>
 </svg>

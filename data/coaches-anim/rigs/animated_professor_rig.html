@@ -1,4 +1,4 @@
-<h2 class="sr-only">Animated portrait of a bearded professor in a tweed jacket holding a leather book, with controllable facial expressions, glances, gestures and a raisable book.</h2>
+<h2 class="sr-only">Animated portrait of a bearded professor in a tweed jacket holding a leather book, with controllable facial expressions, glances, gestures and a pipe he takes from his pocket.</h2>
 <style>
 :root{ --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
@@ -19,7 +19,7 @@
 @media (prefers-reduced-motion:reduce){#figure,#head,#stache{animation:none}}
 </style>
 <div class="coach-wrap">
-<svg class="coach-svg" viewBox="0 0 680 760" role="img" xmlns="http://www.w3.org/2000/svg"><title>Professor portrait</title><desc>A bearded professor in a tweed jacket with round glasses holding a leather book. His expression, gaze, gestures and book can be controlled.</desc>
+<svg class="coach-svg" viewBox="0 0 680 760" role="img" xmlns="http://www.w3.org/2000/svg"><title>Professor portrait</title><desc>A bearded professor in a tweed jacket with round glasses holding a leather book. He lifts a pipe to his mouth and puffs a curl of smoke.</desc>
 <g id="figure">
 <g id="torso"><g id="bodyg">
 <path d="M276 456 Q340 404 404 456 L404 520 L276 520 Z" fill="#7A6340"/>
@@ -46,19 +46,8 @@
 <circle cx="199" cy="522" r="33" fill="#A48B63"/>
 <circle cx="481" cy="522" r="33" fill="#A48B63"/>
 </g>
-<g id="pocket" transform="translate(-6 0)">
-<g id="pipe">
-<path d="M438 570 Q452 552 454 532 Q456 516 470 508" stroke="#303030" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M467 510 L473 506" stroke="#1F1F1F" stroke-width="9" stroke-linecap="round" fill="none"/>
-<path d="M409 538 Q406 566 416 580 L434 580 Q442 562 437 538 Z" fill="#7A4528" stroke="#66371F" stroke-width="2"/>
-<ellipse cx="423" cy="538" rx="14" ry="5" fill="#3A2415" stroke="#66371F" stroke-width="2"/>
-</g>
-<path d="M400 556 L464 556 L464 602 Q464 608 458 608 L406 608 Q400 608 400 602 Z" fill="#A48B63" stroke="#8E754C" stroke-width="2"/>
-<path d="M399 554 L465 554 L465 565 L399 565 Z" fill="#8E754C"/>
-</g>
 <g id="bookarms">
 <path d="M262 670 Q240 668 230 684 L216 706 Q224 724 244 726 L264 728 Z" fill="#D9A67A"/>
-<path d="M418 670 Q440 668 450 684 L464 706 Q456 724 436 726 L416 728 Z" fill="#D9A67A"/>
 <rect x="262" y="624" width="156" height="26" rx="5" fill="#EFE7D2" stroke="#D8CBB0" stroke-width="1.5"/>
 <path d="M268 631 H412 M268 636 H412" stroke="#D8CBB0" stroke-width="1.5" fill="none"/>
 <rect x="252" y="640" width="176" height="200" rx="10" fill="#6E4226" stroke="#5A3520" stroke-width="2"/>
@@ -70,12 +59,8 @@
 <path d="M250 680 L281 676 M248 695 L286 693 M250 710 L284 710 M252 724 L278 726" stroke="#F0BF93" stroke-width="14.5" stroke-linecap="round" fill="none"/>
 <path d="M254 673 Q236 672 228 686 L215 706 Q222 722 240 727 L256 731 Z" fill="#F0BF93"/>
 <path d="M256 687 L280 685 M255 702 L283 702 M256 717 L279 718" stroke="#D49E6E" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
-<path d="M430 680 L399 676 M432 695 L394 693 M430 710 L396 710 M428 724 L402 726" stroke="#F0BF93" stroke-width="14.5" stroke-linecap="round" fill="none"/>
-<path d="M426 673 Q444 672 452 686 L465 706 Q458 722 440 727 L424 731 Z" fill="#F0BF93"/>
-<path d="M424 687 L400 685 M425 702 L397 702 M424 717 L401 718" stroke="#D49E6E" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
 </g>
 <path id="leftcuff" d="M224 706 L204.5 710.5" stroke="#7F6842" stroke-width="47" fill="none"/>
-<path id="rightcuff" d="M456 706 L475.5 710.5" stroke="#7F6842" stroke-width="47" fill="none"/>
 </g><g id="headrig"><g id="head">
 <path d="M276 350 Q240 352 230 324 Q208 314 214 288 Q200 264 217 242 Q216 212 242 198 Q256 166 298 160 Q340 146 382 160 Q424 166 438 198 Q464 212 463 242 Q480 264 466 288 Q472 314 450 324 Q440 352 404 350 Z" fill="#8A8A8A"/>
 <path d="M228 252 Q230 226 250 214 M224 296 Q222 280 230 268 M452 252 Q450 226 430 214 M456 296 Q458 280 450 268" stroke="#777777" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -110,7 +95,31 @@
 <path d="M332 280 Q340 274 348 280" stroke="#B68F4F" stroke-width="3" fill="none"/>
 <path d="M280 280 L260 283 M400 280 L420 283" stroke="#B68F4F" stroke-width="3" fill="none" stroke-linecap="round"/>
 </g>
-</g></g>
+</g>
+<!-- The bowl moves behind the pocket lip but in front of the beard. -->
+<g id="pipe" transform="translate(431 558)">
+ <path id="stem" transform="scale(.56 1)" d="M-14 10 C-48 12 -52 -32 -84 -44" stroke="#272527" stroke-width="9" stroke-linecap="round" fill="none"/>
+ <path d="M-19 -22 Q-18 17 -8 19 Q7 24 14 14 Q20 6 19 -22 Z" fill="#844628" stroke="#572F20" stroke-width="3"/>
+ <path d="M-13 -13 Q-12 0 -7 7" fill="none" stroke="#B26A3E" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cy="-22" rx="20" ry="7" fill="#301D17" stroke="#63321D" stroke-width="3"/>
+ <ellipse id="ember" cy="-21" rx="14" ry="4" fill="#FF9042" opacity="0"/>
+</g>
+<g id="pocket" transform="translate(-6 0)">
+<path d="M400 556 L464 556 L464 602 Q464 608 458 608 L406 608 Q400 608 400 602 Z" fill="#A48B63" stroke="#8E754C" stroke-width="2"/>
+<path d="M399 554 L465 554 L465 565 L399 565 Z" fill="#8E754C"/>
+</g>
+<g id="pipehand">
+<path d="M430 680 L399 676 M432 695 L394 693 M430 710 L396 710 M428 724 L402 726" stroke="#F0BF93" stroke-width="14.5" stroke-linecap="round" fill="none"/>
+<path d="M426 673 Q444 672 452 686 L465 706 Q458 722 440 727 L424 731 Z" fill="#F0BF93"/>
+<path d="M424 687 L400 685 M425 702 L397 702 M424 717 L401 718" stroke="#D49E6E" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7"/>
+</g>
+<path id="rightcuff" d="M456 706 L475.5 710.5" stroke="#7F6842" stroke-width="47" fill="none"/>
+<g id="smoke" opacity="0" fill="none" stroke-linecap="round">
+ <path d="M0 0 C-8 -29 56 -39 31 -74 S19 -115 55 -135" stroke="#8A9298" stroke-width="15" opacity=".6"/>
+ <path d="M0 0 C-8 -29 56 -39 31 -74 S19 -115 55 -135" stroke="#F4F4EF" stroke-width="10"/>
+ <path d="M12 -19 C77 -53 21 -73 58 -100" stroke="#D2D7D8" stroke-width="8" opacity=".8"/>
+</g>
+</g>
 </svg>
 <div class="coach-ctrl">
 <button data-emo="neutral" class="on">Neutral</button>
@@ -125,7 +134,7 @@
 <button id="p-nod">Nod</button>
 <button id="p-shake">Shake</button>
 <button id="p-shrug">Shrug</button>
-<button id="p-raise">Raise book</button>
+<button id="p-raise">Raise pipe</button>
 <button id="p-read">Read</button>
 <button id="p-ponder">Ponder</button>
 <button id="p-twitch">Twitch moustache</button>

@@ -121,7 +121,7 @@ body > img.setup-drag { position:fixed; z-index:10000; pointer-events:none; tran
 
 /* Coaches: the live portrait stands on the lower edge of its card. */
 .coach-stage {
-  display:flex; align-items:flex-end; gap:16px; flex:0 1 auto; min-height:84px; overflow:hidden; box-sizing:border-box;
+  display:flex; align-items:flex-end; gap:16px; flex:0 1 auto; min-height:min-content; overflow:hidden; box-sizing:border-box;
   height:clamp(96px,calc(var(--learn-panel-height,600px)*.72 - 245px),300px); padding:0 16px 0 10px; border:1px solid var(--line); border-radius:14px;
   background:radial-gradient(circle at 22% 100%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),var(--panel);
   transition:height .45s cubic-bezier(.2,.8,.2,1);
@@ -130,9 +130,10 @@ body > img.setup-drag { position:fixed; z-index:10000; pointer-events:none; tran
 .learning-embedded .study-board:has(.coach-stage), .study-board .study-panel:has(.coach-stage) { height:100%; }
 .learning-workspace[data-motion="off"] .coach-stage { transition:none; }
 @media (prefers-reduced-motion:reduce) { .coach-stage { transition:none; } }
-.coach-live { flex:none; height:100%; aspect-ratio:680/760; max-width:46%; }
-.coach-copy { flex:1; min-width:0; align-self:center; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
-.learn-main .coach-copy h2 { margin:0; font-size:20px; line-height:1.15; letter-spacing:-.3px; }
+/* Let translated text set the minimum card height without the iframe's intrinsic size. */
+.coach-live { contain:size; flex:none; height:100%; aspect-ratio:680/760; max-width:46%; }
+.coach-copy { padding-block:6px; flex:1; min-width:0; align-self:center; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.learn-main .coach-copy h2 { margin:0; overflow-wrap:anywhere; font-size:20px; line-height:1.15; letter-spacing:-.3px; }
 .coach-rating { font:700 15px var(--font-mono); color:var(--accent); }
 .learn-main .coach-copy p { margin:2px 0 0; font-size:14px; line-height:1.4; color:var(--ink-2); }
 .learn-main .coach-copy .coach-status { font-weight:650; color:var(--ink); }

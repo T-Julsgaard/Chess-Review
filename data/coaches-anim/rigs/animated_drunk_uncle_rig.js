@@ -30,7 +30,7 @@
 
  // Can and elbow positions are offsets/points in the portrait; the arm is drawn to wherever they are.
  var REST={headX:0,headY:0,headR:0,torsoY:0,bodyR:0,canX:0,canY:0,canR:0,elX:146,elY:696};
- var AT_MOUTH={canX:-30,canY:-214,canR:32,elX:92,elY:486};
+ var AT_MOUTH={canX:-30,canY:-214,canR:32,elX:108,elY:558};
  var LAUGH={sqL:.8,sqR:.8,bLY:-3,bRY:-4,mt:322,mb:356,mw:31,mcl:329,mcr:324};
  function to(){return Object.assign.apply(Object,[{}].concat([].slice.call(arguments)));}
  var ACTS={

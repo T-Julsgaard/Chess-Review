@@ -264,11 +264,23 @@ test('localize translates text and labels but leaves translate="no" content alon
   assert.equal(root.querySelector('button').textContent, 'Reset layout');
 });
 
+test('the Settings coach picker uses the same translated names as Learn', async t => {
+  const a = app(t);
+  a.state.settings.coach = 'old_soviet';
+  await loadLanguage('zh-Hans');
+  a.call('applyUiLanguage', 'zh-Hans');
+  const picker = a.call('coachPicker');
+  assert.equal(picker.querySelector('.lib-dd-cur').textContent, '苏联老将');
+  const names = [...picker.querySelectorAll('.lib-dd-opt')].slice(1).map(b => b.textContent);
+  assert.equal(names.length, 10);
+  assert.ok(names.includes('朱莉') && names.includes('拉尔夫'));
+  assert.ok(names.every(name => !/[a-z]/i.test(name)));
+});
+
 test('Simplified Chinese settings are complete apart from names, move grades and units', async t => {
   await loadLanguage('zh-Hans');
-  const coachNames = app(t).run('COACH_LIST').map(([, name]) => name);
   const fontNames = Object.values(app(t).run('BADGE_FONTS')).map(font => font.name);
-  const english = new Set([...GRADE_NAMES, ...coachNames, ...fontNames, 'Cburnett', 'Merida', 'Lichess', 'Stockfish 18 NNUE', 'Stockfish 19 Lite']);
+  const english = new Set([...GRADE_NAMES, ...fontNames, 'Cburnett', 'Merida', 'Lichess', 'Stockfish 18 NNUE', 'Stockfish 19 Lite']);
   const unit = /^[+\-−]?[\d.,]+\s?(?:px|ms|MB|KB|%|°|×)?$/;
   const states = [{},
     {bg: 'olive', bgFit: 'tile', reviewMode: 'dopamine', coach: 'old_soviet', coachPlain: false, enginePath: 'sf19lite', engineDepth: 18, ratingMode: 'moves'},

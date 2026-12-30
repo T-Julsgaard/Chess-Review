@@ -21,7 +21,7 @@
  var lidL=gid('lidL'),lidR=gid('lidR'),bL=gid('browL'),bR=gid('browR'),
      mouth=gid('mouth'),eyeL=gid('eyeL'),eyeR=gid('eyeR'),lashL=gid('lashL'),lashR=gid('lashR'),
      headrig=gid('headrig'),neckrig=gid('neckrig'),torso=gid('torso'),journal=gid('journal'),
-     book=gid('book'),jclosed=gid('jclosed'),jspread=gid('jopen');
+     book=gid('book'),front=gid('jfront'),back=gid('jback');
 
  // ---- gaze ----
  var gx=0,gy=0,tgx=0,tgy=0,roll=null,GX=5,GY=3.5,talking=false;
@@ -131,14 +131,14 @@
   attr(gid('fo'+side),'d',fore);attr(gid('fo'+side+'o'),'d',fore);
   attr(gid('cuff'+side),'transform','translate('+wx.toFixed(1)+' '+wy.toFixed(1)+') rotate('+(a*180/Math.PI).toFixed(1)+')');
  }
- // The cover turns on the spine: its front shows until halfway, then the left page takes over.
- // The book slides so the spread stays centred, and both hands ride its outer edges.
+ // The spine moves to centre as she pulls the back cover to her left.
+ // Both outer corners recede towards her, with the hands following the edges.
  function drawJournal(o){
-  var c=Math.cos(o*Math.PI),skew=' skewY('+(-Math.sin(o*Math.PI)*14).toFixed(2)+')';
-  attr(book,'transform','translate('+(300+o*40).toFixed(2)+' '+(552+o*8).toFixed(2)+') rotate('+(-4+o*4).toFixed(2)+')');
-  attr(jclosed,'transform','scale('+Math.max(0,c).toFixed(3)+' 1)'+skew);
-  attr(jspread,'transform','scale('+Math.max(0,-c).toFixed(3)+' 1)'+(skew.replace('(-','(')));
-  var lx=-o*48,ly=o*2,rx=o*34,ry=o*18;
+  var width=1-.08*o,dy=18*o;
+  attr(book,'transform',shift(300+40*o,552-14*o));
+  attr(front,'transform','skewY('+(-4-7*o).toFixed(2)+') scale('+width.toFixed(3)+' 1)');
+  attr(back,'transform','skewY('+(11*o).toFixed(2)+') scale('+(.92*o).toFixed(3)+' 1)');
+  var lx=(40-84*.92)*o,ly=-14*o-dy,rx=40*o+84*(width-1),ry=-14*o-dy*.5;
   ['palm','thumb'].forEach(function(n){attr(gid(n+'L'),'transform',shift(306+lx,668+ly));attr(gid(n+'R'),'transform',shift(389+rx,640+ry));});
   sleeve('L',214,180,268,681,lx,ly);sleeve('R',466,500,427,653,rx,ry);
  }
