@@ -1,6 +1,8 @@
 # Research index
 
-Updated 2026-12-30. [E293](experiments/E293-strength-performance/RESULT.md)
+Updated 2026-12-30. [E294](experiments/E294-decisive-mistakes/RESULT.md)
+is testing whether later easy moves hide a decisive mistake.
+[E293](experiments/E293-strength-performance/RESULT.md)
 reproduced on 243 players. Three-game averages reduced error compared
 with selecting one game uniformly. Neither performance method passed
 the tactical comparison. [Review the separate displays](experiments/E293-strength-performance/preview.html).
@@ -98,6 +100,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E293 | [Performance and strength](experiments/E293-strength-performance/RESULT.md) | reproduced | Two strength checks passed, four performance checks missed | Review [preview](experiments/E293-strength-performance/preview.html) |
 | F037 | [Three games per player](findings/F037-strength-performance.md) | recorded | Rating history and performance answer different questions | Check early mistakes and beginner sample sizes |
 | D013 | [Repeated players](datasets/D013-repeat-players/README.md) | consumed by E293 | 729 new games and 972 disjoint accounts | No further confirmation |
+| E294 | [Decisive mistakes](experiments/E294-decisive-mistakes/RESULT.md) | running | [Plan](experiments/E294-decisive-mistakes/plan.md) | Check repeat beginners |
 
 ## Registers (continued)
 
@@ -226,7 +229,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E062 | [Causal pawn space and king destinations](experiments/E062-pawn-space/RESULT.md) | complete | 2,939 cumulative tests; 2,700 synthetic cases; 287 verified names; complete before/actual/removed-pawn legal king sets, denied territory, every reply including captures/terminal, EP and castling; exact repeat/clean; full proofs3.58MB within5MB | E063 investigate distinct pawn advances toward a history-verified castled king's flank; no successful-attack inference; continue isolated; cutoff cancelled |
 
 Allocate the next unused ID by checking this register and the corresponding
-directory first. At the 2026-12-30 maintenance boundary these are `E294`, `D014`,
+directory first. At the 2026-12-30 maintenance boundary these are `E295`, `D015`,
 `F038`, `P013`. Tablebase datasets use their separate `T###` series.
 Use relative links here; append rows rather than reusing IDs. Never renumber
 retained studies or their evidence just to close a numbering gap.
