@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Chess Review · Try the rating preview</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0f1418;--card:#1a2229;--line:#35414a;--sub:#b6c5cf;--accent:#beed99;--white:#f4f7f9}
+body{margin:0;background:var(--base);color:var(--white);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,92%);margin:38px auto}
+main header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main header,small,.overline{color:var(--sub);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+main header b,.overline{color:var(--accent)}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.6em 0 .28em;letter-spacing:-.04em;line-height:1.12}
+h2{font-size:1.5rem;margin:.5em 0;letter-spacing:-.02em}
+main p{color:var(--sub);margin:.45em 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.panel{padding:clamp(15px,3vw,28px);background:var(--card);border-radius:16px;border:1px solid var(--line);min-width:0}
+main button,select{border:1px solid var(--line);font:inherit;border-radius:8px;padding:9px 13px;background:var(--card);color:var(--sub);cursor:pointer}
+main button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main button[aria-pressed=true]{background:var(--accent);color:var(--base);font-weight:650}
+nav{margin:26px 0 18px;gap:16px}
+nav div{display:flex;flex-wrap:wrap;gap:6px}
+select{max-width:100%;width:100%;background:#101820;color:var(--white);margin-top:8px}
+.player{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.player strong,.match-count{display:inline-block;color:var(--white);font-size:clamp(1.2rem,4vw,1.7rem);font-weight:700}
+.player strong.chosen{color:var(--accent)}
+.player .match-count{color:var(--accent);line-height:1.45}
+.player .match-count:hover{background:#364933}
+.caption{margin-top:18px;text-align:center;color:var(--sub);font-size:.94rem}
+.info{margin-top:18px;border-left:3px solid var(--accent);padding-left:16px}
+main footer{border-top:1px solid var(--line);margin-top:30px;padding:14px 0;font-size:.88rem;color:var(--sub)}
+@media(max-width:770px){.grid{grid-template-columns:1fr;gap:14px}nav{gap:10px;margin:17px 0 12px}main{margin:22px auto}main button{font-size:.88rem;padding:8px 10px}.player{padding:12px 0}}
+.match-count.match-count {
+  background:transparent;border:0;border-bottom:1px dotted currentColor;
+  padding:0 2px;cursor:pointer;line-height:inherit;font-family:inherit;font-weight:700;
+  letter-spacing:normal;white-space:nowrap;justify-self:center;max-width:100%;
+}
+.match-count:focus-visible,.match-close:focus-visible{outline:2px solid #b9f299;outline-offset:3px}
+.match-review{
+  box-sizing:border-box;width:min(410px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;
+  border-radius:18px;border:1px solid #434c53;background:#191f25;color:#eff4f7;
+  padding:clamp(16px,4vw,25px);margin:auto;text-align:left;box-shadow:0 24px 80px #0007;
+  font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:normal;
+}
+.match-review::backdrop{background:#071019ae}
+.match-review header,.match-review dl div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.match-eyebrow{color:#bfec99;text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-weight:700}
+.match-review .match-close{padding:0 0 2px;border-radius:50%;width:32px;height:32px;border:0;color:#e3e9ee;background:#323d45;font-size:22px;cursor:pointer}
+.match-review h2{color:#f5f7f9;font:700 24px/1.2 system-ui,sans-serif;letter-spacing:-.03em;margin:15px 0 6px}
+.match-review p{margin:10px 0;color:#c5d0da}
+.match-review .match-source{margin-top:0;font-size:13px;color:#a6b6c0}
+.match-review dl{margin:18px 0;border-top:1px solid #39424b}
+.match-review dl div{padding:11px 0;border-bottom:1px solid #39424b}
+.match-review dd{font-weight:700;margin:0;text-align:right}
+.match-review dt{color:#bdc9d2}
+.match-review .match-fallback{color:#ffdaa4}
+.match-review footer{margin:14px 0 0;color:#a7bac7;font-size:13px}
+
+</style>
+<main>
+<header><b>Chess Review &nbsp; / &nbsp; Research</b><span>Local preview · English</span></header>
+<h1>What the moves show</h1>
+<p>Choose a game and open either player’s match count to inspect the rating evidence.</p>
+<nav aria-label="Review settings">
+<div id="engines" role="group" aria-label="Engine"><button id="sf19lite">Stockfish 19 Lite</button><button id="nnue">Stockfish 18 NNUE</button></div>
+<div id="modes" role="group" aria-label="Rating setting"><button id="context">Use recorded rating</button><button id="moves">Moves only</button></div>
+</nav>
+<div class="grid">
+<section class="panel">
+<label class="overline" for="example">Controlled game</label>
+<select id="example">
+<option value="loss">Early queen loss</option><option value="mate">Mate in two moves</option>
+<option value="native">Engine line · 1500</option><option value="high">Engine line · 3200</option>
+<option value="sheet">Bot score sheet · no ratings</option><option value="cross">Other engine’s moves</option>
+<option value="black">Following the engine as Black</option><option value="beginner">Engine line · 700</option>
+<option value="missing">One rating missing</option><option value="default">Default depth · 1500</option>
+</select>
+<div id="explanation" aria-live="polite">
+<h2 id="title"></h2>
+<p id="story"></p>
+<div class="info"><strong id="method"></strong><p id="reason"></p></div>
+<p id="restriction"></p>
+</div>
+</section>
+<section class="panel" aria-label="Game review" id="comparison">
+<div class="row"><span class="overline">Game review</span><small id="build"></small></div>
+<div class="player" id="players"></div>
+<div class="caption">Accuracy</div>
+<div class="player" id="accuracy"></div>
+<div class="caption">Engine matches</div>
+<div class="player" id="matches"></div>
+<p class="caption">Select a count for details. Forced moves are excluded.</p>
+</section>
+</div>
+<footer>These are controlled examples from two isolated browser runs. They use the same detail view as the test extension. The surrounding page is a review tool. No analysis runs here. Native lines vary by engine. No account is connected and no rating is changed.</footer>
+</main>
+<script>
+function createButton(doc,detail,{original=false,category}={}){
+  const button=doc.createElement('button');
+  button.type='button';
+  button.className=(original?'est-rating':'acc-elo')+' match-count';
+  if(category)button.dataset.phaseCategory=category;
+  button.textContent=detail.summary;
+  if(detail.method)button.dataset.ratingMethod=detail.method;
+  button.setAttribute('aria-haspopup','dialog');
+  const label=detail.first===null?detail.label:detail.first+' of '+detail.total+' first choices';
+  button.setAttribute('aria-label',label+'. View performance details');
+  button.setAttribute('aria-description',[detail.fallback,detail.source,detail.note].filter(Boolean).join(' '));
+  button.onclick=()=>openReview(doc,button,detail);
+  return button;
+}
+
+function openReview(doc,button,d){
+  if(doc.querySelector('dialog.match-review'))return;
+  const dialog=doc.createElement('dialog');
+  dialog.className='match-review';
+  dialog.setAttribute('aria-labelledby','match-title');
+  function add(parent,tag,cls,text){
+    const el=doc.createElement(tag);
+    if(cls)el.className=cls;
+    if(text!=null)el.textContent=text;
+    parent.append(el);
+    return el;
+  }
+  const header=add(dialog,'header');
+  add(header,'span','match-eyebrow','Game performance');
+  const close=add(header,'button','match-close','×');
+  close.type='button';
+  close.setAttribute('aria-label','Close performance details');
+  close.onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{dialog.remove();button.focus({preventScroll:true})},{once:true});
+  const title=d.state==='short'?'Too short to rate':d.first==null?'No estimate':
+    d.first+' of '+d.total+' matched the engine';
+  add(dialog,'h2','',title).id='match-title';
+  if(d.source)add(dialog,'p','match-source',d.source);
+  add(dialog,'p','match-note',d.note);
+  const table=add(dialog,'dl');
+  function line(label,value,cls){
+    const row=add(table,'div');
+    add(row,'dt','',label);
+    add(row,'dd',cls,value);
+  }
+  line('Recorded rating',d.account??'Missing','match-account');
+  if(d.method){
+    line('Method',d.label,'match-method');
+    if(d.fallback)add(dialog,'p','match-fallback',d.fallback+' Using Moves only.');
+    if(d.estimate!==null){
+      line(d.method==='moves'?'Lichess blitz estimate':'This game vs peers','≈ '+d.estimate,'match-estimate');
+      add(dialog,'p','match-explanation',d.method==='moves'?
+        'Estimated from these moves alone. A game against a bot or another rating pool can give a different result.':
+        'Compares this game with games by similarly rated players. Rounding to 50 can give the same number as the recorded rating.');
+    }
+  }
+  add(dialog,'footer','', 'One game gives limited evidence about long-term strength. Your account rating stays unchanged.');
+  doc.body.append(dialog);
+  dialog.showModal();
+  close.focus({preventScroll:true});
+}
+
+const rows=[{"build":"sf19lite","name":"rated","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"29 / 29","first":29,"total":29,"estimate":2700,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Compared with peers","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"reload","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"29 / 29","first":29,"total":29,"estimate":2700,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Compared with peers","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"switch-moves","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"switch-context","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"29 / 29","first":29,"total":29,"estimate":2700,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Compared with peers","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"beginner","side":"w","contents":{"w":{"account":700,"method":"context","summary":"29 / 29","first":29,"total":29,"estimate":1800,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Compared with peers","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"high","side":"w","contents":{"w":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"missing","side":"w","contents":{"w":{"account":null,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"No valid rating came with this game.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"sheet","side":"w","contents":{"w":{"account":null,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"No valid rating came with this game.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":null,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"No valid rating came with this game.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"independent","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"independentHigh","side":"w","contents":{"w":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"black","side":"b","contents":{"w":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":2900,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":1500,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":100,"b":100}},{"build":"sf19lite","name":"cross","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"22 / 30","first":22,"total":30,"estimate":2600,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"21 / 29","first":21,"total":29,"estimate":2600,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"}},"mode":"moves","acc":{"w":95.40286070226307,"b":94.80392626441953}},{"build":"sf19lite","name":"loss-context","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"3 / 12","first":3,"total":12,"estimate":null,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Compared with peers","fallback":"","tail":9,"note":"For the last 9 decisions, even the best move scored zero expected points in this search. Those turns can inflate the peer comparison.","state":"limited"},"b":{"account":3200,"method":"moves","summary":"9 / 12","first":9,"total":12,"estimate":1850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"}},"mode":"context","acc":{"w":71.81357594246931,"b":87.23625385789721}},{"build":"sf19lite","name":"loss-moves","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"3 / 12","first":3,"total":12,"estimate":800,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":9,"note":"For the last 9 decisions, even the best move scored zero expected points in this search. This search could not measure further loss on those turns.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"9 / 12","first":9,"total":12,"estimate":1850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"}},"mode":"moves","acc":{"w":71.81357594246931,"b":87.23625385789721}},{"build":"sf19lite","name":"mate-context","side":"w","contents":{"w":{"account":1500,"method":"context","estimate":null,"summary":"Too short","state":"short","label":"Compared with peers","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"","tail":0},"b":{"account":3200,"method":"moves","estimate":null,"summary":"Too short","state":"short","label":"Moves only","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"Too few comparable players at this rating.","tail":0}},"mode":"context","acc":{"w":15.585540430042638,"b":100}},{"build":"sf19lite","name":"mate-moves","side":"w","contents":{"w":{"account":1500,"method":"moves","estimate":null,"summary":"Too short","state":"short","label":"Moves only","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"","tail":0},"b":{"account":3200,"method":"moves","estimate":null,"summary":"Too short","state":"short","label":"Moves only","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"","tail":0}},"mode":"moves","acc":{"w":15.585540430042638,"b":100}},{"build":"sf19lite","name":"defaultDepth","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"29 / 29","first":29,"total":29,"estimate":2700,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Compared with peers","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":2850,"source":"Stockfish 19 Lite · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":100,"b":100}},{"build":"nnue","name":"rated","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"24 / 30","first":24,"total":30,"estimate":2350,"source":"Stockfish 18 NNUE · Depth 8","label":"Compared with peers","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"reload","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"24 / 30","first":24,"total":30,"estimate":2350,"source":"Stockfish 18 NNUE · Depth 8","label":"Compared with peers","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"switch-moves","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"switch-context","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"24 / 30","first":24,"total":30,"estimate":2350,"source":"Stockfish 18 NNUE · Depth 8","label":"Compared with peers","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"beginner","side":"w","contents":{"w":{"account":700,"method":"context","summary":"24 / 30","first":24,"total":30,"estimate":1450,"source":"Stockfish 18 NNUE · Depth 8","label":"Compared with peers","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"high","side":"w","contents":{"w":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"missing","side":"w","contents":{"w":{"account":null,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"No valid rating came with this game.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"sheet","side":"w","contents":{"w":{"account":null,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"No valid rating came with this game.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":null,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"No valid rating came with this game.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"independent","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"independentHigh","side":"w","contents":{"w":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"black","side":"b","contents":{"w":{"account":3200,"method":"moves","summary":"30 / 30","first":30,"total":30,"estimate":3150,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"},"b":{"account":1500,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"moves","acc":{"w":96.47965914073113,"b":98.00721447680127}},{"build":"nnue","name":"cross","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"19 / 29","first":19,"total":29,"estimate":2250,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"18 / 30","first":18,"total":30,"estimate":2100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"}},"mode":"moves","acc":{"w":95.56401048472765,"b":89.81705703591207}},{"build":"nnue","name":"loss-context","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"4 / 12","first":4,"total":12,"estimate":1300,"source":"Stockfish 18 NNUE · Depth 8","label":"Compared with peers","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"6 / 12","first":6,"total":12,"estimate":1550,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"}},"mode":"context","acc":{"w":68.97270947745027,"b":80.44108111098905}},{"build":"nnue","name":"loss-moves","side":"w","contents":{"w":{"account":1500,"method":"moves","summary":"3 / 12","first":3,"total":12,"estimate":700,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":9,"note":"For the last 9 decisions, even the best move scored zero expected points in this search. This search could not measure further loss on those turns.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"6 / 12","first":6,"total":12,"estimate":1550,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"}},"mode":"moves","acc":{"w":68.97270947745027,"b":80.44108111098905}},{"build":"nnue","name":"mate-context","side":"w","contents":{"w":{"account":1500,"method":"context","estimate":null,"summary":"Too short","state":"short","label":"Compared with peers","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"","tail":0},"b":{"account":3200,"method":"moves","estimate":null,"summary":"Too short","state":"short","label":"Moves only","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"Too few comparable players at this rating.","tail":0}},"mode":"context","acc":{"w":21.45174242090625,"b":100}},{"build":"nnue","name":"mate-moves","side":"w","contents":{"w":{"account":1500,"method":"moves","estimate":null,"summary":"Too short","state":"short","label":"Moves only","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"","tail":0},"b":{"account":3200,"method":"moves","estimate":null,"summary":"Too short","state":"short","label":"Moves only","note":"Only 2 nonforced decisions. A comparison needs at least 10.","source":"","first":null,"total":2,"fallback":"","tail":0}},"mode":"moves","acc":{"w":21.45174242090625,"b":100}},{"build":"nnue","name":"defaultDepth","side":"w","contents":{"w":{"account":1500,"method":"context","summary":"22 / 30","first":22,"total":30,"estimate":2100,"source":"Stockfish 18 NNUE · Depth 16","label":"Compared with peers","fallback":"","tail":0,"note":"Several moves can be equally good. Only the engine’s first choice counts as a match.","state":"measured"},"b":{"account":3200,"method":"moves","summary":"29 / 29","first":29,"total":29,"estimate":3100,"source":"Stockfish 18 NNUE · 20,000 nodes per position","label":"Moves only","fallback":"Too few comparable players at this rating.","tail":0,"note":"Every nonforced move matched this search. Another engine or depth can choose differently.","state":"exact"}},"mode":"context","acc":{"w":93.66150352471195,"b":91.186920902401}}];
+const el=id=>document.getElementById(id);
+const selections={
+  loss:['loss-context','loss-moves','White loses a queen','After move three the fixed-node search gave White zero expected points for nine decisions. A peer average can rise even when the position never recovers.'],
+  mate:['mate-context','mate-moves','Only two decisions','Neither player made enough choices for a reliable comparison. The preview keeps the recorded rating separate.'],
+  native:['rated','independent','The engine’s own line','White followed every top choice at a fixed search budget. A different depth can prefer other moves.'],
+  high:['high','independentHigh','Outside peer support','White’s recorded rating is 3200. The comparison needs more peers at this rating. The Moves only prediction can still be lower.'],
+  sheet:['sheet',null,'A bot game without ratings','The score sheet supplied moves and names. Both players used the fallback, so the estimate had no account rating to use.'],
+  cross:[null,'cross','A different engine reviews','White followed the other Stockfish build. Check the first-choice count and the estimate in details.'],
+  black:[null,'black','Black follows the engine','This time Black followed the selected engine’s fixed-node choices.'],
+  beginner:['beginner',null,'The same moves at 700','Compare the 1500 example with the same moves and a different recorded rating.'],
+  missing:['missing',null,'Missing White’s rating','Ratings are checked independently for each side. The selected engine used the available evidence.'],
+  default:['defaultDepth',null,'At depth 16','The default depth can change Stockfish 18’s primary search. Stockfish 19 Lite keeps its fixed scoring budget.']
+};
+let engine='sf19lite',mode='context';
+function render(){
+  const [a,b,title,story]=selections[el('example').value];
+  if(!a)mode='moves';
+  if(!b)mode='context';
+  for(const key of ['sf19lite','nnue','context','moves'])el(key).setAttribute('aria-pressed',String(key===mode||key===engine));
+  el('context').disabled=!a;el('moves').disabled=!b;
+  for(const key of ['context','moves'])el(key).style.opacity=el(key).disabled ? .5 : 1;
+  const r=rows.find(x=>x.build===engine&&x.name===(mode==='moves'?b:a));
+  const d=r.contents[r.side];
+  el('restriction').textContent=a&&b?'':'Only the recorded test setting is available for this example.';
+  el('title').textContent=title;
+  el('story').textContent=story;
+  el('build').textContent=engine==='nnue'?'SF18 NNUE':'SF19 Lite';
+  el('method').textContent=(r.side==='w'?'White':'Black')+' · '+d.label;
+  el('reason').textContent=d.fallback||d.note;
+  for(const id of ['players','accuracy','matches'])el(id).replaceChildren();
+  for(const color of ['w','b']){
+    const player=document.createElement('strong');
+    player.textContent=color==='w'?'White':'Black';
+    if(color===r.side)player.className='chosen';
+    el('players').append(player);
+    const acc=document.createElement('strong');
+    acc.textContent=r.acc[color].toFixed(1)+'%';
+    el('accuracy').append(acc);
+    const button=createButton(document,r.contents[color]);
+    button.setAttribute('aria-label',player.textContent+'. '+button.getAttribute('aria-label'));
+    el('matches').append(button);
+  }
+}
+el('example').onchange=render;
+for(const b of el('engines').children)b.onclick=()=>{engine=b.id;render()};
+for(const b of el('modes').children)b.onclick=()=>{mode=b.id;render()};
+render();
+</script>
+</html>

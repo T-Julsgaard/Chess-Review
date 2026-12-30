@@ -1,8 +1,9 @@
 # Research index
 
 Updated 2026-12-30. [Rating readiness](RATING-REVIEW.md).
-[E305](experiments/E305-rating-preview/RESULT.md) is testing
-a local display of rating evidence in isolated Chrome exports.
+[E305](experiments/E305-rating-preview/RESULT.md) reproduced the
+[offline preview](experiments/E305-rating-preview/review.html)
+in two Chrome exports with unchanged searches.
 [E304](experiments/E304-under-800/RESULT.md) confirmed the contextual
 effect in 120 eligible games from 1,217 new players below 800.
 [E303](experiments/E303-beginner-evidence/RESULT.md) reproduced the
@@ -168,7 +169,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | D020 | [Independent under-800 panel](datasets/D020-under-800/README.md) | independent test | 1,217 games, 2,434 fresh accounts | No pooling |
 | E304 | [Standalone under-800 check](experiments/E304-under-800/RESULT.md) | reproduced | 120 qualifying cases, median rise 300 | Separate new accounts |
 | F048 | [Under-800 confirmation](findings/F048-under-800.md) | recorded | Contextual condition confirmed | Test a disclosure |
-| E305 | [Rating preview](experiments/E305-rating-preview/RESULT.md) | registered | [Plan](experiments/E305-rating-preview/plan.md) | Local browser only |
+| E305 | [Rating preview](experiments/E305-rating-preview/RESULT.md) | reproduced | 68 side displays per run | Local browser only |
+| F049 | [Explaining a rating](findings/F049-rating-preview.md) | recorded | No extra search | Check match rates |
 
 ## Registers (continued)
 

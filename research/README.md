@@ -28,6 +28,11 @@ The [fallback record](promotions/P012-rating-fallback.md) explains what
 happens when a peer comparison lacks support.
 
 Current priority is **players below 2500**, especially below 1800.
+[Try the local preview](experiments/E305-rating-preview/review.html)
+and see the [release questions](RATING-REVIEW.md). The prototype
+separates recorded rating, engine agreement and the two estimates.
+It runs offline from the saved file. No model or release change.
+
 [Independent under-800 confirmation](experiments/E304-under-800/RESULT.md)
 found a median 300-point rise in 120 qualifying SF19 peer
 estimates. [F048](findings/F048-under-800.md) records the limits.
