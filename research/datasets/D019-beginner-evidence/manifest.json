@@ -1,0 +1,53 @@
+{
+  "id": "D019",
+  "revision": "3e3085f1e076e8e3a302c826e80a5da560f1bc97",
+  "code": {
+    "research/datasets/D017-longer-history/prior.json": "bb76b22b98ab247ba922ebe334c9d2cfe974b2ad453be2ada3bf2f91b32f16d3",
+    "research/datasets/D017-longer-history/manifest.json": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+    "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+    "research/datasets/D018-independent-ranks/acquisition.json": "587310976164a0dd761df0a224124370ee30f28120662c5858ccdbb76d635030",
+    "research/datasets/D018-independent-ranks/manifest.json": "ba167720f0e1d78ab9d9924bff010fae850a6034a3c2421ef4408530f78d405e",
+    "research/experiments/E299-independent-ranks/prior.mjs": "3959be954f87cc5a6785d445dbeb208a40017b505a293608f965352d380298e1",
+    "research/experiments/E299-independent-ranks/source.mjs": "f6e09374d2037f2c392d084239f3cf1aa3e31edbffdee51587789fe71c3da0e3",
+    "research/experiments/E303-beginner-evidence/panel.mjs": "1263ffdf087e775100695b7887abade149efbb8ef218185175429195d65b12ec",
+    "research/experiments/E303-beginner-evidence/plan.md": "0881d5ca41886b8976e1d208c37078d149180558d5f9b35eab9fc3ffb8cab342",
+    "research/experiments/E303-beginner-evidence/prior.mjs": "37e99d07d7d7fc4cde3def2fe4564486694a4c7017b185384892587fb29a1925",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8"
+  },
+  "seed": 303,
+  "command": "node research/experiments/E303-beginner-evidence/panel.mjs register",
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "counts": {
+    "frames": 132,
+    "complete": 1891118,
+    "metadata": 1104345,
+    "ineligible": 191146,
+    "prior": 303891,
+    "duplicate": 0,
+    "retained": 291736,
+    "invalid": 294,
+    "overlapSkips": 948
+  },
+  "quotas": {
+    "general": 1200,
+    "below": 560,
+    "lower": 800,
+    "midLow": 600,
+    "midHigh": 500,
+    "upper": 0
+  },
+  "accounts": 7320,
+  "games": 3660,
+  "role": "independent test",
+  "file": {
+    "bytes": 1279399,
+    "sha256": "86e125c8ec36dc6ef7dd1d55f6bd3471ad7af3308eb8ac387489824c95765c25",
+    "uncompressedSha256": "6d1087118dc6909d4e9e23a8c366e0a30c82bd2866186dcd38db6ecfc4787af6"
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 116102,
+  "peakKiB": 1484524
+}
