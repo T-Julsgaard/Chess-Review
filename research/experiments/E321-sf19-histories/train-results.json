@@ -1,0 +1,29 @@
+{
+  "features": {
+    "plain": 128,
+    "rich": 179,
+    "single": 118,
+    "singleRich": 135
+  },
+  "original": {
+    "below": 46,
+    "lower": 225,
+    "midLow": 462,
+    "midHigh": 698,
+    "upper": 341
+  },
+  "added": {
+    "below": 92,
+    "lower": 320,
+    "midLow": 0,
+    "midHigh": 0,
+    "upper": 0
+  },
+  "cal": {
+    "below": 30,
+    "lower": 176,
+    "midLow": 250,
+    "midHigh": 200,
+    "upper": 150
+  }
+}
