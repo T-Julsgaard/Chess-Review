@@ -1,6 +1,6 @@
 # E337 · Provisional synthetic mechanics checks
 
-2026-12-31. [Protocol](plan.md). Awaiting central freeze and repeat.
+2026-12-31. [Protocol](plan.md). Both E339 committed exports repeated all 14 checks.
 No production change or evidence about actual players.
 
 The isolated [projection](runtime.mjs) uses completed SF19 Lite evidence.
@@ -58,5 +58,6 @@ The opt-in selector `peer-rms` exists only in this lab. A caller must supply
 the reference loader and digest, refresh the active view and connect cancellation
 or retry. The tests use no real data, fitted model or external request.
 
-Next, repeat these controls after freeze and evaluate only under the separate
-guarded training-reference plan. Do not promote the projection on these results.
+The [guarded follow-up](../E339-peer-parity/RESULT.md) verified the
+trained reference and measured in-memory calculation time separately.
+Browser and package behavior remain open. No promotion.

@@ -1,0 +1,34 @@
+{
+  "parity": {
+    "counts": {
+      "supportBits": 5000,
+      "ratings": 5000,
+      "available": 2849,
+      "unsupported": 2151,
+      "ties": 45,
+      "edges": 216,
+      "edgeSupported": 180,
+      "fullParity": 57,
+      "controls": 72,
+      "abstentions": 42
+    },
+    "sha256": "28114a954731a1d23be1e97ba3bce031996a3bb6694f783c74b69a092e0bd20b"
+  },
+  "views": {
+    "sides": 4,
+    "sha256": "d2b4e4f7b01d828b61203e37b8ebde89543c5b12bd935d28cc35c2179f683845"
+  },
+  "payloadSha256": "ed6b84f43452ca5d6442f7f9140c0b0482fce3705ddd00fdcc369c21e4f4f700",
+  "sizes": {
+    "binary": {
+      "raw": 300649,
+      "deflate": 267965,
+      "gzip": 267983
+    },
+    "pairs": {
+      "raw": 751082,
+      "deflate": 334414,
+      "gzip": 334432
+    }
+  }
+}
