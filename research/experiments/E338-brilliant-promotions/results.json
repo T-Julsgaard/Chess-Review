@@ -1,0 +1,592 @@
+{
+  "role": "synthetic local saves on legal check evasions",
+  "configurations": 18,
+  "inputDigest": "13ad46d528d1e5703420e9ff153c731a1aa0bb97efda546af97f74f9cb64b5cf",
+  "allRowsDigest": "c6ab341024f7a613172ae5224cf372a41fdb2e379cf9c536baecd4275ed7d4d0",
+  "stableRestores": [
+    0,
+    1,
+    9,
+    10,
+    16,
+    17
+  ],
+  "mismatches": [],
+  "gates": {
+    "capture": true,
+    "quiet": true,
+    "blocked": true,
+    "positions": true,
+    "options": true,
+    "controls": true,
+    "underpromotion": true,
+    "symmetry": true,
+    "withinBudget": true,
+    "consistent": true
+  },
+  "pass": true,
+  "canonical": {
+    "n": 18,
+    "saves": 15,
+    "restored": 6,
+    "exhausted": 0,
+    "current": {
+      "saved": 15,
+      "falseSaves": 2,
+      "missedSaves": 2
+    },
+    "check": {
+      "saved": 9,
+      "falseSaves": 0,
+      "missedSaves": 6
+    },
+    "credit": {
+      "saved": 15,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "onlyRisky": 7,
+    "onlyMate": 0,
+    "onlyTake": 7,
+    "restoredRisky": 4,
+    "inconsistent": 0,
+    "board": {
+      "current": {
+        "admitted": 10,
+        "admittedWithoutSave": 2
+      },
+      "check": {
+        "admitted": 4,
+        "admittedWithoutSave": 0
+      },
+      "credit": {
+        "admitted": 8,
+        "admittedWithoutSave": 0
+      },
+      "added": 4,
+      "removed": 0
+    }
+  },
+  "families": {
+    "capture": {
+      "n": 6,
+      "saves": 6,
+      "restored": 4,
+      "exhausted": 0,
+      "current": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "check": {
+        "saved": 2,
+        "falseSaves": 0,
+        "missedSaves": 4
+      },
+      "credit": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "onlyRisky": 2,
+      "onlyMate": 0,
+      "onlyTake": 2,
+      "restoredRisky": 2,
+      "inconsistent": 0,
+      "board": {
+        "current": {
+          "admitted": 6,
+          "admittedWithoutSave": 0
+        },
+        "check": {
+          "admitted": 2,
+          "admittedWithoutSave": 0
+        },
+        "credit": {
+          "admitted": 6,
+          "admittedWithoutSave": 0
+        },
+        "added": 4,
+        "removed": 0
+      }
+    },
+    "quiet": {
+      "n": 8,
+      "saves": 7,
+      "restored": 2,
+      "exhausted": 0,
+      "current": {
+        "saved": 5,
+        "falseSaves": 0,
+        "missedSaves": 2
+      },
+      "check": {
+        "saved": 5,
+        "falseSaves": 0,
+        "missedSaves": 2
+      },
+      "credit": {
+        "saved": 7,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "onlyRisky": 5,
+      "onlyMate": 0,
+      "onlyTake": 5,
+      "restoredRisky": 2,
+      "inconsistent": 0,
+      "board": {
+        "current": {
+          "admitted": 0,
+          "admittedWithoutSave": 0
+        },
+        "check": {
+          "admitted": 0,
+          "admittedWithoutSave": 0
+        },
+        "credit": {
+          "admitted": 0,
+          "admittedWithoutSave": 0
+        },
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "control": {
+      "n": 4,
+      "saves": 2,
+      "restored": 0,
+      "exhausted": 0,
+      "current": {
+        "saved": 4,
+        "falseSaves": 2,
+        "missedSaves": 0
+      },
+      "check": {
+        "saved": 2,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "credit": {
+        "saved": 2,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "onlyRisky": 0,
+      "onlyMate": 0,
+      "onlyTake": 0,
+      "restoredRisky": 0,
+      "inconsistent": 0,
+      "board": {
+        "current": {
+          "admitted": 4,
+          "admittedWithoutSave": 2
+        },
+        "check": {
+          "admitted": 2,
+          "admittedWithoutSave": 0
+        },
+        "credit": {
+          "admitted": 2,
+          "admittedWithoutSave": 0
+        },
+        "added": 0,
+        "removed": 0
+      }
+    }
+  },
+  "openCapture": {
+    "n": 4,
+    "saves": 4,
+    "restored": 2,
+    "exhausted": 0,
+    "current": {
+      "saved": 4,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "check": {
+      "saved": 2,
+      "falseSaves": 0,
+      "missedSaves": 2
+    },
+    "credit": {
+      "saved": 4,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "onlyRisky": 2,
+    "onlyMate": 0,
+    "onlyTake": 2,
+    "restoredRisky": 2,
+    "inconsistent": 0,
+    "board": {
+      "current": {
+        "admitted": 4,
+        "admittedWithoutSave": 0
+      },
+      "check": {
+        "admitted": 2,
+        "admittedWithoutSave": 0
+      },
+      "credit": {
+        "admitted": 4,
+        "admittedWithoutSave": 0
+      },
+      "added": 2,
+      "removed": 0
+    }
+  },
+  "blockedCapture": {
+    "n": 2,
+    "saves": 2,
+    "restored": 2,
+    "exhausted": 0,
+    "current": {
+      "saved": 2,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "check": {
+      "saved": 0,
+      "falseSaves": 0,
+      "missedSaves": 2
+    },
+    "credit": {
+      "saved": 2,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "onlyRisky": 0,
+    "onlyMate": 0,
+    "onlyTake": 0,
+    "restoredRisky": 0,
+    "inconsistent": 0,
+    "board": {
+      "current": {
+        "admitted": 2,
+        "admittedWithoutSave": 0
+      },
+      "check": {
+        "admitted": 0,
+        "admittedWithoutSave": 0
+      },
+      "credit": {
+        "admitted": 2,
+        "admittedWithoutSave": 0
+      },
+      "added": 2,
+      "removed": 0
+    }
+  },
+  "pairs": [
+    {
+      "id": 16,
+      "orientation": "white",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 16,
+      "orientation": "whiteMirror",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 16,
+      "orientation": "black",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 16,
+      "orientation": "blackMirror",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 17,
+      "orientation": "white",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 17,
+      "orientation": "whiteMirror",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 17,
+      "orientation": "black",
+      "samePayoff": true,
+      "noRetake": true
+    },
+    {
+      "id": 17,
+      "orientation": "blackMirror",
+      "samePayoff": true,
+      "noRetake": true
+    }
+  ],
+  "allOrientations": {
+    "n": 72,
+    "saves": 60,
+    "restored": 24,
+    "exhausted": 0,
+    "current": {
+      "saved": 60,
+      "falseSaves": 8,
+      "missedSaves": 8
+    },
+    "check": {
+      "saved": 36,
+      "falseSaves": 0,
+      "missedSaves": 24
+    },
+    "credit": {
+      "saved": 60,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "onlyRisky": 28,
+    "onlyMate": 0,
+    "onlyTake": 28,
+    "restoredRisky": 16,
+    "inconsistent": 0,
+    "board": {
+      "current": {
+        "admitted": 40,
+        "admittedWithoutSave": 8
+      },
+      "check": {
+        "admitted": 16,
+        "admittedWithoutSave": 0
+      },
+      "credit": {
+        "admitted": 32,
+        "admittedWithoutSave": 0
+      },
+      "added": 16,
+      "removed": 0
+    }
+  },
+  "evasions": {
+    "n": 85,
+    "saves": 45,
+    "restored": 15,
+    "exhausted": 0,
+    "current": {
+      "saved": 48,
+      "falseSaves": 8,
+      "missedSaves": 5
+    },
+    "check": {
+      "saved": 30,
+      "falseSaves": 0,
+      "missedSaves": 15
+    },
+    "credit": {
+      "saved": 45,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "savedAtRisk": 26,
+    "savedAllowingMate": 0,
+    "savedAllowingCapture": 26
+  },
+  "allEvasions": {
+    "n": 340,
+    "saves": 180,
+    "restored": 60,
+    "exhausted": 0,
+    "current": {
+      "saved": 192,
+      "falseSaves": 32,
+      "missedSaves": 20
+    },
+    "check": {
+      "saved": 120,
+      "falseSaves": 0,
+      "missedSaves": 60
+    },
+    "credit": {
+      "saved": 180,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "savedAtRisk": 104,
+    "savedAllowingMate": 0,
+    "savedAllowingCapture": 104
+  },
+  "byPromotion": {
+    "q": {
+      "n": 14,
+      "saves": 13,
+      "restored": 7,
+      "exhausted": 0,
+      "current": {
+        "saved": 10,
+        "falseSaves": 0,
+        "missedSaves": 3
+      },
+      "check": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 7
+      },
+      "credit": {
+        "saved": 13,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "savedAtRisk": 9,
+      "savedAllowingMate": 0,
+      "savedAllowingCapture": 9
+    },
+    "r": {
+      "n": 14,
+      "saves": 10,
+      "restored": 4,
+      "exhausted": 0,
+      "current": {
+        "saved": 10,
+        "falseSaves": 2,
+        "missedSaves": 2
+      },
+      "check": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 4
+      },
+      "credit": {
+        "saved": 10,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "savedAtRisk": 7,
+      "savedAllowingMate": 0,
+      "savedAllowingCapture": 7
+    },
+    "b": {
+      "n": 14,
+      "saves": 8,
+      "restored": 2,
+      "exhausted": 0,
+      "current": {
+        "saved": 10,
+        "falseSaves": 2,
+        "missedSaves": 0
+      },
+      "check": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 2
+      },
+      "credit": {
+        "saved": 8,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "savedAtRisk": 5,
+      "savedAllowingMate": 0,
+      "savedAllowingCapture": 5
+    },
+    "n": {
+      "n": 14,
+      "saves": 8,
+      "restored": 2,
+      "exhausted": 0,
+      "current": {
+        "saved": 10,
+        "falseSaves": 2,
+        "missedSaves": 0
+      },
+      "check": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 2
+      },
+      "credit": {
+        "saved": 8,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "savedAtRisk": 5,
+      "savedAllowingMate": 0,
+      "savedAllowingCapture": 5
+    },
+    "none": {
+      "n": 29,
+      "saves": 6,
+      "restored": 0,
+      "exhausted": 0,
+      "current": {
+        "saved": 8,
+        "falseSaves": 2,
+        "missedSaves": 0
+      },
+      "check": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "credit": {
+        "saved": 6,
+        "falseSaves": 0,
+        "missedSaves": 0
+      },
+      "savedAtRisk": 0,
+      "savedAllowingMate": 0,
+      "savedAllowingCapture": 0
+    }
+  },
+  "capturePromotions": {
+    "n": 24,
+    "saves": 18,
+    "restored": 10,
+    "exhausted": 0,
+    "current": {
+      "saved": 24,
+      "falseSaves": 6,
+      "missedSaves": 0
+    },
+    "check": {
+      "saved": 8,
+      "falseSaves": 0,
+      "missedSaves": 10
+    },
+    "credit": {
+      "saved": 18,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "savedAtRisk": 5,
+    "savedAllowingMate": 0,
+    "savedAllowingCapture": 5
+  },
+  "quietPromotions": {
+    "n": 32,
+    "saves": 21,
+    "restored": 5,
+    "exhausted": 0,
+    "current": {
+      "saved": 16,
+      "falseSaves": 0,
+      "missedSaves": 5
+    },
+    "check": {
+      "saved": 16,
+      "falseSaves": 0,
+      "missedSaves": 5
+    },
+    "credit": {
+      "saved": 21,
+      "falseSaves": 0,
+      "missedSaves": 0
+    },
+    "savedAtRisk": 21,
+    "savedAllowingMate": 0,
+    "savedAllowingCapture": 21
+  }
+}
