@@ -1,0 +1,11 @@
+{
+  "coverage": {
+    "decisions": 973702,
+    "skipped": 992962,
+    "queries": 1572101,
+    "repeated": 160714,
+    "parity": 0
+  },
+  "sides": 30000,
+  "histories": 10000
+}
