@@ -1,6 +1,6 @@
 # From the repository root. Read only committed code and evidence in a new
 # export. Keep the existing guarded data snapshot and Git object database.
-param([ValidateSet('panel','train','test')][string]$Task='train')
+param([ValidateSet('panel','train','test','history')][string]$Task='train')
 $ErrorActionPreference = 'Stop'
 $study = 'research/experiments/E318-sf19-bands'
 $oldSource = $env:E281_SOURCE
@@ -38,7 +38,7 @@ try {
     New-Item -ItemType Directory -Path "$export/research/runs/$id" -Force | Out-Null
   }
   Copy-Item -LiteralPath 'research/runs/E297/prior.json.gz' -Destination "$export/research/runs/E297/prior.json.gz"
-  $caches = if ($Task -eq 'train') { 'E317','E297' } else { 'E317' }
+  $caches = if ($Task -eq 'train') { 'E317','E297' } elseif ($Task -eq 'history') { 'E299' } else { 'E317' }
   foreach ($cache in $caches) {
     New-Item -ItemType Directory -Path "$export/research/runs/$cache" -Force | Out-Null
     Copy-Item -LiteralPath "research/runs/$cache/frames" -Destination "$export/research/runs/$cache/frames" -Recurse
@@ -47,9 +47,10 @@ try {
   Push-Location $export
   try {
     if ((git rev-parse HEAD) -ne $ref) { throw 'Revision changed' }
-    node --test "$study/*.test.mjs"
+    node --test --test-concurrency=1 "$study/*.test.mjs"
     if ($LASTEXITCODE) { throw 'Tests failed' }
     if ($Task -eq 'panel') { node "$study/panel.mjs" replay }
+    elseif ($Task -eq 'history') { node "$study/history.mjs" $Task replay }
     else { node "$study/study.mjs" $Task replay }
     if ($LASTEXITCODE) { throw 'Replay failed' }
   } finally { Pop-Location }
