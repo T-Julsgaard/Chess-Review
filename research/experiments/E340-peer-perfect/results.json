@@ -1,0 +1,1176 @@
+{
+  "support": {
+    "600": {
+      "shipped": {
+        "effectiveSides": 251.001882245565,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 390.0258074976686,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 1701.4467920958502,
+        "supported": true
+      }
+    },
+    "900": {
+      "shipped": {
+        "effectiveSides": 460.06358902721183,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 1208.4411403469971,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 6508.674430648147,
+        "supported": true
+      }
+    },
+    "1200": {
+      "shipped": {
+        "effectiveSides": 590.9378912422758,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 2415.004081774416,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 14325.809100784834,
+        "supported": true
+      }
+    },
+    "1500": {
+      "shipped": {
+        "effectiveSides": 573.713282182366,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 3400.519814627177,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 19433.58573418841,
+        "supported": true
+      }
+    },
+    "1800": {
+      "shipped": {
+        "effectiveSides": 578.6298038241684,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 3282.715679904,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 16822.592216401143,
+        "supported": true
+      }
+    },
+    "1950": {
+      "shipped": {
+        "effectiveSides": 604.0696683938589,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 2742.5785990866602,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 13228.581340635452,
+        "supported": true
+      }
+    },
+    "2200": {
+      "shipped": {
+        "effectiveSides": 514.8400315621907,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 1526.870265515681,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 6852.100808081282,
+        "supported": true
+      }
+    },
+    "2500": {
+      "shipped": {
+        "effectiveSides": 309.26116541781215,
+        "supported": true
+      },
+      "fiveSoft": {
+        "effectiveSides": 426.1464504911894,
+        "supported": true
+      },
+      "june": {
+        "effectiveSides": 1957.4340369241913,
+        "supported": true
+      }
+    },
+    "3200": {
+      "shipped": {
+        "effectiveSides": 7.5553444567784025,
+        "supported": false
+      },
+      "fiveSoft": {
+        "effectiveSides": 2.8126489386057334,
+        "supported": false
+      },
+      "june": {
+        "effectiveSides": 157.38495592147206,
+        "supported": true
+      }
+    }
+  },
+  "nodes19": {
+    "lines": 24,
+    "histories": 23,
+    "decisions": 719,
+    "first": 719,
+    "perfect": 24,
+    "minimum": 100,
+    "maximum": 100,
+    "moves": {
+      "shipped": {
+        "n": 24,
+        "missing": 0,
+        "min": 2750,
+        "max": 3200,
+        "median": 3100
+      },
+      "base": {
+        "n": 24,
+        "missing": 0,
+        "min": 2250,
+        "max": 2750,
+        "median": 2375
+      },
+      "direct": {
+        "n": 24,
+        "missing": 0,
+        "min": 1900,
+        "max": 2150,
+        "median": 2050
+      }
+    },
+    "peers": {
+      "600": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 1700,
+            "max": 1700,
+            "median": 1700,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1200,
+            "max": 1200,
+            "median": 1200,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 1350,
+            "max": 1350,
+            "median": 1350,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 1350,
+            "max": 1350,
+            "median": 1350,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "900": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 2100,
+            "max": 2100,
+            "median": 2100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1600,
+            "max": 1600,
+            "median": 1600,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 1750,
+            "max": 1750,
+            "median": 1750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 1750,
+            "max": 1750,
+            "median": 1750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "1200": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 2450,
+            "max": 2450,
+            "median": 2450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1950,
+            "max": 1950,
+            "median": 1950,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2100,
+            "max": 2100,
+            "median": 2100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2100,
+            "max": 2100,
+            "median": 2100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "1500": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 2700,
+            "max": 2700,
+            "median": 2700,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2300,
+            "max": 2300,
+            "median": 2300,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2450,
+            "max": 2450,
+            "median": 2450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2450,
+            "max": 2450,
+            "median": 2450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "1800": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 3050,
+            "max": 3050,
+            "median": 3050,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2600,
+            "max": 2600,
+            "median": 2600,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2750,
+            "max": 2750,
+            "median": 2750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2750,
+            "max": 2750,
+            "median": 2750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "1950": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 3200,
+            "max": 3200,
+            "median": 3200,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2700,
+            "max": 2700,
+            "median": 2700,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2850,
+            "max": 2850,
+            "median": 2850,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2850,
+            "max": 2850,
+            "median": 2850,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "2200": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 3400,
+            "max": 3400,
+            "median": 3400,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2900,
+            "max": 2900,
+            "median": 2900,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 3050,
+            "max": 3050,
+            "median": 3050,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 3050,
+            "max": 3050,
+            "median": 3050,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "2500": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 3600,
+            "max": 3600,
+            "median": 3600,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 3100,
+            "max": 3100,
+            "median": 3100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 3250,
+            "max": 3250,
+            "median": 3250,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 3250,
+            "max": 3250,
+            "median": 3250,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 24,
+          "missing": 0
+        }
+      },
+      "3200": {
+        "scores": {
+          "shipped": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          },
+          "fiveSoft": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          },
+          "fresh": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          },
+          "rms": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 0,
+          "missing": 24
+        }
+      }
+    }
+  },
+  "nodes18": {
+    "lines": 24,
+    "histories": 23,
+    "decisions": 706,
+    "first": 478,
+    "perfect": 0,
+    "minimum": 77.3721779615512,
+    "maximum": 96.56793076722268,
+    "moves": {
+      "shipped": {
+        "n": 24,
+        "missing": 0,
+        "min": 2100,
+        "max": 2950,
+        "median": 2550
+      },
+      "base": {
+        "n": 24,
+        "missing": 0,
+        "min": 1950,
+        "max": 2450,
+        "median": 2150
+      },
+      "direct": {
+        "n": 24,
+        "missing": 0,
+        "min": 1900,
+        "max": 2100,
+        "median": 2050
+      }
+    },
+    "peers": {
+      "600": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 850,
+            "max": 1650,
+            "median": 1100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 23
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1100,
+            "max": 1200,
+            "median": 1150,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 1000,
+            "max": 1250,
+            "median": 1100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 950,
+            "max": 1250,
+            "median": 1100,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 18,
+          "same": 4,
+          "higher": 2,
+          "missing": 0
+        }
+      },
+      "900": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 1150,
+            "max": 1950,
+            "median": 1425,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 23
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1350,
+            "max": 1600,
+            "median": 1450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 1300,
+            "max": 1600,
+            "median": 1450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 1250,
+            "max": 1600,
+            "median": 1400,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 18,
+          "same": 5,
+          "higher": 1,
+          "missing": 0
+        }
+      },
+      "1200": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 1450,
+            "max": 2150,
+            "median": 1750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 23
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1650,
+            "max": 1950,
+            "median": 1750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 1600,
+            "max": 2050,
+            "median": 1750,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 1500,
+            "max": 2050,
+            "median": 1675,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 16,
+          "same": 5,
+          "higher": 3,
+          "missing": 0
+        }
+      },
+      "1500": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 1700,
+            "max": 2450,
+            "median": 2025,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 23
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 1900,
+            "max": 2300,
+            "median": 2050,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 1850,
+            "max": 2300,
+            "median": 2000,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 1800,
+            "max": 2300,
+            "median": 1975,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          }
+        },
+        "paired": {
+          "lower": 16,
+          "same": 7,
+          "higher": 1,
+          "missing": 0
+        }
+      },
+      "1800": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 1950,
+            "max": 2900,
+            "median": 2250,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 21
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2150,
+            "max": 2600,
+            "median": 2300,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2150,
+            "max": 2550,
+            "median": 2300,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2050,
+            "max": 2600,
+            "median": 2250,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 23
+          }
+        },
+        "paired": {
+          "lower": 15,
+          "same": 7,
+          "higher": 2,
+          "missing": 0
+        }
+      },
+      "1950": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 2100,
+            "max": 3150,
+            "median": 2400,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 21
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2300,
+            "max": 2700,
+            "median": 2450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2250,
+            "max": 2700,
+            "median": 2450,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2200,
+            "max": 2750,
+            "median": 2375,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 22
+          }
+        },
+        "paired": {
+          "lower": 13,
+          "same": 7,
+          "higher": 4,
+          "missing": 0
+        }
+      },
+      "2200": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 2350,
+            "max": 3400,
+            "median": 2600,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 21
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2500,
+            "max": 2900,
+            "median": 2650,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 24
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2450,
+            "max": 2900,
+            "median": 2650,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 22
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2400,
+            "max": 2900,
+            "median": 2600,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 20
+          }
+        },
+        "paired": {
+          "lower": 15,
+          "same": 5,
+          "higher": 4,
+          "missing": 0
+        }
+      },
+      "2500": {
+        "scores": {
+          "shipped": {
+            "n": 24,
+            "missing": 0,
+            "min": 2600,
+            "max": 3600,
+            "median": 2850,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 17
+          },
+          "fiveSoft": {
+            "n": 24,
+            "missing": 0,
+            "min": 2750,
+            "max": 3100,
+            "median": 2900,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 22
+          },
+          "fresh": {
+            "n": 24,
+            "missing": 0,
+            "min": 2750,
+            "max": 3150,
+            "median": 2950,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 20
+          },
+          "rms": {
+            "n": 24,
+            "missing": 0,
+            "min": 2700,
+            "max": 3150,
+            "median": 2875,
+            "below": 0,
+            "equal": 0,
+            "above": 24,
+            "large": 20
+          }
+        },
+        "paired": {
+          "lower": 10,
+          "same": 4,
+          "higher": 10,
+          "missing": 0
+        }
+      },
+      "3200": {
+        "scores": {
+          "shipped": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          },
+          "fiveSoft": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          },
+          "fresh": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          },
+          "rms": {
+            "n": 0,
+            "missing": 24,
+            "min": null,
+            "max": null,
+            "median": null,
+            "below": 0,
+            "equal": 0,
+            "above": 0,
+            "large": 0
+          }
+        },
+        "paired": {
+          "lower": 0,
+          "same": 0,
+          "higher": 0,
+          "missing": 24
+        }
+      }
+    }
+  },
+  "checks": {
+    "perfect": true,
+    "supported": true,
+    "positive": true
+  },
+  "pass": true
+}
