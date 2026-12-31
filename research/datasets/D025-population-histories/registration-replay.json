@@ -1,0 +1,151 @@
+{
+  "id": "D025",
+  "revision": "e2edd5c0ef726060aa031aee1065a2774a091474",
+  "code": {
+    "research/datasets/D025-population-histories/2026-06-acquisition.json": "f492ab7a5724cbdda5898bb54648ee7ac7638a512b7683c1c345f038d18d27c7",
+    "research/datasets/D025-population-histories/2026-08-acquisition.json": "bf992a5018115cf1528501fd505c9ba57269128d2154f309c779448fc810c104",
+    "research/experiments/E325-population-histories/panel.mjs": "10f5c8f61d809d0d7c0c052982cb2cadb9238679c2c2a41182726a054591c451",
+    "research/experiments/E325-population-histories/plan.md": "e01aac60379133ad22c1d17c11d64f95be2556684423959c09507b354447595d",
+    "research/experiments/E325-population-histories/source.mjs": "ea1f1e4b855d82f108bc012d0c042faf224c3cf270ea4ee262df31a1b20f3edf",
+    "research/experiments/E325-population-histories/prior.mjs": "8f86da99670595e3d2c8396083d95c7eb15ed5b5981b22e884a8c7256b4d3d89",
+    "research/datasets/D024-history-calibration/manifest.json": "12828cc762c21c6c8de0877617499ad151dec8d30009f701eef5dbc8406f2113",
+    "research/datasets/D024-history-calibration/registration-replay.json": "4aea3aa30c94dd01867b4e8d91263b6cbc767ed723bd2a0a39afa40202bdf9bb",
+    "research/experiments/E321-sf19-histories/prior.mjs": "0ea6fcff5b5dcbe447ac728b09fa831df2689238f78273c666a3a4e315d20975",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8"
+  },
+  "seed": 325,
+  "design": {
+    "fit": {
+      "strata": {
+        "general": 0,
+        "below": 63,
+        "lower": 358,
+        "midLow": 2903,
+        "midHigh": 4159,
+        "upper": 2517
+      },
+      "picked": {
+        "general": 0,
+        "below": 63,
+        "lower": 358,
+        "midLow": 2903,
+        "midHigh": 4159,
+        "upper": 2517
+      }
+    },
+    "cal": {
+      "strata": {
+        "general": 0,
+        "below": 45,
+        "lower": 322,
+        "midLow": 2426,
+        "midHigh": 3196,
+        "upper": 2011
+      },
+      "picked": {
+        "general": 0,
+        "below": 45,
+        "lower": 322,
+        "midLow": 750,
+        "midHigh": 750,
+        "upper": 450
+      }
+    },
+    "test": {
+      "strata": {
+        "general": 0,
+        "below": 152,
+        "lower": 704,
+        "midLow": 5114,
+        "midHigh": 6204,
+        "upper": 3826
+      },
+      "picked": {
+        "general": 0,
+        "below": 152,
+        "lower": 704,
+        "midLow": 1250,
+        "midHigh": 1250,
+        "upper": 700
+      }
+    }
+  },
+  "excluded": {
+    "bytes": 8510740,
+    "sha256": "02a3165ffab095ed89b401de5437faaa6c654c57f798aed219d6794582b72d68",
+    "uncompressedSha256": "a6f8423d7ed1d89da96ab4434cabd7da6d343f5135267841cafdd3a5e3a6f9d2"
+  },
+  "command": "node --max-old-space-size=6144 research/experiments/E325-population-histories/panel.mjs replay",
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "counts": {
+    "2026-06": {
+      "frames": 383,
+      "complete": 5510431,
+      "metadata": 3237826,
+      "ineligible": 545918,
+      "prior": 1292647,
+      "duplicate": 0,
+      "retained": 434040,
+      "invalid": 3786,
+      "overlapSkips": 84379
+    },
+    "2026-08": {
+      "frames": 383,
+      "complete": 5501799,
+      "metadata": 3210976,
+      "ineligible": 561215,
+      "prior": 1439918,
+      "duplicate": 0,
+      "retained": 289690,
+      "invalid": 3654,
+      "overlapSkips": 63353
+    }
+  },
+  "quotas": {
+    "2026-06": {
+      "general": 18000,
+      "below": 76,
+      "lower": 369,
+      "midLow": 0,
+      "midHigh": 0,
+      "upper": 0
+    },
+    "2026-08": {
+      "general": 16000,
+      "below": 34,
+      "lower": 0,
+      "midLow": 0,
+      "midHigh": 0,
+      "upper": 0
+    }
+  },
+  "accounts": 137916,
+  "games": 103437,
+  "files": {
+    "fit": {
+      "bytes": 10963138,
+      "sha256": "af1aeca6a67c8241f683a8c8e92d5579b124238ac117922765a4be46e636b4c6",
+      "uncompressedSha256": "ba2801dbdfa02295a0e37b4767899f0a129649c9a0345eba9eb5b5ec37164135",
+      "games": 31335
+    },
+    "cal": {
+      "bytes": 2423018,
+      "sha256": "54ee95c8a08002d5d0d90e5b4de9ec4777d78dd6072fa0fcd9fcabd560fda384",
+      "uncompressedSha256": "770342a6971ea46ffe520c88763bc33004d3a87dff7822d42354d63779bccd73",
+      "games": 6951
+    },
+    "test": {
+      "bytes": 4210450,
+      "sha256": "0f11bde37c3255463b27aab6a806e88fd20beaf984c4dc1947c5636f95f3b234",
+      "uncompressedSha256": "d0ba3d412dd3ee8e106d4ee67c80c3fc2d7bb3f731dd1819b5d0532c7e3e9711",
+      "games": 12270
+    }
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 1244205,
+  "peakKiB": 3521032
+}
