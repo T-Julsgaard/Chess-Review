@@ -1,0 +1,30 @@
+{
+  "stage": "replay",
+  "revision": "da47dd99fd16e8a5b1b43ebd9e6db4c35b50a919",
+  "code": {
+    "research/experiments/E314-fresh-800/test.json": "bdc99a20fce07075cfaa3e64dbee6904559951be0712fa8c0507bd307b2383db",
+    "research/experiments/E314-fresh-800/replay.json": "ccd690309b6c06e9add54c3e8e44f65cdd6e4cabfecb9065952cc83774cbac7d",
+    "research/experiments/E314-fresh-800/results.json": "a39142778e6f13855abd1a0a3e62ea6847fe9d578c7e3f82878deee01a1b64e4",
+    "research/experiments/E314-fresh-800/followup.mjs": "f43a3b46c27ce3e48350631f9fe9ba02bc9373fb079021b4cefd3cf05268271b",
+    "research/experiments/E314-fresh-800/disagreements.mjs": "1052d5468e22439c3f96a8dfbe677e8a19220cfce6862b28de4b49212129943a",
+    "research/experiments/E314-fresh-800/disagreements.test.mjs": "e43e1b0a5de5e2ef05c727388bd6de3f2f5d2d50242120ca4c92a36ae93bce18",
+    "research/experiments/E314-fresh-800/followup.md": "5a3a3f285420eff8eaff7f2d3466a34132cdd65b6507fba9c6bd524effca018d"
+  },
+  "command": "node research/experiments/E314-fresh-800/followup.mjs replay",
+  "role": "exploratory after E314",
+  "seed": null,
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "collection": "f58c2081866662ff75ce086051e4a248393f65980d501ca3055665dcd2db1476",
+  "dataset": "2e249150d47692d3eef1e5ca6f897aee2b010815fe8c12049898841c92b5e9b7",
+  "parent": "a39142778e6f13855abd1a0a3e62ea6847fe9d578c7e3f82878deee01a1b64e4",
+  "membership": "604ce6bca15e9821c868e05f5a3eb856d95c714477bf878a5a9f85f414cc0d03",
+  "artifacts": {
+    "research/datasets/D021-fresh-800/test-nodes19.json.gz": "0d0fc766031e5f4c355a699cd50b6d0dc83f37c512147f33558c78e7eb3f3d94",
+    "research/experiments/E313-narrow-peers/models.json.gz": "4f798086dacb1f3563d9b4ca660248af9926cc7c25901de72844d8bb18f436be"
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "durationMs": 128234,
+  "result": "fbb18ad6f41d1fa1fdfd983b8ea9c82068cbcf0400fc5f044ba2c9d2485011e1"
+}

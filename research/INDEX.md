@@ -1,6 +1,11 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E314](experiments/E314-fresh-800/RESULT.md) passed the preset 800–999
+checks on 529 fresh comparisons. Smaller swings scored 66.92% against
+58.79% for current SF19 Peers, with 139 further cuts versus 300 under
+the hard cutoff. The size of exceptional changes remains a concern.
+[Compare the results](experiments/E314-fresh-800/report.html).
 [E313](experiments/E313-narrow-peers/RESULT.md) narrowed the taper to
 .05 and reduced large swings. Further drops fell to 383. Cleaner-game
 ranking reached 64.97%, short of the hard cutoff. All five candidates
@@ -191,6 +196,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E303 | [Dedicated beginner evidence](experiments/E303-beginner-evidence/RESULT.md) | reproduced | General evidence confirmed, below 800 unresolved | Reject all one-game ranges |
 | F047 | [Strength and harm](findings/F047-beginner-evidence.md) | recorded | Lower average errors, further cuts to already-low estimates | Separate evidence from strength |
 | D020 | [Independent under-800 panel](datasets/D020-under-800/README.md) | independent test | 1,217 games, 2,434 fresh accounts | No pooling |
+| D021 | [Fresh 800–999 histories](datasets/D021-fresh-800/README.md) | independent test | 720 players, 2,160 games and 2,880 accounts | No tuning |
 | E304 | [Standalone under-800 check](experiments/E304-under-800/RESULT.md) | reproduced | 120 qualifying cases, median rise 300 | Separate new accounts |
 | F048 | [Under-800 confirmation](findings/F048-under-800.md) | recorded | Contextual condition confirmed | Test a disclosure |
 | E305 | [Rating preview](experiments/E305-rating-preview/RESULT.md) | reproduced | 68 side displays per run | Local browser only |
@@ -206,6 +212,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E311 | [SF19 peers](experiments/E311-sf19-peers/RESULT.md) | reproduced | Accuracy and lost endings | Ending rule passed development performance checks only |
 | E312 | [Gradual peers](experiments/E312-gradual-peers/RESULT.md) | reproduced | Downward changes, stability and engine disagreements | No candidate cleared all checks |
 | E313 | [Narrow peers](experiments/E313-narrow-peers/RESULT.md) | reproduced | Recognition and smaller rating swings | Hold for fresh 800–999 evidence |
+| E314 | [Fresh 800–999 and exceptional play](experiments/E314-fresh-800/RESULT.md) | reproduced | 529 comparisons including 95 exceptional pairs | Band checks passed, blind review pending |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

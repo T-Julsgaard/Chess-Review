@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Fifth round · 2026-12-31
+
+* [Fresh 800–999 study](../../../research/experiments/E314-fresh-800/RESULT.md) and [interactive comparison](../../../research/experiments/E314-fresh-800/report.html). On 529 independent pairs the narrow .05 rule with smaller swings earned 66.92% against 58.79% for current SF19 Peers. It passed this band's checks. Eight of nine net points over the hard cutoff came from pairs with long lost endings. Superiority over hard remains uncertain. Check a separate performance band with blind reviewers.
+* [Exceptional decisions](EXCEPTIONAL.md). Both builds credited 64 proven solutions and 16 slower wins and penalized all 64 proven errors. A saving tactic could raise a synthetic percentile from 85 to 90 with no displayed change. On real beginner games only 95 of 198 top-decile scores showed a 300-point gain with smaller swings. A supported percentile may explain more than a single number.
+* [Storage stress tests](PRESERVATION-STRESS.md) and [isolated proposal](preservation-stress.patch). Chrome and Firefox reproduced stale overwrites and false import completion. The proposal protected the first commit and blocked stale retries in both browsers. Review conflict recovery, process shutdown, Edge and real archives before release.
+
+All proposed patches remain outside the extension. Keep the two bundled builds and current defaults while migration work continues.
+
 ## Fourth round · 2026-12-31
 
 * [Narrow weighting](../../../research/experiments/E313-narrow-peers/RESULT.md) and [interactive comparison](../../../research/experiments/E313-narrow-peers/report.html). The universal .05 taper with smaller swings reduced 852 further drops to 383 with zero best-move penalties. It scored 64.97%, below the 66.24% target. Every candidate missed the 800–999 safeguard. Hold for fresh comparisons.

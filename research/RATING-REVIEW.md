@@ -32,6 +32,17 @@ the 800–999 subgroup safeguard. The highest new score of 65.27% came
 with inflated lost endings. Check exceptional games and fresh players
 before deciding how much to compress ratings. [Compare locally](experiments/E313-narrow-peers/report.html).
 
+[E314](experiments/E314-fresh-800/RESULT.md) followed 720 fresh players
+starting at 800–999. The .05 rule with smaller swings passed the preset
+checks on this sample. Its cleaner-game score was 66.92% against 58.79%
+for current SF19 Peers. It stayed within the two-point margin against
+the hard cutoff and reduced further drops from 300 to 139. Of 198
+top-decile games, only 95 showed a gain of at least 300 with smaller
+swings. Moves only placed 42 of the 95 tactically worse games in
+exceptional pairs at least 300 above the account. Test a separate
+performance indicator with blind judgments before changing the product.
+[Compare all methods](experiments/E314-fresh-800/report.html).
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.
