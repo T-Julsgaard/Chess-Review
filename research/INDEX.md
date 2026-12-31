@@ -244,6 +244,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E319 | [History and confidence](experiments/E319-history-confidence/RESULT.md) | reproduced | 2,215 D017 six-game histories | Reject confidence flag |
 | E320 | [Terminal draw sensitivity](experiments/E320-terminal-draw/RESULT.md) | reproduced | 5,160 D018 games across both methods | Zero displayed changes |
 | E321 | [Three-game SF19 histories](experiments/E321-sf19-histories/RESULT.md) | reproduced | 2,184 fitting histories, 806 calibration and 877 held-out D024 players | Reject blanket changes and beginner caps |
+| E322 | [Population weights and protection](experiments/E322-weighted-histories/RESULT.md) | reproduced | 66 rules on exposed D024 | None preserved half the gains with all protections |
+| E323 | [Brilliant evasion choices](experiments/E323-brilliant-evasions/RESULT.md) | reproduced | 64 synthetic setups with four orientations | 15 false local saves, full annotation under review |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

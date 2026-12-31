@@ -1,0 +1,690 @@
+{
+  "schema": "E323-v1",
+  "role": "synthetic local board mechanics only",
+  "seed": null,
+  "pass": true,
+  "consistentCorrections": 15,
+  "orientationDisagreements": [],
+  "configurations": {
+    "n": 64,
+    "evasions": 144,
+    "canSave": 49,
+    "cannotSave": 15,
+    "playedLoses": 40,
+    "savedByOther": 40,
+    "otherSavesAllAllowMate": 4,
+    "allSavesAllowMate": 5,
+    "removed": 15,
+    "added": 0,
+    "base": {
+      "saves": 64,
+      "falseSaves": 15,
+      "missedSaves": 0,
+      "gates": 40,
+      "unavoidableGates": 15,
+      "mateRiskGates": 1,
+      "exhausted": 0,
+      "maxSaveNodes": 0,
+      "maxLocalNodes": 7,
+      "maxRecoveryNodes": 6
+    },
+    "candidate": {
+      "saves": 49,
+      "falseSaves": 0,
+      "missedSaves": 0,
+      "gates": 25,
+      "unavoidableGates": 0,
+      "mateRiskGates": 1,
+      "exhausted": 0,
+      "maxSaveNodes": 10,
+      "maxLocalNodes": 10,
+      "maxRecoveryNodes": 6
+    }
+  },
+  "allOrientations": {
+    "n": 256,
+    "evasions": 576,
+    "canSave": 196,
+    "cannotSave": 60,
+    "playedLoses": 160,
+    "savedByOther": 160,
+    "otherSavesAllAllowMate": 16,
+    "allSavesAllowMate": 20,
+    "removed": 60,
+    "added": 0,
+    "base": {
+      "saves": 256,
+      "falseSaves": 60,
+      "missedSaves": 0,
+      "gates": 160,
+      "unavoidableGates": 60,
+      "mateRiskGates": 4,
+      "exhausted": 0,
+      "maxSaveNodes": 0,
+      "maxLocalNodes": 7,
+      "maxRecoveryNodes": 6
+    },
+    "candidate": {
+      "saves": 196,
+      "falseSaves": 0,
+      "missedSaves": 0,
+      "gates": 100,
+      "unavoidableGates": 0,
+      "mateRiskGates": 4,
+      "exhausted": 0,
+      "maxSaveNodes": 10,
+      "maxLocalNodes": 10,
+      "maxRecoveryNodes": 6
+    }
+  },
+  "byMoverPiece": {
+    "r": {
+      "n": 32,
+      "evasions": 72,
+      "canSave": 26,
+      "cannotSave": 6,
+      "playedLoses": 16,
+      "savedByOther": 20,
+      "otherSavesAllAllowMate": 2,
+      "allSavesAllowMate": 4,
+      "removed": 6,
+      "added": 0,
+      "base": {
+        "saves": 32,
+        "falseSaves": 6,
+        "missedSaves": 0,
+        "gates": 16,
+        "unavoidableGates": 6,
+        "mateRiskGates": 0,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 6
+      },
+      "candidate": {
+        "saves": 26,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 10,
+        "unavoidableGates": 0,
+        "mateRiskGates": 0,
+        "exhausted": 0,
+        "maxSaveNodes": 10,
+        "maxLocalNodes": 10,
+        "maxRecoveryNodes": 6
+      }
+    },
+    "q": {
+      "n": 32,
+      "evasions": 72,
+      "canSave": 23,
+      "cannotSave": 9,
+      "playedLoses": 24,
+      "savedByOther": 20,
+      "otherSavesAllAllowMate": 2,
+      "allSavesAllowMate": 1,
+      "removed": 9,
+      "added": 0,
+      "base": {
+        "saves": 32,
+        "falseSaves": 9,
+        "missedSaves": 0,
+        "gates": 24,
+        "unavoidableGates": 9,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 3
+      },
+      "candidate": {
+        "saves": 23,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 15,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 10,
+        "maxLocalNodes": 10,
+        "maxRecoveryNodes": 3
+      }
+    }
+  },
+  "bySlider": {
+    "r": {
+      "n": 32,
+      "evasions": 72,
+      "canSave": 32,
+      "cannotSave": 0,
+      "playedLoses": 20,
+      "savedByOther": 32,
+      "otherSavesAllAllowMate": 4,
+      "allSavesAllowMate": 1,
+      "removed": 0,
+      "added": 0,
+      "base": {
+        "saves": 32,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 20,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 6
+      },
+      "candidate": {
+        "saves": 32,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 20,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 8,
+        "maxLocalNodes": 8,
+        "maxRecoveryNodes": 6
+      }
+    },
+    "q": {
+      "n": 32,
+      "evasions": 72,
+      "canSave": 17,
+      "cannotSave": 15,
+      "playedLoses": 20,
+      "savedByOther": 8,
+      "otherSavesAllAllowMate": 0,
+      "allSavesAllowMate": 4,
+      "removed": 15,
+      "added": 0,
+      "base": {
+        "saves": 32,
+        "falseSaves": 15,
+        "missedSaves": 0,
+        "gates": 20,
+        "unavoidableGates": 15,
+        "mateRiskGates": 0,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 6
+      },
+      "candidate": {
+        "saves": 17,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 5,
+        "unavoidableGates": 0,
+        "mateRiskGates": 0,
+        "exhausted": 0,
+        "maxSaveNodes": 10,
+        "maxLocalNodes": 10,
+        "maxRecoveryNodes": 6
+      }
+    }
+  },
+  "byOrientation": {
+    "white": {
+      "n": 64,
+      "evasions": 144,
+      "canSave": 49,
+      "cannotSave": 15,
+      "playedLoses": 40,
+      "savedByOther": 40,
+      "otherSavesAllAllowMate": 4,
+      "allSavesAllowMate": 5,
+      "removed": 15,
+      "added": 0,
+      "base": {
+        "saves": 64,
+        "falseSaves": 15,
+        "missedSaves": 0,
+        "gates": 40,
+        "unavoidableGates": 15,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 6
+      },
+      "candidate": {
+        "saves": 49,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 25,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 10,
+        "maxLocalNodes": 10,
+        "maxRecoveryNodes": 6
+      }
+    },
+    "whiteMirror": {
+      "n": 64,
+      "evasions": 144,
+      "canSave": 49,
+      "cannotSave": 15,
+      "playedLoses": 40,
+      "savedByOther": 40,
+      "otherSavesAllAllowMate": 4,
+      "allSavesAllowMate": 5,
+      "removed": 15,
+      "added": 0,
+      "base": {
+        "saves": 64,
+        "falseSaves": 15,
+        "missedSaves": 0,
+        "gates": 40,
+        "unavoidableGates": 15,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 6
+      },
+      "candidate": {
+        "saves": 49,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 25,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 9,
+        "maxLocalNodes": 9,
+        "maxRecoveryNodes": 6
+      }
+    },
+    "black": {
+      "n": 64,
+      "evasions": 144,
+      "canSave": 49,
+      "cannotSave": 15,
+      "playedLoses": 40,
+      "savedByOther": 40,
+      "otherSavesAllAllowMate": 4,
+      "allSavesAllowMate": 5,
+      "removed": 15,
+      "added": 0,
+      "base": {
+        "saves": 64,
+        "falseSaves": 15,
+        "missedSaves": 0,
+        "gates": 40,
+        "unavoidableGates": 15,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 3
+      },
+      "candidate": {
+        "saves": 49,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 25,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 10,
+        "maxLocalNodes": 10,
+        "maxRecoveryNodes": 3
+      }
+    },
+    "blackMirror": {
+      "n": 64,
+      "evasions": 144,
+      "canSave": 49,
+      "cannotSave": 15,
+      "playedLoses": 40,
+      "savedByOther": 40,
+      "otherSavesAllAllowMate": 4,
+      "allSavesAllowMate": 5,
+      "removed": 15,
+      "added": 0,
+      "base": {
+        "saves": 64,
+        "falseSaves": 15,
+        "missedSaves": 0,
+        "gates": 40,
+        "unavoidableGates": 15,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 0,
+        "maxLocalNodes": 7,
+        "maxRecoveryNodes": 3
+      },
+      "candidate": {
+        "saves": 49,
+        "falseSaves": 0,
+        "missedSaves": 0,
+        "gates": 25,
+        "unavoidableGates": 0,
+        "mateRiskGates": 1,
+        "exhausted": 0,
+        "maxSaveNodes": 9,
+        "maxLocalNodes": 9,
+        "maxRecoveryNodes": 3
+      }
+    }
+  },
+  "matchedSlider": {
+    "n": 32,
+    "canSave": {
+      "neither": 0,
+      "rookOnly": 15,
+      "queenOnly": 0,
+      "both": 17
+    },
+    "baseSave": {
+      "neither": 0,
+      "rookOnly": 0,
+      "queenOnly": 0,
+      "both": 32
+    },
+    "candidateSave": {
+      "neither": 0,
+      "rookOnly": 15,
+      "queenOnly": 0,
+      "both": 17
+    },
+    "baseGate": {
+      "neither": 12,
+      "rookOnly": 0,
+      "queenOnly": 0,
+      "both": 20
+    },
+    "candidateGate": {
+      "neither": 12,
+      "rookOnly": 15,
+      "queenOnly": 0,
+      "both": 5
+    }
+  },
+  "examples": {
+    "admitted": {
+      "id": 14,
+      "orientation": "white",
+      "piece": "r",
+      "slider": "q",
+      "source": "a1",
+      "target": "a3",
+      "played": "a1a3",
+      "prior": "8/8/8/1n6/1pkq4/4b3/1PK5/R7 b - - 0 1",
+      "checking": "b5a3",
+      "fen": "8/8/8/8/1pkq4/n3b3/1PK5/R7 w - - 1 2",
+      "options": [
+        {
+          "move": "b2a3",
+          "credit": 3,
+          "net": -2,
+          "line": [
+            "d4a1"
+          ],
+          "leaves": 2,
+          "mates": []
+        },
+        {
+          "move": "a1a3",
+          "credit": 3,
+          "net": -1,
+          "line": [
+            "b4a3",
+            "b2a3"
+          ],
+          "leaves": 3,
+          "mates": []
+        }
+      ],
+      "canSave": false,
+      "mateRisk": false,
+      "savedByOther": false,
+      "othersAllowMate": false,
+      "playedLoses": true,
+      "base": {
+        "save": true,
+        "nodes": 0,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "r",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 3,
+        "recoveryNodes": 2
+      },
+      "candidate": {
+        "save": false,
+        "nodes": 5,
+        "exhausted": false,
+        "gate": false,
+        "offer": null,
+        "localNodes": 5,
+        "recoveryNodes": 0
+      }
+    },
+    "localFault": null,
+    "otherSlider": {
+      "id": 12,
+      "orientation": "white",
+      "piece": "r",
+      "slider": "r",
+      "source": "a1",
+      "target": "a3",
+      "played": "a1a3",
+      "prior": "8/8/8/1n6/1pkr4/4b3/1PK5/R7 b - - 0 1",
+      "checking": "b5a3",
+      "fen": "8/8/8/8/1pkr4/n3b3/1PK5/R7 w - - 1 2",
+      "options": [
+        {
+          "move": "b2a3",
+          "credit": 3,
+          "net": 3,
+          "line": [],
+          "leaves": 1,
+          "mates": []
+        },
+        {
+          "move": "a1a3",
+          "credit": 3,
+          "net": -1,
+          "line": [
+            "b4a3",
+            "b2a3"
+          ],
+          "leaves": 3,
+          "mates": []
+        }
+      ],
+      "canSave": true,
+      "mateRisk": false,
+      "savedByOther": true,
+      "othersAllowMate": false,
+      "playedLoses": true,
+      "base": {
+        "save": true,
+        "nodes": 0,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "r",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 3,
+        "recoveryNodes": 2
+      },
+      "candidate": {
+        "save": true,
+        "nodes": 4,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "r",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 4,
+        "recoveryNodes": 2
+      }
+    },
+    "mateRisk": {
+      "id": 53,
+      "orientation": "white",
+      "piece": "q",
+      "slider": "r",
+      "source": "a1",
+      "target": "a3",
+      "played": "a1a3",
+      "prior": "rr6/8/8/1n6/2kr4/4b3/1PK1n3/Q7 b - - 0 1",
+      "checking": "b5a3",
+      "fen": "rr6/8/8/8/2kr4/n3b3/1PK1n3/Q7 w - - 1 2",
+      "options": [
+        {
+          "move": "b2a3",
+          "credit": 3,
+          "net": 3,
+          "line": [],
+          "leaves": 1,
+          "mates": [
+            "d4d2"
+          ]
+        },
+        {
+          "move": "a1a3",
+          "credit": 3,
+          "net": -1,
+          "line": [
+            "a8a3",
+            "b2a3"
+          ],
+          "leaves": 3,
+          "mates": []
+        }
+      ],
+      "canSave": true,
+      "mateRisk": true,
+      "savedByOther": true,
+      "othersAllowMate": true,
+      "playedLoses": true,
+      "base": {
+        "save": true,
+        "nodes": 0,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "q",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 3,
+        "recoveryNodes": 2
+      },
+      "candidate": {
+        "save": true,
+        "nodes": 4,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "q",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 4,
+        "recoveryNodes": 2
+      }
+    },
+    "safe": {
+      "id": 8,
+      "orientation": "white",
+      "piece": "r",
+      "slider": "r",
+      "source": "a1",
+      "target": "a3",
+      "played": "a1a3",
+      "prior": "8/8/8/1n6/1pkr4/8/1PK5/R7 b - - 0 1",
+      "checking": "b5a3",
+      "fen": "8/8/8/8/1pkr4/n7/1PK5/R7 w - - 1 2",
+      "options": [
+        {
+          "move": "b2a3",
+          "credit": 3,
+          "net": 3,
+          "line": [],
+          "leaves": 1,
+          "mates": []
+        },
+        {
+          "move": "c2c1",
+          "credit": 0,
+          "net": 0,
+          "line": [],
+          "leaves": 1,
+          "mates": []
+        },
+        {
+          "move": "a1a3",
+          "credit": 3,
+          "net": -1,
+          "line": [
+            "b4a3",
+            "b2a3"
+          ],
+          "leaves": 3,
+          "mates": []
+        }
+      ],
+      "canSave": true,
+      "mateRisk": false,
+      "savedByOther": true,
+      "othersAllowMate": false,
+      "playedLoses": true,
+      "base": {
+        "save": true,
+        "nodes": 0,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "r",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 3,
+        "recoveryNodes": 2
+      },
+      "candidate": {
+        "save": true,
+        "nodes": 4,
+        "exhausted": false,
+        "gate": true,
+        "offer": {
+          "square": "a3",
+          "type": "r",
+          "mateOnly": false,
+          "forcedReply": null,
+          "stalemate": false
+        },
+        "localNodes": 4,
+        "recoveryNodes": 2
+      }
+    }
+  },
+  "inputDigest": "99a5c1e21f8fb1c84825d6a607ffba7d417951337cd3df62b9ec118a3f1180e2",
+  "allRowsDigest": "e89d30a53cf3b60c8627f1d8825f774ff20239e38d9735b52cef68940e3a6b6a"
+}
