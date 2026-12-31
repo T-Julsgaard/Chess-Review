@@ -1,0 +1,52 @@
+{
+  "1": {
+    "shape": 483,
+    "calibration": 966,
+    "groups": {
+      "general": 500,
+      "below": 50,
+      "lower": 180,
+      "midLow": 237,
+      "midHigh": 271,
+      "upper": 228
+    },
+    "symmetric": 492.5457562047568,
+    "offsets": {
+      "general": -3.2233508420481485,
+      "below": 174.45934396168923,
+      "lower": -3.460081050098097,
+      "midLow": -179.20810999091782,
+      "midHigh": -56.35030961983534,
+      "upper": 90.56217429288586
+    },
+    "worst": 174.45934396168923
+  },
+  "3": {
+    "shape": 483,
+    "calibration": 966,
+    "groups": {
+      "general": 500,
+      "below": 50,
+      "lower": 180,
+      "midLow": 237,
+      "midHigh": 271,
+      "upper": 228
+    },
+    "symmetric": 394.7647833752037,
+    "offsets": {
+      "general": -13.044792140487061,
+      "below": 107.85190625891937,
+      "lower": -4.157249102989908,
+      "midLow": -105.30000501333211,
+      "midHigh": -69.25939495158696,
+      "upper": 76.2913615437194
+    },
+    "worst": 107.85190625891937
+  },
+  "games": 8694,
+  "fitHistories": 1449,
+  "fitSides": 8694,
+  "fitBelow": 394,
+  "fitLower": 1391,
+  "features": 80
+}
