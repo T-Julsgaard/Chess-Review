@@ -1,0 +1,95 @@
+diff --git a/analysis.js b/analysis.js
+index fb40f4b..1c6e447 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -897,4 +897,5 @@ function activeBest() {
+
+ /* ---------------- Loading + PGN ---------------- */
++const reloadedReviewSources = new WeakMap();
+ async function loadJob() {
+   if(screenPreview)return structuredClone(screenPreview.job);
+@@ -906,8 +907,35 @@ async function loadJob() {
+   // game's lightweight payload in this tab's session so Reload still works,
+   // including after the user switches to a different library game.
++  let raw, session;
+   try {
+-    const session = JSON.parse(window.sessionStorage.getItem(key));
+-    if (session && typeof session.pgn === "string") return session;
++    raw = window.sessionStorage.getItem(key);
++    session = JSON.parse(raw);
+   } catch { /* Unavailable or corrupt session storage: use the launch handoff. */ }
++  if (session && typeof session.pgn === "string") {
++    if (!recoverySupported()) return session;
++    // A previous tab handoff must not silently become a new analysis after
++    // removal or discard. When history cannot prove this, keep the old copy.
++    let retired = false;
++    try {
++      const ledger = await readLifecycle(), base = session.reviewBase;
++      if (ledger && typeof base?.origin === "string") {
++        retired = ledger.origin !== base.origin || await wasRemoved(ledger,base,currentGameId(session));
++        if (!retired && !session.pendingBackup) {
++          reloadedReviewSources.set(session,base);
++          return session;
++        }
++        if (!retired && session.pendingBackup) {
++          retired = !await journalRequest("header",session.pendingBackup);
++        }
++      }
++    } catch { /* Keep uncertain work out of automatic analysis. */ }
++    if (retired) {
++      try {
++        if (window.sessionStorage.getItem(key) === raw) window.sessionStorage.removeItem(key);
++        if (hash) window.history.replaceState(null,"",location.pathname + location.search);
++      } catch { /* The blank view still prevents automatic analysis. */ }
++    }
++    return {source:"blank",analysis:null,pausedSession:true};
++  }
+   if (!hash) return {source:"blank",analysis:null};
+   const data = await browserAPI.storage.local.get(key);
+@@ -924,5 +952,9 @@ function rememberReviewJob() {
+   try {
+     // Analysis is looked up separately using the current scoring/settings key.
+-    window.sessionStorage.setItem(`job:${jobId}`, JSON.stringify({ pgn: S.pgn, meta: S.meta }));
++    const source = S.reviewStorageSource;
++    const owner = source && reviewBackupOwners.get(source);
++    window.sessionStorage.setItem(`job:${jobId}`, JSON.stringify({
++      pgn:S.pgn,meta:S.meta,reviewBase:source?.base,pendingBackup:owner?.version ? owner.id : undefined
++    }));
+     return true;
+   } catch { return false; }
+@@ -9114,4 +9146,5 @@ async function withCheckpoint(kind, payload, commit) {
+       return false;
+     }
++    const previousVersion = owner?.version;
+     const ok = await commit();
+     if ((ok || payload.evicted) && (written || owner?.version)) {
+@@ -9123,4 +9156,6 @@ async function withCheckpoint(kind, payload, commit) {
+       owner.version = current?.version || "unverified";
+     }
++    if (owner && payload.source === S.reviewStorageSource && owner.version !== previousVersion)
++      rememberReviewJob();
+     if (!ok && !written) payload.noCheckpoint = true;
+     return ok;
+@@ -10279,4 +10314,5 @@ function closeReviewGame() {
+    between games; only the panels' data and the board orientation change. */
+ async function applyGame(payload) {
++  const reloadedBase = reloadedReviewSources.get(payload);
+   assertReviewableVariant({pgn: payload.pgn});
+   const positions = buildPositions(payload.pgn);
+@@ -10314,6 +10350,6 @@ async function applyGame(payload) {
+     if (selection !== _librarySelection) return;
+   }
+-  const base = payload.source === "import" && activeImportBase
+-    ? activeImportBase : await captureLifecycle().catch(() => null);
++  const base = reloadedBase ?? (payload.source === "import" && activeImportBase
++    ? activeImportBase : await captureLifecycle().catch(() => null));
+   if (selection !== _librarySelection) return;
+   mountReviewGame(payload, positions, saved, wasBlank, base);
+@@ -10620,5 +10656,6 @@ async function showReadyWorkspace() {
+     }
+     const sharedProfile = payload.source==="profile" && payload.profile && typeof payload.profile === "object" ? payload.profile : null;
+-    S.blank=!!sharedProfile||(payload.source==="blank"&&(blankLaunch||screenPreview?.id==="workspace-blank"||screenPreview?.viewport===true));
++    S.blank=!!sharedProfile||(payload.source==="blank"&&(blankLaunch||payload.pausedSession===true||
++      screenPreview?.id==="workspace-blank"||screenPreview?.viewport===true));
+     buildUI();               // built once; switching games re-uses it (no full page reload)
+     if(S.blank)showBlankWorkspace();

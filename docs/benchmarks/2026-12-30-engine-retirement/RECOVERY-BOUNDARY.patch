@@ -1,0 +1,99 @@
+diff --git a/analysis.js b/analysis.js
+index 23bdb60..fb40f4b 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -8972,4 +8972,7 @@ async function journalRequest(method, value) {
+         request = work.put(value);
+       };
++    } else if (method === "clear") {
++      headers.clear();
++      request = work.clear();
+     } else if (method === "delete") {
+       headers.delete(value);
+@@ -8986,7 +8989,53 @@ async function journalRequest(method, value) {
+ const lifecycleKey = "reviewRecoveryLifecycle";
+ const removalWindow = 512;
++// Prototype only. There is deliberately no command or UI binding. Invoke with
++// explicit confirmation to clear library rows, analyses and recovery checkpoints.
++// Startup can continue an accepted request, but cannot initiate a new one.
++const recoveryClearKey = "reviewRecoveryClearV1";
++function validReviewClear(marker, ledger) {
++  const uuid = value => typeof value === "string" &&
++    /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value);
++  return marker?.schema === 1 && uuid(marker.id) && uuid(marker.origin) && uuid(marker.next) &&
++    marker.id === ledger?.clearId && marker.origin === ledger.origin &&
++    new Set([marker.id,marker.origin,marker.next]).size === 3;
++}
++async function clearReviewData({confirmed = false} = {}) {
++  if (!recoverySupported()) throw Error("Coordinated review storage unavailable");
++  const local = browserAPI.storage.local;
++  const observed = (await local.get(lifecycleKey))[lifecycleKey];
++  if (confirmed !== true && observed?.clearId === undefined) return false;
++  // Same ordering everywhere. Checkpoint admission releases the lifecycle
++  // lock before waiting on a library write. Never wait here on a record lock.
++  return navigator.locks.request("chess-review-library", () =>
++    navigator.locks.request("chess-review-lifecycle", async () => {
++      const current = await local.get([lifecycleKey,recoveryClearKey]);
++      const ledger = current[lifecycleKey];
++      if (!ledger || observed?.origin !== ledger.origin) return false;
++      let marker = current[recoveryClearKey];
++      if (ledger.clearId !== undefined || marker != null) {
++        if (!validReviewClear(marker, ledger)) throw Error("Incomplete clear request");
++      } else {
++        if (confirmed !== true) return false;
++        const valid = await readLifecycle();
++        marker = {schema:1,id:crypto.randomUUID(),origin:ledger.origin,next:crypto.randomUUID()};
++        const flagged = {...valid,clearId:marker.id};
++        if (!validReviewClear(marker, flagged)) throw Error("Invalid clear request");
++        await local.set({[lifecycleKey]:flagged,[recoveryClearKey]:marker});
++      }
++      const keys = local.getKeys ? await local.getKeys() : Object.keys(await local.get(null));
++      const analyses = keys.filter(key => key.startsWith("analysis:"));
++      await local.remove(["library",...analyses]);
++      await journalRequest("clear");
++      await local.set({library:[],[recoveryClearKey]:null,
++        [lifecycleKey]:{origin:marker.next,head:0,removed:[]}});
++      _libraryCleanup.clear();
++      S.library = [];
++      return true;
++    }));
++}
+ async function readLifecycle() {
+   const value = (await browserAPI.storage.local.get(lifecycleKey))[lifecycleKey];
+   if (value === undefined) return null;
++  if (value?.clearId !== undefined) throw Error("Review clear pending");
+   if (typeof value?.origin !== "string" || !value.origin ||
+       !Number.isSafeInteger(value.head) || value.head < 0 ||
+@@ -9050,12 +9099,18 @@ async function withCheckpoint(kind, payload, commit) {
+       }
+     }
+-    let written = false;
+-    try {
+-      const entry = {schema:1, id, created:Date.now(), kind, payload};
+-      await journalRequest("put", entry);
+-      written = true;
+-    } catch (error) {
+-      // A review can still save normally. An import has not done any work yet.
+-      if (kind === "import") throw error;
++    const base = kind === "save" ? payload.source?.base : payload.base;
++    const admission = await navigator.locks.request("chess-review-lifecycle", async () => {
++      const ledger = await readLifecycle().catch(() => null);
++      if (!ledger || base?.origin !== ledger.origin) return "retired";
++      try {
++        await journalRequest("put", {schema:1,id,created:Date.now(),kind,payload});
++        return "staged";
++      } catch { return "unavailable"; }
++    });
++    const written = admission === "staged";
++    if (!written && kind === "import") throw Error("Import checkpoint unavailable");
++    if (admission === "retired") {
++      payload.failed = payload.retired = true;
++      return false;
+     }
+     const ok = await commit();
+@@ -10455,4 +10510,5 @@ async function showReadyWorkspace() {
+     }
+     else await resetSettingsForRelease({ reason: "startup" });
++    if (recoverySupported()) await clearReviewData();
+     // Load review data alongside the job and preferences while the startup mark is visible.
+     const dataReady = blankLaunch&&!screenPreview ? Promise.resolve()
