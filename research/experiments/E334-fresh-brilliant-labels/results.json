@@ -1,0 +1,1148 @@
+{
+  "schema": "E334-v1",
+  "role": "selected D025 August decisions, Brilliant versus other only",
+  "primary": {
+    "decisions": 7,
+    "games": 7,
+    "players": 7
+  },
+  "observed": true,
+  "guardrails": {
+    "noLossWithSave": true,
+    "noAdded": true,
+    "controlsStable": true,
+    "noUnknownChange": true,
+    "positiveCoverage": true
+  },
+  "eligibleForReview": true,
+  "all": {
+    "decisions": 157,
+    "games": 154,
+    "players": 151,
+    "kinds": {
+      "removed": 119,
+      "added": 0,
+      "replacement": 0,
+      "category": 0,
+      "control": 38
+    },
+    "playedTop": 91,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "exhausted": 0,
+    "recoveredMetadata": 1,
+    "twoLineSearches": 1,
+    "base": {
+      "offers": 157,
+      "stationary": 144,
+      "proof": {
+        "save": 38,
+        "unavoidable": 119,
+        "unknown": 0
+      },
+      "consulted": 46,
+      "ordinary": 45,
+      "decisive": 1,
+      "initial": 45,
+      "final": 45,
+      "finalNonTop": 6,
+      "finalProof": {
+        "save": 38,
+        "unavoidable": 7,
+        "unknown": 0
+      },
+      "checks": 1,
+      "accepted": 1,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "candidate": {
+      "offers": 38,
+      "stationary": 25,
+      "proof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 46,
+      "ordinary": 38,
+      "decisive": 0,
+      "initial": 38,
+      "final": 38,
+      "finalNonTop": 5,
+      "finalProof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "primary": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "removed": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "added": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "lostWithSave": 0,
+    "changedUnknown": 0,
+    "retainedWithNewOffer": 0,
+    "positiveControls": {
+      "decisions": 38,
+      "games": 38,
+      "players": 38
+    },
+    "preservedControls": 38
+  },
+  "changes": {
+    "decisions": 119,
+    "games": 117,
+    "players": 114,
+    "kinds": {
+      "removed": 119,
+      "added": 0,
+      "replacement": 0,
+      "category": 0,
+      "control": 0
+    },
+    "playedTop": 58,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "exhausted": 0,
+    "recoveredMetadata": 1,
+    "twoLineSearches": 1,
+    "base": {
+      "offers": 119,
+      "stationary": 119,
+      "proof": {
+        "save": 0,
+        "unavoidable": 119,
+        "unknown": 0
+      },
+      "consulted": 8,
+      "ordinary": 7,
+      "decisive": 1,
+      "initial": 7,
+      "final": 7,
+      "finalNonTop": 1,
+      "finalProof": {
+        "save": 0,
+        "unavoidable": 7,
+        "unknown": 0
+      },
+      "checks": 1,
+      "accepted": 1,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "candidate": {
+      "offers": 0,
+      "stationary": 0,
+      "proof": {
+        "save": 0,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 8,
+      "ordinary": 0,
+      "decisive": 0,
+      "initial": 0,
+      "final": 0,
+      "finalNonTop": 0,
+      "finalProof": {
+        "save": 0,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "primary": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "removed": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "added": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "lostWithSave": 0,
+    "changedUnknown": 0,
+    "retainedWithNewOffer": 0,
+    "positiveControls": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "preservedControls": 0
+  },
+  "controls": {
+    "decisions": 38,
+    "games": 38,
+    "players": 38,
+    "kinds": {
+      "removed": 0,
+      "added": 0,
+      "replacement": 0,
+      "category": 0,
+      "control": 38
+    },
+    "playedTop": 33,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "exhausted": 0,
+    "recoveredMetadata": 0,
+    "twoLineSearches": 0,
+    "base": {
+      "offers": 38,
+      "stationary": 25,
+      "proof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 38,
+      "ordinary": 38,
+      "decisive": 0,
+      "initial": 38,
+      "final": 38,
+      "finalNonTop": 5,
+      "finalProof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "candidate": {
+      "offers": 38,
+      "stationary": 25,
+      "proof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 38,
+      "ordinary": 38,
+      "decisive": 0,
+      "initial": 38,
+      "final": 38,
+      "finalNonTop": 5,
+      "finalProof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "primary": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "removed": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "added": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "lostWithSave": 0,
+    "changedUnknown": 0,
+    "retainedWithNewOffer": 0,
+    "positiveControls": {
+      "decisions": 38,
+      "games": 38,
+      "players": 38
+    },
+    "preservedControls": 38
+  },
+  "general": {
+    "decisions": 156,
+    "games": 153,
+    "players": 150,
+    "kinds": {
+      "removed": 118,
+      "added": 0,
+      "replacement": 0,
+      "category": 0,
+      "control": 38
+    },
+    "playedTop": 91,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "exhausted": 0,
+    "recoveredMetadata": 1,
+    "twoLineSearches": 1,
+    "base": {
+      "offers": 156,
+      "stationary": 143,
+      "proof": {
+        "save": 38,
+        "unavoidable": 118,
+        "unknown": 0
+      },
+      "consulted": 46,
+      "ordinary": 45,
+      "decisive": 1,
+      "initial": 45,
+      "final": 45,
+      "finalNonTop": 6,
+      "finalProof": {
+        "save": 38,
+        "unavoidable": 7,
+        "unknown": 0
+      },
+      "checks": 1,
+      "accepted": 1,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "candidate": {
+      "offers": 38,
+      "stationary": 25,
+      "proof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 46,
+      "ordinary": 38,
+      "decisive": 0,
+      "initial": 38,
+      "final": 38,
+      "finalNonTop": 5,
+      "finalProof": {
+        "save": 38,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "primary": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "removed": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "added": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "lostWithSave": 0,
+    "changedUnknown": 0,
+    "retainedWithNewOffer": 0,
+    "positiveControls": {
+      "decisions": 38,
+      "games": 38,
+      "players": 38
+    },
+    "preservedControls": 38
+  },
+  "under2000": {
+    "decisions": 150,
+    "games": 147,
+    "players": 144,
+    "kinds": {
+      "removed": 114,
+      "added": 0,
+      "replacement": 0,
+      "category": 0,
+      "control": 36
+    },
+    "playedTop": 86,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "exhausted": 0,
+    "recoveredMetadata": 1,
+    "twoLineSearches": 1,
+    "base": {
+      "offers": 150,
+      "stationary": 137,
+      "proof": {
+        "save": 36,
+        "unavoidable": 114,
+        "unknown": 0
+      },
+      "consulted": 44,
+      "ordinary": 43,
+      "decisive": 1,
+      "initial": 43,
+      "final": 43,
+      "finalNonTop": 6,
+      "finalProof": {
+        "save": 36,
+        "unavoidable": 7,
+        "unknown": 0
+      },
+      "checks": 1,
+      "accepted": 1,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "candidate": {
+      "offers": 36,
+      "stationary": 23,
+      "proof": {
+        "save": 36,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 44,
+      "ordinary": 36,
+      "decisive": 0,
+      "initial": 36,
+      "final": 36,
+      "finalNonTop": 5,
+      "finalProof": {
+        "save": 36,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "primary": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "removed": {
+      "decisions": 7,
+      "games": 7,
+      "players": 7
+    },
+    "added": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "lostWithSave": 0,
+    "changedUnknown": 0,
+    "retainedWithNewOffer": 0,
+    "positiveControls": {
+      "decisions": 36,
+      "games": 36,
+      "players": 36
+    },
+    "preservedControls": 36
+  },
+  "supplement": {
+    "decisions": 1,
+    "games": 1,
+    "players": 1,
+    "kinds": {
+      "removed": 1,
+      "added": 0,
+      "replacement": 0,
+      "category": 0,
+      "control": 0
+    },
+    "playedTop": 0,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "exhausted": 0,
+    "recoveredMetadata": 0,
+    "twoLineSearches": 0,
+    "base": {
+      "offers": 1,
+      "stationary": 1,
+      "proof": {
+        "save": 0,
+        "unavoidable": 1,
+        "unknown": 0
+      },
+      "consulted": 0,
+      "ordinary": 0,
+      "decisive": 0,
+      "initial": 0,
+      "final": 0,
+      "finalNonTop": 0,
+      "finalProof": {
+        "save": 0,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "candidate": {
+      "offers": 0,
+      "stationary": 0,
+      "proof": {
+        "save": 0,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "consulted": 0,
+      "ordinary": 0,
+      "decisive": 0,
+      "initial": 0,
+      "final": 0,
+      "finalNonTop": 0,
+      "finalProof": {
+        "save": 0,
+        "unavoidable": 0,
+        "unknown": 0
+      },
+      "checks": 0,
+      "accepted": 0,
+      "withheld": 0,
+      "differentTop": 0,
+      "differentMate": 0,
+      "pending": 0
+    },
+    "primary": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "removed": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "added": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "lostWithSave": 0,
+    "changedUnknown": 0,
+    "retainedWithNewOffer": 0,
+    "positiveControls": {
+      "decisions": 0,
+      "games": 0,
+      "players": 0
+    },
+    "preservedControls": 0
+  },
+  "generalBands": {
+    "below": {
+      "decisions": 17,
+      "games": 17,
+      "players": 16,
+      "kinds": {
+        "removed": 13,
+        "added": 0,
+        "replacement": 0,
+        "category": 0,
+        "control": 4
+      },
+      "playedTop": 8,
+      "bookMatches": 0,
+      "bookOverrides": 0,
+      "exhausted": 0,
+      "recoveredMetadata": 1,
+      "twoLineSearches": 1,
+      "base": {
+        "offers": 17,
+        "stationary": 16,
+        "proof": {
+          "save": 4,
+          "unavoidable": 13,
+          "unknown": 0
+        },
+        "consulted": 5,
+        "ordinary": 4,
+        "decisive": 1,
+        "initial": 4,
+        "final": 4,
+        "finalNonTop": 1,
+        "finalProof": {
+          "save": 4,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 1,
+        "accepted": 1,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "candidate": {
+        "offers": 4,
+        "stationary": 3,
+        "proof": {
+          "save": 4,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "consulted": 5,
+        "ordinary": 4,
+        "decisive": 0,
+        "initial": 4,
+        "final": 4,
+        "finalNonTop": 1,
+        "finalProof": {
+          "save": 4,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "primary": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "removed": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "added": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "lostWithSave": 0,
+      "changedUnknown": 0,
+      "retainedWithNewOffer": 0,
+      "positiveControls": {
+        "decisions": 4,
+        "games": 4,
+        "players": 4
+      },
+      "preservedControls": 4
+    },
+    "lower": {
+      "decisions": 32,
+      "games": 32,
+      "players": 32,
+      "kinds": {
+        "removed": 30,
+        "added": 0,
+        "replacement": 0,
+        "category": 0,
+        "control": 2
+      },
+      "playedTop": 7,
+      "bookMatches": 0,
+      "bookOverrides": 0,
+      "exhausted": 0,
+      "recoveredMetadata": 0,
+      "twoLineSearches": 0,
+      "base": {
+        "offers": 32,
+        "stationary": 31,
+        "proof": {
+          "save": 2,
+          "unavoidable": 30,
+          "unknown": 0
+        },
+        "consulted": 2,
+        "ordinary": 2,
+        "decisive": 0,
+        "initial": 2,
+        "final": 2,
+        "finalNonTop": 0,
+        "finalProof": {
+          "save": 2,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "candidate": {
+        "offers": 2,
+        "stationary": 1,
+        "proof": {
+          "save": 2,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "consulted": 2,
+        "ordinary": 2,
+        "decisive": 0,
+        "initial": 2,
+        "final": 2,
+        "finalNonTop": 0,
+        "finalProof": {
+          "save": 2,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "primary": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "removed": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "added": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "lostWithSave": 0,
+      "changedUnknown": 0,
+      "retainedWithNewOffer": 0,
+      "positiveControls": {
+        "decisions": 2,
+        "games": 2,
+        "players": 2
+      },
+      "preservedControls": 2
+    },
+    "midLow": {
+      "decisions": 51,
+      "games": 49,
+      "players": 47,
+      "kinds": {
+        "removed": 40,
+        "added": 0,
+        "replacement": 0,
+        "category": 0,
+        "control": 11
+      },
+      "playedTop": 39,
+      "bookMatches": 0,
+      "bookOverrides": 0,
+      "exhausted": 0,
+      "recoveredMetadata": 0,
+      "twoLineSearches": 0,
+      "base": {
+        "offers": 51,
+        "stationary": 49,
+        "proof": {
+          "save": 11,
+          "unavoidable": 40,
+          "unknown": 0
+        },
+        "consulted": 14,
+        "ordinary": 14,
+        "decisive": 0,
+        "initial": 14,
+        "final": 14,
+        "finalNonTop": 1,
+        "finalProof": {
+          "save": 11,
+          "unavoidable": 3,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "candidate": {
+        "offers": 11,
+        "stationary": 9,
+        "proof": {
+          "save": 11,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "consulted": 14,
+        "ordinary": 11,
+        "decisive": 0,
+        "initial": 11,
+        "final": 11,
+        "finalNonTop": 1,
+        "finalProof": {
+          "save": 11,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "primary": {
+        "decisions": 3,
+        "games": 3,
+        "players": 3
+      },
+      "removed": {
+        "decisions": 3,
+        "games": 3,
+        "players": 3
+      },
+      "added": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "lostWithSave": 0,
+      "changedUnknown": 0,
+      "retainedWithNewOffer": 0,
+      "positiveControls": {
+        "decisions": 11,
+        "games": 11,
+        "players": 11
+      },
+      "preservedControls": 11
+    },
+    "midHigh": {
+      "decisions": 36,
+      "games": 35,
+      "players": 35,
+      "kinds": {
+        "removed": 23,
+        "added": 0,
+        "replacement": 0,
+        "category": 0,
+        "control": 13
+      },
+      "playedTop": 24,
+      "bookMatches": 0,
+      "bookOverrides": 0,
+      "exhausted": 0,
+      "recoveredMetadata": 0,
+      "twoLineSearches": 0,
+      "base": {
+        "offers": 36,
+        "stationary": 30,
+        "proof": {
+          "save": 13,
+          "unavoidable": 23,
+          "unknown": 0
+        },
+        "consulted": 17,
+        "ordinary": 17,
+        "decisive": 0,
+        "initial": 17,
+        "final": 17,
+        "finalNonTop": 2,
+        "finalProof": {
+          "save": 13,
+          "unavoidable": 4,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "candidate": {
+        "offers": 13,
+        "stationary": 7,
+        "proof": {
+          "save": 13,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "consulted": 17,
+        "ordinary": 13,
+        "decisive": 0,
+        "initial": 13,
+        "final": 13,
+        "finalNonTop": 1,
+        "finalProof": {
+          "save": 13,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "primary": {
+        "decisions": 4,
+        "games": 4,
+        "players": 4
+      },
+      "removed": {
+        "decisions": 4,
+        "games": 4,
+        "players": 4
+      },
+      "added": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "lostWithSave": 0,
+      "changedUnknown": 0,
+      "retainedWithNewOffer": 0,
+      "positiveControls": {
+        "decisions": 13,
+        "games": 13,
+        "players": 13
+      },
+      "preservedControls": 13
+    },
+    "upper": {
+      "decisions": 14,
+      "games": 14,
+      "players": 14,
+      "kinds": {
+        "removed": 8,
+        "added": 0,
+        "replacement": 0,
+        "category": 0,
+        "control": 6
+      },
+      "playedTop": 8,
+      "bookMatches": 0,
+      "bookOverrides": 0,
+      "exhausted": 0,
+      "recoveredMetadata": 0,
+      "twoLineSearches": 0,
+      "base": {
+        "offers": 14,
+        "stationary": 11,
+        "proof": {
+          "save": 6,
+          "unavoidable": 8,
+          "unknown": 0
+        },
+        "consulted": 6,
+        "ordinary": 6,
+        "decisive": 0,
+        "initial": 6,
+        "final": 6,
+        "finalNonTop": 2,
+        "finalProof": {
+          "save": 6,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "candidate": {
+        "offers": 6,
+        "stationary": 3,
+        "proof": {
+          "save": 6,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "consulted": 6,
+        "ordinary": 6,
+        "decisive": 0,
+        "initial": 6,
+        "final": 6,
+        "finalNonTop": 2,
+        "finalProof": {
+          "save": 6,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "primary": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "removed": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "added": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "lostWithSave": 0,
+      "changedUnknown": 0,
+      "retainedWithNewOffer": 0,
+      "positiveControls": {
+        "decisions": 6,
+        "games": 6,
+        "players": 6
+      },
+      "preservedControls": 6
+    },
+    "high": {
+      "decisions": 6,
+      "games": 6,
+      "players": 6,
+      "kinds": {
+        "removed": 4,
+        "added": 0,
+        "replacement": 0,
+        "category": 0,
+        "control": 2
+      },
+      "playedTop": 5,
+      "bookMatches": 0,
+      "bookOverrides": 0,
+      "exhausted": 0,
+      "recoveredMetadata": 0,
+      "twoLineSearches": 0,
+      "base": {
+        "offers": 6,
+        "stationary": 6,
+        "proof": {
+          "save": 2,
+          "unavoidable": 4,
+          "unknown": 0
+        },
+        "consulted": 2,
+        "ordinary": 2,
+        "decisive": 0,
+        "initial": 2,
+        "final": 2,
+        "finalNonTop": 0,
+        "finalProof": {
+          "save": 2,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "candidate": {
+        "offers": 2,
+        "stationary": 2,
+        "proof": {
+          "save": 2,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "consulted": 2,
+        "ordinary": 2,
+        "decisive": 0,
+        "initial": 2,
+        "final": 2,
+        "finalNonTop": 0,
+        "finalProof": {
+          "save": 2,
+          "unavoidable": 0,
+          "unknown": 0
+        },
+        "checks": 0,
+        "accepted": 0,
+        "withheld": 0,
+        "differentTop": 0,
+        "differentMate": 0,
+        "pending": 0
+      },
+      "primary": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "removed": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "added": {
+        "decisions": 0,
+        "games": 0,
+        "players": 0
+      },
+      "lostWithSave": 0,
+      "changedUnknown": 0,
+      "retainedWithNewOffer": 0,
+      "positiveControls": {
+        "decisions": 2,
+        "games": 2,
+        "players": 2
+      },
+      "preservedControls": 2
+    }
+  }
+}
