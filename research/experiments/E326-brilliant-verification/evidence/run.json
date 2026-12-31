@@ -1,0 +1,63 @@
+{
+  "stage": "main",
+  "revision": "25349b4989cbf5119dd824910df36aedf05012c0",
+  "command": "node research/experiments/E326-brilliant-verification/study.mjs main 25349b4989cbf5119dd824910df36aedf05012c0",
+  "role": "synthetic controlled SF19 review",
+  "source": "E323 authored positions and two synthetic GAME-QUALITY controls",
+  "frozenPanel": "9b1cdaa06ed0baa1d249b31cace75b484727d433",
+  "games": 0,
+  "seed": null,
+  "workers": 1,
+  "historicalPermission": "8be6edde5a84eddf6988c477613e068e11af0277",
+  "receipt": "6234bb3f295242e311fc5f32355fa01513a0b063e9a6c1427ab6803140707d25",
+  "inputs": "a9e42c37b6617e86d67d9b740dc076c7a6a8d68e528ff731ebc8cb7550392108",
+  "code": "bb58d95c6611a8bdfc07d656219129a991a214d1f316470f713cdae193e02e77",
+  "observations": "ac44b87b9caa285dd2b0a65d77eb8fd010250949734bb4792f5f038c9764193a",
+  "result": "8d67755dc0b4bcc523010f89bc999d8771f01ec2fab5c19dab26e5d3a036034a",
+  "engine": {
+    "version": "Stockfish 19 (identity verified at UCI startup)",
+    "majorVersion": 19,
+    "build": "stockfish.js lite single-threaded",
+    "network": "nn-61e7af4bb97d.nnue",
+    "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "budget": {
+      "kind": "nodes",
+      "value": 20000
+    },
+    "options": {
+      "Threads": 1,
+      "Hash": 32,
+      "MultiPV": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false,
+      "UCI_ShowWDL": true,
+      "UCI_Chess960": false
+    },
+    "reset": "ucinewgame + Clear Hash + isready before every search",
+    "tablebases": "none",
+    "perspective": "side to move at root",
+    "position": "setup FEN plus all prior UCI moves",
+    "verification": {
+      "freshWorker": true,
+      "depth": 16,
+      "Hash": 16,
+      "MultiPV": 2,
+      "skill": 20,
+      "reset": "ucinewgame"
+    }
+  },
+  "identity": "Stockfish 19 Lite WASM",
+  "node": "v26.13.0",
+  "jsdom": "30.1.3",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "pilot": {
+    "n": 2,
+    "durationMs": 674,
+    "projectedMs": 43136
+  },
+  "durationMs": 33088,
+  "peakKiB": 316684
+}

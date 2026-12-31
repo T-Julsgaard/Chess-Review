@@ -1,0 +1,517 @@
+{
+  "schema": "E326-v1",
+  "role": "synthetic controlled SF19 review",
+  "primaryConfigurations": 0,
+  "followUp": false,
+  "guardrails": true,
+  "numericalInvarianceChecked": true,
+  "workload": {
+    "paired": 256,
+    "restricted": 167,
+    "exactRecovery": 1,
+    "priorChecks": 0,
+    "targetChecks": 0
+  },
+  "all": {
+    "n": 128,
+    "playedTop": 89,
+    "restricted": 39,
+    "standard": {
+      "blunder": 4,
+      "excellent": 116,
+      "good": 4,
+      "inacc": 4
+    },
+    "decisive": 2,
+    "belowFloor": 118,
+    "losingMate": 95,
+    "centipawnsBelowFloor": 23,
+    "mateNotKept": 0,
+    "changes": 0,
+    "removedBrilliant": 0,
+    "addedBrilliant": 0,
+    "base": {
+      "boardPass": 80,
+      "boardConsulted": 10,
+      "first": {
+        "best": 89,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "final": {
+        "best": 89,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    },
+    "candidate": {
+      "boardPass": 50,
+      "boardConsulted": 10,
+      "first": {
+        "best": 89,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "final": {
+        "best": 89,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    }
+  },
+  "unavoidable": {
+    "n": 30,
+    "playedTop": 30,
+    "restricted": 0,
+    "standard": {
+      "excellent": 30
+    },
+    "decisive": 0,
+    "belowFloor": 30,
+    "losingMate": 30,
+    "centipawnsBelowFloor": 0,
+    "mateNotKept": 0,
+    "changes": 0,
+    "removedBrilliant": 0,
+    "addedBrilliant": 0,
+    "base": {
+      "boardPass": 30,
+      "boardConsulted": 0,
+      "first": {
+        "best": 30
+      },
+      "final": {
+        "best": 30
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    },
+    "candidate": {
+      "boardPass": 0,
+      "boardConsulted": 0,
+      "first": {
+        "best": 30
+      },
+      "final": {
+        "best": 30
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    }
+  },
+  "other": {
+    "n": 98,
+    "playedTop": 59,
+    "restricted": 39,
+    "standard": {
+      "blunder": 4,
+      "excellent": 86,
+      "good": 4,
+      "inacc": 4
+    },
+    "decisive": 2,
+    "belowFloor": 88,
+    "losingMate": 65,
+    "centipawnsBelowFloor": 23,
+    "mateNotKept": 0,
+    "changes": 0,
+    "removedBrilliant": 0,
+    "addedBrilliant": 0,
+    "base": {
+      "boardPass": 50,
+      "boardConsulted": 10,
+      "first": {
+        "best": 59,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "final": {
+        "best": 59,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    },
+    "candidate": {
+      "boardPass": 50,
+      "boardConsulted": 10,
+      "first": {
+        "best": 59,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "final": {
+        "best": 59,
+        "blunder": 11,
+        "excellent": 26,
+        "miss": 2
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    }
+  },
+  "mateRisk": {
+    "n": 10,
+    "playedTop": 2,
+    "restricted": 8,
+    "standard": {
+      "excellent": 10
+    },
+    "decisive": 0,
+    "belowFloor": 10,
+    "losingMate": 10,
+    "centipawnsBelowFloor": 0,
+    "mateNotKept": 0,
+    "changes": 0,
+    "removedBrilliant": 0,
+    "addedBrilliant": 0,
+    "base": {
+      "boardPass": 2,
+      "boardConsulted": 0,
+      "first": {
+        "best": 2,
+        "excellent": 8
+      },
+      "final": {
+        "best": 2,
+        "excellent": 8
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    },
+    "candidate": {
+      "boardPass": 2,
+      "boardConsulted": 0,
+      "first": {
+        "best": 2,
+        "excellent": 8
+      },
+      "final": {
+        "best": 2,
+        "excellent": 8
+      },
+      "revisions": 0,
+      "checks": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 0,
+      "differentTop": 0,
+      "differentMate": 0
+    }
+  },
+  "pairs": {
+    "unavoidable": {
+      "configurations": 15,
+      "anyBrilliant": [],
+      "bothBrilliant": [],
+      "differentTopMatch": [],
+      "differentFinal": [],
+      "differentBrilliant": [],
+      "white": {
+        "n": 15,
+        "playedTop": 15,
+        "restricted": 0,
+        "standard": {
+          "excellent": 15
+        },
+        "decisive": 0,
+        "belowFloor": 15,
+        "losingMate": 15,
+        "centipawnsBelowFloor": 0,
+        "mateNotKept": 0,
+        "changes": 0,
+        "removedBrilliant": 0,
+        "addedBrilliant": 0,
+        "base": {
+          "boardPass": 15,
+          "boardConsulted": 0,
+          "first": {
+            "best": 15
+          },
+          "final": {
+            "best": 15
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        },
+        "candidate": {
+          "boardPass": 0,
+          "boardConsulted": 0,
+          "first": {
+            "best": 15
+          },
+          "final": {
+            "best": 15
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        }
+      },
+      "black": {
+        "n": 15,
+        "playedTop": 15,
+        "restricted": 0,
+        "standard": {
+          "excellent": 15
+        },
+        "decisive": 0,
+        "belowFloor": 15,
+        "losingMate": 15,
+        "centipawnsBelowFloor": 0,
+        "mateNotKept": 0,
+        "changes": 0,
+        "removedBrilliant": 0,
+        "addedBrilliant": 0,
+        "base": {
+          "boardPass": 15,
+          "boardConsulted": 0,
+          "first": {
+            "best": 15
+          },
+          "final": {
+            "best": 15
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        },
+        "candidate": {
+          "boardPass": 0,
+          "boardConsulted": 0,
+          "first": {
+            "best": 15
+          },
+          "final": {
+            "best": 15
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        }
+      }
+    },
+    "other": {
+      "configurations": 49,
+      "anyBrilliant": [],
+      "bothBrilliant": [],
+      "differentTopMatch": [
+        10,
+        12,
+        19,
+        24,
+        26,
+        27,
+        56
+      ],
+      "differentFinal": [
+        10,
+        11,
+        12,
+        13,
+        19,
+        21,
+        24,
+        25,
+        26,
+        27,
+        29,
+        56
+      ],
+      "differentBrilliant": [],
+      "white": {
+        "n": 49,
+        "playedTop": 31,
+        "restricted": 18,
+        "standard": {
+          "blunder": 2,
+          "excellent": 40,
+          "good": 4,
+          "inacc": 3
+        },
+        "decisive": 1,
+        "belowFloor": 44,
+        "losingMate": 35,
+        "centipawnsBelowFloor": 9,
+        "mateNotKept": 0,
+        "changes": 0,
+        "removedBrilliant": 0,
+        "addedBrilliant": 0,
+        "base": {
+          "boardPass": 25,
+          "boardConsulted": 5,
+          "first": {
+            "best": 31,
+            "blunder": 8,
+            "excellent": 9,
+            "miss": 1
+          },
+          "final": {
+            "best": 31,
+            "blunder": 8,
+            "excellent": 9,
+            "miss": 1
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        },
+        "candidate": {
+          "boardPass": 25,
+          "boardConsulted": 5,
+          "first": {
+            "best": 31,
+            "blunder": 8,
+            "excellent": 9,
+            "miss": 1
+          },
+          "final": {
+            "best": 31,
+            "blunder": 8,
+            "excellent": 9,
+            "miss": 1
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        }
+      },
+      "black": {
+        "n": 49,
+        "playedTop": 28,
+        "restricted": 21,
+        "standard": {
+          "blunder": 2,
+          "excellent": 46,
+          "inacc": 1
+        },
+        "decisive": 1,
+        "belowFloor": 44,
+        "losingMate": 30,
+        "centipawnsBelowFloor": 14,
+        "mateNotKept": 0,
+        "changes": 0,
+        "removedBrilliant": 0,
+        "addedBrilliant": 0,
+        "base": {
+          "boardPass": 25,
+          "boardConsulted": 5,
+          "first": {
+            "best": 28,
+            "blunder": 3,
+            "excellent": 17,
+            "miss": 1
+          },
+          "final": {
+            "best": 28,
+            "blunder": 3,
+            "excellent": 17,
+            "miss": 1
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        },
+        "candidate": {
+          "boardPass": 25,
+          "boardConsulted": 5,
+          "first": {
+            "best": 28,
+            "blunder": 3,
+            "excellent": 17,
+            "miss": 1
+          },
+          "final": {
+            "best": 28,
+            "blunder": 3,
+            "excellent": 17,
+            "miss": 1
+          },
+          "revisions": 0,
+          "checks": 0,
+          "accepted": 0,
+          "rejected": 0,
+          "pending": 0,
+          "differentTop": 0,
+          "differentMate": 0
+        }
+      }
+    }
+  }
+}
