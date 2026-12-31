@@ -1,0 +1,118 @@
+{
+  "all": {
+    "sides": 10320,
+    "plies": 335164,
+    "nonforced": 331502,
+    "forcedDraw": 3,
+    "bestOnly": 4,
+    "playedOnly": 0,
+    "bothTop": 54,
+    "bothDistinct": 1,
+    "eligibleTerminal": 59,
+    "bothDistinctPenalties": 0,
+    "evidenceChanges": 29,
+    "lossChanges": 2,
+    "lossRemoved": 1,
+    "lossAdded": 0,
+    "maxLossDelta": 0.007000000000000006,
+    "sidesWithTerminal": 56,
+    "sidesWithLossChange": 2,
+    "sidesWithEvidenceChange": 27,
+    "peersFallback": 0,
+    "baselineMatchesRecorded": 751,
+    "candidateMatchesRecorded": 751,
+    "direct": {
+      "available": 10320,
+      "unavailable": 0,
+      "rawChanged": 2,
+      "shownChanged": 0,
+      "up": 0,
+      "down": 0,
+      "maxRaw": 0.005958108404456652,
+      "maxShown": 0
+    },
+    "peers": {
+      "available": 10320,
+      "unavailable": 0,
+      "rawChanged": 0,
+      "shownChanged": 0,
+      "up": 0,
+      "down": 0,
+      "maxRaw": 0,
+      "maxShown": 0
+    }
+  },
+  "focal": {
+    "sides": 5160,
+    "plies": 167600,
+    "nonforced": 165841,
+    "forcedDraw": 1,
+    "bestOnly": 1,
+    "playedOnly": 0,
+    "bothTop": 28,
+    "bothDistinct": 0,
+    "eligibleTerminal": 29,
+    "bothDistinctPenalties": 0,
+    "evidenceChanges": 16,
+    "lossChanges": 0,
+    "lossRemoved": 0,
+    "lossAdded": 0,
+    "maxLossDelta": 0,
+    "sidesWithTerminal": 28,
+    "sidesWithLossChange": 0,
+    "sidesWithEvidenceChange": 15,
+    "peersFallback": 0,
+    "baselineMatchesRecorded": 388,
+    "candidateMatchesRecorded": 388,
+    "direct": {
+      "available": 5160,
+      "unavailable": 0,
+      "rawChanged": 0,
+      "shownChanged": 0,
+      "up": 0,
+      "down": 0,
+      "maxRaw": 0,
+      "maxShown": 0
+    },
+    "peers": {
+      "available": 5160,
+      "unavailable": 0,
+      "rawChanged": 0,
+      "shownChanged": 0,
+      "up": 0,
+      "down": 0,
+      "maxRaw": 0,
+      "maxShown": 0
+    }
+  },
+  "triplets": {
+    "terminal": {
+      "events": 56,
+      "clusters": 1720,
+      "rate": 0.03255813953488372,
+      "lower": 0.02515726771612447,
+      "upper": 0.04204233363233307
+    },
+    "loss": {
+      "events": 2,
+      "clusters": 1720,
+      "rate": 0.0011627906976744186,
+      "lower": 0.0003189370879433945,
+      "upper": 0.004229891216753829
+    },
+    "shown": {
+      "events": 0,
+      "clusters": 1720,
+      "rate": 0,
+      "lower": 0,
+      "upper": 0.0022284293030764707
+    },
+    "focalShown": {
+      "events": 0,
+      "clusters": 1720,
+      "rate": 0,
+      "lower": 0,
+      "upper": 0.0022284293030764707
+    }
+  }
+}
