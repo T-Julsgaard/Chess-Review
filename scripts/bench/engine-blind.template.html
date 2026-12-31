@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess study • Independent review</title>
+<style>
+:root{color-scheme:dark;--bg:#111a20;--card:#1b282f;--line:#35474e;--text:#f2f5ee;--soft:#bccbcf;--accent:#bfe4ac;--gold:#ffda8b;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}main{max-width:1060px;margin:auto;padding:1rem}
+[hidden]{display:none!important}h1,h2,p{margin:0 0 .85rem}h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.16}h2{font-size:1.15rem}
+p{color:var(--soft)}b,strong,legend{color:var(--text)}small,.hint{color:var(--soft);font-size:.87rem}
+.eyebrow{letter-spacing:.14em;color:var(--accent);font-weight:750;font-size:.78rem;text-transform:uppercase;margin-bottom:.6rem}
+header,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+header{margin-bottom:1rem;padding:.4rem 0 1rem;border-bottom:1px solid var(--line)}header strong{font-size:1.15rem}
+.card,.intro{border:1px solid var(--line);border-radius:1rem;padding:1rem;background:var(--card)}
+.intro{max-width:680px;margin:4vh auto 0;padding:clamp(1.2rem,4vw,2rem)}
+button,select,.file{font:inherit;background:#253841;border:1px solid #536872;color:var(--text);border-radius:.55rem;padding:.55rem .85rem;cursor:pointer}
+select{max-width:100%}button:enabled:hover,.file:hover{border-color:var(--accent)}button:disabled,fieldset:disabled{opacity:.55;cursor:default}
+.primary{color:#15281f;background:var(--accent);font-weight:750;border-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:.35rem;padding:0}
+label{cursor:pointer;display:flex;gap:.55rem;align-items:flex-start;padding:.45rem 0}
+input[type=radio],input[type=checkbox]{flex-shrink:0;margin:.22em 0;accent-color:var(--accent);width:1.1rem;height:1.1rem}
+.foot{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.board{width:min(100%,47vh);aspect-ratio:1;margin:.75rem auto;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:.35rem;container-type:inline-size}
+.sq{display:grid;place-items:center;position:relative;background:#d8e4d6;color:#152129}
+.sq.dark{background:#668d80}.sq.last{background:#f4df8f}.sq.last.dark{background:#c9a853}
+.glyph{font:10.8cqw/1 'Segoe UI Symbol','DejaVu Sans',serif;color:#17232a}
+.glyph.white{color:#fffdf1;-webkit-text-stroke:.35cqw #23302d}
+.coord{position:absolute;font:bold 2.45cqw/1 system-ui;color:#17232a}.filemark{bottom:2px;right:2px}.rankmark{left:2px;top:2px}
+.notice{color:var(--gold);font-size:.92rem;min-height:1.4em}
+.status{color:var(--accent);font-weight:650;font-size:.9rem}.move{font-variant-numeric:tabular-nums;font-weight:650}
+.nav{margin-top:.55rem}.nav button{flex:1;padding:.45rem}.choices{display:flex;gap:.4rem;flex-wrap:wrap}
+.choices label{font-size:.92rem;background:#253841;border:1px solid var(--line);padding:.45rem .6rem;border-radius:.55rem;align-items:center}
+.choices label:has(input:checked){border-color:var(--accent);background:#30483e}
+.pick{margin-top:.8rem}#resume{max-width:100%;font-size:.88rem}#warning:empty{display:none}
+#warning{background:#562c25;color:#ffe7d6;padding:.75rem;margin:.75rem 0;border-radius:.5rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.board{width:min(100%,54vh)}main{padding:.75rem}.card{padding:.75rem}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Chess study</strong><span class="hint" id="progress">Independent review</span><button hidden id="checkpoint">Save progress</button></header>
+<div id="warning" role="alert"></div>
+<section class="intro" id="welcome">
+<div class="eyebrow">Before you begin</div>
+<h1>Compare two performances</h1>
+<p>Replay both excerpts and focus on the indicated player in each. Judge decision quality in the positions they faced. Ignore the opponent’s mistakes and how favorable the position became.</p>
+<p><strong>Work alone.</strong> Use only the moves on this page. Avoid outside help or discussion. If you recognize a game, flag the pair. Your choices stay on this device until you export a file.</p>
+<fieldset id="experience">
+<legend>Choose your review mode</legend>
+<label><input name="level" type="radio" value="experienced"><span><strong>Independent review</strong><br><small>I was selected for my experience analyzing or teaching chess. I can check tactical and positional alternatives unaided.</small></span></label>
+<label><input name="level" type="radio" value="practice"><span><strong>Practice</strong><br><small>For learning, testing or prior exposure. Practice answers are excluded from the study.</small></span></label>
+</fieldset>
+<label><input type="checkbox" id="independent"><span>I have no prior knowledge of the comparisons or others’ judgments and will assess them independently.</span></label>
+<p class="notice" id="mode">Choose a mode to begin.</p>
+<button id="start" class="primary" disabled>Start review</button>
+<div class="foot"><strong>Resume from a saved file</strong><input type="file" id="resume" accept=".json,application/json" aria-label="Saved progress"></div>
+<small>Only confirmed pairs are saved. Reopen this same page to resume. Closing it without saving loses your work.</small>
+</section>
+<section hidden id="study">
+<div class="row"><h1 id="pairTitle" tabindex="-1"></h1><span class="status" id="badge"></span></div>
+<p>Review every move. The player you are assessing is at the bottom. Green notation marks their decisions with alternatives. Give little weight to forced replies.</p>
+<div class="grid" id="boards"></div>
+<section class="card">
+<h2>Record your judgment</h2>
+<p class="hint">Use <strong>exceptionally strong</strong> for unusually accurate or resourceful play under real pressure. Use <strong>exceptionally poor</strong> for clear consequential errors. An easy or short line can leave <strong>too little evidence</strong>. Judge each performance separately before comparing them.</p>
+<p id="gate" class="notice" aria-live="polite"></p>
+<label><input id="recognized" type="checkbox">I recognize a game or previously saw this comparison. Exclude this pair.</label>
+<fieldset id="questions" disabled>
+<div id="individual" class="grid"></div>
+<fieldset id="relative"><legend>Who made fewer or less consequential avoidable mistakes?</legend><div class="choices"></div></fieldset>
+<small>Similar means enough evidence to judge them alike. Choose too little evidence when the comparison is uncertain.</small>
+</fieldset>
+<div class="foot"><span class="hint">Confirmed pairs are locked.</span><button disabled class="primary" id="confirm">Confirm pair</button></div>
+</section>
+</section>
+<section hidden class="intro" id="done">
+<div class="eyebrow">Review complete</div>
+<h1>Save your responses</h1>
+<p id="summary"></p><p>Download your file before closing this page. Nothing is sent automatically.</p>
+<button class="primary" id="download">Download responses</button>
+</section>
+</main>
+<script>
+'use strict';
+/*VALIDATE*/
+const assignment = /*ASSIGNMENT*/null;
+const el = id=>document.getElementById(id);
+const make = (tag,text,cls)=>{
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(cls) node.className=cls;
+  return node;
+};
+const radio = name=>document.querySelector('input[name="'+name+'"]:checked')?.value;
+const level = ()=>radio('level');
+const sideName = side=>side==='w'?'White':'Black';
+const eligible = data=>data.level==='experienced' && data.independent;
+let data,furthest,views,lastSaved=0;
+window.addEventListener('beforeunload',event=>{
+  if(data && data.answers.length>lastSaved){event.preventDefault();event.returnValue=true;}
+});
+function updateMode(){
+  el('start').disabled=!level();
+  el('mode').textContent=!level()?'Choose a mode to begin.':
+    level()==='experienced' && el('independent').checked?'Independent review selected.':'Practice only. These answers will be excluded.';
+}
+el('welcome').addEventListener('change',updateMode);
+el('start').onclick=()=>{
+  if (!level()) return;
+  data={version:1,token:assignment.token,level:level(),independent:el('independent').checked,answers:[]};
+  advance();
+};
+el('resume').onchange=async e=>{
+  const file=e.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size>2e6) throw Error();
+    const saved=JSON.parse(await file.text());
+    validateResponse(saved,assignment,true);
+    data=saved;
+    lastSaved=data.answers.length;
+    advance();
+  } catch {
+    el('warning').textContent='This file cannot be resumed here. Use the progress file from this exact page.';
+  } finally {e.target.value='';}
+};
+function save(){
+  validateResponse(data,assignment,true);
+  const complete=data.answers.length===assignment.pairs.length;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const link=make('a');
+  link.href=url;
+  link.download=(complete?'responses-':'progress-')+assignment.token.slice(0,10)+'.json';
+  document.body.append(link);
+  link.click();
+  lastSaved=data.answers.length;
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+el('download').onclick=el('checkpoint').onclick=save;
+const pieceText={p:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚'};
+const pieceNames={p:'pawn',r:'rook',n:'knight',b:'bishop',q:'queen',k:'king'};
+function draw(container,frame,side) {
+  const [placement,,from,to]=frame;
+  const squares=placement.replaceAll('/','').replace(/[1-8]/g,n=>' '.repeat(+n));
+  const desc=[];
+  container.replaceChildren();
+  for(let i=0;i<64;i++){
+    const index=side==='w'?i:63-i;
+    const file='abcdefgh'[index%8],rank=8-Math.floor(index/8),sq=file+rank;
+    const cell=make('div',undefined,'sq'+((index%8+rank)%2?' dark':'')+([from,to].includes(sq)?' last':''));
+    const symbol=squares[index],key=symbol.toLowerCase();
+    if(symbol!==' '){
+      const white=symbol!==key;
+      cell.append(make('span',pieceText[key]+'\uFE0E','glyph'+(white?' white':'')));
+      desc.push(sq+' '+(white?'white ':'black ')+pieceNames[key]);
+    }
+    if(i%8===0) cell.append(make('span',rank,'coord rankmark'));
+    if(i>=56) cell.append(make('span',file,'coord filemark'));
+    container.append(cell);
+  }
+  container.setAttribute('aria-label',desc.join(', '));
+}
+function notation(ply,frame){
+  return ply?Math.ceil(ply/2)+(ply%2?'. ':'… ')+frame[1]:'Initial position';
+}
+function board(key,line){
+  const card=make('article',undefined,'card');
+  const label=key.toUpperCase()+' · Assess '+sideName(line.side);
+  const title=make('h2',label);
+  const grid=make('div',undefined,'board');
+  grid.setAttribute('role','img');
+  const status=make('div',undefined,'row');
+  const move=make('span','','move'),step=make('span','','hint');
+  move.setAttribute('aria-live','polite');
+  status.append(move,step);
+  const nav=make('div',undefined,'row nav');
+  const prev=make('button','Back'),next=make('button','Next move','primary');
+  prev.id='back-'+key;next.id='next-'+key;
+  prev.setAttribute('aria-label',label+' previous move');
+  next.setAttribute('aria-label',label+' next move');
+  nav.append(prev,next);
+  card.append(title,grid,status,nav);
+  el('boards').append(card);
+  let ply=0;
+  function show(n){
+    ply=n;
+    furthest[key]=Math.max(n,furthest[key]);
+    prev.disabled=n===0;
+    next.disabled=n===line.frames.length-1;
+    draw(grid,line.frames[n],line.side);
+    move.textContent=notation(n,line.frames[n]);
+    move.className=line.eligible.includes(n)?'move status':'move';
+    step.textContent=n+' / '+(line.frames.length-1)+' plies';
+    refresh();
+  }
+  prev.onclick=()=>show(ply-1);next.onclick=()=>show(ply+1);
+  return show;
+}
+function choices(parent,name,options){
+  parent.replaceChildren();
+  for(const [value,text] of options){
+    const l=make('label'),input=make('input');
+    input.type='radio';input.name=name;input.value=value;
+    l.append(input,make('span',text));parent.append(l);
+  }
+}
+function individual(key,line){
+  const box=make('fieldset');
+  const options=make('div',undefined,'choices');
+  choices(options,key,[['good','Exceptionally strong'],['ordinary','Ordinary'],['bad','Exceptionally poor'],['insufficient','Too little evidence']]);
+  const pick=make('select',undefined,'pick');
+  pick.id=key+'Ply';pick.hidden=true;
+  pick.setAttribute('aria-label',key.toUpperCase()+' representative decision');
+  pick.add(new Option('Choose a supporting move',''));
+  for(const n of line.eligible) pick.add(new Option(notation(n,line.frames[n]),String(n)));
+  pick.onchange=()=>{if(pick.value)views[key](Number(pick.value));};
+  box.append(make('legend',key.toUpperCase()+' · '+sideName(line.side)),options,pick);
+  el('individual').append(box);
+}
+function refresh(){
+  const pair=assignment.pairs[data.answers.length];
+  const finished=['a','b'].every(k=>furthest[k]===pair[k].frames.length-1);
+  const flag=el('recognized').checked;
+  el('questions').disabled=!finished || flag;
+  let ready=Boolean(radio('cleaner'));
+  for(const k of ['a','b']){
+    const selected=radio(k),pick=el(k+'Ply');
+    const needsMove=['good','bad'].includes(selected);
+    pick.hidden=!finished || flag || !needsMove;
+    if(!needsMove) pick.value='';
+    if(!selected || (needsMove && !pick.value)) ready=false;
+  }
+  el('gate').textContent=flag?'This pair will be excluded.':!finished?'Finish both excerpts to unlock the questions.':
+    !ready?'Answer all three questions. Select a supporting move for each exceptional judgment.':'Ready to confirm.';
+  el('confirm').disabled=!flag && !(ready && finished);
+  el('confirm').textContent=flag?'Exclude pair':'Confirm pair';
+}
+el('questions').addEventListener('change',refresh);
+el('recognized').onchange=refresh;
+el('confirm').onclick=()=>{
+  const recognized=el('recognized').checked;
+  const vote={recognized};
+  for(const k of ['a','b','cleaner']) vote[k]=recognized?'insufficient':radio(k);
+  for(const k of ['a','b']) vote[k+'Ply']=recognized?null:Number(el(k+'Ply').value)||null;
+  const updated={...data,answers:[...data.answers,vote]};
+  validateResponse(updated,assignment,true);
+  data=updated;
+  advance();
+};
+function advance(){
+  const n=data.answers.length,total=assignment.pairs.length;
+  el('warning').textContent='';
+  el('welcome').hidden=true;
+  el('progress').textContent=n+' of '+total+' confirmed';
+  el('checkpoint').hidden=n===0 || n===total;
+  el('study').hidden=n===total;
+  el('done').hidden=n!==total;
+  const mode=eligible(data)?'Independent review':'Practice only';
+  if(n===total){
+    el('summary').textContent=mode+' · '+total+' pairs confirmed · '+data.answers.filter(x=>x.recognized).length+' flagged';
+    el('download').focus();
+    return;
+  }
+  const pair=assignment.pairs[n];
+  el('badge').textContent=mode;
+  el('pairTitle').textContent='Pair '+(n+1)+' of '+total;
+  el('recognized').checked=false;
+  el('boards').replaceChildren();el('individual').replaceChildren();
+  choices(el('relative').querySelector('.choices'),'cleaner',[['a','A'],['b','B'],['tie','Similar'],['insufficient','Too little evidence']]);
+  furthest={a:0,b:0};
+  views={};
+  for(const key of ['a','b']) {
+    views[key]=board(key,pair[key]);
+    individual(key,pair[key]);
+  }
+  views.a(0);views.b(0);
+  el('pairTitle').focus();
+}
+</script>
+</body>
+</html>
