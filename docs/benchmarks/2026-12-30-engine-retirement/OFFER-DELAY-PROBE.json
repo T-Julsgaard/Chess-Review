@@ -1,0 +1,679 @@
+{
+  "revision": "9d3ada83f55ce381beedb3e45d9661e5c6cbf2cb",
+  "inputs": "ec2ae6a70cd6afd6f9d74826cbe253ef96b22f9ecdf015ffefba7d89f442456e",
+  "hashes": {
+    "scripts/bench/engine-offer-delay.mjs": "07ef0332c029bd08daeca6bc267258fa595a8e201d1232ba88004bb6f921eec1",
+    "scripts/bench/engine-offer-delay-client.js": "658207c5649d431a8c3966c8f8009b1b40b9c50b032350cd385307339dddbeac",
+    "scripts/bench/engine-offer-delay-plan.mjs": "79fc0ed36b6faff69d6331d7153c08c7eee63c77749bec64ea7caa4a20836427",
+    "engine/uci.js": "f9a3847e63d93f4358fbbf1b8ba586c112b1a99f992fc4a11cbe5077a162c0dc",
+    "engine/progress.js": "6a757163a46e552f93bbd05690ddd5864afdb053e45727fb728c7df762f0e1b1",
+    "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef",
+    "lib/calibrated-search.js": "76da777d107f87933978dc26f089ee54afaabeea310d621dabf65a155a09b11b",
+    "engine/stockfish-19-lite-single.js": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "engine/stockfish-19-lite-single.wasm": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "data/calibration.json": "22366593977f4f910c060050ec2c6757b74c002924f8bc33cb8ee78792b55781",
+    "browser-compat.js": "75a6c1503ae33cd81cb3fbc8991371c680f2822661e7184e8a747ffd71c689ce"
+  },
+  "browser": "Chrome/159.0.8154.113",
+  "identity": "Stockfish 19 Lite WASM",
+  "roots": [
+    {
+      "id": "clay",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "d1d3",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d1d3",
+              "score": {
+                "cp": 9,
+                "wdl": [
+                  22,
+                  968,
+                  10
+                ]
+              },
+              "nodes": 20021,
+              "depth": 11,
+              "pv": "d1d3 c6c5 b1c3 b8c6 c3e2 d8b6 e1g1 c5c4"
+            },
+            {
+              "restriction": "c1h6",
+              "bestmove": "c1h6",
+              "score": {
+                "cp": -641,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20018,
+              "depth": 15,
+              "pv": "c1h6 d3c2 d1c2 g8h6 b1c3 d8c7 e1c1 b8d7"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "d1d3",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d1d3",
+              "score": {
+                "cp": 12,
+                "wdl": [
+                  25,
+                  966,
+                  9
+                ]
+              },
+              "nodes": 200239,
+              "depth": 18,
+              "pv": "d1d3 c6c5 c2c3 b8d7 c1e3 d8c7 e1g1 g8e7 d4c5 d7c5 e3c5 c7c5"
+            },
+            {
+              "restriction": "c1h6",
+              "bestmove": "c1h6",
+              "score": {
+                "cp": -611,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200010,
+              "depth": 17,
+              "pv": "c1h6 d3c2 d1c2 g8h6 b1c3 b8d7 h2h4 d7b6 g2g4 b6c4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slate",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "d8f6",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d8f6",
+              "score": {
+                "cp": 24,
+                "wdl": [
+                  36,
+                  959,
+                  5
+                ]
+              },
+              "nodes": 20005,
+              "depth": 11,
+              "pv": "d8f6 b1d2 c8e6 c2c4 b8d7 d1c2 g7g6"
+            },
+            {
+              "restriction": "d6h2",
+              "bestmove": "d6h2",
+              "score": {
+                "cp": -718,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20019,
+              "depth": 16,
+              "pv": "d6h2 f3h2 d8f6 c2c3 f6f4 b1d2 f8e8 g1h1 e8e7 d3c2 e7e8"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "d8f6",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d8f6",
+              "score": {
+                "cp": 26,
+                "wdl": [
+                  39,
+                  957,
+                  4
+                ]
+              },
+              "nodes": 200305,
+              "depth": 16,
+              "pv": "d8f6 f1e1 c8e6 b1d2 g7g6 f3e5 b8d7 d2f3 g8g7 a2a4 a8e8 a4a5 a7a6 d1d2"
+            },
+            {
+              "restriction": "d6h2",
+              "bestmove": "d6h2",
+              "score": {
+                "cp": -669,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200088,
+              "depth": 17,
+              "pv": "d6h2 f3h2 d8f6 c2c3 f8e8 b1d2 f6f4 h2f3 b8d7 a2a3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linen",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "d3c4",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d3c4",
+              "score": {
+                "cp": 35,
+                "wdl": [
+                  62,
+                  934,
+                  4
+                ]
+              },
+              "nodes": 20011,
+              "depth": 14,
+              "pv": "d3c4 f8e8 d1d3 f6d7 a1d1 d7f8 f3h2 f8e6 h2g4 e7f8"
+            },
+            {
+              "restriction": "e3h6",
+              "bestmove": "e3h6",
+              "score": {
+                "cp": -554,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20000,
+              "depth": 15,
+              "pv": "e3h6 c4e6 h6e3 d6d5 d3d4 e5d4 f3d4 d5e4"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "d3c4",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d3c4",
+              "score": {
+                "cp": 39,
+                "wdl": [
+                  73,
+                  924,
+                  3
+                ]
+              },
+              "nodes": 200024,
+              "depth": 18,
+              "pv": "d3c4 f8e8 d1d3 e7f8 b2b3 c6e7 a3a4 c7c6 a4a5 d6d5 f3e5 d5e4 d3d8 a8d8 e5g4"
+            },
+            {
+              "restriction": "e3h6",
+              "bestmove": "e3h6",
+              "score": {
+                "cp": -542,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200178,
+              "depth": 16,
+              "pv": "e3h6 c4e6 h6e3 d6d5 e3g5 d5d4 c3e2 f6h7 g5e7 d8e7 f3h2 f7f5 e4f5 f8f5 f2f4 e5f4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copper",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "f6d7",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "f6d7",
+              "score": {
+                "cp": -95,
+                "wdl": [
+                  0,
+                  559,
+                  441
+                ]
+              },
+              "nodes": 20008,
+              "depth": 11,
+              "pv": "f6d7 b2a3 f8e8 f2f4 d8b6 g1h1 d7c5 a3c5 b6c5 d1h5"
+            },
+            {
+              "restriction": "c6e5",
+              "bestmove": "c6e5",
+              "score": {
+                "cp": -571,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20018,
+              "depth": 15,
+              "pv": "c6e5 b2e5 f8e8 f1e1 f6d7 e5g3 e6e5 d3f1 d8b6 c2c4 d7f6 c4d5"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "f6d7",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "f6d7",
+              "score": {
+                "cp": -68,
+                "wdl": [
+                  1,
+                  806,
+                  193
+                ]
+              },
+              "nodes": 200158,
+              "depth": 16,
+              "pv": "f6d7 f1e1 d7c5 d3b5 c8d7 b5f1 a8c8 b1d2 d8c7 d2f3 c6e7 b2a3"
+            },
+            {
+              "restriction": "c6e5",
+              "bestmove": "c6e5",
+              "score": {
+                "cp": -571,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200030,
+              "depth": 15,
+              "pv": "c6e5 b2e5 f8e8 f1e1 f6d7 e5g3 e6e5 d3f1 d8b6 c2c4 d7f6 c4d5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "d1d3",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d1d3",
+              "score": {
+                "cp": -18,
+                "wdl": [
+                  6,
+                  966,
+                  28
+                ]
+              },
+              "nodes": 20011,
+              "depth": 14,
+              "pv": "d1d3 d5c4 d3c4 f6d5 c3d5 d8d5 c4d5 e6d5 f1e1 c8e6 e5d3 f8c8 d3f4 c8c6"
+            },
+            {
+              "restriction": "e5f7",
+              "bestmove": "e5f7",
+              "score": {
+                "cp": -642,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20003,
+              "depth": 15,
+              "pv": "e5f7 f8f7 d1d3 d5c4 d3c4 f6e8"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "d1d3",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d1d3",
+              "score": {
+                "cp": -7,
+                "wdl": [
+                  10,
+                  972,
+                  18
+                ]
+              },
+              "nodes": 200014,
+              "depth": 17,
+              "pv": "d1d3 d5c4 d3c4 c8d7 f1d1 a8c8 c4b3 d7c6 e5c6 b7c6 c1e3 c8b8 b3c2"
+            },
+            {
+              "restriction": "e5f7",
+              "bestmove": "e5f7",
+              "score": {
+                "cp": -590,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200040,
+              "depth": 17,
+              "pv": "e5f7 f8f7 d1d3 d5c4 d3c4 f6d5 c3d5 e6d5 c4b5 c8f5 f1e1 e7f8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plum",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "b7d5",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "b7d5",
+              "score": {
+                "cp": 376,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ]
+              },
+              "nodes": 20003,
+              "depth": 14,
+              "pv": "b7d5 e2e4 d5b7 d1d8 f8d8 c1g5 a7a5 f1d1 g8f8 d1d8 e7d8"
+            },
+            {
+              "restriction": "f6e4",
+              "bestmove": "f6e4",
+              "score": {
+                "cp": -673,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20006,
+              "depth": 16,
+              "pv": "f6e4 g2e4 b8a6 d5e7 d8e7 e4b7 e7b7 e5f3 f8d8 d1c2 a6b4 c2b3 a8b8"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "b7d5",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "b7d5",
+              "score": {
+                "cp": 453,
+                "wdl": [
+                  1000,
+                  0,
+                  0
+                ]
+              },
+              "nodes": 200041,
+              "depth": 17,
+              "pv": "b7d5 e2e4 d5e4 g2e4 d8d1 e4h7 f6h7 f1d1 f8e8 c1e3 h7f6 a1c1 b8a6 h2h4 e7f8 e5d7 f6d7 d1d7 e8e6 d7b7"
+            },
+            {
+              "restriction": "f6e4",
+              "bestmove": "f6e4",
+              "score": {
+                "cp": -681,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200171,
+              "depth": 18,
+              "pv": "f6e4 g2e4 b8a6 e4f3 a6b4 d5b4 d8c7 b4d5 c7e5 d5e7 e5e7 d1b3 a8b8 b3c3 f8e8 c1e3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reed",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "c1f4",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "c1f4",
+              "score": {
+                "cp": 183,
+                "wdl": [
+                  969,
+                  31,
+                  0
+                ]
+              },
+              "nodes": 20004,
+              "depth": 11,
+              "pv": "c1f4 a8a6 e5f3 b8c6 f4d6 d8d6 d1d2 f8e8"
+            },
+            {
+              "restriction": "b3d5",
+              "bestmove": "b3d5",
+              "score": {
+                "cp": -388,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20015,
+              "depth": 14,
+              "pv": "b3d5 f6d5 e2g3 d6e5 e1e5 a8a6 d3d4 c8e6 e5h5"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "c1f4",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "c1f4",
+              "score": {
+                "cp": 229,
+                "wdl": [
+                  995,
+                  5,
+                  0
+                ]
+              },
+              "nodes": 200010,
+              "depth": 15,
+              "pv": "c1f4 a8a6 e2d4 f6d7 d1f3 d7e5 f4e5 d6e5 e1e5 b8d7 e5e3 c8b7 d4f5 d7c5"
+            },
+            {
+              "restriction": "b3d5",
+              "bestmove": "b3d5",
+              "score": {
+                "cp": -403,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200236,
+              "depth": 17,
+              "pv": "b3d5 f6d5 d3d4 d6e5 d4e5 d5e7 c1e3 e7f5 e3c5 f8e8 d1d8 e8d8 f2f4 b8c6 g2g4 f5d4 c5d4 c6d4 e2d4 d8d4 a1d1 d4d1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dune",
+      "passes": [
+        {
+          "budget": 20000,
+          "bestmove": "d6e5",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d6e5",
+              "score": {
+                "cp": 32,
+                "wdl": [
+                  46,
+                  951,
+                  3
+                ]
+              },
+              "nodes": 20003,
+              "depth": 10,
+              "pv": "d6e5 c1d2"
+            },
+            {
+              "restriction": "c8h3",
+              "bestmove": "c8h3",
+              "score": {
+                "cp": -407,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 20044,
+              "depth": 15,
+              "pv": "c8h3 e5f7 g8f7 g2h3 e8e5 f2f4 e5h5 f1f2 d8d7 d3f1 d6c5 d1f3 a8e8 c1d2 d5d4 e3d4 d7d4 f3b7 d4d7 b7d7 f6d7"
+            }
+          ]
+        },
+        {
+          "budget": 200000,
+          "bestmove": "d6e5",
+          "exactRecovery": false,
+          "queries": [
+            {
+              "restriction": null,
+              "bestmove": "d6e5",
+              "score": {
+                "cp": 21,
+                "wdl": [
+                  29,
+                  966,
+                  5
+                ]
+              },
+              "nodes": 200265,
+              "depth": 14,
+              "pv": "d6e5 c1d2 c8d7 d1b3 d7e6 b3a4 h7h6 f1d1 a7a6 a1c1 a8c8 c3e2 e5b2"
+            },
+            {
+              "restriction": "c8h3",
+              "bestmove": "c8h3",
+              "score": {
+                "cp": -435,
+                "wdl": [
+                  0,
+                  0,
+                  1000
+                ]
+              },
+              "nodes": 200053,
+              "depth": 17,
+              "pv": "c8h3 e5f7 g8f7 g2h3 d8d7 f2f4 e8g8 g1f2 g7g5 f4g5 g8g5 f2e1 d7h3 d1f3 h3f3 f1f3 f7e6 c3e2 a8c8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "selected": [
+    {
+      "id": "clay",
+      "best": "d1d3",
+      "played": "c1h6",
+      "side": "w"
+    },
+    {
+      "id": "slate",
+      "best": "d8f6",
+      "played": "d6h2",
+      "side": "b"
+    },
+    {
+      "id": "linen",
+      "best": "d3c4",
+      "played": "e3h6",
+      "side": "w"
+    },
+    {
+      "id": "copper",
+      "best": "f6d7",
+      "played": "c6e5",
+      "side": "b"
+    }
+  ]
+}
