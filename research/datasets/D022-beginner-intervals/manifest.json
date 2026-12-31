@@ -1,0 +1,68 @@
+{
+  "id": "D022",
+  "revision": "cffa1112438c4cc629d3a12c038ab27457f8fb50",
+  "code": {
+    "research/datasets/D017-longer-history/prior.json": "bb76b22b98ab247ba922ebe334c9d2cfe974b2ad453be2ada3bf2f91b32f16d3",
+    "research/datasets/D017-longer-history/manifest.json": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+    "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+    "research/datasets/D022-beginner-intervals/acquisition.json": "6402b52b1e146c6f36634af0fe1704d6c7a60ded14b64786cb5141565bcd1eef",
+    "research/datasets/D021-fresh-800/manifest.json": "2e249150d47692d3eef1e5ca6f897aee2b010815fe8c12049898841c92b5e9b7",
+    "research/experiments/E314-fresh-800/prior.mjs": "cdb952b1cbaac1ae84eef04ba078684814f0dc84af7e29e9d0dc132d94cd44f2",
+    "research/experiments/E314-fresh-800/panel.mjs": "56074be8f29488abf266f2441599935d9a4f367b6c0aca639442ae5abb1d39b7",
+    "research/experiments/E317-beginner-intervals/panel.mjs": "1aba3928e43d6034c34b5c4091ddf292dd03a67bd34aef977b961e03ad96503d",
+    "research/experiments/E317-beginner-intervals/plan.md": "3f904b986b421c6fcf0325f67eb1a4afae27467d6f5b4be5512e1b26f960b316",
+    "research/experiments/E317-beginner-intervals/source.mjs": "36c3fed1ce9f63841c5b51c4a71410a7d34e0d0a623a08e0b2c860c62d84593f",
+    "research/experiments/E317-beginner-intervals/prior.mjs": "afaf9ed3673461f163956641db93f38f646943d264476a05a2267f16a6729ebd",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8"
+  },
+  "seed": 317,
+  "command": "node research/experiments/E317-beginner-intervals/panel.mjs register",
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "counts": {
+    "frames": 209,
+    "complete": 3008283,
+    "metadata": 1738397,
+    "ineligible": 311247,
+    "prior": 437673,
+    "duplicate": 0,
+    "retained": 520966,
+    "invalid": 1101,
+    "overlapSkips": 20116
+  },
+  "quotas": {
+    "general": 2500,
+    "below": 228,
+    "lower": 800,
+    "midLow": 450,
+    "midHigh": 450,
+    "upper": 400
+  },
+  "accounts": 19312,
+  "games": 14484,
+  "files": {
+    "train": {
+      "bytes": 1989569,
+      "sha256": "763b77ab320de1eaa7e0fe3f449c482c94e2e05669b6e3e0eb8d1d0fa8f101c8",
+      "uncompressedSha256": "d8f6ae7fb9e9504254d78a5dfcf86c05031eb2f0c7e952985384ae3db1099498",
+      "games": 5796
+    },
+    "calibration": {
+      "bytes": 1001799,
+      "sha256": "d0ddae8aa1a7a615eca9bb5436698391b933d2734b0b78e1e93ea9d550336540",
+      "uncompressedSha256": "51b1b5f2f5b42607113f97a80a75c90b5fd849e88fcfe4747c290d9d49a7ff33",
+      "games": 2898
+    },
+    "test": {
+      "bytes": 1986671,
+      "sha256": "e39e83a1a01deb17b227bbbbae01a910a1b41d74de88ae440794dae4a929dc3d",
+      "uncompressedSha256": "3c69a2e14ca6d3518af46eb97174814ca27425499a5d50c55473c79b457a2769",
+      "games": 5790
+    }
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 851968,
+  "peakKiB": 2747680
+}
