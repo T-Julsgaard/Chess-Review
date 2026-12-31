@@ -1,0 +1,333 @@
+diff --git a/analysis.js b/analysis.js
+index 8e03909b..5e4adcd6 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -1046,8 +1046,8 @@ function whiteRel(score, fen) {
+ // Uses pre-computed draw info from S.positions when available to correctly detect
+ // threefold repetition, 50-move rule, etc.
+-function terminalScore(fen, plyIndex) {
++function terminalScore(fen, plyIndex, board = S) {
+   // Try to find the position in S.positions to use pre-computed draw info
+-  if (plyIndex != null && S.positions && S.positions[plyIndex]) {
+-    const pos = S.positions[plyIndex];
++  if (plyIndex != null && board.positions && board.positions[plyIndex]) {
++    const pos = board.positions[plyIndex];
+     if (pos.fen === fen && pos.draw) {
+       if (pos.draw === "checkmate") return { mate: fen.split(" ")[1] === "w" ? -1 : 1 };
+@@ -1058,5 +1058,5 @@ function terminalScore(fen, plyIndex) {
+   // Fallback: try to find by FEN in all positions (for variation positions, etc.)
+-  if (S.positions) {
+-    const found = S.positions.find((p) => p.fen === fen);
++  if (board.positions) {
++    const found = board.positions.find((p) => p.fen === fen);
+     if (found && found.draw) {
+       if (found.draw === "checkmate") return { mate: fen.split(" ")[1] === "w" ? -1 : 1 };
+@@ -8844,10 +8844,19 @@ function canRestoreAnalysis(saved) {
+ // A known conflicting build label can come from an auxiliary worker. Consult
+ // the scoring roots only after validating their evidence and the saved context.
+-function canMountSavedReview(saved) {
++function canMountSavedReview(saved, state = S) {
+   try {
+-    if (!saved || !S.total || (saved.engineBuild != null &&
++    if (!saved || !state.total || (saved.engineBuild != null &&
+       (typeof saved.engineBuild !== "string" || !Object.hasOwn(ENGINE_BUILDS, saved.engineBuild)))) return false;
+     const build = saved.bests?.[0]?.calibration?.build;
+-    if (!Object.hasOwn(ENGINE_BUILDS, build) || !canRestoreAnalysis({...saved, engineBuild:build})) return false;
++    if (!Object.hasOwn(ENGINE_BUILDS, build)) return false;
++    if (state === S) {
++      if (!canRestoreAnalysis({...saved, engineBuild:build})) return false;
++    } else {
++      const expected = JSON.parse(analysisSettingsKey());
++      expected[5] = saved.depth ?? S.settings.engineDepth;
++      if (saved.settingsKey !== JSON.stringify(expected) || !completeAnalysis(saved, state.total+1) ||
++        !scoringEvidenceComplete(saved.bests, state.total, CALIB) ||
++        !ratingEvidenceComplete(state.positions, saved.bests, state.players, S.settings.ratingMode, CALIB)) return false;
++    }
+     const key = JSON.parse(saved.settingsKey);
+     if (!Array.isArray(key) || key.length !== 9 || !["context","moves"].includes(key[3]) ||
+@@ -8855,5 +8864,5 @@ function canMountSavedReview(saved) {
+       !Number.isSafeInteger(key[7]) || key[7] <= 0 || !Number.isInteger(key[8]) || key[8] < 0 || key[8] > 20 ||
+       (saved.depth != null && saved.depth !== key[5])) return false;
+-    const standard = S.positions[0].fen === new Chess().fen();
++    const standard = state.positions[0].fen === new Chess().fen();
+     const lite = build === "sf19lite";
+     const quality = !lite && standard && key[5] === 16 && key[7] === 16 && key[8] === 20
+@@ -8870,11 +8879,11 @@ function canMountSavedReview(saved) {
+       : Number.isSafeInteger(score.cp) && Array.isArray(score.wdl) && score.wdl.length === 3 &&
+         score.wdl.every(n => Number.isInteger(n) && n >= 0) && score.wdl.reduce((s,n)=>s+n,0) === 1000);
+-    for (let i=0; i<S.total; i++) {
++    for (let i=0; i<state.total; i++) {
+       const root = saved.bests[i], tag = root.calibration, rating = root.ratingEvidence;
+       if (tag.qualityVersion !== quality || tag.contextVersion !== context ||
+         tag.nodes !== (lite ? 20000 : null) || (lite && !rating)) return false;
+-      const fen = S.positions[i].fen;
++      const fen = state.positions[i].fen;
+       const legal = new Chess(fen).moves({verbose:true}).map(move => move.lan);
+-      const p = S.positions[i+1], played = p.from + p.to + (p.promotion || "");
++      const p = state.positions[i+1], played = p.from + p.to + (p.promotion || "");
+       if (!validScore(root.score) || !validScore(root.playedScore) ||
+         !legal.includes(root.bestmove) || !legal.includes(played) ||
+@@ -8887,10 +8896,10 @@ function canMountSavedReview(saved) {
+     }
+     // The final board has no played move and is not a calibrated scoring root.
+-    const last = saved.bests[S.total], fen = S.positions[S.total].fen;
+-    const terminal = terminalScore(fen, S.total);
++    const last = saved.bests[state.total], fen = state.positions[state.total].fen;
++    const terminal = terminalScore(fen, state.total, state);
+     if (!validScore(last.score) || last.calibration || last.ratingEvidence) return false;
+-    if (terminal) return !last.bestmove && same(last.score, terminal) && same(terminal, saved.evals[S.total]);
++    if (terminal) return !last.bestmove && same(last.score, terminal) && same(terminal, saved.evals[state.total]);
+     return new Chess(fen).moves({verbose:true}).some(m => m.lan === last.bestmove)
+-      && same(whiteRel(last.score, fen), saved.evals[S.total]);
++      && same(whiteRel(last.score, fen), saved.evals[state.total]);
+   } catch { return false; }
+ }
+@@ -8902,4 +8911,122 @@ function reviewStorageValue(record) {
+     ? Object.fromEntries(Object.keys(v).sort().map(key => [key, v[key]])) : v);
+ }
++// Test proposal. Keep unfinished work separate from the primary storage.local
++// write. A completed IDB transaction must precede the library commit.
++const recoveryLock = id => "chess-review-checkpoint:" + id;
++const recoverySupported = () => typeof indexedDB !== "undefined" && !!navigator.locks?.request
++  && !screenPreview && !browserAPI.extension?.inIncognitoContext;
++let journalDatabase;
++async function journalRequest(method, value) {
++  if (!journalDatabase) journalDatabase = new Promise((resolve, reject) => {
++    const opening = indexedDB.open("review-recovery-prototype", 1);
++    opening.onupgradeneeded = () => opening.result.createObjectStore("work", {keyPath:"id"});
++    opening.onsuccess = () => {
++      const db = opening.result;
++      db.onversionchange = () => { db.close(); journalDatabase = null; };
++      resolve(db);
++    };
++    opening.onerror = () => reject(opening.error);
++  }).catch(error => { journalDatabase = null; throw error; });
++  const db = await journalDatabase;
++  return new Promise((resolve, reject) => {
++    const read = method === "getAll" || method === "get";
++    const tx = db.transaction("work", read ? "readonly" : "readwrite", {durability:"strict"});
++    tx.onabort = () => reject(tx.error || Error("Recovery transaction failed"));
++    const store = tx.objectStore("work");
++    const request = method === "getAll" ? store.getAll() : store[method](value);
++    tx.oncomplete = () => resolve(request.result);
++  });
++}
++async function withCheckpoint(kind, payload, commit) {
++  if (!recoverySupported()) return commit();
++  const id = payload.checkpointId ??= crypto.randomUUID();
++  return navigator.locks.request(recoveryLock(id), async () => {
++    let written = false;
++    try {
++      const entry = {schema:1, id, created:Date.now(), kind, payload};
++      if (new TextEncoder().encode(JSON.stringify(entry)).length > 8 * 1024 * 1024)
++        throw Error("Oversized recovery record");
++      await journalRequest("put", entry);
++      written = true;
++    } catch (error) {
++      // A review can still save normally. An import has not done any work yet.
++      if (kind === "import") throw error;
++    }
++    const ok = await commit();
++    if (ok && written) await journalRequest("delete", id).catch(() => {});
++    if (!ok && !written) payload.noCheckpoint = true;
++    return ok;
++  });
++}
++async function replayWork(entry) {
++  const {kind, payload, id, schema} = entry;
++  if (schema !== 1 || !id || id !== payload?.checkpointId) return false;
++  await loadCalibration();
++  if (kind === "import") {
++    const {queue, site, account, depth} = payload;
++    if (!Array.isArray(queue) || !queue.length || queue.length > 500 ||
++      !queue.every(row => typeof row?.pgn === "string" && row.meta?.gameId && row.plies > 0) ||
++      !["chesscom","lichess"].includes(site) || typeof account !== "string" || !validReviewDepth(depth) ||
++      payload.protocol !== importProtocol()) return false;
++    const library = (await browserAPI.storage.local.get("library")).library ?? [];
++    if (!Array.isArray(library)) return false;
++    S.library = library;
++    return libraryImport.resume(payload);
++  }
++  if (kind !== "save") return false;
++  const {analysis, rec, source} = payload;
++  if (!source || payload.id !== rec?.id || currentGameId(rec) !== rec.id || !rec.pgn ||
++    analysis?.pgn !== rec.pgn || analysis.engineBuild !== analysis.bests?.[0]?.calibration?.build ||
++    (source.json !== undefined && typeof source.json !== "string")) return false;
++  const positions = buildPositions(rec.pgn);
++  const {players} = derivePlayers(parseHeaders(rec.pgn), rec.meta, "");
++  const state = {positions, total:positions.length-1, players};
++  if (!canMountSavedReview(analysis, state)) return false;
++  payload.replaying = true;
++  return persistReviewSnapshot(payload);
++}
++function importProtocol() {
++  const {enginePath, engineDepth, engineHash, engineSkill, ratingMode} = S.settings;
++  return JSON.stringify([enginePath, engineDepth, engineHash, engineSkill, ratingMode]);
++}
++async function showRecovery() {
++  if (!recoverySupported()) return;
++  const notice = document.getElementById("reviewRecovery") ||
++    el("div", {id:"reviewRecovery", class:"review-save-status", "aria-live":"polite", hidden:true});
++  notice.style.bottom = "72px";
++  if (!notice.isConnected) document.body.append(notice);
++  const entries = await journalRequest("getAll");
++  const held = (await navigator.locks.query()).held;
++  const pending = entries.filter(e => !held.some(l => l.name === recoveryLock(e.id)));
++  // Recover finished scores before the import recalculates its outstanding IDs.
++  pending.sort((a,b) => Number(a.kind === "import") - Number(b.kind === "import") || a.created-b.created);
++  notice.hidden = !pending.length;
++  notice.replaceChildren();
++  if (!pending.length) return;
++  const status = el("span", {}, "Unfinished reviews are available on this device.");
++  const button = el("button", {type:"button"}, "Recover reviews");
++  notice.append(status, button);
++  button.onclick = async () => {
++    if (button.disabled || S.analyzing || libraryImport.running()) return;
++    button.disabled = true;
++    try {
++      for (const {id} of pending) {
++        const ok = await navigator.locks.request(recoveryLock(id), {ifAvailable:true}, async lock => {
++          if (!lock) return false;
++          const current = await journalRequest("get", id);
++          if (!current) return true;
++          if (!await replayWork(current)) return false;
++          await journalRequest("delete", id);
++          return true;
++        });
++        if (!ok) throw Error("Cannot recover this record safely");
++      }
++      await showRecovery();
++    } catch {
++      status.textContent = "Recovery paused. Check storage, settings or other open reviews. Saved scores are protected.";
++      button.disabled = false;
++    }
++  };
++}
+ let _libraryWriteQueue = Promise.resolve();
+ const _libraryCleanup = new Set();
+@@ -8929,4 +9056,5 @@ function renderReviewSaveStatus() {
+     : failures.length === 1 ? "1 review has not been saved." : failures.length + " reviews have not been saved.";
+   const retry = UI.saveStatus.querySelector("button");
++  if (failures.some(snapshot => snapshot.noCheckpoint)) UI.saveStatus.firstChild.textContent = "Unsaved. No restart backup. Retry before closing.";
+   retry.textContent = busy ? "Saving…" : "Retry saving";
+   retry.setAttribute("aria-disabled", String(busy));
+@@ -8943,4 +9071,5 @@ function updateLibrary(update, analysisWrites = {}) {
+     const current = Array.isArray(stored.library) ? stored.library : S.library;
+     const change = await update(current);
++    if (change.alreadySaved) return true;
+     const next = Array.isArray(change) ? change : change.library;
+     const writes = Array.isArray(change) ? analysisWrites : change.analysisWrites;
+@@ -8971,5 +9100,5 @@ function updateLibrary(update, analysisWrites = {}) {
+ function persistReviewSnapshot(snapshot) {
+   if (_savingReviewSnapshots.has(snapshot)) return _savingReviewSnapshots.get(snapshot);
+-  const pending = (async () => {
++  const commit = async () => {
+     let resolvedId = snapshot.id;
+     const saved = await updateLibrary(async library => {
+@@ -8986,4 +9115,9 @@ function persistReviewSnapshot(snapshot) {
+       const source = snapshot.source;
+       const expected = source.id === resolvedId ? source.json : undefined;
++      if (snapshot.replaying) {
++        const previous = library.find(row => row.id === resolvedId);
++        if (previous && previous.pgn !== snapshot.rec.pgn) throw Error("Different game");
++        if (previous && reviewStorageValue(current) === reviewStorageValue(snapshot.analysis)) return {alreadySaved:true};
++      }
+       snapshot.conflict = reviewStorageValue(current) !== expected;
+       if (snapshot.conflict) throw new Error("Saved review changed since opening");
+@@ -9000,5 +9134,6 @@ function persistReviewSnapshot(snapshot) {
+     }
+     return saved;
+-  })();
++  };
++  const pending = snapshot.replaying ? commit() : withCheckpoint("save",snapshot,commit);
+   _savingReviewSnapshots.set(snapshot, pending);
+   pending.finally(() => { _savingReviewSnapshots.delete(snapshot); renderReviewSaveStatus(); });
+@@ -9072,4 +9207,5 @@ function saveToLibrary() {
+ let libraryImport = null;
+ const libraryImportHooks = {
++  checkpointImport: (work,run) => withCheckpoint("import",{...work,protocol:importProtocol()},run),
+   settings: () => S.settings,
+   workers: () => engineWorkerCount(S.settings.engineWorkers),
+@@ -10241,4 +10377,5 @@ async function showReadyWorkspace() {
+     await initTabZoom();
+     await showReadyWorkspace();
++    showRecovery().catch(() => console.warn("Recovery storage unavailable"));
+     if (sharedProfile) { const sharedJob = location.hash.replace(/^#/, ""); if (sharedJob) await browserAPI.storage.local.remove(`job:${sharedJob}`); selectSection("playstyle", {shared:sharedProfile}); }
+     // Two-phase load: now that initialization succeeded, remove the job data so it doesn't accumulate.
+diff --git a/lib/library-import.js b/lib/library-import.js
+index 6c3ac92f..60ccdd11 100644
+--- a/lib/library-import.js
++++ b/lib/library-import.js
+@@ -469,5 +469,11 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+   }
+
+-  async function start() {
++  async function start(resume = null) {
++    if (resume) {
++      if (phase === 'running' || phase === 'fetching') return false;
++      site = resume.site;
++      depth = resume.depth;
++      input.value = resume.account;
++    }
+     const account = input.value.trim();
+     if (!USERNAME.test(account)) {
+@@ -477,5 +483,5 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+     }
+     prefs.accounts[site] = account;
+-    storage.set({[IMPORT_STORE_KEY]: {site, range: rangeId, accounts: {...prefs.accounts}}}).catch?.(() => {});
++    if (!resume) storage.set({[IMPORT_STORE_KEY]: {site, range: rangeId, accounts: {...prefs.accounts}}}).catch?.(() => {});
+     // A fresh count is used as it is; anything older is fetched again.
+     const counted = preview?.status === 'ready' && preview.key === previewKey() && hooks.now() - preview.at < 5 * 60000 ? preview.games : null;
+@@ -485,5 +491,5 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+     startedAt = hooks.now();
+     hooks.setOpen(true);
+-    let games = counted;
++    let games = resume ? resume.queue : counted;
+     if (!games) {
+       setPhase('fetching');
+@@ -497,10 +503,12 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+     }
+     const known = libraryIds(hooks.library());
+-    queue = games.filter(row => !known.has(String(row.meta?.gameId || ''))).slice(0, importRoom(hooks.library()));
++    const remaining = games.filter(row => !known.has(String(row.meta?.gameId || '')));
++    if (resume && remaining.length > importRoom(hooks.library())) return false;
++    queue = remaining.slice(0, importRoom(hooks.library()));
+     preview = null;
+     if (!queue.length) {
+       message = 'No new games to import.';
+       setPhase('done');
+-      return;
++      return true;
+     }
+     rate = createRate(workerMs(speeds, importSettings()) / Math.max(1, hooks.workers()));
+@@ -508,4 +516,17 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+     startedAt = hooks.now();
+     setPhase('running');
++    if (!resume && hooks.checkpointImport) {
++      try {
++        return await hooks.checkpointImport({queue,account,site,depth}, () => runQueue(signal,account));
++      } catch {
++        request = null;
++        message = 'Import stopped. Recovery storage unavailable.';
++        setPhase('done');
++        return false;
++      }
++    }
++    return runQueue(signal,account);
++  }
++  async function runQueue(signal,account) {
+     for (index = 0; index < queue.length; index++) {
+       if (signal.aborted) break;
+@@ -537,4 +558,5 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+       else hooks.closeGame();
+     }
++    return userStopped || message === 'All done.';
+   }
+
+@@ -574,5 +596,5 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+
+   return {
+-    button, panel,
++    button, panel, resume: work => start(work),
+     /** The drawer keeps the library open while games are being found or analyzed. */
+     pinned: () => phase === 'fetching' || phase === 'running',
