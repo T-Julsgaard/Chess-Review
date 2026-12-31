@@ -1,0 +1,24 @@
+{
+  "features": 118,
+  "original": {
+    "below": 264,
+    "lower": 1208,
+    "midLow": 2872,
+    "midHigh": 4191,
+    "upper": 2097
+  },
+  "added": {
+    "below": 325,
+    "lower": 510,
+    "midLow": 0,
+    "midHigh": 0,
+    "upper": 0
+  },
+  "cal": {
+    "below": 2,
+    "lower": 17,
+    "midLow": 231,
+    "midHigh": 472,
+    "upper": 278
+  }
+}
