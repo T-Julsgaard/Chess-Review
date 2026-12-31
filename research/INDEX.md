@@ -1,6 +1,13 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E316](experiments/E316-rating-spread/RESULT.md) rejected a universal
+spread adjustment. It helped beginners while worsening both middle
+bands. [Compare one and three games](experiments/E316-rating-spread/report.html).
+[E315](experiments/E315-moves-recognition/RESULT.md) reduced average
+Moves only error but estimated only two of 1,217 beginners below 800.
+A local 48-pair blind review is ready. No responses or release.
+[Explore prediction and performance](experiments/E315-moves-recognition/report.html).
 [E314](experiments/E314-fresh-800/RESULT.md) passed the preset 800–999
 checks on 529 fresh comparisons. Smaller swings scored 66.92% against
 58.79% for current SF19 Peers, with 139 further cuts versus 300 under
@@ -213,6 +220,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E312 | [Gradual peers](experiments/E312-gradual-peers/RESULT.md) | reproduced | Downward changes, stability and engine disagreements | No candidate cleared all checks |
 | E313 | [Narrow peers](experiments/E313-narrow-peers/RESULT.md) | reproduced | Recognition and smaller rating swings | Hold for fresh 800–999 evidence |
 | E314 | [Fresh 800–999 and exceptional play](experiments/E314-fresh-800/RESULT.md) | reproduced | 529 comparisons including 95 exceptional pairs | Band checks passed, blind review pending |
+| E315 | [Moves only and exceptional performances](experiments/E315-moves-recognition/RESULT.md) | reproduced | D017 fit, D019–21 diagnostics and local 48-pair review | Protection failed, human judgments pending |
+| E316 | [Rating spread](experiments/E316-rating-spread/RESULT.md) | reproduced | One and three games for 1,720 D018 players | Reject blanket widening |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Sixth round · 2026-12-31
+
+* [Moves only and exceptional play](../../../research/experiments/E315-moves-recognition/RESULT.md) and [interactive results](../../../research/experiments/E315-moves-recognition/report.html). A new SF19 estimator reduced mean error in both middle bands but still overestimated beginners. The [spread study](../../../research/experiments/E316-rating-spread/RESULT.md) rejected adjusting everyone by a fixed factor. Both experiments reused scores and added no searches.
+* [Local blind review](BLIND.md). Three anonymous, counterbalanced pages cover 48 matched pairs. No human assessment or distribution yet. The mating-game signal weakened when matching game results on two disjoint panels. Keep performance labels provisional.
+* [Restart and discard](RESTART.md). Across 16 forced restarts in Chrome and Firefox the proposed storage check protected the newer saved review from a stale retry. An unsaved retry was lost on termination. A discarded analysis tab restored saved scores without starting a worker. Interrupted imports require restarting. Edge, unresolved native writes, power loss and a final single-engine package remain unverified.
+
+Keep the additional storage check in the isolated proposal. Neither rating study nor any browser trial authorizes a production change.
+
 ## Fifth round · 2026-12-31
 
 * [Fresh 800–999 study](../../../research/experiments/E314-fresh-800/RESULT.md) and [interactive comparison](../../../research/experiments/E314-fresh-800/report.html). On 529 independent pairs the narrow .05 rule with smaller swings earned 66.92% against 58.79% for current SF19 Peers. It passed this band's checks. Eight of nine net points over the hard cutoff came from pairs with long lost endings. Superiority over hard remains uncertain. Check a separate performance band with blind reviewers.

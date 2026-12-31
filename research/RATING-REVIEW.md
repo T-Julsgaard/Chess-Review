@@ -43,6 +43,22 @@ exceptional pairs at least 300 above the account. Test a separate
 performance indicator with blind judgments before changing the product.
 [Compare all methods](experiments/E314-fresh-800/report.html).
 
+[E315](experiments/E315-moves-recognition/RESULT.md) improved mean
+absolute error against shipped SF19 Moves only by 93.5 points below
+800 and 130.5 at 800–999 on the dedicated panels. It still displayed
+a sub-800 rating only twice in 1,217 games and failed to protect
+already-low estimates. [Explore the study](experiments/E315-moves-recognition/report.html).
+The [local blind kit](../docs/benchmarks/2026-12-30-engine-retirement/BLIND.md)
+is prepared with 48 pairs for three reviewers. No one was contacted.
+Treat the legal checks as proxies and keep the human review pending.
+
+[E316](experiments/E316-rating-spread/RESULT.md) found that widening
+the estimates improved beginner errors but worsened both middle bands
+even with three games. The unrounded peer percentile ranked the
+mating game higher on 158 of 233 comparisons and just 28 of 66 when
+matching results. Keep the two concepts separate. No candidate cleared
+the release checks. [Compare histories](experiments/E316-rating-spread/report.html).
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.
