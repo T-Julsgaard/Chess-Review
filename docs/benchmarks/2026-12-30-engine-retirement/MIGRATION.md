@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Seventh round · 2026-12-31
+
+* [Beginner calibration and uncertainty](../../../research/experiments/E317-beginner-intervals/RESULT.md) and [interactive results](../../../research/experiments/E317-beginner-intervals/report.html). A targeted adjustment improved average beginner errors in fresh board-only tests and on earlier 19 Lite scores. It still lowered already-low estimates. None of the 147 sub-800 players in the earlier sample received a sub-800 display after three games. No range rule met all requirements.
+* [Opportunity tests](OPPORTUNITY.md). Both builds distinguished forced wins from relying on a missed draw in 104 matched queen endings. All 46 slower forced finishes retained full credit when immediate mate was available. Treat mate speed as descriptive feedback. Offline practice and checkpoint checks passed in Chrome. Human review remains pending.
+* [Durable recovery](DURABLE.md) and [isolated patch](DURABLE.patch). Chrome and Firefox passed 14 forced restarts and 88 record comparisons combined. Both resumed imports and recovered completed reviews after quota errors. Simultaneous storage failure still loses the result on shutdown. Resolve data retention, conflict handling and storage limits, then test the single-engine package and Edge.
+
+Keep production unchanged. The reliability proposal used both bundled engines. The strength tests and automated performance signals do not authorize a default change.
+
 ## Sixth round · 2026-12-31
 
 * [Moves only and exceptional play](../../../research/experiments/E315-moves-recognition/RESULT.md) and [interactive results](../../../research/experiments/E315-moves-recognition/report.html). A new SF19 estimator reduced mean error in both middle bands but still overestimated beginners. The [spread study](../../../research/experiments/E316-rating-spread/RESULT.md) rejected adjusting everyone by a fixed factor. Both experiments reused scores and added no searches.

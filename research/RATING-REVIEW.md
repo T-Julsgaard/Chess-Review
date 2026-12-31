@@ -59,6 +59,16 @@ mating game higher on 158 of 233 comparisons and just 28 of 66 when
 matching results. Keep the two concepts separate. No candidate cleared
 the release checks. [Compare histories](experiments/E316-rating-spread/report.html).
 
+[E317](experiments/E317-beginner-intervals/RESULT.md) used 4,828 fresh
+three-game histories and rechecked the correction on D018 SF19 scores.
+After three games the board model's local range covered 91.5% in
+general and 67.7% below 800. Only 19 of 1,000 general ranges were
+narrow enough to show. On the earlier SF19 sample the correction
+reduced average error below 800 by 28.4 points against E315, but
+zero of 147 displayed below 800 and some already-low intermediate
+estimates fell further. Keep the estimates and all three range rules
+in research. [Explore the comparison](experiments/E317-beginner-intervals/report.html).
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.

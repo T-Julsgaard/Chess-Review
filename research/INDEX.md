@@ -1,6 +1,11 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E317](experiments/E317-beginner-intervals/RESULT.md) tested a targeted
+beginner correction on 1,930 fresh players and an earlier SF19 cohort.
+Beginner errors fell but estimates still missed the lowest band and
+hurt intermediates. No range passed the coverage and width checks.
+[Compare the results](experiments/E317-beginner-intervals/report.html).
 [E316](experiments/E316-rating-spread/RESULT.md) rejected a universal
 spread adjustment. It helped beginners while worsening both middle
 bands. [Compare one and three games](experiments/E316-rating-spread/report.html).
@@ -222,6 +227,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E314 | [Fresh 800–999 and exceptional play](experiments/E314-fresh-800/RESULT.md) | reproduced | 529 comparisons including 95 exceptional pairs | Band checks passed, blind review pending |
 | E315 | [Moves only and exceptional performances](experiments/E315-moves-recognition/RESULT.md) | reproduced | D017 fit, D019–21 diagnostics and local 48-pair review | Protection failed, human judgments pending |
 | E316 | [Rating spread](experiments/E316-rating-spread/RESULT.md) | reproduced | One and three games for 1,720 D018 players | Reject blanket widening |
+| E317 | [Beginner calibration and uncertainty](experiments/E317-beginner-intervals/RESULT.md) | reproduced | 4,828 D022 histories and D018 SF19 comparison | Hold correction and ranges |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

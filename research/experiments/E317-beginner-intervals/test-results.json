@@ -1,0 +1,1825 @@
+{
+  "games": 5790,
+  "one": {
+    "people": 1930,
+    "scores": {
+      "general": {
+        "n": 1000,
+        "plain": {
+          "bias": -4.5946964134375,
+          "mae": 237.51207163357884,
+          "large": 177,
+          "below800": 4
+        },
+        "direct": {
+          "bias": -82.47739289989218,
+          "mae": 239.20938580985714,
+          "large": 180,
+          "below800": 2,
+          "gain": {
+            "gain": -1.6973141762783048,
+            "lower": -7.6975262513815705,
+            "upper": 4.403979036181188
+          },
+          "cuts": 872,
+          "visible": 771,
+          "further": 419,
+          "furtherShown": 382,
+          "belowBefore": 491,
+          "helped": 469,
+          "hurt": 531
+        },
+        "local": {
+          "bias": -10.146444921787554,
+          "mae": 239.39716458463243,
+          "large": 178,
+          "below800": 4,
+          "gain": {
+            "gain": -1.8850929510534682,
+            "lower": -3.062348347139065,
+            "upper": -0.7076555524349605
+          },
+          "cuts": 209,
+          "visible": 82,
+          "further": 125,
+          "furtherShown": 55,
+          "belowBefore": 491,
+          "helped": 83,
+          "hurt": 126
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 1000,
+              "hits": 906,
+              "rate": 0.906,
+              "low": 0.8863264546820397,
+              "high": 0.9225661036658113
+            },
+            "all": {
+              "n": 1000,
+              "hits": 927,
+              "rate": 0.927,
+              "low": 0.9091906155334873,
+              "high": 0.9415412130737354,
+              "below": 30,
+              "above": 43,
+              "width": 1035.7,
+              "median": 1050,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 1000,
+              "hits": 908,
+              "rate": 0.908,
+              "low": 0.8884908764642334,
+              "high": 0.9243863742892721
+            },
+            "all": {
+              "n": 1000,
+              "hits": 923,
+              "rate": 0.923,
+              "low": 0.9048101038917084,
+              "high": 0.9379523399042055,
+              "below": 7,
+              "above": 70,
+              "width": 1090.85,
+              "median": 1100,
+              "p90": 1150
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 1000,
+              "hits": 984,
+              "rate": 0.984,
+              "low": 0.9741677180358003,
+              "high": 0.9901278441325738
+            },
+            "all": {
+              "n": 1000,
+              "hits": 989,
+              "rate": 0.989,
+              "low": 0.9804104032716242,
+              "high": 0.9938468899108859,
+              "below": 0,
+              "above": 11,
+              "width": 1445.35,
+              "median": 1450,
+              "p90": 1500
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "below": {
+        "n": 96,
+        "plain": {
+          "bias": 426.3790747744494,
+          "mae": 428.6419106894297,
+          "large": 47,
+          "below800": 6
+        },
+        "direct": {
+          "bias": 358.8827592748462,
+          "mae": 363.78371111027604,
+          "large": 40,
+          "below800": 7,
+          "gain": {
+            "gain": 64.85819957915363,
+            "lower": 50.22226145166414,
+            "upper": 79.35740263100779
+          },
+          "cuts": 76,
+          "visible": 71,
+          "further": 2,
+          "furtherShown": 2,
+          "belowBefore": 4,
+          "helped": 75,
+          "hurt": 21
+        },
+        "local": {
+          "bias": 392.29512231946984,
+          "mae": 398.0571851159298,
+          "large": 43,
+          "below800": 10,
+          "gain": {
+            "gain": 30.584725573499927,
+            "lower": 21.67719157239507,
+            "upper": 40.281347595130086
+          },
+          "cuts": 65,
+          "visible": 43,
+          "further": 2,
+          "furtherShown": 2,
+          "belowBefore": 4,
+          "helped": 63,
+          "hurt": 2
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 96,
+              "hits": 62,
+              "rate": 0.6458333333333334,
+              "low": 0.546241158747365,
+              "high": 0.7342030649028971
+            },
+            "all": {
+              "n": 96,
+              "hits": 65,
+              "rate": 0.6770833333333334,
+              "low": 0.5782964352989827,
+              "high": 0.7622429791334785,
+              "below": 31,
+              "above": 0,
+              "width": 1034.375,
+              "median": 1050,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 96,
+              "hits": 66,
+              "rate": 0.6875,
+              "low": 0.5890793244654506,
+              "high": 0.7714918202277434
+            },
+            "all": {
+              "n": 96,
+              "hits": 69,
+              "rate": 0.71875,
+              "low": 0.6217391618504083,
+              "high": 0.7989271736249848,
+              "below": 27,
+              "above": 0,
+              "width": 1081.7708333333333,
+              "median": 1100,
+              "p90": 1150
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 96,
+              "hits": 87,
+              "rate": 0.90625,
+              "low": 0.8313450206379774,
+              "high": 0.9498924595306097
+            },
+            "all": {
+              "n": 96,
+              "hits": 88,
+              "rate": 0.9166666666666666,
+              "low": 0.8440993218899774,
+              "high": 0.9571698885393427,
+              "below": 8,
+              "above": 0,
+              "width": 1438.0208333333333,
+              "median": 1450,
+              "p90": 1500
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "lower": {
+        "n": 341,
+        "plain": {
+          "bias": 321.78254551801973,
+          "mae": 345.9567721939073,
+          "large": 127,
+          "below800": 8
+        },
+        "direct": {
+          "bias": 248.6333709882522,
+          "mae": 272.56124568151097,
+          "large": 84,
+          "below800": 7,
+          "gain": {
+            "gain": 73.39552651239613,
+            "lower": 66.8003895783909,
+            "upper": 80.19102616978903
+          },
+          "cuts": 292,
+          "visible": 261,
+          "further": 8,
+          "furtherShown": 7,
+          "belowBefore": 31,
+          "helped": 301,
+          "hurt": 40
+        },
+        "local": {
+          "bias": 296.54347757141335,
+          "mae": 326.12091380707767,
+          "large": 122,
+          "below800": 8,
+          "gain": {
+            "gain": 19.83585838682965,
+            "lower": 15.974516415864025,
+            "upper": 24.01955103358657
+          },
+          "cuts": 206,
+          "visible": 112,
+          "further": 8,
+          "furtherShown": 7,
+          "belowBefore": 31,
+          "helped": 194,
+          "hurt": 12
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 341,
+              "hits": 266,
+              "rate": 0.7800586510263929,
+              "low": 0.7331092572638753,
+              "high": 0.820768233154914
+            },
+            "all": {
+              "n": 341,
+              "hits": 269,
+              "rate": 0.7888563049853372,
+              "low": 0.7424424748608829,
+              "high": 0.8288343084506433,
+              "below": 72,
+              "above": 0,
+              "width": 1034.3108504398826,
+              "median": 1050,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 341,
+              "hits": 308,
+              "rate": 0.9032258064516129,
+              "low": 0.8672071365300691,
+              "high": 0.9302604543870359
+            },
+            "all": {
+              "n": 341,
+              "hits": 318,
+              "rate": 0.9325513196480938,
+              "low": 0.9008266603785194,
+              "high": 0.954638573514375,
+              "below": 23,
+              "above": 0,
+              "width": 1068.0351906158357,
+              "median": 1050,
+              "p90": 1150
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 341,
+              "hits": 340,
+              "rate": 0.9970674486803519,
+              "low": 0.9835778901355177,
+              "high": 0.9994821583041135
+            },
+            "all": {
+              "n": 341,
+              "hits": 340,
+              "rate": 0.9970674486803519,
+              "low": 0.9835778901355177,
+              "high": 0.9994821583041135,
+              "below": 1,
+              "above": 0,
+              "width": 1426.099706744868,
+              "median": 1450,
+              "p90": 1500
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "midLow": {
+        "n": 437,
+        "plain": {
+          "bias": 178.30660233060829,
+          "mae": 240.7174204975033,
+          "large": 80,
+          "below800": 4
+        },
+        "direct": {
+          "bias": 109.8859418848873,
+          "mae": 206.8715012435943,
+          "large": 51,
+          "below800": 4,
+          "gain": {
+            "gain": 33.845919253908754,
+            "lower": 26.098690107416243,
+            "upper": 41.4669160067908
+          },
+          "cuts": 378,
+          "visible": 322,
+          "further": 75,
+          "furtherShown": 76,
+          "belowBefore": 92,
+          "helped": 297,
+          "hurt": 140
+        },
+        "local": {
+          "bias": 167.38233348295844,
+          "mae": 245.80012256939713,
+          "large": 79,
+          "below800": 5,
+          "gain": {
+            "gain": -5.082702071893924,
+            "lower": -7.54566605968257,
+            "upper": -2.812099763818847
+          },
+          "cuts": 180,
+          "visible": 67,
+          "further": 75,
+          "furtherShown": 43,
+          "belowBefore": 92,
+          "helped": 102,
+          "hurt": 78
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 437,
+              "hits": 396,
+              "rate": 0.9061784897025171,
+              "low": 0.8751907340444781,
+              "high": 0.9300871707630536
+            },
+            "all": {
+              "n": 437,
+              "hits": 405,
+              "rate": 0.9267734553775744,
+              "low": 0.8984532715393782,
+              "high": 0.9476556256245919,
+              "below": 31,
+              "above": 1,
+              "width": 1034.2105263157894,
+              "median": 1050,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 437,
+              "hits": 430,
+              "rate": 0.9839816933638444,
+              "low": 0.9673086787057116,
+              "high": 0.9922196416705868
+            },
+            "all": {
+              "n": 437,
+              "hits": 432,
+              "rate": 0.988558352402746,
+              "low": 0.973498619388132,
+              "high": 0.9951032548451528,
+              "below": 4,
+              "above": 1,
+              "width": 1069.1075514874142,
+              "median": 1050,
+              "p90": 1150
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 437,
+              "hits": 437,
+              "rate": 1,
+              "low": 0.9912857588757503,
+              "high": 1
+            },
+            "all": {
+              "n": 437,
+              "hits": 437,
+              "rate": 1,
+              "low": 0.9912857588757503,
+              "high": 1,
+              "below": 0,
+              "above": 0,
+              "width": 1424.5995423340962,
+              "median": 1400,
+              "p90": 1500
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "midHigh": {
+        "n": 611,
+        "plain": {
+          "bias": -23.224219320169652,
+          "mae": 205.52718812188357,
+          "large": 78,
+          "below800": 0
+        },
+        "direct": {
+          "bias": -97.32687302033584,
+          "mae": 208.42216814453857,
+          "large": 79,
+          "below800": 0,
+          "gain": {
+            "gain": -2.894980022654956,
+            "lower": -10.210292222715992,
+            "upper": 4.50438323351273
+          },
+          "cuts": 538,
+          "visible": 466,
+          "further": 281,
+          "furtherShown": 253,
+          "belowBefore": 328,
+          "helped": 269,
+          "hurt": 342
+        },
+        "local": {
+          "bias": -27.404795615598022,
+          "mae": 209.70776441731192,
+          "large": 81,
+          "below800": 0,
+          "gain": {
+            "gain": -4.180576295428367,
+            "lower": -5.4483507255237456,
+            "upper": -3.0279183886524303
+          },
+          "cuts": 111,
+          "visible": 43,
+          "further": 111,
+          "furtherShown": 43,
+          "belowBefore": 328,
+          "helped": 0,
+          "hurt": 111
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 611,
+              "hits": 572,
+              "rate": 0.9361702127659575,
+              "low": 0.9139312239009582,
+              "high": 0.9529587197853506
+            },
+            "all": {
+              "n": 611,
+              "hits": 582,
+              "rate": 0.9525368248772504,
+              "low": 0.9326660079434961,
+              "high": 0.9667526390706291,
+              "below": 9,
+              "above": 20,
+              "width": 1036.3338788870703,
+              "median": 1050,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 611,
+              "hits": 577,
+              "rate": 0.9443535188216039,
+              "low": 0.9232455824924833,
+              "high": 0.9599087128577335
+            },
+            "all": {
+              "n": 611,
+              "hits": 584,
+              "rate": 0.955810147299509,
+              "low": 0.9364693745915095,
+              "high": 0.9694550130881789,
+              "below": 0,
+              "above": 27,
+              "width": 1094.5990180032734,
+              "median": 1100,
+              "p90": 1150
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 611,
+              "hits": 606,
+              "rate": 0.9918166939443536,
+              "low": 0.9809878222741735,
+              "high": 0.9964997127267113
+            },
+            "all": {
+              "n": 611,
+              "hits": 607,
+              "rate": 0.9934533551554828,
+              "low": 0.9832890853051529,
+              "high": 0.9974513200285134,
+              "below": 0,
+              "above": 4,
+              "width": 1447.3813420621932,
+              "median": 1450,
+              "p90": 1550
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "upper": {
+        "n": 445,
+        "plain": {
+          "bias": -205.68095955195957,
+          "mae": 256.75091746786336,
+          "large": 92,
+          "below800": 0
+        },
+        "direct": {
+          "bias": -299.6089954540988,
+          "mae": 311.72688692095164,
+          "large": 139,
+          "below800": 0,
+          "gain": {
+            "gain": -54.97596945308834,
+            "lower": -63.46892228337294,
+            "upper": -46.41716984119059
+          },
+          "cuts": 402,
+          "visible": 368,
+          "further": 306,
+          "furtherShown": 284,
+          "belowBefore": 346,
+          "helped": 96,
+          "hurt": 349
+        },
+        "local": {
+          "bias": -206.41568129101339,
+          "mae": 257.4856392069173,
+          "large": 92,
+          "below800": 0,
+          "gain": {
+            "gain": -0.7347217390538109,
+            "lower": -1.2348677140676878,
+            "upper": -0.33461847859363403
+          },
+          "cuts": 25,
+          "visible": 5,
+          "further": 25,
+          "furtherShown": 5,
+          "belowBefore": 346,
+          "helped": 0,
+          "hurt": 25
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 445,
+              "hits": 389,
+              "rate": 0.8741573033707866,
+              "low": 0.8401038159868147,
+              "high": 0.9018060248122557
+            },
+            "all": {
+              "n": 445,
+              "hits": 398,
+              "rate": 0.8943820224719101,
+              "low": 0.8623727507335759,
+              "high": 0.9196403247032822,
+              "below": 0,
+              "above": 47,
+              "width": 1035.7303370786517,
+              "median": 1050,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 445,
+              "hits": 348,
+              "rate": 0.7820224719101123,
+              "low": 0.7413358446171676,
+              "high": 0.8178814828319814
+            },
+            "all": {
+              "n": 445,
+              "hits": 362,
+              "rate": 0.8134831460674158,
+              "low": 0.7746638033574494,
+              "high": 0.8469363335282583,
+              "below": 0,
+              "above": 83,
+              "width": 1102.9213483146068,
+              "median": 1100,
+              "p90": 1200
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 445,
+              "hits": 423,
+              "rate": 0.950561797752809,
+              "low": 0.9262826994246955,
+              "high": 0.9671282500060169
+            },
+            "all": {
+              "n": 445,
+              "hits": 430,
+              "rate": 0.9662921348314607,
+              "low": 0.945134176900485,
+              "high": 0.9794681772485068,
+              "below": 0,
+              "above": 15,
+              "width": 1457.6404494382023,
+              "median": 1450,
+              "p90": 1550
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      }
+    },
+    "pass": {
+      "size": false,
+      "beginners": true,
+      "noRegression": false,
+      "middle": true,
+      "protected": false,
+      "ranges": {
+        "symmetric": false,
+        "local": false,
+        "conservative": false
+      }
+    }
+  },
+  "three": {
+    "people": 1930,
+    "scores": {
+      "general": {
+        "n": 1000,
+        "plain": {
+          "bias": -8.304764803887167,
+          "mae": 203.7661953616795,
+          "large": 108,
+          "below800": 0
+        },
+        "direct": {
+          "bias": -88.04316886894587,
+          "mae": 209.76409910518012,
+          "large": 127,
+          "below800": 0,
+          "gain": {
+            "gain": -5.997903743500645,
+            "lower": -11.41286592067228,
+            "upper": -0.6868078423787839
+          },
+          "cuts": 957,
+          "visible": 848,
+          "further": 482,
+          "furtherShown": 438,
+          "belowBefore": 513,
+          "helped": 437,
+          "hurt": 563
+        },
+        "local": {
+          "bias": -11.07823964125075,
+          "mae": 203.51926064050463,
+          "large": 109,
+          "below800": 0,
+          "gain": {
+            "gain": 0.24693472117485932,
+            "lower": -0.3653967804131321,
+            "upper": 0.896183605033119
+          },
+          "cuts": 229,
+          "visible": 51,
+          "further": 109,
+          "furtherShown": 27,
+          "belowBefore": 513,
+          "helped": 118,
+          "hurt": 111
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 1000,
+              "hits": 887,
+              "rate": 0.887,
+              "low": 0.8658780314593502,
+              "high": 0.9051599490347837
+            },
+            "all": {
+              "n": 1000,
+              "hits": 906,
+              "rate": 0.906,
+              "low": 0.8863264546820397,
+              "high": 0.9225661036658113,
+              "below": 46,
+              "above": 48,
+              "width": 839,
+              "median": 850,
+              "p90": 850
+            },
+            "shown": {
+              "n": 220,
+              "hits": 191,
+              "rate": 0.8681818181818182,
+              "low": 0.8170969866259035,
+              "high": 0.9066290768046652,
+              "below": 14,
+              "above": 15,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 1000,
+              "hits": 889,
+              "rate": 0.889,
+              "low": 0.8680215790175441,
+              "high": 0.9070010938822443
+            },
+            "all": {
+              "n": 1000,
+              "hits": 915,
+              "rate": 0.915,
+              "low": 0.8960867310553456,
+              "high": 0.9307369431179504,
+              "below": 16,
+              "above": 69,
+              "width": 923.95,
+              "median": 900,
+              "p90": 1000
+            },
+            "shown": {
+              "n": 19,
+              "hits": 16,
+              "rate": 0.8421052631578947,
+              "low": 0.6243407235682331,
+              "high": 0.9447962896007217,
+              "below": 0,
+              "above": 3,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 1000,
+              "hits": 965,
+              "rate": 0.965,
+              "low": 0.9517130967996694,
+              "high": 0.9747278875149874
+            },
+            "all": {
+              "n": 1000,
+              "hits": 975,
+              "rate": 0.975,
+              "low": 0.9633544581334903,
+              "high": 0.9830099882094387,
+              "below": 4,
+              "above": 21,
+              "width": 1166.45,
+              "median": 1150,
+              "p90": 1250
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "below": {
+        "n": 96,
+        "plain": {
+          "bias": 450.3080032369846,
+          "mae": 450.3080032369846,
+          "large": 55,
+          "below800": 1
+        },
+        "direct": {
+          "bias": 377.96089921922106,
+          "mae": 377.96089921922106,
+          "large": 36,
+          "below800": 1,
+          "gain": {
+            "gain": 72.3471040177631,
+            "lower": 62.95037431324246,
+            "upper": 81.77285733106682
+          },
+          "cuts": 92,
+          "visible": 78,
+          "further": 0,
+          "furtherShown": 0,
+          "belowBefore": 0,
+          "helped": 92,
+          "hurt": 4
+        },
+        "local": {
+          "bias": 418.76883805232507,
+          "mae": 418.76883805232507,
+          "large": 46,
+          "below800": 1,
+          "gain": {
+            "gain": 31.5391651846592,
+            "lower": 26.450843429375386,
+            "upper": 36.74594777122841
+          },
+          "cuts": 86,
+          "visible": 52,
+          "further": 0,
+          "furtherShown": 0,
+          "belowBefore": 0,
+          "helped": 86,
+          "hurt": 0
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 96,
+              "hits": 50,
+              "rate": 0.5208333333333334,
+              "low": 0.4220359172140652,
+              "high": 0.618027543307401
+            },
+            "all": {
+              "n": 96,
+              "hits": 51,
+              "rate": 0.53125,
+              "low": 0.4321542477927088,
+              "high": 0.6279409429894902,
+              "below": 45,
+              "above": 0,
+              "width": 840.625,
+              "median": 850,
+              "p90": 850
+            },
+            "shown": {
+              "n": 18,
+              "hits": 11,
+              "rate": 0.6111111111111112,
+              "low": 0.3861866858065617,
+              "high": 0.7969500807306884,
+              "below": 7,
+              "above": 0,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 96,
+              "hits": 60,
+              "rate": 0.625,
+              "low": 0.5251053301827544,
+              "high": 0.7152754329460417
+            },
+            "all": {
+              "n": 96,
+              "hits": 65,
+              "rate": 0.6770833333333334,
+              "low": 0.5782964352989827,
+              "high": 0.7622429791334785,
+              "below": 31,
+              "above": 0,
+              "width": 863.0208333333334,
+              "median": 850,
+              "p90": 950
+            },
+            "shown": {
+              "n": 15,
+              "hits": 13,
+              "rate": 0.8666666666666667,
+              "low": 0.6211750079348376,
+              "high": 0.9626395301086408,
+              "below": 2,
+              "above": 0,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 96,
+              "hits": 81,
+              "rate": 0.84375,
+              "low": 0.7580833433259717,
+              "high": 0.9029637552782174
+            },
+            "all": {
+              "n": 96,
+              "hits": 84,
+              "rate": 0.875,
+              "low": 0.7941135793103388,
+              "high": 0.9270287100760494,
+              "below": 12,
+              "above": 0,
+              "width": 1108.3333333333333,
+              "median": 1100,
+              "p90": 1200
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "lower": {
+        "n": 341,
+        "plain": {
+          "bias": 330.52680411891083,
+          "mae": 333.7992817917515,
+          "large": 121,
+          "below800": 0
+        },
+        "direct": {
+          "bias": 258.1808750111483,
+          "mae": 262.25439306583786,
+          "large": 65,
+          "below800": 0,
+          "gain": {
+            "gain": 71.54488872591351,
+            "lower": 66.54894299044717,
+            "upper": 76.57105770085201
+          },
+          "cuts": 323,
+          "visible": 288,
+          "further": 5,
+          "furtherShown": 5,
+          "belowBefore": 11,
+          "helped": 321,
+          "hurt": 20
+        },
+        "local": {
+          "bias": 310.2386948663342,
+          "mae": 314.85680764347205,
+          "large": 113,
+          "below800": 0,
+          "gain": {
+            "gain": 18.942474148279224,
+            "lower": 16.34278537713815,
+            "upper": 21.65676991235959
+          },
+          "cuts": 260,
+          "visible": 123,
+          "further": 5,
+          "furtherShown": 4,
+          "belowBefore": 11,
+          "helped": 253,
+          "hurt": 7
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 341,
+              "hits": 225,
+              "rate": 0.6598240469208211,
+              "low": 0.6080070404812108,
+              "high": 0.7080801137368417
+            },
+            "all": {
+              "n": 341,
+              "hits": 236,
+              "rate": 0.6920821114369502,
+              "low": 0.6411713622204902,
+              "high": 0.7387131992709309,
+              "below": 105,
+              "above": 0,
+              "width": 839.2961876832844,
+              "median": 850,
+              "p90": 850
+            },
+            "shown": {
+              "n": 73,
+              "hits": 48,
+              "rate": 0.6575342465753424,
+              "low": 0.5432641175004693,
+              "high": 0.7560529191047028,
+              "below": 25,
+              "above": 0,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 341,
+              "hits": 292,
+              "rate": 0.8563049853372434,
+              "low": 0.8150996864479456,
+              "high": 0.8895716757078964
+            },
+            "all": {
+              "n": 341,
+              "hits": 302,
+              "rate": 0.8856304985337243,
+              "low": 0.8474695453053933,
+              "high": 0.9151994598262381,
+              "below": 39,
+              "above": 0,
+              "width": 896.3343108504399,
+              "median": 850,
+              "p90": 1000
+            },
+            "shown": {
+              "n": 41,
+              "hits": 41,
+              "rate": 1,
+              "low": 0.9143295511310926,
+              "high": 1,
+              "below": 0,
+              "above": 0,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 341,
+              "hits": 324,
+              "rate": 0.9501466275659824,
+              "low": 0.9216194464067131,
+              "high": 0.9686443732716552
+            },
+            "all": {
+              "n": 341,
+              "hits": 330,
+              "rate": 0.967741935483871,
+              "low": 0.9431683432110918,
+              "high": 0.9818940622527502,
+              "below": 11,
+              "above": 0,
+              "width": 1140.7624633431085,
+              "median": 1100,
+              "p90": 1250
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "midLow": {
+        "n": 437,
+        "plain": {
+          "bias": 184.36094894941473,
+          "mae": 210.77818632137937,
+          "large": 57,
+          "below800": 1
+        },
+        "direct": {
+          "bias": 112.96515404764716,
+          "mae": 158.61728839946298,
+          "large": 22,
+          "below800": 0,
+          "gain": {
+            "gain": 52.16089792191633,
+            "lower": 46.53182360091815,
+            "upper": 57.705664208996666
+          },
+          "cuts": 424,
+          "visible": 377,
+          "further": 56,
+          "furtherShown": 52,
+          "belowBefore": 62,
+          "helped": 358,
+          "hurt": 79
+        },
+        "local": {
+          "bias": 178.88592388231055,
+          "mae": 210.0295464885429,
+          "large": 57,
+          "below800": 1,
+          "gain": {
+            "gain": 0.7486398328362677,
+            "lower": -0.42785612983565474,
+            "upper": 1.940677362381082
+          },
+          "cuts": 222,
+          "visible": 47,
+          "further": 55,
+          "furtherShown": 23,
+          "belowBefore": 62,
+          "helped": 165,
+          "hurt": 57
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 437,
+              "hits": 380,
+              "rate": 0.8695652173913043,
+              "low": 0.8347416638607533,
+              "high": 0.8979478100908882
+            },
+            "all": {
+              "n": 437,
+              "hits": 387,
+              "rate": 0.88558352402746,
+              "low": 0.8523192165150479,
+              "high": 0.9121276959360456,
+              "below": 49,
+              "above": 1,
+              "width": 838.558352402746,
+              "median": 850,
+              "p90": 850
+            },
+            "shown": {
+              "n": 100,
+              "hits": 82,
+              "rate": 0.82,
+              "low": 0.7333246397578691,
+              "high": 0.8829986834574897,
+              "below": 18,
+              "above": 0,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 437,
+              "hits": 422,
+              "rate": 0.965675057208238,
+              "low": 0.9441437557961379,
+              "high": 0.9790903491522155
+            },
+            "all": {
+              "n": 437,
+              "hits": 423,
+              "rate": 0.9679633867276888,
+              "low": 0.9469484813386022,
+              "high": 0.9808224005382442,
+              "below": 13,
+              "above": 1,
+              "width": 942.2196796338673,
+              "median": 950,
+              "p90": 1050
+            },
+            "shown": {
+              "n": 15,
+              "hits": 15,
+              "rate": 1,
+              "low": 0.7961107336956521,
+              "high": 1,
+              "below": 0,
+              "above": 0,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 437,
+              "hits": 428,
+              "rate": 0.9794050343249427,
+              "low": 0.9613268042381086,
+              "high": 0.9891279622812035
+            },
+            "all": {
+              "n": 437,
+              "hits": 432,
+              "rate": 0.988558352402746,
+              "low": 0.973498619388132,
+              "high": 0.9951032548451528,
+              "below": 5,
+              "above": 0,
+              "width": 1185.354691075515,
+              "median": 1200,
+              "p90": 1250
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "midHigh": {
+        "n": 611,
+        "plain": {
+          "bias": -15.957686073029862,
+          "mae": 155.3466251160122,
+          "large": 21,
+          "below800": 0
+        },
+        "direct": {
+          "bias": -91.68851433160766,
+          "mae": 160.05817768287585,
+          "large": 25,
+          "below800": 0,
+          "gain": {
+            "gain": -4.711552566863494,
+            "lower": -11.258397744241703,
+            "upper": 1.7411647983875898
+          },
+          "cuts": 588,
+          "visible": 520,
+          "further": 313,
+          "furtherShown": 288,
+          "belowBefore": 332,
+          "helped": 237,
+          "hurt": 374
+        },
+        "local": {
+          "bias": -17.116672053876197,
+          "mae": 156.49799648263001,
+          "large": 23,
+          "below800": 0,
+          "gain": {
+            "gain": -1.1513713666177974,
+            "lower": -1.5478442726262784,
+            "upper": -0.8124413829544939
+          },
+          "cuts": 103,
+          "visible": 16,
+          "further": 99,
+          "furtherShown": 16,
+          "belowBefore": 332,
+          "helped": 4,
+          "hurt": 99
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 611,
+              "hits": 587,
+              "rate": 0.9607201309328969,
+              "low": 0.9422187169743098,
+              "high": 0.9734642817037237
+            },
+            "all": {
+              "n": 611,
+              "hits": 593,
+              "rate": 0.9705400981996727,
+              "low": 0.9539147281726346,
+              "high": 0.9812854925020887,
+              "below": 5,
+              "above": 13,
+              "width": 839.8527004909984,
+              "median": 850,
+              "p90": 850
+            },
+            "shown": {
+              "n": 124,
+              "hits": 118,
+              "rate": 0.9516129032258065,
+              "low": 0.8984462598030093,
+              "high": 0.97763789433774,
+              "below": 1,
+              "above": 5,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 611,
+              "hits": 586,
+              "rate": 0.9590834697217676,
+              "low": 0.9402959400721308,
+              "high": 0.972134188273121
+            },
+            "all": {
+              "n": 611,
+              "hits": 592,
+              "rate": 0.9689034369885434,
+              "low": 0.9519438336789261,
+              "high": 0.9800035166630157,
+              "below": 2,
+              "above": 17,
+              "width": 931.8330605564648,
+              "median": 900,
+              "p90": 1000
+            },
+            "shown": {
+              "n": 4,
+              "hits": 1,
+              "rate": 0.25,
+              "low": 0.045586062644636216,
+              "high": 0.6993639475573634,
+              "below": 0,
+              "above": 3,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 611,
+              "hits": 604,
+              "rate": 0.9885433715220949,
+              "low": 0.9765421642469495,
+              "high": 0.9944396300883718
+            },
+            "all": {
+              "n": 611,
+              "hits": 606,
+              "rate": 0.9918166939443536,
+              "low": 0.9809878222741735,
+              "high": 0.9964997127267113,
+              "below": 0,
+              "above": 5,
+              "width": 1176.3502454991817,
+              "median": 1150,
+              "p90": 1250
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      },
+      "upper": {
+        "n": 445,
+        "plain": {
+          "bias": -216.54046624562633,
+          "mae": 237.86662331823138,
+          "large": 66,
+          "below800": 0
+        },
+        "direct": {
+          "bias": -309.38484317117235,
+          "mae": 311.04237497248306,
+          "large": 128,
+          "below800": 0,
+          "gain": {
+            "gain": -73.17575165425194,
+            "lower": -79.40333300908624,
+            "upper": -66.89680885809011
+          },
+          "cuts": 422,
+          "visible": 376,
+          "further": 364,
+          "furtherShown": 326,
+          "belowBefore": 387,
+          "helped": 49,
+          "hurt": 396
+        },
+        "local": {
+          "bias": -216.68467414347845,
+          "mae": 238.0108312160835,
+          "large": 66,
+          "below800": 0,
+          "gain": {
+            "gain": -0.1442078978520324,
+            "lower": -0.31805723007992437,
+            "upper": -0.01268694146084282
+          },
+          "cuts": 10,
+          "visible": 1,
+          "further": 10,
+          "furtherShown": 1,
+          "belowBefore": 387,
+          "helped": 0,
+          "hurt": 10
+        },
+        "ranges": {
+          "symmetric": {
+            "raw": {
+              "n": 445,
+              "hits": 376,
+              "rate": 0.8449438202247191,
+              "low": 0.8083752145633176,
+              "high": 0.8756077317589486
+            },
+            "all": {
+              "n": 445,
+              "hits": 387,
+              "rate": 0.8696629213483146,
+              "low": 0.8351915250253292,
+              "high": 0.8978064858542327,
+              "below": 0,
+              "above": 58,
+              "width": 839.5505617977528,
+              "median": 850,
+              "p90": 850
+            },
+            "shown": {
+              "n": 93,
+              "hits": 77,
+              "rate": 0.8279569892473119,
+              "low": 0.7386593031568491,
+              "high": 0.8912352875975375,
+              "below": 0,
+              "above": 16,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "local": {
+            "raw": {
+              "n": 445,
+              "hits": 337,
+              "rate": 0.7573033707865169,
+              "low": 0.7153778811235444,
+              "high": 0.7948243817683088
+            },
+            "all": {
+              "n": 445,
+              "hits": 363,
+              "rate": 0.8157303370786517,
+              "low": 0.7770581602417601,
+              "high": 0.8489978916037018,
+              "below": 0,
+              "above": 82,
+              "width": 901.685393258427,
+              "median": 900,
+              "p90": 950
+            },
+            "shown": {
+              "n": 1,
+              "hits": 0,
+              "rate": 0,
+              "low": 0,
+              "high": 0.7934567085261071,
+              "below": 0,
+              "above": 1,
+              "width": 800,
+              "median": 800,
+              "p90": 800
+            },
+            "pass": false
+          },
+          "conservative": {
+            "raw": {
+              "n": 445,
+              "hits": 410,
+              "rate": 0.9213483146067416,
+              "low": 0.8925779128211103,
+              "high": 0.9429061421327979
+            },
+            "all": {
+              "n": 445,
+              "hits": 418,
+              "rate": 0.9393258426966292,
+              "low": 0.9131617657645417,
+              "high": 0.9579696088673998,
+              "below": 0,
+              "above": 27,
+              "width": 1141.9101123595506,
+              "median": 1150,
+              "p90": 1200
+            },
+            "shown": {
+              "n": 0,
+              "hits": 0,
+              "rate": null,
+              "low": null,
+              "high": null,
+              "below": 0,
+              "above": 0,
+              "width": null,
+              "median": null,
+              "p90": null
+            },
+            "pass": false
+          }
+        }
+      }
+    },
+    "pass": {
+      "size": false,
+      "beginners": true,
+      "noRegression": false,
+      "middle": true,
+      "protected": false,
+      "ranges": {
+        "symmetric": false,
+        "local": false,
+        "conservative": false
+      }
+    }
+  }
+}

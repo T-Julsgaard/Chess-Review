@@ -1,0 +1,1976 @@
+{
+  "one": {
+    "general": {
+      "n": 1200,
+      "shipped": {
+        "bias": 45.35269569186433,
+        "mae": 289.07841365145606,
+        "large": 321,
+        "below800": 15
+      },
+      "base": {
+        "bias": -48.392128568682324,
+        "mae": 216.51599431872518,
+        "large": 147,
+        "below800": 0,
+        "gain": {
+          "gain": 72.56241933273051,
+          "lower": 61.484096993891676,
+          "upper": 83.82839553157037
+        },
+        "cuts": 803,
+        "visible": 754,
+        "further": 237,
+        "furtherShown": 231,
+        "belowBefore": 537,
+        "helped": 756,
+        "hurt": 444
+      },
+      "adjusted": {
+        "bias": -54.11408301026745,
+        "mae": 218.61049821133443,
+        "large": 150,
+        "below800": 0,
+        "gain": {
+          "gain": -2.0945038926095063,
+          "lower": -3.130457550083897,
+          "upper": -1.1057599309133115
+        },
+        "cuts": 270,
+        "visible": 96,
+        "further": 162,
+        "furtherShown": 60,
+        "belowBefore": 687,
+        "helped": 102,
+        "hurt": 168
+      },
+      "vsShipped": {
+        "bias": -54.11408301026745,
+        "mae": 218.61049821133443,
+        "large": 150,
+        "below800": 0,
+        "gain": {
+          "gain": 70.467915440121,
+          "lower": 59.299354829191024,
+          "upper": 81.74601712259044
+        },
+        "cuts": 816,
+        "visible": 763,
+        "further": 247,
+        "furtherShown": 238,
+        "belowBefore": 537,
+        "helped": 749,
+        "hurt": 451
+      },
+      "board": {
+        "bias": 3.074625995236505,
+        "mae": 240.83277630390074,
+        "large": 230,
+        "below800": 4
+      },
+      "local": {
+        "bias": -2.647328446348591,
+        "mae": 243.5001708859566,
+        "large": 234,
+        "below800": 5,
+        "gain": {
+          "gain": -2.667394582055824,
+          "lower": -3.8019271688600687,
+          "upper": -1.5735295216727911
+        },
+        "cuts": 270,
+        "visible": 106,
+        "further": 165,
+        "furtherShown": 71,
+        "belowBefore": 588,
+        "helped": 102,
+        "hurt": 168
+      }
+    },
+    "below": {
+      "n": 147,
+      "shipped": {
+        "bias": 449.246080010135,
+        "mae": 463.4099254486325,
+        "large": 82,
+        "below800": 19
+      },
+      "base": {
+        "bias": 388.71666597686703,
+        "mae": 388.71666597686703,
+        "large": 60,
+        "below800": 0,
+        "gain": {
+          "gain": 74.6932594717655,
+          "lower": 31.002547628633458,
+          "upper": 119.04886295670296
+        },
+        "cuts": 90,
+        "visible": 87,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 10,
+        "helped": 90,
+        "hurt": 57
+      },
+      "adjusted": {
+        "bias": 362.56239282543135,
+        "mae": 363.0335658032207,
+        "large": 53,
+        "below800": 2,
+        "gain": {
+          "gain": 25.683100173646256,
+          "lower": 19.99603970746888,
+          "upper": 31.78601903305621
+        },
+        "cuts": 94,
+        "visible": 55,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 0,
+        "helped": 94,
+        "hurt": 0
+      },
+      "vsShipped": {
+        "bias": 362.56239282543135,
+        "mae": 363.0335658032207,
+        "large": 53,
+        "below800": 2,
+        "gain": {
+          "gain": 100.3763596454118,
+          "lower": 57.3415397317838,
+          "upper": 144.53543382044356
+        },
+        "cuts": 97,
+        "visible": 92,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 10,
+        "helped": 97,
+        "hurt": 50
+      },
+      "board": {
+        "bias": 413.497207909842,
+        "mae": 414.4754911654734,
+        "large": 70,
+        "below800": 10
+      },
+      "local": {
+        "bias": 387.34293475840644,
+        "mae": 389.9550354737652,
+        "large": 64,
+        "below800": 11,
+        "gain": {
+          "gain": 24.520455691708293,
+          "lower": 18.4928966290578,
+          "upper": 30.93348395835025
+        },
+        "cuts": 94,
+        "visible": 55,
+        "further": 4,
+        "furtherShown": 2,
+        "belowBefore": 5,
+        "helped": 90,
+        "hurt": 4
+      }
+    },
+    "lower": {
+      "n": 199,
+      "shipped": {
+        "bias": 387.4160147830637,
+        "mae": 435.69199950227755,
+        "large": 99,
+        "below800": 13
+      },
+      "base": {
+        "bias": 272.4107542399983,
+        "mae": 280.3891320035671,
+        "large": 43,
+        "below800": 0,
+        "gain": {
+          "gain": 155.30286749871073,
+          "lower": 124.14045738006585,
+          "upper": 186.90536223708565
+        },
+        "cuts": 129,
+        "visible": 123,
+        "further": 1,
+        "furtherShown": 1,
+        "belowBefore": 23,
+        "helped": 140,
+        "hurt": 59
+      },
+      "adjusted": {
+        "bias": 251.75816588677796,
+        "mae": 264.57226534966543,
+        "large": 43,
+        "below800": 0,
+        "gain": {
+          "gain": 15.816866653901688,
+          "lower": 11.546165235974033,
+          "upper": 20.3582833787048
+        },
+        "cuts": 116,
+        "visible": 61,
+        "further": 8,
+        "furtherShown": 6,
+        "belowBefore": 13,
+        "helped": 106,
+        "hurt": 10
+      },
+      "vsShipped": {
+        "bias": 251.75816588677796,
+        "mae": 264.57226534966543,
+        "large": 43,
+        "below800": 0,
+        "gain": {
+          "gain": 171.1197341526125,
+          "lower": 139.90422207513146,
+          "upper": 202.73772759360034
+        },
+        "cuts": 138,
+        "visible": 128,
+        "further": 2,
+        "furtherShown": 2,
+        "belowBefore": 23,
+        "helped": 149,
+        "hurt": 50
+      },
+      "board": {
+        "bias": 344.8195598632676,
+        "mae": 360.29293639178127,
+        "large": 79,
+        "below800": 6
+      },
+      "local": {
+        "bias": 324.1669715100474,
+        "mae": 345.98550085796336,
+        "large": 77,
+        "below800": 6,
+        "gain": {
+          "gain": 14.30743553381785,
+          "lower": 9.37844746119176,
+          "upper": 19.24865240396133
+        },
+        "cuts": 116,
+        "visible": 62,
+        "further": 9,
+        "furtherShown": 8,
+        "belowBefore": 20,
+        "helped": 105,
+        "hurt": 11
+      }
+    },
+    "midLow": {
+      "n": 461,
+      "shipped": {
+        "bias": 234.42075403168792,
+        "mae": 320.845861138425,
+        "large": 149,
+        "below800": 9
+      },
+      "base": {
+        "bias": 125.185954058043,
+        "mae": 202.40209011596144,
+        "large": 33,
+        "below800": 0,
+        "gain": {
+          "gain": 118.44377102246322,
+          "lower": 100.36063474767094,
+          "upper": 136.6385137746192
+        },
+        "cuts": 319,
+        "visible": 300,
+        "further": 26,
+        "furtherShown": 26,
+        "belowBefore": 101,
+        "helped": 327,
+        "hurt": 134
+      },
+      "adjusted": {
+        "bias": 114.01577937624836,
+        "mae": 205.63441923542942,
+        "large": 35,
+        "below800": 0,
+        "gain": {
+          "gain": -3.2323291194677566,
+          "lower": -5.559800781092701,
+          "upper": -1.0067508310879172
+        },
+        "cuts": 177,
+        "visible": 72,
+        "further": 84,
+        "furtherShown": 40,
+        "belowBefore": 131,
+        "helped": 88,
+        "hurt": 89
+      },
+      "vsShipped": {
+        "bias": 114.01577937624836,
+        "mae": 205.63441923542942,
+        "large": 35,
+        "below800": 0,
+        "gain": {
+          "gain": 115.21144190299552,
+          "lower": 96.8331354050643,
+          "upper": 133.8787728180645
+        },
+        "cuts": 327,
+        "visible": 308,
+        "further": 32,
+        "furtherShown": 31,
+        "belowBefore": 101,
+        "helped": 325,
+        "hurt": 136
+      },
+      "board": {
+        "bias": 183.87019417533742,
+        "mae": 241.90784463689147,
+        "large": 87,
+        "below800": 0
+      },
+      "local": {
+        "bias": 172.70001949354258,
+        "mae": 247.26106774852136,
+        "large": 87,
+        "below800": 1,
+        "gain": {
+          "gain": -5.353223111629687,
+          "lower": -7.915248145616445,
+          "upper": -2.9114282397801547
+        },
+        "cuts": 177,
+        "visible": 73,
+        "further": 75,
+        "furtherShown": 48,
+        "belowBefore": 100,
+        "helped": 96,
+        "hurt": 81
+      }
+    },
+    "midHigh": {
+      "n": 583,
+      "shipped": {
+        "bias": 33.051498180895415,
+        "mae": 239.443919864719,
+        "large": 100,
+        "below800": 4
+      },
+      "base": {
+        "bias": -50.13297619716966,
+        "mae": 163.0139021376521,
+        "large": 31,
+        "below800": 0,
+        "gain": {
+          "gain": 76.43001772706702,
+          "lower": 62.44957038809721,
+          "upper": 90.48004803531623
+        },
+        "cuts": 382,
+        "visible": 357,
+        "further": 106,
+        "furtherShown": 101,
+        "belowBefore": 264,
+        "helped": 382,
+        "hurt": 201
+      },
+      "adjusted": {
+        "bias": -53.88761509637162,
+        "mae": 166.6385279274936,
+        "large": 33,
+        "below800": 0,
+        "gain": {
+          "gain": -3.6246257898415393,
+          "lower": -4.864905920979118,
+          "upper": -2.5504291158754158
+        },
+        "cuts": 117,
+        "visible": 32,
+        "further": 109,
+        "furtherShown": 31,
+        "belowBefore": 343,
+        "helped": 6,
+        "hurt": 111
+      },
+      "vsShipped": {
+        "bias": -53.88761509637162,
+        "mae": 166.6385279274936,
+        "large": 33,
+        "below800": 0,
+        "gain": {
+          "gain": 72.8053919372254,
+          "lower": 58.663235167947846,
+          "upper": 86.98501307298456
+        },
+        "cuts": 387,
+        "visible": 360,
+        "further": 111,
+        "furtherShown": 104,
+        "belowBefore": 264,
+        "helped": 375,
+        "hurt": 208
+      },
+      "board": {
+        "bias": -10.709297819511647,
+        "mae": 201.0071302288025,
+        "large": 77,
+        "below800": 0
+      },
+      "local": {
+        "bias": -14.463936718713578,
+        "mae": 204.76170530551602,
+        "large": 81,
+        "below800": 0,
+        "gain": {
+          "gain": -3.7545750767134276,
+          "lower": -5.011424874207394,
+          "upper": -2.678241630783442
+        },
+        "cuts": 117,
+        "visible": 35,
+        "further": 116,
+        "furtherShown": 35,
+        "belowBefore": 302,
+        "helped": 1,
+        "hurt": 116
+      }
+    },
+    "upper": {
+      "n": 330,
+      "shipped": {
+        "bias": -221.53030936565386,
+        "mae": 282.3313971620917,
+        "large": 85,
+        "below800": 1
+      },
+      "base": {
+        "bias": -288.10385314975025,
+        "mae": 295.0577812319056,
+        "large": 83,
+        "below800": 0,
+        "gain": {
+          "gain": -12.726384069813555,
+          "lower": -32.830450166802166,
+          "upper": 7.9432366908515455
+        },
+        "cuts": 209,
+        "visible": 194,
+        "further": 137,
+        "furtherShown": 134,
+        "belowBefore": 254,
+        "helped": 147,
+        "hurt": 183
+      },
+      "adjusted": {
+        "bias": -289.1572540226298,
+        "mae": 296.11118210478514,
+        "large": 83,
+        "below800": 0,
+        "gain": {
+          "gain": -1.0534008728796511,
+          "lower": -1.9153380656495205,
+          "upper": -0.38906712809689176
+        },
+        "cuts": 21,
+        "visible": 5,
+        "further": 21,
+        "furtherShown": 5,
+        "belowBefore": 315,
+        "helped": 0,
+        "hurt": 21
+      },
+      "vsShipped": {
+        "bias": -289.1572540226298,
+        "mae": 296.11118210478514,
+        "large": 83,
+        "below800": 0,
+        "gain": {
+          "gain": -13.779784942693212,
+          "lower": -33.99049240791088,
+          "upper": 6.97061841078286
+        },
+        "cuts": 209,
+        "visible": 194,
+        "further": 137,
+        "furtherShown": 134,
+        "belowBefore": 254,
+        "helped": 146,
+        "hurt": 184
+      },
+      "board": {
+        "bias": -220.59616466153832,
+        "mae": 273.6361241750796,
+        "large": 80,
+        "below800": 0
+      },
+      "local": {
+        "bias": -221.649565534418,
+        "mae": 274.68952504795925,
+        "large": 80,
+        "below800": 0,
+        "gain": {
+          "gain": -1.0534008728796505,
+          "lower": -1.9153380656495198,
+          "upper": -0.38906712809689176
+        },
+        "cuts": 21,
+        "visible": 5,
+        "further": 21,
+        "furtherShown": 5,
+        "belowBefore": 264,
+        "helped": 0,
+        "hurt": 21
+      }
+    }
+  },
+  "three": {
+    "general": {
+      "n": 1200,
+      "shipped": {
+        "bias": 34.3157615005551,
+        "mae": 218.23515571625612,
+        "large": 169,
+        "below800": 3
+      },
+      "base": {
+        "bias": -55.923272736774,
+        "mae": 183.60507892524862,
+        "large": 90,
+        "below800": 0,
+        "gain": {
+          "gain": 34.63007679100758,
+          "lower": 25.713362213937824,
+          "upper": 43.55170748274569
+        },
+        "cuts": 838,
+        "visible": 762,
+        "further": 299,
+        "furtherShown": 282,
+        "belowBefore": 561,
+        "helped": 683,
+        "hurt": 517
+      },
+      "adjusted": {
+        "bias": -59.31768606892274,
+        "mae": 183.26529539388937,
+        "large": 92,
+        "below800": 0,
+        "gain": {
+          "gain": 0.33978353135927203,
+          "lower": -0.25397870769500086,
+          "upper": 0.951181868178446
+        },
+        "cuts": 294,
+        "visible": 84,
+        "further": 146,
+        "furtherShown": 37,
+        "belowBefore": 721,
+        "helped": 146,
+        "hurt": 148
+      },
+      "vsShipped": {
+        "bias": -59.31768606892274,
+        "mae": 183.26529539388937,
+        "large": 92,
+        "below800": 0,
+        "gain": {
+          "gain": 34.96986032236685,
+          "lower": 25.983454435032243,
+          "upper": 43.96218173829217
+        },
+        "cuts": 846,
+        "visible": 773,
+        "further": 301,
+        "furtherShown": 286,
+        "belowBefore": 561,
+        "helped": 687,
+        "hurt": 513
+      },
+      "board": {
+        "bias": -1.5516335141411741,
+        "mae": 196.7418491928585,
+        "large": 123,
+        "below800": 1
+      },
+      "local": {
+        "bias": -4.946046846289885,
+        "mae": 196.31593596562567,
+        "large": 122,
+        "below800": 1,
+        "gain": {
+          "gain": 0.4259132272327045,
+          "lower": -0.1652486617897467,
+          "upper": 1.0392588518896797
+        },
+        "cuts": 294,
+        "visible": 63,
+        "further": 139,
+        "furtherShown": 29,
+        "belowBefore": 605,
+        "helped": 150,
+        "hurt": 144
+      }
+    },
+    "below": {
+      "n": 147,
+      "shipped": {
+        "bias": 464.21344705202165,
+        "mae": 464.4919559285078,
+        "large": 84,
+        "below800": 6
+      },
+      "base": {
+        "bias": 391.1010208915135,
+        "mae": 391.1010208915135,
+        "large": 61,
+        "below800": 0,
+        "gain": {
+          "gain": 73.39093503699439,
+          "lower": 38.901578682290825,
+          "upper": 107.78597976583235
+        },
+        "cuts": 90,
+        "visible": 82,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 1,
+        "helped": 90,
+        "hurt": 57
+      },
+      "adjusted": {
+        "bias": 362.6958355841716,
+        "mae": 362.6958355841716,
+        "large": 48,
+        "below800": 0,
+        "gain": {
+          "gain": 28.4051853073418,
+          "lower": 24.155675025950536,
+          "upper": 32.93020159109783
+        },
+        "cuts": 118,
+        "visible": 69,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 0,
+        "helped": 118,
+        "hurt": 0
+      },
+      "vsShipped": {
+        "bias": 362.6958355841716,
+        "mae": 362.6958355841716,
+        "large": 48,
+        "below800": 0,
+        "gain": {
+          "gain": 101.79612034433616,
+          "lower": 67.48322695527003,
+          "upper": 136.1694979411965
+        },
+        "cuts": 94,
+        "visible": 86,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 1,
+        "helped": 94,
+        "hurt": 53
+      },
+      "board": {
+        "bias": 415.5744706168678,
+        "mae": 416.24711387881075,
+        "large": 76,
+        "below800": 5
+      },
+      "local": {
+        "bias": 387.16928530952606,
+        "mae": 387.84192857146905,
+        "large": 66,
+        "below800": 5,
+        "gain": {
+          "gain": 28.4051853073418,
+          "lower": 24.15567502595053,
+          "upper": 32.93020159109783
+        },
+        "cuts": 118,
+        "visible": 74,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 2,
+        "helped": 118,
+        "hurt": 0
+      }
+    },
+    "lower": {
+      "n": 199,
+      "shipped": {
+        "bias": 387.0004494257852,
+        "mae": 396.60334100965224,
+        "large": 104,
+        "below800": 3
+      },
+      "base": {
+        "bias": 275.67028292330195,
+        "mae": 276.6873010357058,
+        "large": 40,
+        "below800": 0,
+        "gain": {
+          "gain": 119.91603997394631,
+          "lower": 96.50446628028497,
+          "upper": 143.3545326383835
+        },
+        "cuts": 144,
+        "visible": 138,
+        "further": 0,
+        "furtherShown": 0,
+        "belowBefore": 13,
+        "helped": 146,
+        "hurt": 53
+      },
+      "adjusted": {
+        "bias": 256.8300254893335,
+        "mae": 259.35878641488955,
+        "large": 38,
+        "below800": 0,
+        "gain": {
+          "gain": 17.32851462081614,
+          "lower": 14.023653770026668,
+          "upper": 20.821573298696226
+        },
+        "cuts": 147,
+        "visible": 67,
+        "further": 1,
+        "furtherShown": 2,
+        "belowBefore": 2,
+        "helped": 145,
+        "hurt": 2
+      },
+      "vsShipped": {
+        "bias": 256.8300254893335,
+        "mae": 259.35878641488955,
+        "large": 38,
+        "below800": 0,
+        "gain": {
+          "gain": 137.24455459476243,
+          "lower": 113.64272273895031,
+          "upper": 160.83994951875857
+        },
+        "cuts": 152,
+        "visible": 144,
+        "further": 0,
+        "furtherShown": 1,
+        "belowBefore": 13,
+        "helped": 155,
+        "hurt": 44
+      },
+      "board": {
+        "bias": 348.4139594121676,
+        "mae": 351.99521963016497,
+        "large": 82,
+        "below800": 1
+      },
+      "local": {
+        "bias": 329.5737019781992,
+        "mae": 333.34572760769703,
+        "large": 76,
+        "below800": 1,
+        "gain": {
+          "gain": 18.649492022467708,
+          "lower": 15.33320165224446,
+          "upper": 22.20984979719525
+        },
+        "cuts": 147,
+        "visible": 68,
+        "further": 1,
+        "furtherShown": 0,
+        "belowBefore": 4,
+        "helped": 146,
+        "hurt": 1
+      }
+    },
+    "midLow": {
+      "n": 461,
+      "shipped": {
+        "bias": 223.87465979214858,
+        "mae": 255.55810893705538,
+        "large": 97,
+        "below800": 1
+      },
+      "base": {
+        "bias": 118.71035299651918,
+        "mae": 153.88438259003698,
+        "large": 9,
+        "below800": 0,
+        "gain": {
+          "gain": 101.67372634701833,
+          "lower": 87.9577669030857,
+          "upper": 115.52167749217303
+        },
+        "cuts": 337,
+        "visible": 315,
+        "further": 18,
+        "furtherShown": 15,
+        "belowBefore": 65,
+        "helped": 335,
+        "hurt": 126
+      },
+      "adjusted": {
+        "bias": 111.81379566386546,
+        "mae": 153.5823630606921,
+        "large": 9,
+        "below800": 0,
+        "gain": {
+          "gain": 0.30201952934481247,
+          "lower": -0.9263805512669465,
+          "upper": 1.521198364699127
+        },
+        "cuts": 240,
+        "visible": 64,
+        "further": 83,
+        "furtherShown": 30,
+        "belowBefore": 100,
+        "helped": 155,
+        "hurt": 85
+      },
+      "vsShipped": {
+        "bias": 111.81379566386546,
+        "mae": 153.5823630606921,
+        "large": 9,
+        "below800": 0,
+        "gain": {
+          "gain": 101.97574587636312,
+          "lower": 88.22037066604659,
+          "upper": 116.0182190830729
+        },
+        "cuts": 342,
+        "visible": 321,
+        "further": 19,
+        "furtherShown": 19,
+        "belowBefore": 65,
+        "helped": 338,
+        "hurt": 123
+      },
+      "board": {
+        "bias": 169.30447854756153,
+        "mae": 194.49319477645113,
+        "large": 37,
+        "below800": 0
+      },
+      "local": {
+        "bias": 162.40792121490767,
+        "mae": 193.81698350511954,
+        "large": 37,
+        "below800": 0,
+        "gain": {
+          "gain": 0.6762112713314791,
+          "lower": -0.5799773594476428,
+          "upper": 1.8927470212339246
+        },
+        "cuts": 240,
+        "visible": 48,
+        "further": 66,
+        "furtherShown": 23,
+        "belowBefore": 76,
+        "helped": 167,
+        "hurt": 73
+      }
+    },
+    "midHigh": {
+      "n": 583,
+      "shipped": {
+        "bias": 27.187293408173062,
+        "mae": 145.59005320643593,
+        "large": 15,
+        "below800": 1
+      },
+      "base": {
+        "bias": -56.83961754528339,
+        "mae": 120.43199825179695,
+        "large": 5,
+        "below800": 0,
+        "gain": {
+          "gain": 25.1580549546391,
+          "lower": 14.636314583275436,
+          "upper": 35.911912928500335
+        },
+        "cuts": 409,
+        "visible": 367,
+        "further": 129,
+        "furtherShown": 133,
+        "belowBefore": 260,
+        "helped": 331,
+        "hurt": 252
+      },
+      "adjusted": {
+        "bias": -57.74554843546392,
+        "mae": 121.33517539709402,
+        "large": 7,
+        "below800": 0,
+        "gain": {
+          "gain": -0.9031771452972032,
+          "lower": -1.2949446199383763,
+          "upper": -0.585283593336868
+        },
+        "cuts": 93,
+        "visible": 14,
+        "further": 88,
+        "furtherShown": 14,
+        "belowBefore": 386,
+        "helped": 5,
+        "hurt": 88
+      },
+      "vsShipped": {
+        "bias": -57.74554843546392,
+        "mae": 121.33517539709402,
+        "large": 7,
+        "below800": 0,
+        "gain": {
+          "gain": 24.254877809341913,
+          "lower": 13.761272132617677,
+          "upper": 35.07212246292893
+        },
+        "cuts": 410,
+        "visible": 369,
+        "further": 130,
+        "furtherShown": 135,
+        "belowBefore": 260,
+        "helped": 330,
+        "hurt": 253
+      },
+      "board": {
+        "bias": -10.569370144597862,
+        "mae": 150.10149455772506,
+        "large": 24,
+        "below800": 0
+      },
+      "local": {
+        "bias": -11.475301034778276,
+        "mae": 151.00566480323522,
+        "large": 25,
+        "below800": 0,
+        "gain": {
+          "gain": -0.9041702455101454,
+          "lower": -1.2969333580055502,
+          "upper": -0.5868169944579084
+        },
+        "cuts": 93,
+        "visible": 11,
+        "further": 89,
+        "furtherShown": 11,
+        "belowBefore": 303,
+        "helped": 3,
+        "hurt": 90
+      }
+    },
+    "upper": {
+      "n": 330,
+      "shipped": {
+        "bias": -219.7231511643416,
+        "mae": 238.52400576560612,
+        "large": 48,
+        "below800": 0
+      },
+      "base": {
+        "bias": -283.39631352710813,
+        "mae": 283.7209370656208,
+        "large": 65,
+        "below800": 0,
+        "gain": {
+          "gain": -45.19693130001473,
+          "lower": -60.23478495720677,
+          "upper": -30.208367901871505
+        },
+        "cuts": 216,
+        "visible": 192,
+        "further": 176,
+        "furtherShown": 159,
+        "belowBefore": 290,
+        "helped": 123,
+        "hurt": 207
+      },
+      "adjusted": {
+        "bias": -283.63960721214795,
+        "mae": 283.9642307506606,
+        "large": 65,
+        "below800": 0,
+        "gain": {
+          "gain": -0.24329368503979024,
+          "lower": -0.46036485770808516,
+          "upper": -0.08471208735953
+        },
+        "cuts": 14,
+        "visible": 1,
+        "further": 14,
+        "furtherShown": 1,
+        "belowBefore": 326,
+        "helped": 0,
+        "hurt": 14
+      },
+      "vsShipped": {
+        "bias": -283.63960721214795,
+        "mae": 283.9642307506606,
+        "large": 65,
+        "below800": 0,
+        "gain": {
+          "gain": -45.440224985054535,
+          "lower": -60.53598441677362,
+          "upper": -30.40653793483025
+        },
+        "cuts": 216,
+        "visible": 192,
+        "further": 176,
+        "furtherShown": 159,
+        "belowBefore": 290,
+        "helped": 123,
+        "hurt": 207
+      },
+      "board": {
+        "bias": -215.64271181928078,
+        "mae": 237.5861552694907,
+        "large": 52,
+        "below800": 0
+      },
+      "local": {
+        "bias": -215.88600550432048,
+        "mae": 237.82944895453053,
+        "large": 52,
+        "below800": 0,
+        "gain": {
+          "gain": -0.24329368503979024,
+          "lower": -0.46036485770808516,
+          "upper": -0.08471208735953
+        },
+        "cuts": 14,
+        "visible": 2,
+        "further": 14,
+        "furtherShown": 2,
+        "belowBefore": 290,
+        "helped": 0,
+        "hurt": 14
+      }
+    }
+  },
+  "all": {
+    "games": 5160,
+    "positive": 724,
+    "negative": 1011,
+    "missed": 303,
+    "offered": 725,
+    "all": {
+      "n": 961,
+      "sameResult": 455,
+      "shipped": {
+        "wins": 604,
+        "ties": 38,
+        "rate": 0.6482830385015609,
+        "high": 442,
+        "low": 167,
+        "both": 34,
+        "opposite": 356
+      },
+      "base": {
+        "wins": 587,
+        "ties": 80,
+        "rate": 0.6524453694068678,
+        "high": 326,
+        "low": 143,
+        "both": 9,
+        "opposite": 297
+      },
+      "direct": {
+        "wins": 591,
+        "ties": 74,
+        "rate": 0.6534859521331946,
+        "high": 279,
+        "low": 160,
+        "both": 4,
+        "opposite": 281
+      },
+      "current": {
+        "wins": 544,
+        "ties": 45,
+        "rate": 0.5894901144640999,
+        "high": 197,
+        "low": 198,
+        "both": 31,
+        "opposite": 250
+      },
+      "hard": {
+        "wins": 589,
+        "ties": 51,
+        "rate": 0.6394380853277836,
+        "high": 240,
+        "low": 251,
+        "both": 52,
+        "opposite": 239
+      },
+      "smaller": {
+        "wins": 554,
+        "ties": 91,
+        "rate": 0.6238293444328824,
+        "high": 100,
+        "low": 91,
+        "both": 6,
+        "opposite": 87
+      },
+      "percentile": {
+        "wins": 605,
+        "ties": 0,
+        "rate": 0.6295525494276795,
+        "high": 152,
+        "low": 149,
+        "both": 15,
+        "opposite": 147
+      },
+      "adjusted": {
+        "wins": 596,
+        "ties": 77,
+        "rate": 0.6602497398543185,
+        "high": 267,
+        "low": 179,
+        "both": 7,
+        "opposite": 262
+      }
+    },
+    "exceptional": {
+      "n": 156,
+      "sameResult": 70,
+      "shipped": {
+        "wins": 117,
+        "ties": 5,
+        "rate": 0.7660256410256411,
+        "high": 79,
+        "low": 22,
+        "both": 5,
+        "opposite": 44
+      },
+      "base": {
+        "wins": 105,
+        "ties": 10,
+        "rate": 0.7051282051282052,
+        "high": 52,
+        "low": 24,
+        "both": 3,
+        "opposite": 37
+      },
+      "direct": {
+        "wins": 110,
+        "ties": 7,
+        "rate": 0.7275641025641025,
+        "high": 40,
+        "low": 30,
+        "both": 2,
+        "opposite": 29
+      },
+      "current": {
+        "wins": 93,
+        "ties": 8,
+        "rate": 0.6217948717948718,
+        "high": 38,
+        "low": 38,
+        "both": 8,
+        "opposite": 37
+      },
+      "hard": {
+        "wins": 101,
+        "ties": 10,
+        "rate": 0.6794871794871795,
+        "high": 44,
+        "low": 37,
+        "both": 6,
+        "opposite": 34
+      },
+      "smaller": {
+        "wins": 94,
+        "ties": 16,
+        "rate": 0.6538461538461539,
+        "high": 20,
+        "low": 13,
+        "both": 1,
+        "opposite": 8
+      },
+      "percentile": {
+        "wins": 104,
+        "ties": 0,
+        "rate": 0.6666666666666666,
+        "high": 29,
+        "low": 23,
+        "both": 5,
+        "opposite": 16
+      },
+      "adjusted": {
+        "wins": 108,
+        "ties": 12,
+        "rate": 0.7307692307692307,
+        "high": 39,
+        "low": 35,
+        "both": 2,
+        "opposite": 27
+      }
+    },
+    "mate": {
+      "n": 233,
+      "sameResult": 63,
+      "shipped": {
+        "wins": 154,
+        "ties": 9,
+        "rate": 0.6802575107296137,
+        "high": 119,
+        "low": 36,
+        "both": 6,
+        "opposite": 82
+      },
+      "base": {
+        "wins": 130,
+        "ties": 18,
+        "rate": 0.5965665236051502,
+        "high": 85,
+        "low": 21,
+        "both": 1,
+        "opposite": 76
+      },
+      "direct": {
+        "wins": 137,
+        "ties": 14,
+        "rate": 0.6180257510729614,
+        "high": 71,
+        "low": 27,
+        "both": 1,
+        "opposite": 69
+      },
+      "current": {
+        "wins": 121,
+        "ties": 12,
+        "rate": 0.5450643776824035,
+        "high": 65,
+        "low": 38,
+        "both": 11,
+        "opposite": 70
+      },
+      "hard": {
+        "wins": 152,
+        "ties": 10,
+        "rate": 0.6738197424892703,
+        "high": 62,
+        "low": 58,
+        "both": 10,
+        "opposite": 40
+      },
+      "smaller": {
+        "wins": 145,
+        "ties": 18,
+        "rate": 0.6609442060085837,
+        "high": 17,
+        "low": 23,
+        "both": 1,
+        "opposite": 11
+      },
+      "percentile": {
+        "wins": 158,
+        "ties": 0,
+        "rate": 0.6781115879828327,
+        "high": 28,
+        "low": 34,
+        "both": 3,
+        "opposite": 27
+      },
+      "adjusted": {
+        "wins": 136,
+        "ties": 15,
+        "rate": 0.6158798283261803,
+        "high": 69,
+        "low": 29,
+        "both": 1,
+        "opposite": 65
+      }
+    },
+    "mateSame": {
+      "n": 66,
+      "sameResult": 66,
+      "shipped": {
+        "wins": 33,
+        "ties": 2,
+        "rate": 0.5151515151515151,
+        "high": 35,
+        "low": 7,
+        "both": 2,
+        "opposite": 35
+      },
+      "base": {
+        "wins": 37,
+        "ties": 6,
+        "rate": 0.6060606060606061,
+        "high": 27,
+        "low": 5,
+        "both": 0,
+        "opposite": 25
+      },
+      "direct": {
+        "wins": 39,
+        "ties": 7,
+        "rate": 0.6439393939393939,
+        "high": 24,
+        "low": 6,
+        "both": 1,
+        "opposite": 23
+      },
+      "current": {
+        "wins": 27,
+        "ties": 2,
+        "rate": 0.42424242424242425,
+        "high": 18,
+        "low": 6,
+        "both": 2,
+        "opposite": 31
+      },
+      "hard": {
+        "wins": 25,
+        "ties": 5,
+        "rate": 0.4166666666666667,
+        "high": 15,
+        "low": 6,
+        "both": 2,
+        "opposite": 22
+      },
+      "smaller": {
+        "wins": 25,
+        "ties": 5,
+        "rate": 0.4166666666666667,
+        "high": 5,
+        "low": 2,
+        "both": 0,
+        "opposite": 5
+      },
+      "percentile": {
+        "wins": 28,
+        "ties": 0,
+        "rate": 0.42424242424242425,
+        "high": 8,
+        "low": 3,
+        "both": 0,
+        "opposite": 15
+      },
+      "adjusted": {
+        "wins": 39,
+        "ties": 7,
+        "rate": 0.6439393939393939,
+        "high": 23,
+        "low": 7,
+        "both": 1,
+        "opposite": 21
+      }
+    },
+    "missedOnly": {
+      "n": 75,
+      "sameResult": 60,
+      "shipped": {
+        "wins": 40,
+        "ties": 4,
+        "rate": 0.56,
+        "high": 44,
+        "low": 7,
+        "both": 2,
+        "opposite": 38
+      },
+      "base": {
+        "wins": 45,
+        "ties": 7,
+        "rate": 0.6466666666666666,
+        "high": 32,
+        "low": 6,
+        "both": 0,
+        "opposite": 29
+      },
+      "direct": {
+        "wins": 48,
+        "ties": 7,
+        "rate": 0.6866666666666666,
+        "high": 30,
+        "low": 6,
+        "both": 1,
+        "opposite": 25
+      },
+      "current": {
+        "wins": 29,
+        "ties": 2,
+        "rate": 0.4,
+        "high": 18,
+        "low": 7,
+        "both": 2,
+        "opposite": 33
+      },
+      "hard": {
+        "wins": 30,
+        "ties": 5,
+        "rate": 0.43333333333333335,
+        "high": 19,
+        "low": 8,
+        "both": 4,
+        "opposite": 20
+      },
+      "smaller": {
+        "wins": 29,
+        "ties": 6,
+        "rate": 0.4266666666666667,
+        "high": 7,
+        "low": 2,
+        "both": 1,
+        "opposite": 5
+      },
+      "percentile": {
+        "wins": 32,
+        "ties": 0,
+        "rate": 0.4266666666666667,
+        "high": 11,
+        "low": 3,
+        "both": 1,
+        "opposite": 15
+      },
+      "adjusted": {
+        "wins": 48,
+        "ties": 7,
+        "rate": 0.6866666666666666,
+        "high": 29,
+        "low": 7,
+        "both": 1,
+        "opposite": 23
+      }
+    },
+    "material": {
+      "n": 418,
+      "sameResult": 418,
+      "shipped": {
+        "wins": 209,
+        "ties": 16,
+        "rate": 0.5191387559808612,
+        "high": 153,
+        "low": 58,
+        "both": 7,
+        "opposite": 181
+      },
+      "base": {
+        "wins": 214,
+        "ties": 36,
+        "rate": 0.5550239234449761,
+        "high": 101,
+        "low": 45,
+        "both": 1,
+        "opposite": 130
+      },
+      "direct": {
+        "wins": 228,
+        "ties": 38,
+        "rate": 0.5909090909090909,
+        "high": 85,
+        "low": 53,
+        "both": 1,
+        "opposite": 123
+      },
+      "current": {
+        "wins": 202,
+        "ties": 25,
+        "rate": 0.5131578947368421,
+        "high": 73,
+        "low": 68,
+        "both": 6,
+        "opposite": 126
+      },
+      "hard": {
+        "wins": 201,
+        "ties": 37,
+        "rate": 0.5251196172248804,
+        "high": 92,
+        "low": 78,
+        "both": 8,
+        "opposite": 135
+      },
+      "smaller": {
+        "wins": 197,
+        "ties": 47,
+        "rate": 0.527511961722488,
+        "high": 38,
+        "low": 24,
+        "both": 2,
+        "opposite": 38
+      },
+      "percentile": {
+        "wins": 217,
+        "ties": 0,
+        "rate": 0.5191387559808612,
+        "high": 57,
+        "low": 42,
+        "both": 2,
+        "opposite": 66
+      },
+      "adjusted": {
+        "wins": 226,
+        "ties": 38,
+        "rate": 0.5861244019138756,
+        "high": 84,
+        "low": 61,
+        "both": 1,
+        "opposite": 120
+      }
+    }
+  },
+  "general": {
+    "games": 3600,
+    "positive": 468,
+    "negative": 624,
+    "missed": 177,
+    "offered": 454,
+    "all": {
+      "n": 607,
+      "sameResult": 293,
+      "shipped": {
+        "wins": 380,
+        "ties": 24,
+        "rate": 0.6457990115321252,
+        "high": 220,
+        "low": 137,
+        "both": 24,
+        "opposite": 197
+      },
+      "base": {
+        "wins": 371,
+        "ties": 51,
+        "rate": 0.6532125205930808,
+        "high": 147,
+        "low": 130,
+        "both": 7,
+        "opposite": 153
+      },
+      "direct": {
+        "wins": 376,
+        "ties": 41,
+        "rate": 0.6532125205930808,
+        "high": 107,
+        "low": 149,
+        "both": 4,
+        "opposite": 139
+      },
+      "current": {
+        "wins": 346,
+        "ties": 31,
+        "rate": 0.5955518945634267,
+        "high": 122,
+        "low": 129,
+        "both": 22,
+        "opposite": 161
+      },
+      "hard": {
+        "wins": 377,
+        "ties": 28,
+        "rate": 0.6441515650741351,
+        "high": 172,
+        "low": 144,
+        "both": 32,
+        "opposite": 154
+      },
+      "smaller": {
+        "wins": 352,
+        "ties": 58,
+        "rate": 0.627677100494234,
+        "high": 74,
+        "low": 47,
+        "both": 3,
+        "opposite": 55
+      },
+      "percentile": {
+        "wins": 384,
+        "ties": 0,
+        "rate": 0.6326194398682042,
+        "high": 114,
+        "low": 82,
+        "both": 8,
+        "opposite": 95
+      },
+      "adjusted": {
+        "wins": 377,
+        "ties": 41,
+        "rate": 0.6548599670510709,
+        "high": 103,
+        "low": 161,
+        "both": 7,
+        "opposite": 137
+      }
+    },
+    "exceptional": {
+      "n": 102,
+      "sameResult": 45,
+      "shipped": {
+        "wins": 78,
+        "ties": 5,
+        "rate": 0.7892156862745098,
+        "high": 44,
+        "low": 17,
+        "both": 4,
+        "opposite": 22
+      },
+      "base": {
+        "wins": 72,
+        "ties": 8,
+        "rate": 0.7450980392156863,
+        "high": 24,
+        "low": 23,
+        "both": 3,
+        "opposite": 14
+      },
+      "direct": {
+        "wins": 72,
+        "ties": 4,
+        "rate": 0.7254901960784313,
+        "high": 17,
+        "low": 29,
+        "both": 2,
+        "opposite": 12
+      },
+      "current": {
+        "wins": 65,
+        "ties": 6,
+        "rate": 0.6666666666666666,
+        "high": 27,
+        "low": 26,
+        "both": 6,
+        "opposite": 19
+      },
+      "hard": {
+        "wins": 70,
+        "ties": 7,
+        "rate": 0.7205882352941176,
+        "high": 32,
+        "low": 19,
+        "both": 4,
+        "opposite": 19
+      },
+      "smaller": {
+        "wins": 65,
+        "ties": 11,
+        "rate": 0.6911764705882353,
+        "high": 15,
+        "low": 6,
+        "both": 1,
+        "opposite": 5
+      },
+      "percentile": {
+        "wins": 72,
+        "ties": 0,
+        "rate": 0.7058823529411765,
+        "high": 22,
+        "low": 13,
+        "both": 4,
+        "opposite": 11
+      },
+      "adjusted": {
+        "wins": 73,
+        "ties": 5,
+        "rate": 0.7401960784313726,
+        "high": 17,
+        "low": 31,
+        "both": 2,
+        "opposite": 11
+      }
+    },
+    "mate": {
+      "n": 147,
+      "sameResult": 38,
+      "shipped": {
+        "wins": 105,
+        "ties": 3,
+        "rate": 0.7244897959183674,
+        "high": 59,
+        "low": 33,
+        "both": 4,
+        "opposite": 37
+      },
+      "base": {
+        "wins": 86,
+        "ties": 13,
+        "rate": 0.6292517006802721,
+        "high": 37,
+        "low": 19,
+        "both": 1,
+        "opposite": 30
+      },
+      "direct": {
+        "wins": 91,
+        "ties": 11,
+        "rate": 0.6564625850340136,
+        "high": 27,
+        "low": 25,
+        "both": 1,
+        "opposite": 30
+      },
+      "current": {
+        "wins": 78,
+        "ties": 11,
+        "rate": 0.5680272108843537,
+        "high": 40,
+        "low": 24,
+        "both": 6,
+        "opposite": 40
+      },
+      "hard": {
+        "wins": 102,
+        "ties": 7,
+        "rate": 0.717687074829932,
+        "high": 44,
+        "low": 37,
+        "both": 8,
+        "opposite": 21
+      },
+      "smaller": {
+        "wins": 95,
+        "ties": 16,
+        "rate": 0.7006802721088435,
+        "high": 12,
+        "low": 16,
+        "both": 1,
+        "opposite": 7
+      },
+      "percentile": {
+        "wins": 107,
+        "ties": 0,
+        "rate": 0.7278911564625851,
+        "high": 22,
+        "low": 20,
+        "both": 2,
+        "opposite": 15
+      },
+      "adjusted": {
+        "wins": 89,
+        "ties": 13,
+        "rate": 0.6496598639455783,
+        "high": 27,
+        "low": 27,
+        "both": 1,
+        "opposite": 29
+      }
+    },
+    "mateSame": {
+      "n": 39,
+      "sameResult": 39,
+      "shipped": {
+        "wins": 24,
+        "ties": 0,
+        "rate": 0.6153846153846154,
+        "high": 14,
+        "low": 6,
+        "both": 1,
+        "opposite": 13
+      },
+      "base": {
+        "wins": 25,
+        "ties": 4,
+        "rate": 0.6923076923076923,
+        "high": 10,
+        "low": 4,
+        "both": 0,
+        "opposite": 8
+      },
+      "direct": {
+        "wins": 22,
+        "ties": 7,
+        "rate": 0.6538461538461539,
+        "high": 9,
+        "low": 5,
+        "both": 1,
+        "opposite": 9
+      },
+      "current": {
+        "wins": 19,
+        "ties": 2,
+        "rate": 0.5128205128205128,
+        "high": 13,
+        "low": 3,
+        "both": 1,
+        "opposite": 18
+      },
+      "hard": {
+        "wins": 20,
+        "ties": 3,
+        "rate": 0.5512820512820513,
+        "high": 13,
+        "low": 4,
+        "both": 2,
+        "opposite": 10
+      },
+      "smaller": {
+        "wins": 20,
+        "ties": 3,
+        "rate": 0.5512820512820513,
+        "high": 5,
+        "low": 1,
+        "both": 0,
+        "opposite": 3
+      },
+      "percentile": {
+        "wins": 23,
+        "ties": 0,
+        "rate": 0.5897435897435898,
+        "high": 8,
+        "low": 1,
+        "both": 0,
+        "opposite": 7
+      },
+      "adjusted": {
+        "wins": 22,
+        "ties": 7,
+        "rate": 0.6538461538461539,
+        "high": 9,
+        "low": 6,
+        "both": 1,
+        "opposite": 9
+      }
+    },
+    "missedOnly": {
+      "n": 45,
+      "sameResult": 35,
+      "shipped": {
+        "wins": 27,
+        "ties": 2,
+        "rate": 0.6222222222222222,
+        "high": 20,
+        "low": 6,
+        "both": 1,
+        "opposite": 15
+      },
+      "base": {
+        "wins": 28,
+        "ties": 5,
+        "rate": 0.6777777777777778,
+        "high": 12,
+        "low": 5,
+        "both": 0,
+        "opposite": 11
+      },
+      "direct": {
+        "wins": 27,
+        "ties": 7,
+        "rate": 0.6777777777777778,
+        "high": 12,
+        "low": 5,
+        "both": 1,
+        "opposite": 11
+      },
+      "current": {
+        "wins": 19,
+        "ties": 2,
+        "rate": 0.4444444444444444,
+        "high": 12,
+        "low": 3,
+        "both": 1,
+        "opposite": 19
+      },
+      "hard": {
+        "wins": 22,
+        "ties": 3,
+        "rate": 0.5222222222222223,
+        "high": 15,
+        "low": 6,
+        "both": 4,
+        "opposite": 10
+      },
+      "smaller": {
+        "wins": 21,
+        "ties": 4,
+        "rate": 0.5111111111111111,
+        "high": 6,
+        "low": 1,
+        "both": 1,
+        "opposite": 3
+      },
+      "percentile": {
+        "wins": 24,
+        "ties": 0,
+        "rate": 0.5333333333333333,
+        "high": 10,
+        "low": 1,
+        "both": 1,
+        "opposite": 7
+      },
+      "adjusted": {
+        "wins": 27,
+        "ties": 7,
+        "rate": 0.6777777777777778,
+        "high": 12,
+        "low": 6,
+        "both": 1,
+        "opposite": 11
+      }
+    },
+    "material": {
+      "n": 287,
+      "sameResult": 287,
+      "shipped": {
+        "wins": 138,
+        "ties": 12,
+        "rate": 0.5017421602787456,
+        "high": 84,
+        "low": 47,
+        "both": 4,
+        "opposite": 111
+      },
+      "base": {
+        "wins": 145,
+        "ties": 25,
+        "rate": 0.5487804878048781,
+        "high": 52,
+        "low": 41,
+        "both": 0,
+        "opposite": 80
+      },
+      "direct": {
+        "wins": 150,
+        "ties": 26,
+        "rate": 0.5679442508710801,
+        "high": 36,
+        "low": 48,
+        "both": 1,
+        "opposite": 74
+      },
+      "current": {
+        "wins": 142,
+        "ties": 17,
+        "rate": 0.524390243902439,
+        "high": 52,
+        "low": 45,
+        "both": 4,
+        "opposite": 88
+      },
+      "hard": {
+        "wins": 140,
+        "ties": 22,
+        "rate": 0.5261324041811847,
+        "high": 74,
+        "low": 55,
+        "both": 7,
+        "opposite": 96
+      },
+      "smaller": {
+        "wins": 142,
+        "ties": 33,
+        "rate": 0.5522648083623694,
+        "high": 31,
+        "low": 16,
+        "both": 2,
+        "opposite": 22
+      },
+      "percentile": {
+        "wins": 157,
+        "ties": 0,
+        "rate": 0.5470383275261324,
+        "high": 47,
+        "low": 30,
+        "both": 2,
+        "opposite": 45
+      },
+      "adjusted": {
+        "wins": 149,
+        "ties": 24,
+        "rate": 0.5609756097560976,
+        "high": 36,
+        "low": 52,
+        "both": 1,
+        "opposite": 73
+      }
+    }
+  }
+}
