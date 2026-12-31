@@ -1,0 +1,2424 @@
+{
+  "revision": "1dbb095a9424bf2939af76f3d7a44092c52c68a2",
+  "code": {
+    "research/datasets/D018-independent-ranks/acquisition.json": "587310976164a0dd761df0a224124370ee30f28120662c5858ccdbb76d635030",
+    "research/experiments/E321-sf19-histories/source.mjs": "60fb5a68369a1f8a68613cf06f5485ef475ba45095a82fedfb4e1bc98d91066e",
+    "research/experiments/E321-sf19-histories/terms.md": "e5ade0129cd2fd832385eabde7320f6fc40f9d82342672adf4b1ce37881834db",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69"
+  },
+  "data": {
+    "schema": "research-data-eligibility-v1",
+    "policyVersion": "public-data-v1",
+    "policySha256": "b9f78bc7e345dc2d5fea681b16f801d85c808ae2173cf8b44ece30ba99e2298f",
+    "validatorSha256": "595ea82720f6699405b19e0f64fdc793597ace0b9e5b9096b482b9781c3d7225",
+    "originValidatorSha256": "6537d177ad21cbe16c89471040e63d0f42ad43a69e4f189787b8dcf2624e5b21",
+    "registrySha256": "c00de91f767ec439aecbf27fd0929fd26ed3d8c3ca6a5525e996ee58989d026b",
+    "purpose": "collect",
+    "manifestHashes": {
+      "D001": "a333bd2a96240f10a084b41f63931901e22fa804e50106606efc20617bd691cf",
+      "D002": "1d91e2875d7786e3c9b480c0cfd25130143ece162d13128432d6c719d4421310"
+    },
+    "sourceEvidence": {
+      "lichess-standard-2026-summer": {
+        "license": "CC0-1.0",
+        "termsUrl": "https://database.lichess.org/",
+        "verifiedOn": "2026-10-05",
+        "evidenceSha256": "a227e286dce1e9e355101356507e57c4ad89ec39d65f9762f94ab76a6ffdd4ac"
+      }
+    },
+    "inputHashes": {
+      "tools/calibration/public/sources.json": "13e7e502f8dc39ddfb917d3966ae3d483238597b2fd2de38591a581e8365033a",
+      "tools/calibration/public/dataset.json.gz": "802f4fa8819408df565de0b3a0316ee24b5a302fa92291cba788a8ad5e9ac15f",
+      "tools/calibration/public/sf18-evidence.json.gz": "2771b2b8a7839e4d9f2ddbff73aa6e0dfbe017f3aa3a7b052584147ee21c968b",
+      "tools/calibration/public/sf18-rating-evidence.json.gz": "f41178347bc9569390b744f9e6fb2206882cf2307c762de8b8f8aab35c2a1e31",
+      "tools/calibration/public/sf19-rating-evidence.json.gz": "8ac253f86fa87a945c06e86f2b7c82d4f2b7e8c96ae9b990a6efadbac9f7d721",
+      "tools/calibration/public/expected-scores.json": "969664315be01fab6f719ce158926741c45ec59ef8e3accfe28f0dcc595b7df6",
+      "tools/calibration/public/validation.json": "865aa647f484f3932c42baa2bd15625bd7cdfd253f504aa6d64aba3e4eb07076",
+      "research/experiments/E003-sf19-archive-replay/evidence/sf19-quality.json.gz": "5cef8a6d20482a743351c8ca3a85da030fd95b3eb91a6395aeca0b8d7f7fe745",
+      "research/experiments/E001-evidence-audit/evidence/sf19-quality-archive.json": "3953a2a13f8e491e5c0dedbf40d38bb7d0d24ac4abe546278b8fb8360e1d3c2d",
+      "research/experiments/E003-sf19-archive-replay/evidence/sf19-choice-confirmation.json.gz": "5e9e1f61b48d39030e91dea0615aee4510ac9c29e3fcf3d2b7e3ad47b82efbae",
+      "research/experiments/E001-evidence-audit/evidence/sf19-choice-confirmation-archive.json": "a762d73fb732e107da84d7edae8991cc89227f3252b164d3008e64a7c1c6906b",
+      "research/experiments/E002-nonlinear-rating/evidence/results.json": "9219f67a34e1c1f6ba8252f1b5a46958b8afd7dba13b90c24d660b2370f64f18",
+      "research/experiments/E002-nonlinear-rating/evidence/predictions.json.gz": "a78f5b9f69f1a4ea21a8e17cbedb373e6b56cc432f36b9d1dbdb75d2cbebc8ac",
+      "tools/calibration/public/manifest.json": "e7d928e440f8a4b73bfa64c11e11f48320f9f3cc556c29a3bca72e1e5d15ff6a",
+      "research/experiments/E003-sf19-archive-replay/evidence/inputs.json": "e752fd0883e2db58b1121071dc59e879adcd8e982984198e58e9056f9ad84447",
+      "research/experiments/E004-practical-outcomes/evidence/results.json": "f2d89e9d9e07b45bceca955af522fca4d0ad39db100b0bece0e235403c93adea",
+      "research/experiments/E004-practical-outcomes/evidence/predictions.json.gz": "89bc0719cc00708a80d55b6c5c7a88d53d0f52e05d252eddda052b434d1c3e96",
+      "research/experiments/E005-category-review/evidence/cases.json": "b6974f3159c839f3764eed3d8da5dff406dece9bb2414c958e8484d81271c41f",
+      "research/experiments/E005-category-review/evidence/selection-key.json": "33e75aa79f26b07358d53f432535c862a85aa79a4e5f38101eff3ec8ff94b5c0",
+      "research/experiments/E005-category-review/evidence/run.json": "6e9042785eba0be3a842763f8e0b14de1590174d3ba21b1b09595ab703ffc817",
+      "research/experiments/E006-rating-uncertainty/evidence/results.json": "bf5380629014af3bf06db4324a93f347e9f858ebe27731c8a00f06146c68ea2e",
+      "research/experiments/E006-rating-uncertainty/evidence/predictions.json.gz": "10b4cd8fb5462eaa9ee6beff4ba62fc94dfe4f79f9fa5b23d69d5dfa4b97c14f",
+      "research/experiments/E006-rating-uncertainty/evidence/run.json": "c4b7ac8a82d4b6f3f165c1ce2c0191de5a00b0f3777c7b93e9edb7158056c9e8",
+      "research/experiments/E012-offer-evidence/evidence/policy.json": "a7365e813d97470d55056fda3baf5b3a8311b85bcc301ecc9c88403e5314a6b4",
+      "research/experiments/E012-offer-evidence/evidence/freeze-run.json": "0287e95d96658a7b3c190ac763469b4b165441bd5d261e05a1854eeae13b7d07",
+      "research/experiments/E012-offer-evidence/evidence/sf18-observations.json.gz": "02367574df6676276243cd1f60e23e5c2ec984eb70a49df24d2188aaea6be547",
+      "research/experiments/E012-offer-evidence/evidence/collection-run.json": "555eeff8f289050ea81ea140fb722515a3d3cfdb127fdd0044b23d4386c5108a",
+      "research/experiments/E012-offer-evidence/evidence/results.json": "d31ed066a4fdcea3e81a79320c0e06f358177d84f4c3332c42ada85b49a9db0d",
+      "research/experiments/E012-offer-evidence/evidence/run.json": "134203b7f0d839b05287454db0f45211037e36a0fb6f7eeaeeddf86f7ba10b15",
+      "research/experiments/E012-offer-evidence/evidence/verification.json": "9da4fbd2ee6aa54a1eb906de1d2f18d40066fb87de71a9d2c6c4032c3991beed",
+      "research/experiments/E012-offer-evidence/evidence/clean-replay.json": "6bd00b4aebde0cac726784c81bc7299bccd1e04e3b5450af5051e8edf53e0546",
+      "research/experiments/E012-offer-evidence/evidence/clean-archive.json": "0c9cab45a3767ee9ed7d69b9d4d3e811e01242a6ef79c08617ef902186b3d5af",
+      "research/experiments/E013-net-offer-pack/evidence/policy.json": "f9f60ba511e03a1826d442504315baa9d7dd0ac16511d34008c006f0cfee5d5d",
+      "research/experiments/E013-net-offer-pack/evidence/cases.json": "d6f0c63a657901d822bdb0920895576371457f134a82c3aed35ccce04fc8c521",
+      "research/experiments/E013-net-offer-pack/evidence/selection-key.json": "32dbeb26b0e078b431156344602d2115fb4ce9e263b3ca331170d330312948ea",
+      "research/experiments/E013-net-offer-pack/evidence/build-run.json": "c36523f4429231afd19da0a5a67147eb8b3568470b8b3ec63a2f3e91798f8831",
+      "research/experiments/E013-net-offer-pack/evidence/sf18-observations.json.gz": "b7ee839acb88813dce83d16eae6dd93ee2a6d1eca8557471dae947b29ced68ea",
+      "research/experiments/E013-net-offer-pack/evidence/collection-run.json": "b077265c7ab656bc6e002ed07f567f5347dcde781f35eb386300f4835986e47c",
+      "research/experiments/E013-net-offer-pack/evidence/results.json": "7a7357cc21d012cace4782f26a407110feb14e57674e37d55da51ae239348d5a",
+      "research/experiments/E013-net-offer-pack/evidence/run.json": "43c9cd128d206e51218f2229d7a71b0c6a4b1aafdc995fcc468a9643f7273692",
+      "research/experiments/E013-net-offer-pack/evidence/verification.json": "d89a486c70dd3685c08fe078ad7e91780a4c6907deb3b40ff20e6c09cc5ca970",
+      "research/experiments/E013-net-offer-pack/evidence/clean-replay.json": "2d6932ab2d1af6e3e1a8a17a747f1bd4d4d45ac4a2eb4633594fbaef01b8112a",
+      "research/experiments/E013-net-offer-pack/evidence/clean-archive.json": "fbc50686a4b22b96f53c24b8db3b777b16ac9bde6522d4817ea4367fab399c82",
+      "research/experiments/E014-root-pair-consistency/evidence/freeze-SF18.json": "d4dab90dbc0c03d33ebab7f88728c89730e1a2e5f1165dd93a550034b2a8a110",
+      "research/experiments/E014-root-pair-consistency/evidence/freeze-run-SF18.json": "7dc93a3d18af5668871e688aaf270fcc59b32eaef0e01b103ee804743de095f1",
+      "research/experiments/E014-root-pair-consistency/evidence/results-SF18.json": "a6f2a640274b6c02e571db210b8bb46989447c62739ed95c54fc9ab742e3b56c",
+      "research/experiments/E014-root-pair-consistency/evidence/run-SF18.json": "49d8e22c8a96dfd0f535af919316e36541762454d084ec0e161e06c041bcee10",
+      "research/experiments/E014-root-pair-consistency/evidence/verification-SF18.json": "91f7a74cec294c57ea444d53e043f3e6e6ee6b8f161b12b65d7b6960826a54b6",
+      "research/experiments/E014-root-pair-consistency/evidence/source-line-endings-SF18.json": "5c073480f6cfb10450c73fb5c9dac5ff03c90bff3d415944717961a0decacbb4",
+      "research/experiments/E014-root-pair-consistency/evidence/failed-clean-replay-SF18.json": "c579eadadc1bf36894816642da325544ccb66da65977587bd73322f6e588108d",
+      "research/experiments/E014-root-pair-consistency/evidence/clean-replay-SF18.json": "172fc46b1bfc875a5c97e4d258de4d09c860482ce8df12920cfdd82eaf7f90b5",
+      "research/experiments/E014-root-pair-consistency/evidence/clean-archive-SF18.json": "61f904ac8a64af5a762974f5e7246da834843a734aa52adda4a2f7ac1bc7b124",
+      "research/datasets/D001-public-baseline/locators.json.gz": "f42bd028f7fca5950ca206164405385f6324363f7d720242e1250b4b83736cf6",
+      "research/datasets/D001-public-baseline/reconstruction.json": "af54589497239c4f851d74a1a4b1fac296ec54a779efca9193629adac9a67307",
+      "research/datasets/D002-fresh-prefix/raw/2026-06.pgn.zst": "87e6cb6a06bed9cb0a805d625df7b9fb2cfe13330c332f761d8acfcceb8bf18b",
+      "research/datasets/D002-fresh-prefix/raw/2026-07.pgn.zst": "20a757fceb5fcb2a3a60b184032efa47b7336ebf4a6e3b1add9c1a89b56c2a1a",
+      "research/datasets/D002-fresh-prefix/raw/2026-08.pgn.zst": "f89749a19d464478a813d8f6d6ab73fff7464bbbc9194c5cf9d031289b5644c4",
+      "research/datasets/D002-fresh-prefix/sources.json": "edb7b5d3fe50f3fd1badc3cc821dbe3bb3e756448f692108cf7c6995365505cc",
+      "research/datasets/D002-fresh-prefix/exclusions.json": "110055d0be434f26ee8ed4fe0b2d039153d8d423159e0b2fc24074ce82ce04f4",
+      "research/datasets/D002-fresh-prefix/games.json.gz": "23d5008ff55aa51fd2861d4e813a1958503fbbb6908aa2115bfb31822eb536e5",
+      "research/datasets/D002-fresh-prefix/run.json": "d7cfafe1e48ce2a653d2494922d6dd4e2068d69ef1b77630d4f23af051bcc2aa",
+      "research/experiments/E007-fresh-evidence/evidence/verification.json": "d819b5dd76cb54b7daf0fffe6b7fdc36a25f03e4f32a2a33544e9f7501eea5f3",
+      "research/experiments/E007-fresh-evidence/evidence/clean-replay.json": "715e8567a6fb1bb6077647fd393dfe4d60bcc4b954355f75f33d2919b317d3ed",
+      "research/experiments/E007-fresh-evidence/evidence/metadata-fields.json": "1c09885c80d00b8f68c2afcc42bbc7cb736c4503e7bf0ca5cdb168d08302f5ac",
+      "research/experiments/E008-human-quality-curves/evidence/sf19-observations.json.gz": "d9cd050453878ebbadb330f54516b9ab71e58df4bc44ece5a7bdc79e48336ecf",
+      "research/experiments/E008-human-quality-curves/evidence/collection-run.json": "dee64873bac4e000004be8a25557315fe6669b01bfa59ab75a7b4e5fde5f7eab",
+      "research/experiments/E008-human-quality-curves/evidence/results.json": "36962320bdad9b28031686bf06569f88936393f62e0039e132aedbe6cc9796c8",
+      "research/experiments/E008-human-quality-curves/evidence/predictions.json.gz": "8d0f1164a246ccdd2fe6fd092bcdfb23aa7fc3ab0ae0960fb027af17a4abd39c",
+      "research/experiments/E008-human-quality-curves/evidence/run.json": "9bfa000b2dc438b2e2db615d99656aa0a6d0aff96bd939b45e044e5350cc40a0",
+      "research/experiments/E008-human-quality-curves/evidence/verification.json": "8ed32dbfe6c88869a2cff488730297fefb0513718faf51371c75d4d3bd300792",
+      "research/experiments/E008-human-quality-curves/evidence/clean-replay.json": "deb24ae748f4c088d2818f4f3aa46d6318ffa93a9c3df326e7b572aeb14b927c",
+      "research/experiments/E008-human-quality-curves/evidence/clean-archive.json": "7a1b5f505b528ff0aa95e546c453bd46857bbbc1ef58bf4d382300f66292214d",
+      "research/experiments/E009-search-stability/evidence/sf19-observations.json.gz": "1c0d772c3c6bd03d959fc528027a2b6a1c5feafa5f68865493902452aa8409bb",
+      "research/experiments/E009-search-stability/evidence/collection-run.json": "691b572cbf60c84fc7e7126c2de5854ac1962ce7bdebc8b415849dcb158b76eb",
+      "research/experiments/E009-search-stability/evidence/results.json": "ca372a8754192dc7d4417633bed5c5e308dd3f0518ba78138a4f904eef60bdeb",
+      "research/experiments/E009-search-stability/evidence/run.json": "d32d8ed064a19af7b2c9e921bdc545be893fe9c279e9fbaf275e633ac237fd55",
+      "research/experiments/E009-search-stability/evidence/verification.json": "d86f6ace4198d45ee89a0e18a42f91bbe5b97196e805bd3e62b2f53e8fc42f26",
+      "research/experiments/E009-search-stability/evidence/clean-replay.json": "8351dcf0a1f4a44262475a1130eaeef8a1e0354533073e8c6bc7431a3da86a85",
+      "research/experiments/E009-search-stability/evidence/clean-archive.json": "ee775ac22eefaecc6e079452253e76c5283ee12db3bf44d502af9811a515ea70",
+      "research/experiments/E010-candidate-stability/evidence/models.json": "450bc10c0c9e68b394c0ac9a6b23e0277a5268d0ea799bd3591320332865ae63",
+      "research/experiments/E010-candidate-stability/evidence/results.json": "1c97f3fe8b1f208f5579f09cdfd54f1f9e9ff66a6b5f7aaaf3fd2e2009da16e6",
+      "research/experiments/E010-candidate-stability/evidence/run.json": "d5f57dd75acfc3d5e3bf7b95735382d75fc1c6ea305fcbae1fd2cc1694de9521",
+      "research/experiments/E010-candidate-stability/evidence/verification.json": "dd463fd82e4cb46e12080b9d1bf9ae72664ab5ea24e02fb1626aa3b185cbbe15",
+      "research/experiments/E010-candidate-stability/evidence/clean-replay.json": "a3ae33a1714d612f7fadbd6ff0f1753d265f06a82c27a0499d1e309e9b30441a",
+      "research/experiments/E010-candidate-stability/evidence/clean-archive.json": "99076a7432972c93e1b1d3d4a01486705dd6829700ba185f99e7a450269509e2",
+      "research/experiments/E011-outcome-confirmation/evidence/models.json": "7f1af7d1539291e8546de2aec3014218c7df6c3e919f3d18067de0c446a4ec5c",
+      "research/experiments/E011-outcome-confirmation/evidence/sf19-observations.json.gz": "abffdf371750ba3b22da6e5d5e89a589e2d3493c34f12e98f8b006a2fc6b49a4",
+      "research/experiments/E011-outcome-confirmation/evidence/collection-run.json": "78b75d6936d39463513269f5dde35d42dcafc689a9d27286be258ead7a8b17d9",
+      "research/experiments/E011-outcome-confirmation/evidence/results.json": "05439e519b7970053e9766a32f9e5b879f1944146ff520c94805e9f56b386f7e",
+      "research/experiments/E011-outcome-confirmation/evidence/run.json": "4fab8823a756c87c87a2a06048086593641e1bf287af994e399134bc6fe34328",
+      "research/experiments/E011-outcome-confirmation/evidence/verification.json": "95080af3537cdc2770fbe799eac5057b713388b6ed87002bb8670c8ef94f8119",
+      "research/experiments/E011-outcome-confirmation/evidence/clean-replay.json": "88f0e7fa44780856dc3cb548b51cfc988a12f4e98432dac0f06786901afa13d3",
+      "research/experiments/E011-outcome-confirmation/evidence/clean-archive.json": "6d2beba437548a5c40fc455f57efcdfd92fa23fa87cba498ce1471b4525e2a3a",
+      "research/experiments/E014-root-pair-consistency/evidence/freeze-SF19.json": "e817278ac15828c355704addc87197518f03c25bb502e200658063b5c0b7e15b",
+      "research/experiments/E014-root-pair-consistency/evidence/freeze-run-SF19.json": "da63d32d4797136d707d2aeceb1e655661400f0f81cdcbe50147f0195040b487",
+      "research/experiments/E014-root-pair-consistency/evidence/results-SF19.json": "ef3c103245cadeb0ec0f1f602e5583d46a93c4cddb792c85d8ec65f4bebb9bbe",
+      "research/experiments/E014-root-pair-consistency/evidence/run-SF19.json": "ec6daa8ea87f76a831f9d44af1155720f8936959e5dcbad28e98c246a4981d5f",
+      "research/experiments/E014-root-pair-consistency/evidence/verification-SF19.json": "03d244477bf929004d07c3f4c96a6ee0c26541aa554b699224af8e08ed515bdc",
+      "research/experiments/E014-root-pair-consistency/evidence/source-line-endings-SF19.json": "807eb1afa32d38ba684c0d5dc7ace6f96f9f3e6d984aa15aef487b01d9ae78f9",
+      "research/experiments/E014-root-pair-consistency/evidence/failed-clean-replay-SF19.json": "1b2c2cab30bab630518201c4e4e5ca3b2c1a3155ea69d51bc4bec8034241c8e5",
+      "research/experiments/E014-root-pair-consistency/evidence/clean-replay-SF19.json": "172fc46b1bfc875a5c97e4d258de4d09c860482ce8df12920cfdd82eaf7f90b5",
+      "research/experiments/E014-root-pair-consistency/evidence/clean-archive-SF19.json": "648cd3f2e26b535646063135b9a07cd6cb8398fdde5f7d712a0a9bb14d12db60",
+      "research/experiments/E015-rating-choice-context/evidence/freeze.json": "53eb1e0ec9f869378fe928ef91bf56771f98fa147677a20d3e2df6a555ac0255",
+      "research/experiments/E015-rating-choice-context/evidence/freeze-run.json": "d3bb8a6493c06b8867d0df03bfc49716cf1ebf5a70af28844f6c5a6ef67e4c3d",
+      "research/experiments/E015-rating-choice-context/evidence/models.json": "2265c8517aec3bff47b6836ee048fb15a77eddd1a12badaba8dc5df98283b69a",
+      "research/experiments/E015-rating-choice-context/evidence/fit-run.json": "87395c7048a6c5479dd21b80bffb0a03e955a0f7c8a13fe70ce6c2e756641d24",
+      "research/experiments/E015-rating-choice-context/evidence/results.json": "7846567688b2cb1150e931686b7ea479de473ebd146ffa9a6eada7dad178e792",
+      "research/experiments/E015-rating-choice-context/evidence/predictions.json.gz": "35b0bb7381f04284c3c9fe4b3a20c0e448abcffc93ba5e9f17b32331dc3c46a2",
+      "research/experiments/E015-rating-choice-context/evidence/run.json": "9fa39d55df53c0662457803fc3e0defd8dab6cb5d748c0dc8c991a82e8f5875b",
+      "research/experiments/E015-rating-choice-context/evidence/verification.json": "44a0b75bc1d459a8632f83752cd77656eaa485f156075fb3851dcac16ea29610",
+      "research/experiments/E015-rating-choice-context/evidence/clean-replay.json": "a255fc165b32502d0fbd51e59aed4e09bcf473a82e2fd2d6f7f3bcef4660bdcd",
+      "research/experiments/E015-rating-choice-context/evidence/clean-archive.json": "20003aac9bdee77414a32c8c2fa15f91ff06a3de934d1c381e2d5c20ccf40a35",
+      "research/experiments/E016-relative-cp-choice/evidence/freeze.json": "1c3b9ac57624259a3c59bab4f5b641ee6d7b3f9fc4f2a3dc93114e60f526e9ba",
+      "research/experiments/E016-relative-cp-choice/evidence/freeze-run.json": "64c3f4f1b1cc90beb480faf5e850502d89e6b262772ac2632d10ffd0aada8ac1",
+      "research/experiments/E016-relative-cp-choice/evidence/models.json": "6b879766ad3e8a114823af821ca375c239131b6eb4544c209031318e95e08605",
+      "research/experiments/E016-relative-cp-choice/evidence/fit-run.json": "d3831b26ed95e93288e2cbd07c9864ad421135015e06a008d2e1e4884da406ad",
+      "research/experiments/E016-relative-cp-choice/evidence/results.json": "b191f94934a95f6345aefa9d2eeeee165d2b010ecfac5d6f7e9a78414db82fd6",
+      "research/experiments/E016-relative-cp-choice/evidence/predictions.json.gz": "67f898b4e1bbe22cb3a22b5a6e1517109bf6e2b4888e22b6d72d14b29232e9fa",
+      "research/experiments/E016-relative-cp-choice/evidence/run.json": "a25493e32ff6778329fab6744d5ba7c2f6f58cd1954ad191a2cae3709cdc5ccc",
+      "research/experiments/E016-relative-cp-choice/evidence/verification.json": "dbbe481fa6adc6c44fda0d4c6e74a406e4ddeb943dc48b5d617e3f2def6c6895",
+      "research/experiments/E016-relative-cp-choice/evidence/clean-replay.json": "e63074202ae024502922cc0329f6734a12eb1e752855da3f0a4a4aac9d977755",
+      "research/experiments/E016-relative-cp-choice/evidence/clean-archive.json": "a57da05c978554164a36c42a08654b3663b986c9201706bc31112a292b8138ba",
+      "research/experiments/E017-signed-log-choice/evidence/freeze.json": "61dbb9a27fba3d1cdc9ee4b940baf8c8e9e0ba724b1cd9d39357509d1acd4841",
+      "research/experiments/E017-signed-log-choice/evidence/freeze-run.json": "56290989d0dab8182dcf42f99d3f047fc7bccf3b725a3a28c859715c24187f4a",
+      "research/experiments/E017-signed-log-choice/evidence/models.json": "343c1dc3d44581e835b5a0ce4c45994ee3d177290544fed7ea20e65f65549e57",
+      "research/experiments/E017-signed-log-choice/evidence/fit-run.json": "f2e26e0c5f458706204c79bf5e1921a82b57ddf499a7ca9f50ebb7ba72140843",
+      "research/experiments/E017-signed-log-choice/evidence/results.json": "3991a480ae82017b704bbfde7beee0eba0210d0b343c05eeadd49b6edabbed50",
+      "research/experiments/E017-signed-log-choice/evidence/predictions.json.gz": "98f26028a72c1d9428d40f6265772e4940d24d59d2fc40ddcb79788f225f9201",
+      "research/experiments/E017-signed-log-choice/evidence/run.json": "d92f77fb41472bf40c9f8618d6dccee17de8f0bf96d8baabb4a5b84aeea39e58",
+      "research/experiments/E017-signed-log-choice/evidence/verification.json": "a302f50003a6ad3da5fffdd0cedb7f67987681ab9c6544f65022dc41183def7e",
+      "research/experiments/E017-signed-log-choice/evidence/clean-replay.json": "1a28bf2d5f00b3bca519ed4d560f10cbae17051eaa2d6ac016fdff68c1eb8cf5",
+      "research/experiments/E017-signed-log-choice/evidence/clean-archive.json": "1b32b5f1e52bd9211c069a563395fe0eeea9989c8efa56b8f5612f350b0cddf7",
+      "research/experiments/E018-choice-mixture/evidence/freeze.json": "f6bde8e77e68e52ade180ec38b1dce67fb01474f22304fdfb1b1f5750ea36179",
+      "research/experiments/E018-choice-mixture/evidence/freeze-run.json": "e98dba0583c0f2c30c5c414a7fd69103e3e824421b95aadb8aaedf494cb6e566",
+      "research/experiments/E018-choice-mixture/evidence/models.json": "89d053debca8bf09d7d2420a46bbccad232715a5dc60a651a66d9d7a409bda83",
+      "research/experiments/E018-choice-mixture/evidence/fit-run.json": "425eb5bd3f5502270ee675d2724f2d176f7cf596b8e314b6c5d05300366026ba",
+      "research/experiments/E018-choice-mixture/evidence/results.json": "f76e207828b679b6cb566a922b19faabb241d7aa9212678f2475a22b790b310e",
+      "research/experiments/E018-choice-mixture/evidence/predictions.json.gz": "81a3227774752ab0cf66557039ec8546a8c7a21845613e733d52087806b98925",
+      "research/experiments/E018-choice-mixture/evidence/run.json": "8865c62145b2fc1781808278797e86b9efe1f8957b74f2a74431d7166b0a355f",
+      "research/experiments/E018-choice-mixture/evidence/verification.json": "0619579606fea51b46aa4bd9ca06275958eb3989e41273ea7fafe6ccac1ebe2e",
+      "research/experiments/E018-choice-mixture/evidence/clean-replay.json": "00a9088e0daf0b77b51321fcf7ce4ac67dcae32977a5abec2004f9b283a50d0c",
+      "research/experiments/E018-choice-mixture/evidence/clean-archive.json": "f6eedc5c1009671b310fa7dc699de3741053eaeca0108c1cdfa0c1b79912d082",
+      "research/experiments/E019-evidence-resolution/evidence/results.json": "a6f07b4422b8a36d43aafbc045f15304c0edd3c82ed0e71a6a4eef39f0f4c81e",
+      "research/experiments/E019-evidence-resolution/evidence/run.json": "9555c4b505d81adf268a0921664eedbf5951baebeb350675ad0d8cd4c1439186",
+      "research/experiments/E019-evidence-resolution/evidence/verification.json": "db3f416f45c0500a727dd83524d997a9ca2e96e7b5f4fc5aea00da18f88ce56c",
+      "research/experiments/E019-evidence-resolution/evidence/clean-replay.json": "936d5da24423cfddbe86d32e34b0b65a993ea12f327815434c66638494f2bfc1",
+      "research/experiments/E019-evidence-resolution/evidence/clean-archive.json": "361ac3431aec3df6b94f3db693ef8c04119d9c9c9d439c5136eb7db2e45203a0",
+      "research/experiments/E271-opportunity-feasibility/evidence/results.json": "29f177597dc00dac6d77f548a169316bc734ec6e365e826ec6b1dda10970b59f",
+      "research/experiments/E271-opportunity-feasibility/evidence/run.json": "aa9f8b89c722654d16af1a9547df0939b06c954aee64e40d8d9ec6d58019695f",
+      "research/experiments/E271-opportunity-feasibility/evidence/repeat-run.json": "1d014893578dfbab4783f44bedaf922c1b7569eefc4ae965ec02e06b3d37e480",
+      "research/experiments/E271-opportunity-feasibility/evidence/smoke-results.json": "f1a26efea61db9e322430e780ef35f25c348f37f5fddf93d318a519cb6328525",
+      "research/experiments/E271-opportunity-feasibility/evidence/smoke-run.json": "cb493a64aba7d07f022eaee046df3b0b35099e5312904f2e8b7d69d9c806f279",
+      "research/experiments/E271-opportunity-feasibility/evidence/verification.json": "21bcc8639f47a89583b96451012ae3b144ed97150a2a24c944a2543e7d6af633",
+      "research/experiments/E273-category-boundary-abstention/evidence/inputs.json.gz": "024ac60358364968803a988894119ac1d7b7f5d54a95f3f90537a17fb2a7851f",
+      "research/experiments/E273-category-boundary-abstention/evidence/freeze.json": "8e6fba40b4319ee9e68de7017a05a9d19ec5af9b3112b09ce05941278d575546",
+      "research/experiments/E273-category-boundary-abstention/evidence/freeze-run.json": "906fd4237cf3b5999141155c82a547a654381e9344e173911bf5d4470f982712",
+      "research/experiments/E273-category-boundary-abstention/evidence/decisions.json.gz": "eff75ba0e5a27d521e4a11a76546a4d62a4dbe884243d2af645c8fd66c0141e0",
+      "research/experiments/E273-category-boundary-abstention/evidence/results.json": "80cdf31a524e618ca1785e3d935b61148ad266d51e7a8b0e30f36f9c40af2875",
+      "research/experiments/E273-category-boundary-abstention/evidence/run.json": "38de5254440991d2572c12fc3a51ead4a146efc523bc3ada0f6d89fadae6fbf3",
+      "research/experiments/E273-category-boundary-abstention/evidence/repeat-run.json": "81c023536e4ad0221d3d832da67fabcc1409ca678d3094627695ef0d79dd655b",
+      "research/experiments/E273-category-boundary-abstention/evidence/verification.json": "c0a36444051b17af59937f20035fc3a5fc96bc67b775eed129379c74f4a4cfc4",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/initial-admission-failure.json": "0eb1c073416e0792b40efe43cdda9be11bf3a0754c0fa51e482b44256ef28919",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/withdrawn-registration.json": "ffb986a39c7d0c23d68171b2b572f57d082f0bb315fb5985dea15eaa2bf0d476",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/selection-v2.json.gz": "accc757e67c0bd8cc2cd8ead162d16ad2765c7e95a0044149c692c419b21688e",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/freeze-v2-run.json": "df31b43fe65ef8ede72790ff361dcd69dee1bdcaaa37a5ec548a644e2a07ea1a",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/observations.json.gz": "6ba589c151ec4e7f397285015d266be7fb832e2add19b63bc042f193ab988202",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/collection-run.json": "1abbce01f6207a28c0eb515100558799f49d505d062d5816b08d495cd1b7a3ad",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/results.json": "ba79805e427ca783a63f653738a5207e3ac6c956609beda1e9e56576d855a275",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/run.json": "fec004a1ca783e5dfefcc31bfd657e709be24cd74f9cb3487df5c9ea86356615",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/repeat-run.json": "1df912ac470b4e0666d765ae7d4bc4898f460c0b0f0f9ba8926ec732fb676563",
+      "research/experiments/E274-opportunity-collection-pilot/evidence/verification.json": "e395ceffdf0a7ab57a8df401d555628b388fda466758034fb49f4d89e6ddb36e",
+      "research/experiments/E275-draw-aware-calibration/evidence/inputs.json.gz": "15f1d321e3ed6391b079aad75a3edd026d87763112fc8eff6bd2377b7f2edf03",
+      "research/experiments/E275-draw-aware-calibration/evidence/freeze-run.json": "3ad8c9980f61281c04e811583174251287d86af3c9ca7e12d65bce18c0c66ea4",
+      "research/experiments/E275-draw-aware-calibration/evidence/models.json": "19b53e071db2901a2ec7626298480718caa011b5e8c3dd6bae4e860076ad0e01",
+      "research/experiments/E275-draw-aware-calibration/evidence/fit-run.json": "75de4f731b37e264b10affa051e9f1a0ae9bdbd1d548f992eac25d1c4e70df9d",
+      "research/experiments/E275-draw-aware-calibration/evidence/fit-execution.json": "5966d25e5c47f5eef5f7e9b71da58b75b1915e12de65628246e39afc68ad8349",
+      "research/experiments/E275-draw-aware-calibration/evidence/approval-timeout.json": "ff79352729ae9acab54beef8c4416839692dec923f3038301b095d4188105e01",
+      "research/experiments/E275-draw-aware-calibration/evidence/predictions.json.gz": "dd2e9699457744a7e296a9255b2761dcec5de63b617f781dfe553a4c3c69d7b8",
+      "research/experiments/E275-draw-aware-calibration/evidence/results.json": "29a9e609d59f1d16b2b8381e072f8fffbd03b39e51eb31e6a8a2fff6036f2d84",
+      "research/experiments/E275-draw-aware-calibration/evidence/run.json": "0693eaef52643062dc241504fafdafddb2f7dbca942f3729878ded0e0b875420",
+      "research/experiments/E275-draw-aware-calibration/evidence/main-execution.json": "9f2bac85fb707bc34cb4423d1c2d13a55d5c23547d5b5a9a1aacf43837df39c7",
+      "research/experiments/E275-draw-aware-calibration/evidence/repeat-run.json": "265749dbdf724473b38b83fb9f8773249f7b990fb9431e79b76d060a618293e5",
+      "research/experiments/E275-draw-aware-calibration/evidence/repeat-execution.json": "596f21d76e94a98cd89c9bf4f617c57350dcd6000df5b0d2ce65d38e4f4ebe6d",
+      "research/experiments/E275-draw-aware-calibration/evidence/verification.json": "0e85310adfaf058b73b188fa7902daee4e9785410177abaf32c82ac98d8a490c",
+      "research/experiments/E275-draw-aware-calibration/evidence/verification-execution.json": "9e483dc0497d2c14e082a96b453150562f2717a694e195d2ace20f6e043c0de7"
+    },
+    "datasets": {
+      "D001": {
+        "gameCount": 2000,
+        "archives": [
+          "https://database.lichess.org/standard/lichess_db_standard_rated_2026-06.pgn.zst",
+          "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+          "https://database.lichess.org/standard/lichess_db_standard_rated_2026-08.pgn.zst"
+        ],
+        "provenanceStatus": "reconstruction-verified",
+        "limitations": [
+          "Archive-window/rating-quota convenience sample; not representative of the whole blitz population.",
+          "Only recorded fragment bytes are verified; no whole-archive checksum or publisher signature is claimed.",
+          "Provisional-rating status is unavailable; recorded ratings do not establish stable playing strength.",
+          "Engine observations are retained, not regenerated by dataset reconstruction.",
+          "Existing development/test exposure prevents new confirmation claims."
+        ]
+      },
+      "D002": {
+        "gameCount": 900,
+        "archives": [
+          "https://database.lichess.org/standard/lichess_db_standard_rated_2026-06.pgn.zst",
+          "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+          "https://database.lichess.org/standard/lichess_db_standard_rated_2026-08.pgn.zst"
+        ],
+        "provenanceStatus": "pipeline-verified",
+        "limitations": [
+          "Archive-prefix convenience cohort; not a representative monthly/global population.",
+          "Only retained frame bytes are hashed; no whole-archive checksum is claimed.",
+          "Reserved evaluation labels were structurally parsed; no model evaluated or manual cases inspected during collection.",
+          "Provisional-rating status is absent from selected PGN tags; numeric ratings do not establish nonprovisional or stable strength."
+        ]
+      }
+    }
+  },
+  "receipt": {
+    "schema": "research-source-eligibility-v1",
+    "purpose": "collect",
+    "registrySha256": "c00de91f767ec439aecbf27fd0929fd26ed3d8c3ca6a5525e996ee58989d026b",
+    "sourceId": "lichess-standard-2026-summer",
+    "license": "CC0-1.0",
+    "termsUrl": "https://database.lichess.org/",
+    "verifiedOn": "2026-10-05",
+    "evidenceSha256": "a227e286dce1e9e355101356507e57c4ad89ec39d65f9762f94ab76a6ffdd4ac"
+  },
+  "source": "81c41271520e20f8ac53d817400ebd65a97869a27a62cc73d9cfc0c18563ef35",
+  "command": "node research/experiments/E321-sf19-histories/source.mjs collect",
+  "frames": [
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25722116820,
+      "end": 25726838133,
+      "bytes": 4721314,
+      "sha256": "a2408ba6f169a0ddf479bc02bee46b07701c2fc38a86b0260bcaa8b7a81122ea",
+      "uncompressedSha256": "4abb620b468b6083c7c8a8d679f28e0948438d5671445288f77cc80ad74c295b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25726838134,
+      "end": 25731569644,
+      "bytes": 4731511,
+      "sha256": "7b25d7d11f70fec9a11eb7775816ef1171cdb8e54d3e43ceb009460c6afbbddf",
+      "uncompressedSha256": "bd94b85b8fbcb0cf3208db316167a8948e296d28c6f1892e753089abe39a940a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25731569645,
+      "end": 25736285166,
+      "bytes": 4715522,
+      "sha256": "93439fd1cd8a46ceba1762c1703d73836cb13b200b4ea4550e06804ec202fecf",
+      "uncompressedSha256": "ed4a41a7fd1e0334ffaea5d23d2306f3372e303a5c336ad1eb622bb7f331adb5"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25736285167,
+      "end": 25741004128,
+      "bytes": 4718962,
+      "sha256": "3da1d6737af50086aec6dd992bf6a08daab46b810339f347eb954a476dc8fbc9",
+      "uncompressedSha256": "da23954b6ab448973c124b726bdaf3db85e7f6d482f1f4868addb960caa07da6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25741004129,
+      "end": 25745723688,
+      "bytes": 4719560,
+      "sha256": "ac029e8dd3ca391b3e0a031195a88a238832a114ec3575ee85dfa3b71cff91ca",
+      "uncompressedSha256": "8db5347675e5653c06b1b29870db682be4943667bae04ebbe762eef6f125b1a0"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25745723689,
+      "end": 25750432985,
+      "bytes": 4709297,
+      "sha256": "bcf328b4bb05ffba04446dc33bb5d8eff480ef491cd46eebcad8253a6ffcb9fc",
+      "uncompressedSha256": "a5e08427075fe5f708d877c241b9f1ca36d4a1b1e8f8fe9b69017bf8f9ead187"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25750432986,
+      "end": 25755138909,
+      "bytes": 4705924,
+      "sha256": "43b56f6bf97b62823eaf2bca348ce2cd0763ce7a0095e075c1a12cd823285637",
+      "uncompressedSha256": "83d296c6e887dbca9b7b0132eda0ad12d0600798f2eb195929fe377013826097"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25755138910,
+      "end": 25759858625,
+      "bytes": 4719716,
+      "sha256": "9fed2ebafbec67c2a8c4b099bc615eb4cde07b903cb39d761e84bbd0deb1ef2e",
+      "uncompressedSha256": "58b3327bc3ce86f319e9204561ff6d61c9c03cc9ff9393234aef92976bf3f925"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25759858626,
+      "end": 25764571512,
+      "bytes": 4712887,
+      "sha256": "ae5fadfafd74ffd19767223846749fcc53f683b5ea773b7b6d14367e7504a090",
+      "uncompressedSha256": "5c26e7519b4c0f7888f5a707ece6141fc7353abb9e6fe333805032d0152aad78"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25764571513,
+      "end": 25769284458,
+      "bytes": 4712946,
+      "sha256": "6b66ef6a3c284bb688547b8366d607057e9ac3453951a22fd922b428421f0bcb",
+      "uncompressedSha256": "203d4842da176646c2e9a4920a67ebd40129ef84fb6d0b3da0d0d2acd2ef34c9"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25769284459,
+      "end": 25774000215,
+      "bytes": 4715757,
+      "sha256": "5364027dc94f55cc8e7e80dab8c6eeb30d0c80dec3dec124efd33f94ede8f7c4",
+      "uncompressedSha256": "fad246a9b63da3ccf35156cbced9f5831a3563eef41c06e00974bf7b9b450544"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25774000216,
+      "end": 25778709994,
+      "bytes": 4709779,
+      "sha256": "606debed1e89665f89cb74c795e5f3ee2519594e837a2d0b4dfc3e5fbaa079f0",
+      "uncompressedSha256": "e1b3e9ce6a405598b66c0080159453d304bb6651604c3c160eeaaf43e26bfd28"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25778709995,
+      "end": 25783421139,
+      "bytes": 4711145,
+      "sha256": "e28717a6489cd5ab3baa0dca73f8322678324ffa65532d4258b5794ce120a45e",
+      "uncompressedSha256": "081ef819143217c18c7b99318766549308357011e2c02af46fe9a89bd7069295"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25783421140,
+      "end": 25788134664,
+      "bytes": 4713525,
+      "sha256": "eba368d1e39bc11714555ff4d8f024eb07997b95b4e69876c7f965a40640631b",
+      "uncompressedSha256": "d2cdc6b9c2dabb9d711ceb8fa9980a6775cff96e28c6862908a960aad2d64486"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25788134665,
+      "end": 25792844073,
+      "bytes": 4709409,
+      "sha256": "bd3f6af330dd7ad1d9a568bb8ea953f0d7bedc9378a7f65f45d14257ef95f512",
+      "uncompressedSha256": "28015cab0597df42a899b6a5b901c516d5017586e8dadc9e430c3000021c8785"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25792844074,
+      "end": 25797547438,
+      "bytes": 4703365,
+      "sha256": "e17bed67a730d182957efb88025ae65930d3aeb9a65bf971f578df263b3f9bcf",
+      "uncompressedSha256": "96f262fb99826e8005665dc65b44529d95ef351d4b29291aa1609ebc89110c51"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25797547439,
+      "end": 25802262271,
+      "bytes": 4714833,
+      "sha256": "52f7730626d64a7b64db2f9d53c1616f0da81211a0d8fd4856e776ee65784400",
+      "uncompressedSha256": "f1ec94bf348d36feacc44a21e567de056766894a302b26cd427b84cedab74f19"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25802262272,
+      "end": 25806971243,
+      "bytes": 4708972,
+      "sha256": "8da3204f7d3c647c3f216b8002e0ff1386a33c6b32a19ebce646022a40581f95",
+      "uncompressedSha256": "e5571a37dd88ef99e6c5528ef7a510ec3090616761c930fc1afc96300d84bceb"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25806971244,
+      "end": 25811672050,
+      "bytes": 4700807,
+      "sha256": "63857acf06057e9fefbfda7b7db9c00b619257439731ae276e37bc6a4d5cb1e4",
+      "uncompressedSha256": "7b7ea0579cae54524cedd99f5034e3394cefaeb608ff4ae65f066ac1b0530432"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25811672051,
+      "end": 25816386242,
+      "bytes": 4714192,
+      "sha256": "f878e9f64c34d57f9b97348f2c844667739b226d0c4ecf2602b7a03c9431fa4c",
+      "uncompressedSha256": "67352de7f7c52f1e8d71209dd2ebf644329c942ddbda0bfe905d82f9e9c1b448"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25816386243,
+      "end": 25821098665,
+      "bytes": 4712423,
+      "sha256": "185a0171a26ab7062f2b54205137ec6bf7c8dc6048fd379bc51afbe93e2f1ca9",
+      "uncompressedSha256": "d62088cf1f92d554d604d6706455ae3c1fae7d4a0cc2fb4381aec93a6a508686"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25821098666,
+      "end": 25825812775,
+      "bytes": 4714110,
+      "sha256": "4904b227b7a4af9c4f9e8df46de554d7cf4eb219a4ec1a7db95f0b1765172d7d",
+      "uncompressedSha256": "e38f64b30d8a2b1326c2e4e2091251bb1a76c643e2562dba39521899d9b888e4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25825812776,
+      "end": 25830527226,
+      "bytes": 4714451,
+      "sha256": "c804ec71f45ead63f07ae543ce5e9f308daff88324cae0a4c79f76ee72956320",
+      "uncompressedSha256": "b5af81adcffb73586fff69a081917419cc198d1a3e9f79d059d24daf348f206b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25830527227,
+      "end": 25835243393,
+      "bytes": 4716167,
+      "sha256": "ea496361b476933aab0eb30c9862e7d2fe04c24d5eceaa05583e1dd612e76761",
+      "uncompressedSha256": "3cda4ed1020c5dac6e4d5a8207a3d0449a4ea729db096e89c3d5b8b0e8501f27"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25835243394,
+      "end": 25839956936,
+      "bytes": 4713543,
+      "sha256": "705c302a78d4c80605954bb4070adea856a7005f01d6d85b347c112329be40e7",
+      "uncompressedSha256": "2db15dfad645cab73075f3d8418a9363f870b1d47aae2e15236854e66e560ea4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25839956937,
+      "end": 25844670525,
+      "bytes": 4713589,
+      "sha256": "616345b0d1d733d37dc6abbe05b019138380eaedebb4e1adb9d1b13dfb9998ff",
+      "uncompressedSha256": "0ac9ed5a212a25894e131b26b0cd0d51fac423ae639dace6492a7c8250e3eb51"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25844670526,
+      "end": 25849393615,
+      "bytes": 4723090,
+      "sha256": "986005f38631c574f13fcf9b1591a6e82e7518a136b3a4e6a53c46924ff295b3",
+      "uncompressedSha256": "6747c9379a36fb1091c1c198bd136ab58c9473343751da26790c7168f885b01b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25849393616,
+      "end": 25854105227,
+      "bytes": 4711612,
+      "sha256": "36652a668b723c903cf7f5296133dc11cf016c09c1f2bfcdf4aef00eaba737bc",
+      "uncompressedSha256": "fa96a2b6279d9c6988500b37b45010e003e7d334677a0b9e1fb22b948359fd88"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25854105228,
+      "end": 25858817786,
+      "bytes": 4712559,
+      "sha256": "eb2b2acca804ffa7ff4c9c837a18734ae2f2d20be509244b4f04a399abca3f6c",
+      "uncompressedSha256": "fee5e34ad25211e5524a8d8e41cb9fb39b20611d29103594b1069f277fc926f3"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25858817787,
+      "end": 25863529315,
+      "bytes": 4711529,
+      "sha256": "558f84506cd15c7206ebe4531209f59a684db0dbcd2efdc00a293df5dc38dd55",
+      "uncompressedSha256": "5c7a468a2e88d48da08a1a7151f167e5abc812c11a14eb3b28814cc88f2d670c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25863529316,
+      "end": 25868237118,
+      "bytes": 4707803,
+      "sha256": "bd69e7e92dd397cdde07a7756868367302f6be65aab5acfa574432f7b85c834a",
+      "uncompressedSha256": "187d1d6c50f4b4b53ed5a1822e9813e51ab3cae70af220f78623899d229cd04e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25868237119,
+      "end": 25872952986,
+      "bytes": 4715868,
+      "sha256": "b2c649b10fc68fc65b2584b90c2df343e9ca898164e236193924429da52b4ae8",
+      "uncompressedSha256": "fa1e79664a68fcce37a0c8e9858553901232d242122c4bb07e8441f573898dd9"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25872952987,
+      "end": 25877659384,
+      "bytes": 4706398,
+      "sha256": "419b5af6c25013ee673a633488ab3c73b1202dd1167b85a896ab448351336978",
+      "uncompressedSha256": "26f4c3e24efcccc601aed969ec410b72f710d9fd6f23132d5aa40599742febe9"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25877659385,
+      "end": 25882377511,
+      "bytes": 4718127,
+      "sha256": "8feb1deb938934b27e4fb1c338f76e3bb11686a474771c51b235e0ea54fa2873",
+      "uncompressedSha256": "f2c501b217eeac611c2c4158358b867e367619a781b0cf8e1ca5558bdc997166"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25882377512,
+      "end": 25887071350,
+      "bytes": 4693839,
+      "sha256": "2ab57f15b8c72247de1d13d6efbbef4e68b36d61c84629e70a07d8f6cc29bf1c",
+      "uncompressedSha256": "5c1ebdaae62df07275447d642d249bb78b20ad49e8030c42872da8d010f106dd"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25887071351,
+      "end": 25891783288,
+      "bytes": 4711938,
+      "sha256": "229e2c62ba98b35a8861f1133621d5cabea164381af0f3d706d7ac27bfbbae98",
+      "uncompressedSha256": "f363b3a427aad04022a8f5bba9688ee8cedfbb17564820ce91812c8713097f78"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25891783289,
+      "end": 25896493426,
+      "bytes": 4710138,
+      "sha256": "9896ee87d0f4151e99336e955fa2d6a8ff87287c87371642d872e7e58fa50a22",
+      "uncompressedSha256": "a0d2af5baa5e5b988175e53c2861dcd4eca72ac43c59a7637599dd800722bb46"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25896493427,
+      "end": 25901213165,
+      "bytes": 4719739,
+      "sha256": "07f05e13189765c46b5bd8979ec46ebdac778b509f0f424bd33b5f176f205b91",
+      "uncompressedSha256": "9a3ca49bcc01323c67decfacc2d1d05018ab7627746947e5390e47d415c3c57c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25901213166,
+      "end": 25905928885,
+      "bytes": 4715720,
+      "sha256": "568486db97ed14c221c0a370e31e093a014ca8df4b41ba4b55cb45fa27fecc81",
+      "uncompressedSha256": "4d42ca878ffc37131720da3d7a05f5b91cbb9fdbfe0f4b1475a72bdc5bf06886"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25905928886,
+      "end": 25910648001,
+      "bytes": 4719116,
+      "sha256": "9db9da097852703093dbf33d2c66467ed41ee753a8481dabef73c845c8831ff9",
+      "uncompressedSha256": "2b0425f032f6aaf08a10d567bd5c5862a5a49ffcc381b58da475a09dbefc1f39"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25910648002,
+      "end": 25915357083,
+      "bytes": 4709082,
+      "sha256": "d44372dbe79fe7d4533e2617d680c1e8cb0150a0469b160a2e1e77d60bbae6e3",
+      "uncompressedSha256": "7fadcf3e903d22c67946d9703cacda6ef520ae3406dae3fe6698ddba321685eb"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25915357084,
+      "end": 25920063913,
+      "bytes": 4706830,
+      "sha256": "99993400364e37bdf26286b463e81016605aff0e4b946fa562eb6838919cd845",
+      "uncompressedSha256": "cac292a93e6a4f11a5f4111f380c953efa55d3b5061a05e03e8ca3b6c1ddfcc7"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25920063914,
+      "end": 25924767277,
+      "bytes": 4703364,
+      "sha256": "d8c610a2c5b76c5ca8cf86707cba0f3343cbf4d3a9de34e59e3296a61d80fcd5",
+      "uncompressedSha256": "2effa403575619398884e7df54520c02041dac3180cc8c6ed4c5d1554cc6a687"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25924767278,
+      "end": 25929482869,
+      "bytes": 4715592,
+      "sha256": "9e5d65713e833cc64a5ab9d9c24287f75ea62e72d884350738e2ac35c807ef0a",
+      "uncompressedSha256": "afb9aec8afae531cf53079157106d05a44b91d91e1295dfda257b7ac9a1621cc"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25929482870,
+      "end": 25934186461,
+      "bytes": 4703592,
+      "sha256": "5d7785931c6c156aa50cf5e72e3ed826fd7239c41b1cdeb3ea55e1906651cfc2",
+      "uncompressedSha256": "327538ad6ec2ee3b5a9990c2476d5f8066b357dff570d05aff22ab037427af32"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25934186462,
+      "end": 25938902426,
+      "bytes": 4715965,
+      "sha256": "0b18c62ecb41ef540d29f3ac2359a360c2a697094caac6cac0ee4bdebc1f6d6c",
+      "uncompressedSha256": "637d22938fd78d3ea4932a25b0f46a992b999243349c2dce6fddd8abf32def3e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25938902427,
+      "end": 25943616078,
+      "bytes": 4713652,
+      "sha256": "437034c9305958c3ae9fd87378f0b17a44fc1ccb0b42dac19636dfffe82ffb3a",
+      "uncompressedSha256": "907e2b992076617c15f4917cc2c27875876822977f76579539093e2bf96da27f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25943616079,
+      "end": 25948324568,
+      "bytes": 4708490,
+      "sha256": "9833b6129525a64b2285103010e4fecbb5760b73eaa8ffbcdd466acf4e58bcfe",
+      "uncompressedSha256": "c155b41eba8c78043208e731448829833942b3d9b0d6cf880f5cafe355b86cb4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25948324569,
+      "end": 25953039335,
+      "bytes": 4714767,
+      "sha256": "1496b3673957d00186cb3ea49d24919d791c9aba6b8251a658257087edfe0485",
+      "uncompressedSha256": "5d9e4f6ea58c656c5aa63c720a805fa99daed03ca0c1fbfbdbdc93cd75dd313f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25953039336,
+      "end": 25957745582,
+      "bytes": 4706247,
+      "sha256": "c0c664f7c7c65cb3266f44034f451d516fd23eca7758418b716a898f83630648",
+      "uncompressedSha256": "8800f1736112b80793877b9d1124820e21b9378d020e8bc1d8fb9d6acfac19da"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25957745583,
+      "end": 25962450177,
+      "bytes": 4704595,
+      "sha256": "b963a3a07c31def1b45734161ffc6567de6a30c0aff2b266f51a2a4ce92a43fc",
+      "uncompressedSha256": "b0770ebfca78b769f03af27b2cc652438d4a818bd3458190a26e7848d1315227"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25962450178,
+      "end": 25967153100,
+      "bytes": 4702923,
+      "sha256": "0971dfdb0e714e402a3705e3bfb82a635ecf69453b975dbdda022e25b1e3b35c",
+      "uncompressedSha256": "fbed8d37cee13d00052319eaac3c9b362aed9f592c32793e7a5e88a12e5ba6b8"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25967153101,
+      "end": 25971860924,
+      "bytes": 4707824,
+      "sha256": "7eeef454aa354ad667a93cca0a20b57e32eb6516f9715e64e307074f7ad39f28",
+      "uncompressedSha256": "882a61fbdf88fe703e5689e117f40631842116c305db641561b80ac116295228"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25971860925,
+      "end": 25976569082,
+      "bytes": 4708158,
+      "sha256": "2f623d868fe1f8718e7892170fce8dc49183db23166a2964a28e6b87ceef5651",
+      "uncompressedSha256": "f2b8a2e60ff31ed4234a20f52475a8c3b57528a66cf4ae1f9fe69689d86b5bc8"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25976569083,
+      "end": 25981280137,
+      "bytes": 4711055,
+      "sha256": "142d6254c21680f23c4fac295ac319bdfe31090d5ee453a4ecd6047e902d791b",
+      "uncompressedSha256": "d89ec0f1b875941bce08f5b2fd7f010c81b4964238156f855d6cea54bf360728"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25981280138,
+      "end": 25985985070,
+      "bytes": 4704933,
+      "sha256": "0488726b9a0ee5b9e27ba2c2138205ec033854dcc949ab190562b78fa4634c48",
+      "uncompressedSha256": "dc584bc131987b6874585d5a65685aa63bc18e52e1e9b62206e53fb1fdf93baf"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25985985071,
+      "end": 25990689382,
+      "bytes": 4704312,
+      "sha256": "033fca6f22665097b48c7bbcd2a3c23009e60814eefe69b18e73260e0e3dab22",
+      "uncompressedSha256": "cc9db3a44287c19c23e3f641300cb436c01186e8564bf577530b1a4f58081627"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25990689383,
+      "end": 25995386954,
+      "bytes": 4697572,
+      "sha256": "18e0127bb3c13a5f8f116ffdeaac9026ce512b46e50814b407111a625f126088",
+      "uncompressedSha256": "79571c32b223252145ff43231e73ad531db893cd35422a6a881582e3aea47729"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 25995386955,
+      "end": 26000085460,
+      "bytes": 4698506,
+      "sha256": "a6a9acd4689936edc5a0f4587980451651c143a2d3392a4b076aeb96ed4b3e08",
+      "uncompressedSha256": "4b81f2eeaf1b156a0de98f56355c8c57594172e7cf658bea39d04496b9ac5c5a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26000085461,
+      "end": 26004782953,
+      "bytes": 4697493,
+      "sha256": "3d2e9a045504cac77a17bb815b2b28c4eda6be79dd89d006bc01bd4c90cc6ca7",
+      "uncompressedSha256": "12a24f34ef5f4827482bc7634cc0e8f2573ad5adadfaa1eed19f4f9d2c95e838"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26004782954,
+      "end": 26009501988,
+      "bytes": 4719035,
+      "sha256": "52e99557f874275f65f2c742d2aab76e39fd94e655069c311c08642c722b5fac",
+      "uncompressedSha256": "48de48a1882b138132f0e9da41a07710934a175c684faecfe984c422a1bfe97f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26009501989,
+      "end": 26014204529,
+      "bytes": 4702541,
+      "sha256": "a8ba09a07e53921ab4c97d160eec64fcd12af1a9ad74bd26714a4ef58aa53e57",
+      "uncompressedSha256": "912f606d3f1f93b35153256c73732a7a8e35a8192555025cd0d18ff5e8dda771"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26014204530,
+      "end": 26018901757,
+      "bytes": 4697228,
+      "sha256": "f0ab30ce8a239f58ab71cad2457740daff82b254123c157e48360fd3e5ccee71",
+      "uncompressedSha256": "2502957dca90197edce4181f7ec3effcfcecb3cbee994a6d9c3822c25730ee10"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26018901758,
+      "end": 26023608108,
+      "bytes": 4706351,
+      "sha256": "3bc8e550ea1058eca6dacea656300485e457949d0bfeedfe66cc58a27f509541",
+      "uncompressedSha256": "fe601fd0ed15827fc1256a2fef373051f392438365502ae033dc4185fd9c8f1b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26023608109,
+      "end": 26028301188,
+      "bytes": 4693080,
+      "sha256": "8e19fc61d0a7070cb8d7bf4b61c3d947bc963dc422882a7484491c6d094eb805",
+      "uncompressedSha256": "47a39a2bc61db818df2a6a41fe3a2377948af72dc7ce6150bc4d6087b431522d"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26028301189,
+      "end": 26033002139,
+      "bytes": 4700951,
+      "sha256": "01f5708e6ec2aa2a1807d3684839bcb5af1688ef6ed991776afcae17aa1a1af7",
+      "uncompressedSha256": "47639b9e7295366ee77021458212b52abea593406b14f2b485458232108b65c1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26033002140,
+      "end": 26037689787,
+      "bytes": 4687648,
+      "sha256": "a2a2f2669380e4c21067a21974f5ad81329c690dcb40f1943e267dfebfe669d0",
+      "uncompressedSha256": "57b9c2470cfa077132f227365ae2c1575df406c26e77b709c59947e1ffd82ef9"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26037689788,
+      "end": 26042380697,
+      "bytes": 4690910,
+      "sha256": "a5e6fcc8def9f091ecc3969ecb8a3cc613237fc9b28ba411b92b7e45a9fdbac5",
+      "uncompressedSha256": "e5cc12a17c7232051ced007273bb974e497761b8fc636ff69db1d1d1fb0e52b2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26042380698,
+      "end": 26047078691,
+      "bytes": 4697994,
+      "sha256": "c117aa20e7763fbecb73ead909cda317c47acdf35a04636d875f632343ae1af9",
+      "uncompressedSha256": "8eb57f17fd597679fd2f40c54f9ae00caadf6c4d2c66a78c7962019909303a1b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26047078692,
+      "end": 26051774299,
+      "bytes": 4695608,
+      "sha256": "14d7f2b9126033d9d4bc101e245774390e452d627b8537c4546dc32736892a54",
+      "uncompressedSha256": "c00d34f33d309c4c135a143265f8654d22c8c68184e6173b450cb148ea2c7792"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26051774300,
+      "end": 26056463547,
+      "bytes": 4689248,
+      "sha256": "b8b59ad5e1f7ead4ec70ac04f8c2ecd7157ced11041f96f937a4168571db4ae3",
+      "uncompressedSha256": "62c174b05e0099ba857a898a51a4ed91a9971210c9e1e7a92591bdf3057b75d1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26056463548,
+      "end": 26061145644,
+      "bytes": 4682097,
+      "sha256": "22d4014b94b6128ce13f1d870b3880617c2104f57ce293b58c5f87170702264f",
+      "uncompressedSha256": "5e7ddc5475e1ac0a9d7fb11a77930fdf357821004152b0853f2c6ad6683f9084"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26061145645,
+      "end": 26065832889,
+      "bytes": 4687245,
+      "sha256": "5b5f87a100767569fdb0ce35df9423e945da8cfd29b8b102c64f64178d8095c5",
+      "uncompressedSha256": "56edef9ca82ae2e90a85ed68db2e7fc3d6fa0c606bd3843a588758a3e70af8af"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26065832890,
+      "end": 26070518679,
+      "bytes": 4685790,
+      "sha256": "27e61ce54f1d6a95f51a12c06ebf041dd0e48565aa2ce625d3484c45015b6780",
+      "uncompressedSha256": "daee0314ba9540d54efd94dde2de246b918cfb7969b356a62b1c58dc4bd002d6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26070518680,
+      "end": 26075200866,
+      "bytes": 4682187,
+      "sha256": "d5770a2952dbed54408dca38e164f3d5caa0e9ceb00881fc193de6e7c180afcd",
+      "uncompressedSha256": "c71d3bc5ce2a59a0499a833fe00a91ed186e5c789c9b8e7ece63d6609c820a4e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26075200867,
+      "end": 26079874582,
+      "bytes": 4673716,
+      "sha256": "f862d9e2b734ff452e7c94538f29c019901cb7ed03ed049eb9406e1589a3919e",
+      "uncompressedSha256": "1b4dd8f00bb62f09d8931e5e3598e40dad71c5f2147f510e62b89d8c2d1849d1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26079874583,
+      "end": 26084546352,
+      "bytes": 4671770,
+      "sha256": "997fccabdeb13d2e0ecf235779a7c2cb76a8cc0fdbdaee1a236fb99d05b8f529",
+      "uncompressedSha256": "6fa1b9898a24a8165c1284754bea1f368f3548f09df1d70761aa70ab49be867c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26084546353,
+      "end": 26089227598,
+      "bytes": 4681246,
+      "sha256": "1d3311f611341319a4adb6c15af1df0be30ab2e04270877a342132cde50f84db",
+      "uncompressedSha256": "72a9b226409d8ab1c3cef070dfad4973a1e6fd2f0db4656b01f230907c28caaa"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26089227599,
+      "end": 26093901649,
+      "bytes": 4674051,
+      "sha256": "0ad18f818ef3406fa4554c9f785ec3bc04bd0f52e8cbbdb39fda187c51356673",
+      "uncompressedSha256": "240978171b0e0e19c543b4d085fdc8ade83551133801d8ee565e772ecde39078"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26093901650,
+      "end": 26098582324,
+      "bytes": 4680675,
+      "sha256": "15bd13a76a1f0047122bc1921c13abc010d00d4d989c21ab50aa95d85e50863c",
+      "uncompressedSha256": "7c4765c113619c8c9c4ec74e46116ef6c485b7f6066c78d1306015d0b2da5897"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26098582325,
+      "end": 26103257585,
+      "bytes": 4675261,
+      "sha256": "5ecb8e3a988b256a11faea2b9315736b7495df3ed430783d0bf457c54297bf4d",
+      "uncompressedSha256": "8ad6faeebd906a7181020c9385bb74a3d3675a105dc6498b759f0f01f8b33a30"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26103257586,
+      "end": 26107929127,
+      "bytes": 4671542,
+      "sha256": "fe924bc5ff3bb586af33485c26422a7b6f6d55a1fbce8a6fd2d7bece978bc4c0",
+      "uncompressedSha256": "d89e372c9e359c811960dec6101197d313525834e09378a64ab27846b5b71a64"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26107929128,
+      "end": 26112597041,
+      "bytes": 4667914,
+      "sha256": "284e8adfedd59cf7bb3cc0e422a9f334d76d32593a32c03474aa430047b2a699",
+      "uncompressedSha256": "62aacd8504e64d80b1d28d08ebb94c20d9424f875f6a02f8bd8e2313d92d03d6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26112597042,
+      "end": 26117264876,
+      "bytes": 4667835,
+      "sha256": "77ec333861fc4fad3a73bad42fd02b3eaed1f59b1c5c66ae40791c513014ce3e",
+      "uncompressedSha256": "1261b2ed03ed1c1ec57e2078ad8c7f16e2ee52882c7a2bfe19675212d64ba3d2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26117264877,
+      "end": 26121942487,
+      "bytes": 4677611,
+      "sha256": "13196c53f575af8ad29a755fd7d8dd80644bb2485d6bbc1fd84222536db18aec",
+      "uncompressedSha256": "2cf3792a93b1be01687427918e9b297d5806b7dfbd1fe9804e20a89ce2fa4192"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26121942488,
+      "end": 26126614617,
+      "bytes": 4672130,
+      "sha256": "0b95db74ed683c75514ce8ff088fdb1e86819943ad206c7bc533325be2fd43fd",
+      "uncompressedSha256": "5a606d466f971ba67e6410a67d39dfdbe2b882f63765f154b336646068fffeca"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26126614618,
+      "end": 26131282398,
+      "bytes": 4667781,
+      "sha256": "e9e8e6c51ee4fdbe6ccff930be4584a5fec6688fc249ad17d1f9507b6a522c97",
+      "uncompressedSha256": "654d26d62283948e77ce845f60f2cef5c494c69d0e381de36d1e0564a1b7d344"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26131282399,
+      "end": 26135958325,
+      "bytes": 4675927,
+      "sha256": "8c0f715a8df595f6b2528eb63b163c1824a0208df9fc5cca617c3832514b7530",
+      "uncompressedSha256": "5611048b03a81364e1213311558742382100f683e035219bd835887775c540e6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26135958326,
+      "end": 26140631060,
+      "bytes": 4672735,
+      "sha256": "5e179e7ff094ac2e64ca770a330252e19a75f661a38b23f098697db3b3678c19",
+      "uncompressedSha256": "587c529c6f1a4ca7d837fc5926b08fb8b0667debbd5e7071cc5bfc3305c9cbf6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26140631061,
+      "end": 26145297221,
+      "bytes": 4666161,
+      "sha256": "375283e8e9d373615a697864cd21122a3789597ce8c7600473709cf5eb78c380",
+      "uncompressedSha256": "d639a5380cfc483b1ecc733096fd69b02e570177ba2c9b20bcc0c7474b4d38bf"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26145297222,
+      "end": 26149973079,
+      "bytes": 4675858,
+      "sha256": "0bd5f919fcef74049d96d1fac32fa11c75290d51a347075360ed865d382c9708",
+      "uncompressedSha256": "a5a7429ac5dd1e6de09ea80a1f14a583a3ea738e137ce46592d4af818658d748"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26149973080,
+      "end": 26154645975,
+      "bytes": 4672896,
+      "sha256": "57f66bb5a9696a3af62a533442c2579ccc54d64b40db1a16fdcfc7b1abc9d841",
+      "uncompressedSha256": "3e82a9a9b2eb9e3538488870e6e4f98a51525715d633871a6c7ef2fa0c7b93ff"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26154645976,
+      "end": 26159313841,
+      "bytes": 4667866,
+      "sha256": "1255f2494e43b825159c632622e08c9ed513c0cd08220ec1fa5994e462a072c7",
+      "uncompressedSha256": "1f82a27eba958063ac7be2d3e66ff17b67688b5182f07bb706ea8b40fc5ce0ba"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26159313842,
+      "end": 26163981316,
+      "bytes": 4667475,
+      "sha256": "625921a695d4fa1526b16e08d232dbda82ed6100c60e03c8154f9db793c545d3",
+      "uncompressedSha256": "39eb4e30963f50929b6e043b5e8b49e3dcc6640492264c56ef1558ced6e7b2b1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26163981317,
+      "end": 26168639192,
+      "bytes": 4657876,
+      "sha256": "53aa4b4c9ec0385497d6c9b6d4ff7178dd253be8474cd8d8e3794c510e06847d",
+      "uncompressedSha256": "73454aac6038ce67c41c0186466a35a0df66d8b86064fa328bc684d07be2fb4c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26168639193,
+      "end": 26173304826,
+      "bytes": 4665634,
+      "sha256": "7a3e1146f888781b77c1238b0e1dbbdd7d1a8ad6e1265f03f2c9b83278b17973",
+      "uncompressedSha256": "8ab2241c5e25b67b175816ec5d30773b31d923d32932fa1ce48d8d1c2daede33"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26173304827,
+      "end": 26177973664,
+      "bytes": 4668838,
+      "sha256": "a64398b8d9431e8650eb027500743615f2c7a79e9298844b0a21e24b12330a53",
+      "uncompressedSha256": "548202f97d266d68f3b4f58eae1af1b79385b23b62ae837be1ac61235e94d7fd"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26177973665,
+      "end": 26182632859,
+      "bytes": 4659195,
+      "sha256": "748edfe7accc24992a860039adaccf50ed61789d67434319dabe142b6b4a7f4b",
+      "uncompressedSha256": "74f752ac7f6b6d52c17d4f7ca25edd28ecb024cf4b794394eb54fbad1bfcc7ae"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26182632860,
+      "end": 26187284659,
+      "bytes": 4651800,
+      "sha256": "b358aaa401d565b526c0d62745ad2768996827ebaf13515f39371d56587ebb2d",
+      "uncompressedSha256": "4a590fb388f276d58ba611d598e73569cff9ddb59c11cc545ece08974393a840"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26187284660,
+      "end": 26191947252,
+      "bytes": 4662593,
+      "sha256": "b34d4083bc33a8eb2415cca2762ffe0ff0227a6ba60eadba5e1a970bd8bbf44a",
+      "uncompressedSha256": "894272f32bc420126fd6a7925d02b20e918abd7c4f7eae5a83fefdf7a8bf77ec"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26191947253,
+      "end": 26196614712,
+      "bytes": 4667460,
+      "sha256": "13332c2e5b941c7c5f2916f55db359319a0ab61a99b34d6e9a7561e398ba6a7d",
+      "uncompressedSha256": "5f86b47169a2d4d13786c3512c44d76a89078e629b7f0aba971591f059a93731"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26196614713,
+      "end": 26201284953,
+      "bytes": 4670241,
+      "sha256": "945769f31091089a02b5d528ed64d84a81d96d5d6d4851e9b4270394d1d2216d",
+      "uncompressedSha256": "07c12aafcd0296c7a59c815b5fd9d3ebb5c42ef21dc996cdca3cd4517eaf5949"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26201284954,
+      "end": 26205951535,
+      "bytes": 4666582,
+      "sha256": "feff5c0d3bd0216bdb998c13e8438c40146c131704f2156c90cca5d1c37fe6cd",
+      "uncompressedSha256": "82beeb7876765f3dcb8d83cf1aa7dfbde293a47a3bef9327f02c6a71270a7930"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26205951536,
+      "end": 26210614375,
+      "bytes": 4662840,
+      "sha256": "e7465ad99d5a6b8bcab85d16d88841bdb5bfa85ef1dfa8aeba552187842c791d",
+      "uncompressedSha256": "86c35ac99ac2f734aaee65c988c0844e4b2d2e5fe1ea28a65454fe6a9813ed67"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26210614376,
+      "end": 26215282040,
+      "bytes": 4667665,
+      "sha256": "adc6ea2c0ef5ef7467fbf551d199e235366f6e6deed87a9f9f1d642f92ed8c6c",
+      "uncompressedSha256": "a916d9932a43e218a7bba3055ec0f4ef75ae4d6c75f54287e48d5bc7b7a7f572"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26215282041,
+      "end": 26219946531,
+      "bytes": 4664491,
+      "sha256": "47314906f0cafcf647eb9673dfc9875718ca886dd581b0ac2c309cf33d8276a7",
+      "uncompressedSha256": "8f97c46c2c23d08e989933b2786ef1a61dae75ddd787ba1675bdaf3e9a8002e4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26219946532,
+      "end": 26224597668,
+      "bytes": 4651137,
+      "sha256": "e30316de838f3ed5a6d9d5dd91d4a73bd0710d32b219ab51d7abe68e0c6dbcd7",
+      "uncompressedSha256": "98a68556d4f2d39f9c18e561761f74718b18dad93323d95ac8a6c80a2de39c7d"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26224597669,
+      "end": 26229246651,
+      "bytes": 4648983,
+      "sha256": "bf7eaa6b57427f4443196946f7a87f6e090a96c18b1079a6265ad042215088aa",
+      "uncompressedSha256": "82064ced4e7a60bf1602b9a5bd44f06e82fe2965cb0dba13f612829ca88adcce"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26229246652,
+      "end": 26233903064,
+      "bytes": 4656413,
+      "sha256": "47519d01baace15fea394a64dc72a80d2abc7f11d0de5ca7f37b18a32e95b262",
+      "uncompressedSha256": "bd31805a7dfab2763138ba0144bed92c91b31d2c76b7753c7d085d7202158a7b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26233903065,
+      "end": 26238549045,
+      "bytes": 4645981,
+      "sha256": "d102e247e270504a90907a3fcae05ba1cfd7f8c673be7174bf021bc0d67b9796",
+      "uncompressedSha256": "7fc2170a773362b3fd965b6c3b5bf29e09d47625dddfbead28d3d90c17ced430"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26238549046,
+      "end": 26243190063,
+      "bytes": 4641018,
+      "sha256": "e636db3adf13009102cf8a216d21c03c13775cef97bc29c4f6ae3453f8918d13",
+      "uncompressedSha256": "fbe1982858e19a56626c39ba73cdcbaad54d6b7927fa28d3257eaccb035fc115"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26243190064,
+      "end": 26247831378,
+      "bytes": 4641315,
+      "sha256": "df01295ac6e33b3b9249dfb82edbf6de6d467d818f1cc8b4530fb33c3bf980bf",
+      "uncompressedSha256": "3e5767d55c6b82099540d5b16bb16e9b03aec988fe54077dc06acd0987a709b7"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26247831379,
+      "end": 26252493269,
+      "bytes": 4661891,
+      "sha256": "2b9135dba9788dac9a9997893f92e01527976ffd3968aa91b22ce833497b9357",
+      "uncompressedSha256": "c827e5eaa75d0e9302b4fe96024761c2f801152507cca3c79c2122c7675b68ff"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26252493270,
+      "end": 26257156981,
+      "bytes": 4663712,
+      "sha256": "4285f0c9a4b663aae43bb29ca2c0378b730cd86a53cfbbe5899888ff68445875",
+      "uncompressedSha256": "ad83f856328f366111b48407b3dd7c8e8f3887e50baa6f3cf0343206caa6fefd"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26257156982,
+      "end": 26261818579,
+      "bytes": 4661598,
+      "sha256": "3bb41a28f92d3187a7b66814331fa18a53330aecd754696ef934fc44c297553d",
+      "uncompressedSha256": "6237c667203f39c58814783b3bb4a909e820d70f776b3c3bd47cdd2d45217c58"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26261818580,
+      "end": 26266490067,
+      "bytes": 4671488,
+      "sha256": "0231c50e87edbd1b79c10522a08384329f92a6e9f3585eb6448fb4b7cb23cab2",
+      "uncompressedSha256": "031b4a7b4e87a8f881370b26cb7761e677db51ba935c60e2200def4724021c1f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26266490068,
+      "end": 26271159138,
+      "bytes": 4669071,
+      "sha256": "5b1199339a79c718e3a3221103bbedebcdc09587f9140ba1017f3d52122ee483",
+      "uncompressedSha256": "3162860f8a87b002adbabd7548e0df59134aeb1b5ca4ae5dbfbc3128959ebc2a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26271159139,
+      "end": 26275823769,
+      "bytes": 4664631,
+      "sha256": "07ad782a7c2bed944220fed1cd14dde2e0f099852171b460c78e22a22ce63c36",
+      "uncompressedSha256": "0f4bfb080743b93b474e860e469bdfdd2a2263a154004a5451bbe902a88afbf1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26275823770,
+      "end": 26280493904,
+      "bytes": 4670135,
+      "sha256": "b1b742f1e4ad6744c2b0c90c579761b6d79a338bc1718f55e32eea70734f1d27",
+      "uncompressedSha256": "ac5199ec18fb4cf870c8074bec4d22c1a7f7ebad8a27b1b520676a3c2fdb8083"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26280493905,
+      "end": 26285164490,
+      "bytes": 4670586,
+      "sha256": "97cb903322e88bf8ee1a29756ac2a34460c947e0208a8cb8ffae49ccea3897f4",
+      "uncompressedSha256": "a609b437daea60318f6c312beed62d2709c25fd633f757874f9d333a7c4aa80e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26285164491,
+      "end": 26289843901,
+      "bytes": 4679411,
+      "sha256": "851cd0629e21a88f8a59faacdaf4b9372cb208956f7cb7193c38f577d465b924",
+      "uncompressedSha256": "3377dbefcbfaf99f21243ff132926f18240783277138aeef8eb8e3ba3e7e483f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26289843902,
+      "end": 26294526399,
+      "bytes": 4682498,
+      "sha256": "5cfa894883ecbb117dac5855881b5c3095749993f11b927d6c0844479473d96d",
+      "uncompressedSha256": "a651d9f49e9a141bd7f78bdff2ada32d453b32b16b5082f2f4472000d9408870"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26294526400,
+      "end": 26299200955,
+      "bytes": 4674556,
+      "sha256": "07327572e42835741ff180d7acf96e09537e2aa04f3f9eba2350bf8487ed75f4",
+      "uncompressedSha256": "9c3ef4baaeeb8dd1235237f46f9a438d8fa611e9f5fa9f27df22587d1da1d251"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26299200956,
+      "end": 26303870180,
+      "bytes": 4669225,
+      "sha256": "9bcf0c3cd15bbf1aac49851e9c0d257fd5abf0618672f73835422fe48aaaa054",
+      "uncompressedSha256": "baf50cec853a60be4c87fb4116d1b343ac58bee836c0c765bd9e144e2dbc6a1d"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26303870181,
+      "end": 26308567267,
+      "bytes": 4697087,
+      "sha256": "f4fe5aa25a9201f73787d965cd0cd5113a7f1f1e4e68b837d7f7bd0fdd953aff",
+      "uncompressedSha256": "3ee5983456bef39ba9a6dd0ee58793d565ad6d76e4d9d79fa57ec39dfe3a4107"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26308567268,
+      "end": 26313267194,
+      "bytes": 4699927,
+      "sha256": "93197d2f84208a31cf8fabec1f4b4460968a429f7c66e2dbffb29037c1b9f0a0",
+      "uncompressedSha256": "7a2a381173a757f1645cdb730387ef3626f50f79f70a5495d48d50e5d7df844a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26313267195,
+      "end": 26317959826,
+      "bytes": 4692632,
+      "sha256": "9b80e024fc174dfb6925595aab6396d91250d3e214721733b75730bf4dd32c91",
+      "uncompressedSha256": "862465462999350fb8f6eda2776b4d7808debd02ce60d7ac49441a2f22477431"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26317959827,
+      "end": 26322645872,
+      "bytes": 4686046,
+      "sha256": "1209d4bc6925eee31d7484c4aa098794ee8db0da7331db07e4c1c872d2900ea4",
+      "uncompressedSha256": "2374b877ea45dd9f6d903251a10719ae07a09ab95894ed35644fcb87d5fe8a08"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26322645873,
+      "end": 26327327987,
+      "bytes": 4682115,
+      "sha256": "d7afb6b8ec4282a2e856d80197fdb5175900efae73239402ec83b9f46df1e83e",
+      "uncompressedSha256": "1b06e58af44f068d479e452f2713cace2219bbd3ca8c42049b4fa23a14d82e51"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26327327988,
+      "end": 26332009304,
+      "bytes": 4681317,
+      "sha256": "d28e52b5f0a3c48814d598ff329b7a8823b07f75b1002da4bdbeb9111576af1b",
+      "uncompressedSha256": "10c9d0e2e9e8163e26dd8de9cd6c9dbb6c9e00fea97c250969a137efcd89571c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26332009305,
+      "end": 26336702045,
+      "bytes": 4692741,
+      "sha256": "e2b303e0d2e69777b98ac297e26cb277d3fecc8726120a7a951d6709c8057f31",
+      "uncompressedSha256": "96124a7c83b00781d2f9098e455f7c2f49a7105caa9f30698cb3776782a3df89"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26336702046,
+      "end": 26341394706,
+      "bytes": 4692661,
+      "sha256": "ab28b8b437e04322afb33ef81fc5c20b2daba80a4177c90b93ae04a576c6a24c",
+      "uncompressedSha256": "7ee0d96c3ad90d5c93550b07326b688fd3f16f7d2aad63ed8f55f7fbdc0e2984"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26341394707,
+      "end": 26346090952,
+      "bytes": 4696246,
+      "sha256": "aa8bb4065a26dacb70a04ad68841b76be715a76e814bafa7c447159dd89d889f",
+      "uncompressedSha256": "55ccee16de9969e06d1b64145a1a71608e5a7ff04061e1cb7fefddb4190465d1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26346090953,
+      "end": 26350784143,
+      "bytes": 4693191,
+      "sha256": "d40160f83ca66b70ae33f17e73b11c38ac1851b5deb2d3e1a5820196cb5284c3",
+      "uncompressedSha256": "8d352f56badcb7152f70e27d57dfc5ab06a2bfedd69315e9f2155f8d4c2fe138"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26350784144,
+      "end": 26355483059,
+      "bytes": 4698916,
+      "sha256": "f3a5c5b9bcc4b52765f17b10961da6f237eb1464b44ac7b9827617c08fbc0f85",
+      "uncompressedSha256": "c7c6e94ba222787a11f4dc918fcbfff6d8969324d10c5eaae9294c83eb055922"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26355483060,
+      "end": 26360181284,
+      "bytes": 4698225,
+      "sha256": "0a77b0072cd559f54bac7b1f9c8dcff5bea3f26dbeb657c33a38a3113615828e",
+      "uncompressedSha256": "8a25f2788e99668d1c4878b7d21ca8b8aa91b851f5593b2e8a6876900ffeb344"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26360181285,
+      "end": 26364879389,
+      "bytes": 4698105,
+      "sha256": "c071de46927c15fa4205dcb6167098f2d3cfb8867c9ab17ef907da679215110f",
+      "uncompressedSha256": "e6be6898e6b1db5e0580a92b14a4480e11ba54f1e6a5aade8d19af1156893ba7"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26364879390,
+      "end": 26369588330,
+      "bytes": 4708941,
+      "sha256": "f097d5574da4a7b3841366e2f6c6f4cdd3106e42934613287595521804199618",
+      "uncompressedSha256": "322fd10c2a7265811f0770998a7bb34a68e9e0a81fe417667f2c4f49cd2728b7"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26369588331,
+      "end": 26374293565,
+      "bytes": 4705235,
+      "sha256": "f115d769890eb531a3198e7d4e8dde66fd522bf42071f6b940cc74e9a672351a",
+      "uncompressedSha256": "8c656585781e873524a02c6b5a0eb531c18bf4486c2887ce3c6e3af540e5825a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26374293566,
+      "end": 26378994676,
+      "bytes": 4701111,
+      "sha256": "5af1d75b7fa7dce73314995953e2b7c5162cd4ac5ece5bbe0e1affbdfb99f03c",
+      "uncompressedSha256": "96e768f0df3f010347366e3169ed03a08d250b3b9575bb5d6d15d99b6bff9316"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26378994677,
+      "end": 26383704970,
+      "bytes": 4710294,
+      "sha256": "c9da42805f5f80cb77890674e42eca1359a29d49ffb3c3aef4dfec7330774327",
+      "uncompressedSha256": "0ae68d060d660ac52aef77a0ea1bb12728d4de973cbd01f81a88c92fd60ab738"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26383704971,
+      "end": 26388410490,
+      "bytes": 4705520,
+      "sha256": "302a47522df7f392eff4ad3c2c13860add63f0ee90445fe553f7caa1c990e887",
+      "uncompressedSha256": "cf71c45b783bd3e464eb14465b86a17f79d2642e6542d0e661f5363c46075f8a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26388410491,
+      "end": 26393119126,
+      "bytes": 4708636,
+      "sha256": "5bd8c7bdbb7cfd590456c327a12d5fac1c1b82507fafd65946692418dca0db55",
+      "uncompressedSha256": "8a36db685e915536c51d86b8aacd6f03ef4ce7eb5ad712afcdb5585a6376a184"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26393119127,
+      "end": 26397830473,
+      "bytes": 4711347,
+      "sha256": "b5df361bd722f0ea236e5d761ab31eed26cfa9228c7d82359e39a1e344f3c0d3",
+      "uncompressedSha256": "8d991a31cfa56252509683aa25041ebcd44e0bee3bd6e61ca2e0a894b641bab4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26397830474,
+      "end": 26402540870,
+      "bytes": 4710397,
+      "sha256": "5760da6fd0a1afd9ee4735067baa78ca32fd8d09e768a3b17b95b7648e74f0e8",
+      "uncompressedSha256": "264d784b2ddcd7bc4599916fd0833c900c613e1b8c606184e4d7fcc651a22fb3"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26402540871,
+      "end": 26407251253,
+      "bytes": 4710383,
+      "sha256": "814a28755dcc72d4dd80718a0c951be11f813f9fe7c2560bbed9910958d70575",
+      "uncompressedSha256": "7ccc245e5d92c15767064b500c3a1b1b334111a7645661d8dfb52963f2cc1684"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26407251254,
+      "end": 26411958853,
+      "bytes": 4707600,
+      "sha256": "2abf4dfda51a20da0373c1d97de5a3da8bbf983eb6271a4022600e6dca4415e7",
+      "uncompressedSha256": "ebc4ae62df9a30d2a98782c6caf1c56a953a5b85539f4a37a051633b44e65e24"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26411958854,
+      "end": 26416667083,
+      "bytes": 4708230,
+      "sha256": "7ae0d5ad9dd073bec44760ec4d3c8b60f781ba66feb09bcd5fbbce469e7de6b3",
+      "uncompressedSha256": "6b334b6a0d978b4c39ed3adc742a32136169b19f80888efd4be966f549a9eff2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26416667084,
+      "end": 26421370911,
+      "bytes": 4703828,
+      "sha256": "3cc07db90b01beef1c5dc5f1fa346f1f19a354d21f72959c32ae6488817939b6",
+      "uncompressedSha256": "8ebfcc0be2dd535dd2817d5de29be49af975e49b95e2db92123bef5c1962b265"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26421370912,
+      "end": 26426078717,
+      "bytes": 4707806,
+      "sha256": "234e728d1bb379139ed1c4d733cee929ec4523b2af6931a204d6b001f09799a5",
+      "uncompressedSha256": "a6ecab7428ab4b3f88182b72b290849fc0812ccdcb5faa618e6d64cc048d3a7b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26426078718,
+      "end": 26430787253,
+      "bytes": 4708536,
+      "sha256": "42de69e896ed6e68937dac240c643be117fd3228e33759ef6bb88317d598aff6",
+      "uncompressedSha256": "4aa37e7d71231a38452f834448173ba1be6d6c5ecd11fff74741c5bf06ceafbb"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26430787254,
+      "end": 26435497602,
+      "bytes": 4710349,
+      "sha256": "0bda22a01e7def7fb6e520e54f7121d0edd243080a464b9350d66efb93fa0dbf",
+      "uncompressedSha256": "7d49f9432b8939fe9c81395f8d3d27821965a1b2bf28b70bfc06c57f39546e85"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26435497603,
+      "end": 26440207718,
+      "bytes": 4710116,
+      "sha256": "30882fa07938344dc0817195973c1084f6e0dc6ad491ecc5a356ffe395556c21",
+      "uncompressedSha256": "afe260cdf6e792295e07c891554e5b7a5e396d43a3565aec27231e484201bfbc"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26440207719,
+      "end": 26444923650,
+      "bytes": 4715932,
+      "sha256": "eaf6dbf8d997f8b97f1fb62617d2e98e813c5d17c354799d4a70ebba98e25291",
+      "uncompressedSha256": "224097b716400c1211fc1974f36acdf1377f01d47afb4e7134b9ca8d4b8c6400"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26444923651,
+      "end": 26449641549,
+      "bytes": 4717899,
+      "sha256": "cc73aef7cdbfc39532cd0d0881974ed443d83229ca074fccccfa8e07e1ab7c07",
+      "uncompressedSha256": "b501f2f90363bd64f8046a9ce04eb00b02dcddb2a497aff6f8dbae06003851ed"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26449641550,
+      "end": 26454357952,
+      "bytes": 4716403,
+      "sha256": "c36f340b23c7a56e4668d9d4f92406c66eaf1558e1cbac73f57f66bb985ec788",
+      "uncompressedSha256": "dc1e8ebfa062e7e9afc530f4c171467b9dd87da189fdbdbd9dd71b485c72486e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26454357953,
+      "end": 26459069249,
+      "bytes": 4711297,
+      "sha256": "5681d07d9af7c7773e0d21c0c697af5bbe66d3c6a5f2e3a94c9627b4303b9543",
+      "uncompressedSha256": "d7c64a7ff634ec8aee7cb8b6af0779d3e73a361ea887dbffadd7e7b4041fdbd6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26459069250,
+      "end": 26463780571,
+      "bytes": 4711322,
+      "sha256": "49026dfab5844e77eb76eb4b9357df698f7197c6090336285912d26968b271a5",
+      "uncompressedSha256": "432b555513d1c5427e07ab1afa9980e0cf6354f632c4723f05ff3b77bc511b18"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26463780572,
+      "end": 26468493437,
+      "bytes": 4712866,
+      "sha256": "cb27a9b2a9d2bf41ff81c2a4e8dd44b1d0175983465345b4be28e14eee81602e",
+      "uncompressedSha256": "df715849f198dfd5a7c04117153b847b8ebf3bf2db3f92b36584fdbe09255c18"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26468493438,
+      "end": 26473223117,
+      "bytes": 4729680,
+      "sha256": "2a0366c41ee8185913cade4517dd804e19ab2301ace410af0f22e98b45e7d4a0",
+      "uncompressedSha256": "51a887d8c2d50558627735582454272525dac2ddbe0997eb4d71ee29357249e0"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26473223118,
+      "end": 26477942710,
+      "bytes": 4719593,
+      "sha256": "c3ad45536e79f2389938451171a6e51289eff5a959e87d49d733719ec5097aa5",
+      "uncompressedSha256": "2e9653ef18176f91ba19249a17341f3e93834bcf3222e51b0e473d490a44e8e0"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26477942711,
+      "end": 26482654939,
+      "bytes": 4712229,
+      "sha256": "4ea783ec6c8f1c2601e4509446f9ed66c783183c455e76f7a59294067430855f",
+      "uncompressedSha256": "c9c57d8673342c6a542a37d01023a8380fa6b02d0287271008457e8dc2de11a2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26482654940,
+      "end": 26487367093,
+      "bytes": 4712154,
+      "sha256": "ea99b1f91b82c55e2ebf0b080fd13c526511a65ca32d3d77c58f57fd68e51131",
+      "uncompressedSha256": "97e5d5b8c2a80384734e052caf903f4e851a9fbd74b9e419efb46312aa0de6e7"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26487367094,
+      "end": 26492083186,
+      "bytes": 4716093,
+      "sha256": "83854542591fc3f2cfbbcdc16c7d5fc93da7200057ab420a25eba556c7955125",
+      "uncompressedSha256": "9f48050269402f486e49928a5deae162add299584bc4bb2c3bb3a3f2b3f513d2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26492083187,
+      "end": 26496787743,
+      "bytes": 4704557,
+      "sha256": "add3c47bbc39407e8037c4dc8441a1541bb2e66a4699ed7673899f823cb63f59",
+      "uncompressedSha256": "47c03a0cb151a6488c5cb8c8a62845332a2a2143fc2fcee018a6f84482b8d410"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26496787744,
+      "end": 26501506492,
+      "bytes": 4718749,
+      "sha256": "8684572ca0446a8972c89132579827105537fa7655da4cea5d139e5479c40dc4",
+      "uncompressedSha256": "0dfc38227fa830084c9692a0a070c010989fe463f6d8625f379313c5640eb105"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26501506493,
+      "end": 26506218196,
+      "bytes": 4711704,
+      "sha256": "72c2d221fdc0b2a2983d3be05be439f31510bc8f75bfaeadf199eefd416ff4f4",
+      "uncompressedSha256": "c1e9a64a780c4a831540e1f27d87913133beac14a102b00249924287fd099e28"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26506218197,
+      "end": 26510917194,
+      "bytes": 4698998,
+      "sha256": "ace8de47add5f54aac71d6039485e5f4222e43b31d511a501364862b9b25ef94",
+      "uncompressedSha256": "ed73368daaecd510bd936f8f86da7548d516cf024643b50fbc341705c57c16b1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26510917195,
+      "end": 26515623386,
+      "bytes": 4706192,
+      "sha256": "ba4570b4d47b2babc6c1995f3fbfa9c8013b3569f34e9742b3537a1b374463ef",
+      "skip": "registered"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26515623387,
+      "end": 26520349375,
+      "bytes": 4725989,
+      "sha256": "180959c2225f13e222f468e0959093b53a06cee2ae3a2c3f58bc626cdb7d1a8d",
+      "uncompressedSha256": "f4242cdf302f286fe86ed2a2800bd7c681256c1d10219b3e22c726dfa95198ad"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26520349376,
+      "end": 26525062883,
+      "bytes": 4713508,
+      "sha256": "0cd9a408d8c3c0c6701e688815cd66e847e21ed4cf3c41b45f4c98f27b76a783",
+      "uncompressedSha256": "633d6d6fcf47a80ca8ab4020f0165c67baa5218507cfb808b582581358e66bd8"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26525062884,
+      "end": 26529772680,
+      "bytes": 4709797,
+      "sha256": "1a52925e7e1f05f205a9156436faaedfe033812903205d56ce5e90c3fa6ef301",
+      "uncompressedSha256": "211f620779a8ee303ac25dc00267872ebb61f48778cabbff12a2f08ee88a33ae"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26529772681,
+      "end": 26534486168,
+      "bytes": 4713488,
+      "sha256": "d53c903c9e56ca4eb2530109a8813c9e4056e107dde3174dec995e7a76c8ed70",
+      "uncompressedSha256": "61c366dffa8dfacc7efc05c54c5827670da0424a54af052bfa6631c828762a3c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26534486169,
+      "end": 26539190103,
+      "bytes": 4703935,
+      "sha256": "9f56a29da8ad9c8d9d94a0062e125a56c87e58dca49f9ee86ee9684f547ebe69",
+      "uncompressedSha256": "cb7351c5dadbeccbe9bb8adb4b5546f67186ac1bcee09a6b29a7dfece5bfe8aa"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26539190104,
+      "end": 26543902651,
+      "bytes": 4712548,
+      "sha256": "7b13f4f0cc88151d239218700b826f785594de2d4e5ea7b6a635513a54b799cf",
+      "uncompressedSha256": "03a57ef37178d0612a0211d2ab0dee796233220d323c4773911e717473bc0c40"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26543902652,
+      "end": 26548621455,
+      "bytes": 4718804,
+      "sha256": "4ea94af7b529a06530889be5993f08f52ddbac0eca46e153dac9a43a7343a734",
+      "uncompressedSha256": "ea764275df29f553fc87f6d7b9560c867801df0d1b1b618c7dd0dc2fb46d6c3e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26548621456,
+      "end": 26553341644,
+      "bytes": 4720189,
+      "sha256": "b5ee813bd32c93119ca8a74e4dfeb2affc8aaebff022f3fa86ca6babb2decb3b",
+      "uncompressedSha256": "88af60c4c11a562e9830503753d8f24d6824ccf1af34057a82fd398f948e9633"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26553341645,
+      "end": 26558057754,
+      "bytes": 4716110,
+      "sha256": "d321ead5c37f2ed61622557fb4cbce85288f8f21bac6b8112e6e32ade1a6b488",
+      "uncompressedSha256": "1f5fbe8763b9609c0b1b73f0c7933d5d3d3607d42aed5b3a778c6dd10a8f07ff"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26558057755,
+      "end": 26562775168,
+      "bytes": 4717414,
+      "sha256": "6021a25172593233335a99c99e47192e451eda63987a112e4a4fc6886f697bb6",
+      "uncompressedSha256": "59ef971c642d8e44f2f6a59024d284e22a8af89aa0d619110e5d3f0e5c50b394"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26562775169,
+      "end": 26567493414,
+      "bytes": 4718246,
+      "sha256": "142f378b23961a44f2c2157abffaf00e54ae17b52a4ade19fd649c69393f42db",
+      "uncompressedSha256": "9913a3ecaeea7e4a300d7f573a555c5a40b359ed3de95ead983d36bb5ae1ed8f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26567493415,
+      "end": 26572211121,
+      "bytes": 4717707,
+      "sha256": "4ce7e437791be0432bfad360ff7c8052a380dc758f8ede723a390191af34c24e",
+      "uncompressedSha256": "d09ac6b23742cec146c69c405091ff9e7c529f7702e7a8f5fcdb162801adccf0"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26572211122,
+      "end": 26576928384,
+      "bytes": 4717263,
+      "sha256": "47cd051879ef28af1573959ee616b976f0bc4adbccffc56abb5d840538b3956e",
+      "uncompressedSha256": "9e0a8e4fd5f8529c5362c6b1c817dc07c12e7db10c5be836dfb56a26046d75e6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26576928385,
+      "end": 26581657666,
+      "bytes": 4729282,
+      "sha256": "e8fd8cc8f2a6072eadc655efdcc43f8cfd0ed36d4456bcd2a52a92d32098e8a2",
+      "uncompressedSha256": "c45084a98a9d9517d1f81225bbced0be732a6e5ff6a3ff69b3a688b1645c5ac0"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26581657667,
+      "end": 26586377062,
+      "bytes": 4719396,
+      "sha256": "927a414d27af1fcfa334e9a8b73a93819ac596f06e3268fe506d50205387fe17",
+      "uncompressedSha256": "985e6295d8deaceede290cd485e27803ab1adcbd1831939bdbf22638a850ecb0"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26586377063,
+      "end": 26591101015,
+      "bytes": 4723953,
+      "sha256": "fc19ede9c3fc74f609e4dfae1ab81d0718383c46908e98e294a1da52bd1cd4ec",
+      "uncompressedSha256": "ce69b48cc66793b44f4f6f9f061f97d8c550d829a809c3532c0ecfac7744cb38"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26591101016,
+      "end": 26595830882,
+      "bytes": 4729867,
+      "sha256": "3b3840c54ddd295caecd3fc78e3f7b135c1ea3a9290e6ec8e7efd1f61f649164",
+      "uncompressedSha256": "a54d123d69d3453a31d730f8298bb39e0859033543ce3a219733d4c44218b4a2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26595830883,
+      "end": 26600553532,
+      "bytes": 4722650,
+      "sha256": "d48757421b3db5a88e4ee49a9cb3796b5810d154dbf6068af00e6615dc9d019f",
+      "uncompressedSha256": "b5b704d028dce82269f9f4eaa3c54402fe736e953ff90e20079d0cda3527af66"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26600553533,
+      "end": 26605268874,
+      "bytes": 4715342,
+      "sha256": "5b225798db58486e2ab05e320f8ffa3907b964c1e6ab7b0054b083cae278c3b0",
+      "uncompressedSha256": "3e851fbc77397f10c5a91bffe46735989db455ff5de26258ca7532315dcd1e88"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26605268875,
+      "end": 26610001633,
+      "bytes": 4732759,
+      "sha256": "ae901d17271438be41ee4f1df8cec6eeef24d4e05fb2a41bf974863c1ea82998",
+      "uncompressedSha256": "b4cfc90d9797bc5fb7b577ea035907362621387a408f56baadcd04460ba2a4a4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26610001634,
+      "end": 26614717024,
+      "bytes": 4715391,
+      "sha256": "24babb956c41c0846d894adb94e80e5e16011188bec3c1eb73030988103cf91b",
+      "uncompressedSha256": "60bb5fa7ea691cecf54ed7345adb77355738645c3666063e49956d5e833b2d5f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26614717025,
+      "end": 26619427735,
+      "bytes": 4710711,
+      "sha256": "79e8de1f15b772c24a3c35a628982f6587fe371d1956182265c71b50eb926341",
+      "uncompressedSha256": "158003731c39fe0adcab04563af334aeb6ddb735b4d6ba84ade611faa35ec6cc"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26619427736,
+      "end": 26624148389,
+      "bytes": 4720654,
+      "sha256": "e89b1fd9968bd09667b145212e02ba5d09ff0fd099ab602219a3a451133057e4",
+      "uncompressedSha256": "c1d8cc90b7d88560426d04f5aebb16c32d77951943ba5cd8bc91076519002336"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26624148390,
+      "end": 26628873425,
+      "bytes": 4725036,
+      "sha256": "15d169826d8a15aac6e7d3b7e760909d07e4ac807702e5bc8be1b65537e15bf2",
+      "uncompressedSha256": "156dde4338d975a625d9c67930bacfba70c91cd94b7226d4d05030bd9632124b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26628873426,
+      "end": 26633594137,
+      "bytes": 4720712,
+      "sha256": "b13d6e9c3fbad1edca7c2c79f00a7a8d109c2835158565de8d16c4b6a423181f",
+      "uncompressedSha256": "777bb47ca5d5897731c266b8fb7980659bf0437048329a0d587d6786274547f9"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26633594138,
+      "end": 26638308864,
+      "bytes": 4714727,
+      "sha256": "057cb959229aca5c3865a71431a6a0b439c544a8a816417c68b6d4d3c3189dab",
+      "uncompressedSha256": "63f5cdc30105e433b00c1a59f7b6996e55bc749dac4d01e787dc4ac9b442c7cb"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26638308865,
+      "end": 26643035216,
+      "bytes": 4726352,
+      "sha256": "bf45c1b7ced13da98941f318656bb1010851806bf4f800289105477191792b8a",
+      "uncompressedSha256": "48e10f146ac995f288a36cc0c2afcb2f0ee16804c4a34bdfae0676df879af4a2"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26643035217,
+      "end": 26647753206,
+      "bytes": 4717990,
+      "sha256": "fb80e752d6ee8a7dc5a8a71533dbc38d088cce60af52b1f05d76450ea78a89f1",
+      "uncompressedSha256": "db3c9f61df8a9eabb2fb1745709a003cbb1b02d23b8e46a9f52947005c9ace2a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26647753207,
+      "end": 26652477487,
+      "bytes": 4724281,
+      "sha256": "b827b1730d524996fd3341ea89b8ef9bbddd4961857942df25b3de451a25b19d",
+      "uncompressedSha256": "4f1416ea00f42c25c642ba15b8fd6f8364024fbda77ae8f3ba87b2ea92ab4b3f"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26652477488,
+      "end": 26657196894,
+      "bytes": 4719407,
+      "sha256": "499e085883a896dd87243009d4a4e82aca85688eda8c567db582a615d8132115",
+      "uncompressedSha256": "2069a64e50e6073ab437e5948628cc097755b3df65fcd5963e23f13f98957108"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26657196895,
+      "end": 26661922793,
+      "bytes": 4725899,
+      "sha256": "6de1452d28514453ea92b5c90777001e88a76f4effab91325efdb7277c731bd0",
+      "uncompressedSha256": "60e13b149964309728d6a4f47f3582711dda83c2d9d065b678c148643b74f75b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26661922794,
+      "end": 26666647199,
+      "bytes": 4724406,
+      "sha256": "01be52728487800a5be65a9c36ba3ec6ba4be6bb3bc0d1c2afd9499e12f774d1",
+      "uncompressedSha256": "9bf32acc67f66b7b2b4e221cb75f0927e9a39b0b110084e2a7428de63a302c10"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26666647200,
+      "end": 26671364748,
+      "bytes": 4717549,
+      "sha256": "467a42e4e96fc8ab1abdd90b875374609090230dd22362c6338e95d5e9fefffb",
+      "uncompressedSha256": "24dd34350aea95e49277717ad4864d2db21f455025c71c4596e7d2ba0310098a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26671364749,
+      "end": 26676074697,
+      "bytes": 4709949,
+      "sha256": "ccf1b4493ad5c1274fc26bd150dad548f0a60cece769afc03931cb759aac6d66",
+      "uncompressedSha256": "f465ead1101e93d9ae60787774b7b4ea1f0971a03a91c2dd9f0a738a84144218"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26676074698,
+      "end": 26680788485,
+      "bytes": 4713788,
+      "sha256": "d088ae11cf273a731791f61ff434b367ed82da8a118da279f00d2200738faedb",
+      "uncompressedSha256": "c0d776853edb485af2771c824231ec7ed67d893a035e307e4e1573e913028e06"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26680788486,
+      "end": 26685501575,
+      "bytes": 4713090,
+      "sha256": "83850b70e502e6f79abbbad2f99e2d958e273c6e66b1d2248b64e5135dc454c3",
+      "uncompressedSha256": "6a276fc88b534ed5620b0adf981f9f6a371c0c20fc673fb0743eaf6b7dfd1300"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26685501576,
+      "end": 26690210784,
+      "bytes": 4709209,
+      "sha256": "7a739d9fc2d99fd0519d9580cb4c359f5f2e790583dc3e2cb571a05981e27f62",
+      "uncompressedSha256": "8d50daab314770ca5ee5906df7dbfbd56cdb67df84ea3ec0c161fe4efd71013a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26690210785,
+      "end": 26694914541,
+      "bytes": 4703757,
+      "sha256": "c97021fb88733a93b1d030e794bd9fff6c1f35232a924eab65d554cb74228999",
+      "uncompressedSha256": "696e307558e3f426ba4796e1142e88d968f43d4f2ebfe757d089d08e61687acf"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26694914542,
+      "end": 26699629290,
+      "bytes": 4714749,
+      "sha256": "0487725b1ce2da6ffec39dbdf8b7a0c07b2d180b22d37b974d26a3837338b6bc",
+      "uncompressedSha256": "468159dd491294bc2ec96eb90f1609a5b734645cf2d9d3c58ecdafb7482f8b97"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26699629291,
+      "end": 26704334120,
+      "bytes": 4704830,
+      "sha256": "99511b83ef20721477e2ce67daed46131b771397dff46416784e121771379802",
+      "uncompressedSha256": "47b38826d4b39f7d2e3fb5168358867cfa55ed8631b496e526ab40bb96ed5712"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26704334121,
+      "end": 26709036370,
+      "bytes": 4702250,
+      "sha256": "9f95d7cf71e9310154d54d2aefea5734770e3397cc2e8166f9850ab29827f9da",
+      "uncompressedSha256": "f7b4432c77fb10f235dffce2e5c5f4a49c543789ce13cda0625813d50fdbc8d6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26709036371,
+      "end": 26713752021,
+      "bytes": 4715651,
+      "sha256": "1b83fb0fc03d44c346729a0ea0140a6ab3c8a8d56b1ca8b4b4635e313ba9fdfe",
+      "uncompressedSha256": "8c40bf3e29991d7c5b2b187e53efd0f6179206db343f8938b4ada195afc13ff9"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26713752022,
+      "end": 26718454693,
+      "bytes": 4702672,
+      "sha256": "ded6a2dcf81adbe34535a7674d455d1999d421eeacb388eded40dbc971437ea8",
+      "uncompressedSha256": "f1a52e903c0e6e2d6a3811ac10ebef2acc8026584e82cdc23b56900ae9e6ff57"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26718454694,
+      "end": 26723156584,
+      "bytes": 4701891,
+      "sha256": "0ab8972f6cc049c4b54bca1b6df6c46243300eb538360993063632327341dfaa",
+      "uncompressedSha256": "3817dec07e2fe88da34ab3a2bda166d58d2dc161d61c63a4c1a58f3b76833b79"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26723156585,
+      "end": 26727861015,
+      "bytes": 4704431,
+      "sha256": "8d7ff5690416a9aab8ab2ed8fb7a4e6030f4e91dc8f9ac27a306bfae9105dcac",
+      "uncompressedSha256": "bdb8eda08421a15a8221cf81ba2d3a4bdb01bfc158c0e53f91f5bb5eb200cb44"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26727861016,
+      "end": 26732563618,
+      "bytes": 4702603,
+      "sha256": "e980fb3b6ccb81588b77d91b6c6d19829f8fe64794d8a5e58588c8199e71bfa7",
+      "uncompressedSha256": "96f60e4f162aa62193d1acbd1d5c52edb2531f3b7ea3a5be9088265dcd94145c"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26732563619,
+      "end": 26737257424,
+      "bytes": 4693806,
+      "sha256": "6c2313e83cb903353121b6fef5b772fbdb52a8e150a2f7bc8eb199ce3d9520d6",
+      "uncompressedSha256": "eed41b2eea1f9e5b040218db7235b365874a7fb2fccc7a4c2b0ebe4ff6af57d6"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26737257425,
+      "end": 26741964453,
+      "bytes": 4707029,
+      "sha256": "e01b5a32368f78f06c671faaa277c20547837dc3f3990456366ca9c002a5d26f",
+      "uncompressedSha256": "7f9e5fff20938ee8a2c1f7fbdc63fb757d7f1360c28c3fd2d622aef8fe8de731"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26741964454,
+      "end": 26746674359,
+      "bytes": 4709906,
+      "sha256": "8a1aaa2832d081de1bfc1f9b44b580de1b65e5ee8a9e7eeb5e1e409917d44598",
+      "uncompressedSha256": "5a8c5b02e106635f88760dd7fb81cdfad70cc4ea3322f8da85e934823c8f5b41"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26746674360,
+      "end": 26751372350,
+      "bytes": 4697991,
+      "sha256": "01b31e620546c29f5e6b6bfe3b7b6b673b9efab5081ce2c112f2c6747fe5342f",
+      "uncompressedSha256": "8b3b191e838166b6bcd18ef21c039a191cb16aca19d50d3b19be2ef9d76e58ee"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26751372351,
+      "end": 26756068339,
+      "bytes": 4695989,
+      "sha256": "4b5b850c7c9963440c126c60dc09cd6398380e716a1c9ae8baf61996028073d9",
+      "uncompressedSha256": "7c9f65c7f8c11b8ddbf32d654df5a30560065b47825460a74e8bdf9fba0d1d10"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26756068340,
+      "end": 26760768671,
+      "bytes": 4700332,
+      "sha256": "ce86a56d1ce4da49e0de7e9f1be611367584fefab10948554573be918ec4006a",
+      "uncompressedSha256": "fbd13c8852acc7e7816fcfe70e00c29524273875651d79482d3305d2e462b72a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26760768672,
+      "end": 26765471724,
+      "bytes": 4703053,
+      "sha256": "67d18bef6e5db99ace49841b8b19f907ce97afde8c3a4b1ab4551f20c0f9713f",
+      "uncompressedSha256": "b6880e4d1f7b741f09a5a77e6b64f9954c35c8ea16d461b1d35425f19987005b"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26765471725,
+      "end": 26770173718,
+      "bytes": 4701994,
+      "sha256": "f6f358eb02b102c0360383eb0b906f3f34817f67a100b2d3b7431814cf34a1b0",
+      "uncompressedSha256": "2e362ea79a8c1131d640619bdab3bf8d6397fd43a280b344fedb90e39751de67"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26770173719,
+      "end": 26774872436,
+      "bytes": 4698718,
+      "sha256": "d800a6e935847c55a16ca3ba6f1242eb17b86a50a71358784924bffb6a4b19e4",
+      "uncompressedSha256": "155db73a190b1d09654b3eff3a67aa0a6935fe3389444f31b8d48b0718497054"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26774872437,
+      "end": 26779577274,
+      "bytes": 4704838,
+      "sha256": "7815c877bc5719d201c64ffc5dfbc1d865db3debfb257143c0cdb1c3b95c8fcb",
+      "uncompressedSha256": "b0f0007aa419c3a481b1a041ad6d6d0a1a1ac219e18a7a4022a095bf3477f3ed"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26779577275,
+      "end": 26784278295,
+      "bytes": 4701021,
+      "sha256": "2fecde684dc1a97d299f3fe9fcfc5c9249bf7929fe7989409b2d8b35a1612529",
+      "uncompressedSha256": "dc4f5f52bb53cf6789e5ed8b7bb7dfeb3e71c68905d5c10772b92501e8c42203"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26784278296,
+      "end": 26788971424,
+      "bytes": 4693129,
+      "sha256": "838b59da14e1bd9976133638702e1ae877228451760a00b321ee69ef82ae27b7",
+      "uncompressedSha256": "bd0b7cab1bfc473653cfa1c8fa72645403aef32b0e09aaa8045394e141e0092d"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26788971425,
+      "end": 26793665148,
+      "bytes": 4693724,
+      "sha256": "5f789ba25ccfbd83e21a2337cf4e67b7a4f3f7ef25ae570474b1b6778e69ab33",
+      "uncompressedSha256": "b76a3ae76213538553795d106ee9bcf6ccf4cfe996513ab96975e4de373ea3bc"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26793665149,
+      "end": 26798367566,
+      "bytes": 4702418,
+      "sha256": "11a32d5d14e4c383112b1d723f4b65c53faa8291a389b2ddeb92ac0ac69f26fd",
+      "uncompressedSha256": "e830bfb4d219ea49931cdd75993b1519da08f1ad4e63ef268c4b1c3776e55417"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26798367567,
+      "end": 26803068107,
+      "bytes": 4700541,
+      "sha256": "2351438bd6ba610482fe0262df9839f26558da749879459fa80e029142f8afb7",
+      "uncompressedSha256": "afd265d4138dc32d51f79e168f0e7e94df5cbc39cb04970d4287c8146eda6a0d"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26803068108,
+      "end": 26807779101,
+      "bytes": 4710994,
+      "sha256": "c1c7799aaad0fc506a02a8654a79a6c5cacb4cb68785feed38f85f941cc6ef56",
+      "uncompressedSha256": "c481199b603e2d34ae6623deacad3922bce5a8b7853daccc03cf70fff5c0358e"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26807779102,
+      "end": 26812483512,
+      "bytes": 4704411,
+      "sha256": "4ab14275042f779da5f0b8664994db337f21bee4500cca256aba09196452a0b5",
+      "uncompressedSha256": "426ce64c9bffa0fabd7bf774c1282f8aa85da00fe653c92b6ac2b16b079d1fb4"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26812483513,
+      "end": 26817189441,
+      "bytes": 4705929,
+      "sha256": "5a7079da6150c2ed15689097d799d857fdee62b53a63eafc6d969d3924576200",
+      "uncompressedSha256": "9ca3adc3de2a002fcbf442ee802cf1621ca8b9bcdcd1c557525f36752d630930"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26817189442,
+      "end": 26821899437,
+      "bytes": 4709996,
+      "sha256": "250ec947894a8f8e9738654b0bc972acb2724b431c784e6efb4dabdc71e65b65",
+      "uncompressedSha256": "1f5fe74b941b36fe993480ac6ca2ae066cc515ed713420ae927606a4b3930fbb"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26821899438,
+      "end": 26826608721,
+      "bytes": 4709284,
+      "sha256": "cd704c95270c2be3e207179669ae2098fa9c7f4a80f65793c08931e7132ef13d",
+      "uncompressedSha256": "1f186fd5b65b8d72f922f4d2cfbc8a973cef7fed1fd4e5e2407bcc8c658fe7ef"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26826608722,
+      "end": 26831311635,
+      "bytes": 4702914,
+      "sha256": "bc5b30afad6cffd19213773f932fff759e9903f38fb6d386c5ffb640adb2fd53",
+      "uncompressedSha256": "bf8fcc291b15c10125800e4a3e89d5efd0a60e019ebfaa8b7e3c6f51a888b4f1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26831311636,
+      "end": 26836008644,
+      "bytes": 4697009,
+      "sha256": "aced7e08bc2541eaa87703a5bb34d339f8479c9cb46c7ad6c4e2ed19e3be025b",
+      "uncompressedSha256": "e9e3f5266689a7e55490cf3d10ca82af2a8a414dd1d37f8d225effc5ef6dffc1"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26836008645,
+      "end": 26840711101,
+      "bytes": 4702457,
+      "sha256": "f6ccb66d2ec468c27eb47a75045ed5f9738fdbd036b49e4b91128dc558c57219",
+      "uncompressedSha256": "b2717bf379d3c7b8fe90396b735f676f4a2ea22eebb29a0b52f68d54bbe7c162"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26840711102,
+      "end": 26845413772,
+      "bytes": 4702671,
+      "sha256": "8209670090bbd31e22e0e41202914eb189dedfe123ebf022acad063adcf427b7",
+      "uncompressedSha256": "05412210d28be3c27b4f9d284637410e588b0f8fb40569492d8d7979e7c3021a"
+    },
+    {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-07.pgn.zst",
+      "archiveBytes": 29051046504,
+      "start": 26845413773,
+      "end": 26850114530,
+      "bytes": 4700758,
+      "sha256": "eef2617dfcb4315c5a4bf22b66743c2c84533ec63800fe405813fbbb67be4699",
+      "uncompressedSha256": "1448217d2e0f0367984a94438cbaa0af7e7690d2e55c5bfe9754f2dcb9bee815"
+    }
+  ]
+}
