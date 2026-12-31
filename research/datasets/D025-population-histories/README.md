@@ -42,7 +42,7 @@ planned, with no replacements. Exclude them from general totals.
 | General | 10,000 / 10,000 | 2,317 / 8,000 | 4,056 / 16,000 |
 | Additional below 800 | 76 | 0 | 34 |
 | Additional 800–999 | 369 | 0 | 0 |
-| Games scored when complete | 31,335 | 6,951 | 12,270 |
+| Games scored | 31,335 | 6,951 | 12,270 |
 
 ## Collection and recovery
 
@@ -53,7 +53,16 @@ Nulls denote intentional omissions. Verify protocol, membership, history
 and restriction for compatible reuse through D024. Keep fit, calibration
 and evaluation observations in separate files.
 
-Target 50,556 cached games. Check collection status locally.
+[Collection](scores.json) at `3dcc8c6e` passed the 36-game pilot.
+It projected 2.51 hours for search and 236,711,843 checkpoint bytes.
+Including input checks and final verification the run took 10,109.747
+seconds with 235,006,894 compressed checkpoint bytes. All 50,556
+games passed legal replay. They included 1,616,871 nonforced decisions,
+2,326,509 engine calls and 328,517 cache hits. Matching digests for
+all checkpoint records, dataset binding and compressed and uncompressed
+scores were verified. The compressed score files total 21,370,563
+bytes. Keep these three partitions and the receipt-bearing hashes
+separate. No training or evaluation occurred in the collector.
 
 From the repository root, pause and wait for paused status before
 shutdown. An exclusive lock prevents concurrent collectors. Resume
