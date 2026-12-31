@@ -14,6 +14,15 @@ The material check adapts [E294](../E294-decisive-mistakes/audit.mjs) and [E289]
 
 A loose piece requires an immediately available favorable capture for the opponent and at least one legal alternative that avoids both such a capture and immediate mate. A missed favorable capture requires an available qualifying capture that does not give the opponent mate on the reply. A conceded mate requires a legal alternative avoiding mate on that reply. The algorithm checks mate in one only. It does not claim that surviving a turn saves a lost position.
 
+## Pretraining amendment · 2026-12-31
+
+Before E321 training, a synthetic audit of `411e8a13` found an asymmetry. The original missed-capture check excluded a capture that allowed immediate mate, but the material checks for taking or exposing a piece did not. The amended shared capture test rejects such captures **for both colors, actual choices and hypothetical alternatives**. The threshold, 17 fields and aggregation stay fixed. No game observations, model artifacts or evaluation results informed this correction.
+
+* From `k3r3/3R4/1K6/8/8/8/7Q/8 w - - 0 1`, Qe2 appears to expose the queen. After Rxe2, White has Rd8#. The queen is excluded from both White's exposure and Black's material opportunity. The separate mate checks remain active.
+* From `k3r3/3R4/8/K7/8/1n6/4Q3/8 w - - 0 1`, all five check evasions permit Rxe2. Only Ka6 and Kb6 answer that capture with Rd8#. Those two alternatives establish that the queen exposure after Ka4 could have been avoided.
+
+These are constructed legal diagrams with artificial loss values to exercise the detector. No claim is made about their engine evaluations or about captures that allow longer forcing sequences.
+
 ## Fields
 
 Every name below has the prefix `tactic_`. The denominator for per-decision measures is the number of nonforced decisions plus five. A conditional measure divides by the stated opportunity count plus three. These constants shrink sparse measurements toward zero and ensure finite output when there are no observations. Zero without opportunities is not evidence of mastery.
@@ -39,6 +48,6 @@ Overlapping adverse events count once. Skipping a recapture alone is not suffici
 
 ## Verification and cost
 
-Run `node --test --test-concurrency=1 research/experiments/E321-sf19-histories/mistakes.test.mjs` from the repository root. The [eight synthetic checks](mistakes.test.mjs) cover repeated and overlapping mistakes, legal recaptures and pins, a skipped recapture, missed and allowed mates, unavoidable threats, a poisoned capture, forced replies, en passant, castling, promotion, input alignment and timing.
+Run `node --test --test-concurrency=1 research/experiments/E321-sf19-histories/mistakes.test.mjs` from the repository root. The [ten synthetic checks](mistakes.test.mjs) cover repeated and overlapping mistakes, legal recaptures and pins, a skipped recapture, missed and allowed mates, unavoidable threats, poisoned captures on both sides and alternative defenses, forced replies, en passant, castling, promotion, input alignment and timing.
 
-The timing fixture generates 20 legal histories totaling 1,346 plies from seed 321. It measures one side per game, with one artificial costly observation per five decisions. After one warm-up, the median of three batch means was 4.22 ms per game on the maintained chess.js and 8.28 ms when the tests were separately run with the pinned E281 chess.js. Both passed. These local measurements exclude preparation, engine search and model fitting. They can vary with machine load, move count and frequency of costly decisions. They do not measure browser or production latency.
+The timing fixture generates 20 legal histories totaling 1,346 plies from seed 321. It measures one side per game, with one artificial costly observation per five decisions. After one warm-up, the median of three batch means for the amended code was 6.30 ms per game on the maintained chess.js and 5.94 ms when the tests were separately run with the pinned E281 chess.js. Both passed. The earlier eight checks at `411e8a13` took 4.22 and 8.28 ms per game respectively. These local measurements exclude preparation, engine search and model fitting. They can vary with machine load, move count and frequency of costly decisions. They do not measure browser or production latency.

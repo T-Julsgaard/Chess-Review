@@ -14,17 +14,18 @@ function after(b,m,test) {
 
 // E294-style legal recapture check. Count only captures of non-pawns,
 // crediting any immediate material already collected on the other side.
+// Apply the same mating-reply safeguard to both colors and all alternatives.
 function clean(b,m,credit) {
   if (!(value[m.captured]>=3)) return 0;
   const gross=gain(m)-credit;
   if (gross<3) return 0;
   return after(b,m,()=>{
-    if (!b._attacked(b.turn(),m.to)) return gross;
+    const replies=b._moves();
     let net=gross;
-    for (const reply of b._moves()) {
+    for (const reply of replies) {
       if (reply.captured && reply.to===m.to) net=Math.min(net,gross-gain(reply));
     }
-    return net>=3?net:0;
+    return net>=3 && !mates(b,replies)?net:0;
   });
 }
 const mates=(b,choices)=>choices.some(m=>after(b,m,()=>b.isCheckmate()));
@@ -92,10 +93,7 @@ export function mistakes(Chess,line,color,moves) {
 
       if (costly) {
         const flags=inspect(b,legal,move);
-        // A locally profitable capture that concedes mate on the reply
-        // cannot by itself support the missed-capture feature.
-        const miss=available && !took && legal.some(m=>opportunity(m) &&
-          !after(b,m,()=>mates(b,b._moves())));
+        const miss=available && !took;
         const skip=canRetake && !retake;
         missed+=Number(miss);
         skips+=Number(skip);

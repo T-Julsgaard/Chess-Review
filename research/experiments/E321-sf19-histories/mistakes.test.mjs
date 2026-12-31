@@ -66,11 +66,41 @@ test('unavoidable threats do not suffice, even with synthetic positive loss',()=
   const allMate=exercise('k7/3R4/1K6/8/8/8/8/7n b - - 0 1','a8b8','b').x;
   assert.equal(allMate.tactic_mateAllow,0);
   const poisoned=exercise('k7/3R4/1K6/8/8/8/5B2/7n b - - 0 1','a8b8','b').x;
-  assert(poisoned.tactic_offer && !poisoned.tactic_missed && !poisoned.tactic_adverse);
+  assert(!poisoned.tactic_offer && !poisoned.tactic_missed && !poisoned.tactic_adverse);
   const noEscape=exercise('r3k2r/8/8/8/8/8/8/K6R w - - 0 1','a1b1').x;
   assert(noEscape.tactic_checkLoss && !noEscape.tactic_loose);
   const forced=exercise('k7/R1K5/8/8/8/8/8/8 b - - 0 1','a8a7','b').x;
   assert(Object.values(forced).every(x=>x===0));
+});
+
+test('a poisoned queen is neither a viable material opportunity nor a loose piece',()=>{
+  const fen='k3r3/3R4/1K6/8/8/8/7Q/8 w - - 0 1';
+  const b=new Chess(fen);
+  for (const u of ['h2e2','e8e2','d7d8']) b.move(u);
+  assert(b.isCheckmate());
+  const white=exercise(fen,'h2e2').x;
+  assert(!white.tactic_loose && !white.tactic_major && white.tactic_mateMiss);
+  const black=exercise(fen,'h2e2 e8e2','b').x;
+  assert(!black.tactic_offer && !black.tactic_taken && black.tactic_mateAllow);
+});
+
+test('poisoning an otherwise hanging queen is a valid alternative defense',()=>{
+  const fen='k3r3/3R4/8/K7/8/1n6/4Q3/8 w - - 0 1';
+  const b=new Chess(fen);
+  assert(b.isCheck());
+  // Every legal evasion permits the same rook capture. Only two punish it.
+  const punish=[];
+  for (const m of b.moves({verbose:true})) {
+    b.move(m);
+    b.move('e8e2');
+    if(b.moves().includes('Rd8#')) punish.push(m.lan);
+    b.undo();
+    b.undo();
+  }
+  assert.deepEqual(punish.sort(),['a5a6','a5b6']);
+  const exposed=exercise(fen,'a5a4').x;
+  assert(exposed.tactic_loose && exposed.tactic_major && exposed.tactic_other);
+  assert(!exercise(fen,'a5b6').x.tactic_loose);
 });
 
 test('ordinary castling, en passant and promotion remain aligned',()=>{
