@@ -263,6 +263,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E327 | [Real-game offers](experiments/E327-brilliant-offers/RESULT.md) | reproduced | 81,465 D024 decisions | 22 local changes, two pass initial quality |
 | E328 | [Final real Brilliant labels](experiments/E328-real-brilliant-labels/plan.md) | registered | 22 changed decisions | Verify actual Brilliant eligibility |
 | E329 | [Offer stability at ten times the nodes](experiments/E329-brilliant-depth/plan.md) | registered | 265 screened D024 decisions | Test stability and serious reversals |
+| E330 | [Peer quality and large drops](experiments/E330-peer-quality/plan.md) | registered | D025 June reference, August comparisons | Test exceptional play and ordinary swings |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
