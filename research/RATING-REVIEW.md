@@ -6,6 +6,27 @@ in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
 **What the next decision depends on.**
+
+[E340](experiments/E340-peer-perfect/RESULT.md) measured the original
+failure mode directly in synthetic games. All 719 SF19 self-review
+decisions matched the engine. E315 still produced a median estimate of
+2050. RMS Peers rose on every supported self-review below 2000, but
+at 3200 there were too few comparable players in the existing pools.
+The extension can fall back to Moves only, which gave a median 2550
+when SF19 evaluated SF18 moves. Keep first-choice agreement, supplied
+account rating and inferred strength distinct. No precise human
+rating is implied by perfect engine play.
+
+[E336](experiments/E336-direction-risk/RESULT.md) tried to predict
+unsafe downward changes. Only 14 of 2,317 June calibration players
+received a cut. Five ended with larger errors and the model made no
+progress below 800. The new [persistence test](experiments/E344-persistent-errors/plan.md)
+compares concentrated errors with mistakes across several games.
+[July](datasets/D026-fresh-confirmation/README.md) is reserved for
+independent player comparisons. [E339](experiments/E339-peer-parity/RESULT.md)
+verified numerical parity for a compact Peers reader with no further
+search. Its in-memory timings do not establish browser response time.
+
 [E322](experiments/E322-weighted-histories/RESULT.md) showed why
 the overall number can be misleading. A residual model saved 8.2
 points of error overall but cost 4.5 below 2000 and further lowered

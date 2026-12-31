@@ -1,6 +1,15 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E340](experiments/E340-peer-perfect/RESULT.md) separated engine
+agreement, human strength and peer support. [E339](experiments/E339-peer-parity/RESULT.md)
+verified compact RMS scoring. [July](datasets/D026-fresh-confirmation/README.md)
+reserves 24,045 games for independent testing.
+[E334](experiments/E334-fresh-brilliant-labels/RESULT.md) found seven
+awards tied to unavoidable exposure, all in the middle bands.
+[E333](experiments/E333-fresh-verification/RESULT.md) replicated
+a reduction in preliminary eligibility disagreements from deeper checks.
+
 [E322](experiments/E322-weighted-histories/RESULT.md) rejected all 66
 weight and guard variants. [Compare effects](experiments/E322-weighted-histories/report.html).
 [E324](experiments/E324-peer-visibility/RESULT.md) found that showing
@@ -272,9 +281,18 @@ them separate from the coach lineage, even when their E-number is higher.
 | E330 | [Peer quality and large drops](experiments/E330-peer-quality/RESULT.md) | reproduced | D025 June reference, August comparisons | Blend lost 3.70 points against E313 |
 | E331 | [Targeted verification cost](experiments/E331-verification-cost/RESULT.md) | reproduced | 265 D024 cases and all 2,631 focal games for cost | Wider check merits replication |
 | E332 | [Independent offer screen](experiments/E332-fresh-brilliant-offers/RESULT.md) | reproduced | 383,004 August decisions | 119 changes, eight at award checks |
-| E333 | [Independent verification cost](experiments/E333-fresh-verification/plan.md) | registered | D025 August | Confirm wide policy |
-| E334 | [Fresh in-check labels](experiments/E334-fresh-brilliant-labels/plan.md) | registered | D025 check evasions | Test changes and positive controls |
-| D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330 and E332–334 |
+| E333 | [Independent verification cost](experiments/E333-fresh-verification/RESULT.md) | reproduced | 1,279 selected positions | 144 to 76 disagreements with a million nodes |
+| E334 | [Fresh in-check labels](experiments/E334-fresh-brilliant-labels/RESULT.md) | reproduced | 157 selected decisions | Seven removals, 38 controls preserved |
+| E335 | [RMS Peers confirmation](experiments/E335-peer-confirmation/plan.md) | registered | D026 July | Independent lower-rated performance test |
+| E336 | [Three-game correction risk](experiments/E336-direction-risk/RESULT.md) | development reproduced | 10,000 general June fit, 2,317 calibration | Deferred almost all corrections |
+| E337 | [Isolated Peers projection](experiments/E337-peer-runtime/RESULT.md) | synthetic checks | 14 tests on authored inputs | Lazy loading, retry and isolation |
+| E338 | [Promotion alternatives](experiments/E338-brilliant-promotions/RESULT.md) | reproduced | 18 constructed configurations | Six restored local saves, four with recapture risk |
+| E339 | [Compact Peers parity and cost](experiments/E339-peer-parity/RESULT.md) | reproduced | 5,000 integer queries | Identical behavior, 300,649-byte asset |
+| E340 | [Perfect-play scoring](experiments/E340-peer-perfect/RESULT.md) | reproduced | 48 synthetic SF19 reviews | E315 median 2050 despite perfect agreement |
+| E341 | [One-move response](experiments/E341-move-response/plan.md) | registered | D026 July | Separate true ties from rounding |
+| E344 | [Persistent errors](experiments/E344-persistent-errors/plan.md) | registered | D025 June, D026 July | Learn from mistakes repeated across games |
+| D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336 and E344 |
+| D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | membership reproduced | 8,000 general and 15 extra histories | E335, E336, E341 and E344 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
