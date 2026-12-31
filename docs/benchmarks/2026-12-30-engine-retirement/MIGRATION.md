@@ -4,6 +4,13 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Ninth round · 2026-12-31
+
+* [Three-game histories](../../../research/experiments/E321-sf19-histories/RESULT.md) and [offline comparison](../../../research/experiments/E321-sf19-histories/report.html). Direct history training roughly halved beginner error relative to averaging E315 but raised intermediate errors by 19 and 51 points. Extra tactical evidence showed no clear incremental benefit. The calibrated below-1000 rule found 24 of 194 general beginners with estimated precision 31%. Reject the replacement and automatic cuts. Test the effect of training weights on the middle bands.
+* [Recovery lifecycle](RECOVERY-LIFECYCLE.md) and [isolated proposal](RECOVERY-LIFECYCLE.patch). Both Chrome and Firefox reproduced an evicted item returning after restart, a discarded backup being saved again and a stale writer surviving identical removal and re-addition. The proposal blocked all three paths. Both passed seven forced restarts and 44 stored-record comparisons each. Resolve retention, stale checkpoint behavior and clearing during an active save. Test actual disk pressure, Edge and a single-engine package.
+
+Leave the current release, both engine bundles and Developer tools unchanged. The history test estimates recorded blitz ratings. Independent review of exceptional games remains open.
+
 ## Eighth round · 2026-12-31
 
 * [Direct rating bands](../../../research/experiments/E318-sf19-bands/RESULT.md) and [interactive results](../../../research/experiments/E318-sf19-bands/report.html). The frozen 19 Lite build supplied 114,322 decisions on 3,591 new players. The calibrated model placed 52.4% of general players in the correct band versus 52.7% for E315. Automatic cuts and confidence failed. Repeated games improved ranking but the calibrated under-1000 rule found just one of 1,200 general players after three games.

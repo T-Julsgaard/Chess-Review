@@ -10,6 +10,9 @@ for E315. Confidence and automatic cuts failed beginner checks.
 general errors at six games but no reliable confidence flag.
 [E320](experiments/E320-terminal-draw/RESULT.md) found no displayed
 effect from two raw changes across 10,320 sides.
+[E321](experiments/E321-sf19-histories/RESULT.md) roughly halved
+beginner errors using three SF19 games but hurt intermediates and
+lowered 149 already-low estimates. [Compare models](experiments/E321-sf19-histories/report.html).
 [E317](experiments/E317-beginner-intervals/RESULT.md) tested a targeted
 beginner correction on 1,930 fresh players and an earlier SF19 cohort.
 Beginner errors fell but estimates still missed the lowest band and
@@ -240,6 +243,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E318 | [Direct SF19 bands](experiments/E318-sf19-bands/RESULT.md) | reproduced | 3,591 new D023 games and D018 history diagnostic | Reject automatic cuts and confidence display |
 | E319 | [History and confidence](experiments/E319-history-confidence/RESULT.md) | reproduced | 2,215 D017 six-game histories | Reject confidence flag |
 | E320 | [Terminal draw sensitivity](experiments/E320-terminal-draw/RESULT.md) | reproduced | 5,160 D018 games across both methods | Zero displayed changes |
+| E321 | [Three-game SF19 histories](experiments/E321-sf19-histories/RESULT.md) | reproduced | 2,184 fitting histories, 806 calibration and 877 held-out D024 players | Reject blanket changes and beginner caps |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

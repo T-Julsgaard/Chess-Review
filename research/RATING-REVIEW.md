@@ -85,6 +85,17 @@ changes across 5,160 games after scoring insufficient-material draws
 at half a point. This does not explain the reported static rating
 on these games. Bot reviews remain outside this evidence.
 
+[E321](experiments/E321-sf19-histories/RESULT.md) trained directly
+on three games and tested 877 new players. Error fell from 400 to
+193 below 800 and 284 to 142 at 800–999 against the E315 average.
+Both intermediate bands got worse and 149 general estimates already
+at or below the account rating fell further. Repeated tactical mistakes
+were more common among beginners but added little predictive value.
+The under-1000 alert found 24 of 194 natural beginners. Estimated
+precision was only 31% after weighting. Keep the models and caps in
+[offline research](experiments/E321-sf19-histories/report.html).
+Test training weights before another fresh confirmation sample.
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.
