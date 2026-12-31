@@ -110,3 +110,12 @@ features, fits and analysis, in addition to the registered search.
 Independent main and replay runs must agree byte for byte before
 freezing selection or evaluating the next stage. No engine workers
 during fitting. Keep the two roles in separate artifacts.
+
+### Clarification before registration and training · 2026-12-31
+
+Require at least 25 observed calibration players per checked band
+and 100 on confirmation. The unrestricted diagnostic ranks direct,
+residual, tactical and matched averages including the combined fit.
+Exclude affine recalibration and every agreement variant from this
+diagnostic. These are still eligible for selection with all safeguards.
+Confirmation must fail closed if either frozen selection is missing.
