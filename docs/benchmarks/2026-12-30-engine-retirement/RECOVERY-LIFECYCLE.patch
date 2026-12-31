@@ -1,0 +1,213 @@
+diff --git a/analysis.js b/analysis.js
+index c5a8926..23bdb60 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -8982,8 +8982,72 @@ async function journalRequest(method, value) {
+   });
+ }
++// Prototype. A source must predate neither a storage reset nor the most
++// recent removal of its game. Only the last 512 removal fingerprints survive.
++const lifecycleKey = "reviewRecoveryLifecycle";
++const removalWindow = 512;
++async function readLifecycle() {
++  const value = (await browserAPI.storage.local.get(lifecycleKey))[lifecycleKey];
++  if (value === undefined) return null;
++  if (typeof value?.origin !== "string" || !value.origin ||
++      !Number.isSafeInteger(value.head) || value.head < 0 ||
++      !Array.isArray(value.removed) || value.removed.length !== Math.min(value.head, removalWindow) ||
++      !value.removed.every(key => typeof key === "string" && /^[a-f0-9]{64}$/.test(key)))
++    throw Error("Invalid recovery history");
++  return value;
++}
++async function captureLifecycle() {
++  if (!recoverySupported()) return null;
++  let ledger = await readLifecycle();
++  if (!ledger) ledger = await navigator.locks.request("chess-review-lifecycle", async () => {
++    const existing = await readLifecycle();
++    if (existing) return existing;
++    const initial = {origin:crypto.randomUUID(),head:0,removed:[]};
++    await browserAPI.storage.local.set({[lifecycleKey]:initial});
++    return initial;
++  });
++  return {origin:ledger.origin, head:ledger.head};
++}
++async function removalKey(ledger, id) {
++  const value = new TextEncoder().encode(ledger.origin + ":" + String(id));
++  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", value));
++  return Array.from(hash,n=>n.toString(16).padStart(2,"0")).join("");
++}
++async function wasRemoved(ledger, base, id) {
++  if (!ledger || base?.origin !== ledger.origin || !Number.isSafeInteger(base.head) ||
++      base.head < ledger.head-ledger.removed.length || base.head > ledger.head)
++    throw Error("Recovery history is incomplete");
++  if (base.head === ledger.head) return false;
++  const key = await removalKey(ledger,id);
++  return ledger.removed.slice(ledger.removed.length-(ledger.head-base.head)).includes(key);
++}
++let activeImportBase;
++async function runAtImportBase(base, run) {
++  if (activeImportBase) return false;
++  activeImportBase = base;
++  try { return await run(); } finally { activeImportBase = null; }
++}
++// Share a backup identity between retries and later saves of one mounted source.
++// An old tab cannot recreate a retired checkpoint just by asking to save again.
++const reviewBackupOwners = new WeakMap();
++function reviewBackupOwner(source) {
++  let owner = reviewBackupOwners.get(source);
++  if (!owner) {
++    owner = {id:crypto.randomUUID()};
++    reviewBackupOwners.set(source, owner);
++  }
++  return owner;
++}
+ async function withCheckpoint(kind, payload, commit) {
+   if (!recoverySupported()) return commit();
+-  const id = payload.checkpointId ??= crypto.randomUUID();
++  const owner = kind === "save" && payload.source ? reviewBackupOwner(payload.source) : null;
++  const id = payload.checkpointId ??= owner?.id ?? crypto.randomUUID();
+   return navigator.locks.request(recoveryLock(id), async () => {
++    if (owner?.version) {
++      const current = await journalRequest("header", id).catch(() => null);
++      if (current?.version !== owner.version) {
++        payload.failed = payload.retired = true;
++        return false;
++      }
++    }
+     let written = false;
+     try {
+@@ -8996,5 +9060,12 @@ async function withCheckpoint(kind, payload, commit) {
+     }
+     const ok = await commit();
+-    if (ok && written) await journalRequest("delete", id).catch(() => {});
++    if ((ok || payload.evicted) && (written || owner?.version)) {
++      await journalRequest("delete", id).catch(() => {});
++      if (owner) owner.version = null;
++    } else if (owner && written) {
++      // Only a failed save needs a version check on the next attempt.
++      const current = await journalRequest("header", id).catch(() => null);
++      owner.version = current?.version || "unverified";
++    }
+     if (!ok && !written) payload.noCheckpoint = true;
+     return ok;
+@@ -9014,5 +9085,10 @@ async function replayWork(entry) {
+     if (!Array.isArray(library)) return false;
+     S.library = library;
+-    return libraryImport.resume(payload);
++    const ledger = await readLifecycle();
++    const eligible = [];
++    for (const row of queue)
++      if (!await wasRemoved(ledger, payload.base, row.meta.gameId)) eligible.push(row);
++    if (!eligible.length) return true;
++    return runAtImportBase(payload.base, () => libraryImport.resume({...payload,queue:eligible}));
+   }
+   if (kind !== "save") return false;
+@@ -9131,4 +9207,6 @@ function renderReviewSaveStatus() {
+   const retry = UI.saveStatus.querySelector("button");
+   if (failures.some(snapshot => snapshot.noCheckpoint)) UI.saveStatus.firstChild.textContent = "Unsaved. No restart backup. Retry before closing.";
++  if (failures.some(snapshot => snapshot.retired)) UI.saveStatus.firstChild.textContent =
++    "Backup is unavailable or has changed. Open the game again before saving.";
+   retry.textContent = busy ? "Saving…" : "Retry saving";
+   retry.setAttribute("aria-disabled", String(busy));
+@@ -9143,16 +9221,39 @@ function updateLibrary(update, analysisWrites = {}) {
+   const commit = async () => {
+     const stored = await browserAPI.storage.local.get("library");
+-    const current = Array.isArray(stored.library) ? stored.library : S.library;
+-    const change = await update(current);
++    const guarded = recoverySupported();
++    const ledger = guarded ? await readLifecycle() : null;
++    if (guarded && (!ledger || (stored.library != null && !Array.isArray(stored.library))))
++      throw Error("Missing or invalid library history");
++    const current = Array.isArray(stored.library) ? stored.library : guarded ? [] : S.library;
++    const change = await update(current, ledger);
+     if (change.alreadySaved) return true;
+     const next = Array.isArray(change) ? change : change.library;
+     const writes = Array.isArray(change) ? analysisWrites : change.analysisWrites;
+     const { library, dropped } = trimLibrary(next);
+-    await browserAPI.storage.local.set({ ...writes, library });
++    const removed = new Set(dropped);
++    if (ledger) {
++      const kept = new Set(library.map(row=>String(row.id)));
++      for (const row of current) if (!kept.has(String(row.id))) removed.add(row);
++    }
++    const items = {...writes, library};
++    if (ledger && removed.size) {
++      const ids = new Set();
++      for (const row of removed) {
++        ids.add(String(row.id));
++        if (row.meta?.gameId) ids.add(String(row.meta.gameId));
++      }
++      for (const id of ids) {
++        ledger.removed.push(await removalKey(ledger,id));
++        if (!Number.isSafeInteger(++ledger.head)) throw Error("Recovery history exhausted");
++      }
++      ledger.removed = ledger.removed.slice(-removalWindow);
++      items[lifecycleKey] = ledger;
++    }
++    await browserAPI.storage.local.set(items);
+     // Advance the base only after a successful write, still under the lock.
+     change.committed?.();
+     S.library = library;
+     renderLibrary();
+-    for (const rec of dropped) _libraryCleanup.add("analysis:" + rec.id);
++    for (const rec of removed) _libraryCleanup.add("analysis:" + rec.id);
+     const retained = new Set(library.map(rec => "analysis:" + rec.id));
+     for (const key of retained) _libraryCleanup.delete(key);
+@@ -9176,5 +9277,5 @@ function persistReviewSnapshot(snapshot) {
+   const commit = async () => {
+     let resolvedId = snapshot.id;
+-    const saved = await updateLibrary(async library => {
++    const saved = await updateLibrary(async (library, ledger) => {
+       if (!snapshot.rec.meta.gameId) {
+         const same = library.find(game => game.pgn === snapshot.rec.pgn && (game.id === snapshot.id || (typeof game.id === "string" && game.id.startsWith(snapshot.id + ":"))));
+@@ -9185,4 +9286,17 @@ function persistReviewSnapshot(snapshot) {
+       // Web Locks serialize writers but cannot tell whether an older tab or
+       // delayed Retry is about to replace a different review of this game.
++      if (ledger) {
++        try {
++          if (await wasRemoved(ledger, snapshot.source.base, resolvedId) ||
++              (snapshot.source.id !== resolvedId && await wasRemoved(ledger, snapshot.source.base, snapshot.source.id)))
++          {
++            snapshot.evicted = true;
++            throw Error("Review was removed");
++          }
++        } catch (error) {
++          snapshot.retired = true;
++          throw error;
++        }
++      }
+       const key = "analysis:" + resolvedId;
+       const current = (await browserAPI.storage.local.get(key))[key];
+@@ -9281,5 +9395,8 @@ function saveToLibrary() {
+ let libraryImport = null;
+ const libraryImportHooks = {
+-  checkpointImport: (work,run) => withCheckpoint("import",{...work,protocol:importProtocol()},run),
++  checkpointImport: async (work,run) => {
++    const base = await captureLifecycle();
++    return withCheckpoint("import",{...work,protocol:importProtocol(),base},() => runAtImportBase(base,run));
++  },
+   settings: () => S.settings,
+   workers: () => engineWorkerCount(S.settings.engineWorkers),
+@@ -10142,10 +10259,13 @@ async function applyGame(payload) {
+     if (selection !== _librarySelection) return;
+   }
+-  mountReviewGame(payload, positions, saved, wasBlank);
++  const base = payload.source === "import" && activeImportBase
++    ? activeImportBase : await captureLifecycle().catch(() => null);
++  if (selection !== _librarySelection) return;
++  mountReviewGame(payload, positions, saved, wasBlank, base);
+   if (payload.brilliantMove) jumpToBrilliant(payload.brilliantMove);
+   if (wasBlank && payload.source === "archive") revealLoadedMoves();
+ }
+
+-function mountReviewGame(payload, positions, saved, wasBlank) {
++function mountReviewGame(payload, positions, saved, wasBlank, base) {
+   if(wasBlank){setBlankWorkspace(false);renderCoachAvatar();}
+   resetReviewGame();
+@@ -10184,5 +10304,5 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
+     && S.library?.some(rec => rec.id === currentGameId() && rec.pgn === saved.pgn);
+   S.protectSavedReview = saved != null && !restored && !collision;
+-  S.reviewStorageSource = {id:currentGameId(), json:restored ? reviewStorageValue(saved) : undefined};
++  S.reviewStorageSource = {id:currentGameId(), json:restored ? reviewStorageValue(saved) : undefined, base};
+   if (S.protectSavedReview) {
+     S.analyzing = false;
