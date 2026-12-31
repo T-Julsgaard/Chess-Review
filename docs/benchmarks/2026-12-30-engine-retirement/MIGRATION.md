@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Eleventh round · 2026-12-31
+
+* [Moves only](../../../research/experiments/E325-population-histories/RESULT.md). August's 4,090 histories include 3,754 natural histories below 2000. The best unrestricted three-game fit reduced mean error in that group from 167.9 to 162.3. It still raised error by 15.4 at 1400–1799 and cut 391 already-low or tied displayed estimates. [Compare one and three games](../../../research/experiments/E325-population-histories/report.html). Keep the control.
+* [Peers](../../../research/experiments/E330-peer-quality/RESULT.md). The blend with the worst three decisions lost to the E313 smaller-swing model. Giving all large errors more weight via root mean square deficits scored 66.31% agreement below 2000, against 63.90% for E313 and 59.90% for current SF19. This was exploratory. [Compare game pairs](../../../research/experiments/E330-peer-quality/report.html).
+* [Brilliant moves](../../../research/experiments/E328-real-brilliant-labels/RESULT.md). One award depended on treating an unavoidable loss during a check evasion as voluntary. Separately, [deeper search](../../../research/experiments/E331-verification-cost/RESULT.md) of plausible offers and near misses reduced differences against a million-node reference from 33 to 18 in 265 selected positions. This measures search stability. It cannot settle award merit.
+* [Verification time](OFFER-DELAY.md). A resident Chrome worker took a median extra 213 ms per best move and 451 ms when a second search was necessary on these synthetic controls. Keep the finished review available during any deeper check. Test cancellation before proposing integration.
+* [Clearing saved reviews](RECOVERY-BOUNDARY.md) also needs to account for [unopened jobs](RECOVERY-HANDOFF.md). An isolated guard prevented five stale jobs from starting. A deliberate fresh launch still worked. These findings apply to an experimental clear command. No storage migration or package changes.
+
 ## Tenth round · 2026-12-31
 
 * [Training weights and safeguards](../../../research/experiments/E322-weighted-histories/RESULT.md). None of 66 history rules cleared the protections. Dropping every supplemental beginner still raised intermediate error. Compare a [fresh population](../../../research/experiments/E325-population-histories/plan.md) with E315 and frozen history controls.

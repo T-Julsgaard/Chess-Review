@@ -12,15 +12,26 @@ points of error overall but cost 4.5 below 2000 and further lowered
 116 estimates that were already low or tied. Removing the extra
 beginners from training did not fix the middle bands.
 [Explore all 66 variants](experiments/E322-weighted-histories/report.html).
-[E325](experiments/E325-population-histories/rules.md) tests a fresh
-training population and requires separate gains in the two beginner
-bands with no worsening in the middle bands or further cuts.
+[E325](experiments/E325-population-histories/RESULT.md) repeated that
+test on new players. Three-game error below 2000 fell from 167.9 to
+162.3. The unrestricted fit saved 105 points below 800 and 71 at
+800–999 but cost 15 at 1400–1799. For 391 players it lowered a displayed
+estimate already at or below target. The one-game alternative hurt
+both beginner bands. Keep the prior control. [Compare the 264 views](experiments/E325-population-histories/report.html).
 
 [Peers](experiments/E324-peer-visibility/RESULT.md) needs a separate
 decision. Of 39 ties in contrasting games, finer percentiles put 12
 in the expected order, reversed 23 and left four tied. Keep the
 display as it is. This mechanical contrast cannot substitute for
 independent assessment of the moves.
+
+[E330](experiments/E330-peer-quality/RESULT.md) tested Peers in
+2,130 comparisons below 2000. The proposed blend fell 3.70 points
+behind the E313 smaller-swing model. Weighting all large deficits by
+their squares reached 66.31% agreement, against 63.90% for E313 and
+59.90% for current SF19. This exploratory result needs replication.
+Correctly directed 300-point flags for exceptional games barely moved.
+[Explore the comparisons](experiments/E330-peer-quality/report.html).
 
 [E310](experiments/E310-engine-switch/RESULT.md) found a 300-point or
 larger change on 27.3% of peer comparisons below 2500 versus 2.1% for

@@ -5,8 +5,11 @@ Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
 weight and guard variants. [Compare effects](experiments/E322-weighted-histories/report.html).
 [E324](experiments/E324-peer-visibility/RESULT.md) found that showing
 finer Peers ranks broke some ties in the wrong direction.
-[E325](experiments/E325-population-histories/plan.md) reserves new
-players for separate development and confirmation.
+[E325](experiments/E325-population-histories/RESULT.md) found better
+three-game estimates for beginners but worse ones at 1400–1799.
+[Compare the tradeoffs](experiments/E325-population-histories/report.html).
+[E330](experiments/E330-peer-quality/RESULT.md) rejected averaging
+game quality with the three largest drops. RMS merits replication.
 [E323](experiments/E323-brilliant-evasions/RESULT.md) found 15 errors in
 a local check-evasion shortcut. [E326](experiments/E326-brilliant-verification/RESULT.md)
 found no effect on the final Brilliant labels in those examples.
@@ -261,17 +264,17 @@ them separate from the coach lineage, even when their E-number is higher.
 | E322 | [Population weights and protection](experiments/E322-weighted-histories/RESULT.md) | reproduced | 66 rules on exposed D024 | None preserved half the gains with all protections |
 | E323 | [Brilliant evasion choices](experiments/E323-brilliant-evasions/RESULT.md) | reproduced | 64 synthetic setups with four orientations | 15 false local saves, full annotation under review |
 | E324 | [Peer percentile visibility](experiments/E324-peer-visibility/RESULT.md) | reproduced | 741 sampled general histories below 2000, 416 tactical contrasts | Keep percentiles out of tie-breaking |
-| E325 | [Fresh three-game population](experiments/E325-population-histories/RESULT.md) | sample reproduced | D025 June fit and calibration, August test | Weight beginner training and protect intermediates |
+| E325 | [Fresh three-game population](experiments/E325-population-histories/RESULT.md) | reproduced | D025 June fit and calibration, August test | Below 2000 gain 5.7, loss of 15.4 at 1400–1799 |
 | E326 | [Final Brilliant labels](experiments/E326-brilliant-verification/RESULT.md) | reproduced | 128 constructed boards, 30 affected | Losing mate blocked all affected offers |
 | E327 | [Real-game offers](experiments/E327-brilliant-offers/RESULT.md) | reproduced | 81,465 D024 decisions | 22 local changes, two pass initial quality |
 | E328 | [Final real Brilliant labels](experiments/E328-real-brilliant-labels/RESULT.md) | reproduced | 22 changed decisions | One award depended on unavoidable exposure |
 | E329 | [Offer stability at ten times the nodes](experiments/E329-brilliant-depth/RESULT.md) | reproduced | 265 screened D024 decisions | 11 of 95 ordinary candidates exited, eight near misses entered |
-| E330 | [Peer quality and large drops](experiments/E330-peer-quality/RESULT.md) | registered | D025 June reference, August comparisons | Test exceptional play and ordinary swings |
+| E330 | [Peer quality and large drops](experiments/E330-peer-quality/RESULT.md) | reproduced | D025 June reference, August comparisons | Blend lost 3.70 points against E313 |
 | E331 | [Targeted verification cost](experiments/E331-verification-cost/RESULT.md) | reproduced | 265 D024 cases and all 2,631 focal games for cost | Wider check merits replication |
-| E332 | [Independent offer screen](experiments/E332-fresh-brilliant-offers/plan.md) | registered | D025 August | Repeat E327 |
+| E332 | [Independent offer screen](experiments/E332-fresh-brilliant-offers/RESULT.md) | reproduced | 383,004 August decisions | 119 changes, eight at award checks |
 | E333 | [Independent verification cost](experiments/E333-fresh-verification/plan.md) | registered | D025 August | Confirm wide policy |
 | E334 | [Fresh in-check labels](experiments/E334-fresh-brilliant-labels/plan.md) | registered | D025 check evasions | Test changes and positive controls |
-| D025 | [Population histories](datasets/D025-population-histories/README.md) | sample reproduced | 34,479 separate players, 50,556 games selected for search | E325 and E330 |
+| D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330 and E332–334 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
