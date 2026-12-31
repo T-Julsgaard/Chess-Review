@@ -1,0 +1,178 @@
+diff --git a/analysis.js b/analysis.js
+index 5e4adcd..c5a8926 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -8916,9 +8916,29 @@ const recoveryLock = id => "chess-review-checkpoint:" + id;
+ const recoverySupported = () => typeof indexedDB !== "undefined" && !!navigator.locks?.request
+   && !screenPreview && !browserAPI.extension?.inIncognitoContext;
++// Prototype limits refer to UTF-8 encoded records, not physical disk usage.
++const recoveryLimits = {count:32, bytes:16*1024*1024, single:8*1024*1024};
++function journalHeader(entry) {
++  const {id, created, kind, payload} = entry;
++  return {id, created, kind, game:kind === "save" ? payload?.id : null,
++    games:kind === "import" ? payload?.queue?.length : null,
++    version:crypto.randomUUID(), bytes:new TextEncoder().encode(JSON.stringify(entry)).length};
++}
+ let journalDatabase;
+ async function journalRequest(method, value) {
+   if (!journalDatabase) journalDatabase = new Promise((resolve, reject) => {
+-    const opening = indexedDB.open("review-recovery-prototype", 1);
+-    opening.onupgradeneeded = () => opening.result.createObjectStore("work", {keyPath:"id"});
++    const opening = indexedDB.open("review-recovery-prototype", 2);
++    opening.onupgradeneeded = ({oldVersion}) => {
++      const headers = opening.result.createObjectStore("headers", {keyPath:"id"});
++      if (!oldVersion) opening.result.createObjectStore("work", {keyPath:"id"});
++      else {
++        // Preserve even over-budget v1 queues so the user can decide what to discard.
++        const cursor = opening.transaction.objectStore("work").openCursor();
++        cursor.onsuccess = () => {
++          if (!cursor.result) return;
++          headers.put(journalHeader(cursor.result.value));
++          cursor.result.continue();
++        };
++      }
++    };
+     opening.onsuccess = () => {
+       const db = opening.result;
+@@ -8929,11 +8949,35 @@ async function journalRequest(method, value) {
+   }).catch(error => { journalDatabase = null; throw error; });
+   const db = await journalDatabase;
++  const header = method === "put" ? journalHeader(value) : null;
++  if (header?.bytes > recoveryLimits.single) throw Error("Oversized recovery record");
+   return new Promise((resolve, reject) => {
+-    const read = method === "getAll" || method === "get";
+-    const tx = db.transaction("work", read ? "readonly" : "readwrite", {durability:"strict"});
+-    tx.onabort = () => reject(tx.error || Error("Recovery transaction failed"));
+-    const store = tx.objectStore("work");
+-    const request = method === "getAll" ? store.getAll() : store[method](value);
++    const read = ["getAll","get","list","header"].includes(method);
++    const tx = db.transaction(["work","headers"], read ? "readonly" : "readwrite", {durability:"strict"});
++    let failure, request;
++    tx.onabort = () => reject(failure || tx.error || Error("Recovery transaction failed"));
+     tx.oncomplete = () => resolve(request.result);
++    const work = tx.objectStore("work"), headers = tx.objectStore("headers");
++    if (header) {
++      // The quota check and both writes share a read-write transaction across tabs.
++      const scan = headers.getAll();
++      scan.onsuccess = () => {
++        const others = scan.result.filter(row => row.id !== header.id);
++        const total = others.reduce((sum,row) => sum + row.bytes, header.bytes);
++        if (!Number.isSafeInteger(total) || total > recoveryLimits.bytes || others.length >= recoveryLimits.count) {
++          failure = Error("Recovery space full");
++          tx.abort();
++          return;
++        }
++        headers.put(header);
++        request = work.put(value);
++      };
++    } else if (method === "delete") {
++      headers.delete(value);
++      request = work.delete(value);
++    } else if (method === "header") request = headers.get(value);
++    else if (method === "list") request = headers.getAll();
++    else if (method === "get") request = work.get(value);
++    else if (method === "getAll") request = work.getAll();
++    else tx.abort();
+   });
+ }
+@@ -8945,6 +8989,4 @@ async function withCheckpoint(kind, payload, commit) {
+     try {
+       const entry = {schema:1, id, created:Date.now(), kind, payload};
+-      if (new TextEncoder().encode(JSON.stringify(entry)).length > 8 * 1024 * 1024)
+-        throw Error("Oversized recovery record");
+       await journalRequest("put", entry);
+       written = true;
+@@ -8994,38 +9036,70 @@ async function showRecovery() {
+   const notice = document.getElementById("reviewRecovery") ||
+     el("div", {id:"reviewRecovery", class:"review-save-status", "aria-live":"polite", hidden:true});
+-  notice.style.bottom = "72px";
++  if (notice.dataset.busy) return;
++  Object.assign(notice.style, {bottom:"72px", maxHeight:"50vh", overflow:"auto"});
+   if (!notice.isConnected) document.body.append(notice);
+-  const entries = await journalRequest("getAll");
++  const entries = await journalRequest("list");
+   const held = (await navigator.locks.query()).held;
+   const pending = entries.filter(e => !held.some(l => l.name === recoveryLock(e.id)));
+-  // Recover finished scores before the import recalculates its outstanding IDs.
+   pending.sort((a,b) => Number(a.kind === "import") - Number(b.kind === "import") || a.created-b.created);
+   notice.hidden = !pending.length;
+   notice.replaceChildren();
+   if (!pending.length) return;
+-  const status = el("span", {}, "Unfinished reviews are available on this device.");
+-  const button = el("button", {type:"button"}, "Recover reviews");
+-  notice.append(status, button);
+-  button.onclick = async () => {
+-    if (button.disabled || S.analyzing || libraryImport.running()) return;
+-    button.disabled = true;
+-    try {
+-      for (const {id} of pending) {
+-        const ok = await navigator.locks.request(recoveryLock(id), {ifAvailable:true}, async lock => {
+-          if (!lock) return false;
+-          const current = await journalRequest("get", id);
+-          if (!current) return true;
+-          if (!await replayWork(current)) return false;
++  const panel = el("div");
++  notice.append(panel);
++  const status = el("span", {}, pending.length + " unfinished backups on this device. " +
++    Math.ceil(entries.reduce((sum,e) => sum + e.bytes, 0) / 1024) + " of 16,384 KiB used.");
++  const all = el("button", {type:"button"}, "Recover reviews");
++  panel.append(status, all);
++  const rows = new Map();
++  async function run(items, discard = false) {
++    if (notice.dataset.busy || S.analyzing || libraryImport.running()) return;
++    notice.dataset.busy = "yes";
++    for (const button of panel.querySelectorAll("button")) button.disabled = true;
++    let failures = 0;
++    for (const {id, version} of items) {
++      try {
++        await navigator.locks.request(recoveryLock(id), {ifAvailable:true}, async lock => {
++          if (!lock) throw Error("In use");
++          const latest = await journalRequest("header", id);
++          if (!latest) return;
++          if (latest.version !== version) throw Error("Changed backup");
++          if (!discard) {
++            const current = await journalRequest("get", id);
++            if (current?.kind === "import") {
++              const ids = new Set(current.payload?.queue?.map(row => row.meta?.gameId));
++              const related = (await journalRequest("list")).some(h => h.kind === "save" && ids.has(h.game));
++              if (related) throw Error("Resolve completed scores first");
++            }
++            if (!current || !await replayWork(current)) throw Error("Could not recover");
++          }
+           await journalRequest("delete", id);
+-          return true;
+         });
+-        if (!ok) throw Error("Cannot recover this record safely");
++        rows.get(id).remove();
++      } catch {
++        ++failures;
++        rows.get(id).querySelector("span").textContent = " Check settings, saved scores or other tabs.";
+       }
+-      await showRecovery();
+-    } catch {
+-      status.textContent = "Recovery paused. Check storage, settings or other open reviews. Saved scores are protected.";
+-      button.disabled = false;
+     }
+-  };
++    delete notice.dataset.busy;
++    if (!failures) return showRecovery();
++    status.textContent = "Recovery paused for " + failures + " backups. Saved scores are protected.";
++    for (const button of panel.querySelectorAll("button")) button.disabled = false;
++  }
++  all.onclick = () => run(pending);
++  for (const entry of pending) {
++    const title = entry.kind === "import" ? "Import of " + entry.games + " games" : "Review " + entry.game;
++    const row = el("div", {}, title + " · " + new Date(entry.created).toLocaleString());
++    const recover = el("button", {type:"button"}, "Recover");
++    const discard = el("button", {type:"button"}, "Discard backup");
++    recover.onclick = () => run([entry]);
++    discard.onclick = () => {
++      if (window.confirm("Discard this local backup? Unsaved work may be lost. Saved reviews and open tabs stay unchanged."))
++        return run([entry], true);
++    };
++    row.append(el("span"), recover, discard);
++    panel.append(row);
++    rows.set(entry.id, row);
++  }
+ }
+ let _libraryWriteQueue = Promise.resolve();
