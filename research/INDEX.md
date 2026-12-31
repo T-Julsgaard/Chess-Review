@@ -1,6 +1,17 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E322](experiments/E322-weighted-histories/RESULT.md) rejected all 66
+weight and guard variants. [Compare effects](experiments/E322-weighted-histories/report.html).
+[E324](experiments/E324-peer-visibility/RESULT.md) found that showing
+finer Peers ranks broke some ties in the wrong direction.
+[E325](experiments/E325-population-histories/plan.md) reserves new
+players for separate development and confirmation.
+[E323](experiments/E323-brilliant-evasions/RESULT.md) found 15 errors in
+a local check-evasion shortcut. [E326](experiments/E326-brilliant-verification/RESULT.md)
+found no effect on the final Brilliant labels in those examples.
+[E327](experiments/E327-brilliant-offers/plan.md) checks real games.
+
 [E318](experiments/E318-sf19-bands/RESULT.md) trained direct SF19
 rating-band classifiers with 835 extra beginner games. The new
 calibrated model got 52.4% of general bands right against 52.7%
@@ -247,6 +258,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E322 | [Population weights and protection](experiments/E322-weighted-histories/RESULT.md) | reproduced | 66 rules on exposed D024 | None preserved half the gains with all protections |
 | E323 | [Brilliant evasion choices](experiments/E323-brilliant-evasions/RESULT.md) | reproduced | 64 synthetic setups with four orientations | 15 false local saves, full annotation under review |
 | E324 | [Peer percentile visibility](experiments/E324-peer-visibility/RESULT.md) | reproduced | 741 sampled general histories below 2000, 416 tactical contrasts | Keep percentiles out of tie-breaking |
+| E325 | [Fresh three-game population](experiments/E325-population-histories/plan.md) | registered | D025 June fit and calibration, August test | Weight beginner training and protect intermediates |
+| E326 | [Final Brilliant labels](experiments/E326-brilliant-verification/RESULT.md) | reproduced | 128 constructed boards, 30 affected | Losing mate blocked all affected offers |
+| E327 | [Real-game offers](experiments/E327-brilliant-offers/plan.md) | running | 2,631 D024 games before book and decisive verification | Count board and soundness agreements |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)

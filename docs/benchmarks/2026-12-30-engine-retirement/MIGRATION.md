@@ -4,6 +4,15 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Tenth round · 2026-12-31
+
+* [Training weights and safeguards](../../../research/experiments/E322-weighted-histories/RESULT.md). None of 66 history rules cleared the protections. Dropping every supplemental beginner still raised intermediate error. Compare a [fresh population](../../../research/experiments/E325-population-histories/plan.md) with E315 and frozen history controls.
+* [Peers](../../../research/experiments/E324-peer-visibility/RESULT.md). The same rounded rating in all three games occurred for an estimated 0.98% below 2000 on this sample. Finer percentiles reduced agreement with independent tactical contrasts by 2.49 percentage points. Keep the display unchanged.
+* [Voluntary offers](../../../research/experiments/E323-brilliant-evasions/RESULT.md). The check-evasion shortcut was wrong in 15 of 64 constructed configurations. [Final scoring](../../../research/experiments/E326-brilliant-verification/RESULT.md) rejected the offers in both orientations because of a losing mate. Check the [real-game effect](../../../research/experiments/E327-brilliant-offers/plan.md) separately from the local rule.
+* [Recovery boundary](RECOVERY-BOUNDARY.md). Chrome and Firefox reproduced stale restores after clearing. Isolated safeguards blocked six such restores during 24 native document reloads and prevented duplicate searches. Edge still needs verification. Next, pause a one-shot launch before the job write, after the write and after reading it. Clear saved reviews, resume and require zero stale searches and writes while a new review and a profile launch still work. Distinguish saved analyses from player history, preview snapshots and independent PGN caches.
+
+No production, storage or engine switch. The release still needs independent performance review and browser validation.
+
 ## Ninth round · 2026-12-31
 
 * [Three-game histories](../../../research/experiments/E321-sf19-histories/RESULT.md) and [offline comparison](../../../research/experiments/E321-sf19-histories/report.html). Direct history training roughly halved beginner error relative to averaging E315 but raised intermediate errors by 19 and 51 points. Extra tactical evidence showed no clear incremental benefit. The calibrated below-1000 rule found 24 of 194 general beginners with estimated precision 31%. Reject the replacement and automatic cuts. Test the effect of training weights on the middle bands.

@@ -5,6 +5,23 @@ cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
+**What the next decision depends on.**
+[E322](experiments/E322-weighted-histories/RESULT.md) showed why
+the overall number can be misleading. A residual model saved 8.2
+points of error overall but cost 4.5 below 2000 and further lowered
+116 estimates that were already low or tied. Removing the extra
+beginners from training did not fix the middle bands.
+[Explore all 66 variants](experiments/E322-weighted-histories/report.html).
+[E325](experiments/E325-population-histories/rules.md) tests a fresh
+training population and requires separate gains in the two beginner
+bands with no worsening in the middle bands or further cuts.
+
+[Peers](experiments/E324-peer-visibility/RESULT.md) needs a separate
+decision. Of 39 ties in contrasting games, finer percentiles put 12
+in the expected order, reversed 23 and left four tied. Keep the
+display as it is. This mechanical contrast cannot substitute for
+independent assessment of the moves.
+
 [E310](experiments/E310-engine-switch/RESULT.md) found a 300-point or
 larger change on 27.3% of peer comparisons below 2500 versus 2.1% for
 Moves only on the same games. Keep the engine fixed when comparing models.
