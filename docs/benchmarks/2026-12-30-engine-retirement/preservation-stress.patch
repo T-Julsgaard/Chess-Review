@@ -1,0 +1,147 @@
+diff --git a/analysis.js b/analysis.js
+index a6e9b93e..8e03909b 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -8896,4 +8896,10 @@ function canMountSavedReview(saved) {
+ }
+
++// Retain the serialized base independently from live roots, which background
++// annotations can mutate. Object key order can differ between browsers.
++function reviewStorageValue(record) {
++  return JSON.stringify(record, (_key, v) => v && typeof v === "object" && !Array.isArray(v)
++    ? Object.fromEntries(Object.keys(v).sort().map(key => [key, v[key]])) : v);
++}
+ let _libraryWriteQueue = Promise.resolve();
+ const _libraryCleanup = new Set();
+@@ -8918,5 +8924,8 @@ function renderReviewSaveStatus() {
+   const busy = !!_reviewSaveRetry || failures.some(snapshot => _savingReviewSnapshots.has(snapshot));
+   if (!UI.saveStatus.querySelector("button")) UI.saveStatus.replaceChildren(el("span"), el("button", {type:"button", onclick:retryReviewSaves}));
+-  UI.saveStatus.firstChild.textContent = failures.length === 1 ? "1 review has not been saved." : failures.length + " reviews have not been saved.";
++  const conflicts = failures.filter(snapshot => snapshot.conflict).length;
++  UI.saveStatus.firstChild.textContent = conflicts
++    ? "Saved scores changed. Your unsaved results remain in this tab. Reopen the game to compare."
++    : failures.length === 1 ? "1 review has not been saved." : failures.length + " reviews have not been saved.";
+   const retry = UI.saveStatus.querySelector("button");
+   retry.textContent = busy ? "Saving…" : "Retry saving";
+@@ -8933,9 +8942,11 @@ function updateLibrary(update, analysisWrites = {}) {
+     const stored = await browserAPI.storage.local.get("library");
+     const current = Array.isArray(stored.library) ? stored.library : S.library;
+-    const change = update(current);
++    const change = await update(current);
+     const next = Array.isArray(change) ? change : change.library;
+     const writes = Array.isArray(change) ? analysisWrites : change.analysisWrites;
+     const { library, dropped } = trimLibrary(next);
+     await browserAPI.storage.local.set({ ...writes, library });
++    // Advance the base only after a successful write, still under the lock.
++    change.committed?.();
+     S.library = library;
+     renderLibrary();
+@@ -8962,5 +8973,5 @@ function persistReviewSnapshot(snapshot) {
+   const pending = (async () => {
+     let resolvedId = snapshot.id;
+-    const saved = await updateLibrary(library => {
++    const saved = await updateLibrary(async library => {
+       if (!snapshot.rec.meta.gameId) {
+         const same = library.find(game => game.pgn === snapshot.rec.pgn && (game.id === snapshot.id || (typeof game.id === "string" && game.id.startsWith(snapshot.id + ":"))));
+@@ -8969,7 +8980,17 @@ function persistReviewSnapshot(snapshot) {
+         while (library.some(game => game.id === resolvedId && game.pgn !== snapshot.rec.pgn)) resolvedId = snapshot.id + ":" + suffix++;
+       }
++      // Web Locks serialize writers but cannot tell whether an older tab or
++      // delayed Retry is about to replace a different review of this game.
++      const key = "analysis:" + resolvedId;
++      const current = (await browserAPI.storage.local.get(key))[key];
++      const source = snapshot.source;
++      const expected = source.id === resolvedId ? source.json : undefined;
++      snapshot.conflict = reviewStorageValue(current) !== expected;
++      if (snapshot.conflict) throw new Error("Saved review changed since opening");
++      const next = reviewStorageValue(snapshot.analysis);
+       const prev = library.find(game => game.id === resolvedId);
+       const rec = {...snapshot.rec, id:resolvedId, meta:{...snapshot.rec.meta, libraryId:resolvedId}, fav:!!prev?.fav, solved:snapshot.noMistakes || !!prev?.solved};
+-      return {library:[rec, ...library.filter(game => game.id !== resolvedId)], analysisWrites:{["analysis:" + resolvedId]:snapshot.analysis}};
++      return {library:[rec, ...library.filter(game => game.id !== resolvedId)], analysisWrites:{[key]:snapshot.analysis},
++        committed:() => { source.id = resolvedId; source.json = next; }};
+     });
+     snapshot.failed = !saved;
+@@ -9040,4 +9061,7 @@ function saveToLibrary() {
+     const pendingKey = S.meta.gameId ? "game:" + id : "pgn:" + S.pgn;
+     const snapshot = structuredClone({id, pendingKey, rec, analysis, noMistakes, failed:false});
++    // Saves queued by one mounted review follow its own successful writes.
++    // Reopening, switching games or closing creates a separate base.
++    snapshot.source = S.reviewStorageSource ??= {id, json:undefined};
+     _pendingReviewSaves.set(pendingKey, snapshot);
+     renderReviewSaveStatus();
+@@ -9074,5 +9098,9 @@ async function openLibraryGame(rec, brilliantMove = null) {
+   // Pull the stored analysis so the re-opened game shows up already analyzed (no re-run).
+   let analysis = null;
+-  try { const s = await browserAPI.storage.local.get("analysis:" + rec.id); analysis = s["analysis:" + rec.id] ?? null; }
++  try {
++    const key = "analysis:" + rec.id;
++    const value = (await browserAPI.storage.local.get(key))[key];
++    analysis = value === null ? {unreadable:true} : value;
++  }
+   catch { analysis = {unreadable:true}; }
+   if (selection !== _librarySelection) return;
+@@ -9897,5 +9925,8 @@ async function applyGame(payload) {
+   if (!("analysis" in payload)) {
+     const key = "analysis:" + currentGameId(payload);
+-    try { saved = (await browserAPI.storage.local.get(key))[key]; }
++    try {
++      saved = (await browserAPI.storage.local.get(key))[key];
++      if (saved === null) saved = {unreadable:true};
++    }
+     catch { saved = {unreadable:true}; }
+     if (selection !== _librarySelection) return;
+@@ -9943,4 +9974,5 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
+     && S.library?.some(rec => rec.id === currentGameId() && rec.pgn === saved.pgn);
+   S.protectSavedReview = saved != null && !restored && !collision;
++  S.reviewStorageSource = {id:currentGameId(), json:restored ? reviewStorageValue(saved) : undefined};
+   if (S.protectSavedReview) {
+     S.analyzing = false;
+@@ -9979,4 +10011,5 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
+ function resetReviewGame() {
+   S.protectSavedReview = false;
++  S.reviewStorageSource = null;
+   renderReviewSaveStatus();
+   _pendingBrilliantPly = null;
+diff --git a/lib/library-import.js b/lib/library-import.js
+index 1a5aed8d..6c3ac92f 100644
+--- a/lib/library-import.js
++++ b/lib/library-import.js
+@@ -513,4 +513,9 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+       const outcome = await analyze(queue[index], account, reviewDepth());
+       if (outcome === 'done') done++;
++      else if (outcome === 'unsaved') {
++        done++;
++        message = 'Stopped. The last review could not be saved. Check the save warning before continuing.';
++        break;
++      }
+       else if (outcome === 'skipped') failed++;
+       else if (outcome?.fatal) { message = 'Stopped: ' + outcome.fatal; break; }
+@@ -547,5 +552,12 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+         const p = hooks.progress();
+         if (p.pgn !== row.pgn) finish('stopped');
+-        else if (!p.analyzing && p.complete) { if (await hooks.save()) lastSavedId = hooks.savedId(); finish('done'); }
++        else if (!p.analyzing && p.complete) {
++          const id = hooks.savedId();
++          try {
++            const saved = await hooks.save();
++            if (saved && !settled) lastSavedId = id;
++            finish(saved ? 'done' : 'unsaved');
++          } catch { finish('unsaved'); }
++        }
+         else if (!p.analyzing && p.error) finish({fatal: p.error});
+       }, () => { loading = false; finish('skipped'); });
+@@ -586,8 +598,10 @@ export function createLibraryImport({el, storage, hooks, doc = globalThis.docume
+       saveSpeed(settings, {positions, ms, workers});
+       if (!waiter || waiter.pgn !== pgn) return;
+-      const {finish} = waiter;
++      const {finish} = waiter, id = hooks.savedId();
+       rate?.finish(positions, ms);
+-      Promise.resolve(saved).then(ok => { if (ok) lastSavedId = hooks.savedId(); }, () => {})
+-        .finally(() => finish('done'));
++      Promise.resolve(saved).then(ok => {
++        if (ok && waiter?.finish === finish) lastSavedId = id;
++        finish(ok ? 'done' : 'unsaved');
++      }, () => finish('unsaved'));
+     },
+     analysisFailed({pgn, message: text}) {
