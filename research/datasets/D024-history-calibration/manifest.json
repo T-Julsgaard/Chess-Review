@@ -1,0 +1,112 @@
+{
+  "id": "D024",
+  "revision": "411e8a1330a3bcaa4af9d61a2c2eb5793b37a947",
+  "code": {
+    "research/datasets/D017-longer-history/prior.json": "bb76b22b98ab247ba922ebe334c9d2cfe974b2ad453be2ada3bf2f91b32f16d3",
+    "research/datasets/D017-longer-history/manifest.json": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+    "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+    "research/datasets/D024-history-calibration/acquisition.json": "edbfac0e700f96692aa79f9055a5612418e6d08011ba822c5d1840ed325b7da3",
+    "research/datasets/D022-beginner-intervals/manifest.json": "5546bf2ea9c9a69db6dd08360fb18c490d1897ef2dc9bfb96d784df250d6eccf",
+    "research/datasets/D023-sf19-bands/manifest.json": "42efeb51402d5f1f6011b920415e9ca5dc7c41f23d13f92203a45ae557f28236",
+    "research/experiments/E318-sf19-bands/prior.mjs": "84778d026a60fe86181b8411613a7582f476f5fd189cfdaede9417dac1fb7cd5",
+    "research/experiments/E318-sf19-bands/panel.mjs": "dc21678786e0f0e2e82926dfa8b02754a0245ef2a870a71e9c0c8c379a46f6d0",
+    "research/experiments/E321-sf19-histories/panel.mjs": "959caaea503bc2292dd68e09fa37a4fb28617384ecad91d1988da9d81f1aaf84",
+    "research/experiments/E321-sf19-histories/plan.md": "b66535a0c7284481034b69998a857bdfd5ef00cc1f13e811d1d1b58f0203bbe8",
+    "research/experiments/E321-sf19-histories/source.mjs": "60fb5a68369a1f8a68613cf06f5485ef475ba45095a82fedfb4e1bc98d91066e",
+    "research/experiments/E321-sf19-histories/prior.mjs": "0ea6fcff5b5dcbe447ac728b09fa831df2689238f78273c666a3a4e315d20975",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8"
+  },
+  "seed": 321,
+  "design": {
+    "cal": {
+      "strata": {
+        "general": 0,
+        "below": 30,
+        "lower": 176,
+        "midLow": 2234,
+        "midHigh": 3412,
+        "upper": 2148
+      },
+      "picked": {
+        "general": 0,
+        "below": 30,
+        "lower": 176,
+        "midLow": 250,
+        "midHigh": 200,
+        "upper": 150
+      }
+    },
+    "test": {
+      "strata": {
+        "general": 0,
+        "below": 29,
+        "lower": 165,
+        "midLow": 2270,
+        "midHigh": 3440,
+        "upper": 2096
+      },
+      "picked": {
+        "general": 0,
+        "below": 29,
+        "lower": 165,
+        "midLow": 250,
+        "midHigh": 200,
+        "upper": 150
+      }
+    }
+  },
+  "excluded": {
+    "bytes": 3988232,
+    "sha256": "e12438fac4d30d9fea13a431c116bcab6b7aeb77741975aed2ab6672a5f3bc5c",
+    "uncompressedSha256": "340611969f82cb625cf533f8bc1cda8a9d420acf2c8df392e42d51134e24046c"
+  },
+  "command": "node research/experiments/E321-sf19-histories/panel.mjs register",
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "counts": {
+    "frames": 239,
+    "complete": 3467380,
+    "metadata": 2017804,
+    "ineligible": 357541,
+    "prior": 642022,
+    "duplicate": 0,
+    "retained": 450013,
+    "invalid": 2605,
+    "overlapSkips": 70149
+  },
+  "quotas": {
+    "general": 16000,
+    "below": 83,
+    "lower": 0,
+    "midLow": 0,
+    "midHigh": 0,
+    "upper": 0
+  },
+  "accounts": 64332,
+  "games": 48249,
+  "files": {
+    "cal": {
+      "bytes": 825541,
+      "sha256": "320616dcf63a69824a52dacd45652790c7bb1a8fac87d0cc0073113df9beefd3",
+      "uncompressedSha256": "725aa1678dcc5489139d1a175c2212bad5a391f6965fc04a68f30245a46f4a38",
+      "games": 2418
+    },
+    "test": {
+      "bytes": 897975,
+      "sha256": "e527c5fc5d593df089e05d9540a26d675fa2cefb62637db2a9e2ba1c191cb129",
+      "uncompressedSha256": "bb23c3b9db2277df1b6b9ed03dd27c4a26807a91fbef9ab85cf0e5c9d821f680",
+      "games": 2631
+    },
+    "fit": {
+      "bytes": 399013,
+      "sha256": "558ee4fb50db958c7894cde513bb6d5ca510187473a50bdc9036b1cf3e10fca6",
+      "uncompressedSha256": "918bbc124a49d0f4dedbd4c93a331e250ae1958c66c4bb74ed1b4ce07731907b",
+      "games": 1236
+    }
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "durationMs": 815748,
+  "peakKiB": 3182760
+}
