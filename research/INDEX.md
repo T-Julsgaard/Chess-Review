@@ -258,12 +258,13 @@ them separate from the coach lineage, even when their E-number is higher.
 | E322 | [Population weights and protection](experiments/E322-weighted-histories/RESULT.md) | reproduced | 66 rules on exposed D024 | None preserved half the gains with all protections |
 | E323 | [Brilliant evasion choices](experiments/E323-brilliant-evasions/RESULT.md) | reproduced | 64 synthetic setups with four orientations | 15 false local saves, full annotation under review |
 | E324 | [Peer percentile visibility](experiments/E324-peer-visibility/RESULT.md) | reproduced | 741 sampled general histories below 2000, 416 tactical contrasts | Keep percentiles out of tie-breaking |
-| E325 | [Fresh three-game population](experiments/E325-population-histories/plan.md) | registered | D025 June fit and calibration, August test | Weight beginner training and protect intermediates |
+| E325 | [Fresh three-game population](experiments/E325-population-histories/RESULT.md) | sample reproduced | D025 June fit and calibration, August test | Weight beginner training and protect intermediates |
 | E326 | [Final Brilliant labels](experiments/E326-brilliant-verification/RESULT.md) | reproduced | 128 constructed boards, 30 affected | Losing mate blocked all affected offers |
 | E327 | [Real-game offers](experiments/E327-brilliant-offers/RESULT.md) | reproduced | 81,465 D024 decisions | 22 local changes, two pass initial quality |
 | E328 | [Final real Brilliant labels](experiments/E328-real-brilliant-labels/plan.md) | registered | 22 changed decisions | Verify actual Brilliant eligibility |
 | E329 | [Offer stability at ten times the nodes](experiments/E329-brilliant-depth/plan.md) | registered | 265 screened D024 decisions | Test stability and serious reversals |
-| E330 | [Peer quality and large drops](experiments/E330-peer-quality/plan.md) | registered | D025 June reference, August comparisons | Test exceptional play and ordinary swings |
+| E330 | [Peer quality and large drops](experiments/E330-peer-quality/RESULT.md) | registered | D025 June reference, August comparisons | Test exceptional play and ordinary swings |
+| D025 | [Population histories](datasets/D025-population-histories/README.md) | sample reproduced | 34,479 separate players, 50,556 games selected for search | E325 and E330 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
