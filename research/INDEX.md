@@ -260,7 +260,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E324 | [Peer percentile visibility](experiments/E324-peer-visibility/RESULT.md) | reproduced | 741 sampled general histories below 2000, 416 tactical contrasts | Keep percentiles out of tie-breaking |
 | E325 | [Fresh three-game population](experiments/E325-population-histories/plan.md) | registered | D025 June fit and calibration, August test | Weight beginner training and protect intermediates |
 | E326 | [Final Brilliant labels](experiments/E326-brilliant-verification/RESULT.md) | reproduced | 128 constructed boards, 30 affected | Losing mate blocked all affected offers |
-| E327 | [Real-game offers](experiments/E327-brilliant-offers/plan.md) | running | 2,631 D024 games before book and decisive verification | Count board and soundness agreements |
+| E327 | [Real-game offers](experiments/E327-brilliant-offers/RESULT.md) | reproduced | 81,465 D024 decisions | 22 local changes, two pass initial quality |
+| E328 | [Final real Brilliant labels](experiments/E328-real-brilliant-labels/plan.md) | registered | 22 changed decisions | Verify actual Brilliant eligibility |
+| E329 | [Offer stability at ten times the nodes](experiments/E329-brilliant-depth/plan.md) | registered | 265 screened D024 decisions | Test stability and serious reversals |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
