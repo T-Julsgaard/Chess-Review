@@ -25,6 +25,7 @@ try {
   $paths += @('research/experiments/E318-sf19-bands','research/datasets/D023-sf19-bands','research/datasets/D024-history-calibration')
   $paths += @('research/experiments/E332-fresh-brilliant-offers',
     'research/experiments/E328-real-brilliant-labels/local.mjs',
+    'research/experiments/E328-real-brilliant-labels/summary.mjs',
     'research/experiments/E328-real-brilliant-labels/review.mjs',
     'research/experiments/E328-real-brilliant-labels/controls.test.mjs',
     'research/experiments/E326-brilliant-verification/engine.mjs',

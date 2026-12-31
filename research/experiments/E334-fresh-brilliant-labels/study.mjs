@@ -26,7 +26,7 @@ async function main() {
     ...['plan.md','admission.mjs','selection.mjs','review.mjs','summary.mjs','controls.test.mjs','study.mjs','run.ps1']
       .map(f=>study+'/'+f),
     ...['engine.mjs','cases.mjs','review.mjs'].map(f=>'research/experiments/E326-brilliant-verification/'+f),
-    ...['review.mjs','local.mjs','controls.test.mjs'].map(f=>'research/experiments/E328-real-brilliant-labels/'+f),
+    ...['review.mjs','local.mjs','summary.mjs','controls.test.mjs'].map(f=>'research/experiments/E328-real-brilliant-labels/'+f),
     ...['study.mjs','admission.mjs','plan.md','replay.ps1'].map(f=>'research/experiments/E332-fresh-brilliant-offers/'+f),
     'research/experiments/E325-population-histories/panel.mjs','research/experiments/E322-weighted-histories/inputs.mjs',
     'research/experiments/E325-population-histories/prior.mjs','research/experiments/E325-population-histories/source.mjs',

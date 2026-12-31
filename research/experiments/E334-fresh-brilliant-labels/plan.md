@@ -19,6 +19,14 @@ Use the August D025 test games and designated focal side only. Require D001 and 
 
 Reject duplicate targets, out-of-range indices, wrong player, non-check or forced positions in the selection, changed cases outside check, or mismatched scores, move history, board offers and categories. Do not select by book, final app outcome, acceptance by the opponent, rating, local proof or search result.
 
+## Reproduction correction · 2026-12-31
+
+The first committed export at `74dadbe4` stopped during the inherited
+synthetic tests before opening the study panel. Include the missing
+E328 summary module imported by those tests in the exported files and
+code inventory. Repeat both clean exports. Selection, implementation
+of the comparison, outcomes and decision rules are unchanged.
+
 ## Matched evaluation
 
 Use the shipped classifier in separate current and candidate instances via the E326/E328 application harness. Load only legal standard-start histories through the played move. Omit players, ratings, clocks and results. Check the original prior board, actual played capture or quiet move, promotion identity, full UCI history and resulting position. Verify the [CC0 opening dictionary](../../../ATTRIBUTIONS.md#opening-book) from [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), bundled Git blob `115b43483947fced8677f973cf9b2c4da3a11f5e`, and the E320 application calibration binding. Do not fetch replacements.
