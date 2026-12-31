@@ -1,0 +1,580 @@
+{
+  "scores": {
+    "all": {
+      "n": 720,
+      "shipped": {
+        "mae": 420.22743329592873,
+        "bias": 386.78819425040257,
+        "over": 436,
+        "under": 13,
+        "below800": 29
+      },
+      "base": {
+        "mae": 314.53427342063264,
+        "bias": 298.57749980269244,
+        "over": 351,
+        "under": 2,
+        "below800": 13,
+        "cuts": 458,
+        "already": 75,
+        "lowCuts": 10,
+        "visible": 86,
+        "visibleCuts": 12,
+        "visible100": 9,
+        "crossing": 48,
+        "hurt": 224,
+        "hurt100": 129,
+        "helped": 496,
+        "gain": {
+          "gain": 105.69315987529635,
+          "lower": 88.99194036472242,
+          "upper": 122.11893796402727
+        }
+      },
+      "direct": {
+        "mae": 289.6934269415888,
+        "bias": 284.8930712478153,
+        "over": 323,
+        "under": 0,
+        "below800": 0,
+        "cuts": 450,
+        "already": 75,
+        "lowCuts": 2,
+        "visible": 86,
+        "visibleCuts": 1,
+        "visible100": 1,
+        "crossing": 29,
+        "hurt": 207,
+        "hurt100": 108,
+        "helped": 513,
+        "gain": {
+          "gain": 130.53400635434065,
+          "lower": 113.65086043177656,
+          "upper": 147.2440529761129
+        },
+        "vsBase": {
+          "gain": 24.840846479044135,
+          "lower": 18.6428002828092,
+          "upper": 31.051368450147855
+        }
+      },
+      "guard": {
+        "mae": 409.5270754892657,
+        "bias": 376.0878364437394,
+        "over": 436,
+        "under": 13,
+        "below800": 29,
+        "cuts": 53,
+        "already": 75,
+        "lowCuts": 0,
+        "visible": 86,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 0,
+        "hurt100": 0,
+        "helped": 56,
+        "gain": {
+          "gain": 10.70035780666308,
+          "lower": 7.180229906820662,
+          "upper": 14.536225257103764
+        },
+        "vsBase": {
+          "gain": -94.99280206863324,
+          "lower": -109.84307429623948,
+          "upper": -79.54359557334637
+        }
+      }
+    }
+  },
+  "pass": {
+    "direct": {
+      "safe": false,
+      "gain": true,
+      "bias": true
+    },
+    "guard": {
+      "safe": true,
+      "gain": false,
+      "bias": true
+    }
+  },
+  "performance": {
+    "games": 2160,
+    "positive": 399,
+    "negative": 578,
+    "missed": 172,
+    "offered": 412,
+    "all": {
+      "n": 529,
+      "sameResult": 250,
+      "shipped": {
+        "wins": 332,
+        "ties": 26,
+        "rate": 0.6521739130434783,
+        "high": 367,
+        "low": 25,
+        "both": 20,
+        "opposite": 267
+      },
+      "base": {
+        "wins": 323,
+        "ties": 36,
+        "rate": 0.6446124763705104,
+        "high": 313,
+        "low": 2,
+        "both": 2,
+        "opposite": 221
+      },
+      "direct": {
+        "wins": 325,
+        "ties": 42,
+        "rate": 0.6540642722117203,
+        "high": 293,
+        "low": 0,
+        "both": 0,
+        "opposite": 201
+      },
+      "guard": {
+        "wins": 332,
+        "ties": 31,
+        "rate": 0.6568998109640832,
+        "high": 367,
+        "low": 25,
+        "both": 20,
+        "opposite": 267
+      },
+      "current": {
+        "wins": 299,
+        "ties": 24,
+        "rate": 0.5879017013232514,
+        "high": 111,
+        "low": 110,
+        "both": 23,
+        "opposite": 135
+      },
+      "hard": {
+        "wins": 336,
+        "ties": 18,
+        "rate": 0.6521739130434783,
+        "high": 107,
+        "low": 140,
+        "both": 28,
+        "opposite": 115
+      },
+      "smaller": {
+        "wins": 334,
+        "ties": 40,
+        "rate": 0.6691871455576559,
+        "high": 35,
+        "low": 51,
+        "both": 2,
+        "opposite": 27
+      },
+      "percentile": {
+        "wins": 359,
+        "ties": 0,
+        "rate": 0.6786389413988658,
+        "high": 67,
+        "low": 78,
+        "both": 10,
+        "opposite": 54
+      }
+    },
+    "exceptional": {
+      "n": 95,
+      "sameResult": 45,
+      "shipped": {
+        "wins": 61,
+        "ties": 5,
+        "rate": 0.6684210526315789,
+        "high": 68,
+        "low": 7,
+        "both": 6,
+        "opposite": 43
+      },
+      "base": {
+        "wins": 63,
+        "ties": 6,
+        "rate": 0.6947368421052632,
+        "high": 56,
+        "low": 0,
+        "both": 0,
+        "opposite": 34
+      },
+      "direct": {
+        "wins": 66,
+        "ties": 4,
+        "rate": 0.7157894736842105,
+        "high": 53,
+        "low": 0,
+        "both": 0,
+        "opposite": 29
+      },
+      "guard": {
+        "wins": 60,
+        "ties": 5,
+        "rate": 0.6578947368421053,
+        "high": 68,
+        "low": 7,
+        "both": 6,
+        "opposite": 43
+      },
+      "current": {
+        "wins": 55,
+        "ties": 4,
+        "rate": 0.6,
+        "high": 21,
+        "low": 22,
+        "both": 7,
+        "opposite": 24
+      },
+      "hard": {
+        "wins": 62,
+        "ties": 4,
+        "rate": 0.6736842105263158,
+        "high": 25,
+        "low": 32,
+        "both": 6,
+        "opposite": 19
+      },
+      "smaller": {
+        "wins": 61,
+        "ties": 6,
+        "rate": 0.6736842105263158,
+        "high": 7,
+        "low": 8,
+        "both": 0,
+        "opposite": 3
+      },
+      "percentile": {
+        "wins": 63,
+        "ties": 0,
+        "rate": 0.6631578947368421,
+        "high": 17,
+        "low": 14,
+        "both": 2,
+        "opposite": 7
+      }
+    },
+    "mate": {
+      "n": 163,
+      "sameResult": 49,
+      "shipped": {
+        "wins": 100,
+        "ties": 8,
+        "rate": 0.6380368098159509,
+        "high": 120,
+        "low": 5,
+        "both": 5,
+        "opposite": 97
+      },
+      "base": {
+        "wins": 79,
+        "ties": 16,
+        "rate": 0.5337423312883436,
+        "high": 90,
+        "low": 1,
+        "both": 1,
+        "opposite": 82
+      },
+      "direct": {
+        "wins": 83,
+        "ties": 20,
+        "rate": 0.5705521472392638,
+        "high": 77,
+        "low": 0,
+        "both": 0,
+        "opposite": 73
+      },
+      "guard": {
+        "wins": 98,
+        "ties": 9,
+        "rate": 0.6288343558282209,
+        "high": 120,
+        "low": 5,
+        "both": 5,
+        "opposite": 97
+      },
+      "current": {
+        "wins": 91,
+        "ties": 9,
+        "rate": 0.5858895705521472,
+        "high": 48,
+        "low": 33,
+        "both": 9,
+        "opposite": 44
+      },
+      "hard": {
+        "wins": 101,
+        "ties": 6,
+        "rate": 0.6380368098159509,
+        "high": 36,
+        "low": 43,
+        "both": 7,
+        "opposite": 34
+      },
+      "smaller": {
+        "wins": 99,
+        "ties": 20,
+        "rate": 0.6687116564417178,
+        "high": 8,
+        "low": 18,
+        "both": 0,
+        "opposite": 10
+      },
+      "percentile": {
+        "wins": 111,
+        "ties": 0,
+        "rate": 0.6809815950920245,
+        "high": 21,
+        "low": 26,
+        "both": 2,
+        "opposite": 19
+      }
+    },
+    "mateSame": {
+      "n": 54,
+      "sameResult": 54,
+      "shipped": {
+        "wins": 33,
+        "ties": 2,
+        "rate": 0.6296296296296297,
+        "high": 43,
+        "low": 1,
+        "both": 1,
+        "opposite": 40
+      },
+      "base": {
+        "wins": 28,
+        "ties": 6,
+        "rate": 0.5740740740740741,
+        "high": 34,
+        "low": 1,
+        "both": 1,
+        "opposite": 27
+      },
+      "direct": {
+        "wins": 31,
+        "ties": 6,
+        "rate": 0.6296296296296297,
+        "high": 29,
+        "low": 0,
+        "both": 0,
+        "opposite": 20
+      },
+      "guard": {
+        "wins": 31,
+        "ties": 3,
+        "rate": 0.6018518518518519,
+        "high": 43,
+        "low": 1,
+        "both": 1,
+        "opposite": 40
+      },
+      "current": {
+        "wins": 28,
+        "ties": 4,
+        "rate": 0.5555555555555556,
+        "high": 21,
+        "low": 3,
+        "both": 0,
+        "opposite": 21
+      },
+      "hard": {
+        "wins": 23,
+        "ties": 2,
+        "rate": 0.4444444444444444,
+        "high": 17,
+        "low": 3,
+        "both": 0,
+        "opposite": 18
+      },
+      "smaller": {
+        "wins": 23,
+        "ties": 8,
+        "rate": 0.5,
+        "high": 2,
+        "low": 1,
+        "both": 0,
+        "opposite": 6
+      },
+      "percentile": {
+        "wins": 26,
+        "ties": 0,
+        "rate": 0.48148148148148145,
+        "high": 9,
+        "low": 3,
+        "both": 0,
+        "opposite": 9
+      }
+    },
+    "missedOnly": {
+      "n": 56,
+      "sameResult": 47,
+      "shipped": {
+        "wins": 30,
+        "ties": 3,
+        "rate": 0.5625,
+        "high": 43,
+        "low": 1,
+        "both": 1,
+        "opposite": 43
+      },
+      "base": {
+        "wins": 27,
+        "ties": 6,
+        "rate": 0.5357142857142857,
+        "high": 33,
+        "low": 1,
+        "both": 1,
+        "opposite": 29
+      },
+      "direct": {
+        "wins": 29,
+        "ties": 9,
+        "rate": 0.5982142857142857,
+        "high": 29,
+        "low": 0,
+        "both": 0,
+        "opposite": 20
+      },
+      "guard": {
+        "wins": 28,
+        "ties": 4,
+        "rate": 0.5357142857142857,
+        "high": 43,
+        "low": 1,
+        "both": 1,
+        "opposite": 43
+      },
+      "current": {
+        "wins": 29,
+        "ties": 4,
+        "rate": 0.5535714285714286,
+        "high": 18,
+        "low": 6,
+        "both": 0,
+        "opposite": 23
+      },
+      "hard": {
+        "wins": 26,
+        "ties": 1,
+        "rate": 0.4732142857142857,
+        "high": 15,
+        "low": 6,
+        "both": 0,
+        "opposite": 19
+      },
+      "smaller": {
+        "wins": 25,
+        "ties": 7,
+        "rate": 0.5089285714285714,
+        "high": 2,
+        "low": 0,
+        "both": 0,
+        "opposite": 7
+      },
+      "percentile": {
+        "wins": 27,
+        "ties": 0,
+        "rate": 0.48214285714285715,
+        "high": 8,
+        "low": 4,
+        "both": 0,
+        "opposite": 10
+      }
+    },
+    "material": {
+      "n": 182,
+      "sameResult": 182,
+      "shipped": {
+        "wins": 97,
+        "ties": 9,
+        "rate": 0.5576923076923077,
+        "high": 120,
+        "low": 2,
+        "both": 2,
+        "opposite": 104
+      },
+      "base": {
+        "wins": 103,
+        "ties": 12,
+        "rate": 0.5989010989010989,
+        "high": 108,
+        "low": 0,
+        "both": 0,
+        "opposite": 78
+      },
+      "direct": {
+        "wins": 113,
+        "ties": 13,
+        "rate": 0.6565934065934066,
+        "high": 109,
+        "low": 0,
+        "both": 0,
+        "opposite": 70
+      },
+      "guard": {
+        "wins": 96,
+        "ties": 10,
+        "rate": 0.554945054945055,
+        "high": 120,
+        "low": 2,
+        "both": 2,
+        "opposite": 104
+      },
+      "current": {
+        "wins": 97,
+        "ties": 9,
+        "rate": 0.5576923076923077,
+        "high": 39,
+        "low": 33,
+        "both": 2,
+        "opposite": 52
+      },
+      "hard": {
+        "wins": 106,
+        "ties": 7,
+        "rate": 0.6016483516483516,
+        "high": 35,
+        "low": 38,
+        "both": 5,
+        "opposite": 50
+      },
+      "smaller": {
+        "wins": 102,
+        "ties": 16,
+        "rate": 0.6043956043956044,
+        "high": 14,
+        "low": 17,
+        "both": 0,
+        "opposite": 13
+      },
+      "percentile": {
+        "wins": 110,
+        "ties": 0,
+        "rate": 0.6043956043956044,
+        "high": 22,
+        "low": 22,
+        "both": 1,
+        "opposite": 26
+      }
+    }
+  },
+  "review": {
+    "short": 1,
+    "changed": 52,
+    "eligible": {
+      "exceptional": 43,
+      "disagreement": 92,
+      "control": 393
+    },
+    "chosen": {
+      "exceptional": 24,
+      "disagreement": 12,
+      "control": 12
+    },
+    "total": 48
+  }
+}

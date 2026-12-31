@@ -1,0 +1,620 @@
+{
+  "scores": {
+    "all": {
+      "n": 3660,
+      "shipped": {
+        "mae": 339.99768059709794,
+        "bias": 189.7177053103357,
+        "over": 1476,
+        "under": 372,
+        "below800": 158
+      },
+      "base": {
+        "mae": 268.09209090328744,
+        "bias": 136.53401649500563,
+        "over": 1075,
+        "under": 292,
+        "below800": 91,
+        "cuts": 2000,
+        "already": 1074,
+        "lowCuts": 301,
+        "visible": 1180,
+        "visibleCuts": 306,
+        "visible100": 240,
+        "crossing": 406,
+        "hurt": 1389,
+        "hurt100": 764,
+        "helped": 2271,
+        "gain": {
+          "gain": 71.90558969381101,
+          "lower": 64.71664547793428,
+          "upper": 79.09567949647936
+        }
+      },
+      "direct": {
+        "mae": 251.05619254868773,
+        "bias": 112.97489511667358,
+        "over": 938,
+        "under": 313,
+        "below800": 1,
+        "cuts": 2151,
+        "already": 1074,
+        "lowCuts": 337,
+        "visible": 1180,
+        "visibleCuts": 338,
+        "visible100": 253,
+        "crossing": 444,
+        "hurt": 1268,
+        "hurt100": 658,
+        "helped": 2392,
+        "gain": {
+          "gain": 88.94148804841056,
+          "lower": 81.93649525983409,
+          "upper": 95.98745943420134
+        },
+        "vsBase": {
+          "gain": 17.035898354599443,
+          "lower": 13.9618807342177,
+          "upper": 20.107098056334035
+        }
+      },
+      "guard": {
+        "mae": 333.4251052740907,
+        "bias": 182.80347453625453,
+        "over": 1454,
+        "under": 372,
+        "below800": 158,
+        "cuts": 168,
+        "already": 1074,
+        "lowCuts": 2,
+        "visible": 1180,
+        "visibleCuts": 2,
+        "visible100": 2,
+        "crossing": 4,
+        "hurt": 4,
+        "hurt100": 2,
+        "helped": 199,
+        "gain": {
+          "gain": 6.572575323007053,
+          "lower": 5.395032493692635,
+          "upper": 7.799920318268119
+        },
+        "vsBase": {
+          "gain": -65.33301437080398,
+          "lower": -72.10991801156064,
+          "upper": -58.489823945937566
+        }
+      }
+    },
+    "general": {
+      "n": 1200,
+      "shipped": {
+        "mae": 292.69127181418577,
+        "bias": 8.493205130125727,
+        "over": 281,
+        "under": 238,
+        "below800": 14
+      },
+      "base": {
+        "mae": 231.04706098626022,
+        "bias": -21.01950632750139,
+        "over": 146,
+        "under": 209,
+        "below800": 5,
+        "cuts": 592,
+        "already": 565,
+        "lowCuts": 169,
+        "visible": 610,
+        "visibleCuts": 170,
+        "visible100": 138,
+        "crossing": 182,
+        "hurt": 467,
+        "hurt100": 256,
+        "helped": 733,
+        "gain": {
+          "gain": 61.644210827925136,
+          "lower": 49.98257372212309,
+          "upper": 73.37070093345336
+        }
+      },
+      "direct": {
+        "mae": 221.98098337721035,
+        "bias": -63.57100913599579,
+        "over": 99,
+        "under": 240,
+        "below800": 0,
+        "cuts": 688,
+        "already": 565,
+        "lowCuts": 217,
+        "visible": 610,
+        "visibleCuts": 217,
+        "visible100": 167,
+        "crossing": 206,
+        "hurt": 441,
+        "hurt100": 222,
+        "helped": 759,
+        "gain": {
+          "gain": 70.71028843697542,
+          "lower": 59.41057001430146,
+          "upper": 82.33693023142884
+        },
+        "vsBase": {
+          "gain": 9.066077609050103,
+          "lower": 3.9898428925631917,
+          "upper": 14.159638850102741
+        }
+      },
+      "guard": {
+        "mae": 287.87084932695984,
+        "bias": 3.0813138051009883,
+        "over": 270,
+        "under": 238,
+        "below800": 14,
+        "cuts": 46,
+        "already": 565,
+        "lowCuts": 1,
+        "visible": 610,
+        "visibleCuts": 1,
+        "visible100": 1,
+        "crossing": 3,
+        "hurt": 2,
+        "hurt100": 1,
+        "helped": 52,
+        "gain": {
+          "gain": 4.820422487225899,
+          "lower": 3.153612990390493,
+          "upper": 6.656657802000921
+        },
+        "vsBase": {
+          "gain": -56.82378834069928,
+          "lower": -68.21177704080785,
+          "upper": -45.574221614860235
+        }
+      }
+    },
+    "below": {
+      "n": 564,
+      "shipped": {
+        "mae": 467.1668344610077,
+        "bias": 421.35293322751977,
+        "over": 367,
+        "under": 20,
+        "below800": 90
+      },
+      "base": {
+        "mae": 383.627140612721,
+        "bias": 372.3461132633962,
+        "over": 333,
+        "under": 1,
+        "below800": 57,
+        "cuts": 315,
+        "already": 61,
+        "lowCuts": 2,
+        "visible": 72,
+        "visibleCuts": 4,
+        "visible100": 2,
+        "crossing": 12,
+        "hurt": 211,
+        "hurt100": 125,
+        "helped": 353,
+        "gain": {
+          "gain": 83.53969384828589,
+          "lower": 61.68403679079461,
+          "upper": 105.04068008402052
+        }
+      },
+      "direct": {
+        "mae": 388.5039536008254,
+        "bias": 388.5039536008254,
+        "over": 366,
+        "under": 0,
+        "below800": 0,
+        "cuts": 303,
+        "already": 61,
+        "lowCuts": 0,
+        "visible": 72,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 221,
+        "hurt100": 147,
+        "helped": 343,
+        "gain": {
+          "gain": 78.66288086018211,
+          "lower": 56.62180646223602,
+          "upper": 100.56433077910327
+        },
+        "vsBase": {
+          "gain": -4.876812988103864,
+          "lower": -14.984414737153237,
+          "upper": 5.419329117081467
+        }
+      },
+      "guard": {
+        "mae": 456.80942259617893,
+        "bias": 410.99552136269097,
+        "over": 367,
+        "under": 20,
+        "below800": 90,
+        "cuts": 33,
+        "already": 61,
+        "lowCuts": 0,
+        "visible": 72,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 0,
+        "hurt100": 0,
+        "helped": 38,
+        "gain": {
+          "gain": 10.357411864828766,
+          "lower": 6.55711096486422,
+          "upper": 14.627859487092728
+        },
+        "vsBase": {
+          "gain": -73.1822819834571,
+          "lower": -93.30970997679123,
+          "upper": -52.394345428072825
+        }
+      }
+    },
+    "lower": {
+      "n": 830,
+      "shipped": {
+        "mae": 405.28374849455474,
+        "bias": 360.0741808251463,
+        "over": 501,
+        "under": 21,
+        "below800": 50
+      },
+      "base": {
+        "mae": 314.83498126689307,
+        "bias": 290.654940280887,
+        "over": 399,
+        "under": 4,
+        "below800": 26,
+        "cuts": 475,
+        "already": 105,
+        "lowCuts": 14,
+        "visible": 122,
+        "visibleCuts": 13,
+        "visible100": 6,
+        "crossing": 45,
+        "hurt": 292,
+        "hurt100": 162,
+        "helped": 538,
+        "gain": {
+          "gain": 90.44876722766212,
+          "lower": 74.85415858412627,
+          "upper": 105.5323388712833
+        }
+      },
+      "direct": {
+        "mae": 289.5888655082556,
+        "bias": 283.97362396948125,
+        "over": 366,
+        "under": 0,
+        "below800": 1,
+        "cuts": 486,
+        "already": 105,
+        "lowCuts": 4,
+        "visible": 122,
+        "visibleCuts": 4,
+        "visible100": 2,
+        "crossing": 28,
+        "hurt": 258,
+        "hurt100": 144,
+        "helped": 572,
+        "gain": {
+          "gain": 115.69488298629945,
+          "lower": 100.10110002065915,
+          "upper": 130.85825349966368
+        },
+        "vsBase": {
+          "gain": 25.246115758637423,
+          "lower": 19.464777925159506,
+          "upper": 31.04767329000704
+        }
+      },
+      "guard": {
+        "mae": 397.72170709401036,
+        "bias": 352.51213942460174,
+        "over": 501,
+        "under": 21,
+        "below800": 50,
+        "cuts": 39,
+        "already": 105,
+        "lowCuts": 0,
+        "visible": 122,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 0,
+        "hurt100": 0,
+        "helped": 51,
+        "gain": {
+          "gain": 7.562041400544513,
+          "lower": 4.917699856417752,
+          "upper": 10.427226599736496
+        },
+        "vsBase": {
+          "gain": -82.88672582711764,
+          "lower": -97.09449828964085,
+          "upper": -68.29523630089832
+        }
+      }
+    },
+    "midLow": {
+      "n": 946,
+      "shipped": {
+        "mae": 320.10074613852305,
+        "bias": 236.12042675470957,
+        "over": 426,
+        "under": 51,
+        "below800": 12
+      },
+      "base": {
+        "mae": 232.48084536592398,
+        "bias": 153.98881719639704,
+        "over": 260,
+        "under": 35,
+        "below800": 7,
+        "cuts": 559,
+        "already": 205,
+        "lowCuts": 50,
+        "visible": 224,
+        "visibleCuts": 52,
+        "visible100": 44,
+        "crossing": 115,
+        "hurt": 329,
+        "hurt100": 174,
+        "helped": 617,
+        "gain": {
+          "gain": 87.61990077259955,
+          "lower": 74.02640758575954,
+          "upper": 101.15654260924617
+        }
+      },
+      "direct": {
+        "mae": 202.2003973781017,
+        "bias": 130.52181569708918,
+        "over": 186,
+        "under": 20,
+        "below800": 0,
+        "cuts": 592,
+        "already": 205,
+        "lowCuts": 43,
+        "visible": 224,
+        "visibleCuts": 45,
+        "visible100": 30,
+        "crossing": 130,
+        "hurt": 277,
+        "hurt100": 115,
+        "helped": 669,
+        "gain": {
+          "gain": 117.90034876042188,
+          "lower": 105.28797456813238,
+          "upper": 130.3945332675692
+        },
+        "vsBase": {
+          "gain": 30.2804479878224,
+          "lower": 24.89253269030064,
+          "upper": 35.80213476473128
+        }
+      },
+      "guard": {
+        "mae": 312.3945253415269,
+        "bias": 228.4142059577132,
+        "over": 417,
+        "under": 51,
+        "below800": 12,
+        "cuts": 55,
+        "already": 205,
+        "lowCuts": 0,
+        "visible": 224,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 0,
+        "hurt100": 0,
+        "helped": 63,
+        "gain": {
+          "gain": 7.706220796996319,
+          "lower": 5.438399471455182,
+          "upper": 10.213172079365691
+        },
+        "vsBase": {
+          "gain": -79.9136799756031,
+          "lower": -92.7691850435913,
+          "upper": -67.02904845342935
+        }
+      }
+    },
+    "midHigh": {
+      "n": 1004,
+      "shipped": {
+        "mae": 243.2759171715123,
+        "bias": 13.6531735228886,
+        "over": 175,
+        "under": 154,
+        "below800": 6
+      },
+      "base": {
+        "mae": 196.06544415915323,
+        "bias": -27.11029328359257,
+        "over": 78,
+        "under": 130,
+        "below800": 1,
+        "cuts": 530,
+        "already": 445,
+        "lowCuts": 145,
+        "visible": 500,
+        "visibleCuts": 155,
+        "visible100": 121,
+        "crossing": 205,
+        "hurt": 426,
+        "hurt100": 220,
+        "helped": 578,
+        "gain": {
+          "gain": 47.21047301235919,
+          "lower": 35.021803974743605,
+          "upper": 59.507582717943144
+        }
+      },
+      "direct": {
+        "mae": 170.95596491656147,
+        "bias": -71.15233000305359,
+        "over": 20,
+        "under": 144,
+        "below800": 0,
+        "cuts": 600,
+        "already": 445,
+        "lowCuts": 159,
+        "visible": 500,
+        "visibleCuts": 170,
+        "visible100": 131,
+        "crossing": 245,
+        "hurt": 356,
+        "hurt100": 158,
+        "helped": 648,
+        "gain": {
+          "gain": 72.31995225495086,
+          "lower": 60.80325296830982,
+          "upper": 84.0062336902187
+        },
+        "vsBase": {
+          "gain": 25.10947924259159,
+          "lower": 19.842047944074043,
+          "upper": 30.365599140242768
+        }
+      },
+      "guard": {
+        "mae": 239.27136778133328,
+        "bias": 9.076761885934069,
+        "over": 164,
+        "under": 154,
+        "below800": 6,
+        "cuts": 35,
+        "already": 445,
+        "lowCuts": 1,
+        "visible": 500,
+        "visibleCuts": 1,
+        "visible100": 1,
+        "crossing": 2,
+        "hurt": 2,
+        "hurt100": 1,
+        "helped": 42,
+        "gain": {
+          "gain": 4.004549390179054,
+          "lower": 2.3853506618728755,
+          "upper": 5.799985566263454
+        },
+        "vsBase": {
+          "gain": -43.20592362218015,
+          "lower": -55.2606033097937,
+          "upper": -31.43832980481361
+        }
+      }
+    },
+    "upper": {
+      "n": 316,
+      "shipped": {
+        "mae": 308.41638737864014,
+        "bias": -250.68206619082383,
+        "over": 7,
+        "under": 126,
+        "below800": 0
+      },
+      "base": {
+        "mae": 274.5624218258946,
+        "bias": -221.47783086403862,
+        "over": 5,
+        "under": 122,
+        "below800": 0,
+        "cuts": 121,
+        "already": 258,
+        "lowCuts": 90,
+        "visible": 262,
+        "visibleCuts": 82,
+        "visible100": 67,
+        "crossing": 29,
+        "hurt": 131,
+        "hurt100": 83,
+        "helped": 185,
+        "gain": {
+          "gain": 33.85396555274534,
+          "lower": 10.6111389589806,
+          "upper": 56.78171685882421
+        }
+      },
+      "direct": {
+        "mae": 305.2826323720538,
+        "bias": -295.45227824332267,
+        "over": 0,
+        "under": 149,
+        "below800": 0,
+        "cuts": 170,
+        "already": 258,
+        "lowCuts": 131,
+        "visible": 262,
+        "visibleCuts": 119,
+        "visible100": 90,
+        "crossing": 41,
+        "hurt": 156,
+        "hurt100": 94,
+        "helped": 160,
+        "gain": {
+          "gain": 3.133755006586187,
+          "lower": -18.704463509749445,
+          "upper": 24.84923784249996
+        },
+        "vsBase": {
+          "gain": -30.72021054615914,
+          "lower": -41.706851289780374,
+          "upper": -19.49979613786323
+        }
+      },
+      "guard": {
+        "mae": 306.43253115619666,
+        "bias": -254.80614157519292,
+        "over": 5,
+        "under": 126,
+        "below800": 0,
+        "cuts": 6,
+        "already": 258,
+        "lowCuts": 1,
+        "visible": 262,
+        "visibleCuts": 1,
+        "visible100": 1,
+        "crossing": 2,
+        "hurt": 2,
+        "hurt100": 1,
+        "helped": 5,
+        "gain": {
+          "gain": 1.9838562224435443,
+          "lower": -0.5233489937887164,
+          "upper": 5.557956909482735
+        },
+        "vsBase": {
+          "gain": -31.870109330301805,
+          "lower": -54.61686608520202,
+          "upper": -8.923241046850348
+        }
+      }
+    }
+  },
+  "pass": {
+    "direct": {
+      "safe": false,
+      "middle": true,
+      "general": true,
+      "upper": true
+    },
+    "guard": {
+      "safe": false,
+      "middle": true,
+      "general": true,
+      "upper": true
+    }
+  }
+}

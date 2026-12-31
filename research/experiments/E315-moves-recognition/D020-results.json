@@ -1,0 +1,102 @@
+{
+  "scores": {
+    "all": {
+      "n": 1217,
+      "shipped": {
+        "mae": 485.19645714032436,
+        "bias": 459.51098414488325,
+        "over": 840,
+        "under": 13,
+        "below800": 143
+      },
+      "base": {
+        "mae": 380.7384897457236,
+        "bias": 369.71214602669176,
+        "over": 714,
+        "under": 1,
+        "below800": 135,
+        "cuts": 741,
+        "already": 98,
+        "lowCuts": 15,
+        "visible": 124,
+        "visibleCuts": 17,
+        "visible100": 8,
+        "crossing": 38,
+        "hurt": 416,
+        "hurt100": 221,
+        "helped": 801,
+        "gain": {
+          "gain": 104.45796739460137,
+          "lower": 90.23251749602451,
+          "upper": 118.22267069101574
+        }
+      },
+      "direct": {
+        "mae": 391.6469878235425,
+        "bias": 391.6469878235425,
+        "over": 791,
+        "under": 0,
+        "below800": 2,
+        "cuts": 682,
+        "already": 98,
+        "lowCuts": 0,
+        "visible": 124,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 464,
+        "hurt100": 298,
+        "helped": 753,
+        "gain": {
+          "gain": 93.54946931678231,
+          "lower": 78.95137212972126,
+          "upper": 107.87987613729533
+        },
+        "vsBase": {
+          "gain": -10.908498077818868,
+          "lower": -17.70023885219199,
+          "upper": -4.00632413494921
+        }
+      },
+      "guard": {
+        "mae": 474.41810811685747,
+        "bias": 448.73263512141614,
+        "over": 840,
+        "under": 13,
+        "below800": 143,
+        "cuts": 88,
+        "already": 98,
+        "lowCuts": 0,
+        "visible": 124,
+        "visibleCuts": 0,
+        "visible100": 0,
+        "crossing": 0,
+        "hurt": 0,
+        "hurt100": 0,
+        "helped": 103,
+        "gain": {
+          "gain": 10.778349023467246,
+          "lower": 8.140776612882908,
+          "upper": 13.620041325864193
+        },
+        "vsBase": {
+          "gain": -93.67961837113407,
+          "lower": -106.30853053866339,
+          "upper": -80.26696967086319
+        }
+      }
+    }
+  },
+  "pass": {
+    "direct": {
+      "safe": true,
+      "gain": true,
+      "bias": true
+    },
+    "guard": {
+      "safe": true,
+      "gain": false,
+      "bias": true
+    }
+  }
+}
