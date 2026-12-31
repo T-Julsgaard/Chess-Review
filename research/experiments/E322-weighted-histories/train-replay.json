@@ -1,0 +1,51 @@
+{
+  "stage": "replay",
+  "task": "train",
+  "revision": "7de53d3e5dbed132a003b4722e76a3a9b6f71faa",
+  "code": {
+    "research/experiments/E322-weighted-histories/plan.md": "4024f121b8bd46ce4a2a3d0422f0a008cc38a82eea7749e130c919baa3a10d87",
+    "research/experiments/E322-weighted-histories/rules.md": "7bdc219fe56f6479fe572ebf9cb3bd989f8b46c554debf702696deae8f91003e",
+    "research/experiments/E322-weighted-histories/replay.ps1": "11b56e3d72f25bc09ec31c3c2c5dd96e5918c53596f84fa55dc097892ef076c1",
+    "research/experiments/E322-weighted-histories/study.mjs": "fd70241c19b0c61919462f9e003bbd0ad45e6e78582b4ed1d1144df76bab1129",
+    "research/experiments/E322-weighted-histories/inputs.mjs": "8233a141a9557945f8d70f3ad7b0d2e004684917484b5215317e53daca735e62",
+    "research/experiments/E322-weighted-histories/model.mjs": "d8b064dbd1cea5b57bb1cd3e261a44f709be4816c51795952c6e69cec7c22db1",
+    "research/experiments/E322-weighted-histories/model.test.mjs": "e148a67b18600ccd53e26b30014a8dd9fe1fdb2cdf988452d74077e5c093dad8",
+    "research/experiments/E322-weighted-histories/weighted.mjs": "7cea09a6e2c7178eeb8fe04a24b4c432041c11fb25084bbbb45daa07ee0d979c",
+    "research/experiments/E322-weighted-histories/weighted.test.mjs": "7edaf8e796c93cf2e6ce11e20ede31d90cbac250f444d91d073720027962af3f",
+    "research/experiments/E322-weighted-histories/audit.mjs": "dc25299e15c8119d8aa78a13d65f71d5008c76d2fb5987fa19de118ba768d5c1",
+    "research/experiments/E322-weighted-histories/audit.test.mjs": "0bb621d80455b7b5c50d2f2a5e559e08c1d410c7be596a5f4c9387b6954acb03",
+    "research/experiments/E322-weighted-histories/features.json": "167cb18356ab95ff8d1e164db471adae2c56c84ad6d521d7031c89bbfeeb3461",
+    "research/experiments/E322-weighted-histories/features-replay.json": "c9bb7627a81bb8ae534cea2b9694711f12c81be54510dc503ad26aa37a698105",
+    "research/experiments/E322-weighted-histories/features-results.json": "5aa5492311d8a02b67504396ba6b742d5084566fce7c5e0686f769af3ffdfe17",
+    "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+    "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+    "research/experiments/E282-rating-models/moves.mjs": "93c564f17a33d35c2104fe324842407a306d59fbeea9139e88faa6f65be10920",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+    "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8",
+    "research/experiments/E321-sf19-histories/model.mjs": "9b495a5590993e83fd49085025743c8374a13723cc3262e5dd0e6e4939e5812b",
+    "research/experiments/E321-sf19-histories/train.json": "9be194e496008715f89661c6f86d4c921222f6278019bd0b1d01c4ad393cba6a"
+  },
+  "command": "node research/experiments/E322-weighted-histories/study.mjs train replay",
+  "role": "fit and calibration",
+  "seed": 322,
+  "bootstrapSeed": 322,
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "collection": "c9fa5353653e2f8776336fdb6447a21cc26924b8faa9f8a36360c0410f044ac7",
+  "dataset": "12828cc762c21c6c8de0877617499ad151dec8d30009f701eef5dbc8406f2113",
+  "membership": "8264d0853e3f3de5eb0c321711e924fe25ff037eed5f1a62cbb8cfab4ac513b8",
+  "artifacts": {
+    "research/experiments/E322-weighted-histories/features.json.gz": "35e33a87357e2a81d79c290fd0100e7eea816c36a1945160fc89f1c03e49ab7f",
+    "research/experiments/E321-sf19-histories/models.json.gz": "f743800ade443d93fb05efd47221db314abeb42d19a34b1bec0ff054766427d2"
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "model": {
+    "bytes": 599224,
+    "sha256": "7d4d12b2e0844b471c1531c51637a474ac5b682357fe9baeb9986c986ad5d20a",
+    "uncompressedSha256": "7f99676465daed88824eeda67f7cacedcff4ae358754a8a67a57ded444a197ba"
+  },
+  "result": "5b5d360a3b6d08476b2869b17d49125aa86383af2f2fd1f3feb0a8a1b4d3d2e3",
+  "durationMs": 35941
+}
