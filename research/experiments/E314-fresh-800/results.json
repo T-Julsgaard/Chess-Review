@@ -1,0 +1,1245 @@
+{
+  "coverage": {
+    "roots": 63655,
+    "skipped": 65319,
+    "repeated": 7970,
+    "queries": 105437
+  },
+  "composition": {
+    "crossed": 111,
+    "decisions": 63655,
+    "outside": 1970,
+    "byMonth": {
+      "2026-06": 425,
+      "2026-07": 253,
+      "2026-08": 42
+    }
+  },
+  "visibility": {
+    "upper": {
+      "games": 198,
+      "crosses": 63,
+      "shipped": {
+        "visible": 121,
+        "same": 9,
+        "tied": 0,
+        "reversed": 6
+      },
+      "ending": {
+        "visible": 188,
+        "same": 1,
+        "tied": 0,
+        "reversed": 0
+      },
+      "five": {
+        "visible": 198,
+        "same": 0,
+        "tied": 0,
+        "reversed": 0
+      },
+      "fiveSoft": {
+        "visible": 95,
+        "same": 0,
+        "tied": 0,
+        "reversed": 0
+      }
+    },
+    "lower": {
+      "games": 218,
+      "crosses": 70,
+      "shipped": {
+        "visible": 81,
+        "same": 14,
+        "tied": 1,
+        "reversed": 18
+      },
+      "ending": {
+        "visible": 158,
+        "same": 6,
+        "tied": 0,
+        "reversed": 6
+      },
+      "five": {
+        "visible": 218,
+        "same": 0,
+        "tied": 0,
+        "reversed": 0
+      },
+      "fiveSoft": {
+        "visible": 142,
+        "same": 0,
+        "tied": 0,
+        "reversed": 0
+      }
+    }
+  },
+  "ranks": {
+    "all": {
+      "n": 529,
+      "account": {
+        "wins": 44,
+        "ties": 407,
+        "losses": 78,
+        "rate": 0.4678638941398866
+      },
+      "moves": {
+        "wins": 332,
+        "ties": 26,
+        "losses": 171,
+        "rate": 0.6521739130434783
+      },
+      "shipped": {
+        "wins": 299,
+        "ties": 24,
+        "losses": 206,
+        "rate": 0.5879017013232514
+      },
+      "ending": {
+        "wins": 336,
+        "ties": 18,
+        "losses": 175,
+        "rate": 0.6521739130434783
+      },
+      "accuracy": {
+        "wins": 330,
+        "ties": 25,
+        "losses": 174,
+        "rate": 0.6474480151228733
+      },
+      "smooth": {
+        "wins": 341,
+        "ties": 26,
+        "losses": 162,
+        "rate": 0.6691871455576559
+      },
+      "five": {
+        "wins": 343,
+        "ties": 25,
+        "losses": 161,
+        "rate": 0.6720226843100189
+      },
+      "fiveSoft": {
+        "wins": 334,
+        "ties": 40,
+        "losses": 155,
+        "rate": 0.6691871455576559,
+        "shipped": {
+          "gain": 0.08128544423440454,
+          "lower": 0.038752362948960305,
+          "upper": 0.12476370510396975,
+          "better": 115,
+          "worse": 69,
+          "reversed": 42,
+          "repaired": 82
+        },
+        "ending": {
+          "gain": 0.017013232514177693,
+          "lower": -0.013232514177693762,
+          "upper": 0.046313799621928164,
+          "better": 54,
+          "worse": 46,
+          "reversed": 22,
+          "repaired": 32
+        },
+        "five": {
+          "gain": -0.002835538752362949,
+          "lower": -0.013232514177693762,
+          "upper": 0.007561436672967864,
+          "better": 13,
+          "worse": 15,
+          "reversed": 1,
+          "repaired": 0
+        },
+        "fiveSoftRaw": {
+          "gain": 0.005671077504725898,
+          "lower": -0.005671077504725898,
+          "upper": 0.017013232514177693,
+          "better": 23,
+          "worse": 17,
+          "reversed": 0,
+          "repaired": 0
+        },
+        "percentile": {
+          "gain": -0.00945179584120983,
+          "lower": -0.02551984877126654,
+          "upper": 0.005671077504725898,
+          "better": 21,
+          "worse": 27,
+          "reversed": 6,
+          "repaired": 2
+        }
+      },
+      "movesRaw": {
+        "wins": 345,
+        "ties": 0,
+        "losses": 184,
+        "rate": 0.6521739130434783
+      },
+      "shippedRaw": {
+        "wins": 316,
+        "ties": 0,
+        "losses": 213,
+        "rate": 0.5973534971644613
+      },
+      "endingRaw": {
+        "wins": 348,
+        "ties": 0,
+        "losses": 181,
+        "rate": 0.6578449905482041
+      },
+      "accuracyRaw": {
+        "wins": 343,
+        "ties": 0,
+        "losses": 186,
+        "rate": 0.6483931947069943
+      },
+      "smoothRaw": {
+        "wins": 354,
+        "ties": 0,
+        "losses": 175,
+        "rate": 0.6691871455576559
+      },
+      "fiveRaw": {
+        "wins": 354,
+        "ties": 0,
+        "losses": 175,
+        "rate": 0.6691871455576559
+      },
+      "fiveSoftRaw": {
+        "wins": 351,
+        "ties": 0,
+        "losses": 178,
+        "rate": 0.6635160680529301
+      },
+      "percentile": {
+        "wins": 359,
+        "ties": 0,
+        "losses": 170,
+        "rate": 0.6786389413988658
+      }
+    },
+    "same": {
+      "n": 250,
+      "account": {
+        "wins": 27,
+        "ties": 189,
+        "losses": 34,
+        "rate": 0.486
+      },
+      "moves": {
+        "wins": 149,
+        "ties": 17,
+        "losses": 84,
+        "rate": 0.63
+      },
+      "shipped": {
+        "wins": 142,
+        "ties": 12,
+        "losses": 96,
+        "rate": 0.592
+      },
+      "ending": {
+        "wins": 150,
+        "ties": 8,
+        "losses": 92,
+        "rate": 0.616
+      },
+      "accuracy": {
+        "wins": 149,
+        "ties": 13,
+        "losses": 88,
+        "rate": 0.622
+      },
+      "smooth": {
+        "wins": 149,
+        "ties": 16,
+        "losses": 85,
+        "rate": 0.628
+      },
+      "five": {
+        "wins": 149,
+        "ties": 15,
+        "losses": 86,
+        "rate": 0.626
+      },
+      "fiveSoft": {
+        "wins": 144,
+        "ties": 24,
+        "losses": 82,
+        "rate": 0.624
+      },
+      "movesRaw": {
+        "wins": 157,
+        "ties": 0,
+        "losses": 93,
+        "rate": 0.628
+      },
+      "shippedRaw": {
+        "wins": 152,
+        "ties": 0,
+        "losses": 98,
+        "rate": 0.608
+      },
+      "endingRaw": {
+        "wins": 154,
+        "ties": 0,
+        "losses": 96,
+        "rate": 0.616
+      },
+      "accuracyRaw": {
+        "wins": 155,
+        "ties": 0,
+        "losses": 95,
+        "rate": 0.62
+      },
+      "smoothRaw": {
+        "wins": 158,
+        "ties": 0,
+        "losses": 92,
+        "rate": 0.632
+      },
+      "fiveRaw": {
+        "wins": 156,
+        "ties": 0,
+        "losses": 94,
+        "rate": 0.624
+      },
+      "fiveSoftRaw": {
+        "wins": 154,
+        "ties": 0,
+        "losses": 96,
+        "rate": 0.616
+      },
+      "percentile": {
+        "wins": 158,
+        "ties": 0,
+        "losses": 92,
+        "rate": 0.632
+      }
+    },
+    "exceptional": {
+      "n": 95,
+      "account": {
+        "wins": 11,
+        "ties": 67,
+        "losses": 17,
+        "rate": 0.46842105263157896
+      },
+      "moves": {
+        "wins": 61,
+        "ties": 5,
+        "losses": 29,
+        "rate": 0.6684210526315789
+      },
+      "shipped": {
+        "wins": 55,
+        "ties": 4,
+        "losses": 36,
+        "rate": 0.6
+      },
+      "ending": {
+        "wins": 62,
+        "ties": 4,
+        "losses": 29,
+        "rate": 0.6736842105263158
+      },
+      "accuracy": {
+        "wins": 61,
+        "ties": 6,
+        "losses": 28,
+        "rate": 0.6736842105263158
+      },
+      "smooth": {
+        "wins": 65,
+        "ties": 3,
+        "losses": 27,
+        "rate": 0.7
+      },
+      "five": {
+        "wins": 61,
+        "ties": 7,
+        "losses": 27,
+        "rate": 0.6789473684210526
+      },
+      "fiveSoft": {
+        "wins": 61,
+        "ties": 6,
+        "losses": 28,
+        "rate": 0.6736842105263158
+      },
+      "movesRaw": {
+        "wins": 63,
+        "ties": 0,
+        "losses": 32,
+        "rate": 0.6631578947368421
+      },
+      "shippedRaw": {
+        "wins": 59,
+        "ties": 0,
+        "losses": 36,
+        "rate": 0.6210526315789474
+      },
+      "endingRaw": {
+        "wins": 64,
+        "ties": 0,
+        "losses": 31,
+        "rate": 0.6736842105263158
+      },
+      "accuracyRaw": {
+        "wins": 63,
+        "ties": 0,
+        "losses": 32,
+        "rate": 0.6631578947368421
+      },
+      "smoothRaw": {
+        "wins": 66,
+        "ties": 0,
+        "losses": 29,
+        "rate": 0.6947368421052632
+      },
+      "fiveRaw": {
+        "wins": 64,
+        "ties": 0,
+        "losses": 31,
+        "rate": 0.6736842105263158
+      },
+      "fiveSoftRaw": {
+        "wins": 64,
+        "ties": 0,
+        "losses": 31,
+        "rate": 0.6736842105263158
+      },
+      "percentile": {
+        "wins": 63,
+        "ties": 0,
+        "losses": 32,
+        "rate": 0.6631578947368421
+      }
+    },
+    "ordinary": {
+      "n": 434,
+      "account": {
+        "wins": 33,
+        "ties": 340,
+        "losses": 61,
+        "rate": 0.46774193548387094
+      },
+      "moves": {
+        "wins": 271,
+        "ties": 21,
+        "losses": 142,
+        "rate": 0.6486175115207373
+      },
+      "shipped": {
+        "wins": 244,
+        "ties": 20,
+        "losses": 170,
+        "rate": 0.5852534562211982
+      },
+      "ending": {
+        "wins": 274,
+        "ties": 14,
+        "losses": 146,
+        "rate": 0.6474654377880185
+      },
+      "accuracy": {
+        "wins": 269,
+        "ties": 19,
+        "losses": 146,
+        "rate": 0.6417050691244239
+      },
+      "smooth": {
+        "wins": 276,
+        "ties": 23,
+        "losses": 135,
+        "rate": 0.6624423963133641
+      },
+      "five": {
+        "wins": 282,
+        "ties": 18,
+        "losses": 134,
+        "rate": 0.6705069124423964
+      },
+      "fiveSoft": {
+        "wins": 273,
+        "ties": 34,
+        "losses": 127,
+        "rate": 0.6682027649769585
+      },
+      "movesRaw": {
+        "wins": 282,
+        "ties": 0,
+        "losses": 152,
+        "rate": 0.6497695852534562
+      },
+      "shippedRaw": {
+        "wins": 257,
+        "ties": 0,
+        "losses": 177,
+        "rate": 0.5921658986175116
+      },
+      "endingRaw": {
+        "wins": 284,
+        "ties": 0,
+        "losses": 150,
+        "rate": 0.6543778801843319
+      },
+      "accuracyRaw": {
+        "wins": 280,
+        "ties": 0,
+        "losses": 154,
+        "rate": 0.6451612903225806
+      },
+      "smoothRaw": {
+        "wins": 288,
+        "ties": 0,
+        "losses": 146,
+        "rate": 0.663594470046083
+      },
+      "fiveRaw": {
+        "wins": 290,
+        "ties": 0,
+        "losses": 144,
+        "rate": 0.6682027649769585
+      },
+      "fiveSoftRaw": {
+        "wins": 287,
+        "ties": 0,
+        "losses": 147,
+        "rate": 0.6612903225806451
+      },
+      "percentile": {
+        "wins": 296,
+        "ties": 0,
+        "losses": 138,
+        "rate": 0.6820276497695853
+      }
+    }
+  },
+  "screen": {
+    "games": 2160,
+    "players": 720,
+    "below": 921,
+    "rawBelow": 984,
+    "lowTotal": 363,
+    "lowEffective": 350,
+    "shipped": {
+      "cuts": 0,
+      "players": 0,
+      "rawCuts": 0,
+      "cut100": 0,
+      "cut300": 0,
+      "averageCut": null,
+      "same": 169,
+      "up300": 0,
+      "down300": 0,
+      "kept": 0,
+      "newCuts": 0,
+      "resolved": 300,
+      "aboveToBelow": 0,
+      "other": 159,
+      "otherUp": 159,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 193,
+      "up100": 192,
+      "down100": 0
+    },
+    "wdl": {
+      "cuts": 626,
+      "players": 456,
+      "rawCuts": 981,
+      "cut100": 75,
+      "cut300": 0,
+      "averageCut": 55.99041533546326,
+      "same": 184,
+      "up300": 0,
+      "down300": 2,
+      "kept": 191,
+      "newCuts": 435,
+      "resolved": 109,
+      "aboveToBelow": 67,
+      "other": 159,
+      "otherUp": 159,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 192,
+      "up100": 192,
+      "down100": 0
+    },
+    "accuracy": {
+      "cuts": 313,
+      "players": 263,
+      "rawCuts": 382,
+      "cut100": 249,
+      "cut300": 84,
+      "averageCut": 205.91054313099042,
+      "same": 150,
+      "up300": 225,
+      "down300": 403,
+      "kept": 278,
+      "newCuts": 35,
+      "resolved": 22,
+      "aboveToBelow": 381,
+      "other": 159,
+      "otherUp": 85,
+      "otherDown": 36,
+      "tails": 193,
+      "changed": 169,
+      "up100": 99,
+      "down100": 33
+    },
+    "ending": {
+      "cuts": 300,
+      "players": 254,
+      "rawCuts": 363,
+      "cut100": 234,
+      "cut300": 81,
+      "averageCut": 205.5,
+      "same": 154,
+      "up300": 240,
+      "down300": 398,
+      "kept": 300,
+      "newCuts": 0,
+      "resolved": 0,
+      "aboveToBelow": 379,
+      "other": 159,
+      "otherUp": 84,
+      "otherDown": 35,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "smooth": {
+      "cuts": 260,
+      "players": 224,
+      "rawCuts": 324,
+      "cut100": 204,
+      "cut300": 75,
+      "averageCut": 220.76923076923077,
+      "same": 165,
+      "up300": 253,
+      "down300": 395,
+      "kept": 209,
+      "newCuts": 51,
+      "resolved": 91,
+      "aboveToBelow": 373,
+      "other": 159,
+      "otherUp": 0,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "reduced": {
+      "cuts": 184,
+      "players": 163,
+      "rawCuts": 233,
+      "cut100": 135,
+      "cut300": 36,
+      "averageCut": 171.7391304347826,
+      "same": 219,
+      "up300": 191,
+      "down300": 350,
+      "kept": 153,
+      "newCuts": 31,
+      "resolved": 147,
+      "aboveToBelow": 354,
+      "other": 159,
+      "otherUp": 0,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "zero": {
+      "cuts": 261,
+      "players": 227,
+      "rawCuts": 319,
+      "cut100": 207,
+      "cut300": 66,
+      "averageCut": 210.15325670498083,
+      "same": 182,
+      "up300": 279,
+      "down300": 415,
+      "kept": 222,
+      "newCuts": 39,
+      "resolved": 78,
+      "aboveToBelow": 397,
+      "lowTotal": 215,
+      "lowEffective": 215,
+      "other": 159,
+      "otherUp": 0,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "ten": {
+      "cuts": 271,
+      "players": 232,
+      "rawCuts": 327,
+      "cut100": 201,
+      "cut300": 71,
+      "averageCut": 215.49815498154982,
+      "same": 157,
+      "up300": 252,
+      "down300": 395,
+      "kept": 220,
+      "newCuts": 51,
+      "resolved": 80,
+      "aboveToBelow": 369,
+      "lowTotal": 308,
+      "lowEffective": 300,
+      "other": 159,
+      "otherUp": 0,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "five": {
+      "cuts": 269,
+      "players": 232,
+      "rawCuts": 333,
+      "cut100": 203,
+      "cut300": 73,
+      "averageCut": 216.728624535316,
+      "same": 158,
+      "up300": 258,
+      "down300": 396,
+      "kept": 219,
+      "newCuts": 50,
+      "resolved": 81,
+      "aboveToBelow": 373,
+      "lowTotal": 293,
+      "lowEffective": 287,
+      "other": 159,
+      "otherUp": 0,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "after": {
+      "cuts": 275,
+      "players": 237,
+      "rawCuts": 340,
+      "cut100": 219,
+      "cut300": 75,
+      "averageCut": 211.45454545454547,
+      "same": 146,
+      "up300": 243,
+      "down300": 395,
+      "kept": 240,
+      "newCuts": 35,
+      "resolved": 60,
+      "aboveToBelow": 380,
+      "lowTotal": 170,
+      "lowEffective": 168,
+      "other": 159,
+      "otherUp": 50,
+      "otherDown": 12,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "fiveSoft": {
+      "cuts": 139,
+      "players": 129,
+      "rawCuts": 203,
+      "cut100": 85,
+      "cut300": 12,
+      "averageCut": 126.61870503597122,
+      "same": 158,
+      "up300": 180,
+      "down300": 333,
+      "kept": 119,
+      "newCuts": 20,
+      "resolved": 181,
+      "aboveToBelow": 373,
+      "lowTotal": 293,
+      "lowEffective": 287,
+      "other": 159,
+      "otherUp": 0,
+      "otherDown": 0,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    },
+    "afterSoft": {
+      "cuts": 139,
+      "players": 131,
+      "rawCuts": 209,
+      "cut100": 78,
+      "cut300": 10,
+      "averageCut": 118.34532374100719,
+      "same": 146,
+      "up300": 178,
+      "down300": 335,
+      "kept": 126,
+      "newCuts": 13,
+      "resolved": 174,
+      "aboveToBelow": 380,
+      "lowTotal": 170,
+      "lowEffective": 168,
+      "other": 159,
+      "otherUp": 43,
+      "otherDown": 5,
+      "tails": 193,
+      "changed": 0,
+      "up100": 0,
+      "down100": 0
+    }
+  },
+  "prefix": {
+    "tested": 14596,
+    "zeroOpportunity": 4558,
+    "ending": 61,
+    "zero": 0,
+    "ten": 0,
+    "five": 0,
+    "after": 0,
+    "fiveSoft": 0,
+    "afterSoft": 0
+  },
+  "frequency": {
+    "moves": {
+      "same": 67,
+      "identical": 0,
+      "account": 0,
+      "high": 1352,
+      "low": 45,
+      "outsideHigh": 1242,
+      "outsideLow": 37
+    },
+    "shipped": {
+      "same": 169,
+      "identical": 2,
+      "account": 1,
+      "high": 425,
+      "low": 325,
+      "outsideHigh": 390,
+      "outsideLow": 291
+    },
+    "ending": {
+      "same": 154,
+      "identical": 3,
+      "account": 0,
+      "high": 341,
+      "low": 401,
+      "outsideHigh": 311,
+      "outsideLow": 353
+    },
+    "accuracy": {
+      "same": 150,
+      "identical": 1,
+      "account": 0,
+      "high": 336,
+      "low": 404,
+      "outsideHigh": 307,
+      "outsideLow": 359
+    },
+    "smooth": {
+      "same": 165,
+      "identical": 2,
+      "account": 0,
+      "high": 361,
+      "low": 398,
+      "outsideHigh": 331,
+      "outsideLow": 353
+    },
+    "five": {
+      "same": 158,
+      "identical": 2,
+      "account": 0,
+      "high": 359,
+      "low": 394,
+      "outsideHigh": 329,
+      "outsideLow": 349
+    },
+    "fiveSoft": {
+      "same": 158,
+      "identical": 4,
+      "account": 0,
+      "high": 95,
+      "low": 142,
+      "outsideHigh": 88,
+      "outsideLow": 131
+    },
+    "movesRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 1285,
+      "low": 39,
+      "outsideHigh": 1182,
+      "outsideLow": 31
+    },
+    "shippedRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 378,
+      "low": 283,
+      "outsideHigh": 346,
+      "outsideLow": 253
+    },
+    "endingRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 309,
+      "low": 359,
+      "outsideHigh": 281,
+      "outsideLow": 316
+    },
+    "accuracyRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 308,
+      "low": 364,
+      "outsideHigh": 280,
+      "outsideLow": 320
+    },
+    "smoothRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 309,
+      "low": 345,
+      "outsideHigh": 283,
+      "outsideLow": 306
+    },
+    "fiveRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 309,
+      "low": 352,
+      "outsideHigh": 282,
+      "outsideLow": 312
+    },
+    "fiveSoftRaw": {
+      "same": 0,
+      "identical": 0,
+      "account": 0,
+      "high": 77,
+      "low": 116,
+      "outsideHigh": 72,
+      "outsideLow": 106
+    },
+    "percentile": {
+      "high": 198,
+      "low": 218,
+      "outsideHigh": 181,
+      "outsideLow": 197
+    }
+  },
+  "deciles": [
+    218,
+    244,
+    210,
+    202,
+    270,
+    211,
+    186,
+    199,
+    222,
+    198
+  ],
+  "strong": {
+    "pairs": 95,
+    "moves": {
+      "cleanHigh": 68,
+      "cleanLow": 1,
+      "worseLow": 7,
+      "worseHigh": 42,
+      "both": 6,
+      "either": 69,
+      "opposite": 43
+    },
+    "shipped": {
+      "cleanHigh": 21,
+      "cleanLow": 12,
+      "worseLow": 22,
+      "worseHigh": 14,
+      "both": 7,
+      "either": 36,
+      "opposite": 24
+    },
+    "ending": {
+      "cleanHigh": 25,
+      "cleanLow": 16,
+      "worseLow": 32,
+      "worseHigh": 5,
+      "both": 6,
+      "either": 51,
+      "opposite": 19
+    },
+    "accuracy": {
+      "cleanHigh": 24,
+      "cleanLow": 16,
+      "worseLow": 29,
+      "worseHigh": 5,
+      "both": 5,
+      "either": 48,
+      "opposite": 20
+    },
+    "smooth": {
+      "cleanHigh": 25,
+      "cleanLow": 19,
+      "worseLow": 26,
+      "worseHigh": 5,
+      "both": 6,
+      "either": 45,
+      "opposite": 22
+    },
+    "five": {
+      "cleanHigh": 25,
+      "cleanLow": 17,
+      "worseLow": 28,
+      "worseHigh": 5,
+      "both": 5,
+      "either": 48,
+      "opposite": 21
+    },
+    "fiveSoft": {
+      "cleanHigh": 7,
+      "cleanLow": 3,
+      "worseLow": 8,
+      "worseHigh": 0,
+      "both": 0,
+      "either": 15,
+      "opposite": 3
+    },
+    "movesRaw": {
+      "cleanHigh": 66,
+      "cleanLow": 1,
+      "worseLow": 7,
+      "worseHigh": 37,
+      "both": 6,
+      "either": 67,
+      "opposite": 38
+    },
+    "shippedRaw": {
+      "cleanHigh": 18,
+      "cleanLow": 11,
+      "worseLow": 19,
+      "worseHigh": 14,
+      "both": 6,
+      "either": 31,
+      "opposite": 23
+    },
+    "endingRaw": {
+      "cleanHigh": 23,
+      "cleanLow": 12,
+      "worseLow": 31,
+      "worseHigh": 5,
+      "both": 6,
+      "either": 48,
+      "opposite": 16
+    },
+    "accuracyRaw": {
+      "cleanHigh": 23,
+      "cleanLow": 15,
+      "worseLow": 29,
+      "worseHigh": 5,
+      "both": 5,
+      "either": 47,
+      "opposite": 19
+    },
+    "smoothRaw": {
+      "cleanHigh": 22,
+      "cleanLow": 15,
+      "worseLow": 24,
+      "worseHigh": 4,
+      "both": 5,
+      "either": 41,
+      "opposite": 17
+    },
+    "fiveRaw": {
+      "cleanHigh": 23,
+      "cleanLow": 15,
+      "worseLow": 25,
+      "worseHigh": 4,
+      "both": 5,
+      "either": 43,
+      "opposite": 18
+    },
+    "fiveSoftRaw": {
+      "cleanHigh": 5,
+      "cleanLow": 3,
+      "worseLow": 7,
+      "worseHigh": 0,
+      "both": 0,
+      "either": 12,
+      "opposite": 3
+    },
+    "percentile": {
+      "cleanHigh": 17,
+      "cleanLow": 7,
+      "worseLow": 14,
+      "worseHigh": 0,
+      "both": 2,
+      "either": 29,
+      "opposite": 7
+    }
+  },
+  "ordinary": {
+    "pairs": 434,
+    "moves": {
+      "cleanHigh": 299,
+      "cleanLow": 5,
+      "worseLow": 18,
+      "worseHigh": 220,
+      "both": 14,
+      "either": 303,
+      "opposite": 224
+    },
+    "shipped": {
+      "cleanHigh": 90,
+      "cleanLow": 64,
+      "worseLow": 88,
+      "worseHigh": 60,
+      "both": 16,
+      "either": 162,
+      "opposite": 111
+    },
+    "ending": {
+      "cleanHigh": 82,
+      "cleanLow": 58,
+      "worseLow": 108,
+      "worseHigh": 41,
+      "both": 22,
+      "either": 168,
+      "opposite": 96
+    },
+    "accuracy": {
+      "cleanHigh": 81,
+      "cleanLow": 57,
+      "worseLow": 113,
+      "worseHigh": 42,
+      "both": 21,
+      "either": 173,
+      "opposite": 96
+    },
+    "smooth": {
+      "cleanHigh": 79,
+      "cleanLow": 48,
+      "worseLow": 114,
+      "worseHigh": 47,
+      "both": 21,
+      "either": 172,
+      "opposite": 91
+    },
+    "five": {
+      "cleanHigh": 82,
+      "cleanLow": 44,
+      "worseLow": 118,
+      "worseHigh": 46,
+      "both": 21,
+      "either": 179,
+      "opposite": 87
+    },
+    "fiveSoft": {
+      "cleanHigh": 28,
+      "cleanLow": 12,
+      "worseLow": 43,
+      "worseHigh": 12,
+      "both": 2,
+      "either": 69,
+      "opposite": 24
+    },
+    "movesRaw": {
+      "cleanHigh": 291,
+      "cleanLow": 5,
+      "worseLow": 15,
+      "worseHigh": 206,
+      "both": 11,
+      "either": 295,
+      "opposite": 211
+    },
+    "shippedRaw": {
+      "cleanHigh": 79,
+      "cleanLow": 55,
+      "worseLow": 78,
+      "worseHigh": 56,
+      "both": 13,
+      "either": 144,
+      "opposite": 101
+    },
+    "endingRaw": {
+      "cleanHigh": 78,
+      "cleanLow": 51,
+      "worseLow": 98,
+      "worseHigh": 35,
+      "both": 21,
+      "either": 155,
+      "opposite": 84
+    },
+    "accuracyRaw": {
+      "cleanHigh": 77,
+      "cleanLow": 53,
+      "worseLow": 96,
+      "worseHigh": 36,
+      "both": 18,
+      "either": 155,
+      "opposite": 87
+    },
+    "smoothRaw": {
+      "cleanHigh": 70,
+      "cleanLow": 36,
+      "worseLow": 101,
+      "worseHigh": 40,
+      "both": 18,
+      "either": 153,
+      "opposite": 73
+    },
+    "fiveRaw": {
+      "cleanHigh": 72,
+      "cleanLow": 37,
+      "worseLow": 105,
+      "worseHigh": 39,
+      "both": 19,
+      "either": 158,
+      "opposite": 74
+    },
+    "fiveSoftRaw": {
+      "cleanHigh": 21,
+      "cleanLow": 10,
+      "worseLow": 35,
+      "worseHigh": 11,
+      "both": 1,
+      "either": 55,
+      "opposite": 21
+    },
+    "percentile": {
+      "cleanHigh": 50,
+      "cleanLow": 25,
+      "worseLow": 64,
+      "worseHigh": 23,
+      "both": 8,
+      "either": 106,
+      "opposite": 47
+    }
+  },
+  "interpretable": true,
+  "decision": {
+    "vsHard": "pass",
+    "vsCurrent": "pass",
+    "stable": true,
+    "account": true,
+    "fewer": true,
+    "severe": true
+  }
+}
