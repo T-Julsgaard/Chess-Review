@@ -1,0 +1,84 @@
+{
+  "stage": "main",
+  "revision": "ea0879bf98deaf6a218f83ea302810f64b3436fe",
+  "code": "9e050d370590ab6355c7bdeadba7ec700b6ddaed9874df627fd45bd2c0add479",
+  "command": "node research/experiments/E328-real-brilliant-labels/study.mjs main ea0879bf98deaf6a218f83ea302810f64b3436fe",
+  "role": "D024 selected local removals, Brilliant versus other only",
+  "provenance": {
+    "revision": "15820c16cc787d541f9012a014bc7456eabdf3a5",
+    "evidence": "e2edd5c0ef726060aa031aee1065a2774a091474",
+    "screen": {
+      "research/experiments/E327-brilliant-offers/main.json": "0e0352b0dd31c5cc745b2c5e341ec7c28946edce8ee60ca09afbe3f88ab5776b",
+      "research/experiments/E327-brilliant-offers/replay.json": "6c2492fd799af1d917c2bcc72aa9b0e4f69ac32f46c1760c54b85e6d9feea5b0",
+      "research/experiments/E327-brilliant-offers/results.json": "1f7f8ff277d6f278f628b2a23159adb2da9ac41b8f30b456915fa6f0b8ee4820"
+    },
+    "proof": {
+      "bytes": 8100,
+      "sha256": "dfe95e19f66906c49440aff1133782817e1903b6203b71137ddc5e7ed5a5557f",
+      "uncompressedSha256": "a006dad50769fc31b5345433748de828b8822d2303062669ec8607904bcc0be7"
+    },
+    "dataset": "12828cc762c21c6c8de0877617499ad151dec8d30009f701eef5dbc8406f2113",
+    "membership": "5c17cc9b381588a7fd27b86280fe4bed7e26074a55db2cdefa0365996293cad0",
+    "collection": "c9fa5353653e2f8776336fdb6447a21cc26924b8faa9f8a36360c0410f044ac7",
+    "scores": "4c5162cd47e6f6f84de58bd1d6b9b46af1da30f1e79a9b40091dd68a03772297",
+    "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+    "book": {
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0",
+      "bookBlob": "115b43483947fced8677f973cf9b2c4da3a11f5e",
+      "dependency": "5979cc4d38dc4a28368db1077167eae175650497c30a35cd754aaa2cc7ab98b2",
+      "attribution": "0c7c07603465497dc8ad4712dfe288cf8492414635b501515bf1eab63fe2d77a"
+    }
+  },
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "priorChecks": 30,
+  "controls": "fb77f649e5647a3d7cf8c3fa98796f75859e3111c448976f01c6a019bde97960",
+  "proof": {
+    "bytes": 868,
+    "sha256": "18596fb5b92a5a2d7c0c29382f7389da36fd9266061fbeb9d2ed93e02238bc01",
+    "uncompressedSha256": "0e758d977432f28c9d52cb70c18a2936aa61c725dd8778aa304a4e28fe2fbb93"
+  },
+  "result": "1c0ed51488e6d2412d1d610afde2171d5e8da223a404ba8a01c134f51170fd0f",
+  "seed": null,
+  "workers": 1,
+  "engine": {
+    "version": "Stockfish 19 (identity verified at UCI startup)",
+    "majorVersion": 19,
+    "build": "stockfish.js lite single-threaded",
+    "network": "nn-61e7af4bb97d.nnue",
+    "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "budget": {
+      "kind": "nodes",
+      "value": 20000
+    },
+    "options": {
+      "Threads": 1,
+      "Hash": 32,
+      "MultiPV": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false,
+      "UCI_ShowWDL": true,
+      "UCI_Chess960": false
+    },
+    "reset": "ucinewgame + Clear Hash + isready before every search",
+    "tablebases": "none",
+    "perspective": "side to move at root",
+    "position": "standard start with full played history",
+    "verification": {
+      "freshWorker": true,
+      "depth": 16,
+      "Hash": 16,
+      "MultiPV": 2,
+      "skill": 20,
+      "reset": "ucinewgame"
+    }
+  },
+  "node": "v26.13.0",
+  "platform": "win32",
+  "arch": "x64",
+  "jsdom": "30.1.3",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "durationMs": 63786,
+  "peakKiB": 630920
+}

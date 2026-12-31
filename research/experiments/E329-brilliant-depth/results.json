@@ -1,0 +1,980 @@
+{
+  "ordinary": {
+    "all": {
+      "n": 95,
+      "people": 92,
+      "retained": 84,
+      "left": 11,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 14,
+      "failMate": 0,
+      "failFloor": 5,
+      "failLoss": 6,
+      "out": {
+        "ordinary": 77,
+        "decisive": 7,
+        "near": 3,
+        "outside": 6,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 5,
+        "loss": 4,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "general": {
+      "n": 87,
+      "people": 84,
+      "retained": 77,
+      "left": 10,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 11,
+      "failMate": 0,
+      "failFloor": 5,
+      "failLoss": 5,
+      "out": {
+        "ordinary": 72,
+        "decisive": 5,
+        "near": 3,
+        "outside": 5,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 5,
+        "loss": 3,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "supplement": {
+      "n": 8,
+      "people": 8,
+      "retained": 7,
+      "left": 1,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 3,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 1,
+      "out": {
+        "ordinary": 5,
+        "decisive": 2,
+        "near": 0,
+        "outside": 1,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 1,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "under2000": {
+      "n": 84,
+      "people": 82,
+      "retained": 74,
+      "left": 10,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 13,
+      "failMate": 0,
+      "failFloor": 5,
+      "failLoss": 6,
+      "out": {
+        "ordinary": 68,
+        "decisive": 6,
+        "near": 3,
+        "outside": 6,
+        "otherWin": 1,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 5,
+        "loss": 4,
+        "otherWin": 1,
+        "refund": 0
+      }
+    },
+    "high": {
+      "n": 11,
+      "people": 10,
+      "retained": 10,
+      "left": 1,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 1,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 9,
+        "decisive": 1,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 1,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 1,
+        "refund": 0
+      }
+    },
+    "top": {
+      "n": 70,
+      "people": 70,
+      "retained": 63,
+      "left": 7,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 6,
+      "failMate": 0,
+      "failFloor": 4,
+      "failLoss": 4,
+      "out": {
+        "ordinary": 57,
+        "decisive": 6,
+        "near": 3,
+        "outside": 4,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 4,
+        "loss": 3,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "nonTop": {
+      "n": 25,
+      "people": 25,
+      "retained": 21,
+      "left": 4,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 8,
+      "failMate": 0,
+      "failFloor": 1,
+      "failLoss": 2,
+      "out": {
+        "ordinary": 20,
+        "decisive": 1,
+        "near": 0,
+        "outside": 2,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 1,
+        "loss": 1,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "moving": {
+      "n": 47,
+      "people": 46,
+      "retained": 39,
+      "left": 8,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 7,
+      "failMate": 0,
+      "failFloor": 5,
+      "failLoss": 5,
+      "out": {
+        "ordinary": 36,
+        "decisive": 3,
+        "near": 3,
+        "outside": 5,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 5,
+        "loss": 3,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "stationary": {
+      "n": 48,
+      "people": 46,
+      "retained": 45,
+      "left": 3,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 7,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 1,
+      "out": {
+        "ordinary": 41,
+        "decisive": 4,
+        "near": 0,
+        "outside": 1,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 1,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "taken": {
+      "n": 67,
+      "people": 66,
+      "retained": 58,
+      "left": 9,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 10,
+      "failMate": 0,
+      "failFloor": 3,
+      "failLoss": 6,
+      "out": {
+        "ordinary": 52,
+        "decisive": 6,
+        "near": 1,
+        "outside": 6,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 3,
+        "loss": 4,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "declined": {
+      "n": 28,
+      "people": 28,
+      "retained": 26,
+      "left": 2,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 4,
+      "failMate": 0,
+      "failFloor": 2,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 25,
+        "decisive": 1,
+        "near": 2,
+        "outside": 0,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 2,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "unknown": {
+      "n": 0,
+      "people": 0,
+      "retained": 0,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 0,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    }
+  },
+  "decisive": {
+    "all": {
+      "n": 40,
+      "people": 37,
+      "retained": 34,
+      "left": 6,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 6,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 34,
+        "near": 1,
+        "outside": 0,
+        "otherWin": 5,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 1,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 5,
+        "refund": 0
+      }
+    },
+    "general": {
+      "n": 37,
+      "people": 34,
+      "retained": 31,
+      "left": 6,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 6,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 31,
+        "near": 1,
+        "outside": 0,
+        "otherWin": 5,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 1,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 5,
+        "refund": 0
+      }
+    },
+    "supplement": {
+      "n": 3,
+      "people": 3,
+      "retained": 3,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 3,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "under2000": {
+      "n": 37,
+      "people": 34,
+      "retained": 31,
+      "left": 6,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 6,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 31,
+        "near": 1,
+        "outside": 0,
+        "otherWin": 5,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 1,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 5,
+        "refund": 0
+      }
+    },
+    "high": {
+      "n": 3,
+      "people": 3,
+      "retained": 3,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 3,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "top": {
+      "n": 40,
+      "people": 37,
+      "retained": 34,
+      "left": 6,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 6,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 34,
+        "near": 1,
+        "outside": 0,
+        "otherWin": 5,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 1,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 5,
+        "refund": 0
+      }
+    },
+    "nonTop": {
+      "n": 0,
+      "people": 0,
+      "retained": 0,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 0,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "moving": {
+      "n": 29,
+      "people": 27,
+      "retained": 25,
+      "left": 4,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 4,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 25,
+        "near": 1,
+        "outside": 0,
+        "otherWin": 3,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 1,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 3,
+        "refund": 0
+      }
+    },
+    "stationary": {
+      "n": 11,
+      "people": 11,
+      "retained": 9,
+      "left": 2,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 2,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 9,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "taken": {
+      "n": 26,
+      "people": 26,
+      "retained": 24,
+      "left": 2,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 2,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 24,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 2,
+        "refund": 0
+      }
+    },
+    "declined": {
+      "n": 13,
+      "people": 12,
+      "retained": 9,
+      "left": 4,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 4,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 9,
+        "near": 1,
+        "outside": 0,
+        "otherWin": 3,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 1,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 3,
+        "refund": 0
+      }
+    },
+    "unknown": {
+      "n": 1,
+      "people": 1,
+      "retained": 1,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 0,
+      "failFloor": 0,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 0,
+        "decisive": 1,
+        "near": 0,
+        "outside": 0,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    }
+  },
+  "near": {
+    "all": {
+      "n": 130,
+      "people": 111,
+      "retained": 0,
+      "left": 0,
+      "entered": 8,
+      "serious": 0,
+      "topChanged": 2,
+      "failMate": 33,
+      "failFloor": 20,
+      "failLoss": 67,
+      "out": {
+        "ordinary": 8,
+        "decisive": 0,
+        "near": 82,
+        "outside": 25,
+        "otherWin": 15,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "general": {
+      "n": 107,
+      "people": 95,
+      "retained": 0,
+      "left": 0,
+      "entered": 8,
+      "serious": 0,
+      "topChanged": 2,
+      "failMate": 23,
+      "failFloor": 20,
+      "failLoss": 56,
+      "out": {
+        "ordinary": 8,
+        "decisive": 0,
+        "near": 64,
+        "outside": 22,
+        "otherWin": 13,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "supplement": {
+      "n": 23,
+      "people": 16,
+      "retained": 0,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 10,
+      "failFloor": 0,
+      "failLoss": 11,
+      "out": {
+        "ordinary": 0,
+        "decisive": 0,
+        "near": 18,
+        "outside": 3,
+        "otherWin": 2,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "under2000": {
+      "n": 124,
+      "people": 106,
+      "retained": 0,
+      "left": 0,
+      "entered": 7,
+      "serious": 0,
+      "topChanged": 2,
+      "failMate": 33,
+      "failFloor": 16,
+      "failLoss": 64,
+      "out": {
+        "ordinary": 7,
+        "decisive": 0,
+        "near": 79,
+        "outside": 23,
+        "otherWin": 15,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "high": {
+      "n": 6,
+      "people": 5,
+      "retained": 0,
+      "left": 0,
+      "entered": 1,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 0,
+      "failFloor": 4,
+      "failLoss": 3,
+      "out": {
+        "ordinary": 1,
+        "decisive": 0,
+        "near": 3,
+        "outside": 2,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "top": {
+      "n": 12,
+      "people": 12,
+      "retained": 0,
+      "left": 0,
+      "entered": 2,
+      "serious": 0,
+      "topChanged": 1,
+      "failMate": 0,
+      "failFloor": 10,
+      "failLoss": 0,
+      "out": {
+        "ordinary": 2,
+        "decisive": 0,
+        "near": 8,
+        "outside": 2,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "nonTop": {
+      "n": 118,
+      "people": 99,
+      "retained": 0,
+      "left": 0,
+      "entered": 6,
+      "serious": 0,
+      "topChanged": 1,
+      "failMate": 33,
+      "failFloor": 10,
+      "failLoss": 67,
+      "out": {
+        "ordinary": 6,
+        "decisive": 0,
+        "near": 74,
+        "outside": 23,
+        "otherWin": 15,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "moving": {
+      "n": 68,
+      "people": 63,
+      "retained": 0,
+      "left": 0,
+      "entered": 3,
+      "serious": 0,
+      "topChanged": 1,
+      "failMate": 19,
+      "failFloor": 11,
+      "failLoss": 37,
+      "out": {
+        "ordinary": 3,
+        "decisive": 0,
+        "near": 46,
+        "outside": 13,
+        "otherWin": 6,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "stationary": {
+      "n": 62,
+      "people": 58,
+      "retained": 0,
+      "left": 0,
+      "entered": 5,
+      "serious": 0,
+      "topChanged": 1,
+      "failMate": 14,
+      "failFloor": 9,
+      "failLoss": 30,
+      "out": {
+        "ordinary": 5,
+        "decisive": 0,
+        "near": 36,
+        "outside": 12,
+        "otherWin": 9,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "taken": {
+      "n": 89,
+      "people": 84,
+      "retained": 0,
+      "left": 0,
+      "entered": 7,
+      "serious": 0,
+      "topChanged": 2,
+      "failMate": 23,
+      "failFloor": 19,
+      "failLoss": 46,
+      "out": {
+        "ordinary": 7,
+        "decisive": 0,
+        "near": 60,
+        "outside": 17,
+        "otherWin": 5,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "declined": {
+      "n": 39,
+      "people": 34,
+      "retained": 0,
+      "left": 0,
+      "entered": 1,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 9,
+      "failFloor": 1,
+      "failLoss": 20,
+      "out": {
+        "ordinary": 1,
+        "decisive": 0,
+        "near": 21,
+        "outside": 7,
+        "otherWin": 10,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    },
+    "unknown": {
+      "n": 2,
+      "people": 2,
+      "retained": 0,
+      "left": 0,
+      "entered": 0,
+      "serious": 0,
+      "topChanged": 0,
+      "failMate": 1,
+      "failFloor": 0,
+      "failLoss": 1,
+      "out": {
+        "ordinary": 0,
+        "decisive": 0,
+        "near": 1,
+        "outside": 1,
+        "otherWin": 0,
+        "refund": 0
+      },
+      "reasons": {
+        "mate": 0,
+        "floor": 0,
+        "loss": 0,
+        "otherWin": 0,
+        "refund": 0
+      }
+    }
+  }
+}

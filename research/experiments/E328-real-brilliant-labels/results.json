@@ -1,0 +1,144 @@
+{
+  "schema": "E328-v1",
+  "role": "D024 selected local removals, Brilliant versus other only",
+  "primary": 1,
+  "followUp": true,
+  "noAdded": true,
+  "pairedInputsUnchanged": true,
+  "all": {
+    "decisions": 22,
+    "games": 22,
+    "players": 21,
+    "screens": {
+      "decisive": 1,
+      "near": 1,
+      "ordinary": 1,
+      "outside": 19
+    },
+    "playedTop": 11,
+    "stationary": 22,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "primarySearches": 1,
+    "boardConsulted": 2,
+    "local": {
+      "unavoidable": 22
+    },
+    "firstCurrent": 1,
+    "firstCandidate": 0,
+    "finalCurrent": 1,
+    "finalCandidate": 0,
+    "removed": 1,
+    "added": 0,
+    "removedByProof": {
+      "unavoidable": 1
+    },
+    "checks": 1,
+    "accepted": 1,
+    "withheld": 0,
+    "differentTop": 1,
+    "differentMate": 0,
+    "pending": 0,
+    "candidateChecks": 0
+  },
+  "under2000": {
+    "decisions": 22,
+    "games": 22,
+    "players": 21,
+    "screens": {
+      "decisive": 1,
+      "near": 1,
+      "ordinary": 1,
+      "outside": 19
+    },
+    "playedTop": 11,
+    "stationary": 22,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "primarySearches": 1,
+    "boardConsulted": 2,
+    "local": {
+      "unavoidable": 22
+    },
+    "firstCurrent": 1,
+    "firstCandidate": 0,
+    "finalCurrent": 1,
+    "finalCandidate": 0,
+    "removed": 1,
+    "added": 0,
+    "removedByProof": {
+      "unavoidable": 1
+    },
+    "checks": 1,
+    "accepted": 1,
+    "withheld": 0,
+    "differentTop": 1,
+    "differentMate": 0,
+    "pending": 0,
+    "candidateChecks": 0
+  },
+  "ordinary": {
+    "decisions": 1,
+    "games": 1,
+    "players": 1,
+    "screens": {
+      "ordinary": 1
+    },
+    "playedTop": 1,
+    "stationary": 1,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "primarySearches": 0,
+    "boardConsulted": 1,
+    "local": {
+      "unavoidable": 1
+    },
+    "firstCurrent": 1,
+    "firstCandidate": 0,
+    "finalCurrent": 1,
+    "finalCandidate": 0,
+    "removed": 1,
+    "added": 0,
+    "removedByProof": {
+      "unavoidable": 1
+    },
+    "checks": 0,
+    "accepted": 0,
+    "withheld": 0,
+    "differentTop": 0,
+    "differentMate": 0,
+    "pending": 0,
+    "candidateChecks": 0
+  },
+  "decisive": {
+    "decisions": 1,
+    "games": 1,
+    "players": 1,
+    "screens": {
+      "decisive": 1
+    },
+    "playedTop": 1,
+    "stationary": 1,
+    "bookMatches": 0,
+    "bookOverrides": 0,
+    "primarySearches": 1,
+    "boardConsulted": 1,
+    "local": {
+      "unavoidable": 1
+    },
+    "firstCurrent": 0,
+    "firstCandidate": 0,
+    "finalCurrent": 0,
+    "finalCandidate": 0,
+    "removed": 0,
+    "added": 0,
+    "removedByProof": {},
+    "checks": 1,
+    "accepted": 1,
+    "withheld": 0,
+    "differentTop": 1,
+    "differentMate": 0,
+    "pending": 0,
+    "candidateChecks": 0
+  }
+}

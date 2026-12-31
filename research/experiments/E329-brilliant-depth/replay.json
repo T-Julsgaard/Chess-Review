@@ -1,0 +1,96 @@
+{
+  "stage": "replay",
+  "revision": "ea0879bf98deaf6a218f83ea302810f64b3436fe",
+  "code": {
+    "research/experiments/E329-brilliant-depth/plan.md": "d17f16ef29bdc09441b75a065f2421f8ca8f4343e10c554f595c047834620b31",
+    "research/experiments/E329-brilliant-depth/study.mjs": "8d20c39ad53bb3ddd990a4d71b72470d3e3617f605f47ed91210974023f545da",
+    "research/experiments/E329-brilliant-depth/metrics.mjs": "fca7c53497bde45af62871258df6c7b7750af346602cad83a6b546cf0bf6a6ab",
+    "research/experiments/E329-brilliant-depth/metrics.test.mjs": "bb0bb5097c2d3cffc7227169ec6cd810abb052c11c692b45065b6ae94f5021b8",
+    "research/experiments/E329-brilliant-depth/replay.ps1": "1b1077d5dcaa32bc9f50aa698cbe989a33f5617994268f2727307779fa358c8d",
+    "research/experiments/E328-real-brilliant-labels/admission.mjs": "1256e8994b27f4d2b7ec29f9e3885aa461f5f5976211bbad9829942348b2b7ea",
+    "research/experiments/E327-brilliant-offers/main.json": "0e0352b0dd31c5cc745b2c5e341ec7c28946edce8ee60ca09afbe3f88ab5776b",
+    "research/experiments/E327-brilliant-offers/replay.json": "6c2492fd799af1d917c2bcc72aa9b0e4f69ac32f46c1760c54b85e6d9feea5b0",
+    "research/experiments/E327-brilliant-offers/results.json": "1f7f8ff277d6f278f628b2a23159adb2da9ac41b8f30b456915fa6f0b8ee4820",
+    "research/experiments/E327-brilliant-offers/metrics.mjs": "ac493071b51b771be7d272bdbac6fc73b15c0152f35652aa44f9acbcef86d82b",
+    "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+    "tools/calibration/engine-host.cjs": "1c1c1e635cc1ff43fdff8a1be921292500f79d8bbe1cff5e039934e37837b326",
+    "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+    "research/experiments/E008-human-quality-curves/code/queries.mjs": "d4859256401cdc1918f71cd5a1aa7d77d9ed0aa37782f010c5267730e7970758",
+    "research/experiments/E321-sf19-histories/panel.mjs": "959caaea503bc2292dd68e09fa37a4fb28617384ecad91d1988da9d81f1aaf84",
+    "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "lib/game-statistics.js": "b351db9823efa3a6a10517fac085f781e6ae3dcae6b54de53ddd644a4b59c61a",
+    "lib/variant.js": "ed8a442a5d394067008e54f7ae6b6d4790c280854d37c52a0aca540c7a0146d2",
+    "analysis.js": "f8d785a397eec667844c09d5b605bbfdda359507d36285bbcb850a4aab4269c3",
+    "data/calibration.json": "22366593977f4f910c060050ec2c6757b74c002924f8bc33cb8ee78792b55781",
+    "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3",
+    "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8",
+    "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+    "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e"
+  },
+  "command": "node research/experiments/E329-brilliant-depth/study.mjs replay ea0879bf98deaf6a218f83ea302810f64b3436fe",
+  "role": "exposed test offer stability",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "provenance": {
+    "revision": "15820c16cc787d541f9012a014bc7456eabdf3a5",
+    "evidence": "e2edd5c0ef726060aa031aee1065a2774a091474",
+    "screen": {
+      "research/experiments/E327-brilliant-offers/main.json": "0e0352b0dd31c5cc745b2c5e341ec7c28946edce8ee60ca09afbe3f88ab5776b",
+      "research/experiments/E327-brilliant-offers/replay.json": "6c2492fd799af1d917c2bcc72aa9b0e4f69ac32f46c1760c54b85e6d9feea5b0",
+      "research/experiments/E327-brilliant-offers/results.json": "1f7f8ff277d6f278f628b2a23159adb2da9ac41b8f30b456915fa6f0b8ee4820"
+    },
+    "proof": {
+      "bytes": 8100,
+      "sha256": "dfe95e19f66906c49440aff1133782817e1903b6203b71137ddc5e7ed5a5557f",
+      "uncompressedSha256": "a006dad50769fc31b5345433748de828b8822d2303062669ec8607904bcc0be7"
+    },
+    "dataset": "12828cc762c21c6c8de0877617499ad151dec8d30009f701eef5dbc8406f2113",
+    "membership": "5c17cc9b381588a7fd27b86280fe4bed7e26074a55db2cdefa0365996293cad0",
+    "collection": "c9fa5353653e2f8776336fdb6447a21cc26924b8faa9f8a36360c0410f044ac7",
+    "scores": "4c5162cd47e6f6f84de58bd1d6b9b46af1da30f1e79a9b40091dd68a03772297",
+    "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d"
+  },
+  "proof": {
+    "bytes": 49954,
+    "sha256": "651a40811df4cd069e0dabf6467434ca66a2987ba4ec66a6ae0fed28c9811153",
+    "uncompressedSha256": "3cfce9bd977f7a2cc1a78a20a48e4283fadd77fc60d60351672855b4af98eaf6"
+  },
+  "result": "85c7b1c3a0163ae4f2c25975c0da3e9bf7e1276d2c38af141092a7c9fded3c91",
+  "seed": null,
+  "enginePath": "engine/stockfish-19-lite-single.js",
+  "config": {
+    "version": "Stockfish 19 (identity verified at UCI startup)",
+    "majorVersion": 19,
+    "build": "stockfish.js lite single-threaded",
+    "network": "nn-61e7af4bb97d.nnue",
+    "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "budget": {
+      "kind": "nodes",
+      "value": 200000
+    },
+    "options": {
+      "Threads": 1,
+      "Hash": 32,
+      "MultiPV": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false,
+      "UCI_ShowWDL": true,
+      "UCI_Chess960": false
+    },
+    "reset": "ucinewgame + Clear Hash + isready before every search",
+    "tablebases": "none",
+    "perspective": "side to move at root",
+    "position": "startpos with full move history"
+  },
+  "identity": "Stockfish 19 Lite WASM",
+  "calls": 414,
+  "hits": 0,
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "projected": 81664.16666666667,
+  "durationMs": 139006,
+  "peakKiB": 567408
+}
