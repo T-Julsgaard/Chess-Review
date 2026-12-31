@@ -4,6 +4,15 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Eighth round · 2026-12-31
+
+* [Direct rating bands](../../../research/experiments/E318-sf19-bands/RESULT.md) and [interactive results](../../../research/experiments/E318-sf19-bands/report.html). The frozen 19 Lite build supplied 114,322 decisions on 3,591 new players. The calibrated model placed 52.4% of general players in the correct band versus 52.7% for E315. Automatic cuts and confidence failed. Repeated games improved ranking but the calibrated under-1000 rule found just one of 1,200 general players after three games.
+* [Longer histories](../../../research/experiments/E319-history-confidence/RESULT.md). At six games, general error fell by 13.6 points versus three. Only 4 of 57 starters below 800 came within 200. No confidence label passed. This used the older board model, separate from the SF19 tests.
+* [Defensive play](DEFENSE.md) and [whole-game follow-up](../../../research/experiments/E320-terminal-draw/RESULT.md). Both builds ranked verified draws above allowing mate in 136 positions. The 19 Lite scoring path gave a small penalty to one equivalent draw on 26 of 50 boards. Scoring terminal material draws at exactly half a point changed two raw Moves only estimates by under 0.006 across 10,320 sides and no rounded estimates in either method.
+* [Recovery policy](RECOVERY-POLICY.md) and [isolated patch](RECOVERY-POLICY.patch). Chrome and Firefox enforced trial storage limits during competing writes, preserved existing backups and let one review recover past a conflict without starting an engine. Confirmed discard persisted. Resolve eviction and active-tab behavior, retention and privacy, then test genuine disk pressure, Edge and a single-engine package.
+
+Leave production settings and the two bundled engines unchanged. Keep exceptional play separate from predicted account strength and retain the pending blind review.
+
 ## Seventh round · 2026-12-31
 
 * [Beginner calibration and uncertainty](../../../research/experiments/E317-beginner-intervals/RESULT.md) and [interactive results](../../../research/experiments/E317-beginner-intervals/report.html). A targeted adjustment improved average beginner errors in fresh board-only tests and on earlier 19 Lite scores. It still lowered already-low estimates. None of the 147 sub-800 players in the earlier sample received a sub-800 display after three games. No range rule met all requirements.

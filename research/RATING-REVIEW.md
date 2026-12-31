@@ -69,6 +69,22 @@ zero of 147 displayed below 800 and some already-low intermediate
 estimates fell further. Keep the estimates and all three range rules
 in research. [Explore the comparison](experiments/E317-beginner-intervals/report.html).
 
+[E318](experiments/E318-sf19-bands/RESULT.md) trained classifiers for
+four rating thresholds on SF19 evidence. In 1,200 fresh general games
+the 835 extra beginner training cases improved calibrated band hits
+from 627 to 629 versus E315's 632. The raw under-1000 rule gave 81
+incorrect alerts among 91. After calibration, it found only 42 of 577
+beginners in the expanded sample. Keep the cap and confidence display
+out of production. [Explore cutoffs](experiments/E318-sf19-bands/report.html).
+
+[E319](experiments/E319-history-confidence/RESULT.md) found smaller
+general errors at six games with board evidence, but no confidence
+claim passed. [E320](experiments/E320-terminal-draw/RESULT.md) found
+two tiny raw Moves only changes, zero Peers changes and zero displayed
+changes across 5,160 games after scoring insufficient-material draws
+at half a point. This does not explain the reported static rating
+on these games. Bot reviews remain outside this evidence.
+
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.

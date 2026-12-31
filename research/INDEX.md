@@ -1,6 +1,15 @@
 # Research index
 
 Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+[E318](experiments/E318-sf19-bands/RESULT.md) trained direct SF19
+rating-band classifiers with 835 extra beginner games. The new
+calibrated model got 52.4% of general bands right against 52.7%
+for E315. Confidence and automatic cuts failed beginner checks.
+[Explore cutoffs](experiments/E318-sf19-bands/report.html).
+[E319](experiments/E319-history-confidence/RESULT.md) found smaller
+general errors at six games but no reliable confidence flag.
+[E320](experiments/E320-terminal-draw/RESULT.md) found no displayed
+effect from two raw changes across 10,320 sides.
 [E317](experiments/E317-beginner-intervals/RESULT.md) tested a targeted
 beginner correction on 1,930 fresh players and an earlier SF19 cohort.
 Beginner errors fell but estimates still missed the lowest band and
@@ -228,6 +237,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E315 | [Moves only and exceptional performances](experiments/E315-moves-recognition/RESULT.md) | reproduced | D017 fit, D019–21 diagnostics and local 48-pair review | Protection failed, human judgments pending |
 | E316 | [Rating spread](experiments/E316-rating-spread/RESULT.md) | reproduced | One and three games for 1,720 D018 players | Reject blanket widening |
 | E317 | [Beginner calibration and uncertainty](experiments/E317-beginner-intervals/RESULT.md) | reproduced | 4,828 D022 histories and D018 SF19 comparison | Hold correction and ranges |
+| E318 | [Direct SF19 bands](experiments/E318-sf19-bands/RESULT.md) | reproduced | 3,591 new D023 games and D018 history diagnostic | Reject automatic cuts and confidence display |
+| E319 | [History and confidence](experiments/E319-history-confidence/RESULT.md) | reproduced | 2,215 D017 six-game histories | Reject confidence flag |
+| E320 | [Terminal draw sensitivity](experiments/E320-terminal-draw/RESULT.md) | reproduced | 5,160 D018 games across both methods | Zero displayed changes |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
