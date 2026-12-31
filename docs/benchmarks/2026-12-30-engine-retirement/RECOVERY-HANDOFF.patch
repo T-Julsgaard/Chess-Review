@@ -1,0 +1,147 @@
+diff --git a/analysis.js b/analysis.js
+index 1c6e447..1af3c96 100644
+--- a/analysis.js
++++ b/analysis.js
+@@ -898,4 +898,5 @@ function activeBest() {
+ /* ---------------- Loading + PGN ---------------- */
+ const reloadedReviewSources = new WeakMap();
++const admittedReviewJobs = new WeakMap();
+ async function loadJob() {
+   if(screenPreview)return structuredClone(screenPreview.job);
+@@ -941,5 +942,26 @@ async function loadJob() {
+   const data = await browserAPI.storage.local.get(key);
+   const payload = data[key];
++  const paused = {source:"blank",analysis:null,pausedSession:true};
++  if (!payload && hash.startsWith("review-")) return paused;
+   if (!payload) throw new Error("Analysis data not found (open via the popup).");
++  if (typeof payload.pgn === "string" && payload.source !== "profile") {
++    if (!recoverySupported()) return hash.startsWith("review-") || payload.reviewHandoff ? paused : payload;
++    try {
++      let ledger = await readLifecycle();
++      let base = payload.reviewHandoff;
++      if (base === undefined) {
++        // Only accept legacy jobs before the first clear or recorded removal.
++        if (hash.startsWith("review-") || ledger?.requireHandoff || ledger?.head) return paused;
++        if (!ledger) {
++          await captureLifecycle();
++          ledger = await readLifecycle();
++          if (!ledger || ledger.requireHandoff || ledger.head) return paused;
++        }
++        base = {origin:ledger.origin,head:0};
++      }
++      if (await wasRemoved(ledger,base,currentGameId(payload))) return paused;
++      admittedReviewJobs.set(payload,base);
++    } catch { return paused; }
++  }
+   // NOTE: Do NOT remove the job here — two-phase load: keep it until applyGame succeeds,
+   // so a failed initialization (corrupt PGN, engine crash, etc.) leaves the data for a retry.
+@@ -9035,5 +9057,7 @@ async function clearReviewData({confirmed = false} = {}) {
+   if (!recoverySupported()) throw Error("Coordinated review storage unavailable");
+   const local = browserAPI.storage.local;
+-  const observed = (await local.get(lifecycleKey))[lifecycleKey];
++  let observed = (await local.get(lifecycleKey))[lifecycleKey];
++  // The very first guarded launch can still be writing its initial ledger.
++  if (confirmed === true && observed === undefined) observed = await captureLifecycle();
+   if (confirmed !== true && observed?.clearId === undefined) return false;
+   // Same ordering everywhere. Checkpoint admission releases the lifecycle
+@@ -9055,10 +9079,15 @@ async function clearReviewData({confirmed = false} = {}) {
+         await local.set({[lifecycleKey]:flagged,[recoveryClearKey]:marker});
+       }
+-      const keys = local.getKeys ? await local.getKeys() : Object.keys(await local.get(null));
++      const all = local.getKeys ? null : await local.get(null);
++      const keys = all ? Object.keys(all) : await local.getKeys();
+       const analyses = keys.filter(key => key.startsWith("analysis:"));
+-      await local.remove(["library",...analyses]);
++      // Profiles share the namespace. Never remove by prefix alone.
++      const jobs = keys.filter(key => key.startsWith("job:"));
++      const data = all ?? (jobs.length ? await local.get(jobs) : {});
++      const reviews = jobs.filter(key => typeof data[key]?.pgn === "string" && data[key].source !== "profile");
++      await local.remove(["library",...analyses,...reviews]);
+       await journalRequest("clear");
+       await local.set({library:[],[recoveryClearKey]:null,
+-        [lifecycleKey]:{origin:marker.next,head:0,removed:[]}});
++        [lifecycleKey]:{origin:marker.next,head:0,removed:[],requireHandoff:true}});
+       _libraryCleanup.clear();
+       S.library = [];
+@@ -10314,5 +10343,6 @@ function closeReviewGame() {
+    between games; only the panels' data and the board orientation change. */
+ async function applyGame(payload) {
+-  const reloadedBase = reloadedReviewSources.get(payload);
++  const handoffBase = admittedReviewJobs.get(payload);
++  const reloadedBase = handoffBase ?? reloadedReviewSources.get(payload);
+   assertReviewableVariant({pgn: payload.pgn});
+   const positions = buildPositions(payload.pgn);
+@@ -10353,7 +10383,20 @@ async function applyGame(payload) {
+     ? activeImportBase : await captureLifecycle().catch(() => null));
+   if (selection !== _librarySelection) return;
+-  mountReviewGame(payload, positions, saved, wasBlank, base);
+-  if (payload.brilliantMove) jumpToBrilliant(payload.brilliantMove);
+-  if (wasBlank && payload.source === "archive") revealLoadedMoves();
++  const mount = () => {
++    mountReviewGame(payload, positions, saved, wasBlank, base);
++    if (payload.brilliantMove) jumpToBrilliant(payload.brilliantMove);
++    if (wasBlank && payload.source === "archive") revealLoadedMoves();
++  };
++  if (!handoffBase) return mount();
++  // Identity and cache reads can outlive a clear. Order the final check and
++  // synchronous mount against removal. Later saves retain the original base.
++  return navigator.locks.request("chess-review-library", async () => {
++    let allowed = false;
++    try { allowed = !await wasRemoved(await readLifecycle(),base,currentGameId(payload)); }
++    catch { /* Missing or expired evidence cannot authorize a fresh mount. */ }
++    if (selection !== _librarySelection) return;
++    if (!allowed) return showBlankWorkspace();
++    mount();
++  });
+ }
+
+diff --git a/analyze-flow.js b/analyze-flow.js
+index 1c7f79f..e5d368e 100644
+--- a/analyze-flow.js
++++ b/analyze-flow.js
+@@ -24,4 +24,26 @@ function variantsPageError(variant) {
+ }
+
++// Order admission against a clear at the same library lock, then hold the
++// lifecycle lock through storage. Never wait for tab APIs while holding either.
++function storeReviewHandoff(key, payload, signal) {
++  const local = browserAPI.storage.local;
++  return navigator.locks.request("chess-review-library", {signal}, () =>
++    navigator.locks.request("chess-review-lifecycle", {signal}, async () => {
++      checkImport(signal);
++      const state = await local.get(["reviewRecoveryLifecycle","reviewRecoveryClearV1"]);
++      const ledger = state.reviewRecoveryLifecycle;
++      if (state.reviewRecoveryClearV1 != null || ledger?.clearId !== undefined ||
++          (ledger !== undefined && (!ledger?.origin || typeof ledger.origin !== "string" ||
++          !Number.isSafeInteger(ledger.head) || ledger.head < 0)))
++        throw Error("Review storage is not ready. Retry after clearing finishes.");
++      const initial = ledger ?? {origin:crypto.randomUUID(),head:0,removed:[]};
++      const reviewHandoff = {origin:initial.origin,head:initial.head};
++      const items = {[key]:{...payload,reviewHandoff}};
++      if (!ledger) items.reviewRecoveryLifecycle = initial;
++      checkImport(signal);
++      await local.set(items);
++    }));
++}
++
+ /** Save the analysis payload and open analysis.html in a new tab. */
+ export async function openAnalysisTab(payload, {signal, sourceTabId} = {}) {
+@@ -31,11 +53,15 @@ export async function openAnalysisTab(payload, {signal, sourceTabId} = {}) {
+   // alone collides when two of those arrive in the same millisecond, causing one tab to read
+   // the other tab's payload. UUIDs keep each storage handoff independent.
+-  const jobId = globalThis.crypto?.randomUUID?.()
+-    || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
++  const guarded = typeof payload?.pgn === "string" && payload.source !== "profile" &&
++    typeof indexedDB !== "undefined" && !!globalThis.navigator?.locks?.request && !browserAPI.extension?.inIncognitoContext;
++  const jobId = (guarded ? "review-" : "") + (globalThis.crypto?.randomUUID?.()
++    || `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+   let tab;
+   const removeJob = async () => {try {await browserAPI.storage.local.remove(`job:${jobId}`);} catch {}};
+   try {
+     checkImport(signal);
+-    const storing = browserAPI.storage.local.set({ [`job:${jobId}`]: payload }).then(async () => {
++    const write = guarded ? storeReviewHandoff(`job:${jobId}`, payload, signal)
++      : browserAPI.storage.local.set({ [`job:${jobId}`]: payload });
++    const storing = write.then(async () => {
+       if(signal.aborted)await removeJob();
+     });
