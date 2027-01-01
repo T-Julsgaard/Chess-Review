@@ -89,6 +89,12 @@ displayed forecasts and time control. Correct ordering rose from
 62.14% to 66.82%. The fixed rule still hurt two of six players
 it changed. Verify the signal separately and leave Moves only alone.
 
+[The frozen July comparison](experiments/E405-july-pace/RESULT.md)
+confirmed the timing signal on separate players. Correct ordering
+rose from 63.07% to 68.18%. The unchanged rule altered just eight
+of 8,000 estimates. One worsened and both beginner targets failed.
+The predicted probabilities remain unsuitable as safety guarantees.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

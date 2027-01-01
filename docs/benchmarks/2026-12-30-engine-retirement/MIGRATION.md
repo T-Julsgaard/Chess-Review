@@ -6,6 +6,8 @@
 
 ## Twenty-ninth round · 2027-01-01
 
+* [July confirmation](../../../research/experiments/E405-july-pace/RESULT.md) reproduced the gain in risk discrimination on separate players (+5.11 percentage points). Reject the 5% rule. Eight of 8,000 estimates changed, with one worse result at 800–999.
+
 * [Clock-aware risk](../../../research/experiments/E404-pace-risk/RESULT.md) improved by 4.67 percentage points in matched comparisons. Reject the rule that changed six displays and hurt two. Check transfer of the risk signal to July players.
 
 ## Twenty-eighth round · 2027-01-01
