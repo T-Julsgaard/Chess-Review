@@ -305,16 +305,18 @@ them separate from the coach lineage, even when their E-number is higher.
 | E348 | [Response attribution](experiments/E348-response-attribution/RESULT.md) | development reproduced | D025 June | 25 visible declines in 2,068 improvements below 2000, largest negative contribution from second-largest loss |
 | E349 | [Time and errors](experiments/E349-time-evidence/RESULT.md) | development reproduced | D025 June | Pace saved about four points below 2000, alignment added no gain and both intermediate bands still lost |
 | E350 | [Positive Peers scores](experiments/E350-peer-tails/RESULT.md) | development reproduced | D025 June | Three extra cleaner and one other +300 flags on 221 exceptional pairs, missed ordering and recovery checks |
-| E351 | [July Brilliant replication](experiments/E351-july-awards/plan.md) | registered | D026 July first games | Repeat screening and final verification on independent players |
+| E351 | [July Brilliant replication](experiments/E351-july-awards/RESULT.md) | paused | D026 July first games | Matched selection of 906 decisions, depth 16 check timed out twice |
 | E352 | [Smaller actions](experiments/E352-marginal-actions/RESULT.md) | development reproduced | D025 June | None of 25 increment thresholds protected intermediates while retaining both beginner gains |
 | E353 | [Monotone loss](experiments/E353-monotone-loss/RESULT.md) | development reproduced | D025 June first games | All 2,242 improvements increased raw scores, beginner error rose by 131 points |
 | E354 | [Longer history availability](experiments/E354-history-capacity/RESULT.md) | development reproduced | D025 June | Only seven calibration players below 800 could reach six games with fresh opponents |
 | E355 | [Cross-engine Peers comparison](experiments/E355-peer-transfer/RESULT.md) | unresolved | D018 | Only 20 quiet pairs and opposite rankings for SF18 WDL versus fixed curve |
-| E356 | [Joint safety signals](experiments/E356-joint-safety/plan.md) | registered | D025 June | Compare capacity and transfer of a combined veto |
-| E357 | [Strength ranges](experiments/E357-strength-ranges/plan.md) | registered | D025 June | Measure coverage and usefulness while keeping E315 unchanged |
-| E358 | [Cancellation](experiments/E358-cancel-check/plan.md) | registered | Synthetic Chrome extension | Check late results, restarts and shutdown during optional deeper analysis |
-| E359 | [Peer criteria](experiments/E359-peer-criteria/plan.md) | registered | D018 | Separate game selection, loss definitions and scoring effects |
-| E360 | [Second-largest loss](experiments/E360-loss-envelope/plan.md) | registered | D025 June | Test smallest upward adjustment that removes an inverted feature response |
+| E356 | [Joint safety signals](experiments/E356-joint-safety/RESULT.md) | rejected | D025 June | Even optimal eligible cuts fall short of both beginner targets |
+| E357 | [Strength ranges](experiments/E357-strength-ranges/RESULT.md) | rejected | D025 June | Overall 89.9% coverage hides 44.4% below 800 |
+| E358 | [Cancellation](experiments/E358-cancel-check/RESULT.md) | diagnostic | Synthetic Chrome extension | All 72 trials completed including clean cancellation and forced replacement |
+| E359 | [Peer criteria](experiments/E359-peer-criteria/RESULT.md) | diagnostic | D018 | Peer ranking changes sign with loss definition across all eligible pairs |
+| E360 | [Second-largest loss](experiments/E360-loss-envelope/RESULT.md) | rejected | D025 June | Prevented 12 of 25 drops and introduced one, beginner error rose |
+| E361 | [Six-game histories](experiments/E361-six-games/plan.md) | registered | D017 | Score the remaining 6,645 focal games and compare three against six |
+| E362 | [Adaptive band weights](experiments/E362-band-regret/plan.md) | registered | D025 June | Test weakest-band emphasis against fixed weights and both strength baselines |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

@@ -4,6 +4,12 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Sixteenth round · 2027-01-01
+
+* [Beginner safeguards](../../../research/experiments/E356-joint-safety/RESULT.md) still let five of 49 cuts lower an already-low intermediate estimate. [Ranges](../../../research/experiments/E357-strength-ranges/RESULT.md) reached 89.9% overall coverage and just 44.4% below 800. The [narrower correction](../../../research/experiments/E360-loss-envelope/RESULT.md) left 14 visible reversals. Keep all three out of production.
+* [Peers](../../../research/experiments/E359-peer-criteria/RESULT.md) lost by 10.03 percentage points against the WDL ordering and gained 4.46 against the fixed curve. That reversal persisted across all eligible pairs. A different engine alone does not resolve it.
+* [Chrome cancellation](../../../research/experiments/E358-cancel-check/RESULT.md) passed 72 synthetic trials. A separate [July tactical replication](../../../research/experiments/E351-july-awards/RESULT.md) stopped twice at the research harness timeout. No release decision can rely on incomplete verification.
+
 ## Fifteenth round · 2027-01-01
 
 * [Score response](../../../research/experiments/E353-monotone-loss/RESULT.md) improved on all 2,242 controlled decisions before rounding. Replacing the whole one-game model increased average beginner error from 307 to 438 points. Reject the replacement.

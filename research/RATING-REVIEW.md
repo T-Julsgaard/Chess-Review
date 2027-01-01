@@ -23,7 +23,9 @@ one additional other game. It missed the ordering checks. Keep RMS
 as the research comparison. A [comparison with SF18](experiments/E355-peer-transfer/RESULT.md)
 found only 20 qualifying quiet pairs. On 399 primary contrasts,
 RMS agreed in 76.44% versus 86.47% for current SF19. The ordering
-reversed with another loss definition. The tactical ordering proxy does
+reversed with another loss definition. [Checking all eligible pairs](experiments/E359-peer-criteria/RESULT.md)
+retained the reversal. With the same loss rule, both engines agreed
+on roughly 95% of comparisons both could judge. The tactical proxy does
 not certify a rating difference or replace independent human judgment.
 
 [Single corrections](experiments/E341-move-response/RESULT.md)
@@ -36,7 +38,9 @@ found 25 visible drops in 2,068 cases. The largest negative
 contribution came from how E315 uses the second-largest loss.
 The [constrained predictor](experiments/E353-monotone-loss/RESULT.md)
 increased 2,242 of 2,242 raw estimates on fixed corrections. Its
-error below 1000 rose from 307 to 438, ruling it out.
+error below 1000 rose from 307 to 438, ruling it out. A [narrower
+repair](experiments/E360-loss-envelope/RESULT.md) prevented 12 visible
+drops and created one. Both beginner bands lost accuracy.
 
 [July strength estimates](experiments/E344-persistent-errors/RESULT.md)
 failed both intermediate safeguards against E315. The three-game
@@ -54,7 +58,13 @@ models. Aligning mistakes with pressure did not improve on pace.
 Both full proposals still increased errors at 1400–1799.
 [Smaller adjustments](experiments/E352-marginal-actions/RESULT.md)
 reduced some overshoots, but even a 50-point cut can hurt when
-the starting estimate is already too low.
+the starting estimate is already too low. A [joint screen](experiments/E356-joint-safety/RESULT.md)
+left too little room to reach either beginner goal even if every
+cut were perfectly chosen. [Estimated ranges](experiments/E357-strength-ranges/RESULT.md)
+missed 25 of the 45 lowest-rated players before rounding. Keep
+both out of the comparison UI. Test [longer histories](experiments/E361-six-games/plan.md)
+and [adaptive training weights](experiments/E362-band-regret/plan.md)
+separately before considering another holdout.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review

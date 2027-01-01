@@ -1,0 +1,2680 @@
+{
+  "parts": [
+    {
+      "evaluation": 0,
+      "calibration": 1,
+      "fit": 1378,
+      "cal": 466,
+      "n": 473,
+      "offsets": {
+        "control": 26.763050237279685,
+        "candidate": 24.08382223133094
+      }
+    },
+    {
+      "evaluation": 1,
+      "calibration": 2,
+      "fit": 1394,
+      "cal": 457,
+      "n": 466,
+      "offsets": {
+        "control": -13.76614332165991,
+        "candidate": -10.668701192417302
+      }
+    },
+    {
+      "evaluation": 2,
+      "calibration": 3,
+      "fit": 1429,
+      "cal": 431,
+      "n": 457,
+      "offsets": {
+        "control": 9.587107652695522,
+        "candidate": 19.864493081978708
+      }
+    },
+    {
+      "evaluation": 3,
+      "calibration": 4,
+      "fit": 1396,
+      "cal": 490,
+      "n": 431,
+      "offsets": {
+        "control": -2.5323088407612886,
+        "candidate": 5.899387587662204
+      }
+    },
+    {
+      "evaluation": 4,
+      "calibration": 0,
+      "fit": 1354,
+      "cal": 473,
+      "n": 490,
+      "offsets": {
+        "control": -14.842188269901499,
+        "candidate": -2.6576225162987157
+      }
+    }
+  ],
+  "gates": {
+    "control": {
+      "unresolved": [
+        "below"
+      ],
+      "failures": [
+        "below",
+        "lower",
+        "high",
+        "upperAll"
+      ],
+      "pass": false
+    },
+    "candidate": {
+      "unresolved": [
+        "below"
+      ],
+      "failures": [
+        "below",
+        "lower",
+        "high",
+        "upperAll"
+      ],
+      "pass": false
+    }
+  },
+  "utility": true,
+  "tables": {
+    "general": {
+      "players": 2317,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 2317,
+            "mass": 2317,
+            "effective": 2317,
+            "hits": 1999,
+            "below": 226,
+            "above": 92,
+            "coverage": 0.862753560638757,
+            "width": 714.6443027484393,
+            "median": 714.4298206271847,
+            "p90": 779.994870912517,
+            "score": 967.7495371213284,
+            "wilson": {
+              "low": 0.8481402634728417,
+              "high": 0.8761659537200938
+            }
+          },
+          "all": {
+            "n": 2317,
+            "mass": 2317,
+            "effective": 2317,
+            "hits": 2059,
+            "below": 182,
+            "above": 76,
+            "coverage": 0.888649115235218,
+            "width": 765.1920586965904,
+            "median": 750,
+            "p90": 850,
+            "score": 962.2140699179974,
+            "wilson": {
+              "low": 0.8751915463114648,
+              "high": 0.9008200522396814
+            }
+          },
+          "displayed": {
+            "n": 2008,
+            "mass": 2008,
+            "effective": 2008,
+            "hits": 1766,
+            "below": 172,
+            "above": 70,
+            "coverage": 0.8794820717131474,
+            "width": 751.6683266932271,
+            "median": 750,
+            "p90": 800,
+            "score": 969.3376494023904,
+            "wilson": {
+              "low": 0.8645124965585989,
+              "high": 0.8930024091874599
+            }
+          },
+          "availability": 0.8666378938282262,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 2317,
+            "mass": 7999.999999999687,
+            "effective": 2076.542780076142,
+            "hits": 7200.553777777529,
+            "below": 392.8746666666668,
+            "above": 406.57155555555573,
+            "coverage": 0.9000692222222263,
+            "width": 717.4488567039697,
+            "median": 715.4711078403411,
+            "p90": 782.4779353941617,
+            "score": 895.9500038174351
+          },
+          "all": {
+            "n": 2317,
+            "mass": 7999.999999999687,
+            "effective": 2076.542780076142,
+            "hits": 7356.087555555294,
+            "below": 307.80533333333346,
+            "above": 336.1071111111113,
+            "coverage": 0.9195109444444477,
+            "width": 768.19523888892,
+            "median": 750,
+            "p90": 850,
+            "score": 906.0507666667044
+          },
+          "displayed": {
+            "n": 2008,
+            "mass": 6863.278666666464,
+            "effective": 1786.027514754908,
+            "hits": 6262.675999999845,
+            "below": 291.10133333333346,
+            "above": 309.5013333333335,
+            "coverage": 0.9124904151737823,
+            "width": 754.1089464400673,
+            "median": 750,
+            "p90": 800,
+            "score": 907.2531651053717
+          },
+          "availability": 0.8579098333333416,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 2317,
+            "mass": 2317,
+            "effective": 2317,
+            "hits": 2022,
+            "below": 190,
+            "above": 105,
+            "coverage": 0.8726801899007337,
+            "width": 690.001372623097,
+            "median": 688.8773528519496,
+            "p90": 748.7309743509884,
+            "score": 914.3635296162383,
+            "wilson": {
+              "low": 0.8584877479555416,
+              "high": 0.885638865424708
+            }
+          },
+          "all": {
+            "n": 2317,
+            "mass": 2317,
+            "effective": 2317,
+            "hits": 2083,
+            "below": 152,
+            "above": 82,
+            "coverage": 0.8990073370738023,
+            "width": 739.3396633577903,
+            "median": 750,
+            "p90": 800,
+            "score": 908.4548985757446,
+            "wilson": {
+              "low": 0.8860699615782331,
+              "high": 0.9106237895161973
+            }
+          },
+          "displayed": {
+            "n": 2238,
+            "mass": 2238,
+            "effective": 2238,
+            "hits": 2011,
+            "below": 145,
+            "above": 82,
+            "coverage": 0.8985701519213584,
+            "width": 735.4110813226094,
+            "median": 750,
+            "p90": 800,
+            "score": 905.9919571045576,
+            "wilson": {
+              "low": 0.8853713231246457,
+              "high": 0.910403008121594
+            }
+          },
+          "availability": 0.9659041864479931,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 2317,
+            "mass": 7999.999999999687,
+            "effective": 2076.542780076142,
+            "hits": 7195.164888888642,
+            "below": 342.4400000000001,
+            "above": 462.39511111111125,
+            "coverage": 0.8993956111111154,
+            "width": 689.4718424443207,
+            "median": 688.7794487595861,
+            "p90": 746.5444744096244,
+            "score": 858.9722124036489
+          },
+          "all": {
+            "n": 2317,
+            "mass": 7999.999999999687,
+            "effective": 2076.542780076142,
+            "hits": 7369.888444444184,
+            "below": 269.0480000000001,
+            "above": 361.0635555555557,
+            "coverage": 0.921236055555559,
+            "width": 738.8308166666934,
+            "median": 750,
+            "p90": 800,
+            "score": 863.9705866666997
+          },
+          "displayed": {
+            "n": 2238,
+            "mass": 7732.2791111108245,
+            "effective": 2004.876024189067,
+            "hits": 7111.402222221986,
+            "below": 259.81333333333345,
+            "above": 361.0635555555557,
+            "coverage": 0.9197032492015614,
+            "width": 734.9608004033893,
+            "median": 750,
+            "p90": 800,
+            "score": 863.0546175605393
+          },
+          "availability": 0.9665348888888908,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 36.97779141379085,
+          "low": 26.555680496373874,
+          "high": 47.31990039101457
+        },
+        "commonDisplayed": {
+          "n": 1960,
+          "coverage": {
+            "control": 0.9124789759127906,
+            "candidate": 0.9167149327898418
+          }
+        },
+        "changes": {
+          "rawCoverage": -0.0006736111111108611,
+          "roundedCoverage": 0.0017251111111112882,
+          "width": -29.364422222226608,
+          "availability": 0.10862505555554924
+        }
+      }
+    },
+    "below": {
+      "players": 45,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 16,
+            "below": 29,
+            "above": 0,
+            "coverage": 0.35555555555555557,
+            "width": 704.5442406483866,
+            "median": 707.7203695413725,
+            "p90": 775.7452644881421,
+            "score": 2411.352243420018,
+            "wilson": {
+              "low": 0.23218891356904045,
+              "high": 0.5016445398804781
+            }
+          },
+          "all": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 18,
+            "below": 27,
+            "above": 0,
+            "coverage": 0.4,
+            "width": 751.1111111111111,
+            "median": 750,
+            "p90": 800,
+            "score": 2187.1111111111113,
+            "wilson": {
+              "low": 0.27024679447957545,
+              "high": 0.5454840579085527
+            }
+          },
+          "displayed": {
+            "n": 41,
+            "mass": 41,
+            "effective": 41,
+            "hits": 14,
+            "below": 27,
+            "above": 0,
+            "coverage": 0.34146341463414637,
+            "width": 741.4634146341464,
+            "median": 750,
+            "p90": 800,
+            "score": 2317.560975609756,
+            "wilson": {
+              "low": 0.21558617366643462,
+              "high": 0.49450445646273133
+            }
+          },
+          "availability": 0.9111111111111111,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 16,
+            "below": 29,
+            "above": 0,
+            "coverage": 0.35555555555555557,
+            "width": 704.5442406483866,
+            "median": 707.7203695413725,
+            "p90": 775.7452644881421,
+            "score": 2411.352243420018
+          },
+          "all": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 18,
+            "below": 27,
+            "above": 0,
+            "coverage": 0.4,
+            "width": 751.1111111111111,
+            "median": 750,
+            "p90": 800,
+            "score": 2187.1111111111113
+          },
+          "displayed": {
+            "n": 41,
+            "mass": 41,
+            "effective": 41,
+            "hits": 14,
+            "below": 27,
+            "above": 0,
+            "coverage": 0.34146341463414637,
+            "width": 741.4634146341464,
+            "median": 750,
+            "p90": 800,
+            "score": 2317.560975609756
+          },
+          "availability": 0.9111111111111111,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": false,
+        "status": "unresolved",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 20,
+            "below": 25,
+            "above": 0,
+            "coverage": 0.4444444444444444,
+            "width": 676.2851813020703,
+            "median": 672.0552747859479,
+            "p90": 729.486738731948,
+            "score": 1976.6606700441057,
+            "wilson": {
+              "low": 0.30938708549039107,
+              "high": 0.5882411658363467
+            }
+          },
+          "all": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 23,
+            "below": 22,
+            "above": 0,
+            "coverage": 0.5111111111111111,
+            "width": 727.7777777777778,
+            "median": 700,
+            "p90": 800,
+            "score": 1816.2222222222222,
+            "wilson": {
+              "low": 0.37004224326489743,
+              "high": 0.6504321064697549
+            }
+          },
+          "displayed": {
+            "n": 44,
+            "mass": 44,
+            "effective": 44,
+            "hits": 23,
+            "below": 21,
+            "above": 0,
+            "coverage": 0.5227272727272727,
+            "width": 725,
+            "median": 700,
+            "p90": 800,
+            "score": 1780.909090909091,
+            "wilson": {
+              "low": 0.37935220136171693,
+              "high": 0.6624524205572824
+            }
+          },
+          "availability": 0.9777777777777777,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 20,
+            "below": 25,
+            "above": 0,
+            "coverage": 0.4444444444444444,
+            "width": 676.2851813020703,
+            "median": 672.0552747859479,
+            "p90": 729.486738731948,
+            "score": 1976.6606700441057
+          },
+          "all": {
+            "n": 45,
+            "mass": 45,
+            "effective": 45,
+            "hits": 23,
+            "below": 22,
+            "above": 0,
+            "coverage": 0.5111111111111111,
+            "width": 727.7777777777778,
+            "median": 700,
+            "p90": 800,
+            "score": 1816.2222222222222
+          },
+          "displayed": {
+            "n": 44,
+            "mass": 44,
+            "effective": 44,
+            "hits": 23,
+            "below": 21,
+            "above": 0,
+            "coverage": 0.5227272727272727,
+            "width": 725,
+            "median": 700,
+            "p90": 800,
+            "score": 1780.909090909091
+          },
+          "availability": 0.9777777777777777,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": false,
+        "status": "unresolved",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 434.6915733759114,
+          "low": 272.64301360670163,
+          "high": 602.617359243496
+        },
+        "commonDisplayed": {
+          "n": 40,
+          "coverage": {
+            "control": 0.35,
+            "candidate": 0.5
+          }
+        },
+        "changes": {
+          "rawCoverage": 0.08888888888888885,
+          "roundedCoverage": 0.11111111111111105,
+          "width": -23.333333333333258,
+          "availability": 0.06666666666666665
+        }
+      }
+    },
+    "lower": {
+      "players": 322,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 196,
+            "below": 126,
+            "above": 0,
+            "coverage": 0.6086956521739131,
+            "width": 692.7375457973022,
+            "median": 692.5653092607051,
+            "p90": 767.6840685425766,
+            "score": 1402.7246942710137,
+            "wilson": {
+              "low": 0.5544066699972512,
+              "high": 0.660421639218024
+            }
+          },
+          "all": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 221,
+            "below": 101,
+            "above": 0,
+            "coverage": 0.6863354037267081,
+            "width": 742.3913043478261,
+            "median": 750,
+            "p90": 800,
+            "score": 1292.9503105590063,
+            "wilson": {
+              "low": 0.6337111863574978,
+              "high": 0.7345659151544025
+            }
+          },
+          "displayed": {
+            "n": 302,
+            "mass": 302,
+            "effective": 302,
+            "hits": 208,
+            "below": 94,
+            "above": 0,
+            "coverage": 0.6887417218543046,
+            "width": 735.2649006622516,
+            "median": 750,
+            "p90": 800,
+            "score": 1292.7483443708609,
+            "wilson": {
+              "low": 0.6344253309639034,
+              "high": 0.7383166374275776
+            }
+          },
+          "availability": 0.937888198757764,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 196,
+            "below": 126,
+            "above": 0,
+            "coverage": 0.6086956521739131,
+            "width": 692.7375457973022,
+            "median": 692.5653092607051,
+            "p90": 767.6840685425766,
+            "score": 1402.7246942710137
+          },
+          "all": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 221,
+            "below": 101,
+            "above": 0,
+            "coverage": 0.6863354037267081,
+            "width": 742.3913043478261,
+            "median": 750,
+            "p90": 800,
+            "score": 1292.9503105590063
+          },
+          "displayed": {
+            "n": 302,
+            "mass": 302,
+            "effective": 302,
+            "hits": 208,
+            "below": 94,
+            "above": 0,
+            "coverage": 0.6887417218543046,
+            "width": 735.2649006622516,
+            "median": 750,
+            "p90": 800,
+            "score": 1292.7483443708609
+          },
+          "availability": 0.937888198757764,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 222,
+            "below": 100,
+            "above": 0,
+            "coverage": 0.6894409937888198,
+            "width": 687.1540590709958,
+            "median": 683.8656056186376,
+            "p90": 745.0131572178063,
+            "score": 1257.1483042565253,
+            "wilson": {
+              "low": 0.6369151560610085,
+              "high": 0.7374998971427568
+            }
+          },
+          "all": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 243,
+            "below": 79,
+            "above": 0,
+            "coverage": 0.7546583850931677,
+            "width": 736.335403726708,
+            "median": 750,
+            "p90": 800,
+            "score": 1171.8012422360248,
+            "wilson": {
+              "low": 0.7048384906515778,
+              "high": 0.7984735480813526
+            }
+          },
+          "displayed": {
+            "n": 312,
+            "mass": 312,
+            "effective": 312,
+            "hits": 238,
+            "below": 74,
+            "above": 0,
+            "coverage": 0.7628205128205128,
+            "width": 732.6923076923077,
+            "median": 750,
+            "p90": 800,
+            "score": 1158.7179487179487,
+            "wilson": {
+              "low": 0.7126044011967578,
+              "high": 0.8066432216622955
+            }
+          },
+          "availability": 0.968944099378882,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 222,
+            "below": 100,
+            "above": 0,
+            "coverage": 0.6894409937888198,
+            "width": 687.1540590709958,
+            "median": 683.8656056186376,
+            "p90": 745.0131572178063,
+            "score": 1257.1483042565253
+          },
+          "all": {
+            "n": 322,
+            "mass": 322,
+            "effective": 322,
+            "hits": 243,
+            "below": 79,
+            "above": 0,
+            "coverage": 0.7546583850931677,
+            "width": 736.335403726708,
+            "median": 750,
+            "p90": 800,
+            "score": 1171.8012422360248
+          },
+          "displayed": {
+            "n": 312,
+            "mass": 312,
+            "effective": 312,
+            "hits": 238,
+            "below": 74,
+            "above": 0,
+            "coverage": 0.7628205128205128,
+            "width": 732.6923076923077,
+            "median": 750,
+            "p90": 800,
+            "score": 1158.7179487179487
+          },
+          "availability": 0.968944099378882,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 145.57639001448763,
+          "low": 93.58769378259363,
+          "high": 198.48523679321625
+        },
+        "commonDisplayed": {
+          "n": 293,
+          "coverage": {
+            "control": 0.6962457337883959,
+            "candidate": 0.764505119453925
+          }
+        },
+        "changes": {
+          "rawCoverage": 0.08074534161490676,
+          "roundedCoverage": 0.06832298136645965,
+          "width": -6.055900621118099,
+          "availability": 0.03105590062111807
+        }
+      }
+    },
+    "midLow": {
+      "players": 750,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 687,
+            "below": 63,
+            "above": 0,
+            "coverage": 0.916,
+            "width": 716.1478159135735,
+            "median": 715.235340311556,
+            "p90": 780.8235239301846,
+            "score": 849.6782782661965,
+            "wilson": {
+              "low": 0.8939651528611382,
+              "high": 0.9337949495264191
+            }
+          },
+          "all": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 701,
+            "below": 49,
+            "above": 0,
+            "coverage": 0.9346666666666666,
+            "width": 766.4666666666667,
+            "median": 750,
+            "p90": 850,
+            "score": 864.9733333333334,
+            "wilson": {
+              "low": 0.9146725281525959,
+              "high": 0.9502306557523517
+            }
+          },
+          "displayed": {
+            "n": 643,
+            "mass": 643,
+            "effective": 643,
+            "hits": 597,
+            "below": 46,
+            "above": 0,
+            "coverage": 0.9284603421461898,
+            "width": 752.0217729393468,
+            "median": 750,
+            "p90": 800,
+            "score": 862.0373250388802,
+            "wilson": {
+              "low": 0.9058918595870287,
+              "high": 0.9459395625107462
+            }
+          },
+          "availability": 0.8573333333333333,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 750,
+            "mass": 2426.0000000000173,
+            "effective": 750.0000000000024,
+            "hits": 2222.2160000000135,
+            "below": 203.78400000000013,
+            "above": 0,
+            "coverage": 0.915999999999999,
+            "width": 716.1478159135701,
+            "median": 715.235340311556,
+            "p90": 780.8235239301846,
+            "score": 849.6782782661932
+          },
+          "all": {
+            "n": 750,
+            "mass": 2426.0000000000173,
+            "effective": 750.0000000000024,
+            "hits": 2267.5013333333477,
+            "below": 158.49866666666676,
+            "above": 0,
+            "coverage": 0.934666666666666,
+            "width": 766.4666666666611,
+            "median": 750,
+            "p90": 850,
+            "score": 864.9733333333268
+          },
+          "displayed": {
+            "n": 643,
+            "mass": 2079.8906666666776,
+            "effective": 643.0000000000001,
+            "hits": 1931.0960000000084,
+            "below": 148.79466666666676,
+            "above": 0,
+            "coverage": 0.9284603421461889,
+            "width": 752.0217729393443,
+            "median": 750,
+            "p90": 800,
+            "score": 862.0373250388774
+          },
+          "availability": 0.8573333333333317,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 691,
+            "below": 58,
+            "above": 1,
+            "coverage": 0.9213333333333333,
+            "width": 700.2041672856541,
+            "median": 697.3376070937186,
+            "p90": 759.1738332782818,
+            "score": 828.0131824152628,
+            "wilson": {
+              "low": 0.899848123870048,
+              "high": 0.938524287522478
+            }
+          },
+          "all": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 701,
+            "below": 48,
+            "above": 1,
+            "coverage": 0.9346666666666666,
+            "width": 749.0666666666667,
+            "median": 750,
+            "p90": 800,
+            "score": 843.2,
+            "wilson": {
+              "low": 0.9146725281525959,
+              "high": 0.9502306557523517
+            }
+          },
+          "displayed": {
+            "n": 717,
+            "mass": 717,
+            "effective": 717,
+            "hits": 669,
+            "below": 47,
+            "above": 1,
+            "coverage": 0.9330543933054394,
+            "width": 744.3514644351465,
+            "median": 750,
+            "p90": 800,
+            "score": 842.4546722454672,
+            "wilson": {
+              "low": 0.9123558335419344,
+              "high": 0.9491371768503626
+            }
+          },
+          "availability": 0.956,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 750,
+            "mass": 2426.0000000000173,
+            "effective": 750.0000000000024,
+            "hits": 2235.1546666666804,
+            "below": 187.6106666666668,
+            "above": 3.2346666666666666,
+            "coverage": 0.9213333333333324,
+            "width": 700.2041672856483,
+            "median": 697.3939184642411,
+            "p90": 760.0462673655973,
+            "score": 828.0131824152562
+          },
+          "all": {
+            "n": 750,
+            "mass": 2426.0000000000173,
+            "effective": 750.0000000000024,
+            "hits": 2267.5013333333477,
+            "below": 155.2640000000001,
+            "above": 3.2346666666666666,
+            "coverage": 0.934666666666666,
+            "width": 749.0666666666611,
+            "median": 750,
+            "p90": 800,
+            "score": 843.1999999999933
+          },
+          "displayed": {
+            "n": 717,
+            "mass": 2319.2560000000153,
+            "effective": 717.0000000000017,
+            "hits": 2163.9920000000125,
+            "below": 152.02933333333343,
+            "above": 3.2346666666666666,
+            "coverage": 0.9330543933054385,
+            "width": 744.351464435142,
+            "median": 750,
+            "p90": 800,
+            "score": 842.4546722454617
+          },
+          "availability": 0.9559999999999995,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 21.665095850934314,
+          "low": 5.0107245950743895,
+          "high": 38.07370444699423
+        },
+        "commonDisplayed": {
+          "n": 626,
+          "coverage": {
+            "control": 0.9281150159744399,
+            "candidate": 0.9313099041533537
+          }
+        },
+        "changes": {
+          "rawCoverage": 0.005333333333333412,
+          "roundedCoverage": 0,
+          "width": -17.399999999999977,
+          "availability": 0.09866666666666779
+        }
+      }
+    },
+    "midHigh": {
+      "players": 750,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 720,
+            "below": 8,
+            "above": 22,
+            "coverage": 0.96,
+            "width": 728.8920163946093,
+            "median": 730.4193886962221,
+            "p90": 790.7795180074575,
+            "score": 790.9936160114986,
+            "wilson": {
+              "low": 0.9434719358718305,
+              "high": 0.9718397158067184
+            }
+          },
+          "all": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 728,
+            "below": 5,
+            "above": 17,
+            "coverage": 0.9706666666666667,
+            "width": 781,
+            "median": 800,
+            "p90": 850,
+            "score": 825.2933333333333,
+            "wilson": {
+              "low": 0.9559859659317236,
+              "high": 0.9805503037567627
+            }
+          },
+          "displayed": {
+            "n": 611,
+            "mass": 611,
+            "effective": 611,
+            "hits": 590,
+            "below": 5,
+            "above": 16,
+            "coverage": 0.9656301145662848,
+            "width": 764.3207855973814,
+            "median": 750,
+            "p90": 800,
+            "score": 817.152209492635,
+            "wilson": {
+              "low": 0.9480296444043163,
+              "high": 0.9774119652720621
+            }
+          },
+          "availability": 0.8146666666666667,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 750,
+            "mass": 3196.000000000021,
+            "effective": 750.0000000000155,
+            "hits": 3068.16000000002,
+            "below": 34.090666666666664,
+            "above": 93.74933333333337,
+            "coverage": 0.96,
+            "width": 728.8920163946048,
+            "median": 730.5691888788847,
+            "p90": 790.7795180074575,
+            "score": 790.9936160114938
+          },
+          "all": {
+            "n": 750,
+            "mass": 3196.000000000021,
+            "effective": 750.0000000000155,
+            "hits": 3102.250666666687,
+            "below": 21.306666666666665,
+            "above": 72.44266666666667,
+            "coverage": 0.9706666666666666,
+            "width": 780.9999999999956,
+            "median": 800,
+            "p90": 850,
+            "score": 825.2933333333294
+          },
+          "displayed": {
+            "n": 611,
+            "mass": 2603.6746666666827,
+            "effective": 611.0000000000089,
+            "hits": 2514.186666666682,
+            "below": 21.306666666666665,
+            "above": 68.18133333333333,
+            "coverage": 0.9656301145662847,
+            "width": 764.3207855973757,
+            "median": 750,
+            "p90": 800,
+            "score": 817.1522094926295
+          },
+          "availability": 0.8146666666666663,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 716,
+            "below": 7,
+            "above": 27,
+            "coverage": 0.9546666666666667,
+            "width": 690.7295348617331,
+            "median": 689.8606055003333,
+            "p90": 749.5984529003535,
+            "score": 749.6082372239707,
+            "wilson": {
+              "low": 0.9373191816545491,
+              "high": 0.9673801610190311
+            }
+          },
+          "all": {
+            "n": 750,
+            "mass": 750,
+            "effective": 750,
+            "hits": 727,
+            "below": 3,
+            "above": 20,
+            "coverage": 0.9693333333333334,
+            "width": 740.8,
+            "median": 750,
+            "p90": 800,
+            "score": 782.6933333333334,
+            "wilson": {
+              "low": 0.9544034085518226,
+              "high": 0.9794797838854216
+            }
+          },
+          "displayed": {
+            "n": 719,
+            "mass": 719,
+            "effective": 719,
+            "hits": 696,
+            "below": 3,
+            "above": 20,
+            "coverage": 0.9680111265646731,
+            "width": 736.0917941585535,
+            "median": 750,
+            "p90": 800,
+            "score": 779.7913769123783,
+            "wilson": {
+              "low": 0.9524564920662474,
+              "high": 0.9785911952832356
+            }
+          },
+          "availability": 0.9586666666666667,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 750,
+            "mass": 3196.000000000021,
+            "effective": 750.0000000000155,
+            "hits": 3051.1146666666864,
+            "below": 29.82933333333333,
+            "above": 115.05600000000007,
+            "coverage": 0.9546666666666666,
+            "width": 690.7295348617284,
+            "median": 689.8787923711689,
+            "p90": 749.7737545660489,
+            "score": 749.6082372239654
+          },
+          "all": {
+            "n": 750,
+            "mass": 3196.000000000021,
+            "effective": 750.0000000000155,
+            "hits": 3097.9893333333534,
+            "below": 12.783999999999999,
+            "above": 85.22666666666669,
+            "coverage": 0.9693333333333333,
+            "width": 740.799999999995,
+            "median": 750,
+            "p90": 800,
+            "score": 782.6933333333276
+          },
+          "displayed": {
+            "n": 719,
+            "mass": 3063.8986666666865,
+            "effective": 719.000000000014,
+            "hits": 2965.888000000019,
+            "below": 12.783999999999999,
+            "above": 85.22666666666669,
+            "coverage": 0.9680111265646731,
+            "width": 736.0917941585492,
+            "median": 750,
+            "p90": 800,
+            "score": 779.7913769123729
+          },
+          "availability": 0.9586666666666666,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 41.38537878752857,
+          "low": 26.361181280868955,
+          "high": 55.669463051169046
+        },
+        "commonDisplayed": {
+          "n": 593,
+          "coverage": {
+            "control": 0.966273187183811,
+            "candidate": 0.9629005059021921
+          }
+        },
+        "changes": {
+          "rawCoverage": -0.005333333333333412,
+          "roundedCoverage": -0.0013333333333332975,
+          "width": -40.200000000000614,
+          "availability": 0.14400000000000024
+        }
+      }
+    },
+    "upper": {
+      "players": 266,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 266,
+            "mass": 266,
+            "effective": 266,
+            "hits": 245,
+            "below": 0,
+            "above": 21,
+            "coverage": 0.9210526315789473,
+            "width": 713.6506549177763,
+            "median": 709.3523256014887,
+            "p90": 769.7345511762817,
+            "score": 842.3396525527206,
+            "wilson": {
+              "low": 0.8823301259807754,
+              "high": 0.9477865054059343
+            }
+          },
+          "all": {
+            "n": 266,
+            "mass": 266,
+            "effective": 266,
+            "hits": 248,
+            "below": 0,
+            "above": 18,
+            "coverage": 0.9323308270676691,
+            "width": 764.8496240601504,
+            "median": 750,
+            "p90": 850,
+            "score": 862.1428571428571,
+            "wilson": {
+              "low": 0.8955807841986577,
+              "high": 0.9567711141001961
+            }
+          },
+          "displayed": {
+            "n": 235,
+            "mass": 235,
+            "effective": 235,
+            "hits": 219,
+            "below": 0,
+            "above": 16,
+            "coverage": 0.9319148936170213,
+            "width": 753.6170212765958,
+            "median": 750,
+            "p90": 800,
+            "score": 854.6382978723404,
+            "wilson": {
+              "low": 0.8922752968532582,
+              "high": 0.9576603927418542
+            }
+          },
+          "availability": 0.8834586466165414,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 266,
+            "mass": 1188.724444444438,
+            "effective": 265.99999999999676,
+            "hits": 1094.8777777777723,
+            "below": 0,
+            "above": 93.84666666666665,
+            "coverage": 0.9210526315789478,
+            "width": 713.6506549177794,
+            "median": 709.3523256014887,
+            "p90": 769.7345511762817,
+            "score": 842.3396525527243
+          },
+          "all": {
+            "n": 266,
+            "mass": 1188.724444444438,
+            "effective": 265.99999999999676,
+            "hits": 1108.2844444444388,
+            "below": 0,
+            "above": 80.44,
+            "coverage": 0.9323308270676696,
+            "width": 764.8496240601542,
+            "median": 750,
+            "p90": 850,
+            "score": 862.142857142861
+          },
+          "displayed": {
+            "n": 235,
+            "mass": 1050.1888888888839,
+            "effective": 234.99999999999793,
+            "hits": 978.6866666666624,
+            "below": 0,
+            "above": 71.50222222222223,
+            "coverage": 0.9319148936170216,
+            "width": 753.6170212765999,
+            "median": 750,
+            "p90": 800,
+            "score": 854.6382978723443
+          },
+          "availability": 0.8834586466165419,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 266,
+            "mass": 266,
+            "effective": 266,
+            "hits": 242,
+            "below": 0,
+            "above": 24,
+            "coverage": 0.9097744360902256,
+            "width": 676.2480023725637,
+            "median": 675.2824767555189,
+            "p90": 725.9829254121869,
+            "score": 816.4092851565659,
+            "wilson": {
+              "low": 0.8692616605424819,
+              "high": 0.938619703932084
+            }
+          },
+          "all": {
+            "n": 266,
+            "mass": 266,
+            "effective": 266,
+            "hits": 248,
+            "below": 0,
+            "above": 18,
+            "coverage": 0.9323308270676691,
+            "width": 724.2481203007519,
+            "median": 700,
+            "p90": 800,
+            "score": 827.1052631578947,
+            "wilson": {
+              "low": 0.8955807841986577,
+              "high": 0.9567711141001961
+            }
+          },
+          "displayed": {
+            "n": 263,
+            "mass": 263,
+            "effective": 263,
+            "hits": 245,
+            "below": 0,
+            "above": 18,
+            "coverage": 0.9315589353612167,
+            "width": 722.8136882129278,
+            "median": 700,
+            "p90": 800,
+            "score": 826.8441064638783,
+            "wilson": {
+              "low": 0.8944189547313726,
+              "high": 0.9562729913519966
+            }
+          },
+          "availability": 0.9887218045112782,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 266,
+            "mass": 1188.724444444438,
+            "effective": 265.99999999999676,
+            "hits": 1081.4711111111058,
+            "below": 0,
+            "above": 107.2533333333333,
+            "coverage": 0.909774436090226,
+            "width": 676.2480023725672,
+            "median": 675.2824767555189,
+            "p90": 725.9829254121869,
+            "score": 816.4092851565695
+          },
+          "all": {
+            "n": 266,
+            "mass": 1188.724444444438,
+            "effective": 265.99999999999676,
+            "hits": 1108.2844444444388,
+            "below": 0,
+            "above": 80.44,
+            "coverage": 0.9323308270676696,
+            "width": 724.2481203007567,
+            "median": 700,
+            "p90": 800,
+            "score": 827.1052631578996
+          },
+          "displayed": {
+            "n": 263,
+            "mass": 1175.3177777777714,
+            "effective": 262.9999999999969,
+            "hits": 1094.8777777777723,
+            "below": 0,
+            "above": 80.44,
+            "coverage": 0.931558935361217,
+            "width": 722.8136882129326,
+            "median": 700,
+            "p90": 800,
+            "score": 826.844106463883
+          },
+          "availability": 0.9887218045112782,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 25.930367396154264,
+          "low": 0.7915774097888754,
+          "high": 51.70195713831631
+        },
+        "commonDisplayed": {
+          "n": 233,
+          "coverage": {
+            "control": 0.9313304721030047,
+            "candidate": 0.9399141630901291
+          }
+        },
+        "changes": {
+          "rawCoverage": -0.011278195488721776,
+          "roundedCoverage": 0,
+          "width": -40.601503759397474,
+          "availability": 0.10526315789473628
+        }
+      }
+    },
+    "high": {
+      "players": 184,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 184,
+            "mass": 184,
+            "effective": 184,
+            "hits": 135,
+            "below": 0,
+            "above": 49,
+            "coverage": 0.7336956521739131,
+            "width": 692.684350287856,
+            "median": 699.1963792806682,
+            "p90": 741.053204321511,
+            "score": 1236.5282973568326,
+            "wilson": {
+              "low": 0.6655227298162646,
+              "high": 0.7923098269762671
+            }
+          },
+          "all": {
+            "n": 184,
+            "mass": 184,
+            "effective": 184,
+            "hits": 143,
+            "below": 0,
+            "above": 41,
+            "coverage": 0.7771739130434783,
+            "width": 739.4021739130435,
+            "median": 750,
+            "p90": 800,
+            "score": 1182.9891304347825,
+            "wilson": {
+              "low": 0.7117243014071393,
+              "high": 0.8312864054863285
+            }
+          },
+          "displayed": {
+            "n": 176,
+            "mass": 176,
+            "effective": 176,
+            "hits": 138,
+            "below": 0,
+            "above": 38,
+            "coverage": 0.7840909090909091,
+            "width": 734.375,
+            "median": 750,
+            "p90": 800,
+            "score": 1173.8068181818182,
+            "wilson": {
+              "low": 0.7175816919736749,
+              "high": 0.8384631830719207
+            }
+          },
+          "availability": 0.9565217391304348,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 184,
+            "mass": 822.275555555553,
+            "effective": 183.9999999999993,
+            "hits": 603.2999999999997,
+            "below": 0,
+            "above": 218.9755555555557,
+            "coverage": 0.7336956521739151,
+            "width": 692.6843502878587,
+            "median": 699.1963792806682,
+            "p90": 741.053204321511,
+            "score": 1236.528297356835
+          },
+          "all": {
+            "n": 184,
+            "mass": 822.275555555553,
+            "effective": 183.9999999999993,
+            "hits": 639.0511111111105,
+            "below": 0,
+            "above": 183.22444444444452,
+            "coverage": 0.7771739130434799,
+            "width": 739.402173913047,
+            "median": 750,
+            "p90": 800,
+            "score": 1182.9891304347857
+          },
+          "displayed": {
+            "n": 176,
+            "mass": 786.5244444444422,
+            "effective": 175.9999999999994,
+            "hits": 616.7066666666663,
+            "below": 0,
+            "above": 169.81777777777782,
+            "coverage": 0.7840909090909107,
+            "width": 734.3750000000035,
+            "median": 750,
+            "p90": 800,
+            "score": 1173.806818181821
+          },
+          "availability": 0.9565217391304351,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 184,
+            "mass": 184,
+            "effective": 184,
+            "hits": 131,
+            "below": 0,
+            "above": 53,
+            "coverage": 0.7119565217391305,
+            "width": 673.6657334055515,
+            "median": 674.830307095151,
+            "p90": 719.2408692317267,
+            "score": 1219.8254316150517,
+            "wilson": {
+              "low": 0.6427154722240082,
+              "high": 0.7725280095180554
+            }
+          },
+          "all": {
+            "n": 184,
+            "mass": 184,
+            "effective": 184,
+            "hits": 141,
+            "below": 0,
+            "above": 43,
+            "coverage": 0.7663043478260869,
+            "width": 723.6413043478261,
+            "median": 750,
+            "p90": 800,
+            "score": 1121.7934782608695,
+            "wilson": {
+              "low": 0.700095294360526,
+              "high": 0.8216208750077076
+            }
+          },
+          "displayed": {
+            "n": 183,
+            "mass": 183,
+            "effective": 183,
+            "hits": 140,
+            "below": 0,
+            "above": 43,
+            "coverage": 0.7650273224043715,
+            "width": 722.9508196721312,
+            "median": 750,
+            "p90": 750,
+            "score": 1123.27868852459,
+            "wilson": {
+              "low": 0.6985396454806391,
+              "high": 0.8206166880125444
+            }
+          },
+          "availability": 0.9945652173913043,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 184,
+            "mass": 822.275555555553,
+            "effective": 183.9999999999993,
+            "hits": 585.4244444444444,
+            "below": 0,
+            "above": 236.8511111111113,
+            "coverage": 0.7119565217391326,
+            "width": 673.6657334055535,
+            "median": 674.830307095151,
+            "p90": 719.2408692317267,
+            "score": 1219.8254316150562
+          },
+          "all": {
+            "n": 184,
+            "mass": 822.275555555553,
+            "effective": 183.9999999999993,
+            "hits": 630.1133333333328,
+            "below": 0,
+            "above": 192.1622222222223,
+            "coverage": 0.7663043478260887,
+            "width": 723.6413043478293,
+            "median": 750,
+            "p90": 800,
+            "score": 1121.7934782608731
+          },
+          "displayed": {
+            "n": 183,
+            "mass": 817.8066666666641,
+            "effective": 182.9999999999993,
+            "hits": 625.6444444444439,
+            "below": 0,
+            "above": 192.1622222222223,
+            "coverage": 0.7650273224043733,
+            "width": 722.9508196721343,
+            "median": 750,
+            "p90": 750,
+            "score": 1123.278688524594
+          },
+          "availability": 0.9945652173913044,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 16.702865741779245,
+          "low": -37.995824953500914,
+          "high": 70.16198022360064
+        },
+        "commonDisplayed": {
+          "n": 175,
+          "coverage": {
+            "control": 0.7828571428571446,
+            "candidate": 0.7771428571428589
+          }
+        },
+        "changes": {
+          "rawCoverage": -0.021739130434782483,
+          "roundedCoverage": -0.010869565217391242,
+          "width": -15.760869565217718,
+          "availability": 0.03804347826086929
+        }
+      }
+    },
+    "upperAll": {
+      "players": 450,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 450,
+            "mass": 450,
+            "effective": 450,
+            "hits": 380,
+            "below": 0,
+            "above": 70,
+            "coverage": 0.8444444444444444,
+            "width": 705.0777659135429,
+            "median": 701.4871733332081,
+            "p90": 767.0740250854915,
+            "score": 1003.5190095392899,
+            "wilson": {
+              "low": 0.8080565126096882,
+              "high": 0.8750011885794491
+            }
+          },
+          "all": {
+            "n": 450,
+            "mass": 450,
+            "effective": 450,
+            "hits": 391,
+            "below": 0,
+            "above": 59,
+            "coverage": 0.8688888888888889,
+            "width": 754.4444444444445,
+            "median": 750,
+            "p90": 800,
+            "score": 993.3333333333334,
+            "wilson": {
+              "low": 0.8345566278017795,
+              "high": 0.8969761360523936
+            }
+          },
+          "displayed": {
+            "n": 411,
+            "mass": 411,
+            "effective": 411,
+            "hits": 357,
+            "below": 0,
+            "above": 54,
+            "coverage": 0.8686131386861314,
+            "width": 745.3771289537713,
+            "median": 750,
+            "p90": 800,
+            "score": 991.3138686131387,
+            "wilson": {
+              "low": 0.8325118763535178,
+              "high": 0.8978873892939007
+            }
+          },
+          "availability": 0.9133333333333333,
+          "gates": {
+            "raw": false,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 450,
+            "mass": 2010.9999999999848,
+            "effective": 449.99999999999187,
+            "hits": 1698.1777777777659,
+            "below": 0,
+            "above": 312.82222222222254,
+            "coverage": 0.8444444444444449,
+            "width": 705.077765913547,
+            "median": 701.4871733332081,
+            "p90": 767.0740250854915,
+            "score": 1003.5190095392966
+          },
+          "all": {
+            "n": 450,
+            "mass": 2010.9999999999848,
+            "effective": 449.99999999999187,
+            "hits": 1747.3355555555431,
+            "below": 0,
+            "above": 263.66444444444465,
+            "coverage": 0.8688888888888893,
+            "width": 754.4444444444506,
+            "median": 750,
+            "p90": 800,
+            "score": 993.3333333333424
+          },
+          "displayed": {
+            "n": 411,
+            "mass": 1836.71333333332,
+            "effective": 410.9999999999916,
+            "hits": 1595.3933333333225,
+            "below": 0,
+            "above": 241.3200000000002,
+            "coverage": 0.8686131386861319,
+            "width": 745.3771289537775,
+            "median": 750,
+            "p90": 800,
+            "score": 991.3138686131479
+          },
+          "availability": 0.9133333333333336,
+          "gates": {
+            "raw": false,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "weighted.raw"
+        ]
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 450,
+            "mass": 450,
+            "effective": 450,
+            "hits": 373,
+            "below": 0,
+            "above": 77,
+            "coverage": 0.8288888888888889,
+            "width": 675.1921412838299,
+            "median": 675.1152618553115,
+            "p90": 723.5923458530485,
+            "score": 981.3616650418147,
+            "wilson": {
+              "low": 0.7913442697152502,
+              "high": 0.86086566432341
+            }
+          },
+          "all": {
+            "n": 450,
+            "mass": 450,
+            "effective": 450,
+            "hits": 389,
+            "below": 0,
+            "above": 61,
+            "coverage": 0.8644444444444445,
+            "width": 724,
+            "median": 700,
+            "p90": 800,
+            "score": 947.6,
+            "wilson": {
+              "low": 0.8297145957031481,
+              "high": 0.8930045203937457
+            }
+          },
+          "displayed": {
+            "n": 446,
+            "mass": 446,
+            "effective": 446,
+            "hits": 385,
+            "below": 0,
+            "above": 61,
+            "coverage": 0.8632286995515696,
+            "width": 722.8699551569507,
+            "median": 700,
+            "p90": 800,
+            "score": 948.4753363228699,
+            "wilson": {
+              "low": 0.8282224711417775,
+              "high": 0.8920310581005159
+            }
+          },
+          "availability": 0.9911111111111112,
+          "gates": {
+            "raw": false,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 450,
+            "mass": 2010.9999999999848,
+            "effective": 449.99999999999187,
+            "hits": 1666.895555555544,
+            "below": 0,
+            "above": 344.1044444444448,
+            "coverage": 0.8288888888888895,
+            "width": 675.192141283835,
+            "median": 675.1152618553115,
+            "p90": 723.5923458530485,
+            "score": 981.3616650418207
+          },
+          "all": {
+            "n": 450,
+            "mass": 2010.9999999999848,
+            "effective": 449.99999999999187,
+            "hits": 1738.3977777777654,
+            "below": 0,
+            "above": 272.60222222222245,
+            "coverage": 0.8644444444444449,
+            "width": 724.0000000000072,
+            "median": 700,
+            "p90": 800,
+            "score": 947.6000000000096
+          },
+          "displayed": {
+            "n": 446,
+            "mass": 1993.1244444444294,
+            "effective": 445.99999999999187,
+            "hits": 1720.52222222221,
+            "below": 0,
+            "above": 272.60222222222245,
+            "coverage": 0.8632286995515699,
+            "width": 722.8699551569576,
+            "median": 700,
+            "p90": 800,
+            "score": 948.4753363228793
+          },
+          "availability": 0.9911111111111112,
+          "gates": {
+            "raw": false,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "weighted.raw"
+        ]
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 22.157344497476554,
+          "low": -4.179157370587605,
+          "high": 47.553690743868394
+        },
+        "commonDisplayed": {
+          "n": 408,
+          "coverage": {
+            "control": 0.8676470588235299,
+            "candidate": 0.8700980392156867
+          }
+        },
+        "changes": {
+          "rawCoverage": -0.015555555555555434,
+          "roundedCoverage": -0.004444444444444362,
+          "width": -30.444444444443434,
+          "availability": 0.07777777777777761
+        }
+      }
+    },
+    "under2000": {
+      "players": 2133,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 2133,
+            "mass": 2133,
+            "effective": 2133,
+            "hits": 1864,
+            "below": 226,
+            "above": 43,
+            "coverage": 0.8738865447726207,
+            "width": 716.5386446390859,
+            "median": 715.5594364359183,
+            "p90": 780.8235239301846,
+            "score": 944.5637462711965,
+            "wilson": {
+              "low": 0.859122370064011,
+              "high": 0.8873063778600279
+            }
+          },
+          "all": {
+            "n": 2133,
+            "mass": 2133,
+            "effective": 2133,
+            "hits": 1916,
+            "below": 182,
+            "above": 35,
+            "coverage": 0.8982653539615565,
+            "width": 767.4167838724801,
+            "median": 750,
+            "p90": 850,
+            "score": 943.1692451945617,
+            "wilson": {
+              "low": 0.884711773898208,
+              "high": 0.9103869362729154
+            }
+          },
+          "displayed": {
+            "n": 1832,
+            "mass": 1832,
+            "effective": 1832,
+            "hits": 1628,
+            "below": 172,
+            "above": 32,
+            "coverage": 0.888646288209607,
+            "width": 753.329694323144,
+            "median": 750,
+            "p90": 800,
+            "score": 949.6943231441048,
+            "wilson": {
+              "low": 0.8734202438455231,
+              "high": 0.9022458049029093
+            }
+          },
+          "availability": 0.8588842006563525,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 2133,
+            "mass": 7177.724444444198,
+            "effective": 1897.8894693356367,
+            "hits": 6597.253777777577,
+            "below": 392.8746666666668,
+            "above": 187.5960000000001,
+            "coverage": 0.9191288727841976,
+            "width": 720.2858628371727,
+            "median": 718.5659501487128,
+            "p90": 783.7617114650227,
+            "score": 856.9335707267088
+          },
+          "all": {
+            "n": 2133,
+            "mass": 7177.724444444198,
+            "effective": 1897.8894693356367,
+            "hits": 6717.036444444234,
+            "below": 307.80533333333346,
+            "above": 152.88266666666672,
+            "coverage": 0.9358169843986486,
+            "width": 771.4937541331868,
+            "median": 750,
+            "p90": 850,
+            "score": 874.3248835285779
+          },
+          "displayed": {
+            "n": 1832,
+            "mass": 6076.754222222084,
+            "effective": 1615.4184886327066,
+            "hits": 5645.969333333226,
+            "below": 291.10133333333346,
+            "above": 139.68355555555559,
+            "coverage": 0.9291093776158462,
+            "width": 756.6631440746659,
+            "median": 750,
+            "p90": 800,
+            "score": 872.7526807622721
+          },
+          "availability": 0.8466129160092929,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 2133,
+            "mass": 2133,
+            "effective": 2133,
+            "hits": 1891,
+            "below": 190,
+            "above": 52,
+            "coverage": 0.886544772620722,
+            "width": 691.4105416882769,
+            "median": 689.3773268044131,
+            "p90": 750.3696778967424,
+            "score": 888.0133233491115,
+            "wilson": {
+              "low": 0.8723846809711969,
+              "high": 0.8993150088888281
+            }
+          },
+          "all": {
+            "n": 2133,
+            "mass": 2133,
+            "effective": 2133,
+            "hits": 1942,
+            "below": 152,
+            "above": 39,
+            "coverage": 0.9104547585560244,
+            "width": 740.6938584153773,
+            "median": 750,
+            "p90": 800,
+            "score": 890.0515705578997,
+            "wilson": {
+              "low": 0.8975878294949783,
+              "high": 0.9218458617996877
+            }
+          },
+          "displayed": {
+            "n": 2055,
+            "mass": 2055,
+            "effective": 2055,
+            "hits": 1871,
+            "below": 145,
+            "above": 39,
+            "coverage": 0.9104622871046228,
+            "width": 736.5206812652068,
+            "median": 750,
+            "p90": 800,
+            "score": 886.6423357664233,
+            "wilson": {
+              "low": 0.8973393669073487,
+              "high": 0.9220534411649187
+            }
+          },
+          "availability": 0.9634317862165963,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 2133,
+            "mass": 7177.724444444198,
+            "effective": 1897.8894693356367,
+            "hits": 6609.740444444245,
+            "below": 342.4400000000001,
+            "above": 225.54400000000012,
+            "coverage": 0.9208685141932983,
+            "width": 691.2825802612391,
+            "median": 689.5350907545237,
+            "p90": 749.8938430576522,
+            "score": 817.6330966995349
+          },
+          "all": {
+            "n": 2133,
+            "mass": 7177.724444444198,
+            "effective": 1897.8894693356367,
+            "hits": 6739.775111110901,
+            "below": 269.0480000000001,
+            "above": 168.9013333333334,
+            "coverage": 0.9389849336341848,
+            "width": 740.570917554828,
+            "median": 750,
+            "p90": 800,
+            "score": 834.4345598853023
+          },
+          "displayed": {
+            "n": 2055,
+            "mass": 6914.4724444442245,
+            "effective": 1827.1302497489005,
+            "hits": 6485.757777777592,
+            "below": 259.81333333333345,
+            "above": 168.9013333333334,
+            "coverage": 0.9379974871385734,
+            "width": 736.3812764248687,
+            "median": 750,
+            "p90": 800,
+            "score": 832.2767119760579
+          },
+          "availability": 0.9633237522507933,
+          "gates": {
+            "raw": true,
+            "all": true,
+            "displayed": true,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "passed",
+        "failures": []
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 39.300474027178566,
+          "low": 29.28046888108659,
+          "high": 49.094813427480794
+        },
+        "commonDisplayed": {
+          "n": 1785,
+          "coverage": {
+            "control": 0.9295848430643507,
+            "candidate": 0.935133908419201
+          }
+        },
+        "changes": {
+          "rawCoverage": 0.0017396414091006562,
+          "roundedCoverage": 0.003167949235536205,
+          "width": -30.922836578358783,
+          "availability": 0.11671083624150036
+        }
+      }
+    },
+    "hidden": {
+      "players": 355,
+      "control": {
+        "sampled": {
+          "raw": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 204,
+            "below": 151,
+            "above": 0,
+            "coverage": 0.5746478873239437,
+            "width": 693.572006798788,
+            "median": 694.8535903384907,
+            "p90": 767.6840685425766,
+            "score": 1535.20126183115,
+            "wilson": {
+              "low": 0.5226884645505051,
+              "high": 0.6250090153403437
+            }
+          },
+          "all": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 231,
+            "below": 124,
+            "above": 0,
+            "coverage": 0.6507042253521127,
+            "width": 742.9577464788732,
+            "median": 750,
+            "p90": 800,
+            "score": 1409.605633802817,
+            "wilson": {
+              "low": 0.5997365146579959,
+              "high": 0.6984451900273027
+            }
+          },
+          "displayed": {
+            "n": 333,
+            "mass": 333,
+            "effective": 333,
+            "hits": 216,
+            "below": 117,
+            "above": 0,
+            "coverage": 0.6486486486486487,
+            "width": 735.8858858858858,
+            "median": 750,
+            "p90": 800,
+            "score": 1419.78978978979,
+            "wilson": {
+              "low": 0.5959429416157801,
+              "high": 0.6979637492442562
+            }
+          },
+          "availability": 0.9380281690140845,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 204,
+            "below": 151,
+            "above": 0,
+            "coverage": 0.5746478873239437,
+            "width": 693.572006798788,
+            "median": 694.8535903384907,
+            "p90": 767.6840685425766,
+            "score": 1535.20126183115
+          },
+          "all": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 231,
+            "below": 124,
+            "above": 0,
+            "coverage": 0.6507042253521127,
+            "width": 742.9577464788732,
+            "median": 750,
+            "p90": 800,
+            "score": 1409.605633802817
+          },
+          "displayed": {
+            "n": 333,
+            "mass": 333,
+            "effective": 333,
+            "hits": 216,
+            "below": 117,
+            "above": 0,
+            "coverage": 0.6486486486486487,
+            "width": 735.8858858858858,
+            "median": 750,
+            "p90": 800,
+            "score": 1419.78978978979
+          },
+          "availability": 0.9380281690140845,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "candidate": {
+        "sampled": {
+          "raw": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 234,
+            "below": 121,
+            "above": 0,
+            "coverage": 0.6591549295774648,
+            "width": 686.6253674591616,
+            "median": 682.2983154614478,
+            "p90": 745.0131572178063,
+            "score": 1354.2817184816872,
+            "wilson": {
+              "low": 0.6083785086838104,
+              "high": 0.7065236654230936
+            }
+          },
+          "all": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 257,
+            "below": 98,
+            "above": 0,
+            "coverage": 0.723943661971831,
+            "width": 736.056338028169,
+            "median": 750,
+            "p90": 800,
+            "score": 1259.0422535211267,
+            "wilson": {
+              "low": 0.6752294241460564,
+              "high": 0.7678630155264901
+            }
+          },
+          "displayed": {
+            "n": 344,
+            "mass": 344,
+            "effective": 344,
+            "hits": 252,
+            "below": 92,
+            "above": 0,
+            "coverage": 0.7325581395348837,
+            "width": 732.4127906976744,
+            "median": 750,
+            "p90": 800,
+            "score": 1243.5755813953488,
+            "wilson": {
+              "low": 0.683403028945553,
+              "high": 0.7765764559694197
+            }
+          },
+          "availability": 0.9690140845070423,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "weighted": {
+          "raw": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 234,
+            "below": 121,
+            "above": 0,
+            "coverage": 0.6591549295774648,
+            "width": 686.6253674591616,
+            "median": 682.2983154614478,
+            "p90": 745.0131572178063,
+            "score": 1354.2817184816872
+          },
+          "all": {
+            "n": 355,
+            "mass": 355,
+            "effective": 355,
+            "hits": 257,
+            "below": 98,
+            "above": 0,
+            "coverage": 0.723943661971831,
+            "width": 736.056338028169,
+            "median": 750,
+            "p90": 800,
+            "score": 1259.0422535211267
+          },
+          "displayed": {
+            "n": 344,
+            "mass": 344,
+            "effective": 344,
+            "hits": 252,
+            "below": 92,
+            "above": 0,
+            "coverage": 0.7325581395348837,
+            "width": 732.4127906976744,
+            "median": 750,
+            "p90": 800,
+            "score": 1243.5755813953488
+          },
+          "availability": 0.9690140845070423,
+          "gates": {
+            "raw": false,
+            "all": false,
+            "displayed": false,
+            "width": true,
+            "availability": true
+          }
+        },
+        "support": true,
+        "status": "failed",
+        "failures": [
+          "sampled.raw",
+          "sampled.all",
+          "sampled.displayed",
+          "weighted.raw",
+          "weighted.all",
+          "weighted.displayed"
+        ]
+      },
+      "paired": {
+        "rawScoreGain": {
+          "gain": 180.9195433494609,
+          "low": 130.2045392665563,
+          "high": 234.86820027971328
+        },
+        "commonDisplayed": {
+          "n": 323,
+          "coverage": {
+            "control": 0.6563467492260062,
+            "candidate": 0.7337461300309598
+          }
+        },
+        "changes": {
+          "rawCoverage": 0.08450704225352113,
+          "roundedCoverage": 0.07323943661971832,
+          "width": -6.901408450704253,
+          "availability": 0.030985915492957816
+        }
+      }
+    }
+  }
+}

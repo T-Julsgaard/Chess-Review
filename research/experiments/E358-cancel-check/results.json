@@ -1,0 +1,175 @@
+{
+  "ref": "d639702fd2ec7f3a3dc2907dac8520acdd34380e",
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "probeSha256": "4840fbe00b0fc8728478f1c140035216d63955203a00681fec83ab4e336347e6",
+  "scheduleSha256": "52443a265534304adac80778b2fccf5845e6ad6571b9d574f243ae18d2342f47",
+  "sessions": [
+    {
+      "started": "2027-01-01T17:09:41.312Z",
+      "finished": "2027-01-01T17:10:00.932Z",
+      "rawSha256": "fbe421905160ec30de5489d5ba62d404431dcc7aec7123a945668a8c8116e549",
+      "lifecycleSha256": "7b68a3adacb2876a7b45f38421ab1b97aa7db942f624422fdd4709bacde6ee72",
+      "workers": 9,
+      "trials": 36,
+      "overruns": 0
+    },
+    {
+      "started": "2027-01-01T17:10:02.229Z",
+      "finished": "2027-01-01T17:10:21.183Z",
+      "rawSha256": "1ede8443102bac3dd1b2aa5472dda47e682254e0043f22f4cf1fab89c11b13ac",
+      "lifecycleSha256": "de0bf258f79bc54e5fdd7aff415ea86cee847a4117f1072d5c6f144cb00c9699",
+      "workers": 9,
+      "trials": 36,
+      "overruns": 0
+    }
+  ],
+  "startupMs": {
+    "n": 18,
+    "median": 142.5,
+    "p95": 216.7,
+    "max": 216.7
+  },
+  "controls": {
+    "top": {
+      "n": 8,
+      "median": 242.3,
+      "p95": 283.2,
+      "max": 283.2
+    },
+    "offer": {
+      "n": 8,
+      "median": 491.85,
+      "p95": 999,
+      "max": 999
+    }
+  },
+  "cases": {
+    "grace_root": {
+      "stop": 8,
+      "early": 8,
+      "terminate": 0,
+      "overruns": 0,
+      "drainMs": {
+        "n": 8,
+        "median": 37.65,
+        "p95": 40.2,
+        "max": 40.2
+      },
+      "replacementMs": {
+        "n": 8,
+        "median": 106.95,
+        "p95": 118,
+        "max": 118
+      }
+    },
+    "grace_played": {
+      "stop": 8,
+      "early": 8,
+      "terminate": 0,
+      "overruns": 0,
+      "drainMs": {
+        "n": 8,
+        "median": 30.35,
+        "p95": 37.9,
+        "max": 37.9
+      },
+      "replacementMs": {
+        "n": 8,
+        "median": 99,
+        "p95": 180.5,
+        "max": 180.5
+      }
+    },
+    "drain_root": {
+      "stop": 8,
+      "early": 8,
+      "terminate": 0,
+      "overruns": 0,
+      "drainMs": {
+        "n": 8,
+        "median": 39.35,
+        "p95": 41.1,
+        "max": 41.1
+      },
+      "replacementMs": {
+        "n": 8,
+        "median": 108.85,
+        "p95": 113.4,
+        "max": 113.4
+      }
+    },
+    "drain_played": {
+      "stop": 8,
+      "early": 8,
+      "terminate": 0,
+      "overruns": 0,
+      "drainMs": {
+        "n": 8,
+        "median": 32.3,
+        "p95": 52.2,
+        "max": 52.2
+      },
+      "replacementMs": {
+        "n": 8,
+        "median": 101.75,
+        "p95": 119.4,
+        "max": 119.4
+      }
+    },
+    "forced_root": {
+      "stop": 0,
+      "early": 0,
+      "terminate": 8,
+      "overruns": 0,
+      "drainMs": {
+        "n": 8,
+        "median": 0.1,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "replacementMs": {
+        "n": 8,
+        "median": 289.1,
+        "p95": 639.7,
+        "max": 639.7
+      }
+    },
+    "forced_played": {
+      "stop": 0,
+      "early": 0,
+      "terminate": 8,
+      "overruns": 0,
+      "drainMs": {
+        "n": 8,
+        "median": 0.15,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "replacementMs": {
+        "n": 8,
+        "median": 276.3,
+        "p95": 287.9,
+        "max": 287.9
+      }
+    }
+  },
+  "late": {
+    "stop": 0,
+    "early": 0,
+    "terminate": 0,
+    "overruns": 0,
+    "drainMs": {
+      "n": 8,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "replacementMs": {
+      "n": 8,
+      "median": 71.9,
+      "p95": 81.9,
+      "max": 81.9
+    }
+  }
+}

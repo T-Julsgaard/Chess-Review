@@ -1,7 +1,28 @@
 # E351 · July tactical replication
 
-Prepared for a frozen source revision. Only synthetic tests have
-run. No July tactical outcome or timing is available.
+2027-01-01 · [Locked protocol](plan.md) · **Incomplete**
+
+At `c4c1b959`, both guarded clean registrations matched on 8,015
+first games and 906 decisions. They took 1,989 and 1,947 seconds.
+Registration SHA-256 `d343cc3b4b1549757ea0f787dfc7d70fe8180e304a751a94a4eb9da31ea3d062`.
+Ignored run directory `research/runs/E351/fd1909f1dc8144b2`.
+
+An initial stop before deeper searches exposed a relative Git lookup
+for E343 inside the nested exports. Both exported files matched the
+original committed blob. For Continue, set `GIT_DIR` to the absolute
+repository Git directory in the PowerShell child process only. The
+original admission checks then passed without changing the inputs.
+
+The main deeper pass completed. Application verification stopped
+twice at the 15-second per-operation limit in E326's depth 16,
+MultiPV 2 check. The second attempt reused validated checkpoints.
+No failed query counted as a classification. There are no final
+outcomes. Preserve both registrations and the frozen deeper evidence.
+Before another attempt, register a bounded extension to the research
+timeout with identical engine settings, position histories, sample,
+decisions and comparison rules. Keep the 40-minute phase budget.
+
+## Original commands
 
 Run from the repository root in PowerShell. Use the full committed
 revision containing this plan, code and approved inputs. Set
