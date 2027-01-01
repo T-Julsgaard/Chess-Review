@@ -1,0 +1,614 @@
+{
+  "baseline": "8516dcda4d1a80cb2741f0ae787b0abc15a24319",
+  "ref": "04d8d996dccbaa97c8d6e813dfd2006209639aee",
+  "sources": {
+    "engine/uci.js": "f9a3847e63d93f4358fbbf1b8ba586c112b1a99f992fc4a11cbe5077a162c0dc",
+    "engine/progress.js": "6a757163a46e552f93bbd05690ddd5864afdb053e45727fb728c7df762f0e1b1",
+    "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef",
+    "lib/game-statistics.js": "b351db9823efa3a6a10517fac085f781e6ae3dcae6b54de53ddd644a4b59c61a",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "lib/calibrated-review.js": "a94c6e27878f8277dfec6906f9d786c7156972c5e12c4ab1f40bce7a4944ed53",
+    "lib/variant.js": "ed8a442a5d394067008e54f7ae6b6d4790c280854d37c52a0aca540c7a0146d2",
+    "lib/category-badges.js": "8961365cb4f013d6ce2977026d3331ddd639501a1d94245ef76f228c9fc6f79d",
+    "lib/badge-enamel.js": "c4708e5f2466b645018a8aecd7d9113cf81659d3c6e84ce2c39d07aa9b32779e",
+    "move-grades.js": "d18a225eb0c1fea727f58f1d86c499a357bfb7292b094afe7d6ef1fa23636258",
+    "browser-compat.js": "75a6c1503ae33cd81cb3fbc8991371c680f2822661e7184e8a747ffd71c689ce",
+    "analysis.js": "f8d785a397eec667844c09d5b605bbfdda359507d36285bbcb850a4aab4269c3",
+    "lib/button-preview.js": "5928fc3c570c2096d541da5549f2b9d0756817d381da28c2934d95fadb5b5328",
+    "lib/button-insights.js": "dc78320af95c4d59f06b2413587a78c35b52ed65f5d7e7e8777667701902c024",
+    "lib/move-explanation.js": "ab498e3ccbcf5da85169c899a8adedf30b229072fc59910c06f4aa82e208dbf2",
+    "lib/brilliant-moves.js": "bdd04ca6930894cd9a6be21e69e28c12a8dc318fb793fcef2a0e478bbf357078",
+    "research/experiments/E366-browser-queue/source.mjs": "bfbd16aef092644470358adc52370467d005275eaed9926f17543ddea45113de",
+    "research/experiments/E367-verification-identity/study.mjs": "3ffc41816d858878d5185a4fa5262e7133dfb5a070fe2c41bcad1c0363ccfa94",
+    "research/experiments/E367-verification-identity/driver.js": "9203a1fb61868ef323ba31768f5f78037a04773943597c53da5ef81b6b08e001",
+    "research/experiments/E367-verification-identity/pinned.js": "47a4a8a2d63caebfb5603a83e89f85f73a451e3263e2f4369d0c8c231709a967",
+    "research/experiments/E372-saved-verification/plan.md": "9e03f3449753670ad5bb4f5368fd198cc227e6f59714ba12a51555d2e148c1fa",
+    "research/experiments/E372-saved-verification/source.mjs": "6b82dcd0e0648b38e52fcd461c0bfbae9a32f3f56e053c2857388a7fa4ae6fa6",
+    "research/experiments/E372-saved-verification/driver.js": "b31abbe721fa386ee60851377c88d160e9e548767a22ce9e2af74f0c21b5c3e5",
+    "research/experiments/E372-saved-verification/policy.mjs": "52f43d8b6871cb3ef9c0f4850f9aa1ebf217ce50f3af31254188d99b96dbff69",
+    "research/experiments/E372-saved-verification/run.mjs": "5b1fb073cb7e573dbd4b242548a21eaac90d176394906ca6cd7da0eb28b5cff5",
+    "research/experiments/E372-saved-verification/study.test.mjs": "5e32ef99f0eec1f2874c27dfa530250c76f72fc1081fceb85565ce5e0229af18"
+  },
+  "node": "v26.13.0",
+  "cpus": 1,
+  "synthetic": true,
+  "digest": "349cefb91d779ff1d9578b9344e57e10ce67451fb5e4e1a88bf6e176835d8f01",
+  "cases": 20,
+  "arms": [
+    "stock",
+    "pinned",
+    "validated"
+  ],
+  "backfill": {
+    "recorded": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seedPending": [],
+    "needsBackfill": false,
+    "backfill": [],
+    "needsBackfillAfter": false
+  },
+  "archived": [
+    {
+      "name": "negative",
+      "recorded": [],
+      "seedPending": [],
+      "needsBackfill": false
+    },
+    {
+      "name": "no-checks-yet",
+      "recorded": [],
+      "seedPending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "needsBackfill": false
+    },
+    {
+      "name": "interrupted",
+      "recorded": [
+        0,
+        2
+      ],
+      "seedPending": [
+        4,
+        6
+      ],
+      "needsBackfill": false
+    }
+  ],
+  "columns": [
+    "initialAwards",
+    "initialPending",
+    "firstPassRequests",
+    "pendingAfterFirstPass",
+    "secondPassRequests",
+    "finalAwards"
+  ],
+  "rows": [
+    {
+      "name": "honest19",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "honest18",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "negative",
+      "stock": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "pinned": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "validated": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ]
+    },
+    {
+      "name": "different-winner",
+      "stock": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "pinned": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "validated": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ]
+    },
+    {
+      "name": "legacy",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "-",
+        "0246",
+        "0246",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "wrong-build",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "wrong-major",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "046",
+        "2",
+        "2",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "cross-build",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "-",
+        "0246",
+        "0246",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "header-only",
+      "stock": [
+        "-",
+        "0246",
+        "-",
+        "0246",
+        "-",
+        "-"
+      ],
+      "pinned": [
+        "-",
+        "0246",
+        "-",
+        "0246",
+        "-",
+        "-"
+      ],
+      "validated": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "missing-header",
+      "stock": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "0246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "missing-response",
+      "stock": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "pinned": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "validated": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "short-pair",
+      "stock": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "pinned": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "validated": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "mixed-depth",
+      "stock": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "pinned": [
+        "246",
+        "-",
+        "-",
+        "-",
+        "-",
+        "246"
+      ],
+      "validated": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "stale-context",
+      "stock": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "246",
+        "0",
+        "0",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "no-checks-yet",
+      "stock": [
+        "-",
+        "0246",
+        "0246",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "-",
+        "0246",
+        "0246",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "-",
+        "0246",
+        "0246",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "interrupted",
+      "stock": [
+        "02",
+        "46",
+        "46",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "02",
+        "46",
+        "46",
+        "-",
+        "-",
+        "0246"
+      ],
+      "validated": [
+        "02",
+        "46",
+        "46",
+        "-",
+        "-",
+        "0246"
+      ]
+    },
+    {
+      "name": "stop-mid-recovery",
+      "stock": [
+        "02",
+        "46",
+        "46",
+        "6",
+        "6",
+        "0246"
+      ],
+      "pinned": [
+        "02",
+        "46",
+        "46",
+        "6",
+        "6",
+        "0246"
+      ],
+      "validated": [
+        "02",
+        "46",
+        "46",
+        "6",
+        "6",
+        "0246"
+      ]
+    },
+    {
+      "name": "wrong-retry-worker",
+      "stock": [
+        "02",
+        "46",
+        "46",
+        "-",
+        "-",
+        "0246"
+      ],
+      "pinned": [
+        "02",
+        "46",
+        "-",
+        "46",
+        "46",
+        "0246"
+      ],
+      "validated": [
+        "02",
+        "46",
+        "-",
+        "46",
+        "46",
+        "0246"
+      ]
+    },
+    {
+      "name": "unavailable-retry-worker",
+      "stock": [
+        "02",
+        "46",
+        "46",
+        "02",
+        "-",
+        "46"
+      ],
+      "pinned": [
+        "02",
+        "46",
+        "-",
+        "46",
+        "46",
+        "0246"
+      ],
+      "validated": [
+        "02",
+        "46",
+        "-",
+        "46",
+        "46",
+        "0246"
+      ]
+    },
+    {
+      "name": "mixed-primary",
+      "stock": "declined",
+      "pinned": "declined",
+      "validated": "declined"
+    }
+  ]
+}

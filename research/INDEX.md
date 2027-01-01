@@ -325,10 +325,13 @@ them separate from the coach lineage, even when their E-number is higher.
 | E368 | [Browser engine identity](experiments/E368-browser-identity/RESULT.md) | diagnostic | Chrome | Two profiles reproduced cross-build verification after startup failures |
 | E369 | [Exceptional choices](experiments/E369-choice-evidence/RESULT.md) | unresolved | D018 and E285 | No 90% first-choice matches in 5,160 games. Small alternatives rarely agreed |
 | E370 | [Repeat confirmation](experiments/E370-repeat-confirmation/RESULT.md) | rejected | D017 | Joint confirmation still harmed all 12 changed estimates at 1000–1399 |
-| E371 | [Comparable games](experiments/E371-comparable-loss/plan.md) | registered | D017, D018 and E285 | Check both loss tails across reviewers and legal contrasts |
-| E372 | [Saved review checks](experiments/E372-saved-verification/plan.md) | registered | synthetic | Check build identity, interruption and recovery after reopening |
-| E373 | [Missed likely moves](experiments/E373-expected-choices/plan.md) | registered | D025 June | Does a loss on a likely recommendation help predict strength? |
-| E374 | [Inverted ranges](experiments/E374-inverted-ranges/plan.md) | registered | D025 June | Test rating-specific error limits without moving the estimate |
+| E371 | [Comparable games](experiments/E371-comparable-loss/RESULT.md) | rejected | D017, D018 and E285 | Narrow matching lost 11.12 points of SF19 coverage without improving either tail |
+| E372 | [Saved review checks](experiments/E372-saved-verification/RESULT.md) | diagnostic | 20 synthetic cases | Validate cached evidence before skipping a retry. Keep pending separate |
+| E373 | [Missed likely moves](experiments/E373-expected-choices/RESULT.md) | rejected | D025 June | Conditional feature worsened error by 1.88 at 800–999 against its matched control |
+| E374 | [Inverted ranges](experiments/E374-inverted-ranges/RESULT.md) | rejected | D025 June | Covered 41/45 below 800 but mean rounded width reached 849 overall |
+| E375 | [Interrupted saves](experiments/E375-interrupted-save/plan.md) | registered | Chrome | Test pending updates and competing writers across real storage |
+| E376 | [Learning ranges on the grid](experiments/E376-grid-coverage/plan.md) | registered | D025 June | Bound coverage and learn 50-point grid endpoints within 800 points |
+| E377 | [Broad loss comparison](experiments/E377-broad-tails/plan.md) | registered | D025 June and D026 July | Separate wrong high and low flags, repeated cases and exceptional contrasts |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

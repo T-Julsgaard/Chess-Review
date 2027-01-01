@@ -78,10 +78,16 @@ for this band. Do not collect longer histories or change the defaults
 on this evidence. [E370](experiments/E370-repeat-confirmation/RESULT.md)
 required two triples to support a beginner estimate before lowering
 B. All 12 reductions at 1000–1399 hurt and neither beginner band
-retained half the improvement of a direct history fit. Test whether
-[missing likely strong moves](experiments/E373-expected-choices/plan.md)
-adds evidence. Separately [check ranges](experiments/E374-inverted-ranges/plan.md)
-that let every possible rating have a different error allowance.
+retained half the improvement of a direct history fit. [Missing likely strong moves](experiments/E373-expected-choices/RESULT.md)
+also failed to separate the groups reliably. Adding that feature
+raised mean error at 800–999 by 1.88 points versus matched inputs.
+The full adjustment further reduced 184 already low or tied
+displays at 1000–1799. [Band-specific ranges](experiments/E374-inverted-ranges/RESULT.md)
+covered 41 of 45 players below 800. The simpler pooled control
+also covered 41. Only 30.6% of the weighted general sample would
+see a range after the 800-point width limit. Keep both out of
+the UI. [E376](experiments/E376-grid-coverage/plan.md) asks how
+much coverage is possible within the display limit.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -97,8 +103,14 @@ first-choice matches among 5,160 focal games. Allowing near-equal
 moves below 2000 flagged 14 games with SF18 and 16 with SF19 in the
 general sample. Only six qualified with both. Keep this measure
 descriptive and separate from any exceptional performance label.
-[E371](experiments/E371-comparable-loss/plan.md) compares unusually
-low and high losses in games with similar opportunities.
+[E371](experiments/E371-comparable-loss/RESULT.md) compared both
+loss tails. Requiring similar opportunities cut SF19 coverage by
+11.12 percentage points. The broader comparison reached 72.26%
+agreement on high performances and 77.56% on low ones across
+builds. It also flagged the cleaner game low in 13 of 124 contrasts
+below 800 with SF19. [E377](experiments/E377-broad-tails/plan.md) tests that
+risk separately before considering a label. Unusually high losses against a general pool need not
+mean someone performed poorly for their own level.
 
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict
 unsafe downward changes. Only 14 of 2,317 June calibration players

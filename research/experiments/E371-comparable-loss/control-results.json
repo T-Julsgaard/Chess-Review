@@ -1,0 +1,766 @@
+{
+  "role": "exposed E285 synthetic controls",
+  "nodes18": {
+    "histories": 23,
+    "decisions": 706,
+    "matched": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1,
+          "thin": 0,
+          "missingReference": 0,
+          "minimum": {
+            "wdl": 264,
+            "curve": 1221
+          },
+          "severe": 0,
+          "lostMate": 0,
+          "highVeto": 0
+        },
+        "nodes19": {
+          "supported": 21,
+          "coverage": 0.875,
+          "thin": 0,
+          "missingReference": 3,
+          "minimum": {
+            "wdl": 206,
+            "curve": 1020
+          },
+          "severe": 4,
+          "lostMate": 0,
+          "highVeto": 3
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 24,
+              "players": 24,
+              "rate": 1,
+              "retained": 0.7083333333333334,
+              "missing": 3,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 17,
+              "players": 17,
+              "rate": 0.7083333333333334,
+              "retained": 1,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 17,
+          "overlap": {
+            "wdl": {
+              "common": 489,
+              "union": 497,
+              "jaccard": 0.9839034205231388,
+              "ten": 17
+            },
+            "curve": {
+              "common": 499,
+              "union": 499,
+              "jaccard": 1,
+              "ten": 17
+            }
+          },
+          "agreement": 0.8292682926829268
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 21,
+      "flips": 0
+    },
+    "unmatched": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1
+        },
+        "nodes19": {
+          "supported": 24,
+          "coverage": 1
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 24,
+              "players": 24,
+              "rate": 1,
+              "retained": 0.8333333333333334,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 20,
+              "players": 20,
+              "rate": 0.8333333333333334,
+              "retained": 1,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 20,
+          "overlap": {
+            "wdl": {
+              "common": 576,
+              "union": 586,
+              "jaccard": 0.9829351535836177,
+              "ten": 20
+            },
+            "curve": {
+              "common": 588,
+              "union": 588,
+              "jaccard": 1,
+              "ten": 20
+            }
+          },
+          "agreement": 0.9090909090909091
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 24,
+      "flips": 0
+    },
+    "wdl": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1
+        },
+        "nodes19": {
+          "supported": 21,
+          "coverage": 0.875
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 24,
+              "players": 24,
+              "rate": 1,
+              "retained": 0.7083333333333334,
+              "missing": 3,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 17,
+              "players": 17,
+              "rate": 0.7083333333333334,
+              "retained": 1,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 17,
+          "overlap": {
+            "wdl": {
+              "common": 489,
+              "union": 497,
+              "jaccard": 0.9839034205231388,
+              "ten": 17
+            },
+            "curve": {
+              "common": 499,
+              "union": 499,
+              "jaccard": 1,
+              "ten": 17
+            }
+          },
+          "agreement": 0.8292682926829268
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 21,
+      "flips": 0
+    },
+    "curve": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1
+        },
+        "nodes19": {
+          "supported": 24,
+          "coverage": 1
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 24,
+              "players": 24,
+              "rate": 1,
+              "retained": 0.8333333333333334,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 20,
+              "players": 20,
+              "rate": 0.8333333333333334,
+              "retained": 1,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 20,
+          "overlap": {
+            "wdl": {
+              "common": 576,
+              "union": 586,
+              "jaccard": 0.9829351535836177,
+              "ten": 20
+            },
+            "curve": {
+              "common": 588,
+              "union": 588,
+              "jaccard": 1,
+              "ten": 20
+            }
+          },
+          "agreement": 0.9090909090909091
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 24,
+      "flips": 0
+    }
+  },
+  "nodes19": {
+    "histories": 23,
+    "decisions": 719,
+    "matched": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1,
+          "thin": 0,
+          "missingReference": 0,
+          "minimum": {
+            "wdl": 248,
+            "curve": 1246
+          },
+          "severe": 4,
+          "lostMate": 0,
+          "highVeto": 2
+        },
+        "nodes19": {
+          "supported": 22,
+          "coverage": 0.9166666666666666,
+          "thin": 0,
+          "missingReference": 2,
+          "minimum": {
+            "wdl": 206,
+            "curve": 1067
+          },
+          "severe": 0,
+          "lostMate": 0,
+          "highVeto": 0
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 20,
+              "players": 20,
+              "rate": 0.8333333333333334,
+              "retained": 0.9,
+              "missing": 2,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 22,
+              "players": 22,
+              "rate": 0.9166666666666666,
+              "retained": 0.8181818181818182,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 18,
+          "overlap": {
+            "wdl": {
+              "common": 521,
+              "union": 525,
+              "jaccard": 0.9923809523809524,
+              "ten": 18
+            },
+            "curve": {
+              "common": 537,
+              "union": 537,
+              "jaccard": 1,
+              "ten": 18
+            }
+          },
+          "agreement": 0.8571428571428571
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 22,
+      "flips": 0
+    },
+    "unmatched": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1
+        },
+        "nodes19": {
+          "supported": 24,
+          "coverage": 1
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 19,
+              "players": 19,
+              "rate": 0.7916666666666666,
+              "retained": 1,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 24,
+              "players": 24,
+              "rate": 1,
+              "retained": 0.7916666666666666,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 19,
+          "overlap": {
+            "wdl": {
+              "common": 563,
+              "union": 565,
+              "jaccard": 0.9964601769911504,
+              "ten": 19
+            },
+            "curve": {
+              "common": 569,
+              "union": 569,
+              "jaccard": 1,
+              "ten": 19
+            }
+          },
+          "agreement": 0.8837209302325582
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 24,
+      "flips": 0
+    },
+    "wdl": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1
+        },
+        "nodes19": {
+          "supported": 22,
+          "coverage": 0.9166666666666666
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 20,
+              "players": 20,
+              "rate": 0.8333333333333334,
+              "retained": 0.9,
+              "missing": 2,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 22,
+              "players": 22,
+              "rate": 0.9166666666666666,
+              "retained": 0.8181818181818182,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 18,
+          "overlap": {
+            "wdl": {
+              "common": 521,
+              "union": 525,
+              "jaccard": 0.9923809523809524,
+              "ten": 18
+            },
+            "curve": {
+              "common": 537,
+              "union": 537,
+              "jaccard": 1,
+              "ten": 18
+            }
+          },
+          "agreement": 0.8571428571428571
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 22,
+      "flips": 0
+    },
+    "curve": {
+      "games": 24,
+      "byBuild": {
+        "nodes18": {
+          "supported": 24,
+          "coverage": 1
+        },
+        "nodes19": {
+          "supported": 24,
+          "coverage": 1
+        }
+      },
+      "flags": {
+        "high": {
+          "from": {
+            "nodes18": {
+              "flags": 20,
+              "players": 20,
+              "rate": 0.8333333333333334,
+              "retained": 1,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 24,
+              "players": 24,
+              "rate": 1,
+              "retained": 0.8333333333333334,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 20,
+          "overlap": {
+            "wdl": {
+              "common": 581,
+              "union": 585,
+              "jaccard": 0.9931623931623932,
+              "ten": 20
+            },
+            "curve": {
+              "common": 597,
+              "union": 597,
+              "jaccard": 1,
+              "ten": 20
+            }
+          },
+          "agreement": 0.9090909090909091
+        },
+        "low": {
+          "from": {
+            "nodes18": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            },
+            "nodes19": {
+              "flags": 0,
+              "players": 0,
+              "rate": 0,
+              "retained": null,
+              "missing": 0,
+              "opposite": 0
+            }
+          },
+          "shared": 0,
+          "overlap": {
+            "wdl": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            },
+            "curve": {
+              "common": 0,
+              "union": 0,
+              "jaccard": null,
+              "ten": 0
+            }
+          },
+          "agreement": null
+        }
+      },
+      "joint": 24,
+      "flips": 0
+    }
+  },
+  "controlScreen": {
+    "checks": {
+      "nodes18": false,
+      "nodes19": true
+    },
+    "pass": false
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "role": "D017 general first three only",
+  "verified": 6645,
+  "players": 1500,
+  "games": 4500,
+  "coverage": {
+    "nodes18": {
+      "plies": 426536,
+      "decisions": 211096,
+      "queries": 690366,
+      "repeated": 63919
+    },
+    "nodes19": {
+      "plies": 426536,
+      "decisions": 211096,
+      "queries": 690775,
+      "repeated": 63394
+    }
+  },
+  "support": {
+    "nodes18": {
+      "wdl": {
+        "accounts": 1499,
+        "games": 4225
+      },
+      "curve": {
+        "accounts": 1500,
+        "games": 4473
+      }
+    },
+    "nodes19": {
+      "wdl": {
+        "accounts": 1499,
+        "games": 4132
+      },
+      "curve": {
+        "accounts": 1500,
+        "games": 4406
+      }
+    }
+  },
+  "reference": {
+    "bytes": 356928,
+    "sha256": "389699534b35c2641f078ce692a9e3b2abffab2416bb01edbe6dac4d521d8cc6",
+    "uncompressedSha256": "f2a7bbf12353b414b4f3609f9fff562c9c0d9f9a87532d1237ab38c0cc22a9af"
+  }
+}

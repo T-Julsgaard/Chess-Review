@@ -7,7 +7,8 @@
 ## Twenty-first round · 2027-01-01
 
 * [Repeat confirmation](../../../research/experiments/E370-repeat-confirmation/RESULT.md) kept 1400–1799 unchanged but made all 12 adjusted estimates worse at 1000–1399. The available reductions were too small to keep half the benefit for either beginner group.
-* Check [saved verification](../../../research/experiments/E372-saved-verification/plan.md) separately from worker startup. Reopening must preserve the primary scores and distinguish unfinished checks from a verified negative.
+* [Saved verification](../../../research/experiments/E372-saved-verification/RESULT.md) needs checks before reusing a cached response. A worker pinned to the correct build never runs when a bad response hides pending work. Verified positives and negatives needed zero repeat checks in the synthetic tests. Check [interrupted saves](../../../research/experiments/E375-interrupted-save/plan.md) separately.
+* [Loss flags](../../../research/experiments/E371-comparable-loss/RESULT.md) agreed more often across builds than first-choice flags. Requiring matching positions by opportunity count, contested fraction and legal choice count reduced coverage without a gain. No label cleared review.
 
 ## Twentieth round · 2027-01-01
 
