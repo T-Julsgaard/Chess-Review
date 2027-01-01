@@ -1,6 +1,7 @@
 // Independent check of the two lower bounds. Enumerate endpoint offsets
 // directly. No optimizer, action-menu implementation or mixture solver.
 import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
 import {availableParallelism} from 'node:os';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {permission} from '../E284-high-ratings/source.mjs';
@@ -15,7 +16,8 @@ const paths=['E315-moves-recognition','E321-sf19-histories','E325-population-his
   .map(k=>'research/experiments/'+k);
 const [direct,history,june,grid]=paths;
 const signature=value=>hash(JSON.stringify(value));
-function validate(training,controls,record,extra){
+export function validate(training,controls,record,extra){
+  const indices=extra?[2,3,0,1]:[2,3];
   const sums=Array(6).fill(0),natural=Array(6).fill(0);
   const buckets=Array.from({length:50},()=>[]);
   const bin=(cuts,value)=>cuts.reduce((n,t)=>n+Number(t<value),0);
@@ -31,11 +33,10 @@ function validate(training,controls,record,extra){
     const {left,right}=(band<2?controls.candidate:controls.control).actions[id];
     const cost=(a,b)=>b-a+20*Math.abs(target-Math.min(b,Math.max(a,target)));
     buckets[id].push({band,target,base:cost(-50*left,50*right),cost,
-      active:sample==='general'&&band<(extra?4:2)});
+      active:sample==='general'&&indices.includes(band)});
   }
   const weights=record.weights.map(BigInt);
   assert(weights.length===(extra?10:8)&&weights.every(t=>t>=0n));
-  const indices=extra?[2,3,0,1]:[2,3];
   const den=[...sums,...indices.map(i=>natural[i])].reduce((d,v)=>d*BigInt(v),1n);
   const misses=sums.map((n,k)=>weights[2+k]*den/BigInt(n));
   const utility=natural.map((n,k)=>k<4?(weights[[8,9,0,1][k]]??0n)*den/BigInt(n):0n);
@@ -70,7 +71,7 @@ async function main(){
   assert.equal(availableParallelism(),1);
   assert.equal(process.argv.length,3);assert.equal(process.argv[2],rev);
   const {data,verifyArtifact}=await permission('train');
-  const files=['verify.mjs','train.json','train-replay.json','train-results.json'].map(k=>dir+'/'+k);
+  const files=['verify.mjs','train.json','train-replay.json','train-results.json','verify.test.mjs'].map(k=>dir+'/'+k);
   const code=await fingerprints(files);
   await locked(code,rev);
   const proof=await read(files[1]),second=await read(files[2]);
@@ -111,7 +112,7 @@ async function main(){
     primary:true,retention:true,durationMs:Date.now()-start}),{flag:'wx'});
   console.log(out,'both training lower bounds verified');
 }
-main().catch(e=>{
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)main().catch(e=>{
   console.error('E378 secondary verification stopped',e.code??e.name,String(e.stack)
     .split('\n').filter(l=>/^\s+at .*E378-.*mjs:\d+/.test(l)).slice(0,4));
   process.exitCode=1;

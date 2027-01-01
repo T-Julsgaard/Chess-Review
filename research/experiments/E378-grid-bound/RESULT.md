@@ -66,5 +66,14 @@ enumerates endpoints from signed offsets with no simplex or menu
 imports from the solver. It checks both rational lower bounds
 against the original training inputs.
 
+The first supplementary check at `7a3fa626` stopped at its equality
+assertion. The verifier included beginner costs instead of intermediate
+costs in the first problem. This was specific to the additional
+checker. The frozen original calculation and certificate are unchanged.
+The corrected checker selects only groups with a cost constraint in
+each problem. The [regression cases](verify.test.mjs) isolate each
+intermediate cost and the additional beginner condition. Treat both
+bounds as provisional until this separate check has passed.
+
 See [E380](../E380-tail-information/plan.md) for a separate test
 of whether game variation can locate the ends more precisely.

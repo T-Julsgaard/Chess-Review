@@ -126,9 +126,12 @@ builds. It also flagged the cleaner game low in 13 of 124 contrasts
 below 800 with SF19. [E377](experiments/E377-broad-tails/RESULT.md) reproduced the
 risk. In July 16 of 98 cleaner games below 800 were flagged low.
 That exceeded the 10% limit. Withhold the label.
-[E381](experiments/E381-peer-tails/plan.md) tests rating groups
-in Peers only, including how often correct flags disappear. Unusually high losses against a general pool need not
-mean someone performed poorly for their own level.
+[Using peer groups](experiments/E381-peer-tails/RESULT.md) cut
+the corresponding count to 6 of 98. At 800–999 it fell from 26
+to 5 of 292. The change also dropped 155 previously useful lows
+below 2000, including 105 at 1000–1399. It kept only 72.17% of
+the lows supported by the tactical check. The minimum was 90%.
+Keep both variants out of the product.
 
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict
 unsafe downward changes. Only 14 of 2,317 June calibration players
@@ -325,11 +328,16 @@ rules and the wording still require a product decision.
 | Question | Strongest evidence | Remaining work |
 |---|---|---|
 | Did the rating freeze? | [E299](experiments/E299-independent-ranks/RESULT.md) found 388 matches to the rounded recorded rating in 5,160 games. None of 1,720 players got that match three times. [E300](experiments/E300-browser-ratings/RESULT.md) handled reload, switches and fallbacks | The original game, version and settings are unknown |
-| Does game performance stand out? | [F043](findings/F043-independent-ranks.md) rejected all four ranking alternatives across both builds, including checks on 124 pairs below 800 | Retain controls. Require independent human judgments for a claim of exceptional play |
+| Which performance method orders games better? | The earlier [F043](findings/F043-independent-ranks.md) comparisons failed. In [E335](experiments/E335-peer-confirmation/RESULT.md) RMS Peers scored 65.55% versus 58.06% for current SF19 Peers on 3,859 July pairs below 2000, counting ties as half. [E359](experiments/E359-peer-criteria/RESULT.md) found the preference depends on how quality is defined | Compare RMS offline. Require independent judgments before calling a game exceptional |
+| Would a perfect game return 3200? | [E340](experiments/E340-peer-perfect/RESULT.md) saw all 719 first choices match while median estimated strength was 2050 for E315. The reference thins out above the studied bands | Show the engine, match evidence and support separately from strength. Do not assign a precise human rating based on matching moves |
+| Can a low flag describe someone's own bad game? | A global comparison can highlight the player's usual level. [E377](experiments/E377-broad-tails/RESULT.md) flagged the cleaner game low for 16 of 98 July pairs below 800 | Withhold global labels. Check how often conditioning on peers removes helpful flags as well as harmful ones |
 | Are beginners protected? | [E304](experiments/E304-under-800/RESULT.md) found 120 large peer estimate rises in 120 qualifying cases among 1,217 new players below 800. Moves only often fell | Avoid a universal correction. Check beginner and intermediate groups separately |
 | Can a single game predict strength? | [E303](experiments/E303-beginner-evidence/RESULT.md) lowered general mean absolute error from 293 to 230 on SF19 and 290 to 229 on SF18. It lowered 173 and 197 already-low or correct predictions. No useful range passed | Reject the substitution. Preserve account strength and separate game evidence |
+| Does additional history safely fix beginner estimates? | [E344](experiments/E344-persistent-errors/RESULT.md) saved 125 error points below 800 in July at a cost of 19 points for 1400–1799. [E370](experiments/E370-repeat-confirmation/RESULT.md) still hurt every changed player at 1000–1399 in June | Keep the three-game E315 control for research. Do not lower estimates automatically |
+| Would a range be trustworthy? | [E376](experiments/E376-grid-coverage/RESULT.md) met the measured 85% coverage floors, but mean width was 764 points. The lowest band has 45 of 100 required displays | No range has cleared coverage, support and usefulness checks together |
+| Can the default build switch safely? | [E379](experiments/E379-retry-flow/RESULT.md) reproduced rollback in saved reviews even after successful automatic writes. [E368](experiments/E368-browser-identity/RESULT.md) found secondary verification could use a different build | Protect stored primaries, bind checks to their original build and preserve read-only history before changing the default |
 | What would a player see? | [E307](experiments/E307-rating-details/RESULT.md) verified the revised overview, details, timing and search parity | Review warning scope, wording and discoverability. Check comprehension, accessibility and translations before release |
-| Is the extension ready? | [Local independent review kit](experiments/E296-protect-strength/review.md) prepared. Zero reviewer judgments claimed | Owner review before general rollout. Separate approval required for recruitment, distribution and handling returns |
+| Is the rating change ready to release? | [Local independent review kit](experiments/E296-protect-strength/review.md) prepared. Zero reviewer judgments claimed | Owner review before general rollout. Separate approval required for recruitment, distribution and handling returns |
 
 ## Limits and review
 

@@ -1,0 +1,236 @@
+{
+  "stage": "replay",
+  "task": "test",
+  "revision": "7a3fa626fd1da833048f6cc58be1e043c438f4f5",
+  "command": "node --max-old-space-size=6144 research/experiments/E381-peer-tails/study.mjs test replay 7a3fa626fd1da833048f6cc58be1e043c438f4f5",
+  "code": {
+    "research/experiments/E381-peer-tails/plan.md": "cdf6a13d43707ef08bfc7ddb2958fc995dce1fcafd46b5fb3769ec903b54b280",
+    "research/experiments/E381-peer-tails/study.mjs": "66562bcb967082d77d5d02d0fee8ebcfedae611ac94d1847a4a5da8d87eba87f",
+    "research/experiments/E381-peer-tails/peers.mjs": "85c8387ff20945c0d3fddb346fde4ee7d0b5b3e20c12c72f29e9939a73237ba6",
+    "research/experiments/E381-peer-tails/effects.mjs": "5741c33f0dd09e610914cca860bdee78a916a6be30d7ddbf2a286902f53b91c4",
+    "research/experiments/E381-peer-tails/proof.mjs": "d5f3c13040379e7ee27e29e07e5d10e5752481fa8dcc23646dd9c445909c20ba",
+    "research/experiments/E381-peer-tails/study.test.mjs": "a80ead9f51dd59a7c5c3645803c920314d620bdf643d55ccf64db28817e87a67",
+    "research/experiments/E381-peer-tails/replay.ps1": "193acc758bd97fea4b1a9eaacebcf2f4cc04e20379aec6f722b766f869268690",
+    "research/experiments/E371-comparable-loss/train.json": "c9bc4c877cc059ea652fc210429009bec408025cb170ea3a086979d947cda43f",
+    "research/experiments/E371-comparable-loss/train-replay.json": "eddef64144ca0bf5a7e7785e42f6be7951fb69d09431f281e82b92382f94bfd6",
+    "research/experiments/E371-comparable-loss/train-results.json": "d6cc18d08d5dfe497d750ab9bbac36197f82338214b274df144e56b6f7dd5cc2",
+    "research/experiments/E377-broad-tails/test.json": "74fbf24e7ed5091f8d90d8789b2ed26f2dd6f71a2c731a2bc259f056bb0f566e",
+    "research/experiments/E377-broad-tails/test-replay.json": "c7567a33c481d8a0bec24d12d5010de4a9ef26a3264ae34c59abe45a50b13a2f",
+    "research/experiments/E377-broad-tails/test-results.json": "aa22085c015d26b51b8bce8604d7078fff87d225874e8d87ed4bf4644081295a",
+    "research/experiments/E330-peer-quality/train.json": "77e7dc2f4529ec4e65bc408eb42e91909d612cfda0d333de2362b97a452bfdb4",
+    "research/experiments/E330-peer-quality/train-replay.json": "805d261f78281146896799f1d55abf57a64be58dbccbd3a2faf8de40e8518a1f",
+    "research/experiments/E330-peer-quality/train-results.json": "e9a0cb067e8657bc246cc75b3e71891f165f94b2c0fb7f5c27984993ccad532b",
+    "research/experiments/E335-peer-confirmation/test.json": "992b98894bdfffa3e1637446ca35b9e57232ceb438fecdca57ef1d7a8b17f26e",
+    "research/experiments/E335-peer-confirmation/test-replay.json": "b62c4057f15313f7b6a9b4585309bee3d6a1685c8c953b23442f2760ee629ccd",
+    "research/experiments/E335-peer-confirmation/test-results.json": "e2d3ba69b5f6be998d376538e3b08d5bc6384d38cf0b46982ac1210b6a9068cb",
+    "research/experiments/E335-peer-confirmation/panel.mjs": "849c4df2df067d66b943e05b9a2afed547f180410c53556e9008347f1b9be223",
+    "research/experiments/E371-comparable-loss/control.json": "0ad326c5cc964a1458bb733173e4c13113079a156c44fecad1e87a3b8b14c341",
+    "research/experiments/E371-comparable-loss/control-replay.json": "3757cbb71c70a8fb2c0291f3b4049957e4a0a84010c7acfab103a80f11a60547",
+    "research/experiments/E371-comparable-loss/control-results.json": "f09d90338035bf77fe1ecd26a4e3ffa58578217b850e85464a37813191db5c84",
+    "research/experiments/E371-comparable-loss/human.json": "ef48b69db94e2b78e7a026cb1835380da0d775471b19d4f17f9444df719f075e",
+    "research/experiments/E371-comparable-loss/human-replay.json": "a3b58bd7f5c19ddcba8ae81a5a442a509f3c805db6ed7c7d100a844d3d95c5f7",
+    "research/experiments/E371-comparable-loss/human-results.json": "1f155209a825936508f4c781f4a773d9f8d125139d722398e6f542fdd63ddc2a",
+    "research/datasets/D017-longer-history/manifest.json": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+    "research/datasets/D017-longer-history/first3-scores.json": "04fd158a53557d7e5045e3147cd3a3d8b1e228c9956f018f55433a59b2d83b10",
+    "research/datasets/D025-population-histories/manifest.json": "3b64879d7f38317d67bb564e9c438492bf4d0931b45e54ab6225666b28ad0077",
+    "research/datasets/D025-population-histories/registration-replay.json": "f840422136cb946ea66aa5127822ed12940a2b082b2ca68bbe0d6dc14738970d",
+    "research/datasets/D025-population-histories/scores.json": "946befc3b96f6bd80e3ca5222fbdab001a0af0ae6e3a6261bfd67bb848e54778",
+    "research/datasets/D026-fresh-confirmation/manifest.json": "c142dd4e44920ad6d8f1a84924e245d0b10ae6cb2ce0ca1ed0da945b46e3dfae",
+    "research/datasets/D026-fresh-confirmation/registration-replay.json": "a847678a26d75787b08d12d256579f484d9b7c778e3f1e1c37eaaefd9b637bdf",
+    "research/datasets/D026-fresh-confirmation/scores.json": "cd814da89f83742cffcf41d604f7d282bb04d635962691ee0fec307597bc29ec",
+    "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef",
+    "data/calibration.json": "22366593977f4f910c060050ec2c6757b74c002924f8bc33cb8ee78792b55781",
+    "package.json": "55743f537d22b4e3d11038f3c3e675e891cbdd198971b6713e047d4546c72ac1",
+    "research/data-policy.mjs": "595ea82720f6699405b19e0f64fdc793597ace0b9e5b9096b482b9781c3d7225",
+    "research/fresh-format.mjs": "6537d177ad21cbe16c89471040e63d0f42ad43a69e4f189787b8dcf2624e5b21",
+    "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+    "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3",
+    "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e",
+    "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+    "research/experiments/E294-decisive-mistakes/legal.mjs": "9219216b9865031424c1ebfd8bdfee30c24d9b580a4744867b44a705dea095a9",
+    "research/experiments/E294-decisive-mistakes/audit.mjs": "fbc6f9d91190540ebb6bb73e60654836c6af516f8492f4d267ad598b552a946b",
+    "research/experiments/E294-decisive-mistakes/blind.mjs": "c4db362485e1d2ee132590f4418d768c8a5f6ab74e513141245cc95955972352",
+    "research/experiments/E314-fresh-800/sparse.mjs": "1e67186ee798c48e1b69784602bf7899d93e5fc43463a97d3f9b8951c3549f0c",
+    "research/experiments/E322-weighted-histories/inputs.mjs": "8233a141a9557945f8d70f3ad7b0d2e004684917484b5215317e53daca735e62",
+    "research/experiments/E371-comparable-loss/loss.mjs": "121a2f25e2f12f721da5fdf62a32f31bb7713d2d9a00a7c955bc2656de572358",
+    "research/experiments/E377-broad-tails/proof.mjs": "240fcd335af2ce26c480abeee9ada2bd45e939eeeda0a47c4f658787e4f251e2",
+    "research/experiments/E377-broad-tails/metrics.mjs": "5202825871f5a7868425a06fcada006708593cb343d227f8933c8c9a33485f5c",
+    "research/experiments/E324-peer-visibility/metrics.mjs": "d381d02df783d0db2090cbbf967d5fa46de3f8c32a116d3ac084c4da1f5eebf8",
+    "research/experiments/E294-decisive-mistakes/panel.mjs": "8742b48a8b86b560d08eb967ac9d6c3035ac49bdfd916376faa3191e7811d2db",
+    "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+    "research/experiments/E291-error-direction/base.mjs": "751a26f3a66dd7a08f1e55dd07395d0ddb42a5a24e6b1cf7986d0b2bcae377c8",
+    "research/experiments/E335-peer-confirmation/prior.mjs": "b877d9420cc0b3ed0595944de41cd1cb6a6da2ec85861afe3d088cc945c319eb",
+    "research/experiments/E335-peer-confirmation/source.mjs": "1afbbc1073de9fb56798678bd174d082fd52db5bc029506325a050ab86645271",
+    "research/d001-format.mjs": "5dffe4a50655536950d2bb8c475fef31f493cfb9b47cfcaad808b0fb087ea24d",
+    "research/experiments/E282-rating-models/features.mjs": "46b60e65362349e6a463db46e4a5455aa73f594251e258bf2eefb00897ebbae1",
+    "research/experiments/E282-rating-models/metrics.mjs": "85b21fdfa906de3480c054ff04b5be1378c93cbb9cbba3aed1a77f55fed11e2b",
+    "research/experiments/E283-performance-review/candidate.mjs": "683521f0157cad65ed7bf5fa10e073d3fa547ce39429e13d4f930559677214a9",
+    "research/experiments/E284-high-ratings/candidate.mjs": "8181bbfa00e9e04268272a027076ca249518bc933f5dcc1e65d7f547eda10950",
+    "research/experiments/E284-high-ratings/style.mjs": "48ed079018b34e53302c8dee1c5a4fb56ab17e5633fbf9c90b7d25506f56b347",
+    "research/experiments/E285-engine-performance/performance.mjs": "b78b99ad0883339d38e74db1daed0533ea5abf87198a4935f0fbb35c28b7521c",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "research/experiments/E289-beginner-validation/panel.mjs": "cd28450ef9e60775327eb1cc59dad510b32525de5ef15bcee5fb2b5b6180a3d9",
+    "research/experiments/E289-beginner-validation/candidate.mjs": "a30ab0853e41243d1e1170ca46dea9c9a9b06caccd6baf297a9a040015c6e143",
+    "research/experiments/E288-performance-tails/measure.mjs": "32a334eb7d165684c66c26dea02fa46b657cfcf89fa5da4ab38a13d7dba6e808",
+    "research/experiments/E288-performance-tails/panel.mjs": "3b7d2bc7c7fabc0bc28376e55c23132dd9a8a7deb197b453636b1d3d799cb7a6",
+    "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+    "research/experiments/E008-human-quality-curves/code/queries.mjs": "d4859256401cdc1918f71cd5a1aa7d77d9ed0aa37782f010c5267730e7970758",
+    "research/experiments/E289-beginner-validation/tactics.mjs": "2a5f4d86a6446ec96aab1a094248c65637cf48d8676512bcc80e27a8d6f93d77",
+    "research/experiments/E289-beginner-validation/blind.mjs": "715624e9bfe1c9c2b3c0c85d8ddd113c54069447dc4b7195aeb19a8886acfe23",
+    "research/experiments/E293-strength-performance/performance.mjs": "5b63aea655a144f819cc209b4f744503b23ea1cc918423fdc43a0effa5f50599",
+    "research/experiments/E314-fresh-800/metrics.mjs": "e586ec05018fc61da1747d0c1c1285f70e42a1e2fa81b142f2ec75310960e666",
+    "research/experiments/E315-moves-recognition/metrics.mjs": "d541bc48731be526a168d0f68d4f18ed8c54856f69259cd3560799023dcb07d5",
+    "research/experiments/E313-narrow-peers/model.mjs": "b5f7007e7142c8a01f1731f667dfc2caf2977f074e4054327eeb83fe6d2f94dd",
+    "research/experiments/E311-sf19-peers/model.mjs": "471876ecce7d038d174da947eb7bb03fd52416b46d28d7f60706101d94ab83be",
+    "research/experiments/E293-strength-performance/panel.mjs": "1df747e79ccdee9f81cb98cc7bd8d1e31d86498df0c957dcd798b7cdd3d80c18",
+    "research/experiments/E294-decisive-mistakes/source.mjs": "f648b9612b061ab3c38004d677b399df99a94d9593208ce29390cc4c607f8c87",
+    "research/experiments/E325-population-histories/prior.mjs": "8f86da99670595e3d2c8396083d95c7eb15ed5b5981b22e884a8c7256b4d3d89",
+    "research/experiments/E325-population-histories/source.mjs": "ea1f1e4b855d82f108bc012d0c042faf224c3cf270ea4ee262df31a1b20f3edf",
+    "tools/calibration/core.mjs": "c9f38c42f4937fcfdcb3bd44fdaf1d4eea6323c69533a24ca16779cfc4178ace",
+    "research/experiments/E282-rating-models/moves.mjs": "93c564f17a33d35c2104fe324842407a306d59fbeea9139e88faa6f65be10920",
+    "research/experiments/E284-high-ratings/panel.mjs": "9e75c5dd80c49341f1acadb87227115bc05ade2d809718e3a60d8a43844eb764",
+    "research/experiments/E287-decision-evidence/panel.mjs": "6585761a87a41b1de168b4c4de7fe8f493cbf0ee69648f22ecc4de589c7270f7",
+    "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+    "research/experiments/E293-strength-performance/strength.mjs": "d44ce73481b4ab32fea87ec44e3d7d4cf4f08dfd39880edb4c3ef7d0d25a9b1b",
+    "research/experiments/E313-narrow-peers/metrics.mjs": "43e6dca5622b82a8c1e657217296138b50dd6b5b312ab9373c02f7f4d2f147fa",
+    "research/experiments/E311-sf19-peers/metrics.mjs": "6fb94f552d51b3c5758d3272862729bcdc7fb580bb231e29c8f6bef611032f00",
+    "research/experiments/E312-gradual-peers/model.mjs": "07935927916c9c4f8c10bbdf6664a7efc81ed049c05969123e4ecb15df7253b3",
+    "research/experiments/E302-zero-opportunity/metrics.mjs": "e63e396e0626e2a165a6e2e75b381fb6ec9302894a7e2fb3775519ecc9d9714a",
+    "research/experiments/E292-peer-confirmation/panel.mjs": "013248b11cd9306ee4a64e05bfbfc4f790f6b9412aac81588aed561ffeb904c5",
+    "research/experiments/E321-sf19-histories/prior.mjs": "0ea6fcff5b5dcbe447ac728b09fa831df2689238f78273c666a3a4e315d20975",
+    "research/experiments/E321-sf19-histories/source.mjs": "60fb5a68369a1f8a68613cf06f5485ef475ba45095a82fedfb4e1bc98d91066e",
+    "tools/calibration/fit-huber.mjs": "36ac87ced1ff71095ef9a5a1b1fad1184bf9af99ccad4c430525162bd570e346",
+    "tools/calibration/fit-rating.mjs": "72ab8db3406184cbba121fda7a0e807029464d7228001db7c21fdc055cc5abc0",
+    "research/experiments/E282-rating-models/peers.mjs": "535b4467d84cff5341934c069da6ea86b4dad3bf30992444e7d3797d548f7de5",
+    "research/experiments/E290-beginner-peers/panel.mjs": "410c03a1f5e7dca109e77ed0d168e9c298616e59f06019c93962009f241b4409",
+    "research/experiments/E318-sf19-bands/prior.mjs": "84778d026a60fe86181b8411613a7582f476f5fd189cfdaede9417dac1fb7cd5",
+    "research/experiments/E318-sf19-bands/panel.mjs": "dc21678786e0f0e2e82926dfa8b02754a0245ef2a870a71e9c0c8c379a46f6d0",
+    "research/experiments/E289-beginner-validation/extra.mjs": "69112baa567c57e83bdc4dc36d776f5bbe7237665b049c5dd4ccd533928c339a",
+    "research/experiments/E317-beginner-intervals/prior.mjs": "afaf9ed3673461f163956641db93f38f646943d264476a05a2267f16a6729ebd",
+    "research/experiments/E317-beginner-intervals/panel.mjs": "1aba3928e43d6034c34b5c4091ddf292dd03a67bd34aef977b961e03ad96503d",
+    "research/experiments/E317-beginner-intervals/source.mjs": "36c3fed1ce9f63841c5b51c4a71410a7d34e0d0a623a08e0b2c860c62d84593f",
+    "research/experiments/E314-fresh-800/prior.mjs": "cdb952b1cbaac1ae84eef04ba078684814f0dc84af7e29e9d0dc132d94cd44f2",
+    "research/experiments/E314-fresh-800/panel.mjs": "56074be8f29488abf266f2441599935d9a4f367b6c0aca639442ae5abb1d39b7",
+    "research/experiments/E304-under-800/prior.mjs": "d1d2775a1a7282f51ab8df29dc9081b99222fed292524ed0239e80ce5714638f",
+    "research/experiments/E304-under-800/panel.mjs": "5cc0fa6c86c09c442240d0df1cb94ed50c81eb2a023cc3bc902c25d834413dff",
+    "research/experiments/E299-independent-ranks/source.mjs": "f6e09374d2037f2c392d084239f3cf1aa3e31edbffdee51587789fe71c3da0e3",
+    "research/experiments/E295-recovery/source.mjs": "3f9d3a0bbc998fea1c27ee4d72ce75ea5fef1120850fa5ca9f2a191c813824ee",
+    "research/experiments/E296-protect-strength/source.mjs": "2261fbd1100a78ff35ffa504cc22d50453fbbe53e14a373e511851116476667f",
+    "research/experiments/E297-longer-history/source.mjs": "6806feb4f87c57147193ed3a21b34e328d96bccf189de02e194de356d592f72e",
+    "research/experiments/E303-beginner-evidence/panel.mjs": "1263ffdf087e775100695b7887abade149efbb8ef218185175429195d65b12ec",
+    "research/experiments/E303-beginner-evidence/prior.mjs": "37e99d07d7d7fc4cde3def2fe4564486694a4c7017b185384892587fb29a1925",
+    "research/experiments/E299-independent-ranks/prior.mjs": "3959be954f87cc5a6785d445dbeb208a40017b505a293608f965352d380298e1",
+    "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+    "research/experiments/E296-protect-strength/panel.mjs": "71ceb8a55978c4517677534dc42f42a3433e4b7c3a9189bf1240eee19fe665c4",
+    "research/experiments/E295-recovery/panel.mjs": "0ee4e6cea250c55376a77b6a5aa2a36c8b5bacb7e18e9e9d9e1a51087cbc781b"
+  },
+  "role": "exposed July histories",
+  "reference": {
+    "parent": "d6cc18d08d5dfe497d750ab9bbac36197f82338214b274df144e56b6f7dd5cc2",
+    "entry": {
+      "bytes": 356928,
+      "sha256": "389699534b35c2641f078ce692a9e3b2abffab2416bb01edbe6dac4d521d8cc6",
+      "uncompressedSha256": "f2a7bbf12353b414b4f3609f9fff562c9c0d9f9a87532d1237ab38c0cc22a9af"
+    },
+    "membership": "fd26828b931738ea7eabc1d1d671dc69ef3e48c2adc0fa6322f433984f6ef418",
+    "collection": "9518e73f78ba412d83c996d1e8b5374a1991c7c16acc5586c4dca50dfa1dcb64",
+    "sample": "687690aa29d29c1a30c2c4afc177a2a219691baf6f293dd03f6bcacffd204249"
+  },
+  "peerProof": {
+    "entry": {
+      "bytes": 460814,
+      "sha256": "0dff2698c1539ef5aaeb807e56af124af6595a148e0a320d498ea25e4bb31c3e",
+      "uncompressedSha256": "cfee52dc8e0a8954a811ff22da71bcbe0ad20661a5777c7f4fc0d666bc15384b"
+    },
+    "support": {
+      "beginner": {
+        "wdl": {
+          "accounts": 442,
+          "games": 1013
+        },
+        "curve": {
+          "accounts": 453,
+          "games": 1152
+        }
+      },
+      "midLow": {
+        "wdl": {
+          "accounts": 3006,
+          "games": 7639
+        },
+        "curve": {
+          "accounts": 3022,
+          "games": 8401
+        }
+      },
+      "midHigh": {
+        "wdl": {
+          "accounts": 4291,
+          "games": 11468
+        },
+        "curve": {
+          "accounts": 4308,
+          "games": 12152
+        }
+      },
+      "upper": {
+        "wdl": {
+          "accounts": 2619,
+          "games": 7281
+        },
+        "curve": {
+          "accounts": 2625,
+          "games": 7543
+        }
+      },
+      "broad": {
+        "wdl": {
+          "accounts": 9979,
+          "games": 27401
+        },
+        "curve": {
+          "accounts": 9995,
+          "games": 29248
+        }
+      }
+    },
+    "parent": "e9a0cb067e8657bc246cc75b3e71891f165f94b2c0fb7f5c27984993ccad532b",
+    "coverage": {
+      "decisions": 973702,
+      "skipped": 992962,
+      "queries": 1572101,
+      "repeated": 160714
+    },
+    "membership": "9291cb06c954c538e2eeeb6e83978360051433217386babc5dc8f2244d0a78f4",
+    "sample": "05c18a5761c707e652bea086a62f83b02e80adb0b4de74858aed6ddda05947ea",
+    "accounts": 10000
+  },
+  "legacy": "aa22085c015d26b51b8bce8604d7078fff87d225874e8d87ed4bf4644081295a",
+  "juneProof": "e49646b2266d0bfadb9693813addd298e6fd8d3d0c71372db7d9476a493c5de4",
+  "anchor": "e2d3ba69b5f6be998d376538e3b08d5bc6384d38cf0b46982ac1210b6a9068cb",
+  "calParent": null,
+  "membership": "09c2aff4093571415955ab794924bd51d0bf49e6d0bd428f70a795ac7fb74733",
+  "artifacts": {
+    "research/datasets/D026-fresh-confirmation/roster.json.gz": "d0333df516a9f2f4cf1db04a3b592625f240f32226ca184944298de9aa84ebf5",
+    "research/datasets/D025-population-histories/roster.json.gz": "02a3165ffab095ed89b401de5437faaa6c654c57f798aed219d6794582b72d68",
+    "research/datasets/D017-longer-history/development.json.gz": "60e596dc5a70c001c685841ad91d2a92fedaa4386bc52a5d28034dda723431c0",
+    "research/datasets/D026-fresh-confirmation/test.json.gz": "1061c80b027620b636fae616d68c28c0bbb748e9d177f61946987bbe8795776a",
+    "research/datasets/D026-fresh-confirmation/test-nodes19.json.gz": "bcee9e2ca6cc5ee057b7bde80534673f2f83afc9452ffd5ff14ab7d33ff5d2e2"
+  },
+  "dataset": "c142dd4e44920ad6d8f1a84924e245d0b10ae6cb2ce0ca1ed0da945b46e3dfae",
+  "collection": "adefc4e14990c62105f529c4aac810569a67636f402318988bc1e6fe0a57dee9",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "protocols": "f061e0e650bb44af05bdd422fed6e29f1287f1ab53404af0ab0f06fd1c9e31e6",
+  "observations": "6de2c96ee26c5d325fa8c473ff4fcea74f2cc558c7f1b5e1bd840fce57954e7b",
+  "seed": 381,
+  "primarySeed": 377,
+  "bootstrap": 5000,
+  "workers": 1,
+  "engine": "saved SF19 observations only",
+  "node": "v26.13.0",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "platform": "win32",
+  "result": "d14ec822ee1b69dbef684783f129f00cd8e592dc6f2272593edb131ae9e427a9",
+  "durationMs": 295845
+}

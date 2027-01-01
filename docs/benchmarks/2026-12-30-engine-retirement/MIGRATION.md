@@ -4,6 +4,12 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-third round · 2027-01-01
+
+* [Peers by rating band](../../../research/experiments/E381-peer-tails/RESULT.md) corrected many misleading low flags for beginners. At 1000–1399 it also withdrew 105 of 282 useful low flags. No new high or low label is approved. Keep ranking, factual engine agreement and estimated strength separate.
+* [Range constraints](../../../research/experiments/E378-grid-bound/RESULT.md) conflict on the June training grid. The separate checker needs another run after correcting its band selection. [Tail prediction](../../../research/experiments/E380-tail-information/RESULT.md) hurt both beginner bands. Stop tuning these inputs.
+* [Two full review tabs](../../../research/experiments/E382-full-reviews/plan.md) will check the effect of rating settings, line preferences, retries, archive views and imports with real bundled engines and a synthetic game. Require a working recovery action and no silent loss of the newer saved review.
+
 ## Twenty-second round · 2027-01-01
 
 * **Protect saved primary reviews before switching engines.** [E375](../../../research/experiments/E375-interrupted-save/RESULT.md) showed that a failed annotation save retried in another open document can overwrite a newer analysis. This also happened with two SF19 reviews. Two disposable Chrome profiles reproduced the behavior with scripted evidence. Compare the exact primary under the library lock and merge only compatible verification changes. A version check alone is insufficient.
