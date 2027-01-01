@@ -365,6 +365,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E408 | [Repeated mistakes outside clock pressure](experiments/E408-unhurried-errors/RESULT.md) | rejected | D025 June fit | 3,905 of 4,207 histories repeated errors. Ranking gained only 0.096 percentage points over exposure controls, with uncertainty spanning zero |
 | E409 | [Direct estimation of protected displays](experiments/E409-protection-target/RESULT.md) | rejected | D025 June fit | Only 41 changes, six worse. Even combining three warnings needs at least 116 protected cuts for a shared monotone rule |
 | E410 | [Pace and uncertainty ranges](experiments/E410-pace-ranges/RESULT.md) | rejected | D025 June fit | Clock inputs improved intermediate interval scores but left 36/63 and 113/363 beginner ratings below the range |
+| E411 | [Capacity of one-sided widening](experiments/E411-range-capacity/plan.md) | registered | D025 June fit | Determine how many beginner misses can be recovered while preserving the upper bound and both intermediate scores |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
