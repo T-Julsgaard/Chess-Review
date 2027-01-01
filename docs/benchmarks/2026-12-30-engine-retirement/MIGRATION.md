@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Clock-aware ranges](../../../research/experiments/E410-pace-ranges/RESULT.md) improved the combined cost of width
+  and misses at intermediate levels. Coverage remained just 43%
+  below 800 and 69% at 800–999. Withhold the ranges.
+
 * [Combining risk warnings](../../../research/experiments/E409-protection-target/RESULT.md) changed 41 estimates, worsened six
   and missed both beginner targets. Leave the point estimates unchanged.
   Timing remains useful for studying risk.

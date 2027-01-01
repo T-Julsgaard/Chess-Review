@@ -119,6 +119,12 @@ estimates. Even with perfect amounts, a shared rule following all
 three risk orderings would need at least 116 protected cuts to meet
 the beginner goals. Retire this family of adjustments.
 
+[Timing and strength ranges](experiments/E410-pace-ranges/RESULT.md)
+narrowed intervals by 13–15 points in both intermediate groups.
+There were 107 new misses and 85 resolved. Only 27 of 63 ratings
+below 800 and 250 of 363 at 800–999 fell inside the ranges.
+Withhold both endpoints. Point estimates did not change.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
