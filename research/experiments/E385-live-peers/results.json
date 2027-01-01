@@ -1,0 +1,467 @@
+{
+  "ref": "34ca4b3f23190351f114917a807406216e2bfbf1",
+  "baseline": "42175aab308a0f1b3081d053a723e958d4d1659c",
+  "synthetic": true,
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "node": "v26.13.0",
+  "packageHash": {
+    "files": 620,
+    "digest": "2c0d98675c4b42cbe1bbf580406f69a38413772e6b29ec4ad7e99e781bc03381",
+    "engines": {
+      "engine/stockfish-19-lite-single.wasm": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+      "engine/stockfish-nnue.wasm": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+      "lib/learning/scan/ort-wasm-simd-threaded.wasm": "040d52ce5066707a10d45cb9500c35e70a9c2fb33c4fb63428da9ae45b956b97"
+    }
+  },
+  "digest": "dc3b632e327f6194f50c95b61b4b6d3831e59d08f2e6d4ed04f54d0f9315dbea",
+  "sessions": [
+    {
+      "run": "research/runs/E385/run-BM55nM",
+      "started": "2027-01-01T20:52:21.487Z",
+      "finished": "2027-01-01T20:53:53.747Z",
+      "rawSha256": "1c6201c8b7b0db9cb7bae6815f8dbc1e1bb243c3d8816fea55cff24718ccbdd9",
+      "lifecycleSha256": "a7fe3ae94a5c36f5511c049c839094cc3ede18e44ed2c565fa4f73a4e8e9ae6e",
+      "closure": {
+        "ambient": [
+          {
+            "requestMs": 0,
+            "responseMs": 840,
+            "total": 2,
+            "workers": 0
+          },
+          {
+            "requestMs": 20002,
+            "responseMs": 20003,
+            "total": 5,
+            "workers": 3
+          },
+          {
+            "requestMs": 44504,
+            "responseMs": 44505,
+            "total": 2,
+            "workers": 0
+          }
+        ],
+        "removedTabs": 4,
+        "terminationCalls": 4,
+        "initial": {
+          "worker": 0,
+          "review": 0,
+          "both": 0,
+          "remaining": 0
+        },
+        "drained": true,
+        "drainMs": 254,
+        "pairs": [
+          {
+            "name": "sf18",
+            "tab": 1590127010,
+            "page": "D93B7D131F8EB56F6D5F9C9068EB400C",
+            "worker": "9526912FD5AC9C623E9872E89186B80F",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          },
+          {
+            "name": "short",
+            "tab": 1590127012,
+            "page": "E7F8703B1CC6C784EF4351729730BE4C",
+            "worker": "A5F7468DDE27C520168C0B7FE9F1B7FB",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          },
+          {
+            "name": "second",
+            "tab": 1590127014,
+            "page": "79B6B8B52B85562F7640E70419568054",
+            "worker": "6F32604874BD7CBFDCEAF74E173AC3B9",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          },
+          {
+            "name": "first",
+            "tab": 1590127016,
+            "page": "979B40DEF8EA91E584E1F59121D06623",
+            "worker": "D5B508685DA3C6DF4D937DD3BAA92211",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          }
+        ],
+        "final": {
+          "worker": 0,
+          "review": 0,
+          "both": 0,
+          "remaining": 0
+        },
+        "terminalPolls": 1
+      },
+      "remaining": 0
+    },
+    {
+      "run": "research/runs/E385/run-89aXy4",
+      "started": "2027-01-01T20:53:57.042Z",
+      "finished": "2027-01-01T20:55:28.152Z",
+      "rawSha256": "ddeeb71cb73685a65838d068d8348abbdb28c892d310d3c1a47d9db9c24831c0",
+      "lifecycleSha256": "f68616118e3bc7dfc9f5f4697346d79fa6bcf9699728d1fe88d4fbfc6c391069",
+      "closure": {
+        "ambient": [
+          {
+            "requestMs": 0,
+            "responseMs": 484,
+            "total": 2,
+            "workers": 0
+          },
+          {
+            "requestMs": 20006,
+            "responseMs": 20007,
+            "total": 5,
+            "workers": 3
+          },
+          {
+            "requestMs": 44508,
+            "responseMs": 44509,
+            "total": 2,
+            "workers": 0
+          }
+        ],
+        "removedTabs": 4,
+        "terminationCalls": 4,
+        "initial": {
+          "worker": 0,
+          "review": 0,
+          "both": 0,
+          "remaining": 0
+        },
+        "drained": true,
+        "drainMs": 263,
+        "pairs": [
+          {
+            "name": "sf18",
+            "tab": 1770797929,
+            "page": "DF03DCEAA8163F98C4625BAEA0FC272F",
+            "worker": "4330C52B64042250959AF5980542593F",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          },
+          {
+            "name": "short",
+            "tab": 1770797931,
+            "page": "6F28AE618BEE9D0BC5725E87E6BCFAA4",
+            "worker": "10A6A50B15EE4655317E4156844C2564",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          },
+          {
+            "name": "second",
+            "tab": 1770797933,
+            "page": "0D807F2808881761FDA4A87943E05CC8",
+            "worker": "4E4CFE7B1AAB0993C8BC07AD3DD007D7",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          },
+          {
+            "name": "first",
+            "tab": 1770797935,
+            "page": "71D517EDF4EF234AD59C2C455FD361A5",
+            "worker": "D8544A37881E3F1CC16A44225DC31F98",
+            "gameFragment": true,
+            "directPageLink": true,
+            "scriptObserved": false
+          }
+        ],
+        "final": {
+          "worker": 0,
+          "review": 0,
+          "both": 0,
+          "remaining": 0
+        },
+        "terminalPolls": 1
+      },
+      "remaining": 0
+    }
+  ],
+  "views": [
+    {
+      "stage": "live",
+      "name": "sf18",
+      "mode": "moves",
+      "restored": false,
+      "status": "unavailable",
+      "files": 0
+    },
+    {
+      "stage": "live",
+      "name": "short",
+      "mode": "moves",
+      "restored": false,
+      "status": "unavailable",
+      "files": 0
+    },
+    {
+      "stage": "live",
+      "name": "second",
+      "mode": "moves",
+      "restored": false,
+      "status": "ready",
+      "files": 1,
+      "sides": [
+        {
+          "rating": 1200,
+          "quality": 96.26169230059656,
+          "effectiveSides": 8865.55612299996,
+          "percentile": 0.9629433815045081,
+          "raw": 1765.8939864535423,
+          "softened": 1507.9469932267712,
+          "estimate": 1500
+        },
+        {
+          "rating": 1750,
+          "quality": 95.13223618991985,
+          "effectiveSides": 8858.6524561536,
+          "percentile": 0.9498706755277717,
+          "raw": 2261.0290512328256,
+          "softened": 2030.5145256164128,
+          "estimate": 2050
+        }
+      ]
+    },
+    {
+      "stage": "live",
+      "name": "first",
+      "mode": "moves",
+      "restored": false,
+      "status": "ready",
+      "files": 1,
+      "sides": [
+        {
+          "rating": 1500,
+          "quality": 92.57894966546964,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9250747977442056,
+          "raw": 1936.6195701821043,
+          "softened": 1743.3097850910522,
+          "estimate": 1750
+        },
+        {
+          "rating": 1500,
+          "quality": 97.239333187965,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9701260402920301,
+          "raw": 2104.6141484953505,
+          "softened": 1827.3070742476752,
+          "estimate": 1850
+        }
+      ]
+    },
+    {
+      "stage": "repeat",
+      "name": "first",
+      "mode": "moves",
+      "restored": false,
+      "status": "ready",
+      "files": 1,
+      "sides": [
+        {
+          "rating": 1500,
+          "quality": 92.57894966546964,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9250747977442056,
+          "raw": 1936.6195701821043,
+          "softened": 1743.3097850910522,
+          "estimate": 1750
+        },
+        {
+          "rating": 1500,
+          "quality": 97.239333187965,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9701260402920301,
+          "raw": 2104.6141484953505,
+          "softened": 1827.3070742476752,
+          "estimate": 1850
+        }
+      ]
+    },
+    {
+      "stage": "mode",
+      "name": "first",
+      "mode": "context",
+      "restored": false,
+      "status": "ready",
+      "files": 1,
+      "sides": [
+        {
+          "rating": 1500,
+          "quality": 92.57894966546964,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9250747977442056,
+          "raw": 1936.6195701821043,
+          "softened": 1743.3097850910522,
+          "estimate": 1750
+        },
+        {
+          "rating": 1500,
+          "quality": 97.239333187965,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9701260402920301,
+          "raw": 2104.6141484953505,
+          "softened": 1827.3070742476752,
+          "estimate": 1850
+        }
+      ]
+    },
+    {
+      "stage": "restored",
+      "name": "first",
+      "mode": "context",
+      "restored": true,
+      "status": "ready",
+      "files": 1,
+      "sides": [
+        {
+          "rating": 1500,
+          "quality": 92.57894966546964,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9250747977442056,
+          "raw": 1936.6195701821043,
+          "softened": 1743.3097850910522,
+          "estimate": 1750
+        },
+        {
+          "rating": 1500,
+          "quality": 97.239333187965,
+          "effectiveSides": 8861.85501569048,
+          "percentile": 0.9701260402920301,
+          "raw": 2104.6141484953505,
+          "softened": 1827.3070742476752,
+          "estimate": 1850
+        }
+      ]
+    },
+    {
+      "stage": "switch",
+      "name": "second",
+      "mode": "context",
+      "restored": true,
+      "status": "ready",
+      "files": 2,
+      "sides": [
+        {
+          "rating": 1200,
+          "quality": 96.26169230059656,
+          "effectiveSides": 8865.55612299996,
+          "percentile": 0.9629433815045081,
+          "raw": 1765.8939864535423,
+          "softened": 1507.9469932267712,
+          "estimate": 1500
+        },
+        {
+          "rating": 1750,
+          "quality": 95.13223618991985,
+          "effectiveSides": 8858.6524561536,
+          "percentile": 0.9498706755277717,
+          "raw": 2261.0290512328256,
+          "softened": 2030.5145256164128,
+          "estimate": 2050
+        }
+      ]
+    },
+    {
+      "stage": "after-late",
+      "name": "second",
+      "mode": "context",
+      "restored": true,
+      "status": "ready",
+      "files": 2,
+      "sides": [
+        {
+          "rating": 1200,
+          "quality": 96.26169230059656,
+          "effectiveSides": 8865.55612299996,
+          "percentile": 0.9629433815045081,
+          "raw": 1765.8939864535423,
+          "softened": 1507.9469932267712,
+          "estimate": 1500
+        },
+        {
+          "rating": 1750,
+          "quality": 95.13223618991985,
+          "effectiveSides": 8858.6524561536,
+          "percentile": 0.9498706755277717,
+          "raw": 2261.0290512328256,
+          "softened": 2030.5145256164128,
+          "estimate": 2050
+        }
+      ]
+    },
+    {
+      "stage": "after-switch",
+      "name": "short",
+      "mode": "context",
+      "restored": true,
+      "status": "unavailable",
+      "files": 2
+    }
+  ],
+  "ordinary": [
+    {
+      "name": "sf18",
+      "restored": false,
+      "modules": 0,
+      "files": 0
+    },
+    {
+      "name": "short",
+      "restored": false,
+      "modules": 0,
+      "files": 0
+    },
+    {
+      "name": "second",
+      "restored": false,
+      "modules": 0,
+      "files": 0
+    },
+    {
+      "name": "first",
+      "restored": false,
+      "modules": 0,
+      "files": 0
+    },
+    {
+      "name": "first",
+      "restored": true,
+      "modules": 0,
+      "files": 0
+    },
+    {
+      "name": "first",
+      "restored": true,
+      "modules": 0,
+      "files": 0
+    }
+  ],
+  "race": {
+    "transition": {
+      "modules": 1,
+      "files": 1,
+      "generation": 2,
+      "aborts": 1,
+      "refreshes": 1
+    },
+    "final": {
+      "modules": 1,
+      "files": 2,
+      "generation": 3,
+      "aborts": 1,
+      "refreshes": 2
+    },
+    "late": "superseded"
+  }
+}

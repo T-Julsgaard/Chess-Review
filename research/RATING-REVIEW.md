@@ -22,6 +22,11 @@ No filter was trained.
 
 **What the next decision depends on.**
 
+[An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
+passed ten checks in each of two Chrome profiles. A late answer from
+the previous review was discarded. This used synthetic reference
+rows and did not test the visible rating panel.
+
 [Saved review reliability](experiments/E375-interrupted-save/RESULT.md)
 needs a fix before the engine switch. A delayed verification save
 can replace a newer review under the same game ID, even on the
