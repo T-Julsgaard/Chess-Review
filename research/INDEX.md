@@ -344,6 +344,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E387 | [Matching the account](experiments/E387-account-matches/RESULT.md) | reproduced | D026 | Below 2000, current Peers matched the rounded account all three times for 3/7,201. Both candidates repeated one number more often |
 | E388 | [Opening choices](experiments/E388-opening-signal/RESULT.md) | rejected | D025 June fit | Improved by 0.39 points below 2000, missed the two-point minimum and hurt below 800 |
 | E389 | [Reliability of unchanged estimates](experiments/E389-visible-reliability/RESULT.md) | diagnostic | D025 June fit | Below 800 even perfect selection gives at most 12 hits among 30 required displays. No fitting |
+| E390 | [Saving more analysis lines](experiments/E390-line-upgrade/plan.md) | registered | Synthetic scheduler | Check legitimate two-to-three-line saves, competing reviews and transient errors |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
