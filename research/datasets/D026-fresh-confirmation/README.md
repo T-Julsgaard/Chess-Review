@@ -37,6 +37,16 @@ of extension users or forward time prediction follows from this sample.
 
 ## Search and recovery
 
+2026-12-31. [Collection](scores.json) completed for all 24,045 games
+with 12 workers in 4,833 seconds against the pilot projection of
+1.16 hours. The collector verified 770,383 decisions, recorded
+1,097,673 calls and 163,196 cache hits. Compressed checkpoints
+used 110,664,513 bytes versus 110,553,522 projected. On 2027-01-01
+all checkpoint hashes and the aggregate inventory matched again.
+Both compressed and decoded hashes of the 10,166,355-byte
+[test observations](test-nodes19.json.gz) matched. Retain the
+observations separately from model fitting and evaluation.
+
 [Collector](../../experiments/E335-peer-confirmation/collect.mjs).
 Use SF19 Lite at 20,000 nodes with up to 12 single-thread workers,
 full history and restricted re-search when the played move differed.
