@@ -1,6 +1,50 @@
 # E364 · How far can history averaging help?
 
-2027-01-01. [Frozen diagnostic](plan.md). **Reproduction interrupted before the diagnostic.**
+2027-01-01. [Frozen diagnostic](plan.md). [Results](train-results.json) · [Main](train.json) · [Replay](train-replay.json)
+
+**Changing the weight on more games cannot solve the beginner bias.**
+Both blocks overestimated all 57 players below 800. Even a separate
+weight chosen for each person with knowledge of their actual rating
+leaves 343 points of average error in that band. This limit applies
+to combinations of the two E315 averages on D017. It cannot rule out
+a better model or different evidence.
+
+| Group | Players | Both estimates high | Opposite sides | Six-game gain | Best possible gain | Error still left |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| General | 1,500 | 414 | 288 | 10.23 | 57.45 | 128.82 |
+| Below 800 | 57 | 57 | 0 | −7.61 | 41.90 | 342.61 |
+| 800–999 | 284 | 278 | 5 | −0.36 | 52.30 | 243.05 |
+| 1000–1399 | 583 | 417 | 128 | 12.09 | 62.26 | 102.41 |
+| 1400–1799 | 856 | 146 | 260 | 13.23 | 55.89 | 71.72 |
+| 1800–1999 | 257 | 3 | 15 | 10.77 | 61.64 | 180.90 |
+| 2000–2499 | 178 | 0 | 0 | 1.91 | 55.44 | 287.77 |
+
+All errors and gains are in unrounded rating points against the
+pregame-one rating. General excludes supplements. Band rows include
+them. The best possible gain below 800 has a descriptive 97.5%
+interval of 23.56 to 62.19 using paired player draws. The 57 players
+still fall 18 short of the support threshold. Switching the target to
+the rating before game four gave the same 41.90-point ceiling.
+
+In the general group, 8.16 points of the 10.23-point gain came from
+opposite errors cancelling. The remaining 2.07 came from higher
+accuracy in the later three games. For 394 players the first estimate
+was already low or tied and the later block gave an even lower number.
+Any positive common weight on the later block therefore violates
+zero raw further cuts. Even with protection only for visible cuts,
+the largest allowable common fraction is about 0.000139. That depends
+on where the closest individual estimate sits relative to a rounding
+boundary. It is not a transferable threshold.
+
+Stop tuning a blend of these blocks. Any replacement must change
+the underlying predictions and demonstrate safety on separate people.
+
+## Reproduction history
+
+The two fresh runs at `5706afaf` matched E361 and each other in
+26.657 and 26.634 seconds. Both gave SHA-256 `ae2d8e49` (prefix).
+No new games, fitting or engine work.
+
 At `9ced9b34`, the main stage verified the E361 prediction cache but
 stopped before computing the new diagnostic. The effects-only aggregate
 hash `92bc9045` matched E361 with its separate coverage header omitted.
@@ -10,7 +54,7 @@ verified first-block count of 422,086 nonforced decisions, checks
 both original inventory totals (426,536 dense plies and 211,776
 focal decisions), and reconstructs the parity-sample count. Require
 the entire original byte digest after recomputing all estimates and
-effects. No changed endpoints or weights. Retry in fresh exports.
+effects. No endpoints or weights changed.
 
 Nine tests check both directions of projection, clipping, grid ties,
 open and closed common-weight boundaries, near-equal ratios, opposing

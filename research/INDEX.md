@@ -318,10 +318,11 @@ them separate from the coach lineage, even when their E-number is higher.
 | E361 | [Six-game histories](experiments/E361-six-games/RESULT.md) | unresolved | D017 | Six games gained 10.23 overall but lost 7.61 below 800 with only 57 players |
 | E362 | [Adaptive band weights](experiments/E362-band-regret/RESULT.md) | rejected | D025 June | Gains of 128 and 71 for beginners cost 3 and 12 at intermediate levels |
 | E363 | [Slow verification](experiments/E363-verification-timeout/RESULT.md) | diagnostic | Synthetic | A failed secondary request can strand later annotations in the same context |
-| E364 | [History limits](experiments/E364-history-limits/RESULT.md) | registered | D017 | Bound gains from blending early and late three-game predictions |
+| E364 | [History limits](experiments/E364-history-limits/RESULT.md) | diagnostic | D017 | Both triples overestimated all 57 below 800, even ideal blending leaves 343 points of error |
 | E365 | [Extended verification](experiments/E365-extended-verification/RESULT.md) | passed | D026 | Final disagreements with 1M fell from 114 to 53 on 906 selected July decisions |
 | E366 | [Browser queue recovery](experiments/E366-browser-queue/RESULT.md) | diagnostic | Synthetic Chrome extension | Both profiles reproduced a stranded check and bounded retry under a dead worker |
 | E367 | [Verification identity](experiments/E367-verification-identity/RESULT.md) | diagnostic | Synthetic startup and recovery | Fallback can mix verification builds, even with retry handling |
+| E368 | [Browser engine identity](experiments/E368-browser-identity/plan.md) | registered | Chrome | Test build matching, startup cancellation and real engine handshakes |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

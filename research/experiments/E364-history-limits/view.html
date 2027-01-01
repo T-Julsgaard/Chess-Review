@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three games or six? · Chess Review research</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafaf5,#141917);--ink:light-dark(#15251e,#edf3e9);--dim:light-dark(#4e6059,#aebeb5);--gain:light-dark(#007456,#70d8aa);--loss:light-dark(#b43a26,#ff9c89);--rule:color-mix(in srgb,var(--ink) 18%,transparent);--soft:color-mix(in srgb,var(--gain) 9%,transparent)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,94%);margin:clamp(20px,5vw,56px) auto}
+h1,h2,p{margin:0}h1{font:500 clamp(36px,6vw,65px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:.22em 0}
+h2{font-size:20px;letter-spacing:-.02em}a{color:inherit}small,footer,.muted,label{color:var(--dim);font-size:14px}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--gain)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+label{display:grid;gap:4px;flex:0 1 270px;min-width:0}select{font:inherit;font-weight:600;background:var(--paper);color:var(--ink);padding:10px;border:1px solid var(--rule);border-radius:8px;max-width:100%;width:100%}
+.row{display:grid;align-items:center;gap:16px;grid-template-columns:1.55fr .63fr .63fr minmax(160px,2fr) .7fr;text-align:right;font-size:15px;width:100%;padding:11px 14px}
+.row>*:first-child{text-align:left}.head{font-size:12px;color:var(--dim);font-weight:600;border-bottom:1px solid var(--rule)}
+button{color:inherit;background:transparent;font:inherit;border:0;border-bottom:1px solid var(--rule);cursor:pointer}
+button:hover{background:var(--soft)}button[aria-pressed=true]{background:var(--soft);box-shadow:inset 4px 0 var(--gain);font-weight:650}
+button:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.name small{font-size:12px;display:block;font-weight:400}.track{position:relative;height:12px}.track:before{content:"";position:absolute;left:50%;top:-5px;height:22px;border-left:1px solid var(--dim)}.track i{display:block;position:absolute;top:0;height:100%;background:currentColor}
+.pos{color:var(--gain)}.neg{color:var(--loss)}.axis{display:flex;justify-content:space-between}
+#detail{padding:22px 14px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}#detail p{margin:8px 0}.numbers{font-size:18px}
+.stack{display:flex;background:var(--rule);border-radius:4px;height:12px;overflow:hidden;margin:13px 0}.stack i{height:100%;background:currentColor}
+#detail b{font-weight:650}footer{margin-top:22px;padding:18px 14px 0;border-top:1px solid var(--rule)}footer p+p{margin-top:10px}
+@media(max-width:680px){.row{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(45px,.68fr));gap:7px;padding:9px 7px;font-size:13px}
+.row .track{grid-row:2;grid-column:1/-1;margin:4px 0;height:7px}.axis{grid-row:2;grid-column:1/-1}.head{font-size:11px}
+#detail{grid-template-columns:1fr;gap:12px;padding:18px 6px 0}footer{padding:15px 6px}.name{overflow-wrap:anywhere}
+label{flex:1 1 220px}select{font-size:16px}.track:before{height:14px;top:-3px}}
+</style></head>
+<body><main id="histories">
+<div class="eyebrow">Chess Review &nbsp; / &nbsp; Rating research &nbsp; / &nbsp; June 2026</div>
+<h1>Three games or six?</h1>
+<p>Average distance from the player’s recorded rating, in points. Lower is better.</p>
+<div class="controls">
+<label>Moves only model<select id="model"><option value="direct">E315 · Research model</option><option value="shipped">Current formula on SF19</option><option value="base">E284 · Earlier model</option></select></label>
+<label>Estimate<select id="scale"><option value="raw">Before rounding</option><option value="shown">Displayed in 50-point steps</option></select></label>
+</div>
+<h2>Error by starting rating</h2>
+<p class="muted">Choose a row to inspect the change for those players.</p>
+<div class="row head"><span>Players</span><span>3 games</span><span>6 games</span><span class="axis"><span>← Worse</span><span>0</span><span>Better →</span></span><span>Gain</span></div>
+<div id="groups" role="group" aria-label="Player sample"></div>
+<section id="detail" aria-live="polite">
+<div><h2 id="detailName"></h2><p class="numbers" id="effect"><b id="gain"></b> points <span id="direction"></span></p>
+<p id="interval" class="muted"></p><p id="allChanges"></p><p id="blocks" class="muted"></p></div>
+<div><h2><span id="cuts"></span> estimates went down</h2>
+<div class="stack" aria-hidden="true"><i id="help" class="pos"></i><i id="tie" class="muted"></i><i id="hurt" class="neg"></i></div>
+<p id="split"></p><p><b id="further"></b> of these started at or below the target.</p>
+<p id="support" class="muted"></p></div>
+</section>
+<footer>
+<p>The general sample includes 1,500 players. Individual rating bands include additional selected players. Each person’s six estimates came from a model fitted without that person’s games. The target is their rating before game one. This measures strength estimates on a development sample.</p>
+<p>Intervals use 20,000 paired player samples for the average gain. Individual errors can be larger. Displayed error uses the original rating. The safety check rounds both the estimate and the target. A decrease from above can overshoot.</p>
+<p><a href="../E361-six-games/RESULT.md">Six-game results</a> &nbsp; · &nbsp; <a href="RESULT.md">Limits of weighting</a> &nbsp; · &nbsp; <a href="../../RATING-COVERAGE.md">Game counts</a></p>
+</footer></main>
+<script type="application/json" id="payload">/*DATA*/</script>
+<!-- E361 PARENT_HASH · E364 STUDY_HASH · report SOURCE_HASH -->
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('payload').textContent);
+const names=['general','under2000','below','lower','midLow','midHigh','upper','high'];
+const fmt=x=>x.toLocaleString('en-US');
+const fixed=x=>x.toFixed(1);
+const signed=x=>(x>0?'+':'')+fixed(x);
+const max=Math.ceil(Math.max(...Object.values(data).flat().map(x=>Math.abs(x.gain)))/5)*5||5;
+let selected=names.indexOf(location.hash.slice(1));
+if(selected<0)selected=0;
+function choose(i){
+  selected=i;
+  const r=data[byId('model').value+byId('scale').value][i];
+  [...byId('groups').children].forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+  byId('detailName').textContent=r.name;
+  byId('gain').textContent=Math.abs(r.gain).toFixed(2);
+  byId('direction').textContent=r.gain>0?'less error with six games':r.gain<0?'more error with six games':'change in error';
+  byId('interval').textContent='97.5% interval for gain · '+signed(r.lo)+' to '+signed(r.hi)+(r.lo<=0&&r.hi>=0?' · Direction uncertain':'');
+  byId('allChanges').textContent=fmt(r.closer)+' estimates got closer, '+fmt(r.farther)+' moved farther away and '+fmt(r.tied)+' had the same error.';
+  byId('blocks').textContent='Both three-game blocks estimated too high for '+fmt(r.high)+' players and too low for '+fmt(r.low)+'.';
+  byId('cuts').textContent=r.total;
+  for(const [id,n] of [['help',r.better],['tie',r.same],['hurt',r.worse]])byId(id).style.width=(r.total?100*n/r.total:0)+'%';
+  byId('split').textContent=fmt(r.better)+' closer · '+fmt(r.same)+' equal error · '+fmt(r.worse)+' farther away';
+  byId('further').textContent=r.further;
+  byId('support').textContent=i===2?'Only 57 players below 800, including two in the general sample. The study specified a minimum of 75.':'The same people are compared at both lengths.';
+}
+function draw(){
+  const rows=data[byId('model').value+byId('scale').value];
+  const parent=byId('groups');
+  parent.replaceChildren();
+  rows.forEach((r,i)=>{
+    const b=document.createElement('button'),c=r.gain>=0?'pos':'neg';
+    b.className='row';b.type='button';b.setAttribute('aria-controls','detail');
+    b.innerHTML='<span class="name">'+r.name+'<small>'+fmt(r.n)+' players</small></span><span>'+fixed(r.three)+'</span><span>'+fixed(r.six)+'</span><span class="track '+c+'" aria-hidden="true"><i></i></span><b class="'+c+'">'+signed(r.gain)+'</b>';
+    const bar=b.querySelector('i'),w=50*Math.abs(r.gain)/max;
+    bar.style.width=w+'%';bar.style.left=(r.gain<0?50-w:50)+'%';
+    b.addEventListener('click',()=>choose(i));
+    parent.append(b);
+  });
+  choose(selected);
+}
+for(const id of ['model','scale'])byId(id).addEventListener('change',draw);
+draw();
+</script></body></html>

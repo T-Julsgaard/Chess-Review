@@ -1,0 +1,120 @@
+{
+  "stage": "main",
+  "task": "train",
+  "revision": "5706afafab789b80ef0148d105964653b63a5d15",
+  "code": {
+    "research/experiments/E364-history-limits/plan.md": "801a218c4d22bcb21ff243da55c717fd981005058995c0aaa65eba4753899b45",
+    "research/experiments/E364-history-limits/proof.mjs": "b7d1e893e217b2f8484e76e739d322bad5409c58562b2237baed9094334592d5",
+    "research/experiments/E364-history-limits/limits.mjs": "8f22248b90f4f0322cc58b476ae05c536176e4c07be83f548cd65a8c944f5728",
+    "research/experiments/E364-history-limits/metrics.mjs": "4e56a528c735a6243cec270eef7dd08cd246a2ed344f414e0d1448278a9fd110",
+    "research/experiments/E364-history-limits/study.mjs": "b018a47493f58201319651c31b5e99a0886799d08e4e8b68fa87c270dedb3b20",
+    "research/experiments/E364-history-limits/study.test.mjs": "55d68636efab976b7a8342593cc6a33d830b47dab519e7edcee969a270838d0d",
+    "research/experiments/E364-history-limits/replay.ps1": "5a9e666b7581711a61e495a2dc9b8f92b70381a3b9d68caf9b11379611bca80e",
+    "research/experiments/E361-six-games/train.json": "2b05cb0e5ad6b9c51726431170eec655a400993261a34ee56b5af9d0c472c295",
+    "research/experiments/E361-six-games/train-replay.json": "4ce6fd34f741603d8da41f0a40dcef00e9cf467cf941f2c521c98ff98aa65077",
+    "research/experiments/E361-six-games/train-results.json": "1395e1c2f6542c76c7cb25a32d94bf61b88210ff507b7f13fc3f78c61e126143",
+    "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+    "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3",
+    "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+    "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51"
+  },
+  "workers": 1,
+  "role": "exposed D017 development, no fit",
+  "command": "node --max-old-space-size=4096 research/experiments/E364-history-limits/study.mjs main 5706afafab789b80ef0148d105964653b63a5d15",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "parent": "5f0e35954dc9ac5058fdaaaba0f8fabd358486e1",
+  "source": "1395e1c2f6542c76c7cb25a32d94bf61b88210ff507b7f13fc3f78c61e126143",
+  "proof": {
+    "folds": [
+      {
+        "fold": 4,
+        "train": 10632,
+        "held": 443,
+        "general": 300,
+        "training": "66a934ff1a0436172cda70d39f6fe8f1076a59b3854410dfa263a974a477702f",
+        "model": "e8f8f7902fd8891579993c47a7355ed5ecef44dc261613ffe4c88871136d5bcb",
+        "predictions": "0b72bdc9bce9d097bd261612f0ef0c675ce0dc3847c493982817d7026f3d5f03"
+      },
+      {
+        "fold": 0,
+        "train": 10632,
+        "held": 443,
+        "general": 300,
+        "training": "0adffe6523145a900b8b35a04eecae5bce681e81e4be30ef316695ead0fd36e7",
+        "model": "579bc73081126ff73e5e60e8861cc8458e6667949fe6835a0b6da58dffeaabfb",
+        "predictions": "93f81c1d985a4d1986a04419120c12ffbc947cf6b64766f6c268912b9d65cce1"
+      },
+      {
+        "fold": 1,
+        "train": 10632,
+        "held": 443,
+        "general": 300,
+        "training": "10ab7e1d3b5b339e4a57160d8505eb6404428f590f9f1fdda66ea9a6a15ae2cf",
+        "model": "36fd18a74b8de5931a6014e2c6a6e26947c3d99663d767313c208855df31aa24",
+        "predictions": "b5cd449032b2515d301c24cdd0241b225b7c3153438d47318928028f237da5a4"
+      },
+      {
+        "fold": 2,
+        "train": 10632,
+        "held": 443,
+        "general": 300,
+        "training": "96027f1c5dfd930f225c8288cf1ddabff1045245a8936abc1ea3cbc16236f582",
+        "model": "7d918232ffc1eadf2e614ca6c4a83b8d33ec2516e7b36c58e5cca0ba95ea926f",
+        "predictions": "1c77d383ffc57ce586b7313434170ac8d7ded27bc66fa663f8ab22c425c174c5"
+      },
+      {
+        "fold": 3,
+        "train": 10632,
+        "held": 443,
+        "general": 300,
+        "training": "946986066ec833fef98ae6dfe991c82197cc634b4b2c79f130ce73edc97d76f3",
+        "model": "4408de1d7e72cae215b59a223ba222abef5f63379f87d9d0827556bae99f7a27",
+        "predictions": "a280274e1e8f0763bb0e36a933edce655d51d64ca10f0e070d489a0b64e22016"
+      }
+    ],
+    "features": "3f58a4770d8e9a16010d0a4dbc0d3ee7f06f31fae1b91c6e29900c9f9bc5f713",
+    "scores": "289c5ff36197f5499cfcea73fd8982a7180786f574e8dee4089aad591eb41157"
+  },
+  "scoreCache": "1a0312159456ad4c7afb1dc4b45d9b9cbbe5394b277a29549fd917a7e8f1d676",
+  "dataset": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+  "membership": "eda7419fd397925ab7d4d2cb1b25e95a5eaae5c28277fb59a83812a6ffe6f188",
+  "firstCollection": "9518e73f78ba412d83c996d1e8b5374a1991c7c16acc5586c4dca50dfa1dcb64",
+  "lastCollection": "5d59fef20599669fcbee47c80c19dccb13af204388c409432b62ccb378353e80",
+  "engine": {
+    "path": "engine/stockfish-19-lite-single.js",
+    "config": {
+      "version": "Stockfish 19 (identity verified at UCI startup)",
+      "majorVersion": 19,
+      "build": "stockfish.js lite single-threaded",
+      "network": "nn-61e7af4bb97d.nnue",
+      "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+      "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+      "budget": {
+        "kind": "nodes",
+        "value": 20000
+      },
+      "options": {
+        "Threads": 1,
+        "Hash": 32,
+        "MultiPV": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false,
+        "UCI_ShowWDL": true,
+        "UCI_Chess960": false
+      },
+      "reset": "ucinewgame + Clear Hash + isready before every search",
+      "tablebases": "none",
+      "perspective": "side to move at root",
+      "position": "startpos with full move history"
+    },
+    "digest": "fdb09212ed137b44394201739fadaf5a422827a98a182ed45820b89e959486c5"
+  },
+  "seed": 297,
+  "bootstrap": 20000,
+  "node": "v26.13.0",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "result": "ae2d8e497e200d2fbe72feb90440300ac7dd7934a306f19461425e86b0ee99c3",
+  "durationMs": 26657
+}

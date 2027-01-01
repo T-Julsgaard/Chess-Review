@@ -71,7 +71,11 @@ already at or below target. Stop tuning weights on June.
 intermediate errors by 12–13 points on a different June cohort.
 Below 800 all 57 six-game estimates still ran high. The average miss
 grew from 385 to 392. That group falls short of the 75-player minimum.
-Do not collect longer histories or change the defaults on this evidence.
+The [block comparison](experiments/E364-history-limits/RESULT.md)
+found both three-game estimates too high for all 57. Even choosing
+the best blend separately with hindsight leaves 343 points of error
+for this band. Do not collect longer histories or change the defaults
+on this evidence.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
