@@ -329,9 +329,12 @@ them separate from the coach lineage, even when their E-number is higher.
 | E372 | [Saved review checks](experiments/E372-saved-verification/RESULT.md) | diagnostic | 20 synthetic cases | Validate cached evidence before skipping a retry. Keep pending separate |
 | E373 | [Missed likely moves](experiments/E373-expected-choices/RESULT.md) | rejected | D025 June | Conditional feature worsened error by 1.88 at 800–999 against its matched control |
 | E374 | [Inverted ranges](experiments/E374-inverted-ranges/RESULT.md) | rejected | D025 June | Covered 41/45 below 800 but mean rounded width reached 849 overall |
-| E375 | [Interrupted saves](experiments/E375-interrupted-save/plan.md) | registered | Chrome | Test pending updates and competing writers across real storage |
-| E376 | [Learning ranges on the grid](experiments/E376-grid-coverage/plan.md) | registered | D025 June | Bound coverage and learn 50-point grid endpoints within 800 points |
-| E377 | [Broad loss comparison](experiments/E377-broad-tails/plan.md) | registered | D025 June and D026 July | Separate wrong high and low flags, repeated cases and exceptional contrasts |
+| E375 | [Interrupted saves](experiments/E375-interrupted-save/RESULT.md) | diagnostic | Chrome | Stale retries replaced a newer primary even with the same build |
+| E376 | [Learning ranges on the grid](experiments/E376-grid-coverage/RESULT.md) | rejected | D025 June | All bands reached 85% coverage but both middle bands lost on interval cost |
+| E377 | [Broad loss comparison](experiments/E377-broad-tails/RESULT.md) | rejected | D025 June and D026 July | Global SF19 rule flagged the cleaner game low on 16/98 July comparisons below 800 |
+| E378 | [Grid feasibility](experiments/E378-grid-bound/plan.md) | registered | D025 June fit | Can the same cells protect both intermediate groups? |
+| E379 | [Retry from the review](experiments/E379-retry-flow/plan.md) | registered | Chrome | Test the scheduler's last save and rendered retry button |
+| E380 | [Tail information](experiments/E380-tail-information/plan.md) | registered | D025 June fit | Test whether spread and decision counts improve both range limits |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

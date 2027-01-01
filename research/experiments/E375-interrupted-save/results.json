@@ -1,0 +1,500 @@
+{
+  "ref": "4abb197218b25d4acd208cd4269ff9f036ecf54f",
+  "baseline": "04d8d996dccbaa97c8d6e813dfd2006209639aee",
+  "synthetic": true,
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "stable": "241e871b50347f1c2eb6802b697cbac5c7258c81b6f2054172de10ed543afb24",
+  "sessions": [
+    {
+      "run": "research/runs/E375/run-hTlOcM",
+      "started": "2027-01-01T19:28:41.357Z",
+      "finished": "2027-01-01T19:28:47.871Z",
+      "rawSha256": "249212ec9b16ec3837f37f475d15e8d854a6a463484e4f7f111de602b92485c4",
+      "lifecycleSha256": "e85a03ed964f31a7957807f27c06ff12171af6981c312754a97bbaa3580bcfd5",
+      "workers": 0
+    },
+    {
+      "run": "research/runs/E375/run-biMvcl",
+      "started": "2027-01-01T19:28:49.375Z",
+      "finished": "2027-01-01T19:28:56.077Z",
+      "rawSha256": "68f00aefe8763fc1700a3a2bac4dad98411deed2bac48a98c3ed069cc472d2b3",
+      "lifecycleSha256": "e85a03ed964f31a7957807f27c06ff12171af6981c312754a97bbaa3580bcfd5",
+      "workers": 0
+    }
+  ],
+  "rowsPerProfile": [
+    [
+      {
+        "name": "archive",
+        "arm": "stock",
+        "state": "declined",
+        "initial": "nnue",
+        "final": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": null,
+        "retryRetained": null
+      },
+      {
+        "name": "archive",
+        "arm": "guarded",
+        "state": "read-only",
+        "initial": "nnue",
+        "final": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "stale-build",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "nnue",
+        "final": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "awards": [],
+        "pending": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 1
+      },
+      {
+        "name": "stale-build",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "nnue",
+        "final": "nnue",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [
+          0
+        ],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 0
+      },
+      {
+        "name": "stale-score",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [
+          0
+        ],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 0
+      },
+      {
+        "name": "stale-score",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "awards": [],
+        "pending": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 1
+      },
+      {
+        "name": "simultaneous",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "simultaneous",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          2
+        ],
+        "awards": [
+          2
+        ],
+        "pending": [
+          0,
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "same-index",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [
+          0
+        ],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 0
+      },
+      {
+        "name": "same-index",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 1
+      },
+      {
+        "name": "interrupt",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "interrupt",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      }
+    ],
+    [
+      {
+        "name": "archive",
+        "arm": "stock",
+        "state": "declined",
+        "initial": "nnue",
+        "final": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": null,
+        "retryRetained": null
+      },
+      {
+        "name": "archive",
+        "arm": "guarded",
+        "state": "read-only",
+        "initial": "nnue",
+        "final": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "stale-build",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "nnue",
+        "final": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "awards": [],
+        "pending": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 1
+      },
+      {
+        "name": "stale-build",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "nnue",
+        "final": "nnue",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [
+          0
+        ],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 0
+      },
+      {
+        "name": "stale-score",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [
+          0
+        ],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 0
+      },
+      {
+        "name": "stale-score",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "awards": [],
+        "pending": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 1
+      },
+      {
+        "name": "simultaneous",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "simultaneous",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          2
+        ],
+        "awards": [
+          2
+        ],
+        "pending": [
+          0,
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "same-index",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [
+          0
+        ],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 0
+      },
+      {
+        "name": "same-index",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0
+        ],
+        "awards": [],
+        "pending": [
+          2,
+          4,
+          6
+        ],
+        "retryRetained": 1
+      },
+      {
+        "name": "interrupt",
+        "arm": "guarded",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      },
+      {
+        "name": "interrupt",
+        "arm": "stock",
+        "state": "ready",
+        "initial": "sf19lite",
+        "final": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2
+        ],
+        "awards": [
+          0,
+          2
+        ],
+        "pending": [
+          4,
+          6
+        ],
+        "retryRetained": null
+      }
+    ]
+  ]
+}

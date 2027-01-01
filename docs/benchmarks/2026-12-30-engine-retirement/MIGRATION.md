@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-second round · 2027-01-01
+
+* **Protect saved primary reviews before switching engines.** [E375](../../../research/experiments/E375-interrupted-save/RESULT.md) showed that a failed annotation save retried in another open document can overwrite a newer analysis. This also happened with two SF19 reviews. Two disposable Chrome profiles reproduced the behavior with scripted evidence. Compare the exact primary under the library lock and merge only compatible verification changes. A version check alone is insufficient.
+* [Check the scheduler and Retry saving button](../../../research/experiments/E379-retry-flow/plan.md) before choosing a storage fix. Include failures superseded by a later automatic save.
+* [Broad loss labels](../../../research/experiments/E377-broad-tails/RESULT.md) exceeded the below-800 limit in July. Keep those labels out of both rating views.
+* Preserve SF18 metadata readers independently of executable availability. The E375 archive control could restore the old review read-only in the prototype. Never silently verify it with a different build.
+* [Grid ranges](../../../research/experiments/E376-grid-coverage/RESULT.md) reached 85% observed coverage in every June band but averaged 764 points across all players and lost utility for intermediates. No numerical change is approved.
+
 ## Twenty-first round · 2027-01-01
 
 * [Repeat confirmation](../../../research/experiments/E370-repeat-confirmation/RESULT.md) kept 1400–1799 unchanged but made all 12 adjusted estimates worse at 1000–1399. The available reductions were too small to keep half the benefit for either beginner group.
