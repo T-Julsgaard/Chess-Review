@@ -1,0 +1,1127 @@
+{
+  "input": "50d91fc60f2a29c097e0e94fd691e6111ae10f79d7f6f838947ad47764054b47",
+  "proof": [
+    {
+      "k": 0,
+      "train": 6296,
+      "cal": 2101,
+      "held": 2048,
+      "both": {
+        "pairs": 54516,
+        "strata": 14,
+        "people": 2148,
+        "d": 2,
+        "used": 2,
+        "hash": "17e4953ab3560a26287c64dcc5859973c18b31d190f544db24f7d0adf73a965e"
+      },
+      "rich": {
+        "pairs": 54516,
+        "strata": 14,
+        "people": 2148,
+        "d": 183,
+        "used": 183,
+        "hash": "1656be54cce7634ce174399a7712e9e7953497e3873ffc870d770e316a870310"
+      },
+      "calibration": "145c4f25271d904a8ce3d8ddab96db417c0b8d481a61b53a3bab2ed0d7e84a16",
+      "predictions": "f8d55585390d4eb887be48b30a09d6cff36ec19aec4888886a46a087f4a93b87"
+    },
+    {
+      "k": 1,
+      "train": 6184,
+      "cal": 2160,
+      "held": 2101,
+      "both": {
+        "pairs": 50986,
+        "strata": 15,
+        "people": 2161,
+        "d": 2,
+        "used": 2,
+        "hash": "5c1c1af1d69cf8c688068da1deaa7c535136e5f9b2c0d9f410c3c08500adb537"
+      },
+      "rich": {
+        "pairs": 50986,
+        "strata": 15,
+        "people": 2161,
+        "d": 183,
+        "used": 183,
+        "hash": "b23a0ff7be606d08885381e1f65b1756b940cf76702f912f77bf3bbb2dccda15"
+      },
+      "calibration": "61bc06f7f1547e12097cbe557613ba090ac3113a6a0834816688bcfb56ee3839",
+      "predictions": "d86a79ff2cb6f688992346f5ac53ba9fab0c00b4394c52358f215a90763f87ce"
+    },
+    {
+      "k": 2,
+      "train": 6186,
+      "cal": 2099,
+      "held": 2160,
+      "both": {
+        "pairs": 55212,
+        "strata": 14,
+        "people": 2158,
+        "d": 2,
+        "used": 2,
+        "hash": "d7d3f62a7d00fd74d739fe915ef124d8f8bd1152032d6e8d0eedf3a82318d223"
+      },
+      "rich": {
+        "pairs": 55212,
+        "strata": 14,
+        "people": 2158,
+        "d": 183,
+        "used": 183,
+        "hash": "a7a4d17527dc8f737d5f4f38a598d902b464a8866a529e0bfd9974e8d007d47f"
+      },
+      "calibration": "be08b6ec7377c8207dc020e520626710d0f2c65aa0e84ca9ce4edd443fc88242",
+      "predictions": "af455038376182ee6f230912033aa55b96f5d2149177a0d9319bd76d5c2cdff2"
+    },
+    {
+      "k": 3,
+      "train": 6309,
+      "cal": 2037,
+      "held": 2099,
+      "both": {
+        "pairs": 62471,
+        "strata": 13,
+        "people": 2128,
+        "d": 2,
+        "used": 2,
+        "hash": "618612f26f6ee312511383fdf7cfb903aa591e997d9b65beb3053bf6ed04fbe3"
+      },
+      "rich": {
+        "pairs": 62471,
+        "strata": 13,
+        "people": 2128,
+        "d": 183,
+        "used": 183,
+        "hash": "32e7ce99cdda628403de5aa95ca42edeadf3c154fa96e72484ad1cf1e1727ca2"
+      },
+      "calibration": "8e4d49d58a1e411b45b54d751d8f0621f7cade40865b73cdac76696a77174eaa",
+      "predictions": "5fac4c93419bbe2b4999ac43b32af44d55a3b640f95da5b1fa0a91412eb90699"
+    },
+    {
+      "k": 4,
+      "train": 6360,
+      "cal": 2048,
+      "held": 2037,
+      "both": {
+        "pairs": 61159,
+        "strata": 14,
+        "people": 2203,
+        "d": 2,
+        "used": 2,
+        "hash": "c670772fd06730ca10df829269b697d722a51e37f84a61564f04de9dbe81dd3e"
+      },
+      "rich": {
+        "pairs": 61159,
+        "strata": 14,
+        "people": 2203,
+        "d": 183,
+        "used": 183,
+        "hash": "39c3732d962df9ff959d0308de5c221206d78c4fb389482bbe0202814612268b"
+      },
+      "calibration": "2c9e030d1772bf15b857fd45065307028dcadbceac2c82fb7dc0057b4725e50b",
+      "predictions": "3ef7429139ea8d7350d2f365d779aef1e7b1ae39e9f31e3a0197e3d039583739"
+    }
+  ],
+  "pairs": {
+    "below": {
+      "n": 1396,
+      "left": 55,
+      "right": 642,
+      "scores": {
+        "B": 0.45343839541547276,
+        "H": 0.5952722063037249,
+        "both": 0.5959885386819485,
+        "rich": 0.7328080229226361
+      },
+      "change": {
+        "B": {
+          "gain": 0.2793696275071634,
+          "low": 0.12828438948995358,
+          "high": 0.4166666666666667
+        },
+        "H": {
+          "gain": 0.13753581661891123,
+          "low": 0.012406947890818865,
+          "high": 0.24649176327028677
+        },
+        "both": {
+          "gain": 0.13681948424068768,
+          "low": 0.013370865587614356,
+          "high": 0.2462908011869437
+        }
+      },
+      "positive": true
+    },
+    "lower": {
+      "n": 14492,
+      "left": 353,
+      "right": 2487,
+      "scores": {
+        "B": 0.47557272978194864,
+        "H": 0.6070245652773945,
+        "both": 0.6096467016284847,
+        "rich": 0.6426304167816727
+      },
+      "change": {
+        "B": {
+          "gain": 0.167057686999724,
+          "low": 0.11100968965032998,
+          "high": 0.22128435410898778
+        },
+        "H": {
+          "gain": 0.035605851504278196,
+          "low": -0.008387762117566089,
+          "high": 0.07832186882789627
+        },
+        "both": {
+          "gain": 0.03298371515318799,
+          "low": -0.009273875295974787,
+          "high": 0.0755977496483825
+        }
+      },
+      "positive": false
+    }
+  },
+  "scales": {
+    "grid": {
+      "groups": {
+        "below": {
+          "n": 63,
+          "baseline": 397.984126984127,
+          "history": 222.71428571428572,
+          "required": 87.63492063492063,
+          "eligible": 62,
+          "results": {
+            "B": {
+              "mae": 384.4920634920635,
+              "gain": 13.492063492063494,
+              "cuts": 4,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "H": {
+              "mae": 364.6507936507937,
+              "gain": 33.333333333333314,
+              "cuts": 8,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "both": {
+              "mae": 367.8253968253968,
+              "gain": 30.15873015873018,
+              "cuts": 7,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "rich": {
+              "mae": 364.6507936507937,
+              "gain": 33.333333333333314,
+              "cuts": 11,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            }
+          }
+        },
+        "lower": {
+          "n": 363,
+          "baseline": 277.58953168044076,
+          "history": 142.6473829201102,
+          "required": 67.47107438016528,
+          "eligible": 339,
+          "results": {
+            "B": {
+              "mae": 273.6060606060606,
+              "gain": 3.983471074380134,
+              "cuts": 13,
+              "further": 0,
+              "tie": 0,
+              "worse": 2
+            },
+            "H": {
+              "mae": 261.91460055096417,
+              "gain": 15.67493112947659,
+              "cuts": 35,
+              "further": 0,
+              "tie": 0,
+              "worse": 5
+            },
+            "both": {
+              "mae": 264.96143250688704,
+              "gain": 12.628099173553721,
+              "cuts": 30,
+              "further": 0,
+              "tie": 0,
+              "worse": 5
+            },
+            "rich": {
+              "mae": 262.8236914600551,
+              "gain": 14.765840220385655,
+              "cuts": 34,
+              "further": 0,
+              "tie": 0,
+              "worse": 3
+            }
+          }
+        },
+        "midLow": {
+          "n": 2902,
+          "baseline": 164.10578911095797,
+          "history": 182.4724328049621,
+          "required": 0,
+          "eligible": 2027,
+          "results": {
+            "B": {
+              "mae": 163.7226050999311,
+              "gain": 0.38318401102688426,
+              "cuts": 73,
+              "further": 10,
+              "tie": 7,
+              "worse": 26
+            },
+            "H": {
+              "mae": 166.2077877325982,
+              "gain": -2.1019986216402344,
+              "cuts": 71,
+              "further": 18,
+              "tie": 8,
+              "worse": 45
+            },
+            "both": {
+              "mae": 166.55306685044798,
+              "gain": -2.447277739490005,
+              "cuts": 70,
+              "further": 19,
+              "tie": 9,
+              "worse": 47
+            },
+            "rich": {
+              "mae": 165.0616815988973,
+              "gain": -0.9558924879393373,
+              "cuts": 81,
+              "further": 20,
+              "tie": 10,
+              "worse": 42
+            }
+          }
+        },
+        "midHigh": {
+          "n": 4118,
+          "baseline": 129.40335114133075,
+          "history": 173.6155900922778,
+          "required": 0,
+          "eligible": 1504,
+          "results": {
+            "B": {
+              "mae": 130.65735794074794,
+              "gain": -1.2540067994171977,
+              "cuts": 51,
+              "further": 37,
+              "tie": 6,
+              "worse": 43
+            },
+            "H": {
+              "mae": 131.30475959203497,
+              "gain": -1.9014084507042242,
+              "cuts": 38,
+              "further": 28,
+              "tie": 5,
+              "worse": 34
+            },
+            "both": {
+              "mae": 131.0891209324915,
+              "gain": -1.6857697911607659,
+              "cuts": 33,
+              "further": 26,
+              "tie": 4,
+              "worse": 30
+            },
+            "rich": {
+              "mae": 130.7525497814473,
+              "gain": -1.3491986401165548,
+              "cuts": 36,
+              "further": 31,
+              "tie": 4,
+              "worse": 34
+            }
+          }
+        },
+        "upper": {
+          "n": 1496,
+          "baseline": 230.32219251336898,
+          "history": 188.5922459893048,
+          "required": 20.86497326203208,
+          "eligible": 219,
+          "results": {
+            "B": {
+              "mae": 230.72326203208556,
+              "gain": -0.40106951871658225,
+              "cuts": 7,
+              "further": 7,
+              "tie": 0,
+              "worse": 7
+            },
+            "H": {
+              "mae": 230.72326203208556,
+              "gain": -0.40106951871658225,
+              "cuts": 2,
+              "further": 2,
+              "tie": 0,
+              "worse": 2
+            },
+            "both": {
+              "mae": 230.8903743315508,
+              "gain": -0.568181818181813,
+              "cuts": 3,
+              "further": 3,
+              "tie": 0,
+              "worse": 3
+            },
+            "rich": {
+              "mae": 230.4558823529412,
+              "gain": -0.13368983957221303,
+              "cuts": 2,
+              "further": 2,
+              "tie": 0,
+              "worse": 2
+            }
+          }
+        },
+        "high": {
+          "n": 1058,
+          "baseline": 352.0396975425331,
+          "history": 262.23251417769376,
+          "required": 44.90359168241966,
+          "eligible": 90,
+          "results": {
+            "B": {
+              "mae": 352.0869565217391,
+              "gain": -0.047258979206048934,
+              "cuts": 1,
+              "further": 1,
+              "tie": 0,
+              "worse": 1
+            },
+            "H": {
+              "mae": 352.0396975425331,
+              "gain": 0,
+              "cuts": 0,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "both": {
+              "mae": 352.0396975425331,
+              "gain": 0,
+              "cuts": 0,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "rich": {
+              "mae": 352.0869565217391,
+              "gain": -0.047258979206048934,
+              "cuts": 1,
+              "further": 1,
+              "tie": 0,
+              "worse": 1
+            }
+          }
+        },
+        "all": {
+          "n": 10000,
+          "baseline": 185.1976,
+          "history": 186.9872,
+          "required": 0,
+          "eligible": 4241,
+          "results": {
+            "B": {
+              "mae": 185.4382,
+              "gain": -0.2406000000000006,
+              "cuts": 149,
+              "further": 55,
+              "tie": 13,
+              "worse": 79
+            },
+            "H": {
+              "mae": 185.8716,
+              "gain": -0.6740000000000066,
+              "cuts": 154,
+              "further": 48,
+              "tie": 13,
+              "worse": 86
+            },
+            "both": {
+              "mae": 186.0386,
+              "gain": -0.8410000000000082,
+              "cuts": 143,
+              "further": 48,
+              "tie": 13,
+              "worse": 85
+            },
+            "rich": {
+              "mae": 185.3096,
+              "gain": -0.11199999999999477,
+              "cuts": 165,
+              "further": 54,
+              "tie": 14,
+              "worse": 82
+            }
+          }
+        },
+        "under2000": {
+          "n": 8942,
+          "baseline": 165.45716841869827,
+          "history": 178.08432118094387,
+          "required": 0,
+          "eligible": 4151,
+          "results": {
+            "B": {
+              "mae": 165.7206441511966,
+              "gain": -0.26347573249833545,
+              "cuts": 148,
+              "further": 54,
+              "tie": 13,
+              "worse": 78
+            },
+            "H": {
+              "mae": 166.21091478416463,
+              "gain": -0.7537463654663554,
+              "cuts": 154,
+              "further": 48,
+              "tie": 13,
+              "worse": 86
+            },
+            "both": {
+              "mae": 166.39767389845673,
+              "gain": -0.9405054797584569,
+              "cuts": 143,
+              "further": 48,
+              "tie": 13,
+              "worse": 85
+            },
+            "rich": {
+              "mae": 165.5768284500112,
+              "gain": -0.11966003131291814,
+              "cuts": 164,
+              "further": 53,
+              "tie": 14,
+              "worse": 81
+            }
+          }
+        }
+      },
+      "targeted": {
+        "below": {
+          "n": 76,
+          "baseline": 374.67105263157896,
+          "history": 192.53947368421052,
+          "required": 91.06578947368422,
+          "eligible": 72,
+          "results": {
+            "B": {
+              "mae": 370.7236842105263,
+              "gain": 3.9473684210526585,
+              "cuts": 2,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "H": {
+              "mae": 326.17105263157896,
+              "gain": 48.5,
+              "cuts": 13,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "both": {
+              "mae": 331.4342105263158,
+              "gain": 43.23684210526318,
+              "cuts": 12,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            },
+            "rich": {
+              "mae": 349.67105263157896,
+              "gain": 25,
+              "cuts": 7,
+              "further": 0,
+              "tie": 0,
+              "worse": 0
+            }
+          }
+        },
+        "lower": {
+          "n": 369,
+          "baseline": 277.869918699187,
+          "history": 151.19241192411923,
+          "required": 63.338753387533885,
+          "eligible": 344,
+          "results": {
+            "B": {
+              "mae": 271.0189701897019,
+              "gain": 6.850948509485079,
+              "cuts": 19,
+              "further": 0,
+              "tie": 0,
+              "worse": 1
+            },
+            "H": {
+              "mae": 262.9105691056911,
+              "gain": 14.959349593495915,
+              "cuts": 31,
+              "further": 0,
+              "tie": 0,
+              "worse": 5
+            },
+            "both": {
+              "mae": 263.14363143631437,
+              "gain": 14.726287262872631,
+              "cuts": 32,
+              "further": 0,
+              "tie": 0,
+              "worse": 5
+            },
+            "rich": {
+              "mae": 268.2168021680217,
+              "gain": 9.653116531165324,
+              "cuts": 24,
+              "further": 0,
+              "tie": 0,
+              "worse": 3
+            }
+          }
+        }
+      },
+      "checks": {
+        "B": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "H": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "both": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "rich": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        }
+      }
+    },
+    "raw": {
+      "groups": {
+        "below": {
+          "n": 63,
+          "baseline": 399.0568463869069,
+          "history": 218.9503608196767,
+          "required": 90.0532427836151,
+          "eligible": 62,
+          "results": {
+            "B": {
+              "mae": 386.9988402104011,
+              "gain": 12.058006176505785,
+              "cuts": 4,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "H": {
+              "mae": 365.96569116694775,
+              "gain": 33.09115521995915,
+              "cuts": 8,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "both": {
+              "mae": 368.77095731876113,
+              "gain": 30.285889068145764,
+              "cuts": 7,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "rich": {
+              "mae": 365.26861807035687,
+              "gain": 33.78822831655003,
+              "cuts": 11,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            }
+          }
+        },
+        "lower": {
+          "n": 363,
+          "baseline": 279.2674522275362,
+          "history": 141.7989092904489,
+          "required": 68.73427146854364,
+          "eligible": 339,
+          "results": {
+            "B": {
+              "mae": 276.0164353359958,
+              "gain": 3.2510168915403597,
+              "cuts": 13,
+              "further": 0,
+              "tie": null,
+              "worse": 2
+            },
+            "H": {
+              "mae": 263.6765129495472,
+              "gain": 15.59093927798898,
+              "cuts": 35,
+              "further": 0,
+              "tie": null,
+              "worse": 5
+            },
+            "both": {
+              "mae": 266.43934516776653,
+              "gain": 12.82810705976965,
+              "cuts": 30,
+              "further": 0,
+              "tie": null,
+              "worse": 5
+            },
+            "rich": {
+              "mae": 264.24449546936773,
+              "gain": 15.022956758168448,
+              "cuts": 34,
+              "further": 0,
+              "tie": null,
+              "worse": 3
+            }
+          }
+        },
+        "midLow": {
+          "n": 2902,
+          "baseline": 163.98552062184973,
+          "history": 181.57199163778535,
+          "required": 0,
+          "eligible": 2027,
+          "results": {
+            "B": {
+              "mae": 163.98562861919962,
+              "gain": -0.00010799734988609089,
+              "cuts": 73,
+              "further": 14,
+              "tie": null,
+              "worse": 30
+            },
+            "H": {
+              "mae": 166.0778786322286,
+              "gain": -2.0923580103788595,
+              "cuts": 71,
+              "further": 21,
+              "tie": null,
+              "worse": 44
+            },
+            "both": {
+              "mae": 166.38031614878486,
+              "gain": -2.394795526935127,
+              "cuts": 70,
+              "further": 22,
+              "tie": null,
+              "worse": 47
+            },
+            "rich": {
+              "mae": 164.99651813612613,
+              "gain": -1.0109975142763972,
+              "cuts": 81,
+              "further": 19,
+              "tie": null,
+              "worse": 40
+            }
+          }
+        },
+        "midHigh": {
+          "n": 4118,
+          "baseline": 128.44215265457316,
+          "history": 173.45085702012142,
+          "required": 0,
+          "eligible": 1504,
+          "results": {
+            "B": {
+              "mae": 129.58640746855937,
+              "gain": -1.1442548139862083,
+              "cuts": 51,
+              "further": 40,
+              "tie": null,
+              "worse": 43
+            },
+            "H": {
+              "mae": 130.30974704352022,
+              "gain": -1.8675943889470545,
+              "cuts": 38,
+              "further": 29,
+              "tie": null,
+              "worse": 34
+            },
+            "both": {
+              "mae": 130.10424069695225,
+              "gain": -1.6620880423790823,
+              "cuts": 33,
+              "further": 27,
+              "tie": null,
+              "worse": 30
+            },
+            "rich": {
+              "mae": 129.7460532799862,
+              "gain": -1.3039006254130356,
+              "cuts": 36,
+              "further": 31,
+              "tie": null,
+              "worse": 35
+            }
+          }
+        },
+        "upper": {
+          "n": 1496,
+          "baseline": 229.93005184143215,
+          "history": 188.39198132275052,
+          "required": 20.76903525934081,
+          "eligible": 219,
+          "results": {
+            "B": {
+              "mae": 230.19778613766815,
+              "gain": -0.2677342962360001,
+              "cuts": 7,
+              "further": 7,
+              "tie": null,
+              "worse": 7
+            },
+            "H": {
+              "mae": 230.3185477437287,
+              "gain": -0.3884959022965404,
+              "cuts": 2,
+              "further": 2,
+              "tie": null,
+              "worse": 2
+            },
+            "both": {
+              "mae": 230.4906136150915,
+              "gain": -0.5605617736593445,
+              "cuts": 3,
+              "further": 3,
+              "tie": null,
+              "worse": 3
+            },
+            "rich": {
+              "mae": 230.02474259599776,
+              "gain": -0.09469075456561882,
+              "cuts": 2,
+              "further": 2,
+              "tie": null,
+              "worse": 2
+            }
+          }
+        },
+        "high": {
+          "n": 1058,
+          "baseline": 352.1956936914315,
+          "history": 261.7275061444106,
+          "required": 45.23409377351044,
+          "eligible": 90,
+          "results": {
+            "B": {
+              "mae": 352.2212148323577,
+              "gain": -0.025521140926230146,
+              "cuts": 1,
+              "further": 1,
+              "tie": null,
+              "worse": 1
+            },
+            "H": {
+              "mae": 352.1956936914315,
+              "gain": 0,
+              "cuts": 0,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "both": {
+              "mae": 352.1956936914315,
+              "gain": 0,
+              "cuts": 0,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "rich": {
+              "mae": 352.27150198932594,
+              "gain": -0.07580829789446852,
+              "cuts": 1,
+              "further": 1,
+              "tie": null,
+              "worse": 1
+            }
+          }
+        },
+        "all": {
+          "n": 10000,
+          "baseline": 184.79238334374273,
+          "history": 186.5201531305407,
+          "required": 0,
+          "eligible": 4241,
+          "results": {
+            "B": {
+              "mae": 185.1123946523252,
+              "gain": -0.3200113085824796,
+              "cuts": 149,
+              "further": 62,
+              "tie": null,
+              "worse": 83
+            },
+            "H": {
+              "mae": 185.45235462102983,
+              "gain": -0.6599712772870987,
+              "cuts": 154,
+              "further": 52,
+              "tie": null,
+              "worse": 85
+            },
+            "both": {
+              "mae": 185.59919951545132,
+              "gain": -0.80681617170859,
+              "cuts": 143,
+              "further": 52,
+              "tie": null,
+              "worse": 85
+            },
+            "rich": {
+              "mae": 184.88670818601537,
+              "gain": -0.09432484227264126,
+              "cuts": 165,
+              "further": 53,
+              "tie": null,
+              "worse": 81
+            }
+          }
+        },
+        "under2000": {
+          "n": 8942,
+          "baseline": 164.98555015789424,
+          "history": 177.6217658023508,
+          "required": 0,
+          "eligible": 4151,
+          "results": {
+            "B": {
+              "mae": 165.3404049687558,
+              "gain": -0.35485481086155346,
+              "cuts": 148,
+              "further": 61,
+              "tie": null,
+              "worse": 82
+            },
+            "H": {
+              "mae": 165.72360794953713,
+              "gain": -0.7380577916428877,
+              "cuts": 154,
+              "further": 52,
+              "tie": null,
+              "worse": 85
+            },
+            "both": {
+              "mae": 165.88782724546817,
+              "gain": -0.9022770875739354,
+              "cuts": 143,
+              "further": 52,
+              "tie": null,
+              "worse": 85
+            },
+            "rich": {
+              "mae": 165.08206584158393,
+              "gain": -0.0965156836896881,
+              "cuts": 164,
+              "further": 52,
+              "tie": null,
+              "worse": 80
+            }
+          }
+        }
+      },
+      "targeted": {
+        "below": {
+          "n": 76,
+          "baseline": 378.2698753655238,
+          "history": 191.85551910637005,
+          "required": 93.20717812957686,
+          "eligible": 72,
+          "results": {
+            "B": {
+              "mae": 374.8444787042943,
+              "gain": 3.425396661229456,
+              "cuts": 2,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "H": {
+              "mae": 330.9683968638488,
+              "gain": 47.30147850167498,
+              "cuts": 13,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "both": {
+              "mae": 335.4069014957169,
+              "gain": 42.862973869806865,
+              "cuts": 12,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            },
+            "rich": {
+              "mae": 352.6094777374221,
+              "gain": 25.66039762810169,
+              "cuts": 7,
+              "further": 0,
+              "tie": null,
+              "worse": 0
+            }
+          }
+        },
+        "lower": {
+          "n": 369,
+          "baseline": 277.09634664892155,
+          "history": 151.75126812117702,
+          "required": 62.67253926387227,
+          "eligible": 344,
+          "results": {
+            "B": {
+              "mae": 271.29823167257865,
+              "gain": 5.798114976342902,
+              "cuts": 19,
+              "further": 0,
+              "tie": null,
+              "worse": 1
+            },
+            "H": {
+              "mae": 262.77895823540314,
+              "gain": 14.317388413518415,
+              "cuts": 31,
+              "further": 0,
+              "tie": null,
+              "worse": 5
+            },
+            "both": {
+              "mae": 262.92903533186455,
+              "gain": 14.167311317056999,
+              "cuts": 32,
+              "further": 0,
+              "tie": null,
+              "worse": 4
+            },
+            "rich": {
+              "mae": 267.42477367609825,
+              "gain": 9.671572972823299,
+              "cuts": 24,
+              "further": 0,
+              "tie": null,
+              "worse": 3
+            }
+          }
+        }
+      },
+      "checks": {
+        "B": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "H": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "both": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "rich": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "all",
+            "under2000"
+          ],
+          "unsafe": true,
+          "pass": false
+        }
+      }
+    }
+  },
+  "sparse": [
+    "below"
+  ],
+  "status": {
+    "B": "reject",
+    "H": "reject",
+    "both": "reject",
+    "rich": "reject"
+  }
+}

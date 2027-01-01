@@ -72,6 +72,11 @@ using hindsight, retaining half of both beginner gains with a
 nondecreasing cap based on E321 requires at least 168 further cuts
 of low or tied displays. A replacement needs at least 364.
 
+[Training on players with matching displays](experiments/E402-matched-order/RESULT.md)
+separated the smallest beginner group better. At 800–999 the gain
+over the trained control was uncertain. At 1400–1799 the guarded
+rule made 36 cuts and worsened 34 estimates. Reject this adjustment.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

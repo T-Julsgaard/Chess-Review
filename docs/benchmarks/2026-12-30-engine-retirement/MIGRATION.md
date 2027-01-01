@@ -6,6 +6,8 @@
 
 ## Twenty-eighth round · 2027-01-01
 
+* [Tied displays](../../../research/experiments/E402-matched-order/RESULT.md) provided a difficult comparison. The extra features missed the primary ordering check at 800–999. Lowering estimates using that comparison worsened 82 of 165 displays, including 34 of 36 at 1400–1799.
+
 * [Ordering and scale](../../../research/experiments/E401-history-order/RESULT.md) show that E321 plain changed the numbers assigned to ranks far more than it improved beginner ordering. Do not tune a monotone replacement or cap. Both require further cuts even with hindsight.
 
 ## Twenty-seventh round · 2027-01-01
