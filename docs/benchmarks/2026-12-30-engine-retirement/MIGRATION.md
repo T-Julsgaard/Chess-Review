@@ -6,6 +6,8 @@
 
 ## Twenty-seventh round · 2027-01-01
 
+* [History-based ranking](../../../research/experiments/E398-protected-ranks/RESULT.md) allowed 253 changes. One lowered a protected estimate, seven overshot enough to hurt. No single threshold on that ranking can retain the required beginner gains with zero protected cuts. Do not tune the threshold.
+
 * [Attacks from the last opposing move](../../../research/experiments/E397-new-attacks/RESULT.md) supplied too little protection. The extra count still ruled out keeping half the beginner gain under both protected bounds. Reject the correction. These events do not establish mistakes.
 
 * [Agreement across three forecasts](../../../research/experiments/E396-history-cap/RESULT.md) reduced beginner and intermediate errors against current SF19. It left 609 further cuts in 10,000 general games and worsened both groups above 1800. Even perfect information outside blocked cases cannot recover half the beginner gain using monotone reductions from the three gaps. Reject this cap.

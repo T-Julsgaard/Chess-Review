@@ -49,6 +49,10 @@ beginner requirements. Stop tuning this family.
 reduced the number of cuts. The proportion taking an already-low
 or tied score lower was 15.4% compared with 14.5% before. Adding
 the count still left both protected gain ceilings too low.
+[Ranking the same changes by an independent history forecast](experiments/E398-protected-ranks/RESULT.md)
+gave better separation. Eight of 253 changes hurt and both beginner
+targets failed. Any threshold on that score meeting the targets with
+full cuts would lower at least 13 protected estimates.
 
 **What the next decision depends on.**
 
