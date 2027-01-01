@@ -1,10 +1,16 @@
 # Research index
 
-Updated 2026-12-31. [Rating readiness](RATING-REVIEW.md).
+Updated 2027-01-01. [Rating readiness](RATING-REVIEW.md).
+[Recurring mistakes](experiments/E344-persistent-errors/RESULT.md)
+reduced June error by 121 points below 800 and 76 at 800–999.
+Both intermediate bands lost ground. The June selection stayed
+with E315 before the independent July tests. Investigate the size
+of safe changes, information in legal alternatives, and limits
+on what the existing groups can achieve.
 [E340](experiments/E340-peer-perfect/RESULT.md) separated engine
 agreement, human strength and peer support. [E339](experiments/E339-peer-parity/RESULT.md)
 verified compact RMS scoring. [July](datasets/D026-fresh-confirmation/README.md)
-reserves 24,045 games for independent testing.
+has 24,045 verified games for independent testing.
 [E334](experiments/E334-fresh-brilliant-labels/RESULT.md) found seven
 awards tied to unavoidable exposure, all in the middle bands.
 [E333](experiments/E333-fresh-verification/RESULT.md) replicated
@@ -283,16 +289,21 @@ them separate from the coach lineage, even when their E-number is higher.
 | E332 | [Independent offer screen](experiments/E332-fresh-brilliant-offers/RESULT.md) | reproduced | 383,004 August decisions | 119 changes, eight at award checks |
 | E333 | [Independent verification cost](experiments/E333-fresh-verification/RESULT.md) | reproduced | 1,279 selected positions | 144 to 76 disagreements with a million nodes |
 | E334 | [Fresh in-check labels](experiments/E334-fresh-brilliant-labels/RESULT.md) | reproduced | 157 selected decisions | Seven removals, 38 controls preserved |
-| E335 | [RMS Peers confirmation](experiments/E335-peer-confirmation/plan.md) | registered | D026 July | Independent lower-rated performance test |
+| E335 | [RMS Peers confirmation](experiments/E335-peer-confirmation/RESULT.md) | reproduced | D026 July | Below 2000, 65.55% vs 63.92% for E313 and 58.06% for current SF19 |
 | E336 | [Three-game correction risk](experiments/E336-direction-risk/RESULT.md) | development reproduced | 10,000 general June fit, 2,317 calibration | Deferred almost all corrections |
 | E337 | [Isolated Peers projection](experiments/E337-peer-runtime/RESULT.md) | synthetic checks | 14 tests on authored inputs | Lazy loading, retry and isolation |
 | E338 | [Promotion alternatives](experiments/E338-brilliant-promotions/RESULT.md) | reproduced | 18 constructed configurations | Six restored local saves, four with recapture risk |
 | E339 | [Compact Peers parity and cost](experiments/E339-peer-parity/RESULT.md) | reproduced | 5,000 integer queries | Identical behavior, 300,649-byte asset |
 | E340 | [Perfect-play scoring](experiments/E340-peer-perfect/RESULT.md) | reproduced | 48 synthetic SF19 reviews | E315 median 2050 despite perfect agreement |
-| E341 | [One-move response](experiments/E341-move-response/plan.md) | registered | D026 July | Separate true ties from rounding |
-| E344 | [Persistent errors](experiments/E344-persistent-errors/plan.md) | registered | D025 June, D026 July | Learn from mistakes repeated across games |
-| D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336 and E344 |
-| D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | membership reproduced | 8,000 general and 15 extra histories | E335, E336, E341 and E344 |
+| E341 | [One-move response](experiments/E341-move-response/RESULT.md) | reproduced | D026 July | RMS never fell but rose less often than E313. E315 fell visibly 105 times |
+| E342 | [Browser peer delivery](experiments/E342-browser-peers/plan.md) | registered | E339 reference and synthetic reviews | First-load costs, retry and display parity |
+| E343 | [Final Brilliant checks](experiments/E343-deeper-awards/plan.md) | registered | E333 and E334 | Compare final awards at three search budgets |
+| E344 | [Persistent errors](experiments/E344-persistent-errors/RESULT.md) | development reproduced | D025 June, D026 July | June primary lowered 187 already-low or tied displayed estimates |
+| E345 | [Correction sizes](experiments/E345-action-values/plan.md) | registered | D025 June | Learn which fixed shifts help |
+| E346 | [Legal alternatives](experiments/E346-choice-habits/plan.md) | registered | D025 June | Learn move preferences across strength groups |
+| E347 | [Safe correction limits](experiments/E347-safe-capacity/plan.md) | registered | D025 June | Bound achievable beginner gains under individual protections |
+| D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–347 |
+| D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341 and E344 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
 
 ## Registers (continued)
