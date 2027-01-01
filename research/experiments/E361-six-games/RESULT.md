@@ -3,7 +3,7 @@
 2027-01-01 · [Collection](plan.md) · [Analysis](analysis.md) · [Runbook](runbook.md)
 
 **Six games helped intermediate estimates but left the beginner
-problem unresolved.** [Aggregate](train-results.json) · [Main](train.json) · [Replay](train-replay.json)
+problem unresolved.** [Interactive comparison](../E364-history-limits/report.html) · [Aggregate](train-results.json) · [Main](train.json) · [Replay](train-replay.json)
 
 Mean absolute error fell by 10.23 rating points overall, just above the
 10-point target. All five folds improved. Below 800 the estimated

@@ -4,6 +4,11 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twentieth round · 2027-01-01
+
+* [History limits](../../../research/experiments/E364-history-limits/RESULT.md) show that even a hindsight blend of the two three-game estimates leaves 343 points of error below 800. Both estimates were too high for all 57 beginners. [Explore the results](../../../research/experiments/E364-history-limits/report.html).
+* [Startup validation in Chrome](../../../research/experiments/E368-browser-identity/RESULT.md) confirmed that fallback can mix engines. In two profiles the same-build prototype prevented mismatches but deferred work during persistent failures. Require verification tied to the primary build and explicit pending status. Both real engine names matched the expected major during search-free handshakes. The failure trials used scripted responses.
+
 ## Nineteenth round · 2027-01-01
 
 * [Six games](../../../research/experiments/E361-six-games/RESULT.md) reduced error by 10.23 points in 1,500 unstratified histories. Every six-game prediction below 800 was too high, with only 57 players including supplements. Of 539 visible cuts in the general draw, 280 lowered a low or tied estimate further.

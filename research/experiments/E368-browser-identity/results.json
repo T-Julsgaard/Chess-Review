@@ -1,0 +1,754 @@
+{
+  "ref": "bfdb1e8ce8a213405f512e8eca04ac6a01caefb2",
+  "baseline": "9ced9b345738ba26a86d13c34579dbf2a0c94ee8",
+  "queue": "synthetic",
+  "handshake": {
+    "nnue": "Stockfish 18 Lite WASM",
+    "sf19lite": "Stockfish 19 Lite WASM"
+  },
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "stable": "fd32c42cbce297c1ef9f38f5b56319b7d6cf9f13a4f553e94311dc3de323e937",
+  "sessions": [
+    {
+      "run": "research/runs/E368/run-joJvB6",
+      "started": "2027-01-01T18:30:16.488Z",
+      "finished": "2027-01-01T18:31:14.372Z",
+      "rawSha256": "a89cd65a0cfa201207b63391e0d6d5f51327c81e684863b2a59aefaad87ce4ea",
+      "lifecycleSha256": "2e08fe3f6e58dfd0b9fb9decfab45f86dad11e721695d66b15b59b862f585302",
+      "workers": 69
+    },
+    {
+      "run": "research/runs/E368/run-KlfMp1",
+      "started": "2027-01-01T18:31:16.116Z",
+      "finished": "2027-01-01T18:32:09.303Z",
+      "rawSha256": "ff80c000d488d8730bd77f32c95dad53fd8252e209bbed5c41e61baa2b14c5ba",
+      "lifecycleSha256": "839a53d1be6718e8821d99d3ea2dee496613171904e25e9a763ca93a0478646c",
+      "workers": 69
+    }
+  ],
+  "rowsPerProfile": [
+    {
+      "name": "healthy19",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "healthy19",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "healthy18",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 18 NNUE",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "healthy18",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 18 NNUE",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "single-boot-fault",
+      "arm": "stock",
+      "workers": 3,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "single-boot-fault",
+      "arm": "pinned",
+      "workers": 2,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "no-preferred19",
+      "arm": "pinned",
+      "workers": 2,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "no-preferred19",
+      "arm": "stock",
+      "workers": 4,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "no-preferred18",
+      "arm": "stock",
+      "workers": 4,
+      "label": "Stockfish 19 Lite (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "no-preferred18",
+      "arm": "pinned",
+      "workers": 2,
+      "label": "Stockfish 18 NNUE",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "fallback-review",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "fallback-review",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "wrong-major",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "wrong-major",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "no-name",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "no-name",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "renamed-during-search",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "renamed-during-search",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2
+      ],
+      "awards": [
+        0
+      ],
+      "pending": [
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "renamed-then-restored",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2
+      ],
+      "awards": [
+        0
+      ],
+      "pending": [
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "renamed-then-restored",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "no-boot",
+      "arm": "stock",
+      "workers": 2,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "no-boot",
+      "arm": "pinned",
+      "workers": 2,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "two-search-faults",
+      "arm": "pinned",
+      "workers": 3,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6,
+        0,
+        4
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "two-search-faults",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0
+      ],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "dead-at-every-root",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0
+      ],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "dead-at-every-root",
+      "arm": "bounded",
+      "workers": 6,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4,
+        6,
+        0,
+        2
+      ],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "dead-at-every-root",
+      "arm": "pinned",
+      "workers": 3,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2,
+        4
+      ],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "reboot-after-success",
+      "arm": "pinned",
+      "workers": 3,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2
+      ],
+      "awards": [
+        0
+      ],
+      "pending": [
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "reboot-after-success",
+      "arm": "bounded",
+      "workers": 5,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        2,
+        4,
+        6
+      ],
+      "pending": [
+        0
+      ],
+      "mismatchedPathOrKey": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "reboot-after-success",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2
+      ],
+      "awards": [
+        0
+      ],
+      "pending": [
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "cancel-during-boot",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "cancel-during-boot",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "cancel-before-failure",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [],
+      "awards": [],
+      "pending": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "cancel-before-failure",
+      "arm": "bounded",
+      "workers": 3,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "cancel-before-failure",
+      "arm": "stock",
+      "workers": 3,
+      "label": "Stockfish 18 NNUE (fallback)",
+      "order": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "awards": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "pending": [],
+      "mismatchedPathOrKey": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "cancel-during-search",
+      "arm": "stock",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2
+      ],
+      "awards": [
+        0
+      ],
+      "pending": [
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    },
+    {
+      "name": "cancel-during-search",
+      "arm": "pinned",
+      "workers": 1,
+      "label": "Stockfish 19 Lite",
+      "order": [
+        0,
+        2
+      ],
+      "awards": [
+        0
+      ],
+      "pending": [
+        2,
+        4,
+        6
+      ],
+      "mismatchedPathOrKey": []
+    }
+  ]
+}

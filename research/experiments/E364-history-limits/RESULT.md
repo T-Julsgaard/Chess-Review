@@ -1,6 +1,6 @@
 # E364 · How far can history averaging help?
 
-2027-01-01. [Frozen diagnostic](plan.md). [Results](train-results.json) · [Main](train.json) · [Replay](train-replay.json)
+2027-01-01. [Frozen diagnostic](plan.md). [Explore three versus six games](report.html) · [Results](train-results.json) · [Main](train.json) · [Replay](train-replay.json)
 
 **Changing the weight on more games cannot solve the beginner bias.**
 Both blocks overestimated all 57 players below 800. Even a separate
@@ -38,6 +38,29 @@ boundary. It is not a transferable threshold.
 
 Stop tuning a blend of these blocks. Any replacement must change
 the underlying predictions and demonstrate safety on separate people.
+
+## When a lower number helps
+
+The [interactive comparison](report.html) shows directly measured
+effects by model and rating band. In the general draw, 539 E315
+estimates went down on the display. Of those, 238 got closer to the
+recorded rating, 298 moved farther away and three had equal absolute
+error. The safety count of 280 starts at or below the rounded target.
+It is a separate measurement, since even an estimate starting above
+the target can overshoot. Of 222 visible cuts at 1000–1399, 205
+helped. At 1400–1799 just 127 of 321 helped. These are counts in
+the selected band groups, including the supplements.
+
+[Counting rules](breakdown.md) and [generator](report.mjs) were
+frozen at `bfdb1e8c` before computing these joint counts. Both
+original score caches gave identical output. All 48 combinations
+of model, scale and group were checked twice. Use a single logical CPU,
+D001 D002 training preflight and the pinned E281 source, then run
+`node research/experiments/E364-history-limits/report.mjs <E361-id> verify`
+where the ID is the original pair directory name. Use `build` only
+in an export without the saved report. The initial synthetic example
+used 800 as the later block when 700 was required for equal errors.
+The fixture was corrected before the freeze.
 
 ## Reproduction history
 
