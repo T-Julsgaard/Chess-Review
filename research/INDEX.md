@@ -351,6 +351,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E394 | [Wider searches with both engines](experiments/E394-real-lines/RESULT.md) | reproduced | Synthetic controls | 0/148 two-line results survived widening exactly, 148/148 repeated unchanged at the same width |
 | E395 | [Repeated harms from migration](experiments/E395-repeat-harm/RESULT.md) | diagnostic | D018 paired games | For 1,070 players below 2000, 86 saw repeated further cuts. Below 800, 104/147 still had repeated overestimates of 300+ |
 | E396 | [Agreement across three scores](experiments/E396-history-cap/RESULT.md) | rejected | D025 June fit | Three scores reduced average beginner and middle errors but still further lowered 609 displays. Both protected gain ceilings failed |
+| E397 | [Responses to new attacks](experiments/E397-new-attacks/plan.md) | registered | D025 June fit | Test whether legal exposure to the last attacker separates useful and harmful cuts |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
