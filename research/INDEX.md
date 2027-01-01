@@ -302,10 +302,15 @@ them separate from the coach lineage, even when their E-number is higher.
 | E345 | [Correction sizes](experiments/E345-action-values/RESULT.md) | development reproduced | D025 June | None of 196 threshold pairs per objective protected the middle and retained beginner gains |
 | E346 | [Legal alternatives](experiments/E346-choice-habits/RESULT.md) | development reproduced | D025 June | Extra 0.8 points of gain below 2000, interval includes zero |
 | E347 | [Safe correction limits](experiments/E347-safe-capacity/RESULT.md) | development reproduced | D025 June | No safe eight-cell weights for either fixed family on these players |
-| E348 | [Response attribution](experiments/E348-response-attribution/plan.md) | registered | D025 June | Why a single improved decision can lower E315 |
-| E349 | [Time and errors](experiments/E349-time-evidence/plan.md) | registered | D025 June | Compare own clock use and pressure with and without legal choices |
-| E350 | [Positive Peers scores](experiments/E350-peer-tails/plan.md) | registered | D025 June | Separate positive and negative large changes |
+| E348 | [Response attribution](experiments/E348-response-attribution/RESULT.md) | development reproduced | D025 June | 25 visible declines in 2,068 improvements below 2000, largest negative contribution from second-largest loss |
+| E349 | [Time and errors](experiments/E349-time-evidence/RESULT.md) | development reproduced | D025 June | Pace saved about four points below 2000, alignment added no gain and both intermediate bands still lost |
+| E350 | [Positive Peers scores](experiments/E350-peer-tails/RESULT.md) | development reproduced | D025 June | Three extra cleaner and one other +300 flags on 221 exceptional pairs, missed ordering and recovery checks |
 | E351 | [July Brilliant replication](experiments/E351-july-awards/plan.md) | registered | D026 July first games | Repeat screening and final verification on independent players |
+| E352 | [Smaller actions](experiments/E352-marginal-actions/plan.md) | registered | D025 June | Test incremental evidence for each additional cut |
+| E353 | [Monotone loss](experiments/E353-monotone-loss/plan.md) | registered | D025 June first games | Prevent declines after a correction at fixed positions and check estimation error |
+| E354 | [Longer history availability](experiments/E354-history-capacity/plan.md) | registered | D025 June | Count viable extensions to four, five and six games with fresh opponents |
+| E355 | [Cross-engine Peers comparison](experiments/E355-peer-transfer/plan.md) | registered | D018 | Check SF19 ordering against an SF18 criterion |
+| E356 | [Joint safety signals](experiments/E356-joint-safety/plan.md) | registered | D025 June | Compare capacity and transfer of a combined veto |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
