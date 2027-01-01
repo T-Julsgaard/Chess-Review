@@ -5,6 +5,17 @@ import {audit} from '../E322-weighted-histories/audit.mjs';
 import {fold} from '../E344-persistent-errors/cells.mjs';
 
 const each=(list,fn)=>Object.fromEntries(list.map(k=>[k,fn(k)]));
+// The two forecasts have distinct training inputs. Each forecast's own
+// fitted archive is checked against its own record by the study loader.
+export function verifyParents(artifacts,history,risk,features,prior,residual){
+  const subset=paths=>Object.fromEntries(paths.map(path=>{
+    assert.match(artifacts[path],/^[a-f0-9]{64}$/);
+    return [path,artifacts[path]];
+  }));
+  assert.deepEqual(history,subset([features,prior,residual]));
+  assert.deepEqual(risk,subset([features,prior]));
+}
+
 const arms=['none','danger','agreement','joint'];
 const bands=['below','lower'];
 

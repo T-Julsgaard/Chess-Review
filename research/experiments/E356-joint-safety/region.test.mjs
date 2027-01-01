@@ -1,7 +1,19 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fold} from '../E344-persistent-errors/cells.mjs';
-import {candidate,dominates,regions,bound,evaluate} from './region.mjs';
+import {candidate,dominates,regions,bound,evaluate,verifyParents} from './region.mjs';
+
+test('distinct parent inventories exclude sibling fits and reject mismatches',()=>{
+  const common={features:'a'.repeat(64),prior:'b'.repeat(64)};
+  const history={...common,residual:'c'.repeat(64)};
+  const all={...history,historyFit:'d'.repeat(64),riskFit:'e'.repeat(64)};
+  const check=(h,r)=>verifyParents(all,h,r,'features','prior','residual');
+  check(history,common);
+  assert.throws(()=>check({...history,riskFit:all.riskFit},common));
+  assert.throws(()=>check(common,common));
+  assert.throws(()=>check(history,{...common,features:all.prior}));
+  assert.throws(()=>check(history,history));
+});
 
 const row=(x={})=>({B:1200,H:975,P:1000,shipped:1300,danger:.4,gain:.5,y:800,weight:1,...x});
 

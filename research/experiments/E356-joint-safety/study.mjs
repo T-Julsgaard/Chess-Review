@@ -9,7 +9,7 @@ import {predict} from '../E344-persistent-errors/model.mjs';
 import {calibrate as persistenceRules} from '../E344-persistent-errors/cells.mjs';
 import {forecast,calibrate,apply} from '../E336-direction-risk/model.mjs';
 import {audit} from '../E322-weighted-histories/audit.mjs';
-import {evaluate,pairs} from './region.mjs';
+import {evaluate,pairs,verifyParents} from './region.mjs';
 
 const [stage,revision,...extra]=process.argv.slice(2),start=Date.now();
 assert(['main','replay'].includes(stage)&&!extra.length);
@@ -56,12 +56,10 @@ for(const folder of [source,june,earlier,danger]){
   artifacts[path]=train.model.sha256;
 }
 const fitted=await read(source+'/train.json');
-for(const [path,digest] of Object.entries(artifacts)){
-  if(path!==source+'/models.json.gz')assert.equal(fitted.artifacts[path],digest,path);
-}
 const control=await read(source+'/train-results.json'),fit=models[source];
 const risk=await read(danger+'/train.json'),riskControl=await read(danger+'/train-results.json');
-for(const [path,digest] of Object.entries(risk.artifacts))assert.equal(artifacts[path],digest);
+verifyParents(artifacts,fitted.artifacts,risk.artifacts,june+'/features.json.gz',
+  earlier+'/models.json.gz',june+'/models.json.gz');
 assert.deepEqual(models[danger].rules,riskControl.rules);
 assert.equal(models[danger].selected,riskControl.selected);
 assert.deepEqual(fit.rules,control.rules);
