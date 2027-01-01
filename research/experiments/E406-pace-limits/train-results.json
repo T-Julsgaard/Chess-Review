@@ -1,0 +1,186 @@
+{
+  "n": {
+    "below": 63,
+    "lower": 363,
+    "joint": 426
+  },
+  "required": {
+    "below": 5521,
+    "lower": 24492,
+    "joint": 30013
+  },
+  "control": {
+    "common": {
+      "strata": 1,
+      "limits": {
+        "below": {
+          "safe": 150,
+          "maximum": 10900,
+          "minimum": 256
+        },
+        "lower": {
+          "safe": 200,
+          "maximum": 55026,
+          "minimum": 552
+        },
+        "joint": {
+          "safe": 350,
+          "maximum": 65926,
+          "minimum": 487
+        }
+      },
+      "bound": 552,
+      "exact": 552
+    },
+    "fold": {
+      "strata": 5,
+      "limits": {
+        "below": {
+          "safe": 150,
+          "maximum": 10900,
+          "minimum": 141
+        },
+        "lower": {
+          "safe": 290,
+          "maximum": 55026,
+          "minimum": 457
+        },
+        "joint": {
+          "safe": 440,
+          "maximum": 65926,
+          "minimum": 403
+        }
+      },
+      "bound": 457
+    },
+    "display": {
+      "strata": 100,
+      "limits": {
+        "below": {
+          "safe": 3350,
+          "maximum": 10900,
+          "minimum": 8
+        },
+        "lower": {
+          "safe": 6624,
+          "maximum": 55226,
+          "minimum": 86
+        },
+        "joint": {
+          "safe": 9974,
+          "maximum": 66076,
+          "minimum": 69
+        }
+      },
+      "bound": 86
+    },
+    "cell": {
+      "strata": 386,
+      "limits": {
+        "below": {
+          "safe": 6800,
+          "maximum": 10900,
+          "minimum": 0
+        },
+        "lower": {
+          "safe": 21148,
+          "maximum": 55226,
+          "minimum": 5
+        },
+        "joint": {
+          "safe": 27948,
+          "maximum": 66076,
+          "minimum": 2
+        }
+      },
+      "bound": 5
+    }
+  },
+  "pace": {
+    "common": {
+      "strata": 1,
+      "limits": {
+        "below": {
+          "safe": 0,
+          "maximum": 10900,
+          "minimum": 150
+        },
+        "lower": {
+          "safe": 90,
+          "maximum": 55026,
+          "minimum": 357
+        },
+        "joint": {
+          "safe": 90,
+          "maximum": 65926,
+          "minimum": 330
+        }
+      },
+      "bound": 357,
+      "exact": 357
+    },
+    "fold": {
+      "strata": 5,
+      "limits": {
+        "below": {
+          "safe": 850,
+          "maximum": 10900,
+          "minimum": 78
+        },
+        "lower": {
+          "safe": 640,
+          "maximum": 55026,
+          "minimum": 283
+        },
+        "joint": {
+          "safe": 1490,
+          "maximum": 65926,
+          "minimum": 255
+        }
+      },
+      "bound": 283
+    },
+    "display": {
+      "strata": 100,
+      "limits": {
+        "below": {
+          "safe": 4650,
+          "maximum": 10900,
+          "minimum": 4
+        },
+        "lower": {
+          "safe": 7960,
+          "maximum": 55226,
+          "minimum": 56
+        },
+        "joint": {
+          "safe": 12610,
+          "maximum": 66126,
+          "minimum": 47
+        }
+      },
+      "bound": 56
+    },
+    "cell": {
+      "strata": 386,
+      "limits": {
+        "below": {
+          "safe": 7650,
+          "maximum": 10900,
+          "minimum": 0
+        },
+        "lower": {
+          "safe": 26554,
+          "maximum": 55226,
+          "minimum": 0
+        },
+        "joint": {
+          "safe": 34204,
+          "maximum": 66126,
+          "minimum": 0
+        }
+      },
+      "bound": 0
+    }
+  }
+}

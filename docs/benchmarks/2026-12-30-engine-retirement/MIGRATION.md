@@ -4,6 +4,10 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Thirtieth round · 2027-01-02
+
+* [Threshold limits](../../../research/experiments/E406-pace-limits/RESULT.md) rule out a common cutoff on either held ranking. Pace reduced the necessary further cuts from 552 to 357. Only the separate 386-group hindsight check left the two individual targets open.
+
 ## Twenty-ninth round · 2027-01-01
 
 * [July confirmation](../../../research/experiments/E405-july-pace/RESULT.md) reproduced the gain in risk discrimination on separate players (+5.11 percentage points). Reject the 5% rule. Eight of 8,000 estimates changed, with one worse result at 800–999.

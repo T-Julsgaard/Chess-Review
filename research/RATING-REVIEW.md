@@ -95,6 +95,12 @@ rose from 63.07% to 68.18%. The unchanged rule altered just eight
 of 8,000 estimates. One worsened and both beginner targets failed.
 The predicted probabilities remain unsuitable as safety guarantees.
 
+[Testing every shared risk cutoff](experiments/E406-pace-limits/RESULT.md)
+showed that keeping half of both beginner gains would lower at least
+357 already-low or tied displays, even with ideal individual amounts.
+Separate hindsight choices for 386 matching groups left the question
+open under weaker protections. No threshold selected.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
