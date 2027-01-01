@@ -5,6 +5,9 @@ cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
+[Game counts](RATING-COVERAGE.md) · This sprint added 115,350 distinct
+games with engine evidence through D026. Repeated searches count once.
+
 **What the next decision depends on.**
 
 [July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
@@ -14,7 +17,10 @@ current SF19 Peers and 63.92% for E313. On 649 exceptional contrasts,
 RMS reached 69.41%. The cleaner game was 300+ points above the
 rounded account in just 5.24%, down from 7.40% with E313. Most of
 the improvement in large directional gaps came on worse games.
-Track both directions separately. The tactical ordering proxy does
+[A June test](experiments/E350-peer-tails/RESULT.md) boosted three
+more cleaner games past +300 on 221 exceptional pairs, along with
+one additional other game. It missed the ordering checks. Keep RMS
+as the research comparison. The tactical ordering proxy does
 not certify a rating difference or replace independent human judgment.
 
 [Single corrections](experiments/E341-move-response/RESULT.md)
@@ -22,6 +28,10 @@ exposed a different risk. Correcting a major mistake at a fixed
 root lowered the E315 direct display in 105 of 6,966 interventions
 below 2000. RMS never fell but rose less often than E313. These
 are artificial scoring changes with the other roots held fixed.
+[June attribution](experiments/E348-response-attribution/RESULT.md)
+found 25 visible drops in 2,068 cases. The largest negative
+contribution came from how E315 uses the second-largest loss.
+Check both response and strength error before recommending a fix.
 
 [July strength estimates](experiments/E344-persistent-errors/RESULT.md)
 failed both intermediate safeguards against E315. The three-game
@@ -33,6 +43,10 @@ unsafe on display. The [capacity check](experiments/E347-safe-capacity/RESULT.md
 rules out a simple shared weight adjustment for each group on June
 while preserving the promised protections. Keep both raw and visible
 checks against both baselines in future development.
+[Time usage](experiments/E349-time-evidence/RESULT.md) reduced
+error by about four points below 2000 against matched clock-free
+models. Aligning mistakes with pressure did not improve on pace.
+Both full proposals still increased errors at 1400–1799.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -50,7 +64,9 @@ received a cut. Five ended with larger errors and the model made no
 progress below 800. [July](datasets/D026-fresh-confirmation/README.md)
 has now been used for independent player comparisons. [E339](experiments/E339-peer-parity/RESULT.md)
 verified numerical parity for a compact Peers reader with no further
-search. Its in-memory timings do not establish browser response time.
+search. [Isolated browser tests](experiments/E342-browser-peers/RESULT.md)
+measured 17–44 ms first use on this PC. Review time with the
+complete extension remains unmeasured for this candidate.
 
 [E322](experiments/E322-weighted-histories/RESULT.md) showed why
 the overall number can be misleading. A residual model saved 8.2

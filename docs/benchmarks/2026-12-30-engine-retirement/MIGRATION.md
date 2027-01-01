@@ -4,6 +4,14 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Fourteenth round · 2027-01-01
+
+* [Coverage](../../../research/RATING-COVERAGE.md) reached 115,350 newly enrolled games with engine evidence this sprint. The two latest datasets contributed 74,601 of them. A replay, a deeper search or a second engine does not add another game.
+* [Single corrections](../../../research/experiments/E348-response-attribution/RESULT.md) lowered E315 on screen in 25 of 2,068 June games below 2000. The second-largest loss contributed the largest downward movement. Check a predictor constrained to respond consistently at fixed positions, including any cost to the intermediate bands.
+* [Move preferences](../../../research/experiments/E346-choice-habits/RESULT.md) saved 0.8 points of error below 2000 with a paired interval of −0.5 to 2.2. The two intermediate bands still lost against E315. Avoid adding the cost of generating these features on that evidence.
+* [Timing](../../../research/experiments/E349-time-evidence/RESULT.md) helped by about four points below 2000. Aligning time pressure with errors brought no further gains. Both intermediate bands still lost to E315. [Positive Peers scores](../../../research/experiments/E350-peer-tails/RESULT.md) rose past +300 on three more cleaner games and one other game in 221 exceptional contrasts. The paired interval includes zero. Keep RMS for comparison.
+* [Browser tests](../../../research/experiments/E342-browser-peers/RESULT.md) found that a compact RMS Peers reference could load on demand in isolated Chrome and Firefox tests. Cold scoring took 17–44 ms, with no reference requests on the ordinary path. These figures exclude engine analysis and do not establish end-to-end review time.
+
 ## Thirteenth round · 2027-01-01
 
 * [Peer ordering](../../../research/experiments/E335-peer-confirmation/RESULT.md) improved on independent July players. RMS gained 7.49 percentage points over current SF19 below 2000, with half credit for a tie. Gains in large directional gaps came from worse games. Check positive recognition separately. [Single mistakes](../../../research/experiments/E341-move-response/RESULT.md) exposed 105 displayed decreases for E315 on 6,966 controlled improvements below 2000.
