@@ -107,6 +107,11 @@ left the best possible 800–999 improvement at 61.15 of 67.47 points.
 The held timing rule further lowered 195 displays. Stop tuning these
 cutoffs.
 
+[Repeating mistakes outside clock pressure](experiments/E408-unhurried-errors/RESULT.md)
+was common in beginners and intermediate players alike. Lowering all
+3,905 qualifying displays would worsen 2,331. Keep timing as a risk
+signal only.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

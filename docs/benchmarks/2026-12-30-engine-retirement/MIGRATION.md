@@ -4,6 +4,10 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Thirty-first round · 2027-01-02
+
+* [Repeated ordinary-clock mistakes](../../../research/experiments/E408-unhurried-errors/RESULT.md) were too widespread to identify safe reductions. They added little beyond pace and opportunity counts. Reject the extra features.
+
 ## Thirtieth round · 2027-01-02
 
 * [Matched timing support](../../../research/experiments/E407-pace-support/RESULT.md) closes the remaining threshold question for groups with at least two people. The best 800–999 gain then falls short, even with hindsight. The held rule further lowered 195 displays.

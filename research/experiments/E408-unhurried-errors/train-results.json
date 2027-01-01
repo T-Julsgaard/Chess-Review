@@ -1,0 +1,623 @@
+{
+  "input": "293939b0f1d875ba8e7afaccab7ffd19f03f67575e25a8e73d3834cd34c14514",
+  "proof": [
+    {
+      "k": 0,
+      "n": 642,
+      "exposure": "17400e463b03c0f37178b20968c1010bf5cbd6236b96a18d0364f7f6d671b7e1",
+      "repeat": "3e99494f70f55aa85a354a76597fe1d390c9c03532c480f53425cf68c6c35d68",
+      "digest": "48d7366ccff493432699b8dceb1222b6401b9c633ea2668ee7b4ba758a173a83"
+    },
+    {
+      "k": 1,
+      "n": 778,
+      "exposure": "5b7fdb98df92a88e2dc7639924a5a65482d7442ae77af0a1e440a51f7cc3d3fd",
+      "repeat": "88e108160c63e5efd1113a8e03e319a2358f493d3c5b423475c945cd2d89d8e7",
+      "digest": "ee9c585d4f33cec6598e0ef2c2aa38a6925aa3c5146fd3c87eebb73bcb875906"
+    },
+    {
+      "k": 2,
+      "n": 690,
+      "exposure": "4b3886de4a30f38727370c4fe79ef5f0420f79559be0d607002be0f623a21a46",
+      "repeat": "227d35710ec53a3688681f7a16ed1acf0318c25ee3e2f77867e3a2f078220655",
+      "digest": "d807630906c9824e6792df22e2e778fb51425e35ae0076c4e2939de5a712f7e5"
+    },
+    {
+      "k": 3,
+      "n": 1147,
+      "exposure": "1e3fc58782875a098cad52ec3b12bc450b95c1e3993717ce1d3408f6a69e84dc",
+      "repeat": "fcb0641d83e169fff5446eb5bbd331fb9f8550881b6c29ce4ed052add8f0c0c4",
+      "digest": "dde8bbc3960172f577d2accac0a032d06b19b0acfbced46e4dc0012470ec1332"
+    },
+    {
+      "k": 4,
+      "n": 950,
+      "exposure": "8c931d3769bf6d6378bff7a14e03bab23d1f9ff830d84220fce3437342c6ce09",
+      "repeat": "c6ec3167714b8e1535e12f6cb112173f08005d170f077f9be7289e54e79efa07",
+      "digest": "48b9bc032f7b707ee8994af2a5afb8fa94bc596a0d986d59abe6a1ac12e964b8"
+    }
+  ],
+  "comparisons": {
+    "primary": {
+      "brier": {
+        "n": 4207,
+        "informative": 386,
+        "disjoint": null,
+        "control": 0.22203426483359173,
+        "pace": 0.2219786287105941,
+        "gain": 0.00005563612299763765,
+        "lower": -0.00007950552206173436,
+        "upper": 0.00018590680282138956,
+        "support": true
+      },
+      "worse": {
+        "n": 24508,
+        "informative": 244,
+        "disjoint": 1494,
+        "control": 0.6680879712746858,
+        "pace": 0.66904684184756,
+        "gain": 0.0009588705728742486,
+        "lower": -0.00004334070125254627,
+        "upper": 0.0019627855853026617,
+        "support": true
+      },
+      "protected": {
+        "n": 20096,
+        "informative": 229,
+        "disjoint": 1335,
+        "control": 0.6836932722929936,
+        "pace": 0.684812898089172,
+        "gain": 0.001119625796178414,
+        "lower": 0.00007886435331230284,
+        "upper": 0.0021746403479424555,
+        "support": true
+      },
+      "close": {
+        "n": 3424,
+        "informative": 201,
+        "disjoint": null,
+        "control": 0.6507009345794392,
+        "pace": 0.6515771028037384,
+        "gain": 0.0008761682242991453,
+        "lower": -0.0017035775127768314,
+        "upper": 0.0035727045373347625,
+        "support": true
+      }
+    },
+    "full": {
+      "brier": {
+        "n": 4207,
+        "informative": 386,
+        "disjoint": null,
+        "control": 0.22115360375851348,
+        "pace": 0.2219786287105941,
+        "gain": -0.0008250249520806163,
+        "lower": -0.001570618682421061,
+        "upper": -0.00008997428239737206,
+        "support": true
+      },
+      "worse": {
+        "n": 24508,
+        "informative": 244,
+        "disjoint": 1494,
+        "control": 0.6681695772808879,
+        "pace": 0.66904684184756,
+        "gain": 0.0008772645666721424,
+        "lower": -0.003410374489529933,
+        "upper": 0.005047790871751564,
+        "support": true
+      },
+      "protected": {
+        "n": 20096,
+        "informative": 229,
+        "disjoint": 1335,
+        "control": 0.6832951831210191,
+        "pace": 0.684812898089172,
+        "gain": 0.0015177149681528945,
+        "lower": -0.0034135093588932093,
+        "upper": 0.0062544996400287975,
+        "support": true
+      },
+      "close": {
+        "n": 3424,
+        "informative": 201,
+        "disjoint": null,
+        "control": 0.6585864485981309,
+        "pace": 0.6515771028037384,
+        "gain": -0.007009345794392496,
+        "lower": -0.013488080301129234,
+        "upper": -0.0005685048322910744,
+        "support": true
+      }
+    },
+    "control": {
+      "brier": {
+        "n": 4207,
+        "informative": 386,
+        "disjoint": null,
+        "control": 0.22115360375851348,
+        "pace": 0.22203426483359173,
+        "gain": -0.000880661075078254,
+        "lower": -0.0016120171998653563,
+        "upper": -0.00016010384411377644,
+        "support": true
+      },
+      "worse": {
+        "n": 24508,
+        "informative": 244,
+        "disjoint": 1494,
+        "control": 0.6681695772808879,
+        "pace": 0.6680879712746858,
+        "gain": -0.00008160600620210623,
+        "lower": -0.00422802458441612,
+        "upper": 0.00404998842860449,
+        "support": true
+      },
+      "protected": {
+        "n": 20096,
+        "informative": 229,
+        "disjoint": 1335,
+        "control": 0.6832951831210191,
+        "pace": 0.6836932722929936,
+        "gain": 0.00039808917197448057,
+        "lower": -0.004416218034993271,
+        "upper": 0.005052136200055366,
+        "support": true
+      },
+      "close": {
+        "n": 3424,
+        "informative": 201,
+        "disjoint": null,
+        "control": 0.6585864485981309,
+        "pace": 0.6507009345794392,
+        "gain": -0.007885514018691642,
+        "lower": -0.014858327574291638,
+        "upper": -0.0008665511265164644,
+        "support": true
+      }
+    }
+  },
+  "groups": {
+    "below": {
+      "raw": {
+        "n": 63,
+        "supported": 61,
+        "repeats": 60,
+        "admitted": 60,
+        "unconditionalWorse": 0,
+        "unconditionalFurther": 0,
+        "ceiling": 172.77375087623798,
+        "required": 90.05324278361516,
+        "possible": true
+      },
+      "grid": {
+        "n": 63,
+        "supported": 61,
+        "repeats": 60,
+        "admitted": 60,
+        "unconditionalWorse": 0,
+        "unconditionalFurther": 0,
+        "ceiling": 168.25396825396825,
+        "required": 87.63492063492063,
+        "possible": true
+      },
+      "summary": {
+        "contested": {
+          "n": 61,
+          "normal": 1501,
+          "pressure": 20,
+          "events": 462,
+          "ordinary": 456,
+          "games": 154,
+          "expected": 57.95,
+          "flexible": 11,
+          "variable": 1,
+          "repeated": 58
+        },
+        "adverse": {
+          "n": 61,
+          "normal": 4918,
+          "pressure": 155,
+          "events": 137,
+          "ordinary": 132,
+          "games": 81,
+          "expected": 24.855656108597284,
+          "flexible": 135,
+          "variable": 3,
+          "repeated": 25
+        },
+        "loose": {
+          "n": 61,
+          "normal": 4918,
+          "pressure": 155,
+          "events": 97,
+          "ordinary": 94,
+          "games": 63,
+          "expected": 17.285067873303166,
+          "flexible": 89,
+          "variable": 2,
+          "repeated": 17
+        }
+      }
+    },
+    "lower": {
+      "raw": {
+        "n": 363,
+        "supported": 335,
+        "repeats": 314,
+        "admitted": 309,
+        "unconditionalWorse": 22,
+        "unconditionalFurther": 5,
+        "ceiling": 145.2568391531872,
+        "required": 68.73427146854381,
+        "possible": true
+      },
+      "grid": {
+        "n": 363,
+        "supported": 335,
+        "repeats": 314,
+        "admitted": 309,
+        "unconditionalWorse": 25,
+        "unconditionalFurther": 4,
+        "ceiling": 140.67217630853995,
+        "required": 67.47107438016529,
+        "possible": true
+      },
+      "summary": {
+        "contested": {
+          "n": 335,
+          "normal": 9543,
+          "pressure": 69,
+          "events": 2308,
+          "ordinary": 2295,
+          "games": 836,
+          "expected": 310,
+          "flexible": 143,
+          "variable": 0,
+          "repeated": 310
+        },
+        "adverse": {
+          "n": 335,
+          "normal": 26803,
+          "pressure": 626,
+          "events": 476,
+          "ordinary": 460,
+          "games": 365,
+          "expected": 97.91083543055409,
+          "flexible": 455,
+          "variable": 7,
+          "repeated": 98
+        },
+        "loose": {
+          "n": 335,
+          "normal": 26803,
+          "pressure": 626,
+          "events": 327,
+          "ordinary": 315,
+          "games": 274,
+          "expected": 63.14450843842149,
+          "flexible": 305,
+          "variable": 6,
+          "repeated": 63
+        }
+      }
+    },
+    "midLow": {
+      "raw": {
+        "n": 2902,
+        "supported": 2015,
+        "repeats": 1861,
+        "admitted": 1307,
+        "unconditionalWorse": 811,
+        "unconditionalFurther": 439,
+        "ceiling": 47.27880160453115,
+        "required": 0,
+        "possible": true
+      },
+      "grid": {
+        "n": 2902,
+        "supported": 2015,
+        "repeats": 1861,
+        "admitted": 1307,
+        "unconditionalWorse": 813,
+        "unconditionalFurther": 433,
+        "ceiling": 45.50723638869745,
+        "required": 0,
+        "possible": true
+      },
+      "summary": {
+        "contested": {
+          "n": 2015,
+          "normal": 65613,
+          "pressure": 625,
+          "events": 14233,
+          "ordinary": 14106,
+          "games": 5005,
+          "expected": 1843.6298701298701,
+          "flexible": 1011,
+          "variable": 2,
+          "repeated": 1844
+        },
+        "adverse": {
+          "n": 2015,
+          "normal": 168171,
+          "pressure": 5164,
+          "events": 2285,
+          "ordinary": 2197,
+          "games": 1786,
+          "expected": 417.09138355619365,
+          "flexible": 3038,
+          "variable": 45,
+          "repeated": 411
+        },
+        "loose": {
+          "n": 2015,
+          "normal": 168171,
+          "pressure": 5164,
+          "events": 1592,
+          "ordinary": 1539,
+          "games": 1354,
+          "expected": 253.01830228994552,
+          "flexible": 2252,
+          "variable": 32,
+          "repeated": 249
+        }
+      }
+    },
+    "midHigh": {
+      "raw": {
+        "n": 4118,
+        "supported": 1489,
+        "repeats": 1392,
+        "admitted": 217,
+        "unconditionalWorse": 1217,
+        "unconditionalFurther": 1126,
+        "ceiling": 2.6279906380322315,
+        "required": 0,
+        "possible": true
+      },
+      "grid": {
+        "n": 4118,
+        "supported": 1489,
+        "repeats": 1392,
+        "admitted": 217,
+        "unconditionalWorse": 1218,
+        "unconditionalFurther": 1117,
+        "ceiling": 2.7115104419621177,
+        "required": 0,
+        "possible": true
+      },
+      "summary": {
+        "contested": {
+          "n": 1489,
+          "normal": 53772,
+          "pressure": 548,
+          "events": 10183,
+          "ordinary": 10068,
+          "games": 3704,
+          "expected": 1376.7370038458273,
+          "flexible": 950,
+          "variable": 8,
+          "repeated": 1378
+        },
+        "adverse": {
+          "n": 1489,
+          "normal": 126247,
+          "pressure": 4023,
+          "events": 1281,
+          "ordinary": 1222,
+          "games": 1074,
+          "expected": 222.42728218402982,
+          "flexible": 1831,
+          "variable": 28,
+          "repeated": 219
+        },
+        "loose": {
+          "n": 1489,
+          "normal": 126247,
+          "pressure": 4023,
+          "events": 840,
+          "ordinary": 798,
+          "games": 751,
+          "expected": 116.69451183476092,
+          "flexible": 1228,
+          "variable": 18,
+          "repeated": 114
+        }
+      }
+    },
+    "upper": {
+      "raw": {
+        "n": 1496,
+        "supported": 217,
+        "repeats": 199,
+        "admitted": 3,
+        "unconditionalWorse": 196,
+        "unconditionalFurther": 196,
+        "ceiling": 0.10935663659681172,
+        "required": 20.769035259340644,
+        "possible": false
+      },
+      "grid": {
+        "n": 1496,
+        "supported": 217,
+        "repeats": 199,
+        "admitted": 3,
+        "unconditionalWorse": 196,
+        "unconditionalFurther": 195,
+        "ceiling": 0.13368983957219252,
+        "required": 20.864973262032084,
+        "possible": false
+      },
+      "summary": {
+        "contested": {
+          "n": 217,
+          "normal": 7819,
+          "pressure": 54,
+          "events": 1372,
+          "ordinary": 1357,
+          "games": 520,
+          "expected": 199.82142857142856,
+          "flexible": 28,
+          "variable": 1,
+          "repeated": 199
+        },
+        "adverse": {
+          "n": 217,
+          "normal": 17736,
+          "pressure": 531,
+          "events": 162,
+          "ordinary": 151,
+          "games": 139,
+          "expected": 22.42105263157895,
+          "flexible": 269,
+          "variable": 1,
+          "repeated": 22
+        },
+        "loose": {
+          "n": 217,
+          "normal": 17736,
+          "pressure": 531,
+          "events": 106,
+          "ordinary": 98,
+          "games": 96,
+          "expected": 11.421052631578947,
+          "flexible": 165,
+          "variable": 1,
+          "repeated": 11
+        }
+      }
+    },
+    "high": {
+      "raw": {
+        "n": 1058,
+        "supported": 90,
+        "repeats": 79,
+        "admitted": 0,
+        "unconditionalWorse": 79,
+        "unconditionalFurther": 79,
+        "ceiling": 0,
+        "required": 45.234093773510565,
+        "possible": false
+      },
+      "grid": {
+        "n": 1058,
+        "supported": 90,
+        "repeats": 79,
+        "admitted": 0,
+        "unconditionalWorse": 79,
+        "unconditionalFurther": 79,
+        "ceiling": 0,
+        "required": 44.90359168241966,
+        "possible": false
+      },
+      "summary": {
+        "contested": {
+          "n": 90,
+          "normal": 4525,
+          "pressure": 159,
+          "events": 598,
+          "ordinary": 586,
+          "games": 216,
+          "expected": 77.06040591675267,
+          "flexible": 218,
+          "variable": 3,
+          "repeated": 78
+        },
+        "adverse": {
+          "n": 90,
+          "normal": 7817,
+          "pressure": 600,
+          "events": 50,
+          "ordinary": 45,
+          "games": 38,
+          "expected": 4,
+          "flexible": 57,
+          "variable": 0,
+          "repeated": 4
+        },
+        "loose": {
+          "n": 90,
+          "normal": 7817,
+          "pressure": 600,
+          "events": 31,
+          "ordinary": 26,
+          "games": 24,
+          "expected": 2,
+          "flexible": 57,
+          "variable": 0,
+          "repeated": 2
+        }
+      }
+    },
+    "all": {
+      "raw": {
+        "n": 10000,
+        "supported": 4207,
+        "repeats": 3905,
+        "admitted": 1896,
+        "unconditionalWorse": 2325,
+        "unconditionalFurther": 1845,
+        "ceiling": 21.180172414992516,
+        "required": 0,
+        "possible": true
+      },
+      "grid": {
+        "n": 10000,
+        "supported": 4207,
+        "repeats": 3905,
+        "admitted": 1896,
+        "unconditionalWorse": 2331,
+        "unconditionalFurther": 1828,
+        "ceiling": 20.5092,
+        "required": 0,
+        "possible": true
+      },
+      "summary": {
+        "contested": {
+          "n": 4207,
+          "normal": 142773,
+          "pressure": 1475,
+          "events": 29156,
+          "ordinary": 28868,
+          "games": 10435,
+          "expected": 3865.198708463879,
+          "flexible": 2361,
+          "variable": 15,
+          "repeated": 3867
+        },
+        "adverse": {
+          "n": 4207,
+          "normal": 351692,
+          "pressure": 11099,
+          "events": 4391,
+          "ordinary": 4207,
+          "games": 3483,
+          "expected": 788.706209910954,
+          "flexible": 5785,
+          "variable": 84,
+          "repeated": 779
+        },
+        "loose": {
+          "n": 4207,
+          "normal": 351692,
+          "pressure": 11099,
+          "events": 2993,
+          "ordinary": 2870,
+          "games": 2562,
+          "expected": 463.56344306801003,
+          "flexible": 4096,
+          "variable": 59,
+          "repeated": 456
+        }
+      }
+    }
+  },
+  "sparse": [
+    "contested",
+    "adverse",
+    "loose"
+  ],
+  "advance": false,
+  "possible": true
+}
