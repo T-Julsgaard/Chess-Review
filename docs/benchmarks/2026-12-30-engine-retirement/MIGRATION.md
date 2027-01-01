@@ -4,6 +4,10 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-eighth round · 2027-01-01
+
+* [Ordering and scale](../../../research/experiments/E401-history-order/RESULT.md) show that E321 plain changed the numbers assigned to ranks far more than it improved beginner ordering. Do not tune a monotone replacement or cap. Both require further cuts even with hindsight.
+
 ## Twenty-seventh round · 2027-01-01
 
 * [Rating changes](../../../research/experiments/E400-rating-drift/RESULT.md) cannot resolve the conflict between E321 plain and the E315 average. The beginner gains and middle losses persist across all observed target choices. Keep the existing labels.

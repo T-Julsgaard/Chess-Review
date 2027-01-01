@@ -66,6 +66,12 @@ errors under every target within each observed range. In the two
 middle groups 1,608 of 1,669 further cuts remained even at the
 lowest of each player's three ratings.
 
+[Exchanging the order of the two models’ scores](experiments/E401-history-order/RESULT.md)
+attributed just 4 of 135 points saved at 800–999 to ranking. Even
+using hindsight, retaining half of both beginner gains with a
+nondecreasing cap based on E321 requires at least 168 further cuts
+of low or tied displays. A replacement needs at least 364.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
