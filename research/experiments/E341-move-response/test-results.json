@@ -1,0 +1,2888 @@
+{
+  "coverage": {
+    "decisions": 255827,
+    "skipped": 260734,
+    "queries": 412765,
+    "repeated": 36707,
+    "parity": 68
+  },
+  "groups": {
+    "under2000": {
+      "players": 7201,
+      "eligible": 6966,
+      "supported": 6966,
+      "blankWdl": 109,
+      "perfectQuality": 0,
+      "zeroOpportunity": 14,
+      "sameDirection": 6483,
+      "response": {
+        "point": -0.006459948320413436,
+        "lower": -0.012776342233706574,
+        "upper": -0.0002871088142405972
+      },
+      "reason": {
+        "quality": 14,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 399,
+        "changed": 6553
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 6966,
+            "up": 6966,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 100.47779027265892,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 6752,
+            "down": 0,
+            "tied": 214,
+            "down100": 0,
+            "gridOnly": 214,
+            "median": 100,
+            "matchedBefore": 399,
+            "matchedAfter": 350,
+            "remained": 10
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 6966,
+            "up": 6952,
+            "down": 14,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 51.898087181093615,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 5890,
+            "down": 3,
+            "tied": 1073,
+            "down100": 0,
+            "gridOnly": 1073,
+            "median": 50,
+            "matchedBefore": 517,
+            "matchedAfter": 485,
+            "remained": 79
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 6966,
+            "up": 6623,
+            "down": 329,
+            "tied": 14,
+            "down100": 3,
+            "gridOnly": 0,
+            "median": 52.255242051585014,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 5235,
+            "down": 105,
+            "tied": 1626,
+            "down100": 8,
+            "gridOnly": 1612,
+            "median": 50,
+            "matchedBefore": 536,
+            "matchedAfter": 513,
+            "remained": 123
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 6966,
+            "up": 6846,
+            "down": 0,
+            "tied": 120,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 157.69069488407774,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 6815,
+            "down": 0,
+            "tied": 151,
+            "down100": 0,
+            "gridOnly": 31,
+            "median": 150,
+            "matchedBefore": 555,
+            "matchedAfter": 447,
+            "remained": 1
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 6966,
+            "up": 6952,
+            "down": 0,
+            "tied": 14,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 81.19781924335655,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 6598,
+            "down": 0,
+            "tied": 368,
+            "down100": 0,
+            "gridOnly": 354,
+            "median": 100,
+            "matchedBefore": 554,
+            "matchedAfter": 423,
+            "remained": 1
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 6966,
+            "up": 6952,
+            "down": 0,
+            "tied": 14,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 79.3984339344297,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 6585,
+            "down": 0,
+            "tied": 381,
+            "down100": 0,
+            "gridOnly": 367,
+            "median": 100,
+            "matchedBefore": 526,
+            "matchedAfter": 407,
+            "remained": 5
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 6966,
+            "up": 6952,
+            "down": 0,
+            "tied": 14,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 82.31073534597425,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6966,
+            "up": 6553,
+            "down": 0,
+            "tied": 413,
+            "down100": 0,
+            "gridOnly": 399,
+            "median": 100,
+            "matchedBefore": 538,
+            "matchedAfter": 410,
+            "remained": 5
+          }
+        }
+      }
+    },
+    "general": {
+      "players": 8000,
+      "eligible": 7717,
+      "supported": 7717,
+      "blankWdl": 122,
+      "perfectQuality": 0,
+      "zeroOpportunity": 18,
+      "sameDirection": 7176,
+      "response": {
+        "point": -0.00479460930413373,
+        "lower": -0.01075547492548918,
+        "upper": 0.0010366722819748608
+      },
+      "reason": {
+        "quality": 18,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 438,
+        "changed": 7261
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 7717,
+            "up": 7717,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 98.70784883329588,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 7468,
+            "down": 0,
+            "tied": 249,
+            "down100": 0,
+            "gridOnly": 249,
+            "median": 100,
+            "matchedBefore": 424,
+            "matchedAfter": 388,
+            "remained": 14
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 7717,
+            "up": 7702,
+            "down": 15,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 50.44758540431326,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 6456,
+            "down": 4,
+            "tied": 1257,
+            "down100": 0,
+            "gridOnly": 1257,
+            "median": 50,
+            "matchedBefore": 562,
+            "matchedAfter": 543,
+            "remained": 96
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 7717,
+            "up": 7319,
+            "down": 375,
+            "tied": 23,
+            "down100": 3,
+            "gridOnly": 0,
+            "median": 50.77472337333961,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 5709,
+            "down": 117,
+            "tied": 1891,
+            "down100": 11,
+            "gridOnly": 1868,
+            "median": 50,
+            "matchedBefore": 549,
+            "matchedAfter": 529,
+            "remained": 132
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 7717,
+            "up": 7582,
+            "down": 0,
+            "tied": 135,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 158.10770559914135,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 7547,
+            "down": 0,
+            "tied": 170,
+            "down100": 0,
+            "gridOnly": 35,
+            "median": 150,
+            "matchedBefore": 604,
+            "matchedAfter": 492,
+            "remained": 1
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 7717,
+            "up": 7699,
+            "down": 0,
+            "tied": 18,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 80.9297594348576,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 7298,
+            "down": 0,
+            "tied": 419,
+            "down100": 0,
+            "gridOnly": 401,
+            "median": 100,
+            "matchedBefore": 601,
+            "matchedAfter": 448,
+            "remained": 1
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 7717,
+            "up": 7699,
+            "down": 0,
+            "tied": 18,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 79.00812282606853,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 7292,
+            "down": 0,
+            "tied": 425,
+            "down100": 0,
+            "gridOnly": 407,
+            "median": 100,
+            "matchedBefore": 574,
+            "matchedAfter": 443,
+            "remained": 6
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 7717,
+            "up": 7699,
+            "down": 0,
+            "tied": 18,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 82.04556990968763,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 7717,
+            "up": 7261,
+            "down": 0,
+            "tied": 456,
+            "down100": 0,
+            "gridOnly": 438,
+            "median": 100,
+            "matchedBefore": 585,
+            "matchedAfter": 456,
+            "remained": 6
+          }
+        }
+      }
+    },
+    "below": {
+      "players": 121,
+      "eligible": 118,
+      "supported": 118,
+      "blankWdl": 0,
+      "perfectQuality": 0,
+      "zeroOpportunity": 0,
+      "sameDirection": 111,
+      "response": {
+        "point": -0.00847457627118644,
+        "lower": -0.05084745762711865,
+        "upper": 0.03389830508474576
+      },
+      "reason": {
+        "quality": 0,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 9,
+        "changed": 109
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 118,
+            "up": 118,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 163.90882300568217,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 118,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 150,
+            "matchedBefore": 3,
+            "matchedAfter": 0,
+            "remained": 0
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 118,
+            "up": 118,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 70.09860537059365,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 110,
+            "down": 0,
+            "tied": 8,
+            "down100": 0,
+            "gridOnly": 8,
+            "median": 50,
+            "matchedBefore": 7,
+            "matchedAfter": 1,
+            "remained": 0
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 118,
+            "up": 108,
+            "down": 9,
+            "tied": 1,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 47.57454129217933,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 86,
+            "down": 5,
+            "tied": 27,
+            "down100": 0,
+            "gridOnly": 26,
+            "median": 50,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 118,
+            "up": 116,
+            "down": 0,
+            "tied": 2,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 177.45314506669743,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 114,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 2,
+            "median": 150,
+            "matchedBefore": 6,
+            "matchedAfter": 6,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 118,
+            "up": 118,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 87.64300795784015,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 110,
+            "down": 0,
+            "tied": 8,
+            "down100": 0,
+            "gridOnly": 8,
+            "median": 100,
+            "matchedBefore": 12,
+            "matchedAfter": 9,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 118,
+            "up": 118,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 87.00552512034858,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 111,
+            "down": 0,
+            "tied": 7,
+            "down100": 0,
+            "gridOnly": 7,
+            "median": 100,
+            "matchedBefore": 7,
+            "matchedAfter": 6,
+            "remained": 1
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 118,
+            "up": 118,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 87.6773677273506,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 118,
+            "up": 109,
+            "down": 0,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 9,
+            "median": 100,
+            "matchedBefore": 8,
+            "matchedAfter": 7,
+            "remained": 1
+          }
+        }
+      }
+    },
+    "lower": {
+      "players": 418,
+      "eligible": 405,
+      "supported": 405,
+      "blankWdl": 11,
+      "perfectQuality": 0,
+      "zeroOpportunity": 0,
+      "sameDirection": 377,
+      "response": {
+        "point": 0,
+        "lower": -0.024691358024691357,
+        "upper": 0.024691358024691357
+      },
+      "reason": {
+        "quality": 0,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 22,
+        "changed": 383
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 405,
+            "up": 405,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 140.2453462572953,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 394,
+            "down": 0,
+            "tied": 11,
+            "down100": 0,
+            "gridOnly": 11,
+            "median": 150,
+            "matchedBefore": 8,
+            "matchedAfter": 5,
+            "remained": 0
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 405,
+            "up": 405,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 67.94798956835734,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 366,
+            "down": 0,
+            "tied": 39,
+            "down100": 0,
+            "gridOnly": 39,
+            "median": 50,
+            "matchedBefore": 6,
+            "matchedAfter": 10,
+            "remained": 0
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 405,
+            "up": 369,
+            "down": 35,
+            "tied": 1,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 55.604542536889085,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 298,
+            "down": 11,
+            "tied": 96,
+            "down100": 0,
+            "gridOnly": 95,
+            "median": 50,
+            "matchedBefore": 17,
+            "matchedAfter": 7,
+            "remained": 3
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 405,
+            "up": 393,
+            "down": 0,
+            "tied": 12,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 170.9494886567693,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 392,
+            "down": 0,
+            "tied": 13,
+            "down100": 0,
+            "gridOnly": 1,
+            "median": 150,
+            "matchedBefore": 35,
+            "matchedAfter": 31,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 405,
+            "up": 405,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 93.10495195415456,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 383,
+            "down": 0,
+            "tied": 22,
+            "down100": 0,
+            "gridOnly": 22,
+            "median": 100,
+            "matchedBefore": 26,
+            "matchedAfter": 20,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 405,
+            "up": 405,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 93.01058776949594,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 386,
+            "down": 0,
+            "tied": 19,
+            "down100": 0,
+            "gridOnly": 19,
+            "median": 100,
+            "matchedBefore": 20,
+            "matchedAfter": 21,
+            "remained": 0
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 405,
+            "up": 405,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 94.33052451479989,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 405,
+            "up": 383,
+            "down": 0,
+            "tied": 22,
+            "down100": 0,
+            "gridOnly": 22,
+            "median": 100,
+            "matchedBefore": 30,
+            "matchedAfter": 25,
+            "remained": 0
+          }
+        }
+      }
+    },
+    "midLow": {
+      "players": 2561,
+      "eligible": 2479,
+      "supported": 2479,
+      "blankWdl": 41,
+      "perfectQuality": 0,
+      "zeroOpportunity": 3,
+      "sameDirection": 2299,
+      "response": {
+        "point": -0.003227107704719645,
+        "lower": -0.01371520774505849,
+        "upper": 0.007260992335619202
+      },
+      "reason": {
+        "quality": 3,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 136,
+        "changed": 2340
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 2479,
+            "up": 2479,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 111.52038751231657,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 2422,
+            "down": 0,
+            "tied": 57,
+            "down100": 0,
+            "gridOnly": 57,
+            "median": 100,
+            "matchedBefore": 111,
+            "matchedAfter": 60,
+            "remained": 1
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 2479,
+            "up": 2472,
+            "down": 7,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 56.50184673036438,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 2173,
+            "down": 2,
+            "tied": 304,
+            "down100": 0,
+            "gridOnly": 304,
+            "median": 50,
+            "matchedBefore": 165,
+            "matchedAfter": 143,
+            "remained": 9
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 2479,
+            "up": 2354,
+            "down": 121,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 56.30499986124414,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 1928,
+            "down": 43,
+            "tied": 508,
+            "down100": 3,
+            "gridOnly": 504,
+            "median": 50,
+            "matchedBefore": 183,
+            "matchedAfter": 138,
+            "remained": 30
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 2479,
+            "up": 2434,
+            "down": 0,
+            "tied": 45,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 169.82880243609293,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 2422,
+            "down": 0,
+            "tied": 57,
+            "down100": 0,
+            "gridOnly": 12,
+            "median": 150,
+            "matchedBefore": 177,
+            "matchedAfter": 154,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 2479,
+            "up": 2476,
+            "down": 0,
+            "tied": 3,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 83.1325642935708,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 2348,
+            "down": 0,
+            "tied": 131,
+            "down100": 0,
+            "gridOnly": 128,
+            "median": 100,
+            "matchedBefore": 219,
+            "matchedAfter": 153,
+            "remained": 1
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 2479,
+            "up": 2476,
+            "down": 0,
+            "tied": 3,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 82.09063366070859,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 2352,
+            "down": 0,
+            "tied": 127,
+            "down100": 0,
+            "gridOnly": 124,
+            "median": 100,
+            "matchedBefore": 188,
+            "matchedAfter": 153,
+            "remained": 3
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 2479,
+            "up": 2476,
+            "down": 0,
+            "tied": 3,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 83.99465879958052,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2479,
+            "up": 2340,
+            "down": 0,
+            "tied": 139,
+            "down100": 0,
+            "gridOnly": 136,
+            "median": 100,
+            "matchedBefore": 186,
+            "matchedAfter": 152,
+            "remained": 1
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "players": 3062,
+      "eligible": 2964,
+      "supported": 2964,
+      "blankWdl": 47,
+      "perfectQuality": 0,
+      "zeroOpportunity": 9,
+      "sameDirection": 2762,
+      "response": {
+        "point": -0.012145748987854251,
+        "lower": -0.021592442645074223,
+        "upper": -0.002699055330634278
+      },
+      "reason": {
+        "quality": 9,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 177,
+        "changed": 2778
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 2964,
+            "up": 2964,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 91.84603874838433,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2864,
+            "down": 0,
+            "tied": 100,
+            "down100": 0,
+            "gridOnly": 100,
+            "median": 100,
+            "matchedBefore": 210,
+            "matchedAfter": 191,
+            "remained": 6
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 2964,
+            "up": 2959,
+            "down": 5,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 48.83603176922588,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2460,
+            "down": 1,
+            "tied": 503,
+            "down100": 0,
+            "gridOnly": 503,
+            "median": 50,
+            "matchedBefore": 254,
+            "matchedAfter": 258,
+            "remained": 48
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 2964,
+            "up": 2827,
+            "down": 131,
+            "tied": 6,
+            "down100": 3,
+            "gridOnly": 0,
+            "median": 50.57127106512348,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2218,
+            "down": 37,
+            "tied": 709,
+            "down100": 5,
+            "gridOnly": 703,
+            "median": 50,
+            "matchedBefore": 272,
+            "matchedAfter": 301,
+            "remained": 61
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 2964,
+            "up": 2913,
+            "down": 0,
+            "tied": 51,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 150.84881385056008,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2901,
+            "down": 0,
+            "tied": 63,
+            "down100": 0,
+            "gridOnly": 12,
+            "median": 150,
+            "matchedBefore": 251,
+            "matchedAfter": 203,
+            "remained": 1
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 2964,
+            "up": 2955,
+            "down": 0,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 79.96706888345261,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2814,
+            "down": 0,
+            "tied": 150,
+            "down100": 0,
+            "gridOnly": 141,
+            "median": 100,
+            "matchedBefore": 220,
+            "matchedAfter": 163,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 2964,
+            "up": 2955,
+            "down": 0,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 78.59876835680598,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2802,
+            "down": 0,
+            "tied": 162,
+            "down100": 0,
+            "gridOnly": 153,
+            "median": 100,
+            "matchedBefore": 234,
+            "matchedAfter": 165,
+            "remained": 0
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 2964,
+            "up": 2955,
+            "down": 0,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 81.05646692108951,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 2964,
+            "up": 2778,
+            "down": 0,
+            "tied": 186,
+            "down100": 0,
+            "gridOnly": 177,
+            "median": 100,
+            "matchedBefore": 231,
+            "matchedAfter": 160,
+            "remained": 3
+          }
+        }
+      }
+    },
+    "upper": {
+      "players": 1039,
+      "eligible": 1000,
+      "supported": 1000,
+      "blankWdl": 10,
+      "perfectQuality": 0,
+      "zeroOpportunity": 2,
+      "sameDirection": 934,
+      "response": {
+        "point": 0,
+        "lower": -0.016,
+        "upper": 0.016
+      },
+      "reason": {
+        "quality": 2,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 55,
+        "changed": 943
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 1000,
+            "up": 1000,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 87.747275325175,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 954,
+            "down": 0,
+            "tied": 46,
+            "down100": 0,
+            "gridOnly": 46,
+            "median": 100,
+            "matchedBefore": 67,
+            "matchedAfter": 94,
+            "remained": 3
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 1000,
+            "up": 998,
+            "down": 2,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 42.51987715337896,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 781,
+            "down": 0,
+            "tied": 219,
+            "down100": 0,
+            "gridOnly": 219,
+            "median": 50,
+            "matchedBefore": 85,
+            "matchedAfter": 73,
+            "remained": 22
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 1000,
+            "up": 965,
+            "down": 33,
+            "tied": 2,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 45.158572592319956,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 705,
+            "down": 9,
+            "tied": 286,
+            "down100": 0,
+            "gridOnly": 284,
+            "median": 50,
+            "matchedBefore": 64,
+            "matchedAfter": 67,
+            "remained": 29
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 1000,
+            "up": 990,
+            "down": 0,
+            "tied": 10,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 146.2951300961505,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 986,
+            "down": 0,
+            "tied": 14,
+            "down100": 0,
+            "gridOnly": 4,
+            "median": 150,
+            "matchedBefore": 86,
+            "matchedAfter": 53,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 1000,
+            "up": 998,
+            "down": 0,
+            "tied": 2,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 76.58037764479786,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 943,
+            "down": 0,
+            "tied": 57,
+            "down100": 0,
+            "gridOnly": 55,
+            "median": 100,
+            "matchedBefore": 77,
+            "matchedAfter": 78,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 1000,
+            "up": 998,
+            "down": 0,
+            "tied": 2,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 73.71156583970185,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 934,
+            "down": 0,
+            "tied": 66,
+            "down100": 0,
+            "gridOnly": 64,
+            "median": 100,
+            "matchedBefore": 77,
+            "matchedAfter": 62,
+            "remained": 1
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 1000,
+            "up": 998,
+            "down": 0,
+            "tied": 2,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 78.42945955139953,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1000,
+            "up": 943,
+            "down": 0,
+            "tied": 57,
+            "down100": 0,
+            "gridOnly": 55,
+            "median": 100,
+            "matchedBefore": 83,
+            "matchedAfter": 66,
+            "remained": 0
+          }
+        }
+      }
+    },
+    "high": {
+      "players": 799,
+      "eligible": 751,
+      "supported": 751,
+      "blankWdl": 13,
+      "perfectQuality": 0,
+      "zeroOpportunity": 4,
+      "sameDirection": 693,
+      "response": {
+        "point": 0.010652463382157125,
+        "lower": -0.009320905459387484,
+        "upper": 0.03062583222370173
+      },
+      "reason": {
+        "quality": 4,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 39,
+        "changed": 708
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 751,
+            "up": 751,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 83.1900894669659,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 716,
+            "down": 0,
+            "tied": 35,
+            "down100": 0,
+            "gridOnly": 35,
+            "median": 100,
+            "matchedBefore": 25,
+            "matchedAfter": 38,
+            "remained": 4
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 751,
+            "up": 750,
+            "down": 1,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 41.463534948506094,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 566,
+            "down": 1,
+            "tied": 184,
+            "down100": 0,
+            "gridOnly": 184,
+            "median": 50,
+            "matchedBefore": 45,
+            "matchedAfter": 58,
+            "remained": 17
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 751,
+            "up": 696,
+            "down": 46,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 36.547513837786255,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 474,
+            "down": 12,
+            "tied": 265,
+            "down100": 3,
+            "gridOnly": 256,
+            "median": 50,
+            "matchedBefore": 13,
+            "matchedAfter": 16,
+            "remained": 9
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 751,
+            "up": 736,
+            "down": 0,
+            "tied": 15,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 162.12456406233832,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 732,
+            "down": 0,
+            "tied": 19,
+            "down100": 0,
+            "gridOnly": 4,
+            "median": 150,
+            "matchedBefore": 49,
+            "matchedAfter": 45,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 751,
+            "up": 747,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 77.83906696719805,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 700,
+            "down": 0,
+            "tied": 51,
+            "down100": 0,
+            "gridOnly": 47,
+            "median": 100,
+            "matchedBefore": 47,
+            "matchedAfter": 25,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 751,
+            "up": 747,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 75.87495474637035,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 707,
+            "down": 0,
+            "tied": 44,
+            "down100": 0,
+            "gridOnly": 40,
+            "median": 100,
+            "matchedBefore": 48,
+            "matchedAfter": 36,
+            "remained": 1
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 751,
+            "up": 747,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 80.61465418541457,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 751,
+            "up": 708,
+            "down": 0,
+            "tied": 43,
+            "down100": 0,
+            "gridOnly": 39,
+            "median": 100,
+            "matchedBefore": 47,
+            "matchedAfter": 46,
+            "remained": 1
+          }
+        }
+      }
+    },
+    "expanded": {
+      "players": 136,
+      "eligible": 132,
+      "supported": 132,
+      "blankWdl": 0,
+      "perfectQuality": 0,
+      "zeroOpportunity": 0,
+      "sameDirection": 124,
+      "response": {
+        "point": 0,
+        "lower": -0.03787878787878788,
+        "upper": 0.045454545454545456
+      },
+      "reason": {
+        "quality": 0,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 9,
+        "changed": 123
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 132,
+            "up": 132,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 164.54246646931637,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 132,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 150,
+            "matchedBefore": 4,
+            "matchedAfter": 0,
+            "remained": 0
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 132,
+            "up": 132,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 70.09860537059365,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 124,
+            "down": 0,
+            "tied": 8,
+            "down100": 0,
+            "gridOnly": 8,
+            "median": 50,
+            "matchedBefore": 7,
+            "matchedAfter": 1,
+            "remained": 0
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 132,
+            "up": 118,
+            "down": 13,
+            "tied": 1,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 45.96150105173558,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 91,
+            "down": 6,
+            "tied": 35,
+            "down100": 1,
+            "gridOnly": 34,
+            "median": 50,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 132,
+            "up": 130,
+            "down": 0,
+            "tied": 2,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 181.52034915931074,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 128,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 2,
+            "median": 200,
+            "matchedBefore": 6,
+            "matchedAfter": 7,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 132,
+            "up": 132,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 89.12570014164174,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 123,
+            "down": 0,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 9,
+            "median": 100,
+            "matchedBefore": 12,
+            "matchedAfter": 10,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 132,
+            "up": 132,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 87.26928400592124,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 125,
+            "down": 0,
+            "tied": 7,
+            "down100": 0,
+            "gridOnly": 7,
+            "median": 100,
+            "matchedBefore": 8,
+            "matchedAfter": 7,
+            "remained": 1
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 132,
+            "up": 132,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 88.37450312832829,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 132,
+            "up": 123,
+            "down": 0,
+            "tied": 9,
+            "down100": 0,
+            "gridOnly": 9,
+            "median": 100,
+            "matchedBefore": 8,
+            "matchedAfter": 8,
+            "remained": 1
+          }
+        }
+      }
+    },
+    "short": {
+      "players": 1540,
+      "eligible": 1418,
+      "supported": 1418,
+      "blankWdl": 20,
+      "perfectQuality": 0,
+      "zeroOpportunity": 4,
+      "sameDirection": 1402,
+      "response": {
+        "point": -0.009873060648801129,
+        "lower": -0.015514809590973202,
+        "upper": -0.004936530324400564
+      },
+      "reason": {
+        "quality": 4,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 20,
+        "changed": 1394
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 1418,
+            "up": 1418,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 196.32487098391056,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1418,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 200,
+            "matchedBefore": 77,
+            "matchedAfter": 67,
+            "remained": 0
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 1418,
+            "up": 1418,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 91.19628007838685,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1394,
+            "down": 0,
+            "tied": 24,
+            "down100": 0,
+            "gridOnly": 24,
+            "median": 100,
+            "matchedBefore": 97,
+            "matchedAfter": 99,
+            "remained": 3
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 1418,
+            "up": 1341,
+            "down": 77,
+            "tied": 0,
+            "down100": 2,
+            "gridOnly": 0,
+            "median": 70.66067224256915,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1163,
+            "down": 33,
+            "tied": 222,
+            "down100": 6,
+            "gridOnly": 222,
+            "median": 50,
+            "matchedBefore": 97,
+            "matchedAfter": 102,
+            "remained": 14
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 1418,
+            "up": 1393,
+            "down": 0,
+            "tied": 25,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 245.61123168206063,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1381,
+            "down": 0,
+            "tied": 37,
+            "down100": 0,
+            "gridOnly": 12,
+            "median": 250,
+            "matchedBefore": 100,
+            "matchedAfter": 92,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 1418,
+            "up": 1414,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 138.58163966225686,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1408,
+            "down": 0,
+            "tied": 10,
+            "down100": 0,
+            "gridOnly": 6,
+            "median": 150,
+            "matchedBefore": 93,
+            "matchedAfter": 55,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 1418,
+            "up": 1414,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 136.25504358440753,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1408,
+            "down": 0,
+            "tied": 10,
+            "down100": 0,
+            "gridOnly": 6,
+            "median": 150,
+            "matchedBefore": 90,
+            "matchedAfter": 63,
+            "remained": 1
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 1418,
+            "up": 1414,
+            "down": 0,
+            "tied": 4,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 142.65615263856944,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1418,
+            "up": 1394,
+            "down": 0,
+            "tied": 24,
+            "down100": 0,
+            "gridOnly": 20,
+            "median": 150,
+            "matchedBefore": 84,
+            "matchedAfter": 59,
+            "remained": 0
+          }
+        }
+      }
+    },
+    "medium": {
+      "players": 3905,
+      "eligible": 3801,
+      "supported": 3801,
+      "blankWdl": 61,
+      "perfectQuality": 0,
+      "zeroOpportunity": 10,
+      "sameDirection": 3660,
+      "response": {
+        "point": -0.01289134438305709,
+        "lower": -0.019205472244146277,
+        "upper": -0.0068403051828466194
+      },
+      "reason": {
+        "quality": 10,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 122,
+        "changed": 3669
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 3801,
+            "up": 3801,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 94.38455499143947,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 3773,
+            "down": 0,
+            "tied": 28,
+            "down100": 0,
+            "gridOnly": 28,
+            "median": 100,
+            "matchedBefore": 228,
+            "matchedAfter": 195,
+            "remained": 3
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 3801,
+            "up": 3800,
+            "down": 1,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 51.69554695838883,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 3353,
+            "down": 0,
+            "tied": 448,
+            "down100": 0,
+            "gridOnly": 448,
+            "median": 50,
+            "matchedBefore": 288,
+            "matchedAfter": 270,
+            "remained": 36
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 3801,
+            "up": 3637,
+            "down": 161,
+            "tied": 3,
+            "down100": 1,
+            "gridOnly": 0,
+            "median": 52.80390861913179,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 2909,
+            "down": 54,
+            "tied": 838,
+            "down100": 2,
+            "gridOnly": 835,
+            "median": 50,
+            "matchedBefore": 299,
+            "matchedAfter": 283,
+            "remained": 64
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 3801,
+            "up": 3735,
+            "down": 0,
+            "tied": 66,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 159.52024198963136,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 3719,
+            "down": 0,
+            "tied": 82,
+            "down100": 0,
+            "gridOnly": 16,
+            "median": 150,
+            "matchedBefore": 299,
+            "matchedAfter": 251,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 3801,
+            "up": 3791,
+            "down": 0,
+            "tied": 10,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 80.52950541757764,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 3718,
+            "down": 0,
+            "tied": 83,
+            "down100": 0,
+            "gridOnly": 73,
+            "median": 100,
+            "matchedBefore": 315,
+            "matchedAfter": 252,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 3801,
+            "up": 3791,
+            "down": 0,
+            "tied": 10,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 79.11642544489519,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 3711,
+            "down": 0,
+            "tied": 90,
+            "down100": 0,
+            "gridOnly": 80,
+            "median": 100,
+            "matchedBefore": 303,
+            "matchedAfter": 223,
+            "remained": 0
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 3801,
+            "up": 3791,
+            "down": 0,
+            "tied": 10,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 83.53644322519017,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 3801,
+            "up": 3669,
+            "down": 0,
+            "tied": 132,
+            "down100": 0,
+            "gridOnly": 122,
+            "median": 100,
+            "matchedBefore": 300,
+            "matchedAfter": 238,
+            "remained": 4
+          }
+        }
+      }
+    },
+    "long": {
+      "players": 1756,
+      "eligible": 1747,
+      "supported": 1747,
+      "blankWdl": 28,
+      "perfectQuality": 0,
+      "zeroOpportunity": 0,
+      "sameDirection": 1421,
+      "response": {
+        "point": 0.01030337721808815,
+        "lower": -0.01030337721808815,
+        "upper": 0.031482541499713794
+      },
+      "reason": {
+        "quality": 0,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 257,
+        "changed": 1490
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 1747,
+            "up": 1747,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 54.98029115296799,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1561,
+            "down": 0,
+            "tied": 186,
+            "down100": 0,
+            "gridOnly": 186,
+            "median": 50,
+            "matchedBefore": 94,
+            "matchedAfter": 88,
+            "remained": 7
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 1747,
+            "up": 1734,
+            "down": 13,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 32.43829108708633,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1143,
+            "down": 3,
+            "tied": 601,
+            "down100": 0,
+            "gridOnly": 601,
+            "median": 50,
+            "matchedBefore": 132,
+            "matchedAfter": 116,
+            "remained": 40
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 1747,
+            "up": 1645,
+            "down": 91,
+            "tied": 11,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 37.538439634462975,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1163,
+            "down": 18,
+            "tied": 566,
+            "down100": 0,
+            "gridOnly": 555,
+            "median": 50,
+            "matchedBefore": 140,
+            "matchedAfter": 128,
+            "remained": 45
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 1747,
+            "up": 1718,
+            "down": 0,
+            "tied": 29,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 100.42837762386648,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1715,
+            "down": 0,
+            "tied": 32,
+            "down100": 0,
+            "gridOnly": 3,
+            "median": 100,
+            "matchedBefore": 156,
+            "matchedAfter": 104,
+            "remained": 1
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 1747,
+            "up": 1747,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 47.38764679703422,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1472,
+            "down": 0,
+            "tied": 275,
+            "down100": 0,
+            "gridOnly": 275,
+            "median": 50,
+            "matchedBefore": 146,
+            "matchedAfter": 116,
+            "remained": 1
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 1747,
+            "up": 1747,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 46.170311558852745,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1466,
+            "down": 0,
+            "tied": 281,
+            "down100": 0,
+            "gridOnly": 281,
+            "median": 50,
+            "matchedBefore": 133,
+            "matchedAfter": 121,
+            "remained": 4
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 1747,
+            "up": 1747,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 51.02484373735069,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 1747,
+            "up": 1490,
+            "down": 0,
+            "tied": 257,
+            "down100": 0,
+            "gridOnly": 257,
+            "median": 50,
+            "matchedBefore": 154,
+            "matchedAfter": 113,
+            "remained": 1
+          }
+        }
+      }
+    },
+    "moderate": {
+      "players": 516,
+      "eligible": 516,
+      "supported": 516,
+      "blankWdl": 89,
+      "perfectQuality": 0,
+      "zeroOpportunity": 6,
+      "sameDirection": 433,
+      "response": {
+        "point": -0.0872093023255814,
+        "lower": -0.12015503875968993,
+        "upper": -0.05426356589147287
+      },
+      "reason": {
+        "quality": 6,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 99,
+        "changed": 411
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 516,
+            "up": 516,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 115.45026634467013,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 491,
+            "down": 0,
+            "tied": 25,
+            "down100": 0,
+            "gridOnly": 25,
+            "median": 100,
+            "matchedBefore": 29,
+            "matchedAfter": 13,
+            "remained": 0
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 516,
+            "up": 514,
+            "down": 2,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 47.50209619426937,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 414,
+            "down": 0,
+            "tied": 102,
+            "down100": 0,
+            "gridOnly": 102,
+            "median": 50,
+            "matchedBefore": 37,
+            "matchedAfter": 30,
+            "remained": 9
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 516,
+            "up": 446,
+            "down": 66,
+            "tied": 4,
+            "down100": 2,
+            "gridOnly": 0,
+            "median": 34.60692424344927,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 306,
+            "down": 31,
+            "tied": 179,
+            "down100": 3,
+            "gridOnly": 175,
+            "median": 50,
+            "matchedBefore": 33,
+            "matchedAfter": 34,
+            "remained": 9
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 516,
+            "up": 419,
+            "down": 0,
+            "tied": 97,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 109.04297275766442,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 401,
+            "down": 0,
+            "tied": 115,
+            "down100": 0,
+            "gridOnly": 18,
+            "median": 100,
+            "matchedBefore": 8,
+            "matchedAfter": 1,
+            "remained": 0
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 516,
+            "up": 510,
+            "down": 0,
+            "tied": 6,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 67.1868595854711,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 456,
+            "down": 0,
+            "tied": 60,
+            "down100": 0,
+            "gridOnly": 54,
+            "median": 50,
+            "matchedBefore": 23,
+            "matchedAfter": 4,
+            "remained": 1
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 516,
+            "up": 510,
+            "down": 0,
+            "tied": 6,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 65.08969933590936,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 446,
+            "down": 0,
+            "tied": 70,
+            "down100": 0,
+            "gridOnly": 64,
+            "median": 50,
+            "matchedBefore": 29,
+            "matchedAfter": 9,
+            "remained": 1
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 516,
+            "up": 510,
+            "down": 0,
+            "tied": 6,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 55.295105204768106,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 516,
+            "up": 411,
+            "down": 0,
+            "tied": 105,
+            "down100": 0,
+            "gridOnly": 99,
+            "median": 50,
+            "matchedBefore": 23,
+            "matchedAfter": 9,
+            "remained": 1
+          }
+        }
+      }
+    },
+    "major": {
+      "players": 6450,
+      "eligible": 6450,
+      "supported": 6450,
+      "blankWdl": 20,
+      "perfectQuality": 0,
+      "zeroOpportunity": 8,
+      "sameDirection": 6050,
+      "response": {
+        "point": 0,
+        "lower": -0.005736434108527132,
+        "upper": 0.0060465116279069765
+      },
+      "reason": {
+        "quality": 8,
+        "percentile": 0,
+        "numeric": 0,
+        "rounding": 300,
+        "changed": 6142
+      },
+      "byMethod": {
+        "shipped": {
+          "raw": {
+            "n": 6450,
+            "up": 6450,
+            "down": 0,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 99.31870905746803,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 6261,
+            "down": 0,
+            "tied": 189,
+            "down100": 0,
+            "gridOnly": 189,
+            "median": 100,
+            "matchedBefore": 370,
+            "matchedAfter": 337,
+            "remained": 10
+          }
+        },
+        "base": {
+          "raw": {
+            "n": 6450,
+            "up": 6438,
+            "down": 12,
+            "tied": 0,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 52.24159348541434,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 5476,
+            "down": 3,
+            "tied": 971,
+            "down100": 0,
+            "gridOnly": 971,
+            "median": 50,
+            "matchedBefore": 480,
+            "matchedAfter": 455,
+            "remained": 70
+          }
+        },
+        "direct": {
+          "raw": {
+            "n": 6450,
+            "up": 6177,
+            "down": 263,
+            "tied": 10,
+            "down100": 1,
+            "gridOnly": 0,
+            "median": 53.917368328353405,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 4929,
+            "down": 74,
+            "tied": 1447,
+            "down100": 5,
+            "gridOnly": 1437,
+            "median": 50,
+            "matchedBefore": 503,
+            "matchedAfter": 479,
+            "remained": 114
+          }
+        },
+        "current": {
+          "raw": {
+            "n": 6450,
+            "up": 6427,
+            "down": 0,
+            "tied": 23,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 161.40959413029907,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 6414,
+            "down": 0,
+            "tied": 36,
+            "down100": 0,
+            "gridOnly": 13,
+            "median": 150,
+            "matchedBefore": 547,
+            "matchedAfter": 446,
+            "remained": 1
+          }
+        },
+        "fiveSoft": {
+          "raw": {
+            "n": 6450,
+            "up": 6442,
+            "down": 0,
+            "tied": 8,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 82.37681457139149,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 6142,
+            "down": 0,
+            "tied": 308,
+            "down100": 0,
+            "gridOnly": 300,
+            "median": 100,
+            "matchedBefore": 531,
+            "matchedAfter": 419,
+            "remained": 0
+          }
+        },
+        "fresh": {
+          "raw": {
+            "n": 6450,
+            "up": 6442,
+            "down": 0,
+            "tied": 8,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 80.66111639961582,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 6139,
+            "down": 0,
+            "tied": 311,
+            "down100": 0,
+            "gridOnly": 303,
+            "median": 100,
+            "matchedBefore": 497,
+            "matchedAfter": 398,
+            "remained": 4
+          }
+        },
+        "rms": {
+          "raw": {
+            "n": 6450,
+            "up": 6442,
+            "down": 0,
+            "tied": 8,
+            "down100": 0,
+            "gridOnly": 0,
+            "median": 84.58405725232876,
+            "matchedBefore": 0,
+            "matchedAfter": 0,
+            "remained": 0
+          },
+          "shown": {
+            "n": 6450,
+            "up": 6142,
+            "down": 0,
+            "tied": 308,
+            "down100": 0,
+            "gridOnly": 300,
+            "median": 100,
+            "matchedBefore": 515,
+            "matchedAfter": 401,
+            "remained": 4
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "support": true,
+    "raw": true,
+    "shown": true,
+    "visible": false
+  },
+  "pass": false
+}
