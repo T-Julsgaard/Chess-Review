@@ -78,6 +78,8 @@ try {
         tar.exe -xf $tar -C $export
         if ($LASTEXITCODE) { throw 'Extraction failed' }
       }
+      New-Item -ItemType Directory -Path "$export/research/runs/E297" -Force | Out-Null
+      Copy-Item -LiteralPath 'research/runs/E297/prior.json.gz' -Destination "$export/research/runs/E297/prior.json.gz"
       Write-Output $export
       Push-Location $export
       try {

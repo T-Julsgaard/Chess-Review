@@ -61,3 +61,12 @@ run ID and `-Resume` at the same revision. Completed stages recheck
 all hashes, interrupted stages restart in a separate directory.
 Require identical proofs, receipts, scores and aggregate hashes.
 No per-player output, downloads or production changes.
+
+## Admission amendment · 2027-01-01
+
+The first export at `c884abb9` stopped before scoring during the
+D018 roster check. It lacked the E297 exclusion cache. As in
+[E384](../E384-recent-comparison/replay.ps1), copy the pinned local
+`research/runs/E297/prior.json.gz` into each clean export after
+test preflight. The original guarded roster loader must still verify
+the cache. Restart both stages from scratch. No other change.
