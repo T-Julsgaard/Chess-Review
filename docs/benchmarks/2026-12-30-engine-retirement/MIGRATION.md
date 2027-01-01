@@ -4,6 +4,12 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Nineteenth round · 2027-01-01
+
+* [Six games](../../../research/experiments/E361-six-games/RESULT.md) reduced error by 10.23 points in 1,500 unstratified histories. Every six-game prediction below 800 was too high, with only 57 players including supplements. Of 539 visible cuts in the general draw, 280 lowered a low or tied estimate further.
+* [Chrome queue replay](../../../research/experiments/E366-browser-queue/RESULT.md) showed that a failed secondary worker can strand later verification requests. Recovery helped in 32 scripted trials across two isolated profiles. It cannot safely ship alone.
+* [Synthetic startup checks](../../../research/experiments/E367-verification-identity/RESULT.md) revealed a separate risk of combining primary and secondary evidence from different builds. Require same-build evidence, cancellation during startup and clear handling of exhausted retries before promotion. Measure the behavior in a real browser with controlled failures.
+
 ## Eighteenth round · 2027-01-01
 
 * [Independent July replay](../../../research/experiments/E365-extended-verification/RESULT.md) confirmed fewer Brilliant differences against the 1M SF19 comparison. Across 906 decisions the selective 200k policy corrected 81, introduced 20 and left no unresolved requests. Below 2000, disagreements fell from 97 to 41. The reference shares the same engine and cannot certify human judgment.

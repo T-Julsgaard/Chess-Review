@@ -1,0 +1,312 @@
+{
+  "ref": "5f0e35954dc9ac5058fdaaaba0f8fabd358486e1",
+  "baseline": "31582f73a3c858dc8b78103d635e07ec19ccad78",
+  "synthetic": true,
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "stable": "f2f6529beaa89be933376755ca49eb533b1b8d89cf3405bcf2283b48b414e0dd",
+  "sessions": [
+    {
+      "run": "research/runs/E366/run-JgSlYA",
+      "started": "2027-01-01T18:11:35.236Z",
+      "finished": "2027-01-01T18:12:02.137Z",
+      "rawSha256": "d4efd083da59070e892cb45e7eea813fb41c43903af0fccbdfe8d55382213c52",
+      "lifecycleSha256": "ca3a51cebfddbcd6bf8140fb19e61f1db802d8a0c187d7c28720f9e6d73ce4b6",
+      "workers": 32
+    },
+    {
+      "run": "research/runs/E366/run-Wa6Ocx",
+      "started": "2027-01-01T18:12:02.980Z",
+      "finished": "2027-01-01T18:12:29.535Z",
+      "rawSha256": "c6b0f3be42ce3d531d391a0295109a7d5a2573a3e5b0cb4115a96e0f83330dc5",
+      "lifecycleSha256": "cd6dffad8ec5729e7a851f3cecadc1e6081f4fa577fc810ab4467c64268cf95b",
+      "workers": 32
+    }
+  ],
+  "rowsPerProfile": [
+    {
+      "name": "healthy",
+      "arm": "stock",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        0,
+        2
+      ],
+      "awards": [
+        0,
+        2
+      ],
+      "unresolved": [],
+      "afterReset": [],
+      "workers": 1
+    },
+    {
+      "name": "healthy",
+      "arm": "bounded",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        0,
+        2
+      ],
+      "awards": [
+        0,
+        2
+      ],
+      "unresolved": [],
+      "afterReset": [],
+      "workers": 1
+    },
+    {
+      "name": "transient",
+      "arm": "bounded",
+      "first": [
+        0,
+        2,
+        0
+      ],
+      "stored": [
+        0,
+        2
+      ],
+      "awards": [
+        0,
+        2
+      ],
+      "unresolved": [],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "transient",
+      "arm": "stock",
+      "first": [
+        0
+      ],
+      "stored": [],
+      "awards": [],
+      "unresolved": [
+        0,
+        2
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "persistent",
+      "arm": "stock",
+      "first": [
+        0
+      ],
+      "stored": [],
+      "awards": [],
+      "unresolved": [
+        0,
+        2
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "persistent",
+      "arm": "bounded",
+      "first": [
+        0,
+        2,
+        0
+      ],
+      "stored": [
+        2
+      ],
+      "awards": [
+        2
+      ],
+      "unresolved": [
+        0
+      ],
+      "afterReset": [],
+      "workers": 3
+    },
+    {
+      "name": "systemic",
+      "arm": "bounded",
+      "first": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "stored": [],
+      "awards": [],
+      "unresolved": [
+        0,
+        2
+      ],
+      "afterReset": [],
+      "workers": 5
+    },
+    {
+      "name": "systemic",
+      "arm": "stock",
+      "first": [
+        0
+      ],
+      "stored": [],
+      "awards": [],
+      "unresolved": [
+        0,
+        2
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "later",
+      "arm": "stock",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        0
+      ],
+      "awards": [
+        0
+      ],
+      "unresolved": [
+        2
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "later",
+      "arm": "bounded",
+      "first": [
+        0,
+        2,
+        2
+      ],
+      "stored": [
+        0,
+        2
+      ],
+      "awards": [
+        0,
+        2
+      ],
+      "unresolved": [],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "mismatched-depth",
+      "arm": "bounded",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        2
+      ],
+      "awards": [
+        2
+      ],
+      "unresolved": [
+        0
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "mismatched-depth",
+      "arm": "stock",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        2
+      ],
+      "awards": [
+        2
+      ],
+      "unresolved": [
+        0
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "winning-alternative",
+      "arm": "stock",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        0,
+        2
+      ],
+      "awards": [
+        2
+      ],
+      "unresolved": [],
+      "afterReset": [],
+      "workers": 1
+    },
+    {
+      "name": "winning-alternative",
+      "arm": "bounded",
+      "first": [
+        0,
+        2
+      ],
+      "stored": [
+        0,
+        2
+      ],
+      "awards": [
+        2
+      ],
+      "unresolved": [],
+      "afterReset": [],
+      "workers": 1
+    },
+    {
+      "name": "cancel",
+      "arm": "bounded",
+      "first": [
+        0
+      ],
+      "stored": [],
+      "awards": [],
+      "unresolved": [
+        0,
+        2
+      ],
+      "afterReset": [],
+      "workers": 2
+    },
+    {
+      "name": "cancel",
+      "arm": "stock",
+      "first": [
+        0
+      ],
+      "stored": [],
+      "awards": [],
+      "unresolved": [
+        0,
+        2
+      ],
+      "afterReset": [],
+      "workers": 2
+    }
+  ]
+}

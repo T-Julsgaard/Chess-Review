@@ -66,8 +66,12 @@ both out of the comparison UI. [Adaptive training weights](experiments/E362-band
 preserved substantial beginner gains in June, but gave up 3 points
 at 1000–1399 and 12 at 1400–1799 against the direct three-game
 baseline. Of 521 visible intermediate cuts, 246 lowered estimates
-already at or below target. Stop tuning weights on June. Check
-[longer histories](experiments/E361-six-games/RESULT.md) next.
+already at or below target. Stop tuning weights on June.
+[Six-game histories](experiments/E361-six-games/RESULT.md) reduced
+intermediate errors by 12–13 points on a different June cohort.
+Below 800 all 57 six-game estimates still ran high. The average miss
+grew from 385 to 392. That group falls short of the 75-player minimum.
+Do not collect longer histories or change the defaults on this evidence.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
