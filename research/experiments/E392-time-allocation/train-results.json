@@ -1,0 +1,141 @@
+{
+  "initial": {
+    "n": 8960,
+    "bands": {
+      "below": 63,
+      "lower": 358,
+      "midLow": 2903,
+      "midHigh": 4159,
+      "upper": 1477
+    },
+    "counts": {
+      "risk": {
+        "positive": 1291,
+        "other": 3560,
+        "half": 1291,
+        "control": 1283,
+        "S": 1218,
+        "B": 1107
+      },
+      "midLowBelow": {
+        "positive": 2903,
+        "other": 63,
+        "half": 63,
+        "control": 63,
+        "S": 61,
+        "B": 54
+      },
+      "midLowLower": {
+        "positive": 2903,
+        "other": 358,
+        "half": 358,
+        "control": 354,
+        "S": 346,
+        "B": 291
+      },
+      "midHighBelow": {
+        "positive": 4159,
+        "other": 63,
+        "half": 63,
+        "control": 63,
+        "S": 56,
+        "B": 33
+      },
+      "midHighLower": {
+        "positive": 4159,
+        "other": 358,
+        "half": 358,
+        "control": 356,
+        "S": 340,
+        "B": 243
+      }
+    },
+    "needs": {
+      "risk": 100,
+      "midLowBelow": 50,
+      "midLowLower": 50
+    },
+    "short": [],
+    "permitted": true,
+    "candidates": 5141
+  },
+  "reductions": {
+    "n": 8960,
+    "cuts": 5435,
+    "alreadyLow": 1291,
+    "improved": 3560,
+    "ambiguous": 584,
+    "harmfulCross": 700,
+    "gridCross": 550,
+    "raw100": 1104,
+    "shown100": 1214
+  },
+  "timed": {
+    "n": 5113,
+    "bands": {
+      "below": 51,
+      "lower": 313,
+      "midLow": 1922,
+      "midHigh": 2325,
+      "upper": 502
+    },
+    "counts": {
+      "risk": {
+        "positive": 1228,
+        "other": 2667,
+        "half": 1228,
+        "control": 1228,
+        "S": 1183,
+        "B": 1099
+      },
+      "midLowBelow": {
+        "positive": 1922,
+        "other": 51,
+        "half": 51,
+        "control": 51,
+        "S": 51,
+        "B": 49
+      },
+      "midLowLower": {
+        "positive": 1922,
+        "other": 313,
+        "half": 313,
+        "control": 313,
+        "S": 306,
+        "B": 286
+      },
+      "midHighBelow": {
+        "positive": 2325,
+        "other": 51,
+        "half": 51,
+        "control": 51,
+        "S": 42,
+        "B": 30
+      },
+      "midHighLower": {
+        "positive": 2325,
+        "other": 313,
+        "half": 313,
+        "control": 313,
+        "S": 286,
+        "B": 240
+      }
+    },
+    "needs": {
+      "risk": 100,
+      "midLowBelow": 50,
+      "midLowLower": 50
+    },
+    "short": [
+      "midLowBelow"
+    ],
+    "permitted": false,
+    "candidates": 5094
+  },
+  "reasons": {
+    "insufficient roots": 16,
+    "gain": 12
+  },
+  "protocol": "fdb09212ed137b44394201739fadaf5a422827a98a182ed45820b89e959486c5",
+  "stop": "timed support"
+}

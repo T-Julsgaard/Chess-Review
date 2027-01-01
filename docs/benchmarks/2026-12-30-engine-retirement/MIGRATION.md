@@ -6,6 +6,10 @@
 
 ## Twenty-sixth round · 2027-01-01
 
+* [Time allocation](../../../research/experiments/E392-time-allocation/RESULT.md) could support only 49 of 50 required beginner comparisons against 1000–1399. Neither benefit nor harm was estimated.
+
+* [A severe last mistake](../../../research/experiments/E391-terminal-choice/RESULT.md) was confirmed in 19 positions by both engines at both budgets. It raised E315 direct five times. RMS dropped every time at 1500, but only three close controls qualified. Keep strength prediction separate from performance.
+
 * [Saving a third line](../../../research/experiments/E390-line-upgrade/RESULT.md) caused the E382 guard to report a conflict on one tab. A narrow exception passed tagged controls but rejects untagged results and score changes. Test actual search drift. Do not ship either guard.
 
 ## Twenty-fifth round · 2027-01-01

@@ -20,6 +20,12 @@ could keep only 12 of 30 required SF19 Moves only displays within
 200 points for the 63 players below 800. The planned target was 21.
 No filter was trained.
 
+[After 19 first choices](experiments/E391-terminal-choice/RESULT.md),
+a severe last mistake raised E315 direct in 5 of 19 synthetic games.
+Current Moves only and both current and RMS Peers dropped on all 19
+at a 1500 header. The three matched close-alternative controls are
+too few to clear the comparison. Keep E315 out of performance scoring.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
@@ -88,6 +94,8 @@ checks against both baselines in future development.
 [Time usage](experiments/E349-time-evidence/RESULT.md) reduced
 error by about four points below 2000 against matched clock-free
 models. Aligning mistakes with pressure did not improve on pace.
+[Thinking time and choice predictability](experiments/E392-time-allocation/RESULT.md)
+could support only 49 of 50 required pairs below 800. Its effect remains unknown.
 Both full proposals still increased errors at 1400–1799.
 [Smaller adjustments](experiments/E352-marginal-actions/RESULT.md)
 reduced some overshoots, but even a 50-point cut can hurt when
