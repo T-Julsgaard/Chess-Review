@@ -1,0 +1,10 @@
+{
+  "stage": "main",
+  "admission": 173642,
+  "first": 47349,
+  "last": 35520,
+  "refit": 25502,
+  "history": 6626,
+  "durationMs": 297790,
+  "peakKiB": 1026432
+}

@@ -1,0 +1,1253 @@
+{
+  "raw": {
+    "groups": {
+      "general": {
+        "n": 1500,
+        "general": 1500,
+        "baseline": {
+          "mae": 186.26647520872152,
+          "bias": -71.06423722586526
+        },
+        "overlap": {
+          "firstOnly": 39,
+          "lastOnly": 45,
+          "both": 14,
+          "neither": 1402,
+          "rate": 0.009333333333333334,
+          "product": 0.0013897777777777778
+        },
+        "h": {
+          "mae": 186.97861759757848,
+          "bias": -72.76953012069481,
+          "gain": {
+            "players": 1500,
+            "gain": -0.7121423888569075,
+            "lower": -7.138402403931198,
+            "upper": 5.761210269730917
+          },
+          "better": 765,
+          "worse": 735,
+          "cuts": 675,
+          "further": 353,
+          "hurt100": 264,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 188.88735441765857,
+          "bias": -79.5308430357833,
+          "gain": {
+            "players": 1500,
+            "gain": -2.6208792089370663,
+            "lower": -4.907650388976104,
+            "upper": -0.38752821154957157
+          },
+          "better": 14,
+          "worse": 39,
+          "cuts": 53,
+          "further": 21,
+          "hurt100": 29,
+          "newLow": 0,
+          "ceiling": 2.922863300490492
+        },
+        "joint": {
+          "mae": 185.8856746090906,
+          "bias": -73.13639485481887,
+          "gain": {
+            "players": 1500,
+            "gain": 0.3808005996308876,
+            "lower": -0.708772002626978,
+            "upper": 1.5548389362191253
+          },
+          "better": 8,
+          "worse": 6,
+          "cuts": 14,
+          "further": 3,
+          "hurt100": 4,
+          "newLow": 0,
+          "ceiling": 1.2264791142922489
+        },
+        "versusSingle": {
+          "players": 1500,
+          "gain": 3.001679808567953,
+          "lower": 1.1148643790549724,
+          "upper": 4.980609271028624
+        },
+        "removedHelpful": 7,
+        "removedFurther": 18,
+        "overshot": 3
+      },
+      "under2000": {
+        "n": 1322,
+        "general": 1322,
+        "baseline": {
+          "mae": 165.1345466931506,
+          "bias": -34.42096350534124
+        },
+        "overlap": {
+          "firstOnly": 39,
+          "lastOnly": 45,
+          "both": 14,
+          "neither": 1224,
+          "rate": 0.01059001512859304,
+          "product": 0.0017892250544148715
+        },
+        "h": {
+          "mae": 176.54752049718036,
+          "bias": -47.59535297996742,
+          "gain": {
+            "players": 1322,
+            "gain": -11.412973804029603,
+            "lower": -18.1600251441728,
+            "upper": -4.731598048744089
+          },
+          "better": 615,
+          "worse": 707,
+          "cuts": 649,
+          "further": 327,
+          "hurt100": 261,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 168.10831281524256,
+          "bias": -44.027551035505546,
+          "gain": {
+            "players": 1322,
+            "gain": -2.9737661220919813,
+            "lower": -5.556709538686111,
+            "upper": -0.4467133102818869
+          },
+          "better": 14,
+          "worse": 39,
+          "cuts": 53,
+          "further": 21,
+          "hurt100": 29,
+          "newLow": 0,
+          "ceiling": 3.3164107040361106
+        },
+        "joint": {
+          "mae": 164.70247339553615,
+          "bias": -36.772125716710754,
+          "gain": {
+            "players": 1322,
+            "gain": 0.43207329761447155,
+            "lower": -0.8087113888577189,
+            "upper": 1.7773067680375103
+          },
+          "better": 8,
+          "worse": 6,
+          "cuts": 14,
+          "further": 3,
+          "hurt100": 4,
+          "newLow": 0,
+          "ceiling": 1.3916177544919617
+        },
+        "versusSingle": {
+          "players": 1322,
+          "gain": 3.405839419706452,
+          "lower": 1.2837989869653144,
+          "upper": 5.6875490415082375
+        },
+        "removedHelpful": 7,
+        "removedFurther": 18,
+        "overshot": 3
+      },
+      "below": {
+        "n": 57,
+        "general": 2,
+        "baseline": {
+          "mae": 384.5147860909748,
+          "bias": 384.5147860909748
+        },
+        "overlap": {
+          "firstOnly": 7,
+          "lastOnly": 12,
+          "both": 33,
+          "neither": 5,
+          "rate": 0.5789473684210527,
+          "product": 0.5540166204986149
+        },
+        "h": {
+          "mae": 199.12308598570095,
+          "bias": 197.89399576217693,
+          "gain": {
+            "players": 57,
+            "gain": 185.3917001052738,
+            "lower": 160.84988223272074,
+            "upper": 210.49367669052472
+          },
+          "better": 56,
+          "worse": 1,
+          "cuts": 56,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 247.7663113712237,
+          "bias": 246.53722114769968,
+          "gain": {
+            "players": 57,
+            "gain": 136.74847471975104,
+            "lower": 103.54994248946254,
+            "upper": 170.78658505840838
+          },
+          "better": 39,
+          "worse": 0,
+          "cuts": 39,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 137.36301983151304
+        },
+        "joint": {
+          "mae": 302.8610633801533,
+          "bias": 302.8610633801533,
+          "gain": {
+            "players": 57,
+            "gain": 81.65372271082141,
+            "lower": 57.26591380065281,
+            "upper": 107.36052603413621
+          },
+          "better": 32,
+          "worse": 0,
+          "cuts": 32,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 81.65372271082141
+        },
+        "versusSingle": {
+          "players": 57,
+          "gain": -55.09475200892961,
+          "lower": -85.09500839379889,
+          "upper": -29.93988092294567
+        },
+        "removedHelpful": 7,
+        "removedFurther": 0,
+        "overshot": 0
+      },
+      "lower": {
+        "n": 284,
+        "general": 44,
+        "baseline": {
+          "mae": 295.3433180564582,
+          "bias": 294.8024478281183
+        },
+        "overlap": {
+          "firstOnly": 62,
+          "lastOnly": 56,
+          "both": 55,
+          "neither": 111,
+          "rate": 0.1936619718309859,
+          "product": 0.1610171592937909
+        },
+        "h": {
+          "mae": 151.39623133240474,
+          "bias": 117.97877929739902,
+          "gain": {
+            "players": 284,
+            "gain": 143.94708672405352,
+            "lower": 129.18143005788022,
+            "upper": 158.10857757236994
+          },
+          "better": 256,
+          "worse": 28,
+          "cuts": 275,
+          "further": 2,
+          "hurt100": 6,
+          "newLow": 9,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 239.48683147966523,
+          "bias": 206.30279891796476,
+          "gain": {
+            "players": 284,
+            "gain": 55.856486576792925,
+            "lower": 42.57553977809579,
+            "upper": 69.79935355623918
+          },
+          "better": 98,
+          "worse": 18,
+          "cuts": 116,
+          "further": 1,
+          "hurt100": 4,
+          "newLow": 9,
+          "ceiling": 72.17806774347322
+        },
+        "joint": {
+          "mae": 266.5258817844909,
+          "bias": 260.15305537098465,
+          "gain": {
+            "players": 284,
+            "gain": 28.8174362719673,
+            "lower": 19.56436868460846,
+            "upper": 39.0572273988009
+          },
+          "better": 50,
+          "worse": 3,
+          "cuts": 53,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 31.73341436455042
+        },
+        "versusSingle": {
+          "players": 284,
+          "gain": -27.039050304825622,
+          "lower": -38.11047842738164,
+          "upper": -16.769668006040288
+        },
+        "removedHelpful": 52,
+        "removedFurther": 1,
+        "overshot": 3
+      },
+      "midLow": {
+        "n": 583,
+        "general": 343,
+        "baseline": {
+          "mae": 164.66491205164024,
+          "bias": 136.2286189089622
+        },
+        "overlap": {
+          "firstOnly": 43,
+          "lastOnly": 46,
+          "both": 12,
+          "neither": 482,
+          "rate": 0.02058319039451115,
+          "product": 0.00938541700378653
+        },
+        "h": {
+          "mae": 183.7977832540392,
+          "bias": 40.373767355780146,
+          "gain": {
+            "players": 583,
+            "gain": -19.13287120239858,
+            "lower": -30.16591715160265,
+            "upper": -7.928750981479105
+          },
+          "better": 260,
+          "worse": 323,
+          "cuts": 448,
+          "further": 93,
+          "hurt100": 143,
+          "newLow": 1,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 181.0649023134114,
+          "bias": 113.75754766766076,
+          "gain": {
+            "players": 583,
+            "gain": -16.399990261771134,
+            "lower": -22.076069575464015,
+            "upper": -11.291199457808723
+          },
+          "better": 1,
+          "worse": 54,
+          "cuts": 55,
+          "further": 29,
+          "hurt100": 43,
+          "newLow": 1,
+          "ceiling": 3.0355404897651757
+        },
+        "joint": {
+          "mae": 167.63074881653355,
+          "bias": 132.29012264243562,
+          "gain": {
+            "players": 583,
+            "gain": -2.9658367648932784,
+            "lower": -5.383551139004601,
+            "upper": -1.040740030512126
+          },
+          "better": 0,
+          "worse": 12,
+          "cuts": 12,
+          "further": 7,
+          "hurt100": 8,
+          "newLow": 0,
+          "ceiling": 0.4863297508166785
+        },
+        "versusSingle": {
+          "players": 583,
+          "gain": 13.434153496877864,
+          "lower": 8.861714857977068,
+          "upper": 18.585792246945047
+        },
+        "removedHelpful": 1,
+        "removedFurther": 22,
+        "overshot": 5
+      },
+      "midHigh": {
+        "n": 856,
+        "general": 676,
+        "baseline": {
+          "mae": 127.60822250568887,
+          "bias": -69.49520815395124
+        },
+        "overlap": {
+          "firstOnly": 5,
+          "lastOnly": 8,
+          "both": 0,
+          "neither": 843,
+          "rate": 0,
+          "product": 0.00005458992051707572
+        },
+        "h": {
+          "mae": 165.22960757085696,
+          "bias": -56.4317659955528,
+          "gain": {
+            "players": 856,
+            "gain": -37.62138506516811,
+            "lower": -44.6094174037847,
+            "upper": -30.609975685184036
+          },
+          "better": 305,
+          "worse": 551,
+          "cuts": 359,
+          "further": 267,
+          "hurt100": 203,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 129.1251906106901,
+          "bias": -71.01217625895258,
+          "gain": {
+            "players": 856,
+            "gain": -1.5169681050013388,
+            "lower": -3.343215667675791,
+            "upper": -0.26364082072485623
+          },
+          "better": 0,
+          "worse": 5,
+          "cuts": 5,
+          "further": 5,
+          "hurt100": 5,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "joint": {
+          "mae": 127.60822250568887,
+          "bias": -69.49520815395124,
+          "gain": {
+            "players": 856,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "versusSingle": {
+          "players": 856,
+          "gain": 1.5169681050013388,
+          "lower": 0.26364082072485623,
+          "upper": 3.343215667675791
+        },
+        "removedHelpful": 0,
+        "removedFurther": 5,
+        "overshot": 0
+      },
+      "upper": {
+        "n": 257,
+        "general": 257,
+        "baseline": {
+          "mae": 242.5370478040536,
+          "bias": -239.995216626925
+        },
+        "overlap": {
+          "firstOnly": 0,
+          "lastOnly": 0,
+          "both": 0,
+          "neither": 257,
+          "rate": 0,
+          "product": 0
+        },
+        "h": {
+          "mae": 207.71812279066225,
+          "bias": -184.5214367350488,
+          "gain": {
+            "players": 257,
+            "gain": 34.81892501339134,
+            "lower": 21.008400507858468,
+            "upper": 48.20867313745422
+          },
+          "better": 176,
+          "worse": 81,
+          "cuts": 64,
+          "further": 64,
+          "hurt100": 24,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 242.5370478040536,
+          "bias": -239.995216626925,
+          "gain": {
+            "players": 257,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "joint": {
+          "mae": 242.5370478040536,
+          "bias": -239.995216626925,
+          "gain": {
+            "players": 257,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "versusSingle": {
+          "players": 257,
+          "gain": 0,
+          "lower": 0,
+          "upper": 0
+        },
+        "removedHelpful": 0,
+        "removedFurther": 0,
+        "overshot": 0
+      },
+      "high": {
+        "n": 178,
+        "general": 178,
+        "baseline": {
+          "mae": 343.21259598166745,
+          "bias": -343.21259598166745
+        },
+        "overlap": {
+          "firstOnly": 0,
+          "lastOnly": 0,
+          "both": 0,
+          "neither": 178,
+          "rate": 0,
+          "product": 0
+        },
+        "h": {
+          "mae": 264.45002415221944,
+          "bias": -259.7372951771082,
+          "gain": {
+            "players": 178,
+            "gain": 78.76257182944802,
+            "lower": 66.46616119572724,
+            "upper": 90.69312492148927
+          },
+          "better": 150,
+          "worse": 28,
+          "cuts": 26,
+          "further": 26,
+          "hurt100": 3,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 343.21259598166745,
+          "bias": -343.21259598166745,
+          "gain": {
+            "players": 178,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "joint": {
+          "mae": 343.21259598166745,
+          "bias": -343.21259598166745,
+          "gain": {
+            "players": 178,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "versusSingle": {
+          "players": 178,
+          "gain": 0,
+          "lower": 0,
+          "upper": 0
+        },
+        "removedHelpful": 0,
+        "removedFurther": 0,
+        "overshot": 0
+      }
+    },
+    "failures": [
+      "below target",
+      "lower target",
+      "under2000 lower bound",
+      "midLow average",
+      "further cuts"
+    ],
+    "allActions": {
+      "cuts": 97,
+      "further": 7
+    }
+  },
+  "shown": {
+    "groups": {
+      "general": {
+        "n": 1500,
+        "general": 1500,
+        "baseline": {
+          "mae": 186.82733333333334,
+          "bias": -71.30333333333333
+        },
+        "overlap": {
+          "firstOnly": 39,
+          "lastOnly": 45,
+          "both": 14,
+          "neither": 1402,
+          "rate": 0.009333333333333334,
+          "product": 0.0013897777777777778
+        },
+        "h": {
+          "mae": 187.182,
+          "bias": -72.70333333333333,
+          "gain": {
+            "players": 1500,
+            "gain": -0.3546666666666667,
+            "lower": -6.82,
+            "upper": 6.152
+          },
+          "better": 648,
+          "worse": 622,
+          "cuts": 566,
+          "further": 306,
+          "hurt100": 338,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 189.47,
+          "bias": -79.77,
+          "gain": {
+            "players": 1500,
+            "gain": -2.6426666666666665,
+            "lower": -4.928,
+            "upper": -0.4226666666666667
+          },
+          "better": 14,
+          "worse": 39,
+          "cuts": 53,
+          "further": 24,
+          "hurt100": 29,
+          "newLow": 0,
+          "ceiling": 2.6933333333333334
+        },
+        "joint": {
+          "mae": 186.406,
+          "bias": -73.40333333333334,
+          "gain": {
+            "players": 1500,
+            "gain": 0.42133333333333334,
+            "lower": -0.6546666666666666,
+            "upper": 1.604
+          },
+          "better": 8,
+          "worse": 6,
+          "cuts": 14,
+          "further": 3,
+          "hurt100": 4,
+          "newLow": 0,
+          "ceiling": 1.224
+        },
+        "versusSingle": {
+          "players": 1500,
+          "gain": 3.064,
+          "lower": 1.1986666666666668,
+          "upper": 5.058666666666666
+        },
+        "removedHelpful": 7,
+        "removedFurther": 21,
+        "overshot": 3
+      },
+      "under2000": {
+        "n": 1322,
+        "general": 1322,
+        "baseline": {
+          "mae": 165.62632375189108,
+          "bias": -34.54765506807867
+        },
+        "overlap": {
+          "firstOnly": 39,
+          "lastOnly": 45,
+          "both": 14,
+          "neither": 1224,
+          "rate": 0.01059001512859304,
+          "product": 0.0017892250544148715
+        },
+        "h": {
+          "mae": 176.60816944024205,
+          "bias": -47.33131618759455,
+          "gain": {
+            "players": 1322,
+            "gain": -10.981845688350983,
+            "lower": -17.80030257186082,
+            "upper": -4.2178517397882
+          },
+          "better": 512,
+          "worse": 611,
+          "cuts": 556,
+          "further": 296,
+          "hurt100": 334,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 168.624810892587,
+          "bias": -44.15431164901664,
+          "gain": {
+            "players": 1322,
+            "gain": -2.9984871406959153,
+            "lower": -5.568835098335855,
+            "upper": -0.4947049924357035
+          },
+          "better": 14,
+          "worse": 39,
+          "cuts": 53,
+          "further": 24,
+          "hurt100": 29,
+          "newLow": 0,
+          "ceiling": 3.0559757942511347
+        },
+        "joint": {
+          "mae": 165.1482602118003,
+          "bias": -36.930408472012104,
+          "gain": {
+            "players": 1322,
+            "gain": 0.47806354009077157,
+            "lower": -0.7291981845688351,
+            "upper": 1.832072617246596
+          },
+          "better": 8,
+          "worse": 6,
+          "cuts": 14,
+          "further": 3,
+          "hurt100": 4,
+          "newLow": 0,
+          "ceiling": 1.388804841149773
+        },
+        "versusSingle": {
+          "players": 1322,
+          "gain": 3.476550680786687,
+          "lower": 1.3721633888048412,
+          "upper": 5.748865355521937
+        },
+        "removedHelpful": 7,
+        "removedFurther": 21,
+        "overshot": 3
+      },
+      "below": {
+        "n": 57,
+        "general": 2,
+        "baseline": {
+          "mae": 386.5438596491228,
+          "bias": 386.5438596491228
+        },
+        "overlap": {
+          "firstOnly": 7,
+          "lastOnly": 12,
+          "both": 33,
+          "neither": 5,
+          "rate": 0.5789473684210527,
+          "product": 0.5540166204986149
+        },
+        "h": {
+          "mae": 201.49122807017545,
+          "bias": 200.57894736842104,
+          "gain": {
+            "players": 57,
+            "gain": 185.05263157894737,
+            "lower": 159.64912280701753,
+            "upper": 210.4561403508772
+          },
+          "better": 55,
+          "worse": 0,
+          "cuts": 55,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 248.859649122807,
+          "bias": 247.94736842105263,
+          "gain": {
+            "players": 57,
+            "gain": 137.68421052631578,
+            "lower": 104.3859649122807,
+            "upper": 171.05263157894737
+          },
+          "better": 39,
+          "worse": 0,
+          "cuts": 39,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 137.71929824561403
+        },
+        "joint": {
+          "mae": 302.3333333333333,
+          "bias": 302.3333333333333,
+          "gain": {
+            "players": 57,
+            "gain": 84.21052631578948,
+            "lower": 59.64912280701754,
+            "upper": 110.52631578947368
+          },
+          "better": 32,
+          "worse": 0,
+          "cuts": 32,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 84.21052631578948
+        },
+        "versusSingle": {
+          "players": 57,
+          "gain": -53.473684210526315,
+          "lower": -82.45614035087719,
+          "upper": -28.94736842105263
+        },
+        "removedHelpful": 7,
+        "removedFurther": 0,
+        "overshot": 0
+      },
+      "lower": {
+        "n": 284,
+        "general": 44,
+        "baseline": {
+          "mae": 295.6232394366197,
+          "bias": 294.9401408450704
+        },
+        "overlap": {
+          "firstOnly": 62,
+          "lastOnly": 56,
+          "both": 55,
+          "neither": 111,
+          "rate": 0.1936619718309859,
+          "product": 0.1610171592937909
+        },
+        "h": {
+          "mae": 151.36267605633802,
+          "bias": 116.0669014084507,
+          "gain": {
+            "players": 284,
+            "gain": 144.2605633802817,
+            "lower": 129.35915492957747,
+            "upper": 158.76760563380282
+          },
+          "better": 245,
+          "worse": 25,
+          "cuts": 264,
+          "further": 5,
+          "hurt100": 8,
+          "newLow": 3,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 240.2711267605634,
+          "bias": 204.97535211267606,
+          "gain": {
+            "players": 284,
+            "gain": 55.352112676056336,
+            "lower": 42.105633802816904,
+            "upper": 69.3169014084507
+          },
+          "better": 97,
+          "worse": 19,
+          "cuts": 116,
+          "further": 5,
+          "hurt100": 4,
+          "newLow": 3,
+          "ceiling": 69.48591549295774
+        },
+        "joint": {
+          "mae": 267.4330985915493,
+          "bias": 259.90492957746477,
+          "gain": {
+            "players": 284,
+            "gain": 28.190140845070424,
+            "lower": 18.880281690140844,
+            "upper": 38.436619718309856
+          },
+          "better": 50,
+          "worse": 3,
+          "cuts": 53,
+          "further": 1,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 30.753521126760564
+        },
+        "versusSingle": {
+          "players": 284,
+          "gain": -27.161971830985916,
+          "lower": -38.316901408450704,
+          "upper": -16.823943661971832
+        },
+        "removedHelpful": 51,
+        "removedFurther": 4,
+        "overshot": 2
+      },
+      "midLow": {
+        "n": 583,
+        "general": 343,
+        "baseline": {
+          "mae": 164.95883361921096,
+          "bias": 135.68953687821613
+        },
+        "overlap": {
+          "firstOnly": 43,
+          "lastOnly": 46,
+          "both": 12,
+          "neither": 482,
+          "rate": 0.02058319039451115,
+          "product": 0.00938541700378653
+        },
+        "h": {
+          "mae": 183.71698113207546,
+          "bias": 41.17838765008576,
+          "gain": {
+            "players": 583,
+            "gain": -18.758147512864493,
+            "lower": -29.74271012006861,
+            "upper": -7.475128644939966
+          },
+          "better": 227,
+          "worse": 287,
+          "cuts": 411,
+          "further": 115,
+          "hurt100": 170,
+          "newLow": 1,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 181.32590051457976,
+          "bias": 113.39108061749572,
+          "gain": {
+            "players": 583,
+            "gain": -16.367066895368783,
+            "lower": -22.051457975986278,
+            "upper": -11.307032590051458
+          },
+          "better": 1,
+          "worse": 54,
+          "cuts": 55,
+          "further": 34,
+          "hurt100": 42,
+          "newLow": 1,
+          "ceiling": 2.4185248713550602
+        },
+        "joint": {
+          "mae": 167.8507718696398,
+          "bias": 131.74442538593482,
+          "gain": {
+            "players": 583,
+            "gain": -2.8919382504288165,
+            "lower": -5.217838765008576,
+            "upper": -1.0703259005145798
+          },
+          "better": 0,
+          "worse": 12,
+          "cuts": 12,
+          "further": 7,
+          "hurt100": 7,
+          "newLow": 0,
+          "ceiling": 0.3979416809605489
+        },
+        "versusSingle": {
+          "players": 583,
+          "gain": 13.475128644939966,
+          "lower": 8.854202401372213,
+          "upper": 18.751286449399657
+        },
+        "removedHelpful": 1,
+        "removedFurther": 27,
+        "overshot": 5
+      },
+      "midHigh": {
+        "n": 856,
+        "general": 676,
+        "baseline": {
+          "mae": 127.68808411214954,
+          "bias": -69.25817757009345
+        },
+        "overlap": {
+          "firstOnly": 5,
+          "lastOnly": 8,
+          "both": 0,
+          "neither": 843,
+          "rate": 0,
+          "product": 0.00005458992051707572
+        },
+        "h": {
+          "mae": 165.74182242990653,
+          "bias": -57.225467289719624,
+          "gain": {
+            "players": 856,
+            "gain": -38.05373831775701,
+            "lower": -45.217289719626166,
+            "upper": -30.878504672897197
+          },
+          "better": 236,
+          "worse": 482,
+          "cuts": 299,
+          "further": 241,
+          "hurt100": 268,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 129.32359813084113,
+          "bias": -70.89369158878505,
+          "gain": {
+            "players": 856,
+            "gain": -1.6355140186915889,
+            "lower": -3.5630841121495327,
+            "upper": -0.29205607476635514
+          },
+          "better": 0,
+          "worse": 5,
+          "cuts": 5,
+          "further": 5,
+          "hurt100": 5,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "joint": {
+          "mae": 127.68808411214954,
+          "bias": -69.25817757009345,
+          "gain": {
+            "players": 856,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "versusSingle": {
+          "players": 856,
+          "gain": 1.6355140186915889,
+          "lower": 0.29205607476635514,
+          "upper": 3.5630841121495327
+        },
+        "removedHelpful": 0,
+        "removedFurther": 5,
+        "overshot": 0
+      },
+      "upper": {
+        "n": 257,
+        "general": 257,
+        "baseline": {
+          "mae": 243.06225680933852,
+          "bias": -240.22178988326849
+        },
+        "overlap": {
+          "firstOnly": 0,
+          "lastOnly": 0,
+          "both": 0,
+          "neither": 257,
+          "rate": 0,
+          "product": 0
+        },
+        "h": {
+          "mae": 207.72373540856032,
+          "bias": -182.82879377431905,
+          "gain": {
+            "players": 257,
+            "gain": 35.33852140077821,
+            "lower": 21.361867704280154,
+            "upper": 49.04280155642024
+          },
+          "better": 153,
+          "worse": 61,
+          "cuts": 42,
+          "further": 42,
+          "hurt100": 28,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 243.06225680933852,
+          "bias": -240.22178988326849,
+          "gain": {
+            "players": 257,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "joint": {
+          "mae": 243.06225680933852,
+          "bias": -240.22178988326849,
+          "gain": {
+            "players": 257,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "versusSingle": {
+          "players": 257,
+          "gain": 0,
+          "lower": 0,
+          "upper": 0
+        },
+        "removedHelpful": 0,
+        "removedFurther": 0,
+        "overshot": 0
+      },
+      "high": {
+        "n": 178,
+        "general": 178,
+        "baseline": {
+          "mae": 344.2865168539326,
+          "bias": -344.2865168539326
+        },
+        "overlap": {
+          "firstOnly": 0,
+          "lastOnly": 0,
+          "both": 0,
+          "neither": 178,
+          "rate": 0,
+          "product": 0
+        },
+        "h": {
+          "mae": 265.7134831460674,
+          "bias": -261.14044943820227,
+          "gain": {
+            "players": 178,
+            "gain": 78.57303370786516,
+            "lower": 66.03370786516854,
+            "upper": 90.8314606741573
+          },
+          "better": 136,
+          "worse": 11,
+          "cuts": 10,
+          "further": 10,
+          "hurt100": 4,
+          "newLow": 0,
+          "ceiling": null
+        },
+        "single": {
+          "mae": 344.2865168539326,
+          "bias": -344.2865168539326,
+          "gain": {
+            "players": 178,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "joint": {
+          "mae": 344.2865168539326,
+          "bias": -344.2865168539326,
+          "gain": {
+            "players": 178,
+            "gain": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "better": 0,
+          "worse": 0,
+          "cuts": 0,
+          "further": 0,
+          "hurt100": 0,
+          "newLow": 0,
+          "ceiling": 0
+        },
+        "versusSingle": {
+          "players": 178,
+          "gain": 0,
+          "lower": 0,
+          "upper": 0
+        },
+        "removedHelpful": 0,
+        "removedFurther": 0,
+        "overshot": 0
+      }
+    },
+    "failures": [
+      "below target",
+      "lower target",
+      "under2000 lower bound",
+      "midLow average",
+      "further cuts"
+    ],
+    "allActions": {
+      "cuts": 97,
+      "further": 8
+    }
+  },
+  "screen": {
+    "support": false,
+    "numerical": false,
+    "pass": false
+  }
+}

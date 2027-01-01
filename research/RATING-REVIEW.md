@@ -75,9 +75,13 @@ The [block comparison](experiments/E364-history-limits/RESULT.md)
 found both three-game estimates too high for all 57. Even choosing
 the best blend separately with hindsight leaves 343 points of error
 for this band. Do not collect longer histories or change the defaults
-on this evidence. [E370](experiments/E370-repeat-confirmation/plan.md)
-tests whether a model trained directly on triples can lower the
-estimate safely when both sets of three support a beginner rating.
+on this evidence. [E370](experiments/E370-repeat-confirmation/RESULT.md)
+required two triples to support a beginner estimate before lowering
+B. All 12 reductions at 1000–1399 hurt and neither beginner band
+retained half the improvement of a direct history fit. Test whether
+[missing likely strong moves](experiments/E373-expected-choices/plan.md)
+adds evidence. Separately [check ranges](experiments/E374-inverted-ranges/plan.md)
+that let every possible rating have a different error allowance.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -93,6 +97,8 @@ first-choice matches among 5,160 focal games. Allowing near-equal
 moves below 2000 flagged 14 games with SF18 and 16 with SF19 in the
 general sample. Only six qualified with both. Keep this measure
 descriptive and separate from any exceptional performance label.
+[E371](experiments/E371-comparable-loss/plan.md) compares unusually
+low and high losses in games with similar opportunities.
 
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict
 unsafe downward changes. Only 14 of 2,317 June calibration players

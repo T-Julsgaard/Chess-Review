@@ -4,6 +4,11 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-first round · 2027-01-01
+
+* [Repeat confirmation](../../../research/experiments/E370-repeat-confirmation/RESULT.md) kept 1400–1799 unchanged but made all 12 adjusted estimates worse at 1000–1399. The available reductions were too small to keep half the benefit for either beginner group.
+* Check [saved verification](../../../research/experiments/E372-saved-verification/plan.md) separately from worker startup. Reopening must preserve the primary scores and distinguish unfinished checks from a verified negative.
+
 ## Twentieth round · 2027-01-01
 
 * [Choice agreement](../../../research/experiments/E369-choice-evidence/RESULT.md) changed with the reviewer. On 24 synthetic SF19 games all passed 90% first-choice agreement with SF19 and only one with SF18. None of the 5,160 human games reached this threshold. Keep the engine version attached to comparisons.

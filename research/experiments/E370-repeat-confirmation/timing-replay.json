@@ -1,0 +1,10 @@
+{
+  "stage": "replay",
+  "admission": 281133,
+  "first": 78897,
+  "last": 53938,
+  "refit": 39465,
+  "history": 10307,
+  "durationMs": 477532,
+  "peakKiB": 1025344
+}
