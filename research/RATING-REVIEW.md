@@ -83,6 +83,12 @@ At 800–999 the rule changed 34 scores. At least 94 would have to
 change even with perfect selection and individual amounts between
 the two research estimates. Stop tuning this rule.
 
+[Playing pace and reserves](experiments/E404-pace-risk/RESULT.md)
+helped predict harmful changes even among people with the same
+displayed forecasts and time control. Correct ordering rose from
+62.14% to 66.82%. The fixed rule still hurt two of six players
+it changed. Verify the signal separately and leave Moves only alone.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

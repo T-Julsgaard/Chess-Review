@@ -4,6 +4,10 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-ninth round · 2027-01-01
+
+* [Clock-aware risk](../../../research/experiments/E404-pace-risk/RESULT.md) improved by 4.67 percentage points in matched comparisons. Reject the rule that changed six displays and hurt two. Check transfer of the risk signal to July players.
+
 ## Twenty-eighth round · 2027-01-01
 
 * [Smaller adjustments](../../../research/experiments/E403-cut-capacity/RESULT.md) reduced the number of worse outcomes from 82 to 61 but still lowered 54 protected displays. Even with perfect selection the 800–999 group needed at least 94 changes, versus 34 made.
