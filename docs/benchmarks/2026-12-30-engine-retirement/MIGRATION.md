@@ -6,6 +6,8 @@
 
 ## Twenty-sixth round · 2027-01-01
 
+* [Repeated errors](../../../research/experiments/E395-repeat-harm/RESULT.md) affected the same players over multiple games. Below 800, 104 of 147 E315 histories had at least two overestimates by 300 or more. Among 1,070 general players below 2000, 86 saw further cuts at least twice from SF18. Keep the candidate in research.
+
 * [Against SF18](../../../research/experiments/E393-default-migration/RESULT.md), the combined change gave 372 large Peers shifts instead of 695 with the engine switch alone. On 7,477 sides below 2500, SF19 E315 lowered 1,250 already-low or tied displays. The sample includes earlier training evidence. No promotion.
 
 * [Both packaged engines](../../../research/experiments/E394-real-lines/RESULT.md) reproduced 148/148 same-width pairs but preserved 0/148 exactly on widening. Distinguish stale writes by the saved review version, separately from the changed search.

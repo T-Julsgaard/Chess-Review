@@ -33,6 +33,12 @@ below 2500. Moves only error fell from 285 to 221 points, while
 These games were used in earlier development. Use these numbers
 to assess migration risk only.
 
+[Three games per person](experiments/E395-repeat-harm/RESULT.md)
+show why averages are insufficient. Below 800, repeated overestimates
+of at least 300 affected 105 of 147 with SF18 and 104 with E315.
+At 1400–1799 repeated further cuts affected 37 of 583 under the full
+migration. No participant was used to fit E315.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
