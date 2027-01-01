@@ -15,6 +15,11 @@ versions repeated for 68 and 66 respectively. In all four cases,
 rounding hid changes. These histories cannot tell us what
 happened in the reported bot game.
 
+**Can we hide unreliable numbers?** [Even perfect selection](experiments/E389-visible-reliability/RESULT.md)
+could keep only 12 of 30 required SF19 Moves only displays within
+200 points for the 63 players below 800. The planned target was 21.
+No filter was trained.
+
 **What the next decision depends on.**
 
 [Saved review reliability](experiments/E375-interrupted-save/RESULT.md)

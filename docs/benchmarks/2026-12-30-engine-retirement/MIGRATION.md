@@ -6,6 +6,8 @@
 
 ## Twenty-fifth round · 2027-01-01
 
+* [Withholding unchanged estimates](../../../research/experiments/E389-visible-reliability/RESULT.md) failed the minimum of 30 displays below 800. Perfect selection at 70% within 200 points could show at most 17. Skip training this filter.
+
 * [Account matches](../../../research/experiments/E387-account-matches/RESULT.md) were rare over three games. Both research candidates produced a constant 50-point estimate more often than the current SF19 methods. All constant displays below 2000 concealed variation. Keep raw and displayed checks separate.
 * [Ordering versus distribution](../../../research/experiments/E386-order-scale/RESULT.md) attributed 3.83 of the repeated model’s 5.20 points of improvement below 2000 to the distribution of predictions. It did little to distinguish beginners. [Early move choices](../../../research/experiments/E388-opening-signal/RESULT.md) saved 0.39 points below 2000. Drop both approaches.
 * The isolated Peers integration test requires a clean initial Chrome inventory to distinguish unrelated service workers from review work. Retain the global zero-target condition before shutdown.

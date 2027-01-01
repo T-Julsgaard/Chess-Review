@@ -13,7 +13,7 @@ import {projection} from './gate.mjs';
 import {game,names} from './games.mjs';
 import {pools} from './reference.mjs';
 import {verify,verifyTrace} from './oracle.mjs';
-import {counts,describe,drained,verifyLifecycle} from './lifecycle.mjs';
+import {counts,describe,drained,idleBrowser,verifyAmbient,verifyLifecycle} from './lifecycle.mjs';
 
 const {rows,prior}=pools(),bytes=encodeReference(rows,prior),digest=await sha256(bytes);
 test('full app syntax, module references, legal controls and exact reference binding',()=>{
@@ -182,7 +182,8 @@ test('diagnostic replay cannot waive the original combined zero-target gate',()=
       {phase:'Target.targetDestroyed',id:page}
     ];
   };
-  const log=[census('initial',[]),census('drain',[]),{phase:'preflight',clean:true,elapsedMs:250},
+  const ambient=[0,20000,44500].map(offset=>({phase:'ambient',offset,requestMs:offset,responseMs:offset+1,inventory:[]}));
+  const log=[...ambient,census('initial',[]),census('drain',[]),{phase:'preflight',clean:true,elapsedMs:250},
     ...names.flatMap(pair),tabs,census('final',targets),census('final',targets.slice(-2))];
   for(const entry of sample.filter(e=>e.type==='trial')){
     entry.trace.live.identity.terminated=1;
@@ -230,4 +231,34 @@ test('only previously present external service workers may drain while the contr
   }
   assert.throws(()=>drained([initial,gone,poll('drain',old)]));
   assert.throws(()=>drained([initial,{phase:'Target.targetCrashed',id:'old'},empty]));
+  assert.throws(()=>drained([initial,{phase:'Target.targetCreated',target:target('late','other','')},empty]));
+});
+
+test('ambient idle only reads browser metadata before discovery and cannot waive active checks',async()=>{
+  let time=0;
+  const log=[],requests=[];
+  await idleBrowser({
+    clock:()=>time,sleep:async ms=>{time+=ms;},record:e=>log.push(e),
+    send:async (...args)=>{
+      requests.push([time,...args]);
+      time+=requests.length===1?950:20;
+      return {targetInfos:[
+        {targetId:'tab',type:'page',attached:false,url:'about:blank',title:'private'},
+        {targetId:'extra',type:'other',attached:false,url:'secret',title:'private'}
+      ]};
+    }
+  });
+  assert.equal(time,45000);
+  assert.deepEqual(requests,[0,20000,44500].map(ms=>[ms,'Target.getTargets',{},false]));
+  assert.doesNotMatch(JSON.stringify(log),/private|blank|secret|url/);
+  assert.deepEqual(verifyAmbient(log).map(e=>e.total),[2,2,2]);
+  assert.throws(()=>verifyAmbient(log.slice(1)));
+  assert.throws(()=>verifyAmbient([{phase:'initial'},...log]));
+  assert.throws(()=>verifyAmbient([...log.slice(0,2),{...log[2],responseMs:45001}]));
+  const unredacted=structuredClone(log);
+  unredacted[0].inventory[0].url='private';
+  assert.throws(()=>verifyAmbient(unredacted));
+  const unfamiliar=describe({targetId:'extra',type:'other',url:''},'control');
+  const targets=[unfamiliar];
+  assert.throws(()=>drained([...log,{phase:'initial',targets,counts:counts(targets)}]));
 });

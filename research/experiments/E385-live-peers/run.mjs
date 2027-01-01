@@ -4,10 +4,9 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {readFileSync,mkdirSync,mkdtempSync,writeFileSync,appendFileSync} from 'node:fs';
 import {basename,resolve} from 'node:path';
-import {loadUnpacked} from '../../../scripts/load-unpacked.mjs';
 import {dir,head,sources,baseline,hash,prepare,fingerprint} from './source.mjs';
 import {verify} from './oracle.mjs';
-import {describe,counts,drained,verifyLifecycle} from './lifecycle.mjs';
+import {describe,counts,drained,idleBrowser,verifyAmbient,verifyLifecycle} from './lifecycle.mjs';
 
 const [ref,...extra]=process.argv.slice(2);
 assert.equal(extra.length,0);
@@ -103,8 +102,29 @@ chrome.stdio[3].on('error',fail);
 process.once('SIGINT',()=>fail(Error('Interrupted, restart in another disposable profile')));
 const watchdog=setTimeout(()=>fail(Error('E385 browser deadline')),180000);
 try{
-  extensionId=await loadUnpacked(chrome,app);
+  chrome.stdio[4].setEncoding('utf8');
   chrome.stdio[4].on('data',receive);
+  // The three passive browser reads and extension load share one pipe
+  // reader. No tab sessions or target discovery during the initial idle.
+  const idleTimeout=setTimeout(()=>fail(Error('Ambient inventory deadline')),45000);
+  const sleep=async ms=>{
+    let timer;
+    try{
+      await Promise.race([done.promise,new Promise(resolve=>{timer=setTimeout(resolve,ms);})]);
+    }finally{clearTimeout(timer);}
+  };
+  try{
+    await idleBrowser({send,clock:()=>performance.now(),sleep,record:entry=>{
+      record(entry);
+      if(entry.offset===44500)clearTimeout(idleTimeout);
+    }});
+    console.log('Before extension load',verifyAmbient(lifecycle));
+  }finally{clearTimeout(idleTimeout);}
+  const loadTimeout=setTimeout(()=>fail(Error('Extensions.loadUnpacked timed out')),60000);
+  try{
+    extensionId=(await send('Extensions.loadUnpacked',{path:app},false)).id;
+    assert.match(extensionId,/^[a-p]{32}$/);
+  }finally{clearTimeout(loadTimeout);}
   browser=(await send('Browser.getVersion')).product;
   assert.match(browser,/^Chrome\/\d+\./);
   const {targetId}=await send('Target.createTarget',{url:'about:blank',background:true});

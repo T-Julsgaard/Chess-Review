@@ -1,6 +1,43 @@
 import assert from 'node:assert/strict';
 import {names} from './games.mjs';
 
+// Browser-scope inventory only. These observations precede extension load,
+// target discovery and the unchanged initial/drain and active-session gates.
+const observations=[0,20000,44500];
+export async function idleBrowser({send,record,clock,sleep}){
+  const start=clock();
+  const elapsed=()=>Math.floor(clock()-start);
+  const until=async offset=>{
+    while(elapsed()<offset)await sleep(offset-elapsed());
+  };
+  for(const offset of observations){
+    await until(offset);
+    const requestMs=elapsed();
+    const {targetInfos}=await send('Target.getTargets',{},false);
+    const inventory=targetInfos.map(({targetId:id,type,attached})=>({id,type,attached}));
+    record({phase:'ambient',offset,requestMs,responseMs:elapsed(),inventory});
+  }
+  await until(45000);
+}
+
+export function verifyAmbient(log){
+  const samples=log.filter(e=>e.phase==='ambient');
+  assert.deepEqual(samples.map(e=>e.offset),observations);
+  assert.deepEqual(log.slice(0,observations.length),samples);
+  return samples.map(({offset,requestMs,responseMs,inventory},i)=>{
+    assert(Number.isInteger(requestMs)&&Number.isInteger(responseMs));
+    assert(offset<=requestMs&&requestMs<=responseMs&&responseMs<=(observations[i+1]??45000));
+    assert.equal(new Set(inventory.map(t=>t.id)).size,inventory.length);
+    for(const entry of inventory){
+      assert.deepEqual(Object.keys(entry).sort(),['attached','id','type']);
+      assert.equal(typeof entry.attached,'boolean');
+      assert.equal(typeof entry.id,'string');
+      assert.equal(typeof entry.type,'string');
+    }
+    return {requestMs,responseMs,total:inventory.length,workers:inventory.filter(t=>t.type.includes('worker')).length};
+  });
+}
+
 // Retain the original union exactly. Keep only the route class, never the
 // extension URL, title, BroadcastChannel token or browser context details.
 export function describe(info,extensionId){
@@ -92,6 +129,7 @@ function workerPairs(log,closed){
   });
 }
 export function verifyLifecycle(log,events){
+  const ambient=verifyAmbient(log);
   const initial=log.filter(e=>e.phase==='initial');
   const snapshots=log.filter(e=>e.phase==='final');
   assert.equal(initial.length,1);
@@ -127,7 +165,7 @@ export function verifyLifecycle(log,events){
     terminations+=final.terminated;
   }
   const pairs=workerPairs(log.slice(barrier+1),closed);
-  return {removedTabs:closed.length,terminationCalls:terminations,initial:initial[0].counts,
+  return {ambient,removedTabs:closed.length,terminationCalls:terminations,initial:initial[0].counts,
     drained:preflight.clean,drainMs:preflight.elapsedMs,pairs,
     final:last.counts,terminalPolls:snapshots.length};
 }
