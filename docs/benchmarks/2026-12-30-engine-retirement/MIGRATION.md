@@ -7,7 +7,7 @@
 ## Twenty-second round · 2027-01-01
 
 * **Protect saved primary reviews before switching engines.** [E375](../../../research/experiments/E375-interrupted-save/RESULT.md) showed that a failed annotation save retried in another open document can overwrite a newer analysis. This also happened with two SF19 reviews. Two disposable Chrome profiles reproduced the behavior with scripted evidence. Compare the exact primary under the library lock and merge only compatible verification changes. A version check alone is insufficient.
-* [Check the scheduler and Retry saving button](../../../research/experiments/E379-retry-flow/plan.md) before choosing a storage fix. Include failures superseded by a later automatic save.
+* [Scheduler and Retry saving](../../../research/experiments/E379-retry-flow/RESULT.md) reproduced the overwrite in Chrome even without a failed write or a click. The prototype protected all four replacement scenarios in both profiles. Require protection across all writers, including settings-only refreshes, and a working way to reload the saved primary. The prototype's notice alone does not provide that action.
 * [Broad loss labels](../../../research/experiments/E377-broad-tails/RESULT.md) exceeded the below-800 limit in July. Keep those labels out of both rating views.
 * Preserve SF18 metadata readers independently of executable availability. The E375 archive control could restore the old review read-only in the prototype. Never silently verify it with a different build.
 * [Grid ranges](../../../research/experiments/E376-grid-coverage/RESULT.md) reached 85% observed coverage in every June band but averaged 764 points across all players and lost utility for intermediates. No numerical change is approved.

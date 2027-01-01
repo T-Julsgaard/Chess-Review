@@ -13,8 +13,9 @@ games with engine evidence through D026. Repeated searches count once.
 [Saved review reliability](experiments/E375-interrupted-save/RESULT.md)
 needs a fix before the engine switch. A delayed verification save
 can replace a newer review under the same game ID, even on the
-same build. The Chrome study used synthetic failures. Incidence
-in real use is unknown.
+same build. [E379](experiments/E379-retry-flow/RESULT.md) also
+reproduced that rollback in Chrome with successful background
+saves. The timing was scripted. Incidence in real use is unknown.
 
 [July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
 passed the locked checks. With half credit for a tie, RMS Peers
@@ -96,11 +97,12 @@ the UI. [E376](experiments/E376-grid-coverage/RESULT.md) chose endpoints
 on the display grid. It covered 41 of 45 below 800 and 278 of 322
 at 800–999 with no withheld ranges. It increased interval cost
 against the previous disagreement-based model at 1000–1399 and
-1400–1799. The point estimate never moved. Test [whether any
-placement in this grid](experiments/E378-grid-bound/plan.md)
-could meet the joint training goals. [E380](experiments/E380-tail-information/plan.md)
-checks whether game-to-game variation and opportunities help
-locate the two ends of the range.
+1400–1799. The point estimate never moved. [E378](experiments/E378-grid-bound/RESULT.md)
+rules out any choice in this grid that would maintain training
+coverage and keep both intermediate costs as low as the control.
+[E380](experiments/E380-tail-information/RESULT.md) improved the
+combined loss below 2000 by 0.26% but worsened both beginner bands.
+Stop tuning this grid and these signals.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -123,7 +125,9 @@ agreement on high performances and 77.56% on low ones across
 builds. It also flagged the cleaner game low in 13 of 124 contrasts
 below 800 with SF19. [E377](experiments/E377-broad-tails/RESULT.md) reproduced the
 risk. In July 16 of 98 cleaner games below 800 were flagged low.
-That exceeded the 10% limit. Withhold the label. Unusually high losses against a general pool need not
+That exceeded the 10% limit. Withhold the label.
+[E381](experiments/E381-peer-tails/plan.md) tests rating groups
+in Peers only, including how often correct flags disappear. Unusually high losses against a general pool need not
 mean someone performed poorly for their own level.
 
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict

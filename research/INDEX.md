@@ -332,9 +332,10 @@ them separate from the coach lineage, even when their E-number is higher.
 | E375 | [Interrupted saves](experiments/E375-interrupted-save/RESULT.md) | diagnostic | Chrome | Stale retries replaced a newer primary even with the same build |
 | E376 | [Learning ranges on the grid](experiments/E376-grid-coverage/RESULT.md) | rejected | D025 June | All bands reached 85% coverage but both middle bands lost on interval cost |
 | E377 | [Broad loss comparison](experiments/E377-broad-tails/RESULT.md) | rejected | D025 June and D026 July | Global SF19 rule flagged the cleaner game low on 16/98 July comparisons below 800 |
-| E378 | [Grid feasibility](experiments/E378-grid-bound/plan.md) | registered | D025 June fit | Can the same cells protect both intermediate groups? |
-| E379 | [Retry from the review](experiments/E379-retry-flow/plan.md) | registered | Chrome | Test the scheduler's last save and rendered retry button |
-| E380 | [Tail information](experiments/E380-tail-information/plan.md) | registered | D025 June fit | Test whether spread and decision counts improve both range limits |
+| E378 | [Grid feasibility](experiments/E378-grid-bound/RESULT.md) | infeasible | D025 June fit | Preserving 85% coverage forces at least 13.83 extra cost in one or both intermediate bands |
+| E379 | [Retry from the review](experiments/E379-retry-flow/RESULT.md) | diagnostic | Chrome | A successful automatic flush can also replace a newer review |
+| E380 | [Tail information](experiments/E380-tail-information/RESULT.md) | rejected | D025 June fit | Better upper forecasts concealed losses at both beginner levels |
+| E381 | [Peers tail checks](experiments/E381-peer-tails/plan.md) | registered | D025 and gated D026 | Compare high and low loss flags with peers, checking for lost correct flags |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

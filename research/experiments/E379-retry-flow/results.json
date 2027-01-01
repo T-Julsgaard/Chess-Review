@@ -1,0 +1,424 @@
+{
+  "ref": "8d078eb12dc798e7bda7364b9acf5f5246e2b3c5",
+  "baseline": "4abb197218b25d4acd208cd4269ff9f036ecf54f",
+  "synthetic": true,
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "stable": "94a8de0d791994f097a10722cb1b7b3e4626ff59775012f69fde24c893f62270",
+  "sessions": [
+    {
+      "run": "research/runs/E379/run-aKwe4d",
+      "started": "2027-01-01T19:44:23.650Z",
+      "finished": "2027-01-01T19:44:46.914Z",
+      "rawSha256": "2c7846722345dbf1537c29fcec37ba421fe8f44b24310b9a1a932b5bc834810e",
+      "lifecycleSha256": "e85a03ed964f31a7957807f27c06ff12171af6981c312754a97bbaa3580bcfd5",
+      "workers": 0
+    },
+    {
+      "run": "research/runs/E379/run-SrYyZe",
+      "started": "2027-01-01T19:44:50.928Z",
+      "finished": "2027-01-01T19:45:14.418Z",
+      "rawSha256": "093cfc0bf1836210c5319e0f9146c61a9d5e26d5ed95cc51a223a4e90d293115",
+      "lifecycleSha256": "e85a03ed964f31a7957807f27c06ff12171af6981c312754a97bbaa3580bcfd5",
+      "workers": 0
+    }
+  ],
+  "rowsPerProfile": [
+    [
+      {
+        "name": "transient",
+        "arm": "stock",
+        "afterFirst": "Retry saving",
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "transient",
+        "arm": "guarded",
+        "afterFirst": "Retry saving",
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "recover",
+        "arm": "guarded",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "recover",
+        "arm": "stock",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "stale-retry",
+        "arm": "stock",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "declined",
+        "replacementPreserved": false
+      },
+      {
+        "name": "stale-retry",
+        "arm": "guarded",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "stale-final",
+        "arm": "guarded",
+        "afterFirst": null,
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "stale-final",
+        "arm": "stock",
+        "afterFirst": null,
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": false
+      },
+      {
+        "name": "late-flush",
+        "arm": "stock",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "declined",
+        "replacementPreserved": false
+      },
+      {
+        "name": "late-flush",
+        "arm": "guarded",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "late-both",
+        "arm": "guarded",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "late-both",
+        "arm": "stock",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": false
+      }
+    ],
+    [
+      {
+        "name": "transient",
+        "arm": "stock",
+        "afterFirst": "Retry saving",
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "transient",
+        "arm": "guarded",
+        "afterFirst": "Retry saving",
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "recover",
+        "arm": "guarded",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "recover",
+        "arm": "stock",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": null
+      },
+      {
+        "name": "stale-retry",
+        "arm": "stock",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "declined",
+        "replacementPreserved": false
+      },
+      {
+        "name": "stale-retry",
+        "arm": "guarded",
+        "afterFirst": "Retry saving",
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "stale-final",
+        "arm": "guarded",
+        "afterFirst": null,
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "stale-final",
+        "arm": "stock",
+        "afterFirst": null,
+        "afterQueue": "Retry saving",
+        "clicked": true,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": false
+      },
+      {
+        "name": "late-flush",
+        "arm": "stock",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "nnue",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "declined",
+        "replacementPreserved": false
+      },
+      {
+        "name": "late-flush",
+        "arm": "guarded",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "late-both",
+        "arm": "guarded",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": "This review changed elsewhere. Reopen it to see the saved version.",
+        "saved": "sf19lite",
+        "score": 810,
+        "stored": [],
+        "reopen": "ready",
+        "replacementPreserved": true
+      },
+      {
+        "name": "late-both",
+        "arm": "stock",
+        "afterFirst": null,
+        "afterQueue": null,
+        "clicked": false,
+        "notice": null,
+        "saved": "sf19lite",
+        "score": 650,
+        "stored": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "reopen": "ready",
+        "replacementPreserved": false
+      }
+    ]
+  ]
+}
