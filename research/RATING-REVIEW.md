@@ -45,6 +45,10 @@ SF19 Moves only and lowered both intermediate averages. It still
 pushed 609 already-low or tied displays down. Even the optimistic
 bound for smaller cuts based on these three gaps missed both
 beginner requirements. Stop tuning this family.
+[Requiring an unresolved attack](experiments/E397-new-attacks/RESULT.md)
+reduced the number of cuts. The proportion taking an already-low
+or tied score lower was 15.4% compared with 14.5% before. Adding
+the count still left both protected gain ceilings too low.
 
 **What the next decision depends on.**
 

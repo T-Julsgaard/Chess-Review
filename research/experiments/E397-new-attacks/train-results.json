@@ -1,0 +1,2048 @@
+{
+  "general": {
+    "all": {
+      "n": 10000,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 973702,
+            "players": 10000
+          },
+          "opportunities": {
+            "total": 92628,
+            "players": 9993
+          },
+          "open": {
+            "total": 8205,
+            "players": 5466
+          },
+          "unresolved": {
+            "total": 5243,
+            "players": 4000
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 973149,
+            "players": 10000
+          },
+          "opportunities": {
+            "total": 92055,
+            "players": 9993
+          },
+          "open": {
+            "total": 8390,
+            "players": 5672
+          },
+          "unresolved": {
+            "total": 5459,
+            "players": 4195
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 263.7140266853409,
+            "gain": 17.203074157433676,
+            "cuts": 1678,
+            "changed": 1678,
+            "further": 296,
+            "roundedTie": null,
+            "crossings": 366,
+            "over300": 1867,
+            "helped": 1229,
+            "harmed": 449,
+            "harm100": 191,
+            "required": 33.22299248275732,
+            "deltaVsCap": -32.87788745542162,
+            "lostHelpful": 2142,
+            "preventedHarm": 730,
+            "ceiling": {
+              "gain": 36.028824308007955,
+              "blocked": 3369,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 33.93136888306854,
+              "blocked": 3482,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 264.1178,
+            "gain": 17.184,
+            "cuts": 1536,
+            "changed": 1536,
+            "further": 236,
+            "roundedTie": 72,
+            "crossings": 359,
+            "over300": 1882,
+            "helped": 1147,
+            "harmed": 387,
+            "harm100": 230,
+            "required": 33.3157,
+            "deltaVsCap": -32.887,
+            "lostHelpful": 2008,
+            "preventedHarm": 652,
+            "ceiling": {
+              "gain": 35.5692,
+              "blocked": 3025,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 33.526,
+              "blocked": 3132,
+              "possible": true
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 230.84172525598188,
+            "gain": 50.07537558679228,
+            "cuts": 4549,
+            "changed": 4549,
+            "further": 756,
+            "roundedTie": null,
+            "crossings": 1026,
+            "over300": 1081,
+            "helped": 3370,
+            "harmed": 1179,
+            "harm100": 499,
+            "required": 33.22299248275732,
+            "deltaVsCap": -0.00558602606301406,
+            "lostHelpful": 1,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 38.47771367026614,
+              "blocked": 3230,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 33.93136888306854,
+              "blocked": 3482,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 231.2358,
+            "gain": 50.066,
+            "cuts": 4196,
+            "changed": 4196,
+            "further": 609,
+            "roundedTie": 202,
+            "crossings": 1023,
+            "over300": 1083,
+            "helped": 3154,
+            "harmed": 1039,
+            "harm100": 588,
+            "required": 33.3157,
+            "deltaVsCap": -0.0049999999999954525,
+            "lostHelpful": 1,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 37.9872,
+              "blocked": 2887,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 33.526,
+              "blocked": 3132,
+              "possible": true
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 260.2284792930305,
+            "gain": 20.6886215497432,
+            "cuts": 1970,
+            "changed": 1970,
+            "further": 321,
+            "roundedTie": null,
+            "crossings": 442,
+            "over300": 1794,
+            "helped": 1455,
+            "harmed": 515,
+            "harm100": 216,
+            "required": 33.22299248275732,
+            "deltaVsCap": -29.392340063112098,
+            "lostHelpful": 1916,
+            "preventedHarm": 664,
+            "ceiling": {
+              "gain": 36.993485201049204,
+              "blocked": 3313,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 33.93136888306854,
+              "blocked": 3482,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 260.6054,
+            "gain": 20.6964,
+            "cuts": 1806,
+            "changed": 1806,
+            "further": 263,
+            "roundedTie": 92,
+            "crossings": 446,
+            "over300": 1801,
+            "helped": 1347,
+            "harmed": 458,
+            "harm100": 257,
+            "required": 33.3157,
+            "deltaVsCap": -29.374599999999997,
+            "lostHelpful": 1808,
+            "preventedHarm": 581,
+            "ceiling": {
+              "gain": 36.5274,
+              "blocked": 2967,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 33.526,
+              "blocked": 3132,
+              "possible": true
+            }
+          }
+        }
+      }
+    },
+    "under2000": {
+      "n": 8942,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 861669,
+            "players": 8942
+          },
+          "opportunities": {
+            "total": 82643,
+            "players": 8935
+          },
+          "open": {
+            "total": 7401,
+            "players": 4908
+          },
+          "unresolved": {
+            "total": 4778,
+            "players": 3635
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 861050,
+            "players": 8942
+          },
+          "opportunities": {
+            "total": 82210,
+            "players": 8935
+          },
+          "open": {
+            "total": 7546,
+            "players": 5098
+          },
+          "unresolved": {
+            "total": 4955,
+            "players": 3797
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 254.82140933975876,
+            "gain": 21.154789137160424,
+            "cuts": 1532,
+            "changed": 1532,
+            "further": 196,
+            "roundedTie": null,
+            "crossings": 324,
+            "over300": 1856,
+            "helped": 1214,
+            "harmed": 318,
+            "harm100": 115,
+            "required": 38.781537792032765,
+            "deltaVsCap": -39.91863138257375,
+            "lostHelpful": 2101,
+            "preventedHarm": 464,
+            "ceiling": {
+              "gain": 38.54856550286692,
+              "blocked": 3019,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 36.252452722586796,
+              "blocked": 3128,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 255.30172220979645,
+            "gain": 21.084768508163723,
+            "cuts": 1407,
+            "changed": 1407,
+            "further": 153,
+            "roundedTie": 55,
+            "crossings": 317,
+            "over300": 1870,
+            "helped": 1132,
+            "harmed": 273,
+            "harm100": 142,
+            "required": 38.86680832028629,
+            "deltaVsCap": -39.92865130843212,
+            "lostHelpful": 1968,
+            "preventedHarm": 415,
+            "ceiling": {
+              "gain": 38.15298590919257,
+              "blocked": 2722,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 35.913442182956835,
+              "blocked": 2825,
+              "possible": false
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 214.90902491095767,
+            "gain": 61.067173565962065,
+            "cuts": 4096,
+            "changed": 4096,
+            "further": 460,
+            "roundedTie": null,
+            "crossings": 880,
+            "over300": 1081,
+            "helped": 3314,
+            "harmed": 782,
+            "harm100": 274,
+            "required": 38.781537792032765,
+            "deltaVsCap": -0.006246953772112818,
+            "lostHelpful": 1,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 41.293371677602444,
+              "blocked": 2882,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 36.252452722586796,
+              "blocked": 3128,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 215.3786624916126,
+            "gain": 61.00782822634757,
+            "cuts": 3790,
+            "changed": 3790,
+            "further": 356,
+            "roundedTie": 163,
+            "crossings": 879,
+            "over300": 1083,
+            "helped": 3099,
+            "harmed": 688,
+            "harm100": 329,
+            "required": 38.86680832028629,
+            "deltaVsCap": -0.005591590248272382,
+            "lostHelpful": 1,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 40.862446879892644,
+              "blocked": 2586,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 35.913442182956835,
+              "blocked": 2825,
+              "possible": false
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 250.70795941742568,
+            "gain": 25.268239059493112,
+            "cuts": 1792,
+            "changed": 1792,
+            "further": 198,
+            "roundedTie": null,
+            "crossings": 389,
+            "over300": 1784,
+            "helped": 1439,
+            "harmed": 353,
+            "harm100": 123,
+            "required": 38.781537792032765,
+            "deltaVsCap": -35.805181460241066,
+            "lostHelpful": 1876,
+            "preventedHarm": 429,
+            "ceiling": {
+              "gain": 39.670641512330185,
+              "blocked": 2962,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 36.252452722586796,
+              "blocked": 3128,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 251.12435696712146,
+            "gain": 25.26213375083874,
+            "cuts": 1647,
+            "changed": 1647,
+            "further": 159,
+            "roundedTie": 78,
+            "crossings": 393,
+            "over300": 1790,
+            "helped": 1331,
+            "harmed": 315,
+            "harm100": 151,
+            "required": 38.86680832028629,
+            "deltaVsCap": -35.7512860657571,
+            "lostHelpful": 1769,
+            "preventedHarm": 373,
+            "ceiling": {
+              "gain": 39.265712368597626,
+              "blocked": 2663,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 35.913442182956835,
+              "blocked": 2825,
+              "possible": false
+            }
+          }
+        }
+      }
+    },
+    "below": {
+      "n": 63,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 5390,
+            "players": 63
+          },
+          "opportunities": {
+            "total": 586,
+            "players": 63
+          },
+          "open": {
+            "total": 98,
+            "players": 46
+          },
+          "unresolved": {
+            "total": 70,
+            "players": 38
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 5415,
+            "players": 63
+          },
+          "opportunities": {
+            "total": 551,
+            "players": 63
+          },
+          "open": {
+            "total": 83,
+            "players": 42
+          },
+          "unresolved": {
+            "total": 58,
+            "players": 35
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 455.53026205262915,
+            "gain": 76.61591082323898,
+            "cuts": 18,
+            "changed": 18,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 18,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 65.43920043304563,
+            "deltaVsCap": -40.34506362170124,
+            "lostHelpful": 12,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 58.587367981131415,
+              "blocked": 19,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 48.17216165716065,
+              "blocked": 21,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 455.7936507936508,
+            "gain": 76.19047619047619,
+            "cuts": 18,
+            "changed": 18,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 18,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 65.80952380952381,
+            "deltaVsCap": -41.269841269841265,
+            "lostHelpful": 12,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 58.73015873015873,
+              "blocked": 19,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 49.20634920634921,
+              "blocked": 21,
+              "possible": false
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 415.1851984309278,
+            "gain": 116.96097444494022,
+            "cuts": 30,
+            "changed": 30,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 30,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 65.43920043304563,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 62.1447879957853,
+              "blocked": 18,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 48.17216165716065,
+              "blocked": 21,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 414.5238095238095,
+            "gain": 117.46031746031746,
+            "cuts": 30,
+            "changed": 30,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 30,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 65.80952380952381,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 61.904761904761905,
+              "blocked": 18,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 49.20634920634921,
+              "blocked": 21,
+              "possible": false
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 443.21044887785524,
+            "gain": 88.93572399801289,
+            "cuts": 22,
+            "changed": 22,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 22,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 65.43920043304563,
+            "deltaVsCap": -28.02525044692733,
+            "lostHelpful": 8,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 69.7941988231562,
+              "blocked": 16,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 48.17216165716065,
+              "blocked": 21,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 443.0952380952381,
+            "gain": 88.88888888888889,
+            "cuts": 22,
+            "changed": 22,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 22,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 65.80952380952381,
+            "deltaVsCap": -28.57142857142857,
+            "lostHelpful": 8,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 69.84126984126983,
+              "blocked": 16,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 49.20634920634921,
+              "blocked": 21,
+              "possible": false
+            }
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 363,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 31221,
+            "players": 363
+          },
+          "opportunities": {
+            "total": 3081,
+            "players": 362
+          },
+          "open": {
+            "total": 361,
+            "players": 234
+          },
+          "unresolved": {
+            "total": 244,
+            "players": 175
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 31340,
+            "players": 363
+          },
+          "opportunities": {
+            "total": 3239,
+            "players": 362
+          },
+          "open": {
+            "total": 386,
+            "players": 242
+          },
+          "unresolved": {
+            "total": 274,
+            "players": 197
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 379.79003055245033,
+            "gain": 46.41993454663679,
+            "cuts": 85,
+            "changed": 85,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 1,
+            "over300": 211,
+            "helped": 84,
+            "harmed": 1,
+            "harm100": 0,
+            "required": 65.21363145328365,
+            "deltaVsCap": -55.48206068963764,
+            "lostHelpful": 93,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 53.84922263413274,
+              "blocked": 126,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 50.90510266459909,
+              "blocked": 133,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 379.8870523415978,
+            "gain": 45.988980716253444,
+            "cuts": 75,
+            "changed": 75,
+            "further": 0,
+            "roundedTie": 1,
+            "crossings": 1,
+            "over300": 207,
+            "helped": 74,
+            "harmed": 1,
+            "harm100": 0,
+            "required": 65.39944903581267,
+            "deltaVsCap": -55.647382920110196,
+            "lostHelpful": 89,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 54.13223140495868,
+              "blocked": 113,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 51.239669421487605,
+              "blocked": 119,
+              "possible": false
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 324.30796986281285,
+            "gain": 101.90199523627443,
+            "cuts": 178,
+            "changed": 178,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 1,
+            "over300": 196,
+            "helped": 177,
+            "harmed": 1,
+            "harm100": 0,
+            "required": 65.21363145328365,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 54.510295844292365,
+              "blocked": 126,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 50.90510266459909,
+              "blocked": 133,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 324.2396694214876,
+            "gain": 101.63636363636364,
+            "cuts": 164,
+            "changed": 164,
+            "further": 0,
+            "roundedTie": 1,
+            "crossings": 1,
+            "over300": 194,
+            "helped": 163,
+            "harmed": 1,
+            "harm100": 0,
+            "required": 65.39944903581267,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 54.82093663911846,
+              "blocked": 112,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 51.239669421487605,
+              "blocked": 119,
+              "possible": false
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 367.4237544025298,
+            "gain": 58.786210696557404,
+            "cuts": 100,
+            "changed": 100,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 1,
+            "over300": 208,
+            "helped": 99,
+            "harmed": 1,
+            "harm100": 0,
+            "required": 65.21363145328365,
+            "deltaVsCap": -43.115784539717026,
+            "lostHelpful": 78,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 58.96781816757489,
+              "blocked": 121,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 50.90510266459909,
+              "blocked": 133,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 367.3526170798898,
+            "gain": 58.523415977961434,
+            "cuts": 93,
+            "changed": 93,
+            "further": 0,
+            "roundedTie": 1,
+            "crossings": 1,
+            "over300": 206,
+            "helped": 92,
+            "harmed": 1,
+            "harm100": 0,
+            "required": 65.39944903581267,
+            "deltaVsCap": -43.112947658402206,
+            "lostHelpful": 71,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 59.366391184573004,
+              "blocked": 107,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 51.239669421487605,
+              "blocked": 119,
+              "possible": false
+            }
+          }
+        }
+      }
+    },
+    "midLow": {
+      "n": 2902,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 268626,
+            "players": 2902
+          },
+          "opportunities": {
+            "total": 26560,
+            "players": 2898
+          },
+          "open": {
+            "total": 2458,
+            "players": 1628
+          },
+          "unresolved": {
+            "total": 1653,
+            "players": 1235
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 268434,
+            "players": 2902
+          },
+          "opportunities": {
+            "total": 26418,
+            "players": 2899
+          },
+          "open": {
+            "total": 2434,
+            "players": 1641
+          },
+          "unresolved": {
+            "total": 1650,
+            "players": 1241
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 289.55812383620975,
+            "gain": 36.840269669891235,
+            "cuts": 554,
+            "changed": 554,
+            "further": 6,
+            "roundedTie": null,
+            "crossings": 36,
+            "over300": 1061,
+            "helped": 543,
+            "harmed": 11,
+            "harm100": 2,
+            "required": 62.173686542935634,
+            "deltaVsCap": -60.201916968664584,
+            "lostHelpful": 835,
+            "preventedHarm": 15,
+            "ceiling": {
+              "gain": 50.39857785943977,
+              "blocked": 997,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 46.93855935175323,
+              "blocked": 1042,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 289.76395589248796,
+            "gain": 36.93866299104066,
+            "cuts": 513,
+            "changed": 513,
+            "further": 6,
+            "roundedTie": 3,
+            "crossings": 32,
+            "over300": 1078,
+            "helped": 503,
+            "harmed": 9,
+            "harm100": 3,
+            "required": 62.27980702963473,
+            "deltaVsCap": -60.031013094417645,
+            "lostHelpful": 784,
+            "preventedHarm": 12,
+            "ceiling": {
+              "gain": 50.3197794624397,
+              "blocked": 905,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 46.87388008270158,
+              "blocked": 947,
+              "possible": false
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 229.37545575129147,
+            "gain": 97.02293775481007,
+            "cuts": 1403,
+            "changed": 1403,
+            "further": 19,
+            "roundedTie": null,
+            "crossings": 61,
+            "over300": 740,
+            "helped": 1377,
+            "harmed": 26,
+            "harm100": 3,
+            "required": 62.173686542935634,
+            "deltaVsCap": -0.01924888374574607,
+            "lostHelpful": 1,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 52.70439332239031,
+              "blocked": 970,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 46.93855935175323,
+              "blocked": 1042,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 229.750172294969,
+            "gain": 96.95244658855961,
+            "cuts": 1308,
+            "changed": 1308,
+            "further": 15,
+            "roundedTie": 7,
+            "crossings": 59,
+            "over300": 742,
+            "helped": 1286,
+            "harmed": 21,
+            "harm100": 7,
+            "required": 62.27980702963473,
+            "deltaVsCap": -0.017229496898693242,
+            "lostHelpful": 1,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 52.62853204686423,
+              "blocked": 877,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 46.87388008270158,
+              "blocked": 947,
+              "possible": false
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 286.9094885064736,
+            "gain": 39.48890499962728,
+            "cuts": 605,
+            "changed": 605,
+            "further": 11,
+            "roundedTie": null,
+            "crossings": 30,
+            "over300": 1060,
+            "helped": 590,
+            "harmed": 15,
+            "harm100": 1,
+            "required": 62.173686542935634,
+            "deltaVsCap": -57.55328163892854,
+            "lostHelpful": 788,
+            "preventedHarm": 11,
+            "ceiling": {
+              "gain": 51.411505572835715,
+              "blocked": 982,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 46.93855935175323,
+              "blocked": 1042,
+              "possible": false
+            }
+          },
+          "grid": {
+            "mae": 287.16781529979323,
+            "gain": 39.53480358373535,
+            "cuts": 551,
+            "changed": 551,
+            "further": 8,
+            "roundedTie": 4,
+            "crossings": 27,
+            "over300": 1068,
+            "helped": 540,
+            "harmed": 10,
+            "harm100": 3,
+            "required": 62.27980702963473,
+            "deltaVsCap": -57.43487250172295,
+            "lostHelpful": 747,
+            "preventedHarm": 11,
+            "ceiling": {
+              "gain": 51.25430737422467,
+              "blocked": 888,
+              "possible": false
+            },
+            "priorCeiling": {
+              "gain": 46.87388008270158,
+              "blocked": 947,
+              "possible": false
+            }
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "n": 4118,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 404518,
+            "players": 4118
+          },
+          "opportunities": {
+            "total": 38214,
+            "players": 4116
+          },
+          "open": {
+            "total": 3256,
+            "players": 2198
+          },
+          "unresolved": {
+            "total": 2048,
+            "players": 1604
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 404158,
+            "players": 4118
+          },
+          "opportunities": {
+            "total": 37923,
+            "players": 4116
+          },
+          "open": {
+            "total": 3448,
+            "players": 2350
+          },
+          "unresolved": {
+            "total": 2228,
+            "players": 1726
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 216.49796780427883,
+            "gain": 16.080543431237167,
+            "cuts": 637,
+            "changed": 637,
+            "further": 79,
+            "roundedTie": null,
+            "crossings": 204,
+            "over300": 504,
+            "helped": 489,
+            "harmed": 148,
+            "harm100": 43,
+            "required": 32.3031341160652,
+            "deltaVsCap": -38.302177093500205,
+            "lostHelpful": 990,
+            "preventedHarm": 221,
+            "ceiling": {
+              "gain": 34.54924543659132,
+              "blocked": 1392,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 32.89084489942182,
+              "blocked": 1433,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 217.26153472559494,
+            "gain": 15.920349684312773,
+            "cuts": 595,
+            "changed": 595,
+            "further": 65,
+            "roundedTie": 31,
+            "crossings": 199,
+            "over300": 501,
+            "helped": 462,
+            "harmed": 133,
+            "harm100": 55,
+            "required": 32.38076736279748,
+            "deltaVsCap": -38.46236036911122,
+            "lostHelpful": 921,
+            "preventedHarm": 190,
+            "ceiling": {
+              "gain": 33.98251578436134,
+              "blocked": 1256,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 32.38271005342399,
+              "blocked": 1295,
+              "possible": true
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 178.19579071077797,
+            "gain": 54.38272052473737,
+            "cuts": 1848,
+            "changed": 1848,
+            "further": 203,
+            "roundedTie": null,
+            "crossings": 544,
+            "over300": 103,
+            "helped": 1479,
+            "harmed": 369,
+            "harm100": 107,
+            "required": 32.3031341160652,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 38.03732428253908,
+              "blocked": 1308,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 32.89084489942182,
+              "blocked": 1433,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 178.79917435648372,
+            "gain": 54.38271005342399,
+            "cuts": 1707,
+            "changed": 1707,
+            "further": 154,
+            "roundedTie": 80,
+            "crossings": 542,
+            "over300": 105,
+            "helped": 1383,
+            "harmed": 323,
+            "harm100": 137,
+            "required": 32.38076736279748,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 37.436619718309856,
+              "blocked": 1173,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 32.38271005342399,
+              "blocked": 1295,
+              "possible": true
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 210.8793596406007,
+            "gain": 21.699151594915055,
+            "cuts": 807,
+            "changed": 807,
+            "further": 89,
+            "roundedTie": null,
+            "crossings": 246,
+            "over300": 440,
+            "helped": 631,
+            "harmed": 176,
+            "harm100": 49,
+            "required": 32.3031341160652,
+            "deltaVsCap": -32.683568929822314,
+            "lostHelpful": 848,
+            "preventedHarm": 193,
+            "ceiling": {
+              "gain": 35.606771038766595,
+              "blocked": 1364,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 32.89084489942182,
+              "blocked": 1433,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 211.54662457503642,
+            "gain": 21.635259834871295,
+            "cuts": 742,
+            "changed": 742,
+            "further": 71,
+            "roundedTie": 41,
+            "crossings": 251,
+            "over300": 439,
+            "helped": 585,
+            "harmed": 157,
+            "harm100": 68,
+            "required": 32.38076736279748,
+            "deltaVsCap": -32.7474502185527,
+            "lostHelpful": 798,
+            "preventedHarm": 166,
+            "ceiling": {
+              "gain": 35.053423992229234,
+              "blocked": 1229,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 32.38271005342399,
+              "blocked": 1295,
+              "possible": true
+            }
+          }
+        }
+      }
+    },
+    "upper": {
+      "n": 1496,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 151914,
+            "players": 1496
+          },
+          "opportunities": {
+            "total": 14202,
+            "players": 1496
+          },
+          "open": {
+            "total": 1228,
+            "players": 802
+          },
+          "unresolved": {
+            "total": 763,
+            "players": 583
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 151703,
+            "players": 1496
+          },
+          "opportunities": {
+            "total": 14079,
+            "players": 1495
+          },
+          "open": {
+            "total": 1195,
+            "players": 823
+          },
+          "unresolved": {
+            "total": 745,
+            "players": 598
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 254.15410957591834,
+            "gain": -3.770892105389933,
+            "cuts": 238,
+            "changed": 238,
+            "further": 111,
+            "roundedTie": null,
+            "crossings": 83,
+            "over300": 38,
+            "helped": 80,
+            "harmed": 158,
+            "harm100": 70,
+            "required": 3.7011687526585284,
+            "deltaVsCap": -1.227504325112636,
+            "lostHelpful": 171,
+            "preventedHarm": 228,
+            "ceiling": {
+              "gain": 22.01372665217767,
+              "blocked": 485,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 20.71914121598541,
+              "blocked": 499,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 254.48930481283423,
+            "gain": -3.8168449197860963,
+            "cuts": 206,
+            "changed": 206,
+            "further": 82,
+            "roundedTie": 20,
+            "crossings": 85,
+            "over300": 42,
+            "helped": 75,
+            "harmed": 130,
+            "harm100": 84,
+            "required": 3.730614973262032,
+            "deltaVsCap": -1.0989304812834226,
+            "lostHelpful": 162,
+            "preventedHarm": 213,
+            "ceiling": {
+              "gain": 21.287433155080215,
+              "blocked": 429,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 20.092245989304814,
+              "blocked": 443,
+              "possible": true
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 252.92660525080547,
+            "gain": -2.543387780277297,
+            "cuts": 637,
+            "changed": 637,
+            "further": 238,
+            "roundedTie": null,
+            "crossings": 274,
+            "over300": 0,
+            "helped": 251,
+            "harmed": 386,
+            "harm100": 164,
+            "required": 3.7011687526585284,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 24.035507813393085,
+              "blocked": 460,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 20.71914121598541,
+              "blocked": 499,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 253.3903743315508,
+            "gain": -2.7179144385026737,
+            "cuts": 581,
+            "changed": 581,
+            "further": 187,
+            "roundedTie": 75,
+            "crossings": 277,
+            "over300": 0,
+            "helped": 237,
+            "harmed": 343,
+            "harm100": 185,
+            "required": 3.730614973262032,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 23.1951871657754,
+              "blocked": 406,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 20.092245989304814,
+              "blocked": 443,
+              "possible": true
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 253.69047682983015,
+            "gain": -3.3072593593019586,
+            "cuts": 258,
+            "changed": 258,
+            "further": 98,
+            "roundedTie": null,
+            "crossings": 112,
+            "over300": 34,
+            "helped": 97,
+            "harmed": 161,
+            "harm100": 73,
+            "required": 3.7011687526585284,
+            "deltaVsCap": -0.7638715790246615,
+            "lostHelpful": 154,
+            "preventedHarm": 225,
+            "ceiling": {
+              "gain": 22.13078313673679,
+              "blocked": 479,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 20.71914121598541,
+              "blocked": 499,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 253.86363636363637,
+            "gain": -3.1911764705882355,
+            "cuts": 239,
+            "changed": 239,
+            "further": 80,
+            "roundedTie": 32,
+            "crossings": 114,
+            "over300": 35,
+            "helped": 92,
+            "harmed": 147,
+            "harm100": 80,
+            "required": 3.730614973262032,
+            "deltaVsCap": -0.47326203208556183,
+            "lostHelpful": 145,
+            "preventedHarm": 196,
+            "ceiling": {
+              "gain": 21.439839572192515,
+              "blocked": 423,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 20.092245989304814,
+              "blocked": 443,
+              "possible": true
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "n": 1058,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 112033,
+            "players": 1058
+          },
+          "opportunities": {
+            "total": 9985,
+            "players": 1058
+          },
+          "open": {
+            "total": 804,
+            "players": 558
+          },
+          "unresolved": {
+            "total": 465,
+            "players": 365
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 112099,
+            "players": 1058
+          },
+          "opportunities": {
+            "total": 9845,
+            "players": 1058
+          },
+          "open": {
+            "total": 844,
+            "players": 574
+          },
+          "unresolved": {
+            "total": 504,
+            "players": 398
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 338.87261298420094,
+            "gain": -16.19601407386759,
+            "cuts": 146,
+            "changed": 146,
+            "further": 100,
+            "roundedTie": null,
+            "crossings": 42,
+            "over300": 11,
+            "helped": 15,
+            "harmed": 131,
+            "harm100": 76,
+            "required": 0,
+            "deltaVsCap": 26.62904278710541,
+            "lostHelpful": 41,
+            "preventedHarm": 266,
+            "ceiling": {
+              "gain": 14.73248615637394,
+              "blocked": 350,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 14.314042141128578,
+              "blocked": 354,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 338.6294896030246,
+            "gain": -15.784499054820415,
+            "cuts": 129,
+            "changed": 129,
+            "further": 83,
+            "roundedTie": 17,
+            "crossings": 42,
+            "over300": 12,
+            "helped": 15,
+            "harmed": 114,
+            "harm100": 88,
+            "required": 0,
+            "deltaVsCap": 26.62759924385633,
+            "lostHelpful": 40,
+            "preventedHarm": 237,
+            "ceiling": {
+              "gain": 13.73156899810964,
+              "blocked": 303,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 13.347826086956522,
+              "blocked": 307,
+              "possible": true
+            }
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 365.50165577130633,
+            "gain": -42.825056860973,
+            "cuts": 453,
+            "changed": 453,
+            "further": 296,
+            "roundedTie": null,
+            "crossings": 146,
+            "over300": 0,
+            "helped": 56,
+            "harmed": 397,
+            "harm100": 225,
+            "required": 0,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 14.68034703359206,
+              "blocked": 348,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 14.314042141128578,
+              "blocked": 354,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 365.2570888468809,
+            "gain": -42.412098298676746,
+            "cuts": 406,
+            "changed": 406,
+            "further": 253,
+            "roundedTie": 39,
+            "crossings": 144,
+            "over300": 0,
+            "helped": 55,
+            "harmed": 351,
+            "harm100": 259,
+            "required": 0,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": {
+              "gain": 13.686200378071833,
+              "blocked": 301,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 13.347826086956522,
+              "blocked": 307,
+              "possible": true
+            }
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 340.6939695838259,
+            "gain": -18.01737067349292,
+            "cuts": 178,
+            "changed": 178,
+            "further": 123,
+            "roundedTie": null,
+            "crossings": 53,
+            "over300": 10,
+            "helped": 16,
+            "harmed": 162,
+            "harm100": 93,
+            "required": 0,
+            "deltaVsCap": 24.80768618748008,
+            "lostHelpful": 40,
+            "preventedHarm": 235,
+            "ceiling": {
+              "gain": 14.366706623095997,
+              "blocked": 351,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 14.314042141128578,
+              "blocked": 354,
+              "possible": true
+            }
+          },
+          "grid": {
+            "mae": 340.73724007561435,
+            "gain": -17.892249527410208,
+            "cuts": 159,
+            "changed": 159,
+            "further": 104,
+            "roundedTie": 14,
+            "crossings": 53,
+            "over300": 11,
+            "helped": 16,
+            "harmed": 143,
+            "harm100": 106,
+            "required": 0,
+            "deltaVsCap": 24.51984877126654,
+            "lostHelpful": 39,
+            "preventedHarm": 208,
+            "ceiling": {
+              "gain": 13.383742911153119,
+              "blocked": 304,
+              "possible": true
+            },
+            "priorCeiling": {
+              "gain": 13.347826086956522,
+              "blocked": 307,
+              "possible": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "targeted": {
+    "below": {
+      "n": 76,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 6291,
+            "players": 76
+          },
+          "opportunities": {
+            "total": 653,
+            "players": 76
+          },
+          "open": {
+            "total": 92,
+            "players": 53
+          },
+          "unresolved": {
+            "total": 70,
+            "players": 43
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 6297,
+            "players": 76
+          },
+          "opportunities": {
+            "total": 675,
+            "players": 76
+          },
+          "open": {
+            "total": 85,
+            "players": 53
+          },
+          "unresolved": {
+            "total": 66,
+            "players": 42
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 381.9151736299045,
+            "gain": 59.56756859675289,
+            "cuts": 14,
+            "changed": 14,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 44,
+            "helped": 14,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 42.17414008922883,
+            "deltaVsCap": -40.536975535290395,
+            "lostHelpful": 15,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          },
+          "grid": {
+            "mae": 382.35526315789474,
+            "gain": 61.18421052631579,
+            "cuts": 13,
+            "changed": 13,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 46,
+            "helped": 13,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 44.30263157894737,
+            "deltaVsCap": -40.13157894736842,
+            "lostHelpful": 13,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 341.37819809461416,
+            "gain": 100.10454413204329,
+            "cuts": 29,
+            "changed": 29,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 29,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 42.17414008922883,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          },
+          "grid": {
+            "mae": 342.2236842105263,
+            "gain": 101.3157894736842,
+            "cuts": 26,
+            "changed": 26,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 45,
+            "helped": 26,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 44.30263157894737,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 373.16668547363855,
+            "gain": 68.31605675301888,
+            "cuts": 21,
+            "changed": 21,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 42,
+            "helped": 21,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 42.17414008922883,
+            "deltaVsCap": -31.788487379024403,
+            "lostHelpful": 8,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          },
+          "grid": {
+            "mae": 374.4605263157895,
+            "gain": 69.07894736842105,
+            "cuts": 18,
+            "changed": 18,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 45,
+            "helped": 18,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 44.30263157894737,
+            "deltaVsCap": -32.23684210526315,
+            "lostHelpful": 8,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 369,
+      "counts": {
+        "self": {
+          "decisions": {
+            "total": 32228,
+            "players": 369
+          },
+          "opportunities": {
+            "total": 3265,
+            "players": 369
+          },
+          "open": {
+            "total": 349,
+            "players": 220
+          },
+          "unresolved": {
+            "total": 247,
+            "players": 168
+          }
+        },
+        "other": {
+          "decisions": {
+            "total": 32237,
+            "players": 369
+          },
+          "opportunities": {
+            "total": 3382,
+            "players": 369
+          },
+          "open": {
+            "total": 405,
+            "players": 246
+          },
+          "unresolved": {
+            "total": 305,
+            "players": 204
+          }
+        }
+      },
+      "rules": {
+        "own": {
+          "raw": {
+            "mae": 375.2278509719921,
+            "gain": 46.06224693768319,
+            "cuts": 80,
+            "changed": 80,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 211,
+            "helped": 80,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 70.79450588791337,
+            "deltaVsCap": -57.85897335841347,
+            "lostHelpful": 94,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          },
+          "grid": {
+            "mae": 376.2818428184282,
+            "gain": 46.7479674796748,
+            "cuts": 75,
+            "changed": 75,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 215,
+            "helped": 75,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 71.80216802168022,
+            "deltaVsCap": -58.40108401084011,
+            "lostHelpful": 89,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          }
+        },
+        "exposure": {
+          "raw": {
+            "mae": 317.36887761357866,
+            "gain": 103.92122029609666,
+            "cuts": 174,
+            "changed": 174,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 187,
+            "helped": 174,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 70.79450588791337,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          },
+          "grid": {
+            "mae": 317.88075880758805,
+            "gain": 105.1490514905149,
+            "cuts": 164,
+            "changed": 164,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 191,
+            "helped": 164,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 71.80216802168022,
+            "deltaVsCap": 0,
+            "lostHelpful": 0,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          }
+        },
+        "opponent": {
+          "raw": {
+            "mae": 358.2741545818617,
+            "gain": 63.01594332781322,
+            "cuts": 108,
+            "changed": 108,
+            "further": 0,
+            "roundedTie": null,
+            "crossings": 0,
+            "over300": 202,
+            "helped": 108,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 70.79450588791337,
+            "deltaVsCap": -40.905276968283445,
+            "lostHelpful": 66,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          },
+          "grid": {
+            "mae": 359.61517615176155,
+            "gain": 63.41463414634146,
+            "cuts": 99,
+            "changed": 99,
+            "further": 0,
+            "roundedTie": 0,
+            "crossings": 0,
+            "over300": 208,
+            "helped": 99,
+            "harmed": 0,
+            "harm100": 0,
+            "required": 71.80216802168022,
+            "deltaVsCap": -41.734417344173444,
+            "lostHelpful": 65,
+            "preventedHarm": 0,
+            "ceiling": null,
+            "priorCeiling": null
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "raw": {
+      "retained": false,
+      "losses": [
+        "upper"
+      ],
+      "unsafe": true,
+      "ruledOut": [
+        "below",
+        "lower"
+      ]
+    },
+    "grid": {
+      "retained": false,
+      "losses": [
+        "upper"
+      ],
+      "unsafe": true,
+      "ruledOut": [
+        "below",
+        "lower"
+      ]
+    }
+  },
+  "sparse": [
+    "below"
+  ],
+  "decision": "reject"
+}
