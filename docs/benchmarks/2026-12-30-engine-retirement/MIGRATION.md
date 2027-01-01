@@ -4,6 +4,12 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-fifth round · 2027-01-01
+
+* [Account matches](../../../research/experiments/E387-account-matches/RESULT.md) were rare over three games. Both research candidates produced a constant 50-point estimate more often than the current SF19 methods. All constant displays below 2000 concealed variation. Keep raw and displayed checks separate.
+* [Ordering versus distribution](../../../research/experiments/E386-order-scale/RESULT.md) attributed 3.83 of the repeated model’s 5.20 points of improvement below 2000 to the distribution of predictions. It did little to distinguish beginners. [Early move choices](../../../research/experiments/E388-opening-signal/RESULT.md) saved 0.39 points below 2000. Drop both approaches.
+* The isolated Peers integration test requires a clean initial Chrome inventory to distinguish unrelated service workers from review work. Retain the global zero-target condition before shutdown.
+
 ## Twenty-fourth round · 2027-01-01
 
 * [Repeated-error training](../../../research/experiments/E383-repeat-training/RESULT.md) reduced single-game error below 2000 by 5.20 points against E315. Both beginner bands and the 1000–1399 band got worse. Reject this method.

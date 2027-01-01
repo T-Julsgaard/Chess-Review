@@ -8,6 +8,13 @@ or external sharing.
 [Game counts](RATING-COVERAGE.md) · This sprint added 121,995 distinct
 games with engine evidence through D026. Repeated searches count once.
 
+**Did the estimate stay stuck?** In [the three-game audit](experiments/E387-account-matches/RESULT.md),
+24 of 7,201 players below 2000 would see the same SF19 Peers
+estimate each time. Moves only repeated for 21. The research
+versions repeated for 68 and 66 respectively. In all four cases,
+rounding hid changes. These histories cannot tell us what
+happened in the reported bot game.
+
 **What the next decision depends on.**
 
 [Saved review reliability](experiments/E375-interrupted-save/RESULT.md)
@@ -119,6 +126,10 @@ and 176 below 800. The average improvement of five points below
 attributed 3.83 of the 5.20 points saved to changes in the distribution,
 including its center and spread. Ordering alone did little to
 separate beginners from 1000–1399 players.
+[Early choices](experiments/E388-opening-signal/RESULT.md) saved
+0.39 points below 2000 against E315. The opponent's choices
+alone saved 0.22. The player's own choices increased error by
+1.72 below 800. Drop this approach.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -186,7 +197,8 @@ independent assessment of the moves.
 2,130 comparisons below 2000. The proposed blend fell 3.70 points
 behind the E313 smaller-swing model. Weighting all large deficits by
 their squares reached 66.31% agreement, against 63.90% for E313 and
-59.90% for current SF19. This exploratory result needs replication.
+59.90% for current SF19. [E335](experiments/E335-peer-confirmation/RESULT.md) later
+confirmed the ordering gain on July players.
 Correctly directed 300-point flags for exceptional games barely moved.
 [Explore the comparisons](experiments/E330-peer-quality/report.html).
 
@@ -347,15 +359,15 @@ rules and the wording still require a product decision.
 
 | Question | Strongest evidence | Remaining work |
 |---|---|---|
-| Did the rating freeze? | [E299](experiments/E299-independent-ranks/RESULT.md) found 388 matches to the rounded recorded rating in 5,160 games. None of 1,720 players got that match three times. [E300](experiments/E300-browser-ratings/RESULT.md) handled reload, switches and fallbacks | The original game, version and settings are unknown |
+| Did the rating freeze? | [E299](experiments/E299-independent-ranks/RESULT.md) found 388 matches to the rounded recorded rating in 5,160 games. None of 1,720 players got that match three times. [E387](experiments/E387-account-matches/RESULT.md) found 3/7,201 such matches below 2000 for current Peers and zero for current Moves only. Repeated numbers were more common with the candidates | The original game, version and settings are unknown |
 | Which performance method orders games better? | The earlier [F043](findings/F043-independent-ranks.md) comparisons failed. In [E335](experiments/E335-peer-confirmation/RESULT.md) RMS Peers scored 65.55% versus 58.06% for current SF19 Peers on 3,859 July pairs below 2000, counting ties as half. [E359](experiments/E359-peer-criteria/RESULT.md) found the preference depends on how quality is defined | Compare RMS offline. Require independent judgments before calling a game exceptional |
 | Would a perfect game return 3200? | [E340](experiments/E340-peer-perfect/RESULT.md) saw all 719 first choices match while median estimated strength was 2050 for E315. The reference thins out above the studied bands | Show the engine, match evidence and support separately from strength. Do not assign a precise human rating based on matching moves |
-| Can a low flag describe someone's own bad game? | A global comparison can highlight the player's usual level. [E377](experiments/E377-broad-tails/RESULT.md) flagged the cleaner game low for 16 of 98 July pairs below 800 | Withhold global labels. Check how often conditioning on peers removes helpful flags as well as harmful ones |
+| Can a low flag describe someone's own bad game? | A global comparison can highlight the player's usual level. [E377](experiments/E377-broad-tails/RESULT.md) flagged the cleaner game low for 16 of 98 July pairs below 800 | [E381](experiments/E381-peer-tails/RESULT.md) cut this to 6 of 98 but retained only 72% of useful lows below 2000. Withhold both labels |
 | Are beginners protected? | [E304](experiments/E304-under-800/RESULT.md) found 120 large peer estimate rises in 120 qualifying cases among 1,217 new players below 800. Moves only often fell | Avoid a universal correction. Check beginner and intermediate groups separately |
 | Can a single game predict strength? | [E303](experiments/E303-beginner-evidence/RESULT.md) lowered general mean absolute error from 293 to 230 on SF19 and 290 to 229 on SF18. It lowered 173 and 197 already-low or correct predictions. No useful range passed | Reject the substitution. Preserve account strength and separate game evidence |
 | Does additional history safely fix beginner estimates? | [E344](experiments/E344-persistent-errors/RESULT.md) saved 125 error points below 800 in July at a cost of 19 points for 1400–1799. [E370](experiments/E370-repeat-confirmation/RESULT.md) still hurt every changed player at 1000–1399 in June | Keep the three-game E315 control for research. Do not lower estimates automatically |
 | Would a range be trustworthy? | [E376](experiments/E376-grid-coverage/RESULT.md) met the measured 85% coverage floors, but mean width was 764 points. The lowest band has 45 of 100 required displays | No range has cleared coverage, support and usefulness checks together |
-| Can the default build switch safely? | [E379](experiments/E379-retry-flow/RESULT.md) reproduced rollback in saved reviews even after successful automatic writes. [E368](experiments/E368-browser-identity/RESULT.md) found secondary verification could use a different build | Protect stored primaries, bind checks to their original build and preserve read-only history before changing the default |
+| Can the default build switch safely? | [E382](experiments/E382-full-reviews/RESULT.md) confirmed three rollbacks with real engines, even on a simple rating-mode change. [E368](experiments/E368-browser-identity/RESULT.md) found secondary verification could use a different build | Protect stored primaries, bind checks to their original build and preserve read-only history before changing the default |
 | What would a player see? | [E307](experiments/E307-rating-details/RESULT.md) verified the revised overview, details, timing and search parity | Review warning scope, wording and discoverability. Check comprehension, accessibility and translations before release |
 | Is the rating change ready to release? | [Local independent review kit](experiments/E296-protect-strength/review.md) prepared. Zero reviewer judgments claimed | Owner review before general rollout. Separate approval required for recruitment, distribution and handling returns |
 
@@ -390,10 +402,11 @@ or these results to independent reviewers before the task. Use
 [the revised local plan](experiments/E307-rating-details/review.md)
 for design review. No invitations or review data collection authorized.
 
-The latest independent panels [D018](datasets/D018-independent-ranks/README.md),
+The earlier independent panels [D018](datasets/D018-independent-ranks/README.md),
 [D019](datasets/D019-beginner-evidence/README.md) and
 [D020](datasets/D020-under-800/README.md) add 10,037 distinct games
 across the three questions. Running two engines and reusing cases
 does not increase this count. These are selected Lichess blitz
 samples, not a census of extension users. No data from a user's
-installation were needed.
+installation were needed. The [full count](RATING-COVERAGE.md)
+extends through D026.

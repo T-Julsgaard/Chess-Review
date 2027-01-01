@@ -13,7 +13,7 @@ import {projection} from './gate.mjs';
 import {game,names} from './games.mjs';
 import {pools} from './reference.mjs';
 import {verify,verifyTrace} from './oracle.mjs';
-import {counts,describe,verifyLifecycle} from './lifecycle.mjs';
+import {counts,describe,drained,verifyLifecycle} from './lifecycle.mjs';
 
 const {rows,prior}=pools(),bytes=encodeReference(rows,prior),digest=await sha256(bytes);
 test('full app syntax, module references, legal controls and exact reference binding',()=>{
@@ -172,17 +172,36 @@ test('diagnostic replay cannot waive the original combined zero-target gate',()=
   assert.doesNotMatch(JSON.stringify(targets),/secret|hidden|foreign/);
   const census=(phase,items)=>({phase,targets:items,counts:counts(items)});
   const tabs={phase:'tabs',closed:names.map((name,i)=>({name,id:i+1,removed:true,absent:true}))};
-  const log=[census('initial',[]),tabs,census('final',targets),census('final',targets.slice(-2))];
+  const pair=name=>{
+    const i=names.indexOf(name);
+    const page='p'+i,worker='w'+i;
+    return [
+      {phase:'Target.targetCreated',target:describe({targetId:page,type:'page',url:'chrome-extension://control/analysis.html#e382-'+(i+1)},'control')},
+      {phase:'Target.targetCreated',target:describe({targetId:worker,type:'worker',url:'',parentId:i?null:page},'control')},
+      {phase:'Target.targetDestroyed',id:worker},
+      {phase:'Target.targetDestroyed',id:page}
+    ];
+  };
+  const log=[census('initial',[]),census('drain',[]),{phase:'preflight',clean:true,elapsedMs:250},
+    ...names.flatMap(pair),tabs,census('final',targets),census('final',targets.slice(-2))];
   for(const entry of sample.filter(e=>e.type==='trial')){
     entry.trace.live.identity.terminated=1;
     if(entry.trace.mode)entry.trace.mode.identity.terminated=1;
   }
   assert.equal(verifyLifecycle(log,sample).terminationCalls,4);
+  assert.equal(verifyLifecycle(log,sample).pairs[0].directPageLink,true);
+  for(const id of ['p1','w2']){
+    const partial=log.filter(e=>e.id!==id);
+    assert.throws(()=>verifyLifecycle(partial,sample));
+  }
+  const wrong=structuredClone(log);
+  wrong.find(e=>e.target?.id==='w0').target.parent='p2';
+  assert.throws(()=>verifyLifecycle(wrong,sample));
   assert.throws(()=>verifyLifecycle(log.slice(0,-1),sample));
   assert.throws(()=>verifyLifecycle(log.slice(0,2),sample));
   for(const field of ['removed','absent']){
     const tampered=structuredClone(log);
-    tampered[1].closed[0][field]=false;
+    tampered.find(e=>e.phase==='tabs').closed[0][field]=false;
     assert.throws(()=>verifyLifecycle(tampered,sample));
   }
   const mismatch=structuredClone(log);
@@ -190,4 +209,25 @@ test('diagnostic replay cannot waive the original combined zero-target gate',()=
   assert.throws(()=>verifyLifecycle(mismatch,sample));
   sample[1].trace.live.identity.terminated=0;
   assert.throws(()=>verifyLifecycle(log,sample));
+});
+
+test('only previously present external service workers may drain while the controller is blank',()=>{
+  const target=(id,type='service_worker',url='chrome-extension://external/worker.js')=>
+    describe({targetId:id,type,url},'control');
+  const poll=(phase,...targets)=>({phase,targets,counts:counts(targets)});
+  const blank=target('tab','page','about:blank'),old=target('old');
+  const initial=poll('initial',blank,old),empty=poll('drain',blank);
+  const gone={phase:'Target.targetDestroyed',id:'old'};
+  assert(!drained([initial]));
+  assert(!drained([initial,poll('drain',blank,old)]));
+  assert(!drained([initial,empty]));
+  assert(drained([initial,gone,empty]));
+  for(const unexpected of [target('new'),target('worker','worker',''),
+    target('internal','service_worker','chrome-extension://control/worker.js'),
+    target('page','page','chrome-extension://control/analysis.html'),target('shared','shared_worker')]){
+    assert.throws(()=>drained([initial,poll('drain',unexpected)]));
+    if(unexpected.id!=='new')assert.throws(()=>drained([poll('initial',unexpected),empty]));
+  }
+  assert.throws(()=>drained([initial,gone,poll('drain',old)]));
+  assert.throws(()=>drained([initial,{phase:'Target.targetCrashed',id:'old'},empty]));
 });

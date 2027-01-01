@@ -55,3 +55,22 @@ The four trial events were emitted after awaiting each chrome.tabs.remove reques
 Diagnostic-only replay with [verifyTrace](oracle.mjs) found no additional discrepancy. Six ordinary starts and ten projection checks matched, including seven ready views and three abstentions. The delayed response was superseded after one cancellation. These observations cannot establish acceptance.
 
 Before any rerun, add [lifecycle evidence](lifecycle.mjs). Record Chrome's target discovery events, an initial inventory, and each terminal inventory before browser shutdown. Preserve IDs, types, subtypes, attachment flags and coarse routes without full URLs. Require the original union to reach zero within the original five-second polling window. Do not ignore preexisting or non-page matches. Independently require removal notifications and absence from the final tab query for all four owned IDs. Record termination requests per Stockfish worker and check the four primary documents. Calling terminate is distinct from observed target disappearance. Bind lifecycle.ndjson by SHA-256 in the result and recheck it offline. Keep the 180-second browser deadline and every numerical, availability and side-effect gate unchanged. Require two complete fresh profiles from the amended freeze.
+
+## Amendment 2 · 2027-01-01 UTC · Require a clean start
+
+The run at `48c1d3b2197f4271a629e40f3ff25761d5eba33d` started at 20:33:47 UTC and **failed** with three remaining targets. Preserve `research/runs/E385/run-NmSUVb` as a failed diagnostic. Event SHA-256 `7b46735aa6b931cfd2d4c808081742ced8e9f0cc179d3473a6c92bff3250aa3b`. Lifecycle SHA-256 `dd75d4a28656d3dbb560b8c7781530c0d49877165e7ed6b1e28c757471394821`. All 54 final inventories contained exactly the same three outside service worker IDs as the initial inventory before page navigation. Their prefixes were `E2CE9E9A`, `82BBF1A6` and `445A6CFD`. The route classification establishes that these were outside the test extension. It does not identify their source.
+
+The following target prefixes pair exact creation and destruction IDs from the diagnostic log. Each worker appeared within the corresponding review interval. Chrome reported empty worker URLs, so attribution to a particular script rests on the page instrumentation and event sequence. The independent tab query and removal events confirmed all four reviews closed.
+
+| Review | Page | Dedicated worker | Started / termination requested | Target destroyed |
+| --- | --- | --- | --- | --- |
+| SF18 | `0057CDEC` | `B0A29E1F` | 1 / 1 | Yes |
+| Short | `ACB200B6` | `99A267A4` | 1 / 1 | Yes |
+| Second | `6B607611` | `37C44B2B` | 1 / 1 | Yes |
+| First | `C6286CE9` | `8DC7BAD6` | 1 / 1 | Yes |
+
+Separate diagnostic replay again found six ordinary starts, seven ready projections, three abstentions and correct late supersession. This run cannot count toward acceptance.
+
+For the next freeze, keep the controller blank and inactive before navigation. Within the original 180-second watchdog, allow at most 60 seconds for only the **already observed** external service workers to disappear naturally. Record the cold inventory, subsequent inventories, destruction events and preflight status. Require zero review and worker targets and observed destruction of every initially present service worker. Reject unexpected types, new workers during this phase, attached or unclassified service workers and target crashes. Leave Chrome's ordinary blank pages and browser UI alone. Do not attach to, reset, navigate, terminate or exclude any background worker.
+
+Only then activate and navigate the controller. Require four distinct dedicated workers and four distinct review pages, each with a matching creation and destruction ID. Match sequential review intervals and verify game fragments and direct page links when Chrome supplies them. The application must report one primary worker and one termination request per game. Keep both independent tab checks, the **global** zero-target rule within five seconds after completion, and all prior scoring and side-effect gates. Two complete fresh runs from this freeze remain necessary.

@@ -1,0 +1,7600 @@
+{
+  "role": "exposed July D026 visibility diagnostic",
+  "coverage": {
+    "decisions": 770383,
+    "skipped": 785663,
+    "queries": 1243467,
+    "repeated": 125889,
+    "first": 255827
+  },
+  "replay": {
+    "supported": 21603,
+    "complete": 7201,
+    "peers": {
+      "match": 1669,
+      "identical": 24
+    },
+    "rms": {
+      "match": 1580,
+      "identical": 68
+    }
+  },
+  "groups": {
+    "under2000": {
+      "players": 7201,
+      "games": 21603,
+      "peers": {
+        "supported": 21603,
+        "complete": 7201,
+        "gridHeaders": 538,
+        "offGridHeaders": 21065,
+        "clipped": 22,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 27,
+            "perGame": 0.0012498264129981948,
+            "onGrid": 0,
+            "offGrid": 27,
+            "hist": [
+              7175,
+              25,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 27,
+            "perGame": 0.0012498264129981948,
+            "onGrid": 0,
+            "offGrid": 27,
+            "hist": [
+              7175,
+              25,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "grid": {
+          "constant": 24,
+          "interval": {
+            "rate": 0.0033328704346618524,
+            "lower": 0.002240768739143006,
+            "upper": 0.004954595533200005
+          },
+          "varyingRaw": 24,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 36,
+            "perGame": 0.0016664352173309262,
+            "onGrid": 36,
+            "offGrid": 0,
+            "hist": [
+              7165,
+              36,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 24,
+              "neither": 7177
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1669,
+            "perGame": 0.07725778827014766,
+            "onGrid": 36,
+            "offGrid": 1633,
+            "hist": [
+              5649,
+              1438,
+              111,
+              3
+            ],
+            "all": 3,
+            "interval": {
+              "rate": 0.00041660880433273156,
+              "lower": 0.00014169447631699793,
+              "upper": 0.001224256305104499
+            },
+            "cells": {
+              "both": 3,
+              "matchedOnly": 0,
+              "constantOnly": 21,
+              "neither": 7177
+            },
+            "varyingRaw": 3,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        },
+        "headers": {
+          "constant": {
+            "n": 47,
+            "grid": {
+              "constant": 0,
+              "interval": {
+                "rate": 0,
+                "lower": 0,
+                "upper": 0.07555760416399632
+              },
+              "varyingRaw": 0,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 0,
+                "perGame": 0,
+                "onGrid": 0,
+                "offGrid": 0,
+                "hist": [
+                  47,
+                  0,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 47
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 12,
+                "perGame": 0.0851063829787234,
+                "onGrid": 0,
+                "offGrid": 12,
+                "hist": [
+                  36,
+                  10,
+                  1,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 47
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              44,
+              0,
+              0,
+              3
+            ]
+          },
+          "withinBand": {
+            "n": 4344,
+            "grid": {
+              "constant": 14,
+              "interval": {
+                "rate": 0.0032228360957642726,
+                "lower": 0.00192079163365107,
+                "upper": 0.005402718002629639
+              },
+              "varyingRaw": 14,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 27,
+                "perGame": 0.0020718232044198894,
+                "onGrid": 27,
+                "offGrid": 0,
+                "hist": [
+                  4317,
+                  27,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0008835324050054208
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 14,
+                  "neither": 4330
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 1039,
+                "perGame": 0.0797268262737876,
+                "onGrid": 27,
+                "offGrid": 1012,
+                "hist": [
+                  3387,
+                  878,
+                  76,
+                  3
+                ],
+                "all": 3,
+                "interval": {
+                  "rate": 0.0006906077348066298,
+                  "lower": 0.00023489612339894867,
+                  "upper": 0.0020286314025940336
+                },
+                "cells": {
+                  "both": 3,
+                  "matchedOnly": 0,
+                  "constantOnly": 11,
+                  "neither": 4330
+                },
+                "varyingRaw": 3,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              3992,
+              334,
+              18,
+              0
+            ]
+          },
+          "changedBand": {
+            "n": 2810,
+            "grid": {
+              "constant": 10,
+              "interval": {
+                "rate": 0.0035587188612099642,
+                "lower": 0.00193419881486875,
+                "upper": 0.006538723049992213
+              },
+              "varyingRaw": 10,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 9,
+                "perGame": 0.0010676156583629894,
+                "onGrid": 9,
+                "offGrid": 0,
+                "hist": [
+                  2801,
+                  9,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 10,
+                  "neither": 2800
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 618,
+                "perGame": 0.07330960854092526,
+                "onGrid": 9,
+                "offGrid": 609,
+                "hist": [
+                  2226,
+                  550,
+                  34,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 10,
+                  "neither": 2800
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              2656,
+              149,
+              5,
+              0
+            ]
+          }
+        },
+        "gridHeaderCount": [
+          6692,
+          483,
+          23,
+          3
+        ]
+      },
+      "moves": {
+        "supported": 21603,
+        "complete": 7201,
+        "gridHeaders": 538,
+        "offGridHeaders": 21065,
+        "clipped": 1,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 26,
+            "perGame": 0.0012035365458501134,
+            "onGrid": 0,
+            "offGrid": 26,
+            "hist": [
+              7175,
+              26,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 26,
+            "perGame": 0.0012035365458501134,
+            "onGrid": 0,
+            "offGrid": 26,
+            "hist": [
+              7175,
+              26,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "grid": {
+          "constant": 21,
+          "interval": {
+            "rate": 0.002916261630329121,
+            "lower": 0.0019082701846486342,
+            "upper": 0.004454320731848447
+          },
+          "varyingRaw": 21,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 37,
+            "perGame": 0.0017127250844790076,
+            "onGrid": 37,
+            "offGrid": 0,
+            "hist": [
+              7164,
+              37,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 21,
+              "neither": 7180
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1206,
+            "perGame": 0.05582557978058603,
+            "onGrid": 37,
+            "offGrid": 1169,
+            "hist": [
+              6067,
+              1062,
+              72,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 21,
+              "neither": 7180
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        },
+        "headers": {
+          "constant": {
+            "n": 47,
+            "grid": {
+              "constant": 0,
+              "interval": {
+                "rate": 0,
+                "lower": 0,
+                "upper": 0.07555760416399632
+              },
+              "varyingRaw": 0,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 0,
+                "perGame": 0,
+                "onGrid": 0,
+                "offGrid": 0,
+                "hist": [
+                  47,
+                  0,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 47
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 10,
+                "perGame": 0.07092198581560284,
+                "onGrid": 0,
+                "offGrid": 10,
+                "hist": [
+                  37,
+                  10,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 47
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              44,
+              0,
+              0,
+              3
+            ]
+          },
+          "withinBand": {
+            "n": 4344,
+            "grid": {
+              "constant": 15,
+              "interval": {
+                "rate": 0.003453038674033149,
+                "lower": 0.0020937529125512454,
+                "upper": 0.005689755097391982
+              },
+              "varyingRaw": 15,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 22,
+                "perGame": 0.0016881522406384285,
+                "onGrid": 22,
+                "offGrid": 0,
+                "hist": [
+                  4322,
+                  22,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0008835324050054208
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 15,
+                  "neither": 4329
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 765,
+                "perGame": 0.05870165745856354,
+                "onGrid": 22,
+                "offGrid": 743,
+                "hist": [
+                  3624,
+                  675,
+                  45,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0008835324050054208
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 15,
+                  "neither": 4329
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              3992,
+              334,
+              18,
+              0
+            ]
+          },
+          "changedBand": {
+            "n": 2810,
+            "grid": {
+              "constant": 6,
+              "interval": {
+                "rate": 0.002135231316725979,
+                "lower": 0.000978951678381158,
+                "upper": 0.004650881790393384
+              },
+              "varyingRaw": 6,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 15,
+                "perGame": 0.0017793594306049821,
+                "onGrid": 15,
+                "offGrid": 0,
+                "hist": [
+                  2795,
+                  15,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 6,
+                  "neither": 2804
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 431,
+                "perGame": 0.05112692763938315,
+                "onGrid": 15,
+                "offGrid": 416,
+                "hist": [
+                  2406,
+                  377,
+                  27,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 6,
+                  "neither": 2804
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              2656,
+              149,
+              5,
+              0
+            ]
+          }
+        },
+        "gridHeaderCount": [
+          6692,
+          483,
+          23,
+          3
+        ]
+      },
+      "direct": {
+        "supported": 21603,
+        "complete": 7201,
+        "gridHeaders": 538,
+        "offGridHeaders": 21065,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 31,
+            "perGame": 0.00143498588159052,
+            "onGrid": 0,
+            "offGrid": 31,
+            "hist": [
+              7170,
+              31,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 31,
+            "perGame": 0.00143498588159052,
+            "onGrid": 0,
+            "offGrid": 31,
+            "hist": [
+              7170,
+              31,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "grid": {
+          "constant": 66,
+          "interval": {
+            "rate": 0.009165393695320094,
+            "lower": 0.007211135418955926,
+            "upper": 0.011643055835230114
+          },
+          "varyingRaw": 66,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 47,
+            "perGame": 0.0021756237559598206,
+            "onGrid": 47,
+            "offGrid": 0,
+            "hist": [
+              7155,
+              45,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 66,
+              "neither": 7135
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1713,
+            "perGame": 0.07929454242466324,
+            "onGrid": 47,
+            "offGrid": 1666,
+            "hist": [
+              5649,
+              1397,
+              149,
+              6
+            ],
+            "all": 6,
+            "interval": {
+              "rate": 0.0008332176086654631,
+              "lower": 0.0003819252882604607,
+              "upper": 0.0018167988490069668
+            },
+            "cells": {
+              "both": 3,
+              "matchedOnly": 3,
+              "constantOnly": 63,
+              "neither": 7132
+            },
+            "varyingRaw": 6,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        },
+        "headers": {
+          "constant": {
+            "n": 47,
+            "grid": {
+              "constant": 0,
+              "interval": {
+                "rate": 0,
+                "lower": 0,
+                "upper": 0.07555760416399632
+              },
+              "varyingRaw": 0,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 1,
+                "perGame": 0.0070921985815602835,
+                "onGrid": 1,
+                "offGrid": 0,
+                "hist": [
+                  46,
+                  1,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 47
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 7,
+                "perGame": 0.04964539007092199,
+                "onGrid": 1,
+                "offGrid": 6,
+                "hist": [
+                  40,
+                  7,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 47
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              44,
+              0,
+              0,
+              3
+            ]
+          },
+          "withinBand": {
+            "n": 4344,
+            "grid": {
+              "constant": 41,
+              "interval": {
+                "rate": 0.009438305709023941,
+                "lower": 0.006965153851706789,
+                "upper": 0.012778311873461973
+              },
+              "varyingRaw": 41,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 37,
+                "perGame": 0.0028391651319828117,
+                "onGrid": 37,
+                "offGrid": 0,
+                "hist": [
+                  4308,
+                  35,
+                  1,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0008835324050054208
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 41,
+                  "neither": 4303
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 1082,
+                "perGame": 0.08302639656230816,
+                "onGrid": 37,
+                "offGrid": 1045,
+                "hist": [
+                  3370,
+                  869,
+                  102,
+                  3
+                ],
+                "all": 3,
+                "interval": {
+                  "rate": 0.0006906077348066298,
+                  "lower": 0.00023489612339894867,
+                  "upper": 0.0020286314025940336
+                },
+                "cells": {
+                  "both": 3,
+                  "matchedOnly": 0,
+                  "constantOnly": 38,
+                  "neither": 4303
+                },
+                "varyingRaw": 3,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              3992,
+              334,
+              18,
+              0
+            ]
+          },
+          "changedBand": {
+            "n": 2810,
+            "grid": {
+              "constant": 25,
+              "interval": {
+                "rate": 0.008896797153024912,
+                "lower": 0.006033505111351898,
+                "upper": 0.013100998238833143
+              },
+              "varyingRaw": 25,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 9,
+                "perGame": 0.0010676156583629894,
+                "onGrid": 9,
+                "offGrid": 0,
+                "hist": [
+                  2801,
+                  9,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 25,
+                  "neither": 2785
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 624,
+                "perGame": 0.07402135231316725,
+                "onGrid": 9,
+                "offGrid": 615,
+                "hist": [
+                  2239,
+                  521,
+                  47,
+                  3
+                ],
+                "all": 3,
+                "interval": {
+                  "rate": 0.0010676156583629894,
+                  "lower": 0.0003631506117378661,
+                  "upper": 0.003134366559971861
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 3,
+                  "constantOnly": 25,
+                  "neither": 2782
+                },
+                "varyingRaw": 3,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              2656,
+              149,
+              5,
+              0
+            ]
+          }
+        },
+        "gridHeaderCount": [
+          6692,
+          483,
+          23,
+          3
+        ]
+      },
+      "rms": {
+        "supported": 21603,
+        "complete": 7201,
+        "gridHeaders": 538,
+        "offGridHeaders": 21065,
+        "clipped": 3,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              7201,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0005331774255755662
+          },
+          "literal": {
+            "games": 39,
+            "perGame": 0.00180530481877517,
+            "onGrid": 1,
+            "offGrid": 38,
+            "hist": [
+              7162,
+              39,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          },
+          "band": {
+            "games": 39,
+            "perGame": 0.00180530481877517,
+            "onGrid": 1,
+            "offGrid": 38,
+            "hist": [
+              7162,
+              39,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 7201
+            }
+          }
+        },
+        "grid": {
+          "constant": 68,
+          "interval": {
+            "rate": 0.009443132898208582,
+            "lower": 0.00745619151530707,
+            "upper": 0.011953181976109593
+          },
+          "varyingRaw": 68,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 36,
+            "perGame": 0.0016664352173309262,
+            "onGrid": 36,
+            "offGrid": 0,
+            "hist": [
+              7165,
+              36,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0005331774255755662
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 68,
+              "neither": 7133
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1580,
+            "perGame": 0.07313799009396843,
+            "onGrid": 36,
+            "offGrid": 1544,
+            "hist": [
+              5729,
+              1366,
+              104,
+              2
+            ],
+            "all": 2,
+            "interval": {
+              "rate": 0.0002777392028884877,
+              "lower": 0.00007616941176186436,
+              "upper": 0.001012190251044322
+            },
+            "cells": {
+              "both": 2,
+              "matchedOnly": 0,
+              "constantOnly": 66,
+              "neither": 7133
+            },
+            "varyingRaw": 2,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        },
+        "headers": {
+          "constant": {
+            "n": 47,
+            "grid": {
+              "constant": 1,
+              "interval": {
+                "rate": 0.02127659574468085,
+                "lower": 0.003765768038596788,
+                "upper": 0.11112981041629327
+              },
+              "varyingRaw": 1,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 1,
+                "perGame": 0.0070921985815602835,
+                "onGrid": 1,
+                "offGrid": 0,
+                "hist": [
+                  46,
+                  1,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.07555760416399632
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 1,
+                  "neither": 46
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 8,
+                "perGame": 0.05673758865248227,
+                "onGrid": 1,
+                "offGrid": 7,
+                "hist": [
+                  41,
+                  5,
+                  0,
+                  1
+                ],
+                "all": 1,
+                "interval": {
+                  "rate": 0.02127659574468085,
+                  "lower": 0.003765768038596788,
+                  "upper": 0.11112981041629327
+                },
+                "cells": {
+                  "both": 1,
+                  "matchedOnly": 0,
+                  "constantOnly": 0,
+                  "neither": 46
+                },
+                "varyingRaw": 1,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              44,
+              0,
+              0,
+              3
+            ]
+          },
+          "withinBand": {
+            "n": 4344,
+            "grid": {
+              "constant": 38,
+              "interval": {
+                "rate": 0.008747697974217311,
+                "lower": 0.006380012051933675,
+                "upper": 0.011983458552247526
+              },
+              "varyingRaw": 38,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 24,
+                "perGame": 0.001841620626151013,
+                "onGrid": 24,
+                "offGrid": 0,
+                "hist": [
+                  4320,
+                  24,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0008835324050054208
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 38,
+                  "neither": 4306
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 956,
+                "perGame": 0.07335788827501534,
+                "onGrid": 24,
+                "offGrid": 932,
+                "hist": [
+                  3455,
+                  823,
+                  65,
+                  1
+                ],
+                "all": 1,
+                "interval": {
+                  "rate": 0.00023020257826887662,
+                  "lower": 0.000040637563534220425,
+                  "upper": 0.001302893215133721
+                },
+                "cells": {
+                  "both": 1,
+                  "matchedOnly": 0,
+                  "constantOnly": 37,
+                  "neither": 4306
+                },
+                "varyingRaw": 1,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              3992,
+              334,
+              18,
+              0
+            ]
+          },
+          "changedBand": {
+            "n": 2810,
+            "grid": {
+              "constant": 29,
+              "interval": {
+                "rate": 0.010320284697508897,
+                "lower": 0.0071952798660935725,
+                "upper": 0.014782311880177887
+              },
+              "varyingRaw": 29,
+              "alsoUnit": 0,
+              "literal": {
+                "games": 11,
+                "perGame": 0.0013048635824436537,
+                "onGrid": 11,
+                "offGrid": 0,
+                "hist": [
+                  2799,
+                  11,
+                  0,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 29,
+                  "neither": 2781
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              },
+              "band": {
+                "games": 616,
+                "perGame": 0.0730723606168446,
+                "onGrid": 11,
+                "offGrid": 605,
+                "hist": [
+                  2233,
+                  538,
+                  39,
+                  0
+                ],
+                "all": 0,
+                "interval": {
+                  "rate": 0,
+                  "lower": 0,
+                  "upper": 0.0013652008746449116
+                },
+                "cells": {
+                  "both": 0,
+                  "matchedOnly": 0,
+                  "constantOnly": 29,
+                  "neither": 2781
+                },
+                "varyingRaw": 0,
+                "alsoUnit": 0,
+                "alsoRaw": 0
+              }
+            },
+            "gridHeaders": [
+              2656,
+              149,
+              5,
+              0
+            ]
+          }
+        },
+        "gridHeaderCount": [
+          6692,
+          483,
+          23,
+          3
+        ]
+      }
+    },
+    "general": {
+      "players": 8000,
+      "games": 24000,
+      "peers": {
+        "supported": 24000,
+        "complete": 8000,
+        "gridHeaders": 585,
+        "offGridHeaders": 23415,
+        "clipped": 22,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 28,
+            "perGame": 0.0011666666666666668,
+            "onGrid": 0,
+            "offGrid": 28,
+            "hist": [
+              7973,
+              26,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 28,
+            "perGame": 0.0011666666666666668,
+            "onGrid": 0,
+            "offGrid": 28,
+            "hist": [
+              7973,
+              26,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "grid": {
+          "constant": 25,
+          "interval": {
+            "rate": 0.003125,
+            "lower": 0.0021176697419186073,
+            "upper": 0.004609282446940373
+          },
+          "varyingRaw": 25,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 43,
+            "perGame": 0.0017916666666666667,
+            "onGrid": 43,
+            "offGrid": 0,
+            "hist": [
+              7957,
+              43,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 25,
+              "neither": 7975
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1818,
+            "perGame": 0.07575,
+            "onGrid": 43,
+            "offGrid": 1775,
+            "hist": [
+              6306,
+              1573,
+              118,
+              3
+            ],
+            "all": 3,
+            "interval": {
+              "rate": 0.000375,
+              "lower": 0.00012754185154337146,
+              "upper": 0.001102050072700489
+            },
+            "cells": {
+              "both": 3,
+              "matchedOnly": 0,
+              "constantOnly": 22,
+              "neither": 7975
+            },
+            "varyingRaw": 3,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 24000,
+        "complete": 8000,
+        "gridHeaders": 585,
+        "offGridHeaders": 23415,
+        "clipped": 1,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 28,
+            "perGame": 0.0011666666666666668,
+            "onGrid": 0,
+            "offGrid": 28,
+            "hist": [
+              7972,
+              28,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 28,
+            "perGame": 0.0011666666666666668,
+            "onGrid": 0,
+            "offGrid": 28,
+            "hist": [
+              7972,
+              28,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "grid": {
+          "constant": 22,
+          "interval": {
+            "rate": 0.00275,
+            "lower": 0.0018168221380317619,
+            "upper": 0.004160490014743338
+          },
+          "varyingRaw": 22,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 40,
+            "perGame": 0.0016666666666666668,
+            "onGrid": 40,
+            "offGrid": 0,
+            "hist": [
+              7960,
+              40,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 22,
+              "neither": 7978
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1297,
+            "perGame": 0.05404166666666667,
+            "onGrid": 40,
+            "offGrid": 1257,
+            "hist": [
+              6781,
+              1141,
+              78,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 22,
+              "neither": 7978
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 24000,
+        "complete": 8000,
+        "gridHeaders": 585,
+        "offGridHeaders": 23415,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 33,
+            "perGame": 0.001375,
+            "onGrid": 0,
+            "offGrid": 33,
+            "hist": [
+              7967,
+              33,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 33,
+            "perGame": 0.001375,
+            "onGrid": 0,
+            "offGrid": 33,
+            "hist": [
+              7967,
+              33,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "grid": {
+          "constant": 81,
+          "interval": {
+            "rate": 0.010125,
+            "lower": 0.008154308181145924,
+            "upper": 0.012565924681278814
+          },
+          "varyingRaw": 81,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 47,
+            "perGame": 0.001958333333333333,
+            "onGrid": 47,
+            "offGrid": 0,
+            "hist": [
+              7954,
+              45,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 81,
+              "neither": 7919
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1747,
+            "perGame": 0.07279166666666667,
+            "onGrid": 47,
+            "offGrid": 1700,
+            "hist": [
+              6415,
+              1429,
+              150,
+              6
+            ],
+            "all": 6,
+            "interval": {
+              "rate": 0.00075,
+              "lower": 0.00034377562749706185,
+              "upper": 0.0016354563328306788
+            },
+            "cells": {
+              "both": 3,
+              "matchedOnly": 3,
+              "constantOnly": 78,
+              "neither": 7916
+            },
+            "varyingRaw": 6,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 24000,
+        "complete": 8000,
+        "gridHeaders": 585,
+        "offGridHeaders": 23415,
+        "clipped": 3,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              8000,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0004799518881599805
+          },
+          "literal": {
+            "games": 40,
+            "perGame": 0.0016666666666666668,
+            "onGrid": 1,
+            "offGrid": 39,
+            "hist": [
+              7960,
+              40,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          },
+          "band": {
+            "games": 40,
+            "perGame": 0.0016666666666666668,
+            "onGrid": 1,
+            "offGrid": 39,
+            "hist": [
+              7960,
+              40,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 8000
+            }
+          }
+        },
+        "grid": {
+          "constant": 75,
+          "interval": {
+            "rate": 0.009375,
+            "lower": 0.0074861377185653066,
+            "upper": 0.01173481507169167
+          },
+          "varyingRaw": 75,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 37,
+            "perGame": 0.0015416666666666667,
+            "onGrid": 37,
+            "offGrid": 0,
+            "hist": [
+              7963,
+              37,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0004799518881599805
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 75,
+              "neither": 7925
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1731,
+            "perGame": 0.072125,
+            "onGrid": 37,
+            "offGrid": 1694,
+            "hist": [
+              6385,
+              1501,
+              112,
+              2
+            ],
+            "all": 2,
+            "interval": {
+              "rate": 0.00025,
+              "lower": 0.00006856169466181562,
+              "upper": 0.0009111502175540849
+            },
+            "cells": {
+              "both": 2,
+              "matchedOnly": 0,
+              "constantOnly": 73,
+              "neither": 7925
+            },
+            "varyingRaw": 2,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "expanded": {
+      "players": 136,
+      "games": 408,
+      "peers": {
+        "supported": 408,
+        "complete": 136,
+        "gridHeaders": 16,
+        "offGridHeaders": 392,
+        "clipped": 12,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 2,
+            "perGame": 0.004901960784313725,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              134,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 2,
+            "perGame": 0.004901960784313725,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              134,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "grid": {
+          "constant": 1,
+          "interval": {
+            "rate": 0.007352941176470588,
+            "lower": 0.001299156036095813,
+            "upper": 0.04047285399552214
+          },
+          "varyingRaw": 1,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 135
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 23,
+            "perGame": 0.056372549019607844,
+            "onGrid": 0,
+            "offGrid": 23,
+            "hist": [
+              114,
+              21,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 135
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 408,
+        "complete": 136,
+        "gridHeaders": 16,
+        "offGridHeaders": 392,
+        "clipped": 1,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "grid": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "varyingRaw": 0,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 11,
+            "perGame": 0.02696078431372549,
+            "onGrid": 0,
+            "offGrid": 11,
+            "hist": [
+              125,
+              11,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 408,
+        "complete": 136,
+        "gridHeaders": 16,
+        "offGridHeaders": 392,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "grid": {
+          "constant": 2,
+          "interval": {
+            "rate": 0.014705882352941176,
+            "lower": 0.004042191463735811,
+            "upper": 0.0520317288659177
+          },
+          "varyingRaw": 2,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 2,
+              "neither": 134
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.0024509803921568627,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              135,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 2,
+              "neither": 134
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 408,
+        "complete": 136,
+        "gridHeaders": 16,
+        "offGridHeaders": 392,
+        "clipped": 3,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              136,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "literal": {
+            "games": 1,
+            "perGame": 0.0024509803921568627,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              135,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.0024509803921568627,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              135,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            }
+          }
+        },
+        "grid": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.027470099733582408
+          },
+          "varyingRaw": 0,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 2,
+            "perGame": 0.004901960784313725,
+            "onGrid": 2,
+            "offGrid": 0,
+            "hist": [
+              134,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 31,
+            "perGame": 0.07598039215686274,
+            "onGrid": 2,
+            "offGrid": 29,
+            "hist": [
+              108,
+              25,
+              3,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.027470099733582408
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 136
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "below": {
+      "players": 121,
+      "games": 363,
+      "peers": {
+        "supported": 363,
+        "complete": 121,
+        "gridHeaders": 15,
+        "offGridHeaders": 348,
+        "clipped": 10,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 2,
+            "perGame": 0.005509641873278237,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              119,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 2,
+            "perGame": 0.005509641873278237,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              119,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "grid": {
+          "constant": 1,
+          "interval": {
+            "rate": 0.008264462809917356,
+            "lower": 0.0014603733854198359,
+            "upper": 0.04533064360424888
+          },
+          "varyingRaw": 1,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 120
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 20,
+            "perGame": 0.05509641873278237,
+            "onGrid": 0,
+            "offGrid": 20,
+            "hist": [
+              102,
+              18,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 120
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 363,
+        "complete": 121,
+        "gridHeaders": 15,
+        "offGridHeaders": 348,
+        "clipped": 1,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "grid": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "varyingRaw": 0,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 9,
+            "perGame": 0.024793388429752067,
+            "onGrid": 0,
+            "offGrid": 9,
+            "hist": [
+              112,
+              9,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 363,
+        "complete": 121,
+        "gridHeaders": 15,
+        "offGridHeaders": 348,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "grid": {
+          "constant": 1,
+          "interval": {
+            "rate": 0.008264462809917356,
+            "lower": 0.0014603733854198359,
+            "upper": 0.04533064360424888
+          },
+          "varyingRaw": 1,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 120
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.0027548209366391185,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              120,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 120
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 363,
+        "complete": 121,
+        "gridHeaders": 15,
+        "offGridHeaders": 348,
+        "clipped": 3,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              121,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "literal": {
+            "games": 1,
+            "perGame": 0.0027548209366391185,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              120,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.0027548209366391185,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              120,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            }
+          }
+        },
+        "grid": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.03077069794747827
+          },
+          "varyingRaw": 0,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 2,
+            "perGame": 0.005509641873278237,
+            "onGrid": 2,
+            "offGrid": 0,
+            "hist": [
+              119,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 28,
+            "perGame": 0.07713498622589532,
+            "onGrid": 2,
+            "offGrid": 26,
+            "hist": [
+              96,
+              22,
+              3,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.03077069794747827
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 121
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "lower": {
+      "players": 418,
+      "games": 1254,
+      "peers": {
+        "supported": 1254,
+        "complete": 418,
+        "gridHeaders": 19,
+        "offGridHeaders": 1235,
+        "clipped": 6,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 2,
+            "perGame": 0.001594896331738437,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              416,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 2,
+            "perGame": 0.001594896331738437,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              416,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "grid": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "varyingRaw": 0,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 2,
+            "perGame": 0.001594896331738437,
+            "onGrid": 2,
+            "offGrid": 0,
+            "hist": [
+              416,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 88,
+            "perGame": 0.07017543859649122,
+            "onGrid": 2,
+            "offGrid": 86,
+            "hist": [
+              332,
+              84,
+              2,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 1254,
+        "complete": 418,
+        "gridHeaders": 19,
+        "offGridHeaders": 1235,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "grid": {
+          "constant": 3,
+          "interval": {
+            "rate": 0.007177033492822967,
+            "lower": 0.0024437803900664457,
+            "upper": 0.020885976832485942
+          },
+          "varyingRaw": 3,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 3,
+              "neither": 415
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 26,
+            "perGame": 0.02073365231259968,
+            "onGrid": 0,
+            "offGrid": 26,
+            "hist": [
+              392,
+              26,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 3,
+              "neither": 415
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 1254,
+        "complete": 418,
+        "gridHeaders": 19,
+        "offGridHeaders": 1235,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 1,
+            "perGame": 0.0007974481658692185,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              417,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.0007974481658692185,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              417,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "grid": {
+          "constant": 8,
+          "interval": {
+            "rate": 0.019138755980861243,
+            "lower": 0.00972910664406797,
+            "upper": 0.03730623899541276
+          },
+          "varyingRaw": 8,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 1,
+            "perGame": 0.0007974481658692185,
+            "onGrid": 1,
+            "offGrid": 0,
+            "hist": [
+              417,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 8,
+              "neither": 410
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 50,
+            "perGame": 0.03987240829346093,
+            "onGrid": 1,
+            "offGrid": 49,
+            "hist": [
+              370,
+              46,
+              2,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 8,
+              "neither": 410
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 1254,
+        "complete": 418,
+        "gridHeaders": 19,
+        "offGridHeaders": 1235,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.009106404172395386
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              418,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 418
+            }
+          }
+        },
+        "grid": {
+          "constant": 6,
+          "interval": {
+            "rate": 0.014354066985645933,
+            "lower": 0.0065947629715653565,
+            "upper": 0.030958347301144034
+          },
+          "varyingRaw": 6,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 2,
+            "perGame": 0.001594896331738437,
+            "onGrid": 2,
+            "offGrid": 0,
+            "hist": [
+              416,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.009106404172395386
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 6,
+              "neither": 412
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 93,
+            "perGame": 0.07416267942583732,
+            "onGrid": 2,
+            "offGrid": 91,
+            "hist": [
+              333,
+              78,
+              6,
+              1
+            ],
+            "all": 1,
+            "interval": {
+              "rate": 0.0023923444976076554,
+              "lower": 0.0004224324493867322,
+              "upper": 0.013425089406394322
+            },
+            "cells": {
+              "both": 1,
+              "matchedOnly": 0,
+              "constantOnly": 5,
+              "neither": 412
+            },
+            "varyingRaw": 1,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "midLow": {
+      "players": 2561,
+      "games": 7683,
+      "peers": {
+        "supported": 7683,
+        "complete": 2561,
+        "gridHeaders": 169,
+        "offGridHeaders": 7514,
+        "clipped": 6,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 6,
+            "perGame": 0.0007809449433814916,
+            "onGrid": 0,
+            "offGrid": 6,
+            "hist": [
+              2556,
+              4,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 6,
+            "perGame": 0.0007809449433814916,
+            "onGrid": 0,
+            "offGrid": 6,
+            "hist": [
+              2556,
+              4,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "grid": {
+          "constant": 9,
+          "interval": {
+            "rate": 0.003514252245216712,
+            "lower": 0.0018499790538442163,
+            "upper": 0.006665735921668054
+          },
+          "varyingRaw": 9,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 14,
+            "perGame": 0.0018222048678901471,
+            "onGrid": 14,
+            "offGrid": 0,
+            "hist": [
+              2547,
+              14,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 9,
+              "neither": 2552
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 542,
+            "perGame": 0.07054535988546141,
+            "onGrid": 14,
+            "offGrid": 528,
+            "hist": [
+              2051,
+              480,
+              28,
+              2
+            ],
+            "all": 2,
+            "interval": {
+              "rate": 0.0007809449433814916,
+              "lower": 0.0002141894018605232,
+              "upper": 0.002843098522789448
+            },
+            "cells": {
+              "both": 2,
+              "matchedOnly": 0,
+              "constantOnly": 7,
+              "neither": 2552
+            },
+            "varyingRaw": 2,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 7683,
+        "complete": 2561,
+        "gridHeaders": 169,
+        "offGridHeaders": 7514,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 5,
+            "perGame": 0.0006507874528179097,
+            "onGrid": 0,
+            "offGrid": 5,
+            "hist": [
+              2556,
+              5,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 5,
+            "perGame": 0.0006507874528179097,
+            "onGrid": 0,
+            "offGrid": 5,
+            "hist": [
+              2556,
+              5,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "grid": {
+          "constant": 5,
+          "interval": {
+            "rate": 0.001952362358453729,
+            "lower": 0.0008342118636846104,
+            "upper": 0.004562401939906347
+          },
+          "varyingRaw": 5,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 12,
+            "perGame": 0.0015618898867629833,
+            "onGrid": 12,
+            "offGrid": 0,
+            "hist": [
+              2549,
+              12,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 5,
+              "neither": 2556
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 337,
+            "perGame": 0.043863074319927114,
+            "onGrid": 12,
+            "offGrid": 325,
+            "hist": [
+              2244,
+              297,
+              20,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 5,
+              "neither": 2556
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 7683,
+        "complete": 2561,
+        "gridHeaders": 169,
+        "offGridHeaders": 7514,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 8,
+            "perGame": 0.0010412599245086555,
+            "onGrid": 0,
+            "offGrid": 8,
+            "hist": [
+              2553,
+              8,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 8,
+            "perGame": 0.0010412599245086555,
+            "onGrid": 0,
+            "offGrid": 8,
+            "hist": [
+              2553,
+              8,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "grid": {
+          "constant": 24,
+          "interval": {
+            "rate": 0.009371339320577899,
+            "lower": 0.0063056130337201775,
+            "upper": 0.01390673133649702
+          },
+          "varyingRaw": 24,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 16,
+            "perGame": 0.002082519849017311,
+            "onGrid": 16,
+            "offGrid": 0,
+            "hist": [
+              2545,
+              16,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 24,
+              "neither": 2537
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 565,
+            "perGame": 0.07353898216842379,
+            "onGrid": 16,
+            "offGrid": 549,
+            "hist": [
+              2056,
+              448,
+              54,
+              3
+            ],
+            "all": 3,
+            "interval": {
+              "rate": 0.0011714174150722373,
+              "lower": 0.0003984658217642972,
+              "upper": 0.003438597395866002
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 3,
+              "constantOnly": 24,
+              "neither": 2534
+            },
+            "varyingRaw": 3,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 7683,
+        "complete": 2561,
+        "gridHeaders": 169,
+        "offGridHeaders": 7514,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              2561,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0014977373386893143
+          },
+          "literal": {
+            "games": 13,
+            "perGame": 0.001692047377326565,
+            "onGrid": 0,
+            "offGrid": 13,
+            "hist": [
+              2548,
+              13,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          },
+          "band": {
+            "games": 13,
+            "perGame": 0.001692047377326565,
+            "onGrid": 0,
+            "offGrid": 13,
+            "hist": [
+              2548,
+              13,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 2561
+            }
+          }
+        },
+        "grid": {
+          "constant": 18,
+          "interval": {
+            "rate": 0.007028504490433424,
+            "lower": 0.004450520898512628,
+            "upper": 0.0110831717138226
+          },
+          "varyingRaw": 18,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 8,
+            "perGame": 0.0010412599245086555,
+            "onGrid": 8,
+            "offGrid": 0,
+            "hist": [
+              2553,
+              8,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 18,
+              "neither": 2543
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 539,
+            "perGame": 0.07015488741377066,
+            "onGrid": 8,
+            "offGrid": 531,
+            "hist": [
+              2059,
+              465,
+              37,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0014977373386893143
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 18,
+              "neither": 2543
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "players": 3062,
+      "games": 9186,
+      "peers": {
+        "supported": 9186,
+        "complete": 3062,
+        "gridHeaders": 271,
+        "offGridHeaders": 8915,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 14,
+            "perGame": 0.0015240583496625298,
+            "onGrid": 0,
+            "offGrid": 14,
+            "hist": [
+              3048,
+              14,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 14,
+            "perGame": 0.0015240583496625298,
+            "onGrid": 0,
+            "offGrid": 14,
+            "hist": [
+              3048,
+              14,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "grid": {
+          "constant": 8,
+          "interval": {
+            "rate": 0.002612671456564337,
+            "lower": 0.001324480024257085,
+            "upper": 0.00514730238432393
+          },
+          "varyingRaw": 8,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 13,
+            "perGame": 0.0014151970389723492,
+            "onGrid": 13,
+            "offGrid": 0,
+            "hist": [
+              3049,
+              13,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 8,
+              "neither": 3054
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 776,
+            "perGame": 0.08447637709558023,
+            "onGrid": 13,
+            "offGrid": 763,
+            "hist": [
+              2347,
+              655,
+              59,
+              1
+            ],
+            "all": 1,
+            "interval": {
+              "rate": 0.00032658393207054214,
+              "lower": 0.00005765240966179781,
+              "upper": 0.001847683824828651
+            },
+            "cells": {
+              "both": 1,
+              "matchedOnly": 0,
+              "constantOnly": 7,
+              "neither": 3054
+            },
+            "varyingRaw": 1,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 9186,
+        "complete": 3062,
+        "gridHeaders": 271,
+        "offGridHeaders": 8915,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 14,
+            "perGame": 0.0015240583496625298,
+            "onGrid": 0,
+            "offGrid": 14,
+            "hist": [
+              3048,
+              14,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 14,
+            "perGame": 0.0015240583496625298,
+            "onGrid": 0,
+            "offGrid": 14,
+            "hist": [
+              3048,
+              14,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "grid": {
+          "constant": 10,
+          "interval": {
+            "rate": 0.0032658393207054214,
+            "lower": 0.001774932130093318,
+            "upper": 0.006001549185370717
+          },
+          "varyingRaw": 10,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 22,
+            "perGame": 0.0023949488351839754,
+            "onGrid": 22,
+            "offGrid": 0,
+            "hist": [
+              3040,
+              22,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 10,
+              "neither": 3052
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 628,
+            "perGame": 0.06836490311343349,
+            "onGrid": 22,
+            "offGrid": 606,
+            "hist": [
+              2474,
+              548,
+              40,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 10,
+              "neither": 3052
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 9186,
+        "complete": 3062,
+        "gridHeaders": 271,
+        "offGridHeaders": 8915,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 15,
+            "perGame": 0.0016329196603527107,
+            "onGrid": 0,
+            "offGrid": 15,
+            "hist": [
+              3047,
+              15,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 15,
+            "perGame": 0.0016329196603527107,
+            "onGrid": 0,
+            "offGrid": 15,
+            "hist": [
+              3047,
+              15,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "grid": {
+          "constant": 24,
+          "interval": {
+            "rate": 0.007838014369693011,
+            "lower": 0.005272826253078915,
+            "upper": 0.011636547410566253
+          },
+          "varyingRaw": 24,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 26,
+            "perGame": 0.0028303940779446984,
+            "onGrid": 26,
+            "offGrid": 0,
+            "hist": [
+              3037,
+              24,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 24,
+              "neither": 3038
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 901,
+            "perGame": 0.09808404093185281,
+            "onGrid": 26,
+            "offGrid": 875,
+            "hist": [
+              2241,
+              744,
+              74,
+              3
+            ],
+            "all": 3,
+            "interval": {
+              "rate": 0.0009797517962116264,
+              "lower": 0.000333258718127548,
+              "upper": 0.0028767764232459202
+            },
+            "cells": {
+              "both": 3,
+              "matchedOnly": 0,
+              "constantOnly": 21,
+              "neither": 3038
+            },
+            "varyingRaw": 3,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 9186,
+        "complete": 3062,
+        "gridHeaders": 271,
+        "offGridHeaders": 8915,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              3062,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.0012529867810489393
+          },
+          "literal": {
+            "games": 20,
+            "perGame": 0.002177226213803614,
+            "onGrid": 0,
+            "offGrid": 20,
+            "hist": [
+              3042,
+              20,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          },
+          "band": {
+            "games": 20,
+            "perGame": 0.002177226213803614,
+            "onGrid": 0,
+            "offGrid": 20,
+            "hist": [
+              3042,
+              20,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 3062
+            }
+          }
+        },
+        "grid": {
+          "constant": 31,
+          "interval": {
+            "rate": 0.010124101894186806,
+            "lower": 0.007141564802196255,
+            "upper": 0.01433425503553948
+          },
+          "varyingRaw": 31,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 19,
+            "perGame": 0.0020683649031134335,
+            "onGrid": 19,
+            "offGrid": 0,
+            "hist": [
+              3043,
+              19,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.0012529867810489393
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 31,
+              "neither": 3031
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 678,
+            "perGame": 0.07380796864794252,
+            "onGrid": 19,
+            "offGrid": 659,
+            "hist": [
+              2424,
+              599,
+              38,
+              1
+            ],
+            "all": 1,
+            "interval": {
+              "rate": 0.00032658393207054214,
+              "lower": 0.00005765240966179781,
+              "upper": 0.001847683824828651
+            },
+            "cells": {
+              "both": 1,
+              "matchedOnly": 0,
+              "constantOnly": 30,
+              "neither": 3031
+            },
+            "varyingRaw": 1,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "upper": {
+      "players": 1039,
+      "games": 3117,
+      "peers": {
+        "supported": 3117,
+        "complete": 1039,
+        "gridHeaders": 64,
+        "offGridHeaders": 3053,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 3,
+            "perGame": 0.0009624639076034649,
+            "onGrid": 0,
+            "offGrid": 3,
+            "hist": [
+              1036,
+              3,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 3,
+            "perGame": 0.0009624639076034649,
+            "onGrid": 0,
+            "offGrid": 3,
+            "hist": [
+              1036,
+              3,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "grid": {
+          "constant": 6,
+          "interval": {
+            "rate": 0.005774783445620789,
+            "lower": 0.002649242761647735,
+            "upper": 0.012541425663261812
+          },
+          "varyingRaw": 6,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 7,
+            "perGame": 0.002245749117741418,
+            "onGrid": 7,
+            "offGrid": 0,
+            "hist": [
+              1032,
+              7,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 6,
+              "neither": 1033
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 243,
+            "perGame": 0.07795957651588066,
+            "onGrid": 7,
+            "offGrid": 236,
+            "hist": [
+              817,
+              201,
+              21,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 6,
+              "neither": 1033
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 3117,
+        "complete": 1039,
+        "gridHeaders": 64,
+        "offGridHeaders": 3053,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 7,
+            "perGame": 0.002245749117741418,
+            "onGrid": 0,
+            "offGrid": 7,
+            "hist": [
+              1032,
+              7,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 7,
+            "perGame": 0.002245749117741418,
+            "onGrid": 0,
+            "offGrid": 7,
+            "hist": [
+              1032,
+              7,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "grid": {
+          "constant": 3,
+          "interval": {
+            "rate": 0.0028873917228103944,
+            "lower": 0.0009824490851874906,
+            "upper": 0.00845470815233107
+          },
+          "varyingRaw": 3,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 3,
+            "perGame": 0.0009624639076034649,
+            "onGrid": 3,
+            "offGrid": 0,
+            "hist": [
+              1036,
+              3,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 3,
+              "neither": 1036
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 206,
+            "perGame": 0.06608918832210459,
+            "onGrid": 3,
+            "offGrid": 203,
+            "hist": [
+              845,
+              182,
+              12,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 3,
+              "neither": 1036
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 3117,
+        "complete": 1039,
+        "gridHeaders": 64,
+        "offGridHeaders": 3053,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 7,
+            "perGame": 0.002245749117741418,
+            "onGrid": 0,
+            "offGrid": 7,
+            "hist": [
+              1032,
+              7,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 7,
+            "perGame": 0.002245749117741418,
+            "onGrid": 0,
+            "offGrid": 7,
+            "hist": [
+              1032,
+              7,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "grid": {
+          "constant": 9,
+          "interval": {
+            "rate": 0.008662175168431183,
+            "lower": 0.004563808981746904,
+            "upper": 0.01638037063055363
+          },
+          "varyingRaw": 9,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 4,
+            "perGame": 0.0012832852101379532,
+            "onGrid": 4,
+            "offGrid": 0,
+            "hist": [
+              1035,
+              4,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 9,
+              "neither": 1030
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 196,
+            "perGame": 0.0628809752967597,
+            "onGrid": 4,
+            "offGrid": 192,
+            "hist": [
+              862,
+              158,
+              19,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 9,
+              "neither": 1030
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 3117,
+        "complete": 1039,
+        "gridHeaders": 64,
+        "offGridHeaders": 3053,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              1039,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.003683646050127573
+          },
+          "literal": {
+            "games": 5,
+            "perGame": 0.0016041065126724415,
+            "onGrid": 1,
+            "offGrid": 4,
+            "hist": [
+              1034,
+              5,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          },
+          "band": {
+            "games": 5,
+            "perGame": 0.0016041065126724415,
+            "onGrid": 1,
+            "offGrid": 4,
+            "hist": [
+              1034,
+              5,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 1039
+            }
+          }
+        },
+        "grid": {
+          "constant": 13,
+          "interval": {
+            "rate": 0.012512030798845043,
+            "lower": 0.007326512456247462,
+            "upper": 0.02128901540590772
+          },
+          "varyingRaw": 13,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 5,
+            "perGame": 0.0016041065126724415,
+            "onGrid": 5,
+            "offGrid": 0,
+            "hist": [
+              1034,
+              5,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 13,
+              "neither": 1026
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 242,
+            "perGame": 0.07763875521334616,
+            "onGrid": 5,
+            "offGrid": 237,
+            "hist": [
+              817,
+              202,
+              20,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.003683646050127573
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 13,
+              "neither": 1026
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    },
+    "high": {
+      "players": 799,
+      "games": 2397,
+      "peers": {
+        "supported": 2397,
+        "complete": 799,
+        "gridHeaders": 47,
+        "offGridHeaders": 2350,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 1,
+            "perGame": 0.00041718815185648727,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              798,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.00041718815185648727,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              798,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "grid": {
+          "constant": 1,
+          "interval": {
+            "rate": 0.0012515644555694619,
+            "lower": 0.00022096603304614304,
+            "upper": 0.007055014494011755
+          },
+          "varyingRaw": 1,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 7,
+            "perGame": 0.002920317062995411,
+            "onGrid": 7,
+            "offGrid": 0,
+            "hist": [
+              792,
+              7,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 798
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 149,
+            "perGame": 0.0621610346266166,
+            "onGrid": 7,
+            "offGrid": 142,
+            "hist": [
+              657,
+              135,
+              7,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 798
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "moves": {
+        "supported": 2397,
+        "complete": 799,
+        "gridHeaders": 47,
+        "offGridHeaders": 2350,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 2,
+            "perGame": 0.0008343763037129745,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              797,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 2,
+            "perGame": 0.0008343763037129745,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              797,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "grid": {
+          "constant": 1,
+          "interval": {
+            "rate": 0.0012515644555694619,
+            "lower": 0.00022096603304614304,
+            "upper": 0.007055014494011755
+          },
+          "varyingRaw": 1,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 3,
+            "perGame": 0.0012515644555694619,
+            "onGrid": 3,
+            "offGrid": 0,
+            "hist": [
+              796,
+              3,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 798
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 91,
+            "perGame": 0.03796412181894034,
+            "onGrid": 3,
+            "offGrid": 88,
+            "hist": [
+              714,
+              79,
+              6,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 1,
+              "neither": 798
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "direct": {
+        "supported": 2397,
+        "complete": 799,
+        "gridHeaders": 47,
+        "offGridHeaders": 2350,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 2,
+            "perGame": 0.0008343763037129745,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              797,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 2,
+            "perGame": 0.0008343763037129745,
+            "onGrid": 0,
+            "offGrid": 2,
+            "hist": [
+              797,
+              2,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "grid": {
+          "constant": 15,
+          "interval": {
+            "rate": 0.01877346683354193,
+            "lower": 0.011409443432735129,
+            "upper": 0.030742663248955616
+          },
+          "varyingRaw": 15,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 15,
+              "neither": 784
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 34,
+            "perGame": 0.014184397163120567,
+            "onGrid": 0,
+            "offGrid": 34,
+            "hist": [
+              766,
+              32,
+              1,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 15,
+              "neither": 784
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      },
+      "rms": {
+        "supported": 2397,
+        "complete": 799,
+        "gridHeaders": 47,
+        "offGridHeaders": 2350,
+        "clipped": 0,
+        "raw": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 0,
+            "perGame": 0,
+            "onGrid": 0,
+            "offGrid": 0,
+            "hist": [
+              799,
+              0,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "unit": {
+          "constant": 0,
+          "interval": {
+            "rate": 0,
+            "lower": 0,
+            "upper": 0.004784828658869838
+          },
+          "literal": {
+            "games": 1,
+            "perGame": 0.00041718815185648727,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              798,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          },
+          "band": {
+            "games": 1,
+            "perGame": 0.00041718815185648727,
+            "onGrid": 0,
+            "offGrid": 1,
+            "hist": [
+              798,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 0,
+              "neither": 799
+            }
+          }
+        },
+        "grid": {
+          "constant": 7,
+          "interval": {
+            "rate": 0.008760951188986232,
+            "lower": 0.004250161764213757,
+            "upper": 0.017972729971972502
+          },
+          "varyingRaw": 7,
+          "alsoUnit": 0,
+          "literal": {
+            "games": 1,
+            "perGame": 0.00041718815185648727,
+            "onGrid": 1,
+            "offGrid": 0,
+            "hist": [
+              798,
+              1,
+              0,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 7,
+              "neither": 792
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          },
+          "band": {
+            "games": 151,
+            "perGame": 0.06299541093032958,
+            "onGrid": 1,
+            "offGrid": 150,
+            "hist": [
+              656,
+              135,
+              8,
+              0
+            ],
+            "all": 0,
+            "interval": {
+              "rate": 0,
+              "lower": 0,
+              "upper": 0.004784828658869838
+            },
+            "cells": {
+              "both": 0,
+              "matchedOnly": 0,
+              "constantOnly": 7,
+              "neither": 792
+            },
+            "varyingRaw": 0,
+            "alsoUnit": 0,
+            "alsoRaw": 0
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "rmsVsPeers": {
+      "complete": 7201,
+      "literal": {
+        "added": 0,
+        "removed": 0,
+        "both": 0,
+        "neither": 7201
+      },
+      "band": {
+        "added": 2,
+        "removed": 3,
+        "both": 0,
+        "neither": 7196
+      },
+      "constant": {
+        "added": 68,
+        "removed": 24,
+        "both": 0,
+        "neither": 7109
+      }
+    },
+    "directVsMoves": {
+      "complete": 7201,
+      "literal": {
+        "added": 0,
+        "removed": 0,
+        "both": 0,
+        "neither": 7201
+      },
+      "band": {
+        "added": 6,
+        "removed": 0,
+        "both": 0,
+        "neither": 7195
+      },
+      "constant": {
+        "added": 66,
+        "removed": 21,
+        "both": 0,
+        "neither": 7114
+      }
+    }
+  }
+}

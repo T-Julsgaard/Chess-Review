@@ -7,7 +7,7 @@ import {basename,resolve} from 'node:path';
 import {loadUnpacked} from '../../../scripts/load-unpacked.mjs';
 import {dir,head,sources,baseline,hash,prepare,fingerprint} from './source.mjs';
 import {verify} from './oracle.mjs';
-import {describe,counts,verifyLifecycle} from './lifecycle.mjs';
+import {describe,counts,drained,verifyLifecycle} from './lifecycle.mjs';
 
 const [ref,...extra]=process.argv.slice(2);
 assert.equal(extra.length,0);
@@ -107,14 +107,34 @@ try{
   chrome.stdio[4].on('data',receive);
   browser=(await send('Browser.getVersion')).product;
   assert.match(browser,/^Chrome\/\d+\./);
-  const {targetId}=await send('Target.createTarget',{url:'about:blank'});
+  const {targetId}=await send('Target.createTarget',{url:'about:blank',background:true});
   sessionId=(await send('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await send('Runtime.enable');
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setBlockedURLs',{urls:['http://*','https://*','ws://*','wss://*','file://*']});
   await send('Target.setDiscoverTargets',{discover:true},false);
-  await snapshot('initial');
+  const start=performance.now();
+  const drainTimeout=setTimeout(()=>fail(Error('E385 cold worker deadline')),60000);
+  let clean=false;
+  try{
+    await snapshot('initial');
+    console.log('Cold inventory',lifecycle.filter(e=>e.phase==='initial')[0].counts);
+    // Keep the controller blank and inactive. No target is touched or
+    // stopped. Only the original external service worker IDs may drain.
+    while(!drained(lifecycle)){
+      await new Promise(resolve=>setTimeout(resolve,250));
+      await snapshot('drain');
+    }
+    if(failure)throw failure;
+    if(performance.now()-start>60000)throw Error('E385 cold worker deadline');
+    clean=true;
+  }finally{
+    clearTimeout(drainTimeout);
+    record({phase:'preflight',clean,elapsedMs:Math.round(performance.now()-start)});
+  }
+  console.log('Ready with zero worker or review targets');
+  await send('Page.bringToFront');
   await send('Page.navigate',{url:'chrome-extension://'+extensionId+'/audit.html'});
   await done.promise;
   const end=Date.now()+5000;

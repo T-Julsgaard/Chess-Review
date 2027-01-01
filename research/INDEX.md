@@ -341,8 +341,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E384 | [Two earlier reviews](experiments/E384-recent-comparison/RESULT.md) | stopped | D018 | Both reviewers gave the same direction for just 8 of 1,070 below 2000. D026 stayed closed |
 | E385 | [Peers in a full review](experiments/E385-live-peers/plan.md) | registered | Chrome, synthetic reference | Test projections across game and mode switches without added search or persistence |
 | E386 | [Order and distribution](experiments/E386-order-scale/RESULT.md) | diagnostic | D025 June fit | A different distribution contributed 3.83 of 5.20 points saved below 2000 |
-| E387 | [Matching the account](experiments/E387-account-matches/plan.md) | registered | D026 | Separate constant displays, tracking a changing account and rounding in both methods |
-| E388 | [Opening choices](experiments/E388-opening-signal/plan.md) | registered | D025 June fit | Compare early choices with a matched opponent control for information on E315 errors |
+| E387 | [Matching the account](experiments/E387-account-matches/RESULT.md) | reproduced | D026 | Below 2000, current Peers matched the rounded account all three times for 3/7,201. Both candidates repeated one number more often |
+| E388 | [Opening choices](experiments/E388-opening-signal/RESULT.md) | rejected | D025 June fit | Improved by 0.39 points below 2000, missed the two-point minimum and hurt below 800 |
+| E389 | [Reliability of unchanged estimates](experiments/E389-visible-reliability/plan.md) | registered | D025 June fit | Check the best possible coverage of reliable one-game estimates before training a filter |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
