@@ -4,11 +4,16 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-fourth round · 2027-01-01
+
+* [Repeated-error training](../../../research/experiments/E383-repeat-training/RESULT.md) reduced single-game error below 2000 by 5.20 points against E315. Both beginner bands and the 1000–1399 band got worse. Reject this method.
+* [Two earlier games](../../../research/experiments/E384-recent-comparison/RESULT.md) rarely supported a comparison that survived a change of engine. Both engines assigned the same direction to eight of 1,070 histories below 2000. Do not compare saved games scored with mixed builds.
+
 ## Twenty-third round · 2027-01-01
 
 * [Peers by rating band](../../../research/experiments/E381-peer-tails/RESULT.md) corrected many misleading low flags for beginners. At 1000–1399 it also withdrew 105 of 282 useful low flags. No new high or low label is approved. Keep ranking, factual engine agreement and estimated strength separate.
 * [Range constraints](../../../research/experiments/E378-grid-bound/RESULT.md) conflict on the June training grid. [Two separate checks](../../../research/experiments/E378-grid-bound/verification.json) confirmed both bounds after correcting the checker’s band selection. [Tail prediction](../../../research/experiments/E380-tail-information/RESULT.md) hurt both beginner bands. Stop tuning these inputs.
-* [Two full review tabs](../../../research/experiments/E382-full-reviews/plan.md) will check the effect of rating settings, line preferences, retries, archive views and imports with real bundled engines and a synthetic game. Require a working recovery action and no silent loss of the newer saved review.
+* [Two full review tabs](../../../research/experiments/E382-full-reviews/RESULT.md) reproduced three rollbacks with both real engines. Changing rating mode, line count or retrying from the older tab all restored the old build in storage. The guarded version preserved the replacement, loaded it without reanalysis and kept two older reviews readable. The immediate annotation writer and concurrent imports still need checks. Keep the migration on hold.
 
 ## Twenty-second round · 2027-01-01
 

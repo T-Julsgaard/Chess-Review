@@ -1,0 +1,6236 @@
+{
+  "role": "exposed D018 reviewer transfer",
+  "coverage": {
+    "nodes18": {
+      "plies": 335164,
+      "decisions": 165841,
+      "queries": 542228,
+      "repeated": 47495
+    },
+    "nodes19": {
+      "plies": 335164,
+      "decisions": 165841,
+      "queries": 542907,
+      "repeated": 47053
+    }
+  },
+  "groups": {
+    "primary": {
+      "players": 1070,
+      "nodes18": {
+        "counts": {
+          "fewer": 6,
+          "more": 7,
+          "thin": 188,
+          "imbalance": 818,
+          "mixed": 31,
+          "tie": 5,
+          "weak": 15
+        },
+        "single": [
+          {
+            "fewer": 34,
+            "more": 44,
+            "extra": 65
+          },
+          {
+            "fewer": 36,
+            "more": 51,
+            "extra": 74
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 6,
+          "rate": 0.005607476635514018,
+          "rotatedCalls": 17,
+          "expected": 0.00529595015576324,
+          "observedMinusRotation": 0.00031152647975077883,
+          "legal": {
+            "same": 1,
+            "opposite": 0,
+            "unresolved": 5,
+            "net": 0.16666666666666666
+          },
+          "sensitivity": {
+            "none": 3,
+            "one": 1,
+            "many": 2,
+            "target": 0,
+            "prior": 3,
+            "legalOverlap": {
+              "incidents": {
+                "a": 91,
+                "b": 17,
+                "both": 7,
+                "union": 101,
+                "jaccard": 0.06930693069306931,
+                "anyPlayer": 6,
+                "bothPlayer": 4,
+                "atTarget": 5,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 45,
+                "b": 17,
+                "both": 2,
+                "union": 60,
+                "jaccard": 0.03333333333333333,
+                "anyPlayer": 6,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 8,
+                "b": 17,
+                "both": 1,
+                "union": 24,
+                "jaccard": 0.041666666666666664,
+                "anyPlayer": 6,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.6666666666666666,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 64,
+                "b": 68,
+                "both": 54,
+                "union": 78,
+                "jaccard": 0.6923076923076923,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 3,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 35,
+                "b": 43,
+                "both": 33,
+                "union": 45,
+                "jaccard": 0.7333333333333333,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 6,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 7,
+          "rate": 0.0065420560747663555,
+          "rotatedCalls": 15,
+          "expected": 0.004672897196261682,
+          "observedMinusRotation": 0.001869158878504673,
+          "legal": {
+            "same": 0,
+            "opposite": 1,
+            "unresolved": 6,
+            "net": -0.14285714285714285
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 6,
+            "target": 6,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 109,
+                "b": 18,
+                "both": 11,
+                "union": 116,
+                "jaccard": 0.09482758620689655,
+                "anyPlayer": 7,
+                "bothPlayer": 4,
+                "atTarget": 7,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 68,
+                "b": 18,
+                "both": 9,
+                "union": 77,
+                "jaccard": 0.11688311688311688,
+                "anyPlayer": 7,
+                "bothPlayer": 4,
+                "atTarget": 7,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 35,
+                "b": 18,
+                "both": 1,
+                "union": 52,
+                "jaccard": 0.019230769230769232,
+                "anyPlayer": 7,
+                "bothPlayer": 1,
+                "atTarget": 7,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 3,
+            "retention": 0.5714285714285714,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 55,
+                "b": 52,
+                "both": 48,
+                "union": 59,
+                "jaccard": 0.8135593220338984,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 4,
+                "commonTarget": 4
+              },
+              "dual": {
+                "a": 35,
+                "b": 34,
+                "both": 31,
+                "union": 38,
+                "jaccard": 0.8157894736842105,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 4,
+                "commonTarget": 4
+              },
+              "pivotal": {
+                "a": 17,
+                "b": 6,
+                "both": 0,
+                "union": 23,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 4,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 6,
+          "more": 9,
+          "thin": 206,
+          "imbalance": 808,
+          "mixed": 25,
+          "tie": 3,
+          "weak": 13
+        },
+        "single": [
+          {
+            "fewer": 44,
+            "more": 44,
+            "extra": 73
+          },
+          {
+            "fewer": 41,
+            "more": 57,
+            "extra": 83
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 6,
+          "rate": 0.005607476635514018,
+          "rotatedCalls": 18,
+          "expected": 0.005607476635514018,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 6,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 4,
+            "one": 0,
+            "many": 2,
+            "target": 0,
+            "prior": 2,
+            "legalOverlap": {
+              "incidents": {
+                "a": 119,
+                "b": 10,
+                "both": 5,
+                "union": 124,
+                "jaccard": 0.04032258064516129,
+                "anyPlayer": 6,
+                "bothPlayer": 3,
+                "atTarget": 5,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 74,
+                "b": 10,
+                "both": 2,
+                "union": 82,
+                "jaccard": 0.024390243902439025,
+                "anyPlayer": 6,
+                "bothPlayer": 2,
+                "atTarget": 5,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 11,
+                "b": 10,
+                "both": 0,
+                "union": 21,
+                "jaccard": 0,
+                "anyPlayer": 5,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.6666666666666666,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 68,
+                "b": 64,
+                "both": 54,
+                "union": 78,
+                "jaccard": 0.6923076923076923,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 3,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 43,
+                "b": 35,
+                "both": 33,
+                "union": 45,
+                "jaccard": 0.7333333333333333,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 7,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 9,
+          "rate": 0.008411214953271028,
+          "rotatedCalls": 20,
+          "expected": 0.006230529595015576,
+          "observedMinusRotation": 0.0021806853582554517,
+          "legal": {
+            "same": 3,
+            "opposite": 0,
+            "unresolved": 6,
+            "net": 0.3333333333333333
+          },
+          "sensitivity": {
+            "none": 4,
+            "one": 0,
+            "many": 5,
+            "target": 5,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 109,
+                "b": 25,
+                "both": 9,
+                "union": 125,
+                "jaccard": 0.072,
+                "anyPlayer": 9,
+                "bothPlayer": 5,
+                "atTarget": 9,
+                "commonTarget": 5
+              },
+              "dual": {
+                "a": 69,
+                "b": 25,
+                "both": 7,
+                "union": 87,
+                "jaccard": 0.08045977011494253,
+                "anyPlayer": 9,
+                "bothPlayer": 5,
+                "atTarget": 9,
+                "commonTarget": 4
+              },
+              "pivotal": {
+                "a": 31,
+                "b": 25,
+                "both": 3,
+                "union": 53,
+                "jaccard": 0.05660377358490566,
+                "anyPlayer": 8,
+                "bothPlayer": 2,
+                "atTarget": 7,
+                "commonTarget": 2
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 5,
+            "retention": 0.4444444444444444,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 52,
+                "b": 55,
+                "both": 48,
+                "union": 59,
+                "jaccard": 0.8135593220338984,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 4,
+                "commonTarget": 4
+              },
+              "dual": {
+                "a": 34,
+                "b": 35,
+                "both": 31,
+                "union": 38,
+                "jaccard": 0.8157894736842105,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 4,
+                "commonTarget": 4
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 17,
+                "both": 0,
+                "union": 23,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 4,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "players": 1200,
+      "nodes18": {
+        "counts": {
+          "fewer": 7,
+          "more": 8,
+          "thin": 193,
+          "imbalance": 931,
+          "mixed": 38,
+          "tie": 6,
+          "weak": 17
+        },
+        "single": [
+          {
+            "fewer": 40,
+            "more": 50,
+            "extra": 75
+          },
+          {
+            "fewer": 40,
+            "more": 57,
+            "extra": 82
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 7,
+          "rate": 0.005833333333333334,
+          "rotatedCalls": 20,
+          "expected": 0.005555555555555556,
+          "observedMinusRotation": 0.0002777777777777778,
+          "legal": {
+            "same": 1,
+            "opposite": 0,
+            "unresolved": 6,
+            "net": 0.14285714285714285
+          },
+          "sensitivity": {
+            "none": 3,
+            "one": 1,
+            "many": 3,
+            "target": 0,
+            "prior": 4,
+            "legalOverlap": {
+              "incidents": {
+                "a": 104,
+                "b": 19,
+                "both": 7,
+                "union": 116,
+                "jaccard": 0.0603448275862069,
+                "anyPlayer": 7,
+                "bothPlayer": 4,
+                "atTarget": 6,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 52,
+                "b": 19,
+                "both": 2,
+                "union": 69,
+                "jaccard": 0.028985507246376812,
+                "anyPlayer": 7,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 11,
+                "b": 19,
+                "both": 1,
+                "union": 29,
+                "jaccard": 0.034482758620689655,
+                "anyPlayer": 7,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 3,
+            "retention": 0.5714285714285714,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 64,
+                "b": 68,
+                "both": 54,
+                "union": 78,
+                "jaccard": 0.6923076923076923,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 3,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 35,
+                "b": 43,
+                "both": 33,
+                "union": 45,
+                "jaccard": 0.7333333333333333,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 6,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 8,
+          "rate": 0.006666666666666667,
+          "rotatedCalls": 17,
+          "expected": 0.004722222222222222,
+          "observedMinusRotation": 0.0019444444444444444,
+          "legal": {
+            "same": 0,
+            "opposite": 1,
+            "unresolved": 7,
+            "net": -0.125
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 6,
+            "target": 6,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 138,
+                "b": 21,
+                "both": 12,
+                "union": 147,
+                "jaccard": 0.08163265306122448,
+                "anyPlayer": 8,
+                "bothPlayer": 5,
+                "atTarget": 8,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 87,
+                "b": 21,
+                "both": 10,
+                "union": 98,
+                "jaccard": 0.10204081632653061,
+                "anyPlayer": 8,
+                "bothPlayer": 5,
+                "atTarget": 8,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 35,
+                "b": 21,
+                "both": 1,
+                "union": 55,
+                "jaccard": 0.01818181818181818,
+                "anyPlayer": 8,
+                "bothPlayer": 1,
+                "atTarget": 8,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 5,
+            "opposite": 0,
+            "unconfirmed": 3,
+            "retention": 0.625,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 84,
+                "b": 84,
+                "both": 75,
+                "union": 93,
+                "jaccard": 0.8064516129032258,
+                "anyPlayer": 5,
+                "bothPlayer": 5,
+                "atTarget": 5,
+                "commonTarget": 5
+              },
+              "dual": {
+                "a": 54,
+                "b": 56,
+                "both": 49,
+                "union": 61,
+                "jaccard": 0.8032786885245902,
+                "anyPlayer": 5,
+                "bothPlayer": 5,
+                "atTarget": 5,
+                "commonTarget": 5
+              },
+              "pivotal": {
+                "a": 17,
+                "b": 6,
+                "both": 0,
+                "union": 23,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 4,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 6,
+          "more": 10,
+          "thin": 214,
+          "imbalance": 920,
+          "mixed": 32,
+          "tie": 3,
+          "weak": 15
+        },
+        "single": [
+          {
+            "fewer": 51,
+            "more": 50,
+            "extra": 85
+          },
+          {
+            "fewer": 46,
+            "more": 67,
+            "extra": 97
+          }
+        ],
+        "conflicting": 1,
+        "fewer": {
+          "n": 6,
+          "rate": 0.005,
+          "rotatedCalls": 20,
+          "expected": 0.005555555555555556,
+          "observedMinusRotation": -0.0005555555555555556,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 6,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 4,
+            "one": 0,
+            "many": 2,
+            "target": 0,
+            "prior": 2,
+            "legalOverlap": {
+              "incidents": {
+                "a": 119,
+                "b": 10,
+                "both": 5,
+                "union": 124,
+                "jaccard": 0.04032258064516129,
+                "anyPlayer": 6,
+                "bothPlayer": 3,
+                "atTarget": 5,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 74,
+                "b": 10,
+                "both": 2,
+                "union": 82,
+                "jaccard": 0.024390243902439025,
+                "anyPlayer": 6,
+                "bothPlayer": 2,
+                "atTarget": 5,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 11,
+                "b": 10,
+                "both": 0,
+                "union": 21,
+                "jaccard": 0,
+                "anyPlayer": 5,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.6666666666666666,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 68,
+                "b": 64,
+                "both": 54,
+                "union": 78,
+                "jaccard": 0.6923076923076923,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 3,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 43,
+                "b": 35,
+                "both": 33,
+                "union": 45,
+                "jaccard": 0.7333333333333333,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 7,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 10,
+          "rate": 0.008333333333333333,
+          "rotatedCalls": 22,
+          "expected": 0.006111111111111111,
+          "observedMinusRotation": 0.0022222222222222222,
+          "legal": {
+            "same": 3,
+            "opposite": 0,
+            "unresolved": 7,
+            "net": 0.3
+          },
+          "sensitivity": {
+            "none": 5,
+            "one": 0,
+            "many": 5,
+            "target": 5,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 141,
+                "b": 28,
+                "both": 10,
+                "union": 159,
+                "jaccard": 0.06289308176100629,
+                "anyPlayer": 10,
+                "bothPlayer": 6,
+                "atTarget": 10,
+                "commonTarget": 5
+              },
+              "dual": {
+                "a": 91,
+                "b": 28,
+                "both": 8,
+                "union": 111,
+                "jaccard": 0.07207207207207207,
+                "anyPlayer": 10,
+                "bothPlayer": 6,
+                "atTarget": 10,
+                "commonTarget": 4
+              },
+              "pivotal": {
+                "a": 31,
+                "b": 28,
+                "both": 3,
+                "union": 56,
+                "jaccard": 0.05357142857142857,
+                "anyPlayer": 9,
+                "bothPlayer": 2,
+                "atTarget": 8,
+                "commonTarget": 2
+              }
+            }
+          },
+          "transfer": {
+            "same": 5,
+            "opposite": 0,
+            "unconfirmed": 5,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 84,
+                "b": 84,
+                "both": 75,
+                "union": 93,
+                "jaccard": 0.8064516129032258,
+                "anyPlayer": 5,
+                "bothPlayer": 5,
+                "atTarget": 5,
+                "commonTarget": 5
+              },
+              "dual": {
+                "a": 56,
+                "b": 54,
+                "both": 49,
+                "union": 61,
+                "jaccard": 0.8032786885245902,
+                "anyPlayer": 5,
+                "bothPlayer": 5,
+                "atTarget": 5,
+                "commonTarget": 5
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 17,
+                "both": 0,
+                "union": 23,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 4,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "same": {
+      "players": 262,
+      "nodes18": {
+        "counts": {
+          "fewer": 1,
+          "more": 2,
+          "thin": 35,
+          "imbalance": 195,
+          "mixed": 16,
+          "tie": 4,
+          "weak": 9
+        },
+        "single": [
+          {
+            "fewer": 11,
+            "more": 19,
+            "extra": 27
+          },
+          {
+            "fewer": 10,
+            "more": 13,
+            "extra": 20
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 1,
+          "rate": 0.003816793893129771,
+          "rotatedCalls": 8,
+          "expected": 0.010178117048346057,
+          "observedMinusRotation": -0.006361323155216285,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 20,
+                "b": 1,
+                "both": 0,
+                "union": 21,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 10,
+                "b": 1,
+                "both": 0,
+                "union": 11,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 1,
+                "both": 0,
+                "union": 1,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 20,
+                "b": 21,
+                "both": 15,
+                "union": 26,
+                "jaccard": 0.5769230769230769,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 10,
+                "b": 14,
+                "both": 10,
+                "union": 14,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 2,
+          "rate": 0.007633587786259542,
+          "rotatedCalls": 6,
+          "expected": 0.007633587786259542,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 2,
+            "target": 2,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 23,
+                "b": 4,
+                "both": 1,
+                "union": 26,
+                "jaccard": 0.038461538461538464,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 17,
+                "b": 4,
+                "both": 1,
+                "union": 20,
+                "jaccard": 0.05,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 11,
+                "b": 4,
+                "both": 1,
+                "union": 14,
+                "jaccard": 0.07142857142857142,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 12,
+                "b": 11,
+                "both": 11,
+                "union": 12,
+                "jaccard": 0.9166666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 8,
+                "b": 7,
+                "both": 6,
+                "union": 9,
+                "jaccard": 0.6666666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 0,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 2,
+          "more": 4,
+          "thin": 40,
+          "imbalance": 193,
+          "mixed": 16,
+          "tie": 2,
+          "weak": 5
+        },
+        "single": [
+          {
+            "fewer": 15,
+            "more": 16,
+            "extra": 25
+          },
+          {
+            "fewer": 13,
+            "more": 21,
+            "extra": 28
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 2,
+          "rate": 0.007633587786259542,
+          "rotatedCalls": 9,
+          "expected": 0.011450381679389313,
+          "observedMinusRotation": -0.003816793893129771,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 50,
+                "b": 1,
+                "both": 0,
+                "union": 51,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 32,
+                "b": 1,
+                "both": 0,
+                "union": 33,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 1,
+                "both": 0,
+                "union": 1,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 21,
+                "b": 20,
+                "both": 15,
+                "union": 26,
+                "jaccard": 0.5769230769230769,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 14,
+                "b": 10,
+                "both": 10,
+                "union": 14,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 4,
+          "rate": 0.015267175572519083,
+          "rotatedCalls": 10,
+          "expected": 0.01272264631043257,
+          "observedMinusRotation": 0.002544529262086514,
+          "legal": {
+            "same": 3,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0.75
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 3,
+            "target": 3,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 44,
+                "b": 17,
+                "both": 5,
+                "union": 56,
+                "jaccard": 0.08928571428571429,
+                "anyPlayer": 4,
+                "bothPlayer": 3,
+                "atTarget": 4,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 29,
+                "b": 17,
+                "both": 4,
+                "union": 42,
+                "jaccard": 0.09523809523809523,
+                "anyPlayer": 4,
+                "bothPlayer": 3,
+                "atTarget": 4,
+                "commonTarget": 3
+              },
+              "pivotal": {
+                "a": 20,
+                "b": 17,
+                "both": 3,
+                "union": 34,
+                "jaccard": 0.08823529411764706,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 2
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 3,
+            "retention": 0.25,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 11,
+                "b": 12,
+                "both": 11,
+                "union": 12,
+                "jaccard": 0.9166666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 8,
+                "both": 6,
+                "union": 9,
+                "jaccard": 0.6666666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 6,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "short": {
+      "players": 218,
+      "nodes18": {
+        "counts": {
+          "fewer": 0,
+          "more": 1,
+          "thin": 62,
+          "imbalance": 150,
+          "mixed": 4,
+          "tie": 1,
+          "weak": 0
+        },
+        "single": [
+          {
+            "fewer": 3,
+            "more": 9,
+            "extra": 11
+          },
+          {
+            "fewer": 7,
+            "more": 10,
+            "extra": 16
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 2,
+          "expected": 0.0030581039755351682,
+          "observedMinusRotation": -0.0030581039755351682,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.0045871559633027525,
+          "rotatedCalls": 1,
+          "expected": 0.0015290519877675841,
+          "observedMinusRotation": 0.0030581039755351682,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 9,
+                "b": 1,
+                "both": 0,
+                "union": 10,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 7,
+                "b": 1,
+                "both": 0,
+                "union": 8,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 1,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 9,
+                "b": 10,
+                "both": 8,
+                "union": 11,
+                "jaccard": 0.7272727272727273,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 7,
+                "both": 7,
+                "union": 7,
+                "jaccard": 1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 0,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 0,
+          "more": 2,
+          "thin": 70,
+          "imbalance": 144,
+          "mixed": 1,
+          "tie": 1,
+          "weak": 0
+        },
+        "single": [
+          {
+            "fewer": 2,
+            "more": 9,
+            "extra": 9
+          },
+          {
+            "fewer": 8,
+            "more": 8,
+            "extra": 14
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 1,
+          "expected": 0.0015290519877675841,
+          "observedMinusRotation": -0.0015290519877675841,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 2,
+          "rate": 0.009174311926605505,
+          "rotatedCalls": 4,
+          "expected": 0.0061162079510703364,
+          "observedMinusRotation": 0.0030581039755351682,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 23,
+                "b": 3,
+                "both": 1,
+                "union": 25,
+                "jaccard": 0.04,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 15,
+                "b": 3,
+                "both": 1,
+                "union": 17,
+                "jaccard": 0.058823529411764705,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 3,
+                "both": 0,
+                "union": 3,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 10,
+                "b": 9,
+                "both": 8,
+                "union": 11,
+                "jaccard": 0.7272727272727273,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 7,
+                "both": 7,
+                "union": 7,
+                "jaccard": 1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 5,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "below": {
+      "players": 7,
+      "nodes18": {
+        "counts": {
+          "fewer": 0,
+          "more": 1,
+          "thin": 3,
+          "imbalance": 3,
+          "mixed": 0,
+          "tie": 0,
+          "weak": 0
+        },
+        "single": [
+          {
+            "fewer": 0,
+            "more": 1,
+            "extra": 0
+          },
+          {
+            "fewer": 0,
+            "more": 1,
+            "extra": 0
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 0,
+          "expected": 0,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.14285714285714285,
+          "rotatedCalls": 1,
+          "expected": 0.047619047619047616,
+          "observedMinusRotation": 0.09523809523809523,
+          "legal": {
+            "same": 0,
+            "opposite": 1,
+            "unresolved": 0,
+            "net": -1
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 23,
+                "b": 5,
+                "both": 5,
+                "union": 23,
+                "jaccard": 0.21739130434782608,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 16,
+                "b": 5,
+                "both": 5,
+                "union": 16,
+                "jaccard": 0.3125,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 5,
+                "both": 0,
+                "union": 12,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 0,
+          "more": 0,
+          "thin": 3,
+          "imbalance": 4,
+          "mixed": 0,
+          "tie": 0,
+          "weak": 0
+        },
+        "single": [
+          {
+            "fewer": 0,
+            "more": 0,
+            "extra": 0
+          },
+          {
+            "fewer": 0,
+            "more": 0,
+            "extra": 0
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 0,
+          "expected": 0,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 0,
+          "expected": 0,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "expanded_below": {
+      "players": 147,
+      "nodes18": {
+        "counts": {
+          "fewer": 0,
+          "more": 1,
+          "thin": 69,
+          "imbalance": 73,
+          "mixed": 4,
+          "tie": 0,
+          "weak": 0
+        },
+        "single": [
+          {
+            "fewer": 3,
+            "more": 4,
+            "extra": 6
+          },
+          {
+            "fewer": 6,
+            "more": 5,
+            "extra": 10
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 2,
+          "expected": 0.0045351473922902496,
+          "observedMinusRotation": -0.0045351473922902496,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.006802721088435374,
+          "rotatedCalls": 2,
+          "expected": 0.0045351473922902496,
+          "observedMinusRotation": 0.0022675736961451248,
+          "legal": {
+            "same": 0,
+            "opposite": 1,
+            "unresolved": 0,
+            "net": -1
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 23,
+                "b": 5,
+                "both": 5,
+                "union": 23,
+                "jaccard": 0.21739130434782608,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 16,
+                "b": 5,
+                "both": 5,
+                "union": 16,
+                "jaccard": 0.3125,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 5,
+                "both": 0,
+                "union": 12,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 0,
+          "more": 1,
+          "thin": 72,
+          "imbalance": 71,
+          "mixed": 3,
+          "tie": 0,
+          "weak": 0
+        },
+        "single": [
+          {
+            "fewer": 4,
+            "more": 3,
+            "extra": 6
+          },
+          {
+            "fewer": 8,
+            "more": 4,
+            "extra": 11
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 2,
+          "expected": 0.0045351473922902496,
+          "observedMinusRotation": -0.0045351473922902496,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.006802721088435374,
+          "rotatedCalls": 3,
+          "expected": 0.006802721088435374,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 16,
+                "b": 6,
+                "both": 2,
+                "union": 20,
+                "jaccard": 0.1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 11,
+                "b": 6,
+                "both": 2,
+                "union": 15,
+                "jaccard": 0.13333333333333333,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 6,
+                "both": 1,
+                "union": 12,
+                "jaccard": 0.08333333333333333,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "lower": {
+      "players": 49,
+      "nodes18": {
+        "counts": {
+          "fewer": 0,
+          "more": 0,
+          "thin": 11,
+          "imbalance": 35,
+          "mixed": 2,
+          "tie": 0,
+          "weak": 1
+        },
+        "single": [
+          {
+            "fewer": 3,
+            "more": 1,
+            "extra": 4
+          },
+          {
+            "fewer": 2,
+            "more": 3,
+            "extra": 5
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 1,
+          "expected": 0.006802721088435374,
+          "observedMinusRotation": -0.006802721088435374,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 0,
+          "expected": 0,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 0,
+          "more": 0,
+          "thin": 12,
+          "imbalance": 35,
+          "mixed": 1,
+          "tie": 0,
+          "weak": 1
+        },
+        "single": [
+          {
+            "fewer": 3,
+            "more": 0,
+            "extra": 3
+          },
+          {
+            "fewer": 4,
+            "more": 3,
+            "extra": 7
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 1,
+          "expected": 0.006802721088435374,
+          "observedMinusRotation": -0.006802721088435374,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 1,
+          "expected": 0.006802721088435374,
+          "observedMinusRotation": -0.006802721088435374,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "expanded_lower": {
+      "players": 199,
+      "nodes18": {
+        "counts": {
+          "fewer": 1,
+          "more": 0,
+          "thin": 68,
+          "imbalance": 123,
+          "mixed": 3,
+          "tie": 0,
+          "weak": 4
+        },
+        "single": [
+          {
+            "fewer": 11,
+            "more": 5,
+            "extra": 15
+          },
+          {
+            "fewer": 9,
+            "more": 7,
+            "extra": 15
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 1,
+          "rate": 0.005025125628140704,
+          "rotatedCalls": 2,
+          "expected": 0.0033500837520938024,
+          "observedMinusRotation": 0.0016750418760469012,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 22,
+                "b": 3,
+                "both": 2,
+                "union": 23,
+                "jaccard": 0.08695652173913043,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 13,
+                "b": 3,
+                "both": 2,
+                "union": 14,
+                "jaccard": 0.14285714285714285,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 3,
+                "both": 0,
+                "union": 3,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 2,
+          "expected": 0.0033500837520938024,
+          "observedMinusRotation": -0.0033500837520938024,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 1,
+          "more": 0,
+          "thin": 74,
+          "imbalance": 119,
+          "mixed": 3,
+          "tie": 0,
+          "weak": 2
+        },
+        "single": [
+          {
+            "fewer": 8,
+            "more": 4,
+            "extra": 11
+          },
+          {
+            "fewer": 8,
+            "more": 5,
+            "extra": 12
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 1,
+          "rate": 0.005025125628140704,
+          "rotatedCalls": 2,
+          "expected": 0.0033500837520938024,
+          "observedMinusRotation": 0.0016750418760469012,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 19,
+                "b": 7,
+                "both": 2,
+                "union": 24,
+                "jaccard": 0.08333333333333333,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 11,
+                "b": 7,
+                "both": 1,
+                "union": 17,
+                "jaccard": 0.058823529411764705,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 7,
+                "both": 1,
+                "union": 11,
+                "jaccard": 0.09090909090909091,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 3,
+          "expected": 0.005025125628140704,
+          "observedMinusRotation": -0.005025125628140704,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "midLow": {
+      "players": 331,
+      "nodes18": {
+        "counts": {
+          "fewer": 3,
+          "more": 1,
+          "thin": 83,
+          "imbalance": 228,
+          "mixed": 11,
+          "tie": 1,
+          "weak": 4
+        },
+        "single": [
+          {
+            "fewer": 8,
+            "more": 17,
+            "extra": 21
+          },
+          {
+            "fewer": 11,
+            "more": 17,
+            "extra": 24
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 3,
+          "rate": 0.00906344410876133,
+          "rotatedCalls": 9,
+          "expected": 0.00906344410876133,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 3,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 2,
+            "target": 0,
+            "prior": 2,
+            "legalOverlap": {
+              "incidents": {
+                "a": 44,
+                "b": 8,
+                "both": 5,
+                "union": 47,
+                "jaccard": 0.10638297872340426,
+                "anyPlayer": 3,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 25,
+                "b": 8,
+                "both": 1,
+                "union": 32,
+                "jaccard": 0.03125,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 8,
+                "both": 1,
+                "union": 14,
+                "jaccard": 0.07142857142857142,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 3,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 44,
+                "b": 47,
+                "both": 39,
+                "union": 52,
+                "jaccard": 0.75,
+                "anyPlayer": 3,
+                "bothPlayer": 3,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 25,
+                "b": 29,
+                "both": 23,
+                "union": 31,
+                "jaccard": 0.7419354838709677,
+                "anyPlayer": 3,
+                "bothPlayer": 3,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 6,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.0030211480362537764,
+          "rotatedCalls": 2,
+          "expected": 0.002014098690835851,
+          "observedMinusRotation": 0.0010070493454179255,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 9,
+                "b": 1,
+                "both": 0,
+                "union": 10,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 7,
+                "b": 1,
+                "both": 0,
+                "union": 8,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 1,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 9,
+                "b": 10,
+                "both": 8,
+                "union": 11,
+                "jaccard": 0.7272727272727273,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 7,
+                "both": 7,
+                "union": 7,
+                "jaccard": 1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 0,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 3,
+          "more": 3,
+          "thin": 90,
+          "imbalance": 223,
+          "mixed": 9,
+          "tie": 0,
+          "weak": 3
+        },
+        "single": [
+          {
+            "fewer": 10,
+            "more": 15,
+            "extra": 19
+          },
+          {
+            "fewer": 16,
+            "more": 21,
+            "extra": 31
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 3,
+          "rate": 0.00906344410876133,
+          "rotatedCalls": 8,
+          "expected": 0.008056394763343404,
+          "observedMinusRotation": 0.0010070493454179255,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 3,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 1,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 47,
+                "b": 8,
+                "both": 4,
+                "union": 51,
+                "jaccard": 0.0784313725490196,
+                "anyPlayer": 3,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 29,
+                "b": 8,
+                "both": 1,
+                "union": 36,
+                "jaccard": 0.027777777777777776,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 8,
+                "both": 0,
+                "union": 14,
+                "jaccard": 0,
+                "anyPlayer": 3,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 3,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 47,
+                "b": 44,
+                "both": 39,
+                "union": 52,
+                "jaccard": 0.75,
+                "anyPlayer": 3,
+                "bothPlayer": 3,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 29,
+                "b": 25,
+                "both": 23,
+                "union": 31,
+                "jaccard": 0.7419354838709677,
+                "anyPlayer": 3,
+                "bothPlayer": 3,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 7,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 3,
+          "rate": 0.00906344410876133,
+          "rotatedCalls": 7,
+          "expected": 0.007049345417925478,
+          "observedMinusRotation": 0.002014098690835851,
+          "legal": {
+            "same": 1,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0.3333333333333333
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 38,
+                "b": 11,
+                "both": 4,
+                "union": 45,
+                "jaccard": 0.08888888888888889,
+                "anyPlayer": 3,
+                "bothPlayer": 2,
+                "atTarget": 3,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 26,
+                "b": 11,
+                "both": 3,
+                "union": 34,
+                "jaccard": 0.08823529411764706,
+                "anyPlayer": 3,
+                "bothPlayer": 2,
+                "atTarget": 3,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 8,
+                "b": 11,
+                "both": 2,
+                "union": 17,
+                "jaccard": 0.11764705882352941,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.3333333333333333,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 10,
+                "b": 9,
+                "both": 8,
+                "union": 11,
+                "jaccard": 0.7272727272727273,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 7,
+                "both": 7,
+                "union": 7,
+                "jaccard": 1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 5,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "expanded_midLow": {
+      "players": 461,
+      "nodes18": {
+        "counts": {
+          "fewer": 4,
+          "more": 1,
+          "thin": 112,
+          "imbalance": 324,
+          "mixed": 14,
+          "tie": 1,
+          "weak": 5
+        },
+        "single": [
+          {
+            "fewer": 16,
+            "more": 21,
+            "extra": 32
+          },
+          {
+            "fewer": 15,
+            "more": 19,
+            "extra": 29
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 4,
+          "rate": 0.008676789587852495,
+          "rotatedCalls": 11,
+          "expected": 0.007953723788864787,
+          "observedMinusRotation": 0.0007230657989877079,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 4,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 2,
+            "target": 0,
+            "prior": 2,
+            "legalOverlap": {
+              "incidents": {
+                "a": 70,
+                "b": 14,
+                "both": 10,
+                "union": 74,
+                "jaccard": 0.13513513513513514,
+                "anyPlayer": 4,
+                "bothPlayer": 3,
+                "atTarget": 3,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 39,
+                "b": 14,
+                "both": 4,
+                "union": 49,
+                "jaccard": 0.08163265306122448,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 3,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 14,
+                "both": 1,
+                "union": 20,
+                "jaccard": 0.05,
+                "anyPlayer": 4,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 70,
+                "b": 74,
+                "both": 59,
+                "union": 85,
+                "jaccard": 0.6941176470588235,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 3,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 39,
+                "b": 45,
+                "both": 35,
+                "union": 49,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 7,
+                "b": 6,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.0021691973969631237,
+          "rotatedCalls": 3,
+          "expected": 0.0021691973969631237,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 9,
+                "b": 1,
+                "both": 0,
+                "union": 10,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 7,
+                "b": 1,
+                "both": 0,
+                "union": 8,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 1,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 9,
+                "b": 10,
+                "both": 8,
+                "union": 11,
+                "jaccard": 0.7272727272727273,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 7,
+                "both": 7,
+                "union": 7,
+                "jaccard": 1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 0,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 4,
+          "more": 3,
+          "thin": 119,
+          "imbalance": 320,
+          "mixed": 12,
+          "tie": 0,
+          "weak": 3
+        },
+        "single": [
+          {
+            "fewer": 17,
+            "more": 19,
+            "extra": 29
+          },
+          {
+            "fewer": 20,
+            "more": 25,
+            "extra": 38
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 4,
+          "rate": 0.008676789587852495,
+          "rotatedCalls": 11,
+          "expected": 0.007953723788864787,
+          "observedMinusRotation": 0.0007230657989877079,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 4,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 3,
+            "one": 0,
+            "many": 1,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 74,
+                "b": 14,
+                "both": 9,
+                "union": 79,
+                "jaccard": 0.11392405063291139,
+                "anyPlayer": 4,
+                "bothPlayer": 3,
+                "atTarget": 3,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 45,
+                "b": 14,
+                "both": 5,
+                "union": 54,
+                "jaccard": 0.09259259259259259,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 3,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 14,
+                "both": 0,
+                "union": 20,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 3,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 4,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 74,
+                "b": 70,
+                "both": 59,
+                "union": 85,
+                "jaccard": 0.6941176470588235,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 3,
+                "commonTarget": 3
+              },
+              "dual": {
+                "a": 45,
+                "b": 39,
+                "both": 35,
+                "union": 49,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 4,
+                "bothPlayer": 4,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 7,
+                "both": 5,
+                "union": 8,
+                "jaccard": 0.625,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 3,
+          "rate": 0.006507592190889371,
+          "rotatedCalls": 8,
+          "expected": 0.005784526391901663,
+          "observedMinusRotation": 0.0007230657989877079,
+          "legal": {
+            "same": 1,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0.3333333333333333
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 38,
+                "b": 11,
+                "both": 4,
+                "union": 45,
+                "jaccard": 0.08888888888888889,
+                "anyPlayer": 3,
+                "bothPlayer": 2,
+                "atTarget": 3,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 26,
+                "b": 11,
+                "both": 3,
+                "union": 34,
+                "jaccard": 0.08823529411764706,
+                "anyPlayer": 3,
+                "bothPlayer": 2,
+                "atTarget": 3,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 8,
+                "b": 11,
+                "both": 2,
+                "union": 17,
+                "jaccard": 0.11764705882352941,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.3333333333333333,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 10,
+                "b": 9,
+                "both": 8,
+                "union": 11,
+                "jaccard": 0.7272727272727273,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 7,
+                "both": 7,
+                "union": 7,
+                "jaccard": 1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 5,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "players": 483,
+      "nodes18": {
+        "counts": {
+          "fewer": 2,
+          "more": 4,
+          "thin": 72,
+          "imbalance": 385,
+          "mixed": 12,
+          "tie": 2,
+          "weak": 6
+        },
+        "single": [
+          {
+            "fewer": 16,
+            "more": 16,
+            "extra": 26
+          },
+          {
+            "fewer": 16,
+            "more": 22,
+            "extra": 32
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 2,
+          "rate": 0.004140786749482402,
+          "rotatedCalls": 4,
+          "expected": 0.0027605244996549345,
+          "observedMinusRotation": 0.0013802622498274672,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 1,
+            "many": 0,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 31,
+                "b": 3,
+                "both": 1,
+                "union": 33,
+                "jaccard": 0.030303030303030304,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 12,
+                "b": 3,
+                "both": 0,
+                "union": 15,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 1,
+                "b": 3,
+                "both": 0,
+                "union": 4,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 20,
+                "b": 21,
+                "both": 15,
+                "union": 26,
+                "jaccard": 0.5769230769230769,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 10,
+                "b": 14,
+                "both": 10,
+                "union": 14,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 4,
+          "rate": 0.008281573498964804,
+          "rotatedCalls": 9,
+          "expected": 0.006211180124223602,
+          "observedMinusRotation": 0.002070393374741201,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 4,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 3,
+            "target": 3,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 65,
+                "b": 8,
+                "both": 5,
+                "union": 68,
+                "jaccard": 0.07352941176470588,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 37,
+                "b": 8,
+                "both": 3,
+                "union": 42,
+                "jaccard": 0.07142857142857142,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 17,
+                "b": 8,
+                "both": 0,
+                "union": 25,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 4,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 2,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 34,
+                "b": 31,
+                "both": 29,
+                "union": 36,
+                "jaccard": 0.8055555555555556,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 20,
+                "b": 20,
+                "both": 18,
+                "union": 22,
+                "jaccard": 0.8181818181818182,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 6,
+                "both": 0,
+                "union": 12,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 3,
+          "more": 5,
+          "thin": 77,
+          "imbalance": 381,
+          "mixed": 10,
+          "tie": 1,
+          "weak": 6
+        },
+        "single": [
+          {
+            "fewer": 25,
+            "more": 18,
+            "extra": 35
+          },
+          {
+            "fewer": 16,
+            "more": 23,
+            "extra": 31
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 3,
+          "rate": 0.006211180124223602,
+          "rotatedCalls": 8,
+          "expected": 0.005521048999309869,
+          "observedMinusRotation": 0.0006901311249137336,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 3,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 1,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 72,
+                "b": 2,
+                "both": 1,
+                "union": 73,
+                "jaccard": 0.0136986301369863,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 45,
+                "b": 2,
+                "both": 1,
+                "union": 46,
+                "jaccard": 0.021739130434782608,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 2,
+                "both": 0,
+                "union": 7,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.3333333333333333,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 21,
+                "b": 20,
+                "both": 15,
+                "union": 26,
+                "jaccard": 0.5769230769230769,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 14,
+                "b": 10,
+                "both": 10,
+                "union": 14,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 5,
+          "rate": 0.010351966873706004,
+          "rotatedCalls": 9,
+          "expected": 0.006211180124223602,
+          "observedMinusRotation": 0.004140786749482402,
+          "legal": {
+            "same": 2,
+            "opposite": 0,
+            "unresolved": 3,
+            "net": 0.4
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 4,
+            "target": 4,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 60,
+                "b": 10,
+                "both": 4,
+                "union": 66,
+                "jaccard": 0.06060606060606061,
+                "anyPlayer": 5,
+                "bothPlayer": 2,
+                "atTarget": 5,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 36,
+                "b": 10,
+                "both": 3,
+                "union": 43,
+                "jaccard": 0.06976744186046512,
+                "anyPlayer": 5,
+                "bothPlayer": 2,
+                "atTarget": 5,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 23,
+                "b": 10,
+                "both": 1,
+                "union": 32,
+                "jaccard": 0.03125,
+                "anyPlayer": 4,
+                "bothPlayer": 1,
+                "atTarget": 4,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 2,
+            "opposite": 0,
+            "unconfirmed": 3,
+            "retention": 0.4,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 31,
+                "b": 34,
+                "both": 29,
+                "union": 36,
+                "jaccard": 0.8055555555555556,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 20,
+                "b": 20,
+                "both": 18,
+                "union": 22,
+                "jaccard": 0.8181818181818182,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 6,
+                "both": 0,
+                "union": 12,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "expanded_midHigh": {
+      "players": 583,
+      "nodes18": {
+        "counts": {
+          "fewer": 2,
+          "more": 4,
+          "thin": 86,
+          "imbalance": 467,
+          "mixed": 15,
+          "tie": 2,
+          "weak": 7
+        },
+        "single": [
+          {
+            "fewer": 21,
+            "more": 17,
+            "extra": 32
+          },
+          {
+            "fewer": 25,
+            "more": 24,
+            "extra": 43
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 2,
+          "rate": 0.003430531732418525,
+          "rotatedCalls": 4,
+          "expected": 0.002287021154945683,
+          "observedMinusRotation": 0.0011435105774728416,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 2,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 1,
+            "many": 0,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 31,
+                "b": 3,
+                "both": 1,
+                "union": 33,
+                "jaccard": 0.030303030303030304,
+                "anyPlayer": 2,
+                "bothPlayer": 1,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 12,
+                "b": 3,
+                "both": 0,
+                "union": 15,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 1,
+                "b": 3,
+                "both": 0,
+                "union": 4,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 20,
+                "b": 21,
+                "both": 15,
+                "union": 26,
+                "jaccard": 0.5769230769230769,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 10,
+                "b": 14,
+                "both": 10,
+                "union": 14,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 4,
+          "rate": 0.00686106346483705,
+          "rotatedCalls": 11,
+          "expected": 0.006289308176100629,
+          "observedMinusRotation": 0.0005717552887364208,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 4,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 3,
+            "target": 3,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 65,
+                "b": 8,
+                "both": 5,
+                "union": 68,
+                "jaccard": 0.07352941176470588,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 37,
+                "b": 8,
+                "both": 3,
+                "union": 42,
+                "jaccard": 0.07142857142857142,
+                "anyPlayer": 4,
+                "bothPlayer": 2,
+                "atTarget": 4,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 17,
+                "b": 8,
+                "both": 0,
+                "union": 25,
+                "jaccard": 0,
+                "anyPlayer": 4,
+                "bothPlayer": 0,
+                "atTarget": 4,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 2,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.5,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 34,
+                "b": 31,
+                "both": 29,
+                "union": 36,
+                "jaccard": 0.8055555555555556,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 20,
+                "b": 20,
+                "both": 18,
+                "union": 22,
+                "jaccard": 0.8181818181818182,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 6,
+                "both": 0,
+                "union": 12,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 3,
+          "more": 6,
+          "thin": 91,
+          "imbalance": 463,
+          "mixed": 13,
+          "tie": 1,
+          "weak": 6
+        },
+        "single": [
+          {
+            "fewer": 29,
+            "more": 21,
+            "extra": 41
+          },
+          {
+            "fewer": 23,
+            "more": 26,
+            "extra": 40
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 3,
+          "rate": 0.005145797598627788,
+          "rotatedCalls": 8,
+          "expected": 0.004574042309891366,
+          "observedMinusRotation": 0.0005717552887364208,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 3,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 2,
+            "one": 0,
+            "many": 1,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 72,
+                "b": 2,
+                "both": 1,
+                "union": 73,
+                "jaccard": 0.0136986301369863,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 45,
+                "b": 2,
+                "both": 1,
+                "union": 46,
+                "jaccard": 0.021739130434782608,
+                "anyPlayer": 3,
+                "bothPlayer": 1,
+                "atTarget": 3,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 5,
+                "b": 2,
+                "both": 0,
+                "union": 7,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 2,
+            "retention": 0.3333333333333333,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 21,
+                "b": 20,
+                "both": 15,
+                "union": 26,
+                "jaccard": 0.5769230769230769,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 14,
+                "b": 10,
+                "both": 10,
+                "union": 14,
+                "jaccard": 0.7142857142857143,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 6,
+          "rate": 0.010291595197255575,
+          "rotatedCalls": 12,
+          "expected": 0.00686106346483705,
+          "observedMinusRotation": 0.003430531732418525,
+          "legal": {
+            "same": 2,
+            "opposite": 0,
+            "unresolved": 4,
+            "net": 0.3333333333333333
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 5,
+            "target": 5,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 65,
+                "b": 11,
+                "both": 4,
+                "union": 72,
+                "jaccard": 0.05555555555555555,
+                "anyPlayer": 6,
+                "bothPlayer": 2,
+                "atTarget": 6,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 37,
+                "b": 11,
+                "both": 3,
+                "union": 45,
+                "jaccard": 0.06666666666666667,
+                "anyPlayer": 6,
+                "bothPlayer": 2,
+                "atTarget": 6,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 27,
+                "b": 11,
+                "both": 1,
+                "union": 37,
+                "jaccard": 0.02702702702702703,
+                "anyPlayer": 5,
+                "bothPlayer": 1,
+                "atTarget": 5,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 2,
+            "opposite": 0,
+            "unconfirmed": 4,
+            "retention": 0.3333333333333333,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 31,
+                "b": 34,
+                "both": 29,
+                "union": 36,
+                "jaccard": 0.8055555555555556,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "dual": {
+                "a": 20,
+                "b": 20,
+                "both": 18,
+                "union": 22,
+                "jaccard": 0.8181818181818182,
+                "anyPlayer": 2,
+                "bothPlayer": 2,
+                "atTarget": 2,
+                "commonTarget": 2
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 6,
+                "both": 0,
+                "union": 12,
+                "jaccard": 0,
+                "anyPlayer": 2,
+                "bothPlayer": 0,
+                "atTarget": 2,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "upper": {
+      "players": 200,
+      "nodes18": {
+        "counts": {
+          "fewer": 1,
+          "more": 1,
+          "thin": 19,
+          "imbalance": 167,
+          "mixed": 6,
+          "tie": 2,
+          "weak": 4
+        },
+        "single": [
+          {
+            "fewer": 7,
+            "more": 9,
+            "extra": 14
+          },
+          {
+            "fewer": 7,
+            "more": 8,
+            "extra": 13
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 1,
+          "rate": 0.005,
+          "rotatedCalls": 3,
+          "expected": 0.005,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 1,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": 1
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 16,
+                "b": 6,
+                "both": 1,
+                "union": 21,
+                "jaccard": 0.047619047619047616,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 8,
+                "b": 6,
+                "both": 1,
+                "union": 13,
+                "jaccard": 0.07692307692307693,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 6,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.005,
+          "rotatedCalls": 3,
+          "expected": 0.005,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 1,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 12,
+                "b": 4,
+                "both": 1,
+                "union": 15,
+                "jaccard": 0.06666666666666667,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 8,
+                "b": 4,
+                "both": 1,
+                "union": 11,
+                "jaccard": 0.09090909090909091,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 4,
+                "both": 1,
+                "union": 9,
+                "jaccard": 0.1111111111111111,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 12,
+                "b": 11,
+                "both": 11,
+                "union": 12,
+                "jaccard": 0.9166666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 8,
+                "b": 7,
+                "both": 6,
+                "union": 9,
+                "jaccard": 0.6666666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 6,
+                "b": 0,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 0,
+          "more": 1,
+          "thin": 24,
+          "imbalance": 165,
+          "mixed": 5,
+          "tie": 2,
+          "weak": 3
+        },
+        "single": [
+          {
+            "fewer": 6,
+            "more": 11,
+            "extra": 16
+          },
+          {
+            "fewer": 5,
+            "more": 10,
+            "extra": 14
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 1,
+          "expected": 0.0016666666666666668,
+          "observedMinusRotation": -0.0016666666666666668,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.005,
+          "rotatedCalls": 3,
+          "expected": 0.005,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 11,
+                "b": 4,
+                "both": 1,
+                "union": 14,
+                "jaccard": 0.07142857142857142,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 4,
+                "both": 1,
+                "union": 10,
+                "jaccard": 0.1,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 4,
+                "both": 0,
+                "union": 4,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 11,
+                "b": 12,
+                "both": 11,
+                "union": 12,
+                "jaccard": 0.9166666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 7,
+                "b": 8,
+                "both": 6,
+                "union": 9,
+                "jaccard": 0.6666666666666666,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 6,
+                "both": 0,
+                "union": 6,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "players": 130,
+      "nodes18": {
+        "counts": {
+          "fewer": 1,
+          "more": 1,
+          "thin": 5,
+          "imbalance": 113,
+          "mixed": 7,
+          "tie": 1,
+          "weak": 2
+        },
+        "single": [
+          {
+            "fewer": 6,
+            "more": 6,
+            "extra": 10
+          },
+          {
+            "fewer": 4,
+            "more": 6,
+            "extra": 8
+          }
+        ],
+        "conflicting": 0,
+        "fewer": {
+          "n": 1,
+          "rate": 0.007692307692307693,
+          "rotatedCalls": 3,
+          "expected": 0.007692307692307693,
+          "observedMinusRotation": 0,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 1,
+            "target": 0,
+            "prior": 1,
+            "legalOverlap": {
+              "incidents": {
+                "a": 13,
+                "b": 2,
+                "both": 0,
+                "union": 15,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 7,
+                "b": 2,
+                "both": 0,
+                "union": 9,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 3,
+                "b": 2,
+                "both": 0,
+                "union": 5,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 1,
+            "retention": 0,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.007692307692307693,
+          "rotatedCalls": 2,
+          "expected": 0.005128205128205128,
+          "observedMinusRotation": 0.002564102564102564,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 29,
+                "b": 3,
+                "both": 1,
+                "union": 31,
+                "jaccard": 0.03225806451612903,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 19,
+                "b": 3,
+                "both": 1,
+                "union": 21,
+                "jaccard": 0.047619047619047616,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 3,
+                "both": 0,
+                "union": 3,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 29,
+                "b": 32,
+                "both": 27,
+                "union": 34,
+                "jaccard": 0.7941176470588235,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 19,
+                "b": 22,
+                "both": 18,
+                "union": 23,
+                "jaccard": 0.782608695652174,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      },
+      "nodes19": {
+        "counts": {
+          "fewer": 0,
+          "more": 1,
+          "thin": 8,
+          "imbalance": 112,
+          "mixed": 7,
+          "tie": 0,
+          "weak": 2
+        },
+        "single": [
+          {
+            "fewer": 7,
+            "more": 6,
+            "extra": 12
+          },
+          {
+            "fewer": 5,
+            "more": 10,
+            "extra": 14
+          }
+        ],
+        "conflicting": 1,
+        "fewer": {
+          "n": 0,
+          "rate": 0,
+          "rotatedCalls": 2,
+          "expected": 0.005128205128205128,
+          "observedMinusRotation": -0.005128205128205128,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 0,
+            "net": null
+          },
+          "sensitivity": {
+            "none": 0,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 0,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": null,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        },
+        "more": {
+          "n": 1,
+          "rate": 0.007692307692307693,
+          "rotatedCalls": 2,
+          "expected": 0.005128205128205128,
+          "observedMinusRotation": 0.002564102564102564,
+          "legal": {
+            "same": 0,
+            "opposite": 0,
+            "unresolved": 1,
+            "net": 0
+          },
+          "sensitivity": {
+            "none": 1,
+            "one": 0,
+            "many": 0,
+            "target": 0,
+            "prior": 0,
+            "legalOverlap": {
+              "incidents": {
+                "a": 32,
+                "b": 3,
+                "both": 1,
+                "union": 34,
+                "jaccard": 0.029411764705882353,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "dual": {
+                "a": 22,
+                "b": 3,
+                "both": 1,
+                "union": 24,
+                "jaccard": 0.041666666666666664,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 0
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 3,
+                "both": 0,
+                "union": 3,
+                "jaccard": 0,
+                "anyPlayer": 1,
+                "bothPlayer": 0,
+                "atTarget": 1,
+                "commonTarget": 0
+              }
+            }
+          },
+          "transfer": {
+            "same": 1,
+            "opposite": 0,
+            "unconfirmed": 0,
+            "retention": 1,
+            "sharedOverlap": {
+              "incidents": {
+                "a": 32,
+                "b": 29,
+                "both": 27,
+                "union": 34,
+                "jaccard": 0.7941176470588235,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "dual": {
+                "a": 22,
+                "b": 19,
+                "both": 18,
+                "union": 23,
+                "jaccard": 0.782608695652174,
+                "anyPlayer": 1,
+                "bothPlayer": 1,
+                "atTarget": 1,
+                "commonTarget": 1
+              },
+              "pivotal": {
+                "a": 0,
+                "b": 0,
+                "both": 0,
+                "union": 0,
+                "jaccard": null,
+                "anyPlayer": 0,
+                "bothPlayer": 0,
+                "atTarget": 0,
+                "commonTarget": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "intervals": {
+    "nodes18.fewer.rate": {
+      "denominator": 1070,
+      "ci": [
+        0.001869158878504673,
+        0.010280373831775701
+      ]
+    },
+    "nodes18.fewer.observedMinusRotation": {
+      "denominator": 1070,
+      "ci": [
+        -0.0031152647975077885,
+        0.004049844236760125
+      ]
+    },
+    "nodes18.fewer.net": {
+      "denominator": 6,
+      "ci": null
+    },
+    "nodes18.fewer.retention": {
+      "denominator": 6,
+      "ci": null
+    },
+    "nodes18.more.rate": {
+      "denominator": 1070,
+      "ci": [
+        0.001869158878504673,
+        0.012149532710280374
+      ]
+    },
+    "nodes18.more.observedMinusRotation": {
+      "denominator": 1070,
+      "ci": [
+        -0.0015576323987538938,
+        0.0059190031152647985
+      ]
+    },
+    "nodes18.more.net": {
+      "denominator": 7,
+      "ci": null
+    },
+    "nodes18.more.retention": {
+      "denominator": 7,
+      "ci": null
+    },
+    "nodes19.fewer.rate": {
+      "denominator": 1070,
+      "ci": [
+        0.001869158878504673,
+        0.010280373831775701
+      ]
+    },
+    "nodes19.fewer.observedMinusRotation": {
+      "denominator": 1070,
+      "ci": [
+        -0.0034267912772585674,
+        0.0037383177570093473
+      ]
+    },
+    "nodes19.fewer.net": {
+      "denominator": 6,
+      "ci": null
+    },
+    "nodes19.fewer.retention": {
+      "denominator": 6,
+      "ci": null
+    },
+    "nodes19.more.rate": {
+      "denominator": 1070,
+      "ci": [
+        0.003738317757009346,
+        0.014018691588785047
+      ]
+    },
+    "nodes19.more.observedMinusRotation": {
+      "denominator": 1070,
+      "ci": [
+        -0.001869158878504672,
+        0.006542056074766358
+      ]
+    },
+    "nodes19.more.net": {
+      "denominator": 9,
+      "ci": null
+    },
+    "nodes19.more.retention": {
+      "denominator": 9,
+      "ci": null
+    }
+  },
+  "screen": {
+    "pass": false,
+    "unresolved": [
+      "nodes18.fewer.emitters",
+      "nodes18.fewer.lower",
+      "nodes18.more.emitters",
+      "nodes18.more.lower",
+      "nodes19.fewer.emitters",
+      "nodes19.fewer.lower",
+      "nodes19.more.emitters",
+      "nodes19.more.lower"
+    ],
+    "failed": [
+      "nodes18.fewer.retention",
+      "nodes18.more.retention",
+      "nodes19.fewer.retention",
+      "nodes19.more.retention"
+    ],
+    "checks": {
+      "nodes18.fewer.emitters": null,
+      "nodes18.fewer.retention": false,
+      "nodes18.fewer.lower": null,
+      "nodes18.fewer.noFlips": true,
+      "nodes18.more.emitters": null,
+      "nodes18.more.retention": false,
+      "nodes18.more.lower": null,
+      "nodes18.more.noFlips": true,
+      "nodes19.fewer.emitters": null,
+      "nodes19.fewer.retention": false,
+      "nodes19.fewer.lower": null,
+      "nodes19.fewer.noFlips": true,
+      "nodes19.more.emitters": null,
+      "nodes19.more.retention": false,
+      "nodes19.more.lower": null,
+      "nodes19.more.noFlips": true
+    }
+  }
+}

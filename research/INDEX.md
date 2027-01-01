@@ -336,9 +336,9 @@ them separate from the coach lineage, even when their E-number is higher.
 | E379 | [Retry from the review](experiments/E379-retry-flow/RESULT.md) | diagnostic | Chrome | A successful automatic flush can also replace a newer review |
 | E380 | [Tail information](experiments/E380-tail-information/RESULT.md) | rejected | D025 June fit | Better upper forecasts concealed losses at both beginner levels |
 | E381 | [Peers tail checks](experiments/E381-peer-tails/RESULT.md) | rejected | D025 and D026 | Fewer low flags on cleaner beginner games, but only 402/557 useful low flags survived below 2000 |
-| E382 | [Two full review tabs](experiments/E382-full-reviews/plan.md) | registered | Synthetic game in Chrome | Settings, retries, imported reviews and historical SF18 reads |
-| E383 | [Repeated errors in training](experiments/E383-repeat-training/plan.md) | registered | D025 June fit | Can training on triples improve a one-game strength estimate without harming intermediates? |
-| E384 | [Two earlier reviews](experiments/E384-recent-comparison/plan.md) | registered | D018 and gated D026 | Require cross-engine transfer before checking observed loss rates against tactical contrasts |
+| E382 | [Two full review tabs](experiments/E382-full-reviews/RESULT.md) | diagnostic | Chrome with both engines | Three rollbacks on mode change, lines and retry. Guard preserved all three replacements |
+| E383 | [Repeated errors in training](experiments/E383-repeat-training/RESULT.md) | rejected | D025 June fit | Less variance, but 176 and 136 points of added error in the two beginner bands |
+| E384 | [Two earlier reviews](experiments/E384-recent-comparison/RESULT.md) | stopped | D018 | Both reviewers gave the same direction for just 8 of 1,070 below 2000. D026 stayed closed |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

@@ -1,0 +1,430 @@
+{
+  "ref": "42175aab308a0f1b3081d053a723e958d4d1659c",
+  "baseline": "8d078eb12dc798e7bda7364b9acf5f5246e2b3c5",
+  "synthetic": true,
+  "browser": "Chrome/159.0.8154.113",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "node": "v26.13.0",
+  "digest": "0a2fafd86692e3432ea2506d4073b8d13626720317313c27893ec19aef2d2d55",
+  "sessions": [
+    {
+      "arm": "stock",
+      "run": "research/runs/E382/run-XfrIxj",
+      "started": "2027-01-01T20:15:30.445Z",
+      "finished": "2027-01-01T20:16:26.850Z",
+      "packageHash": {
+        "files": 612,
+        "digest": "c7333eb7e7bcb3feac8ac259f7bcec84d53e5e97811a0a6088c24651ba3804b6",
+        "engines": {
+          "engine/stockfish-19-lite-single.wasm": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+          "engine/stockfish-nnue.wasm": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "lib/learning/scan/ort-wasm-simd-threaded.wasm": "040d52ce5066707a10d45cb9500c35e70a9c2fb33c4fb63428da9ae45b956b97"
+        }
+      },
+      "rawSha256": "1a11a4565cbeb469a7f3a38b9ec14f06062870c1b88edc05473d5474a20f3bc9",
+      "lifecycleSha256": "3e986fc5cb9af880ca40e8136bd18e9a508a3844ff161e0394945508b2986f4c",
+      "rows": [
+        {
+          "name": "seed",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "primary",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": null,
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": null,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "recover",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "failed"
+            },
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "nnue",
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 20
+        },
+        {
+          "name": "mode",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "nnue",
+          "replacementRetained": false,
+          "sameRowReads": 0,
+          "refreshed": null,
+          "final": "sf19lite",
+          "reloadSearch": 1,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "retry",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "failed"
+            },
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "nnue",
+          "replacementRetained": false,
+          "sameRowReads": 0,
+          "refreshed": null,
+          "final": "sf19lite",
+          "reloadSearch": 1,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "lines",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "lines",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            },
+            {
+              "kind": "flush",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "nnue",
+          "replacementRetained": false,
+          "sameRowReads": 0,
+          "refreshed": null,
+          "final": "sf19lite",
+          "reloadSearch": 1,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "historical",
+          "olderBuild": "sf19lite",
+          "writer": [
+            {
+              "kind": "primary",
+              "build": "sf19lite",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "sf19lite",
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "sf19lite",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "removed",
+          "olderBuild": "sf19lite",
+          "writer": [
+            {
+              "kind": "primary",
+              "build": "sf19lite",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "sf19lite",
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "sf19lite",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "import",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "import",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": null,
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": null,
+          "archive": false,
+          "annotations": 0
+        }
+      ],
+      "coverage": [
+        "flush",
+        "import",
+        "lines",
+        "mode",
+        "primary"
+      ],
+      "outcomes": [
+        "flush-saved",
+        "import-saved",
+        "lines-saved",
+        "mode-failed",
+        "mode-saved",
+        "primary-saved"
+      ],
+      "unobserved": [
+        "annotation"
+      ]
+    },
+    {
+      "arm": "guarded",
+      "run": "research/runs/E382/run-e8PKI9",
+      "started": "2027-01-01T20:16:28.220Z",
+      "finished": "2027-01-01T20:17:33.608Z",
+      "packageHash": {
+        "files": 612,
+        "digest": "d5c427a8aa674c23888a13b02f5a0387114bb64fe81c4f4f4c5ee3c148a95569",
+        "engines": {
+          "engine/stockfish-19-lite-single.wasm": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+          "engine/stockfish-nnue.wasm": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "lib/learning/scan/ort-wasm-simd-threaded.wasm": "040d52ce5066707a10d45cb9500c35e70a9c2fb33c4fb63428da9ae45b956b97"
+        }
+      },
+      "rawSha256": "9ea6d9cc371013d82ab40cb7f0d1f3a1ee427924da82438ee6b1184233416e7a",
+      "lifecycleSha256": "3e986fc5cb9af880ca40e8136bd18e9a508a3844ff161e0394945508b2986f4c",
+      "rows": [
+        {
+          "name": "seed",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "primary",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": null,
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": null,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "recover",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "failed"
+            },
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": "nnue",
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 20
+        },
+        {
+          "name": "mode",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "changed"
+            }
+          ],
+          "afterWriter": "sf19lite",
+          "replacementRetained": true,
+          "sameRowReads": 0,
+          "refreshed": "sf19lite",
+          "final": "sf19lite",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "retry",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "failed"
+            },
+            {
+              "kind": "mode",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "changed"
+            }
+          ],
+          "afterWriter": "sf19lite",
+          "replacementRetained": true,
+          "sameRowReads": 0,
+          "refreshed": "sf19lite",
+          "final": "sf19lite",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "lines",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "lines",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "changed"
+            },
+            {
+              "kind": "flush",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "changed"
+            }
+          ],
+          "afterWriter": "sf19lite",
+          "replacementRetained": true,
+          "sameRowReads": 0,
+          "refreshed": "sf19lite",
+          "final": "sf19lite",
+          "reloadSearch": 0,
+          "archive": false,
+          "annotations": 0
+        },
+        {
+          "name": "historical",
+          "olderBuild": "nnue",
+          "writer": [],
+          "afterWriter": "nnue",
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": 0,
+          "archive": true,
+          "annotations": 0
+        },
+        {
+          "name": "removed",
+          "olderBuild": "nnue",
+          "writer": [],
+          "afterWriter": "nnue",
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": 0,
+          "archive": true,
+          "annotations": 0
+        },
+        {
+          "name": "import",
+          "olderBuild": "nnue",
+          "writer": [
+            {
+              "kind": "import",
+              "build": "nnue",
+              "confirmed": false,
+              "result": "saved"
+            }
+          ],
+          "afterWriter": null,
+          "replacementRetained": null,
+          "sameRowReads": null,
+          "refreshed": null,
+          "final": "nnue",
+          "reloadSearch": null,
+          "archive": false,
+          "annotations": 0
+        }
+      ],
+      "coverage": [
+        "flush",
+        "import",
+        "lines",
+        "mode",
+        "primary"
+      ],
+      "outcomes": [
+        "flush-changed",
+        "flush-saved",
+        "import-saved",
+        "lines-changed",
+        "lines-saved",
+        "mode-changed",
+        "mode-failed",
+        "mode-saved",
+        "primary-saved"
+      ],
+      "unobserved": [
+        "annotation"
+      ]
+    }
+  ]
+}

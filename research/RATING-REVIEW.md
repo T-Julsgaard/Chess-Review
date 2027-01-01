@@ -15,7 +15,13 @@ needs a fix before the engine switch. A delayed verification save
 can replace a newer review under the same game ID, even on the
 same build. [E379](experiments/E379-retry-flow/RESULT.md) also
 reproduced that rollback in Chrome with successful background
-saves. The timing was scripted. Incidence in real use is unknown.
+saves. [Full Chrome reviews](experiments/E382-full-reviews/RESULT.md)
+with both engines confirmed three more rollback paths. An older
+tab can replace a new review by changing rating mode, retrying
+the save or changing the number of analysis lines. Reloading then
+reruns the analysis and can hide the overwrite. The prototype
+preserved the replacement and loaded it without a new primary
+search. The timing was scripted. Incidence in real use is unknown.
 
 [July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
 passed the locked checks. With half credit for a tie, RMS Peers
@@ -104,6 +110,12 @@ coverage and keep both intermediate costs as low as the control.
 combined loss below 2000 by 0.26% but worsened both beginner bands.
 Stop tuning this grid and these signals.
 
+[Repeated errors in training](experiments/E383-repeat-training/RESULT.md)
+made one-game estimates less variable. Compared with E315, they
+saved 40 points of error at 1400–1799 but cost 29 at 1000–1399
+and 176 below 800. The average improvement of five points below
+2000 conceals both failures. Reject this penalty.
+
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
 decisions matched the engine. E315 still produced a median estimate of
@@ -132,6 +144,10 @@ to 5 of 292. The change also dropped 155 previously useful lows
 below 2000, including 105 at 1000–1399. It kept only 72.17% of
 the lows supported by the tactical check. The minimum was 90%.
 Keep both variants out of the product.
+[Comparing the latest game with two earlier ones](experiments/E384-recent-comparison/RESULT.md)
+produced the same direction with both engines for only eight of
+1,070 players below 2000. The evidence cannot support a personal
+trend or identify a single decisive move reliably.
 
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict
 unsafe downward changes. Only 14 of 2,317 June calibration players
