@@ -1,0 +1,4088 @@
+{
+  "input": "cea5f220359b4b1e4fe692fefe72ab3ff45fa7ec32a0de8b79de82601d1a094e",
+  "proof": [
+    {
+      "k": 0,
+      "inner": [
+        {
+          "k": 1,
+          "n": 5981,
+          "test": 2164,
+          "control": {
+            "hash": "b943031c786742fd83c17e39ac09a8509a52e5579e548f92d5d26220a1844281",
+            "iterations": [
+              19,
+              25
+            ]
+          },
+          "candidate": {
+            "hash": "9386057b505ed0a455778651bb2a7cfad25e9f335448c44436caca9636cc2c71",
+            "iterations": [
+              27,
+              27
+            ]
+          },
+          "forecasts": "a58830252973da80b31637f11390a24655cb4de45d9a7ec8de75ade69c887e0c"
+        },
+        {
+          "k": 2,
+          "n": 6308,
+          "test": 1833,
+          "control": {
+            "hash": "5eff57400ac31123c6eeb9cb8f073e2b53d280c9f53f3a5f0c1d2a4e20528cae",
+            "iterations": [
+              29,
+              14
+            ]
+          },
+          "candidate": {
+            "hash": "c197fa481ab89c35e8261c8a750edcb9966996f4eeb9a2eea62f4c1ed117fcbf",
+            "iterations": [
+              29,
+              20
+            ]
+          },
+          "forecasts": "269f199dd32dd88f88cde6da7f4c4e93d734aaa553cd6c43df142c1435450e27"
+        },
+        {
+          "k": 3,
+          "n": 6184,
+          "test": 1960,
+          "control": {
+            "hash": "88eede885bbfc8e10ce78cd5b20f6479c02cc00a5a078b9b95fab062a7c601ea",
+            "iterations": [
+              19,
+              27
+            ]
+          },
+          "candidate": {
+            "hash": "85a3a949460c7e7f90a87d832b8e8f1003a743f04011e9d89f6df6fac50e07ef",
+            "iterations": [
+              23,
+              23
+            ]
+          },
+          "forecasts": "d9abfbc28ed792244dc026f2bb35c0a2fde6b82b93001aa1aa4a5d7fd8117e6e"
+        },
+        {
+          "k": 4,
+          "n": 5908,
+          "test": 2229,
+          "control": {
+            "hash": "ec046c4b81624bda246ce8ed1f60166a7c9b9d28c095cf1091a584b8b3cb2dbf",
+            "iterations": [
+              22,
+              24
+            ]
+          },
+          "candidate": {
+            "hash": "efc41717417b1803ca73eec9acc1e503dbcb0ae1ad8e8d022a7b21398f76f5a7",
+            "iterations": [
+              31,
+              17
+            ]
+          },
+          "forecasts": "d1ecb6d8fb4f5ea460760223655272e56a9c84aeb1d280f5c7926c5ed6c1ac71"
+        }
+      ],
+      "summary": {
+        "counts": [
+          45,
+          303,
+          2397,
+          3361,
+          1162,
+          859
+        ],
+        "start": [
+          0.6222222222222222,
+          0.31353135313531355,
+          0.08969545264914476,
+          0.04433204403451354,
+          0.11876075731497418,
+          0.20721769499417927
+        ],
+        "finish": [
+          0.28888888888888886,
+          0.16831683168316833,
+          0.08719232373800584,
+          0.04671228800952098,
+          0.10413080895008606,
+          0.12456344586728754
+        ],
+        "prices": [
+          7062.227902874614,
+          2964.3120983745107,
+          0,
+          0,
+          230.2798132765881,
+          1368.2025510779772
+        ],
+        "distribution": "9ae3fa79ed04d377f21fa9e309befe503690f9ba05a5ee5cfc7b532079ca3cfc"
+      },
+      "held": "ba291b4b2af0cc46abd6c5360d0f6363c0b3a77920dbbd95a2b97adb0d233bcd"
+    },
+    {
+      "k": 1,
+      "inner": [
+        {
+          "k": 0,
+          "n": 5981,
+          "test": 1814,
+          "control": {
+            "hash": "b943031c786742fd83c17e39ac09a8509a52e5579e548f92d5d26220a1844281",
+            "iterations": [
+              19,
+              25
+            ]
+          },
+          "candidate": {
+            "hash": "9386057b505ed0a455778651bb2a7cfad25e9f335448c44436caca9636cc2c71",
+            "iterations": [
+              27,
+              27
+            ]
+          },
+          "forecasts": "c4b1ec437cc095411b0b007e5128401e7025cd919c83ed35b1e373c731312a7c"
+        },
+        {
+          "k": 2,
+          "n": 5958,
+          "test": 1833,
+          "control": {
+            "hash": "67086437f55c863b4aaa2a018593e45603349c03d811c9953fb14f139556fecf",
+            "iterations": [
+              33,
+              23
+            ]
+          },
+          "candidate": {
+            "hash": "1e5094bcbb28208fb540aed2306250883801d17c1837c198f1d51e07d5ea2af2",
+            "iterations": [
+              32,
+              21
+            ]
+          },
+          "forecasts": "2662f9d8536ca7e498ba7c0e909f5882cafe6b6e41245d7826d20938b4a02070"
+        },
+        {
+          "k": 3,
+          "n": 5834,
+          "test": 1960,
+          "control": {
+            "hash": "7f0912d37fab23fa0351a31eacd35994918bac3ddd0278fe84c1d52120bb6b44",
+            "iterations": [
+              18,
+              19
+            ]
+          },
+          "candidate": {
+            "hash": "91a124b471519c11980750ae35208ed8027778b96fe661ae6464eddd3cedbec9",
+            "iterations": [
+              32,
+              24
+            ]
+          },
+          "forecasts": "fd8da0ce34afa080a52c7f21ec85ff7719163daacbfedcc24649729ada081a21"
+        },
+        {
+          "k": 4,
+          "n": 5558,
+          "test": 2229,
+          "control": {
+            "hash": "2abd73d430aa0d5cc5c3059507d700e17cbabc94df0560f0cdc2f0b1967be4db",
+            "iterations": [
+              19,
+              24
+            ]
+          },
+          "candidate": {
+            "hash": "83cbf7ca719215948f67acadffafbab44547e4f72284689ab82493a8fe3f12bf",
+            "iterations": [
+              26,
+              25
+            ]
+          },
+          "forecasts": "fdd31356a9d6099827fc3000e576430fdd99982707ba7cc830194850a5a40144"
+        }
+      ],
+      "summary": {
+        "counts": [
+          54,
+          298,
+          2241,
+          3171,
+          1202,
+          811
+        ],
+        "start": [
+          0.5,
+          0.2953020134228188,
+          0.0928157072735386,
+          0.04541154210028382,
+          0.10232945091514144,
+          0.21701602959309493
+        ],
+        "finish": [
+          0.24074074074074073,
+          0.15436241610738255,
+          0.09013833110218653,
+          0.04667297382529171,
+          0.09983361064891846,
+          0.12330456226880394
+        ],
+        "prices": [
+          6064.764752310785,
+          2463.167833165964,
+          0,
+          0,
+          39.045824660642104,
+          1382.787612233377
+        ],
+        "distribution": "9d06d9c60da5c7536e875a62d150c06ada12c44f052b4b4dfa5adeab629d2e48"
+      },
+      "held": "c95f47848e9ab966c7b5f6339dab908d1e61e79dd04c99d87312676aff5d8b1e"
+    },
+    {
+      "k": 2,
+      "inner": [
+        {
+          "k": 0,
+          "n": 6308,
+          "test": 1814,
+          "control": {
+            "hash": "5eff57400ac31123c6eeb9cb8f073e2b53d280c9f53f3a5f0c1d2a4e20528cae",
+            "iterations": [
+              29,
+              14
+            ]
+          },
+          "candidate": {
+            "hash": "c197fa481ab89c35e8261c8a750edcb9966996f4eeb9a2eea62f4c1ed117fcbf",
+            "iterations": [
+              29,
+              20
+            ]
+          },
+          "forecasts": "3f176bd17ebb7148478cda75e3551b32a7c82fa7c64550b71f6117b0485c3959"
+        },
+        {
+          "k": 1,
+          "n": 5958,
+          "test": 2164,
+          "control": {
+            "hash": "67086437f55c863b4aaa2a018593e45603349c03d811c9953fb14f139556fecf",
+            "iterations": [
+              33,
+              23
+            ]
+          },
+          "candidate": {
+            "hash": "1e5094bcbb28208fb540aed2306250883801d17c1837c198f1d51e07d5ea2af2",
+            "iterations": [
+              32,
+              21
+            ]
+          },
+          "forecasts": "b9371aee01fa83c6014e5e15fdc634ceaa0fd66934f8aa1c839bc1cc6cffd9f3"
+        },
+        {
+          "k": 3,
+          "n": 6161,
+          "test": 1960,
+          "control": {
+            "hash": "14d674bbdf1404c6f88cd4446a724369687e86517f8cab9b55dcf42710c84516",
+            "iterations": [
+              18,
+              18
+            ]
+          },
+          "candidate": {
+            "hash": "496a8d0882598d27c858725f5d803f440873e029af2f9d4d0ea49a83c1083deb",
+            "iterations": [
+              28,
+              27
+            ]
+          },
+          "forecasts": "be3c0648af2c4b9d4c82863ab771e743d2e7e0563361e8b04b105e4d25e09fdf"
+        },
+        {
+          "k": 4,
+          "n": 5885,
+          "test": 2229,
+          "control": {
+            "hash": "34689ed300b6615100d9265d2edcaac9cce4c29e22fc2a256d4a7c7feb9ff29d",
+            "iterations": [
+              27,
+              20
+            ]
+          },
+          "candidate": {
+            "hash": "e804511e29c60ee1188b96ed4463f094fff2e457c7fb51b2bf6b25e784651d7e",
+            "iterations": [
+              31,
+              20
+            ]
+          },
+          "forecasts": "efaeb829c6a8d5d0891da26b7754ad073c4aa64c5783a30ffa31d2f0381d9b99"
+        }
+      ],
+      "summary": {
+        "counts": [
+          58,
+          302,
+          2400,
+          3320,
+          1179,
+          845
+        ],
+        "start": [
+          0.5517241379310345,
+          0.31125827814569534,
+          0.09375,
+          0.04126506024096385,
+          0.11535199321458864,
+          0.2153846153846154
+        ],
+        "finish": [
+          0.3103448275862069,
+          0.17549668874172186,
+          0.09083333333333334,
+          0.0427710843373494,
+          0.10347752332485156,
+          0.1289940828402367
+        ],
+        "prices": [
+          6998.48036259121,
+          2941.355379222284,
+          0,
+          0,
+          204.29355221010354,
+          1512.4123996999192
+        ],
+        "distribution": "f85b09a4104314eac74633fd236aa24242fd08362a2253b4109886fec445cacf"
+      },
+      "held": "0721b955d4fc8b57a0e04653d499750de5d251d3c06e0002b56d0357a57098e1"
+    },
+    {
+      "k": 3,
+      "inner": [
+        {
+          "k": 0,
+          "n": 6184,
+          "test": 1814,
+          "control": {
+            "hash": "88eede885bbfc8e10ce78cd5b20f6479c02cc00a5a078b9b95fab062a7c601ea",
+            "iterations": [
+              19,
+              27
+            ]
+          },
+          "candidate": {
+            "hash": "85a3a949460c7e7f90a87d832b8e8f1003a743f04011e9d89f6df6fac50e07ef",
+            "iterations": [
+              23,
+              23
+            ]
+          },
+          "forecasts": "01bf0d577c57ad000ce08268860f1f373aea4453046fbc04e359d927a5c63fbb"
+        },
+        {
+          "k": 1,
+          "n": 5834,
+          "test": 2164,
+          "control": {
+            "hash": "7f0912d37fab23fa0351a31eacd35994918bac3ddd0278fe84c1d52120bb6b44",
+            "iterations": [
+              18,
+              19
+            ]
+          },
+          "candidate": {
+            "hash": "91a124b471519c11980750ae35208ed8027778b96fe661ae6464eddd3cedbec9",
+            "iterations": [
+              32,
+              24
+            ]
+          },
+          "forecasts": "4b714ed03a359fab6ef096304f0e485d477f73a514c52cc35146d0036e1506ed"
+        },
+        {
+          "k": 2,
+          "n": 6161,
+          "test": 1833,
+          "control": {
+            "hash": "14d674bbdf1404c6f88cd4446a724369687e86517f8cab9b55dcf42710c84516",
+            "iterations": [
+              18,
+              18
+            ]
+          },
+          "candidate": {
+            "hash": "496a8d0882598d27c858725f5d803f440873e029af2f9d4d0ea49a83c1083deb",
+            "iterations": [
+              28,
+              27
+            ]
+          },
+          "forecasts": "9cf715411e5dc8f414d9fc37f095427953d0f7a5d95f3b28d9ff310d4a7de7fd"
+        },
+        {
+          "k": 4,
+          "n": 5761,
+          "test": 2229,
+          "control": {
+            "hash": "05bdea6cb740a884d3d31d47218a72312880a9859908fe6c0a5b47a67414487a",
+            "iterations": [
+              29,
+              19
+            ]
+          },
+          "candidate": {
+            "hash": "0af4659a669b741fd2eaeba58c905fb380172187574050e50f7b83238ae0ca13",
+            "iterations": [
+              24,
+              19
+            ]
+          },
+          "forecasts": "3784ce2ab3ef8690c3742912ebf484a15758accefeab6bef10fe1abfb0c1f331"
+        }
+      ],
+      "summary": {
+        "counts": [
+          46,
+          249,
+          2246,
+          3362,
+          1215,
+          862
+        ],
+        "start": [
+          0.5652173913043478,
+          0.3253012048192771,
+          0.10596616206589493,
+          0.0362879238548483,
+          0.1037037037037037,
+          0.228538283062645
+        ],
+        "finish": [
+          0.2826086956521739,
+          0.1606425702811245,
+          0.10017809439002671,
+          0.03896490184414039,
+          0.10123456790123457,
+          0.13225058004640372
+        ],
+        "prices": [
+          7316.397347418786,
+          2869.269773776597,
+          48.06288806176692,
+          0,
+          57.66151686560136,
+          1546.021480284353
+        ],
+        "distribution": "aebb8c34a8d61ac29984bef1a7787646e9734a56af44ff2731141fb8b4487407"
+      },
+      "held": "c8a52b63313f552df4557b89b75355aced2ab1d6c10ce0aec5ace8033a615ad9"
+    },
+    {
+      "k": 4,
+      "inner": [
+        {
+          "k": 0,
+          "n": 5908,
+          "test": 1814,
+          "control": {
+            "hash": "ec046c4b81624bda246ce8ed1f60166a7c9b9d28c095cf1091a584b8b3cb2dbf",
+            "iterations": [
+              22,
+              24
+            ]
+          },
+          "candidate": {
+            "hash": "efc41717417b1803ca73eec9acc1e503dbcb0ae1ad8e8d022a7b21398f76f5a7",
+            "iterations": [
+              31,
+              17
+            ]
+          },
+          "forecasts": "d276a2750bc91a00df5722ef0d9b90f88bc91170fd3f9e1d18f7e1f9e673abf2"
+        },
+        {
+          "k": 1,
+          "n": 5558,
+          "test": 2164,
+          "control": {
+            "hash": "2abd73d430aa0d5cc5c3059507d700e17cbabc94df0560f0cdc2f0b1967be4db",
+            "iterations": [
+              19,
+              24
+            ]
+          },
+          "candidate": {
+            "hash": "83cbf7ca719215948f67acadffafbab44547e4f72284689ab82493a8fe3f12bf",
+            "iterations": [
+              26,
+              25
+            ]
+          },
+          "forecasts": "f96ae5893e75bb8bed8159f72f92de8eec15d4b29e23df1b4778d80f23fedd78"
+        },
+        {
+          "k": 2,
+          "n": 5885,
+          "test": 1833,
+          "control": {
+            "hash": "34689ed300b6615100d9265d2edcaac9cce4c29e22fc2a256d4a7c7feb9ff29d",
+            "iterations": [
+              27,
+              20
+            ]
+          },
+          "candidate": {
+            "hash": "e804511e29c60ee1188b96ed4463f094fff2e457c7fb51b2bf6b25e784651d7e",
+            "iterations": [
+              31,
+              20
+            ]
+          },
+          "forecasts": "b1564f8d106c850411c9a1dc8b9d6834762eb569bce7c707d94ea5c262539ce2"
+        },
+        {
+          "k": 3,
+          "n": 5761,
+          "test": 1960,
+          "control": {
+            "hash": "05bdea6cb740a884d3d31d47218a72312880a9859908fe6c0a5b47a67414487a",
+            "iterations": [
+              29,
+              19
+            ]
+          },
+          "candidate": {
+            "hash": "0af4659a669b741fd2eaeba58c905fb380172187574050e50f7b83238ae0ca13",
+            "iterations": [
+              24,
+              19
+            ]
+          },
+          "forecasts": "d93220b91bfb858f904121b024fb97f9e59841de855f771106991f27538460bf"
+        }
+      ],
+      "summary": {
+        "counts": [
+          45,
+          284,
+          2228,
+          3118,
+          1190,
+          839
+        ],
+        "start": [
+          0.6,
+          0.3028169014084507,
+          0.0933572710951526,
+          0.04425914047466325,
+          0.11092436974789915,
+          0.20738974970202623
+        ],
+        "finish": [
+          0.28888888888888886,
+          0.1619718309859155,
+          0.09201077199281867,
+          0.045542014111610005,
+          0.10420168067226891,
+          0.1299165673420739
+        ],
+        "prices": [
+          7687.249571844818,
+          2524.286936563924,
+          0,
+          0,
+          177.1500329575226,
+          1360.5894991256896
+        ],
+        "distribution": "79d9cdf43028cd416e853cb420ac7f011b52ba9b3f9e49efe2c21f11456222e8"
+      },
+      "held": "143e27d842453767dcdb2ad429ebf1909c7282f635ca37906afb44eda1d41230"
+    }
+  ],
+  "results": {
+    "clockFree": {
+      "below": {
+        "n": 63,
+        "supported": 62,
+        "control": {
+          "lower": 71.65634920634919,
+          "upper": 33.90714285714288,
+          "combined": 105.56349206349206,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 645.2380952380952,
+          "low": 0.5714285714285714,
+          "high": 0,
+          "cover": 0.42857142857142855,
+          "score": 2111.2698412698414,
+          "possible": 0.9523809523809523,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.473809523809525,
+          "upper": 32.91507936507939,
+          "combined": 58.38888888888889,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 765.8730158730159,
+          "low": 0.2698412698412698,
+          "high": 0,
+          "cover": 0.7301587301587301,
+          "score": 1167.7777777777778,
+          "possible": 1,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 46.182539682539684,
+            "lower": 30.158730158730158,
+            "upper": 62.23015873015873
+          },
+          "upper": {
+            "mean": 0.9920634920634921,
+            "lower": 0.35714285714285704,
+            "upper": 1.5873015873015877
+          },
+          "combined": {
+            "mean": 47.17460317460318,
+            "lower": 31.055555555555557,
+            "upper": 63.388888888888886
+          },
+          "score": {
+            "mean": 943.4920634920635,
+            "lower": 621.1111111111111,
+            "upper": 1267.7777777777778
+          },
+          "coverage": {
+            "mean": 0.30158730158730157,
+            "lower": 0.19047619047619047,
+            "upper": 0.4126984126984127
+          },
+          "newPossible": {
+            "mean": 0.047619047619047616,
+            "lower": 0,
+            "upper": 0.1111111111111111,
+            "count": 3
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.30158730158730157,
+            "lower": 0.19047619047619047,
+            "upper": 0.4126984126984127,
+            "count": 19
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "lower": {
+        "n": 363,
+        "supported": 359,
+        "control": {
+          "lower": 30.336501377410464,
+          "upper": 29.467906336088166,
+          "combined": 59.804407713498634,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 656.7493112947658,
+          "low": 0.325068870523416,
+          "high": 0,
+          "cover": 0.6749311294765841,
+          "score": 1196.0881542699724,
+          "possible": 0.8016528925619835,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.449449035812677,
+          "upper": 28.76542699724519,
+          "combined": 54.21487603305786,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 761.1570247933885,
+          "low": 0.162534435261708,
+          "high": 0,
+          "cover": 0.837465564738292,
+          "score": 1084.297520661157,
+          "possible": 0.9008264462809917,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 4.887052341597796,
+            "lower": 1.8292011019283747,
+            "upper": 8.213498622589531
+          },
+          "upper": {
+            "mean": 0.7024793388429754,
+            "lower": 0.4683195592286504,
+            "upper": 0.950413223140496
+          },
+          "combined": {
+            "mean": 5.589531680440771,
+            "lower": 2.524793388429752,
+            "upper": 8.982093663911845
+          },
+          "score": {
+            "mean": 111.79063360881543,
+            "lower": 50.49586776859504,
+            "upper": 179.64187327823691
+          },
+          "coverage": {
+            "mean": 0.162534435261708,
+            "lower": 0.12396694214876033,
+            "upper": 0.20385674931129477
+          },
+          "newPossible": {
+            "mean": 0.09917355371900827,
+            "lower": 0.06887052341597796,
+            "upper": 0.1322314049586777,
+            "count": 36
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.162534435261708,
+            "lower": 0.12396694214876033,
+            "upper": 0.20385674931129477,
+            "count": 59
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "midLow": {
+        "n": 2902,
+        "supported": 2878,
+        "control": {
+          "lower": 17.44129910406615,
+          "upper": 24.481857339765675,
+          "combined": 41.92315644383184,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 686.4920744314267,
+          "low": 0.09820813232253618,
+          "high": 0.002067539627842867,
+          "cover": 0.899724328049621,
+          "score": 838.4631288766368,
+          "possible": 0.3666436940041351,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 19.542780840799434,
+          "upper": 24.564903514817363,
+          "combined": 44.10768435561682,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 742.1605789110957,
+          "low": 0.08890420399724328,
+          "high": 0.002067539627842867,
+          "cover": 0.9090282563749138,
+          "score": 882.1536871123363,
+          "possible": 0.5451412818745692,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -2.1014817367332874,
+            "lower": -2.629393521709166,
+            "upper": -1.5725361819434873
+          },
+          "upper": {
+            "mean": -0.08304617505168849,
+            "lower": -0.20727084769124743,
+            "upper": 0.02808407994486559
+          },
+          "combined": {
+            "mean": -2.184527911784976,
+            "lower": -2.72605099931082,
+            "upper": -1.65144727773949
+          },
+          "score": {
+            "mean": -43.69055823569952,
+            "lower": -54.5210199862164,
+            "upper": -33.0289455547898
+          },
+          "coverage": {
+            "mean": 0.009303928325292901,
+            "lower": 0.002067539627842867,
+            "upper": 0.016540317022742935
+          },
+          "newPossible": {
+            "mean": 0.1822880771881461,
+            "lower": 0.16815988973121984,
+            "upper": 0.19676085458304618,
+            "count": 529
+          },
+          "resolvedPossible": {
+            "mean": 0.003790489317711923,
+            "lower": 0.0017229496898690559,
+            "upper": 0.006202618883528601,
+            "count": 11
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.014817367332873881,
+            "lower": 0.010682288077188146,
+            "upper": 0.019297036526533425,
+            "count": 43
+          },
+          "resolvedMiss": {
+            "mean": 0.024121295658166782,
+            "lower": 0.018607856650585803,
+            "upper": 0.02997932460372157,
+            "count": 70
+          }
+        },
+        "newMisses": {
+          "low": 41,
+          "high": 2,
+          "lowDistance": 1508,
+          "highDistance": 85
+        }
+      },
+      "midHigh": {
+        "n": 4118,
+        "supported": 4083,
+        "control": {
+          "lower": 20.143237008256442,
+          "upper": 18.08247935891212,
+          "combined": 38.22571636716854,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00048567265662943174,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 697.656629431763,
+          "low": 0.017241379310344827,
+          "high": 0.026226323457989316,
+          "cover": 0.9565322972316659,
+          "score": 764.5143273433706,
+          "possible": 0.06410879067508499,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.513440990772228,
+          "upper": 19.015335114133077,
+          "combined": 39.52877610490529,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 727.525497814473,
+          "low": 0.016755706653715396,
+          "high": 0.02646915978630403,
+          "cover": 0.9567751335599806,
+          "score": 790.5755220981059,
+          "possible": 0.13987372510927634,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.37020398251578435,
+            "lower": -0.5371539582321515,
+            "upper": -0.1911121903836814
+          },
+          "upper": {
+            "mean": -0.9328557552209812,
+            "lower": -1.1232394366197183,
+            "upper": -0.7379796017484216
+          },
+          "combined": {
+            "mean": -1.3030597377367654,
+            "lower": -1.5562166100048567,
+            "upper": -1.0445604662457504
+          },
+          "score": {
+            "mean": -26.061194754735308,
+            "lower": -31.124332200097136,
+            "upper": -20.891209324915007
+          },
+          "coverage": {
+            "mean": 0.00024283632831471587,
+            "lower": -0.003399708596406022,
+            "upper": 0.00412821758135017
+          },
+          "newPossible": {
+            "mean": 0.07746478873239436,
+            "lower": 0.06945118989800875,
+            "upper": 0.0857212238950947,
+            "count": 319
+          },
+          "resolvedPossible": {
+            "mean": 0.001699854298203011,
+            "lower": 0.00048567265662943174,
+            "upper": 0.0029140359397765905,
+            "count": 7
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0075279261777561925,
+            "lower": 0.005099562894609034,
+            "upper": 0.010199125789218067,
+            "count": 31
+          },
+          "resolvedMiss": {
+            "mean": 0.007770762506070908,
+            "lower": 0.005342399222923749,
+            "upper": 0.010684798445847498,
+            "count": 32
+          }
+        },
+        "newMisses": {
+          "low": 9,
+          "high": 22,
+          "lowDistance": 239,
+          "highDistance": 575
+        }
+      },
+      "upper": {
+        "n": 1496,
+        "supported": 1487,
+        "control": {
+          "lower": 23.783689839572208,
+          "upper": 19.48502673796787,
+          "combined": 43.268716577540104,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 679.144385026738,
+          "low": 0.00267379679144385,
+          "high": 0.10762032085561497,
+          "cover": 0.8897058823529411,
+          "score": 865.3743315508021,
+          "possible": 0.008689839572192513,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 23.777339572192528,
+          "upper": 20.531818181818146,
+          "combined": 44.3091577540107,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 721.2232620320856,
+          "low": 0.0033422459893048127,
+          "high": 0.09959893048128342,
+          "cover": 0.8970588235294118,
+          "score": 886.1831550802139,
+          "possible": 0.01871657754010695,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 0.0063502673796791255,
+            "lower": -0.14204545454545456,
+            "upper": 0.1641042780748663
+          },
+          "upper": {
+            "mean": -1.0467914438502675,
+            "lower": -1.6731283422459897,
+            "upper": -0.3973930481283427
+          },
+          "combined": {
+            "mean": -1.0404411764705883,
+            "lower": -1.6981951871657754,
+            "upper": -0.36530748663101625
+          },
+          "score": {
+            "mean": -20.808823529411764,
+            "lower": -33.963903743315505,
+            "upper": -7.30614973262032
+          },
+          "coverage": {
+            "mean": 0.007352941176470588,
+            "lower": -0.00267379679144385,
+            "upper": 0.017379679144385027
+          },
+          "newPossible": {
+            "mean": 0.0106951871657754,
+            "lower": 0.006016042780748663,
+            "upper": 0.016042780748663103,
+            "count": 16
+          },
+          "resolvedPossible": {
+            "mean": 0.0006684491978609625,
+            "lower": 0,
+            "upper": 0.002005347593582888,
+            "count": 1
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.014705882352941176,
+            "lower": 0.008689839572192513,
+            "upper": 0.0213903743315508,
+            "count": 22
+          },
+          "resolvedMiss": {
+            "mean": 0.022058823529411766,
+            "lower": 0.014705882352941176,
+            "upper": 0.029411764705882353,
+            "count": 33
+          }
+        },
+        "newMisses": {
+          "low": 2,
+          "high": 20,
+          "lowDistance": 17,
+          "highDistance": 516
+        }
+      },
+      "high": {
+        "n": 1058,
+        "supported": 1054,
+        "control": {
+          "lower": 26.274007561436655,
+          "upper": 26.070510396975443,
+          "combined": 52.3445179584121,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.014177693761814745,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 633.2230623818525,
+          "low": 0,
+          "high": 0.23251417769376181,
+          "cover": 0.7674858223062382,
+          "score": 1046.890359168242,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 26.52920604914932,
+          "upper": 20.209924385633304,
+          "combined": 46.73913043478261,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.012287334593572778,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 689.5085066162571,
+          "low": 0,
+          "high": 0.13137996219281664,
+          "cover": 0.8686200378071833,
+          "score": 934.7826086956521,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.2551984877126654,
+            "lower": -0.3851606805293006,
+            "upper": -0.1275992438563327
+          },
+          "upper": {
+            "mean": 5.860586011342155,
+            "lower": 4.465028355387524,
+            "upper": 7.254253308128544
+          },
+          "combined": {
+            "mean": 5.605387523629489,
+            "lower": 4.2041587901701325,
+            "upper": 7.010869565217392
+          },
+          "score": {
+            "mean": 112.10775047258979,
+            "lower": 84.08317580340265,
+            "upper": 140.2173913043478
+          },
+          "coverage": {
+            "mean": 0.10113421550094517,
+            "lower": 0.08223062381852551,
+            "upper": 0.12003780718336483
+          },
+          "newPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.000945179584120983,
+            "lower": 0,
+            "upper": 0.002835538752362949,
+            "count": 1
+          },
+          "resolvedMiss": {
+            "mean": 0.10207939508506617,
+            "lower": 0.08412098298676748,
+            "upper": 0.12098298676748583,
+            "count": 108
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 1,
+          "lowDistance": 0,
+          "highDistance": 9
+        }
+      },
+      "under2000": {
+        "n": 8942,
+        "supported": 8869,
+        "control": {
+          "lower": 20.65213598747487,
+          "upper": 20.967635875643012,
+          "combined": 41.61977186311787,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.0008946544397226571,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 688.9062849474391,
+          "low": 0.05748154775218072,
+          "high": 0.03075374636546634,
+          "cover": 0.9117647058823529,
+          "score": 832.3954372623574,
+          "possible": 0.18921941400134198,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.97980317602328,
+          "upper": 21.5638112279132,
+          "combined": 42.54361440393648,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.000782822634757325,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 732.8561842988146,
+          "low": 0.045627376425855515,
+          "high": 0.029523596510847686,
+          "cover": 0.9248490270632967,
+          "score": 850.8722880787296,
+          "possible": 0.2880787295906956,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.3276671885484232,
+            "lower": -0.5794564974278685,
+            "upper": -0.06749049429657794
+          },
+          "upper": {
+            "mean": -0.5961753522701856,
+            "lower": -0.7405502124804294,
+            "upper": -0.45571460523372853
+          },
+          "combined": {
+            "mean": -0.9238425408186088,
+            "lower": -1.2161149630955044,
+            "upper": -0.626593603220756
+          },
+          "score": {
+            "mean": -18.476850816372178,
+            "lower": -24.322299261910086,
+            "upper": -12.53187206441512
+          },
+          "coverage": {
+            "mean": 0.01308432118094386,
+            "lower": 0.0093938716170879,
+            "upper": 0.016886602549765154
+          },
+          "newPossible": {
+            "mean": 0.10098411988369492,
+            "lower": 0.09483337061060165,
+            "upper": 0.10702303735182286,
+            "count": 903
+          },
+          "resolvedPossible": {
+            "mean": 0.0021248042943413105,
+            "lower": 0.0012301498546186534,
+            "upper": 0.0031312905390293,
+            "count": 19
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.010735853276671885,
+            "lower": 0.008611048982330574,
+            "upper": 0.012860657571013196,
+            "count": 96
+          },
+          "resolvedMiss": {
+            "mean": 0.023820174457615747,
+            "lower": 0.02080071572355178,
+            "upper": 0.02706329680161038,
+            "count": 213
+          }
+        },
+        "newMisses": {
+          "low": 52,
+          "high": 44,
+          "lowDistance": 1764,
+          "highDistance": 1176
+        }
+      },
+      "all": {
+        "n": 10000,
+        "supported": 9923,
+        "control": {
+          "lower": 21.24692999999998,
+          "upper": 21.507520000000014,
+          "combined": 42.75445,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.0023,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 683.015,
+          "low": 0.0514,
+          "high": 0.0521,
+          "cover": 0.8965,
+          "score": 855.089,
+          "possible": 0.1693,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 21.56692999999999,
+          "upper": 21.420570000000016,
+          "combined": 42.987500000000004,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.002,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 728.27,
+          "low": 0.0408,
+          "high": 0.0403,
+          "cover": 0.9189,
+          "score": 859.75,
+          "possible": 0.2577,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.32,
+            "lower": -0.5443,
+            "upper": -0.087
+          },
+          "upper": {
+            "mean": 0.08695,
+            "lower": -0.10375,
+            "upper": 0.27835
+          },
+          "combined": {
+            "mean": -0.23305,
+            "lower": -0.53005,
+            "upper": 0.0708
+          },
+          "score": {
+            "mean": -4.661,
+            "lower": -10.601,
+            "upper": 1.416
+          },
+          "coverage": {
+            "mean": 0.0224,
+            "lower": 0.0187,
+            "upper": 0.0264
+          },
+          "newPossible": {
+            "mean": 0.0903,
+            "lower": 0.0848,
+            "upper": 0.0957,
+            "count": 903
+          },
+          "resolvedPossible": {
+            "mean": 0.0019,
+            "lower": 0.0011,
+            "upper": 0.0028,
+            "count": 19
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0097,
+            "lower": 0.0078,
+            "upper": 0.0116,
+            "count": 97
+          },
+          "resolvedMiss": {
+            "mean": 0.0321,
+            "lower": 0.0288,
+            "upper": 0.0356,
+            "count": 321
+          }
+        },
+        "newMisses": {
+          "low": 52,
+          "high": 45,
+          "lowDistance": 1764,
+          "highDistance": 1185
+        }
+      }
+    },
+    "timed": {
+      "below": {
+        "n": 63,
+        "supported": 62,
+        "control": {
+          "lower": 71.65634920634922,
+          "upper": 33.2325396825397,
+          "combined": 104.88888888888889,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 634.9206349206349,
+          "low": 0.5714285714285714,
+          "high": 0,
+          "cover": 0.42857142857142855,
+          "score": 2097.777777777778,
+          "possible": 0.9682539682539683,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.473809523809525,
+          "upper": 32.91507936507939,
+          "combined": 58.38888888888889,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 765.8730158730159,
+          "low": 0.2698412698412698,
+          "high": 0,
+          "cover": 0.7301587301587301,
+          "score": 1167.7777777777778,
+          "possible": 1,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 46.182539682539684,
+            "lower": 31.865079365079364,
+            "upper": 60.317460317460316
+          },
+          "upper": {
+            "mean": 0.3174603174603179,
+            "lower": -0.03968253968253946,
+            "upper": 0.6746031746031753
+          },
+          "combined": {
+            "mean": 46.5,
+            "lower": 32.27777777777778,
+            "upper": 60.55555555555556
+          },
+          "score": {
+            "mean": 930,
+            "lower": 645.5555555555555,
+            "upper": 1211.111111111111
+          },
+          "coverage": {
+            "mean": 0.30158730158730157,
+            "lower": 0.19047619047619047,
+            "upper": 0.4126984126984127
+          },
+          "newPossible": {
+            "mean": 0.031746031746031744,
+            "lower": 0,
+            "upper": 0.07936507936507936,
+            "count": 2
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.30158730158730157,
+            "lower": 0.19047619047619047,
+            "upper": 0.4126984126984127,
+            "count": 19
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "lower": {
+        "n": 363,
+        "supported": 359,
+        "control": {
+          "lower": 31.0995867768595,
+          "upper": 28.848071625344364,
+          "combined": 59.947658402203864,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 644.9035812672176,
+          "low": 0.31129476584022037,
+          "high": 0,
+          "cover": 0.6887052341597796,
+          "score": 1198.953168044077,
+          "possible": 0.7961432506887053,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.449449035812677,
+          "upper": 28.76542699724519,
+          "combined": 54.21487603305786,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 761.1570247933885,
+          "low": 0.162534435261708,
+          "high": 0,
+          "cover": 0.837465564738292,
+          "score": 1084.297520661157,
+          "possible": 0.9008264462809917,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 5.650137741046832,
+            "lower": 3.0371900826446283,
+            "upper": 8.519283746556473
+          },
+          "upper": {
+            "mean": 0.08264462809917367,
+            "lower": -0.03443526170798897,
+            "upper": 0.20661157024793397
+          },
+          "combined": {
+            "mean": 5.732782369146006,
+            "lower": 3.1322314049586777,
+            "upper": 8.588154269972451
+          },
+          "score": {
+            "mean": 114.65564738292011,
+            "lower": 62.64462809917355,
+            "upper": 171.76308539944904
+          },
+          "coverage": {
+            "mean": 0.1487603305785124,
+            "lower": 0.11294765840220386,
+            "upper": 0.18732782369146006
+          },
+          "newPossible": {
+            "mean": 0.1046831955922865,
+            "lower": 0.07713498622589532,
+            "upper": 0.13774104683195593,
+            "count": 38
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.1487603305785124,
+            "lower": 0.11294765840220386,
+            "upper": 0.18732782369146006,
+            "count": 54
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "midLow": {
+        "n": 2902,
+        "supported": 2878,
+        "control": {
+          "lower": 17.041230186078558,
+          "upper": 24.24271192281184,
+          "combined": 41.28394210889043,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 673.3287388008271,
+          "low": 0.10027567195037905,
+          "high": 0.002067539627842867,
+          "cover": 0.8976567884217781,
+          "score": 825.6788421778084,
+          "possible": 0.34631288766368024,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 19.542780840799434,
+          "upper": 24.564903514817363,
+          "combined": 44.10768435561682,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 742.1605789110957,
+          "low": 0.08890420399724328,
+          "high": 0.002067539627842867,
+          "cover": 0.9090282563749138,
+          "score": 882.1536871123363,
+          "possible": 0.5451412818745692,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -2.5015506547208823,
+            "lower": -2.7468986905582358,
+            "upper": -2.2363886974500344
+          },
+          "upper": {
+            "mean": -0.3221915920055135,
+            "lower": -0.3764645072363887,
+            "upper": -0.2653342522398346
+          },
+          "combined": {
+            "mean": -2.8237422467263955,
+            "lower": -3.0682288077188145,
+            "upper": -2.560303239145417
+          },
+          "score": {
+            "mean": -56.47484493452791,
+            "lower": -61.364576154376294,
+            "upper": -51.20606478290834
+          },
+          "coverage": {
+            "mean": 0.011371467953135768,
+            "lower": 0.007236388697450034,
+            "upper": 0.015851137146795313
+          },
+          "newPossible": {
+            "mean": 0.19882839421088905,
+            "lower": 0.1847002067539628,
+            "upper": 0.2136457615437629,
+            "count": 577
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0010337698139214334,
+            "lower": 0,
+            "upper": 0.002412129565816678,
+            "count": 3
+          },
+          "resolvedMiss": {
+            "mean": 0.012405237767057202,
+            "lower": 0.00861474844934528,
+            "upper": 0.016540317022742935,
+            "count": 36
+          }
+        },
+        "newMisses": {
+          "low": 3,
+          "high": 0,
+          "lowDistance": 86,
+          "highDistance": 0
+        }
+      },
+      "midHigh": {
+        "n": 4118,
+        "supported": 4083,
+        "control": {
+          "lower": 19.710988343856236,
+          "upper": 17.77310587663918,
+          "combined": 37.48409422049539,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 682.1879553181155,
+          "low": 0.018698397280233123,
+          "high": 0.028654686741136474,
+          "cover": 0.9526469159786304,
+          "score": 749.6818844099078,
+          "possible": 0.053423992229237494,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.513440990772228,
+          "upper": 19.015335114133077,
+          "combined": 39.52877610490529,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 727.525497814473,
+          "low": 0.016755706653715396,
+          "high": 0.02646915978630403,
+          "cover": 0.9567751335599806,
+          "score": 790.5755220981059,
+          "possible": 0.13987372510927634,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.8024526469159786,
+            "lower": -0.8901165614375911,
+            "upper": -0.7088392423506557
+          },
+          "upper": {
+            "mean": -1.242229237493929,
+            "lower": -1.342277804759592,
+            "upper": -1.1391452161243323
+          },
+          "combined": {
+            "mean": -2.0446818844099077,
+            "lower": -2.171685284118504,
+            "upper": -1.9159786304031083
+          },
+          "score": {
+            "mean": -40.893637688198154,
+            "lower": -43.43370568237008,
+            "upper": -38.31957260806217
+          },
+          "coverage": {
+            "mean": 0.00412821758135017,
+            "lower": 0.001942690626517727,
+            "upper": 0.006556580864497329
+          },
+          "newPossible": {
+            "mean": 0.08644973288003885,
+            "lower": 0.0779504613890238,
+            "upper": 0.09494900437105391,
+            "count": 356
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0007285089849441476,
+            "lower": 0,
+            "upper": 0.001699854298203011,
+            "count": 3
+          },
+          "resolvedMiss": {
+            "mean": 0.0048567265662943174,
+            "lower": 0.0029140359397765905,
+            "upper": 0.007042253521126761,
+            "count": 20
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 3,
+          "lowDistance": 0,
+          "highDistance": 95
+        }
+      },
+      "upper": {
+        "n": 1496,
+        "supported": 1487,
+        "control": {
+          "lower": 23.54338235294119,
+          "upper": 19.03081550802135,
+          "combined": 42.57419786096257,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004679144385026738,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 668.9171122994652,
+          "low": 0.0033422459893048127,
+          "high": 0.1089572192513369,
+          "cover": 0.8877005347593583,
+          "score": 851.4839572192514,
+          "possible": 0.0066844919786096255,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 23.777339572192528,
+          "upper": 20.531818181818146,
+          "combined": 44.3091577540107,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 721.2232620320856,
+          "low": 0.0033422459893048127,
+          "high": 0.09959893048128342,
+          "cover": 0.8970588235294118,
+          "score": 886.1831550802139,
+          "possible": 0.01871657754010695,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.2339572192513369,
+            "lower": -0.32754010695187163,
+            "upper": -0.12032085561497326
+          },
+          "upper": {
+            "mean": -1.5010026737967916,
+            "lower": -1.8709893048128343,
+            "upper": -1.1136363636363638
+          },
+          "combined": {
+            "mean": -1.7349598930481283,
+            "lower": -2.121657754010695,
+            "upper": -1.3215240641711232
+          },
+          "score": {
+            "mean": -34.69919786096256,
+            "lower": -42.4331550802139,
+            "upper": -26.43048128342246
+          },
+          "coverage": {
+            "mean": 0.009358288770053475,
+            "lower": 0.004679144385026738,
+            "upper": 0.014037433155080214
+          },
+          "newPossible": {
+            "mean": 0.012032085561497326,
+            "lower": 0.0066844919786096255,
+            "upper": 0.01804812834224599,
+            "count": 18
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.009358288770053475,
+            "lower": 0.004679144385026738,
+            "upper": 0.014037433155080214,
+            "count": 14
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "high": {
+        "n": 1058,
+        "supported": 1054,
+        "control": {
+          "lower": 26.30945179584119,
+          "upper": 25.549243856332723,
+          "combined": 51.858695652173914,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.01984877126654064,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 631.0491493383743,
+          "low": 0,
+          "high": 0.22495274102079396,
+          "cover": 0.775047258979206,
+          "score": 1037.1739130434783,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 26.52920604914932,
+          "upper": 20.209924385633304,
+          "combined": 46.73913043478261,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.012287334593572778,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 689.5085066162571,
+          "low": 0,
+          "high": 0.13137996219281664,
+          "cover": 0.8686200378071833,
+          "score": 934.7826086956521,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.21975425330812853,
+            "lower": -0.2717391304347826,
+            "upper": -0.16776937618147447
+          },
+          "upper": {
+            "mean": 5.339319470699433,
+            "lower": 4.234877126654063,
+            "upper": 6.486294896030246
+          },
+          "combined": {
+            "mean": 5.119565217391305,
+            "lower": 4.016540642722117,
+            "upper": 6.272684310018904
+          },
+          "score": {
+            "mean": 102.3913043478261,
+            "lower": 80.33081285444234,
+            "upper": 125.45368620037807
+          },
+          "coverage": {
+            "mean": 0.09357277882797732,
+            "lower": 0.07655954631379962,
+            "upper": 0.11247637051039698
+          },
+          "newPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.09357277882797732,
+            "lower": 0.07655954631379962,
+            "upper": 0.11247637051039698,
+            "count": 99
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "under2000": {
+        "n": 8942,
+        "supported": 8869,
+        "control": {
+          "lower": 20.314012525162212,
+          "upper": 20.641646164169046,
+          "combined": 40.955658689331244,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.0008946544397226571,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 675.2460299709237,
+          "low": 0.05837620219190338,
+          "high": 0.03209572802505033,
+          "cover": 0.9095280697830463,
+          "score": 819.1131737866249,
+          "possible": 0.17725341087005145,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.97980317602328,
+          "upper": 21.5638112279132,
+          "combined": 42.54361440393648,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.000782822634757325,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 732.8561842988146,
+          "low": 0.045627376425855515,
+          "high": 0.029523596510847686,
+          "cover": 0.9248490270632967,
+          "score": 850.8722880787296,
+          "possible": 0.2880787295906956,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.6657906508611049,
+            "lower": -0.8410310892417804,
+            "upper": -0.4827779020353388
+          },
+          "upper": {
+            "mean": -0.9221650637441289,
+            "lower": -1.0032431223439948,
+            "upper": -0.8420375754864684
+          },
+          "combined": {
+            "mean": -1.5879557146052337,
+            "lower": -1.779970923730709,
+            "upper": -1.3934242898680385
+          },
+          "score": {
+            "mean": -31.759114292104673,
+            "lower": -35.59941847461418,
+            "upper": -27.86848579736077
+          },
+          "coverage": {
+            "mean": 0.015320957280250503,
+            "lower": 0.012748825766047864,
+            "upper": 0.017893088794453144
+          },
+          "newPossible": {
+            "mean": 0.11082531872064415,
+            "lower": 0.10456273764258556,
+            "upper": 0.11742339521359875,
+            "count": 991
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0006709908297919928,
+            "lower": 0.00022366360993066427,
+            "upper": 0.0012301498546186534,
+            "count": 6
+          },
+          "resolvedMiss": {
+            "mean": 0.015991948110042495,
+            "lower": 0.01353164840080519,
+            "upper": 0.01867591142921047,
+            "count": 143
+          }
+        },
+        "newMisses": {
+          "low": 3,
+          "high": 3,
+          "lowDistance": 86,
+          "highDistance": 95
+        }
+      },
+      "all": {
+        "n": 10000,
+        "supported": 9923,
+        "control": {
+          "lower": 20.948329999999977,
+          "upper": 21.16087000000002,
+          "combined": 42.10920000000001,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.0029,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 670.57,
+          "low": 0.0522,
+          "high": 0.0525,
+          "cover": 0.8953,
+          "score": 842.184,
+          "possible": 0.1586,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 21.56692999999999,
+          "upper": 21.420570000000016,
+          "combined": 42.987500000000004,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.002,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 728.27,
+          "low": 0.0408,
+          "high": 0.0403,
+          "cover": 0.9189,
+          "score": 859.75,
+          "possible": 0.2577,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.6186,
+            "lower": -0.77505,
+            "upper": -0.4566
+          },
+          "upper": {
+            "mean": -0.2597,
+            "lower": -0.4009000000000002,
+            "upper": -0.11955
+          },
+          "combined": {
+            "mean": -0.8783,
+            "lower": -1.08795,
+            "upper": -0.6646
+          },
+          "score": {
+            "mean": -17.566,
+            "lower": -21.759,
+            "upper": -13.292
+          },
+          "coverage": {
+            "mean": 0.0236,
+            "lower": 0.0208,
+            "upper": 0.0266
+          },
+          "newPossible": {
+            "mean": 0.0991,
+            "lower": 0.0935,
+            "upper": 0.105,
+            "count": 991
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0006,
+            "lower": 0.0002,
+            "upper": 0.0011,
+            "count": 6
+          },
+          "resolvedMiss": {
+            "mean": 0.0242,
+            "lower": 0.0214,
+            "upper": 0.0272,
+            "count": 242
+          }
+        },
+        "newMisses": {
+          "low": 3,
+          "high": 3,
+          "lowDistance": 86,
+          "highDistance": 95
+        }
+      }
+    },
+    "neutral": {
+      "below": {
+        "n": 63,
+        "supported": 62,
+        "control": {
+          "lower": 70.82301587301588,
+          "upper": 33.66904761904764,
+          "combined": 104.4920634920635,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 646.031746031746,
+          "low": 0.5555555555555556,
+          "high": 0,
+          "cover": 0.4444444444444444,
+          "score": 2089.84126984127,
+          "possible": 0.9841269841269841,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.473809523809525,
+          "upper": 32.91507936507939,
+          "combined": 58.38888888888889,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 765.8730158730159,
+          "low": 0.2698412698412698,
+          "high": 0,
+          "cover": 0.7301587301587301,
+          "score": 1167.7777777777778,
+          "possible": 1,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 45.34920634920635,
+            "lower": 31.07936507936508,
+            "upper": 59.44444444444444
+          },
+          "upper": {
+            "mean": 0.7539682539682546,
+            "lower": 0.47619047619047616,
+            "upper": 1.0714285714285723
+          },
+          "combined": {
+            "mean": 46.1031746031746,
+            "lower": 31.904761904761905,
+            "upper": 60.12698412698413
+          },
+          "score": {
+            "mean": 922.063492063492,
+            "lower": 638.0952380952381,
+            "upper": 1202.5396825396826
+          },
+          "coverage": {
+            "mean": 0.2857142857142857,
+            "lower": 0.1746031746031746,
+            "upper": 0.3968253968253968
+          },
+          "newPossible": {
+            "mean": 0.015873015873015872,
+            "lower": 0,
+            "upper": 0.047619047619047616,
+            "count": 1
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.2857142857142857,
+            "lower": 0.1746031746031746,
+            "upper": 0.3968253968253968,
+            "count": 18
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "lower": {
+        "n": 363,
+        "supported": 359,
+        "control": {
+          "lower": 29.57066115702479,
+          "upper": 29.144214876033068,
+          "combined": 58.71487603305786,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 656.33608815427,
+          "low": 0.3002754820936639,
+          "high": 0,
+          "cover": 0.699724517906336,
+          "score": 1174.297520661157,
+          "possible": 0.7988980716253443,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.449449035812677,
+          "upper": 28.76542699724519,
+          "combined": 54.21487603305786,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 761.1570247933885,
+          "low": 0.162534435261708,
+          "high": 0,
+          "cover": 0.837465564738292,
+          "score": 1084.297520661157,
+          "possible": 0.9008264462809917,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 4.121212121212121,
+            "lower": 1.7327823691460056,
+            "upper": 6.743801652892562
+          },
+          "upper": {
+            "mean": 0.37878787878787895,
+            "lower": 0.275482093663912,
+            "upper": 0.48209366391184594
+          },
+          "combined": {
+            "mean": 4.5,
+            "lower": 2.1225895316804406,
+            "upper": 7.112947658402204
+          },
+          "score": {
+            "mean": 90,
+            "lower": 42.451790633608816,
+            "upper": 142.2589531680441
+          },
+          "coverage": {
+            "mean": 0.13774104683195593,
+            "lower": 0.1046831955922865,
+            "upper": 0.17355371900826447
+          },
+          "newPossible": {
+            "mean": 0.10192837465564739,
+            "lower": 0.0743801652892562,
+            "upper": 0.1349862258953168,
+            "count": 37
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.13774104683195593,
+            "lower": 0.1046831955922865,
+            "upper": 0.17355371900826447,
+            "count": 50
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "midLow": {
+        "n": 2902,
+        "supported": 2878,
+        "control": {
+          "lower": 16.72455203308062,
+          "upper": 24.505461750516883,
+          "combined": 41.23001378359752,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 684.9241902136457,
+          "low": 0.09200551343900758,
+          "high": 0.002067539627842867,
+          "cover": 0.9059269469331496,
+          "score": 824.6002756719504,
+          "possible": 0.3638869745003446,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 19.542780840799434,
+          "upper": 24.564903514817363,
+          "combined": 44.10768435561682,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 742.1605789110957,
+          "low": 0.08890420399724328,
+          "high": 0.002067539627842867,
+          "cover": 0.9090282563749138,
+          "score": 882.1536871123363,
+          "possible": 0.5451412818745692,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -2.8182288077188145,
+            "lower": -2.9789800137835973,
+            "upper": -2.652997932460372
+          },
+          "upper": {
+            "mean": -0.05944176430048244,
+            "lower": -0.09820813232253622,
+            "upper": -0.01981392143349421
+          },
+          "combined": {
+            "mean": -2.877670572019297,
+            "lower": -3.038077188146106,
+            "upper": -2.7122674017918675
+          },
+          "score": {
+            "mean": -57.55341144038594,
+            "lower": -60.76154376292212,
+            "upper": -54.24534803583735
+          },
+          "coverage": {
+            "mean": 0.0031013094417643005,
+            "lower": 0.0006891798759476223,
+            "upper": 0.00585802894555479
+          },
+          "newPossible": {
+            "mean": 0.18125430737422468,
+            "lower": 0.16747070985527224,
+            "upper": 0.19538249483115094,
+            "count": 526
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0010337698139214334,
+            "lower": 0,
+            "upper": 0.002412129565816678,
+            "count": 3
+          },
+          "resolvedMiss": {
+            "mean": 0.004135079255685734,
+            "lower": 0.002067539627842867,
+            "upper": 0.006547208821502412,
+            "count": 12
+          }
+        },
+        "newMisses": {
+          "low": 3,
+          "high": 0,
+          "lowDistance": 86,
+          "highDistance": 0
+        }
+      },
+      "midHigh": {
+        "n": 4118,
+        "supported": 4083,
+        "control": {
+          "lower": 19.931847984458475,
+          "upper": 17.906180184555637,
+          "combined": 37.83802816901409,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 694.487615347256,
+          "low": 0.016755706653715396,
+          "high": 0.02525497814473045,
+          "cover": 0.9579893152015542,
+          "score": 756.7605633802817,
+          "possible": 0.0580378824672171,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.513440990772228,
+          "upper": 19.015335114133077,
+          "combined": 39.52877610490529,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 727.525497814473,
+          "low": 0.016755706653715396,
+          "high": 0.02646915978630403,
+          "cover": 0.9567751335599806,
+          "score": 790.5755220981059,
+          "possible": 0.13987372510927634,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.5815930063137446,
+            "lower": -0.6429091792132103,
+            "upper": -0.5154201068479844
+          },
+          "upper": {
+            "mean": -1.1091549295774648,
+            "lower": -1.17508499271491,
+            "upper": -1.0480815930063136
+          },
+          "combined": {
+            "mean": -1.6907479358912094,
+            "lower": -1.7752549781447304,
+            "upper": -1.6081835842642058
+          },
+          "score": {
+            "mean": -33.81495871782418,
+            "lower": -35.50509956289461,
+            "upper": -32.16367168528412
+          },
+          "coverage": {
+            "mean": -0.0012141816415735794,
+            "lower": -0.0024283632831471587,
+            "upper": -0.00024283632831471587
+          },
+          "newPossible": {
+            "mean": 0.08183584264205926,
+            "lower": 0.07357940747935891,
+            "upper": 0.09009227780475959,
+            "count": 337
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0012141816415735794,
+            "lower": 0.00024283632831471587,
+            "upper": 0.0024283632831471587,
+            "count": 5
+          },
+          "resolvedMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 5,
+          "lowDistance": 0,
+          "highDistance": 110
+        }
+      },
+      "upper": {
+        "n": 1496,
+        "supported": 1487,
+        "control": {
+          "lower": 23.750601604278085,
+          "upper": 18.598328877005308,
+          "combined": 42.348930481283425,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 679.4117647058823,
+          "low": 0.0033422459893048127,
+          "high": 0.1036096256684492,
+          "cover": 0.893048128342246,
+          "score": 846.9786096256685,
+          "possible": 0.0066844919786096255,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 23.777339572192528,
+          "upper": 20.531818181818146,
+          "combined": 44.3091577540107,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 721.2232620320856,
+          "low": 0.0033422459893048127,
+          "high": 0.09959893048128342,
+          "cover": 0.8970588235294118,
+          "score": 886.1831550802139,
+          "possible": 0.01871657754010695,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.0267379679144385,
+            "lower": -0.06851604278074866,
+            "upper": 0.011697860962566859
+          },
+          "upper": {
+            "mean": -1.9334893048128343,
+            "lower": -2.1794786096256686,
+            "upper": -1.6861631016042782
+          },
+          "combined": {
+            "mean": -1.9602272727272727,
+            "lower": -2.2182486631016043,
+            "upper": -1.7022058823529411
+          },
+          "score": {
+            "mean": -39.20454545454545,
+            "lower": -44.36497326203209,
+            "upper": -34.044117647058826
+          },
+          "coverage": {
+            "mean": 0.004010695187165776,
+            "lower": 0.001336898395721925,
+            "upper": 0.007352941176470588
+          },
+          "newPossible": {
+            "mean": 0.012032085561497326,
+            "lower": 0.0066844919786096255,
+            "upper": 0.01804812834224599,
+            "count": 18
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.004010695187165776,
+            "lower": 0.001336898395721925,
+            "upper": 0.007352941176470588,
+            "count": 6
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "high": {
+        "n": 1058,
+        "supported": 1054,
+        "control": {
+          "lower": 26.555198487712648,
+          "upper": 24.31011342155012,
+          "combined": 50.86531190926276,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.017958412098298678,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 641.1625708884688,
+          "low": 0,
+          "high": 0.20793950850661624,
+          "cover": 0.7920604914933838,
+          "score": 1017.3062381852552,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 26.52920604914932,
+          "upper": 20.209924385633304,
+          "combined": 46.73913043478261,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.012287334593572778,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 689.5085066162571,
+          "low": 0,
+          "high": 0.13137996219281664,
+          "cover": 0.8686200378071833,
+          "score": 934.7826086956521,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 0.025992438563327037,
+            "lower": -0.007088846880907367,
+            "upper": 0.05907372400756145
+          },
+          "upper": {
+            "mean": 4.1001890359168245,
+            "lower": 3.152173913043478,
+            "upper": 5.089792060491494
+          },
+          "combined": {
+            "mean": 4.126181474480151,
+            "lower": 3.175803402646503,
+            "upper": 5.119565217391305
+          },
+          "score": {
+            "mean": 82.52362948960302,
+            "lower": 63.51606805293006,
+            "upper": 102.3913043478261
+          },
+          "coverage": {
+            "mean": 0.07655954631379962,
+            "lower": 0.06143667296786389,
+            "upper": 0.09357277882797732
+          },
+          "newPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.07655954631379962,
+            "lower": 0.06143667296786389,
+            "upper": 0.09357277882797732,
+            "count": 81
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "under2000": {
+        "n": 8942,
+        "supported": 8869,
+        "control": {
+          "lower": 20.279680161037856,
+          "upper": 20.730943860433868,
+          "combined": 41.01062402147171,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.000782822634757325,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 686.9715947215388,
+          "low": 0.05423842540818609,
+          "high": 0.029635428315813016,
+          "cover": 0.9161261462760009,
+          "score": 820.2124804294341,
+          "possible": 0.18530530082755536,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.97980317602328,
+          "upper": 21.5638112279132,
+          "combined": 42.54361440393648,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.000782822634757325,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 732.8561842988146,
+          "low": 0.045627376425855515,
+          "high": 0.029523596510847686,
+          "cover": 0.9248490270632967,
+          "score": 850.8722880787296,
+          "possible": 0.2880787295906956,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.7001230149854618,
+            "lower": -0.8548423171549989,
+            "upper": -0.5439498993513755
+          },
+          "upper": {
+            "mean": -0.8328673674793111,
+            "lower": -0.8846454931782599,
+            "upper": -0.7795235965108477
+          },
+          "combined": {
+            "mean": -1.532990382464773,
+            "lower": -1.692574368150302,
+            "upper": -1.369212704093044
+          },
+          "score": {
+            "mean": -30.65980764929546,
+            "lower": -33.851487363006036,
+            "upper": -27.38425408186088
+          },
+          "coverage": {
+            "mean": 0.008722880787295906,
+            "lower": 0.006821740102885261,
+            "upper": 0.010847685081637217
+          },
+          "newPossible": {
+            "mean": 0.10277342876314023,
+            "lower": 0.0967345112950123,
+            "upper": 0.1089241780362335,
+            "count": 919
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0008946544397226571,
+            "lower": 0.0003354954148959964,
+            "upper": 0.00156564526951465,
+            "count": 8
+          },
+          "resolvedMiss": {
+            "mean": 0.009617535227018564,
+            "lower": 0.00782822634757325,
+            "upper": 0.011630507716394543,
+            "count": 86
+          }
+        },
+        "newMisses": {
+          "low": 3,
+          "high": 5,
+          "lowDistance": 86,
+          "highDistance": 110
+        }
+      },
+      "all": {
+        "n": 10000,
+        "supported": 9923,
+        "control": {
+          "lower": 20.943629999999978,
+          "upper": 21.10962000000002,
+          "combined": 42.053250000000006,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.0026,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 682.125,
+          "low": 0.0485,
+          "high": 0.0485,
+          "cover": 0.903,
+          "score": 841.065,
+          "possible": 0.1658,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 21.56692999999999,
+          "upper": 21.420570000000016,
+          "combined": 42.987500000000004,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.002,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 728.27,
+          "low": 0.0408,
+          "high": 0.0403,
+          "cover": 0.9189,
+          "score": 859.75,
+          "possible": 0.2577,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.6233,
+            "lower": -0.7626,
+            "upper": -0.48355
+          },
+          "upper": {
+            "mean": -0.31095,
+            "lower": -0.42315,
+            "upper": -0.1965000000000001
+          },
+          "combined": {
+            "mean": -0.93425,
+            "lower": -1.11445,
+            "upper": -0.7517
+          },
+          "score": {
+            "mean": -18.685,
+            "lower": -22.289,
+            "upper": -15.034
+          },
+          "coverage": {
+            "mean": 0.0159,
+            "lower": 0.0136,
+            "upper": 0.0184
+          },
+          "newPossible": {
+            "mean": 0.0919,
+            "lower": 0.0865,
+            "upper": 0.0974,
+            "count": 919
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0008,
+            "lower": 0.0003,
+            "upper": 0.0014,
+            "count": 8
+          },
+          "resolvedMiss": {
+            "mean": 0.0167,
+            "lower": 0.0144,
+            "upper": 0.0192,
+            "count": 167
+          }
+        },
+        "newMisses": {
+          "low": 3,
+          "high": 5,
+          "lowDistance": 86,
+          "highDistance": 110
+        }
+      }
+    },
+    "matched": {
+      "below": {
+        "n": 63,
+        "supported": 62,
+        "control": {
+          "lower": 45.87063492063494,
+          "upper": 36.7246031746032,
+          "combined": 82.59523809523812,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 765.8730158730159,
+          "low": 0.4444444444444444,
+          "high": 0,
+          "cover": 0.5555555555555556,
+          "score": 1651.904761904762,
+          "possible": 0.9841269841269841,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.473809523809525,
+          "upper": 32.91507936507939,
+          "combined": 58.38888888888889,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 765.8730158730159,
+          "low": 0.2698412698412698,
+          "high": 0,
+          "cover": 0.7301587301587301,
+          "score": 1167.7777777777778,
+          "possible": 1,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 20.396825396825395,
+            "lower": 12.61111111111111,
+            "upper": 28.476190476190474
+          },
+          "upper": {
+            "mean": 3.8095238095238106,
+            "lower": 3.4523809523809534,
+            "upper": 4.126984126984128
+          },
+          "combined": {
+            "mean": 24.206349206349206,
+            "lower": 16.396825396825395,
+            "upper": 32.26984126984127
+          },
+          "score": {
+            "mean": 484.12698412698415,
+            "lower": 327.93650793650795,
+            "upper": 645.3968253968254
+          },
+          "coverage": {
+            "mean": 0.1746031746031746,
+            "lower": 0.09523809523809523,
+            "upper": 0.2698412698412698
+          },
+          "newPossible": {
+            "mean": 0.015873015873015872,
+            "lower": 0,
+            "upper": 0.047619047619047616,
+            "count": 1
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.1746031746031746,
+            "lower": 0.09523809523809523,
+            "upper": 0.2698412698412698,
+            "count": 11
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "lower": {
+        "n": 363,
+        "supported": 359,
+        "control": {
+          "lower": 25.890220385674937,
+          "upper": 31.713085399449042,
+          "combined": 57.60330578512398,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 761.1570247933885,
+          "low": 0.2066115702479339,
+          "high": 0,
+          "cover": 0.7933884297520661,
+          "score": 1152.0661157024792,
+          "possible": 0.8650137741046832,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 25.449449035812677,
+          "upper": 28.76542699724519,
+          "combined": 54.21487603305786,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 761.1570247933885,
+          "low": 0.162534435261708,
+          "high": 0,
+          "cover": 0.837465564738292,
+          "score": 1084.297520661157,
+          "possible": 0.9008264462809917,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 0.4407713498622588,
+            "lower": -0.71900826446281,
+            "upper": 1.71900826446281
+          },
+          "upper": {
+            "mean": 2.9476584022038566,
+            "lower": 2.7823691460055096,
+            "upper": 3.1129476584022044
+          },
+          "combined": {
+            "mean": 3.3884297520661155,
+            "lower": 2.25068870523416,
+            "upper": 4.658402203856749
+          },
+          "score": {
+            "mean": 67.76859504132231,
+            "lower": 45.01377410468319,
+            "upper": 93.16804407713498
+          },
+          "coverage": {
+            "mean": 0.0440771349862259,
+            "lower": 0.024793388429752067,
+            "upper": 0.06611570247933884
+          },
+          "newPossible": {
+            "mean": 0.03581267217630854,
+            "lower": 0.01928374655647383,
+            "upper": 0.05509641873278237,
+            "count": 13
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.0440771349862259,
+            "lower": 0.024793388429752067,
+            "upper": 0.06611570247933884,
+            "count": 16
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "midLow": {
+        "n": 2902,
+        "supported": 2878,
+        "control": {
+          "lower": 17.08516540317022,
+          "upper": 25.886405926946946,
+          "combined": 42.971571330117165,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 742.1605789110957,
+          "low": 0.08063404548587182,
+          "high": 0.0010337698139214334,
+          "cover": 0.9183321847002067,
+          "score": 859.4314266023432,
+          "possible": 0.46485182632667127,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 19.542780840799434,
+          "upper": 24.564903514817363,
+          "combined": 44.10768435561682,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 742.1605789110957,
+          "low": 0.08890420399724328,
+          "high": 0.002067539627842867,
+          "cover": 0.9090282563749138,
+          "score": 882.1536871123363,
+          "possible": 0.5451412818745692,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -2.4576154376292214,
+            "lower": -2.7055478980013783,
+            "upper": -2.222605099931082
+          },
+          "upper": {
+            "mean": 1.321502412129566,
+            "lower": 1.2034803583735356,
+            "upper": 1.4221226740179187
+          },
+          "combined": {
+            "mean": -1.1361130254996554,
+            "lower": -1.406616126809097,
+            "upper": -0.8752584424534804
+          },
+          "score": {
+            "mean": -22.72226050999311,
+            "lower": -28.132322536181942,
+            "upper": -17.50516884906961
+          },
+          "coverage": {
+            "mean": -0.009303928325292901,
+            "lower": -0.013094417643004824,
+            "upper": -0.00585802894555479
+          },
+          "newPossible": {
+            "mean": 0.080289455547898,
+            "lower": 0.07029634734665748,
+            "upper": 0.09028256374913853,
+            "count": 233
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.009303928325292901,
+            "lower": 0.00585802894555479,
+            "upper": 0.013094417643004824,
+            "count": 27
+          },
+          "resolvedMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          }
+        },
+        "newMisses": {
+          "low": 24,
+          "high": 3,
+          "lowDistance": 557,
+          "highDistance": 90
+        }
+      },
+      "midHigh": {
+        "n": 4118,
+        "supported": 4083,
+        "control": {
+          "lower": 20.350862068965526,
+          "upper": 17.940420106848016,
+          "combined": 38.29128217581351,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 727.525497814473,
+          "low": 0.012870325400679943,
+          "high": 0.014084507042253521,
+          "cover": 0.9730451675570665,
+          "score": 765.82564351627,
+          "possible": 0.09859154929577464,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.513440990772228,
+          "upper": 19.015335114133077,
+          "combined": 39.52877610490529,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00024283632831471587,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 727.525497814473,
+          "low": 0.016755706653715396,
+          "high": 0.02646915978630403,
+          "cover": 0.9567751335599806,
+          "score": 790.5755220981059,
+          "possible": 0.13987372510927634,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.16257892180670228,
+            "lower": -0.2935891209324915,
+            "upper": -0.03715395823215153
+          },
+          "upper": {
+            "mean": -1.07491500728509,
+            "lower": -1.2663914521612434,
+            "upper": -0.8902379796017484
+          },
+          "combined": {
+            "mean": -1.2374939290917921,
+            "lower": -1.4711024769305487,
+            "upper": -1.010199125789218
+          },
+          "score": {
+            "mean": -24.749878581835844,
+            "lower": -29.422049538610977,
+            "upper": -20.20398251578436
+          },
+          "coverage": {
+            "mean": -0.016270033997085966,
+            "lower": -0.020398251578436135,
+            "upper": -0.01238465274405051
+          },
+          "newPossible": {
+            "mean": 0.0412821758135017,
+            "lower": 0.035454103933948516,
+            "upper": 0.0473530840213696,
+            "count": 170
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.016270033997085966,
+            "lower": 0.01238465274405051,
+            "upper": 0.020398251578436135,
+            "count": 67
+          },
+          "resolvedMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          }
+        },
+        "newMisses": {
+          "low": 16,
+          "high": 51,
+          "lowDistance": 337,
+          "highDistance": 1759
+        }
+      },
+      "upper": {
+        "n": 1496,
+        "supported": 1487,
+        "control": {
+          "lower": 24.812098930481312,
+          "upper": 18.48302139037429,
+          "combined": 43.29512032085562,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 721.2232620320856,
+          "low": 0.002005347593582888,
+          "high": 0.09959893048128342,
+          "cover": 0.8983957219251337,
+          "score": 865.9024064171123,
+          "possible": 0.01270053475935829,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 23.777339572192528,
+          "upper": 20.531818181818146,
+          "combined": 44.3091577540107,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.004010695187165776,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 721.2232620320856,
+          "low": 0.0033422459893048127,
+          "high": 0.09959893048128342,
+          "cover": 0.8970588235294118,
+          "score": 886.1831550802139,
+          "possible": 0.01871657754010695,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 1.03475935828877,
+            "lower": 0.9618983957219251,
+            "upper": 1.1049465240641712
+          },
+          "upper": {
+            "mean": -2.0487967914438503,
+            "lower": -2.4398395721925135,
+            "upper": -1.6995320855614973
+          },
+          "combined": {
+            "mean": -1.01403743315508,
+            "lower": -1.4251336898395721,
+            "upper": -0.6463903743315509
+          },
+          "score": {
+            "mean": -20.280748663101605,
+            "lower": -28.502673796791445,
+            "upper": -12.927807486631016
+          },
+          "coverage": {
+            "mean": -0.001336898395721925,
+            "lower": -0.0033422459893048127,
+            "upper": 0
+          },
+          "newPossible": {
+            "mean": 0.006016042780748663,
+            "lower": 0.00267379679144385,
+            "upper": 0.010026737967914439,
+            "count": 9
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.001336898395721925,
+            "lower": 0,
+            "upper": 0.0033422459893048127,
+            "count": 2
+          },
+          "resolvedMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          }
+        },
+        "newMisses": {
+          "low": 2,
+          "high": 0,
+          "lowDistance": 17,
+          "highDistance": 0
+        }
+      },
+      "high": {
+        "n": 1058,
+        "supported": 1054,
+        "control": {
+          "lower": 27.729584120982974,
+          "upper": 22.094612476370525,
+          "combined": 49.8241965973535,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.00945179584120983,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 689.5085066162571,
+          "low": 0,
+          "high": 0.1720226843100189,
+          "cover": 0.8279773156899811,
+          "score": 996.4839319470699,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 26.52920604914932,
+          "upper": 20.209924385633304,
+          "combined": 46.73913043478261,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.012287334593572778,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 689.5085066162571,
+          "low": 0,
+          "high": 0.13137996219281664,
+          "cover": 0.8686200378071833,
+          "score": 934.7826086956521,
+          "possible": 0.000945179584120983,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": 1.2003780718336483,
+            "lower": 1.1224007561436673,
+            "upper": 1.275992438563327
+          },
+          "upper": {
+            "mean": 1.88468809073724,
+            "lower": 1.224007561436673,
+            "upper": 2.5732514177693764
+          },
+          "combined": {
+            "mean": 3.0850661625708886,
+            "lower": 2.4017013232514177,
+            "upper": 3.7939508506616257
+          },
+          "score": {
+            "mean": 61.70132325141777,
+            "lower": 48.034026465028354,
+            "upper": 75.87901701323251
+          },
+          "coverage": {
+            "mean": 0.04064272211720227,
+            "lower": 0.02930056710775047,
+            "upper": 0.052930056710775046
+          },
+          "newPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedMiss": {
+            "mean": 0.04064272211720227,
+            "lower": 0.02930056710775047,
+            "upper": 0.052930056710775046,
+            "count": 43
+          }
+        },
+        "newMisses": {
+          "low": 0,
+          "high": 0,
+          "lowDistance": 0,
+          "highDistance": 0
+        }
+      },
+      "under2000": {
+        "n": 8942,
+        "supported": 8869,
+        "control": {
+          "lower": 20.442059941847518,
+          "upper": 21.301397897562044,
+          "combined": 41.74345783940954,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.000782822634757325,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 732.8561842988146,
+          "low": 0.04394989935137553,
+          "high": 0.02348467904271975,
+          "cover": 0.9325654216059047,
+          "score": 834.8691567881906,
+          "possible": 0.2404383806754641,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 20.97980317602328,
+          "upper": 21.5638112279132,
+          "combined": 42.54361440393648,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.000782822634757325,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 732.8561842988146,
+          "low": 0.045627376425855515,
+          "high": 0.029523596510847686,
+          "cover": 0.9248490270632967,
+          "score": 850.8722880787296,
+          "possible": 0.2880787295906956,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.5377432341757996,
+            "lower": -0.658745247148289,
+            "upper": -0.41344218295683294
+          },
+          "upper": {
+            "mean": -0.2624133303511519,
+            "lower": -0.37687318273316933,
+            "upper": -0.15578170431670768
+          },
+          "combined": {
+            "mean": -0.8001565645269515,
+            "lower": -0.9756206665175576,
+            "upper": -0.6305077163945426
+          },
+          "score": {
+            "mean": -16.00313129053903,
+            "lower": -19.51241333035115,
+            "upper": -12.610154327890852
+          },
+          "coverage": {
+            "mean": -0.0077163945426079175,
+            "lower": -0.010064862446879893,
+            "upper": -0.0053679266383359426
+          },
+          "newPossible": {
+            "mean": 0.047640348915231494,
+            "lower": 0.04316707671661821,
+            "upper": 0.05200178930887944,
+            "count": 426
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.010735853276671885,
+            "lower": 0.008611048982330574,
+            "upper": 0.012972489375978528,
+            "count": 96
+          },
+          "resolvedMiss": {
+            "mean": 0.0030194587340639676,
+            "lower": 0.0020129724893759786,
+            "upper": 0.004137776783717289,
+            "count": 27
+          }
+        },
+        "newMisses": {
+          "low": 42,
+          "high": 54,
+          "lowDistance": 911,
+          "highDistance": 1849
+        }
+      },
+      "all": {
+        "n": 10000,
+        "supported": 9923,
+        "control": {
+          "lower": 21.21307999999998,
+          "upper": 21.385320000000014,
+          "combined": 42.598400000000005,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.0017,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 728.27,
+          "low": 0.0393,
+          "high": 0.0392,
+          "cover": 0.9215,
+          "score": 851.968,
+          "possible": 0.2151,
+          "entire": 0
+        },
+        "candidate": {
+          "lower": 21.56692999999999,
+          "upper": 21.420570000000016,
+          "combined": 42.987500000000004,
+          "cross": 0,
+          "wide": 0,
+          "outside": 0.002,
+          "projectedLow": 0,
+          "projectedHigh": 0,
+          "width": 728.27,
+          "low": 0.0408,
+          "high": 0.0403,
+          "cover": 0.9189,
+          "score": 859.75,
+          "possible": 0.2577,
+          "entire": 0
+        },
+        "changes": {
+          "lower": {
+            "mean": -0.35385,
+            "lower": -0.4626,
+            "upper": -0.2422
+          },
+          "upper": {
+            "mean": -0.03525,
+            "lower": -0.1605,
+            "upper": 0.08154999999999996
+          },
+          "combined": {
+            "mean": -0.3891,
+            "lower": -0.5627,
+            "upper": -0.2185
+          },
+          "score": {
+            "mean": -7.782,
+            "lower": -11.254,
+            "upper": -4.37
+          },
+          "coverage": {
+            "mean": -0.0026,
+            "lower": -0.005,
+            "upper": -0.0001
+          },
+          "newPossible": {
+            "mean": 0.0426,
+            "lower": 0.0386,
+            "upper": 0.0465,
+            "count": 426
+          },
+          "resolvedPossible": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "resolvedEntire": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0,
+            "count": 0
+          },
+          "newMiss": {
+            "mean": 0.0096,
+            "lower": 0.0077,
+            "upper": 0.0116,
+            "count": 96
+          },
+          "resolvedMiss": {
+            "mean": 0.007,
+            "lower": 0.0055,
+            "upper": 0.0086,
+            "count": 70
+          }
+        },
+        "newMisses": {
+          "low": 42,
+          "high": 54,
+          "lowDistance": 911,
+          "highDistance": 1849
+        }
+      }
+    }
+  },
+  "checks": {
+    "failures": [
+      "below coverage",
+      "lower coverage",
+      "clockFree midLow score",
+      "clockFree midLow suggestions",
+      "clockFree midHigh score",
+      "clockFree midHigh suggestions",
+      "clockFree all score",
+      "clockFree under2000 score",
+      "timed midLow score",
+      "timed midLow suggestions",
+      "timed midHigh score",
+      "timed midHigh suggestions",
+      "timed all score",
+      "timed under2000 score"
+    ],
+    "sparse": [
+      "below"
+    ],
+    "warnings": [
+      {
+        "k": "clockFree",
+        "b": "midLow",
+        "n": 43
+      },
+      {
+        "k": "clockFree",
+        "b": "midHigh",
+        "n": 31
+      },
+      {
+        "k": "timed",
+        "b": "midLow",
+        "n": 3
+      },
+      {
+        "k": "timed",
+        "b": "midHigh",
+        "n": 3
+      }
+    ],
+    "pass": false
+  }
+}

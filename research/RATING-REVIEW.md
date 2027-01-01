@@ -131,6 +131,12 @@ Reaching 54 would require at least six upper cuts at the current
 width limit. A blanket 50-point expansion helped 44 beginners and
 lost the cost advantage at 1400–1799. Stop uniform widening.
 
+[Learning where to place each range](experiments/E412-paired-endpoints/RESULT.md)
+covered 73 additional beginners compared with the timed ranges.
+At identical widths the model covered 27 more beginners and lost
+94 intermediate ratings. Both intermediate groups paid more for
+width and misses. Withhold this policy.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

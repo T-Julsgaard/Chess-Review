@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Personalized endpoints](../../../research/experiments/E412-paired-endpoints/RESULT.md) improved coverage for beginners
+  but reduced intermediate coverage by 94 at matched widths.
+  Keep the ranges out of scoring.
+
 * [Limits on wider ranges](../../../research/experiments/E411-range-capacity/RESULT.md) show that keeping every upper
   endpoint cannot reach the below-800 target. A shared expansion
   of 50 also lost the 1400–1799 score advantage.
