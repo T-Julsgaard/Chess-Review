@@ -1,0 +1,9 @@
+{
+  "research/experiments/E365-extended-verification/study.mjs": "cf505cd0f7d9b0bdd7530e9cf98754cc42713a42fe80cd98e78aa976bd8c4a8f",
+  "research/experiments/E365-extended-verification/verify.mjs": "3c167cb403907050cbe099cfb3aa109fc2a18d4bd7736fd112f2d505b242695f",
+  "research/experiments/E365-extended-verification/awards.mjs": "9f3869ca1831eb665ea331c26b72d7c93eb8fb01d2e6788aa847d254abc6a032",
+  "research/experiments/E365-extended-verification/plan.md": "bb39346da7ec3a27ccbbd2a56f23ac2353bdf80781c520ebdd31e2d434b30e9b",
+  "research/experiments/E365-extended-verification/controls.test.mjs": "fd7e35ebbeced71830754134bc9a411ab534a5d24b04a29fa7c5103404cc916b",
+  "research/experiments/E365-extended-verification/run.ps1": "68c525f537909cbfda33527b8d7bc7cb2accd7e03441d83dc7185b8fc0ff5b10",
+  "research/experiments/E365-extended-verification/audit.mjs": "a6dde1369034138faadbbaae418d975b0470fb521f829d7038f35cc1397b75bb"
+}

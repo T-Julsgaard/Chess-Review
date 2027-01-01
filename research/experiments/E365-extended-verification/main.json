@@ -1,0 +1,191 @@
+{
+  "revision": "c4c1b959b6c408bb34618f09d3e18a791677d013",
+  "provenance": {
+    "dataset": "c142dd4e44920ad6d8f1a84924e245d0b10ae6cb2ce0ca1ed0da945b46e3dfae",
+    "membership": "09c2aff4093571415955ab794924bd51d0bf49e6d0bd428f70a795ac7fb74733",
+    "collection": "adefc4e14990c62105f529c4aac810569a67636f402318988bc1e6fe0a57dee9",
+    "scores": {
+      "bytes": 10166355,
+      "sha256": "bcee9e2ca6cc5ee057b7bde80534673f2f83afc9452ffd5ff14ab7d33ff5d2e2",
+      "uncompressedSha256": "af474f9be64b1bfb2f84f29e60f581731ccaced8128820c83047bc6e51ffe316"
+    },
+    "games": {
+      "bytes": 8367517,
+      "sha256": "1061c80b027620b636fae616d68c28c0bbb748e9d177f61946987bbe8795776a",
+      "uncompressedSha256": "5c04ff5844bd3e8c35cb3c7fcfc3961e3029ec3f13c30119695c14a05e647d09",
+      "games": 24045
+    },
+    "protocols": "64952a63e6f98fcd13ad99b3e3f281f9a2186c69e0a5560dfc017054eb1cec3e",
+    "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d"
+  },
+  "code": "21704bf21d70988ac9e1c77a169a4898f80664c696f76e49528463cb3363d47b",
+  "configs": [
+    {
+      "version": "Stockfish 19 (identity verified at UCI startup)",
+      "majorVersion": 19,
+      "build": "stockfish.js lite single-threaded",
+      "network": "nn-61e7af4bb97d.nnue",
+      "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+      "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+      "budget": {
+        "kind": "nodes",
+        "value": 200000
+      },
+      "options": {
+        "Threads": 1,
+        "Hash": 32,
+        "MultiPV": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false,
+        "UCI_ShowWDL": true,
+        "UCI_Chess960": false
+      },
+      "reset": "ucinewgame + Clear Hash + isready before every search",
+      "tablebases": "none",
+      "perspective": "side to move at root",
+      "position": "startpos with full move history"
+    },
+    {
+      "version": "Stockfish 19 (identity verified at UCI startup)",
+      "majorVersion": 19,
+      "build": "stockfish.js lite single-threaded",
+      "network": "nn-61e7af4bb97d.nnue",
+      "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+      "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+      "budget": {
+        "kind": "nodes",
+        "value": 1000000
+      },
+      "options": {
+        "Threads": 1,
+        "Hash": 32,
+        "MultiPV": 1,
+        "Skill Level": 20,
+        "UCI_LimitStrength": false,
+        "UCI_ShowWDL": true,
+        "UCI_Chess960": false
+      },
+      "reset": "ucinewgame + Clear Hash + isready before every search",
+      "tablebases": "none",
+      "perspective": "side to move at root",
+      "position": "startpos with full move history"
+    }
+  ],
+  "engine": {
+    "version": "Stockfish 19 (identity verified at UCI startup)",
+    "majorVersion": 19,
+    "build": "stockfish.js lite single-threaded",
+    "network": "nn-61e7af4bb97d.nnue",
+    "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "budget": {
+      "kind": "nodes",
+      "value": 20000
+    },
+    "options": {
+      "Threads": 1,
+      "Hash": 32,
+      "MultiPV": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false,
+      "UCI_ShowWDL": true,
+      "UCI_Chess960": false
+    },
+    "reset": "ucinewgame + Clear Hash + isready before every search",
+    "tablebases": "none",
+    "perspective": "side to move at root",
+    "position": "setup FEN plus all prior UCI moves",
+    "verification": {
+      "freshWorker": true,
+      "depth": 16,
+      "Hash": 16,
+      "MultiPV": 2,
+      "skill": 20,
+      "reset": "ucinewgame"
+    }
+  },
+  "jsdom": "30.1.3",
+  "workers": 4,
+  "node": "v26.13.0",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "stage": "main",
+  "registration": "d343cc3b4b1549757ea0f787dfc7d70fe8180e304a751a94a4eb9da31ea3d062",
+  "prior": {
+    "E329-brilliant-depth": {
+      "bound": {
+        "research/experiments/E329-brilliant-depth/main.json": "d3f0cf7da14710641a43d7162b70a645c0045c082b48e452ddd91b2070df7d8b",
+        "research/experiments/E329-brilliant-depth/replay.json": "04f3906c12e40a26ad5e67cff7485a5e9c2f72dae186970ffd25bcb8b2b27e14",
+        "research/experiments/E329-brilliant-depth/results.json": "85c7b1c3a0163ae4f2c25975c0da3e9bf7e1276d2c38af141092a7c9fded3c91"
+      },
+      "proof": {
+        "bytes": 49954,
+        "sha256": "651a40811df4cd069e0dabf6467434ca66a2987ba4ec66a6ae0fed28c9811153",
+        "uncompressedSha256": "3cfce9bd977f7a2cc1a78a20a48e4283fadd77fc60d60351672855b4af98eaf6"
+      }
+    },
+    "E331-verification-cost": {
+      "bound": {
+        "research/experiments/E331-verification-cost/main.json": "b84855baff0df1e69f5c71dda411234d53011b6235895efa9328213762c2c1fc",
+        "research/experiments/E331-verification-cost/replay.json": "9db2c547e95b1b4c0481201b89595dc99c7097bde7634c06eae83111ceb62fdd",
+        "research/experiments/E331-verification-cost/results.json": "1fce77b105d4a1456a052a103f1550ce02b1629716050b7244d38aae21745a73"
+      },
+      "proof": {
+        "bytes": 50362,
+        "sha256": "9dae1fc1640493d94677212f59f97ae7af4f439a454bcf2189b7b5d7e9babd4c",
+        "uncompressedSha256": "bb7685ed9a3e63f92a1583eb495ea46cc824eca6aa76b3991170a7fb24191229"
+      }
+    },
+    "E333-fresh-verification": {
+      "bound": {
+        "research/experiments/E333-fresh-verification/main.json": "79a409412f5ba7caae4c46cbbc703089d344a19c632c836f99f18fc15b0628cd",
+        "research/experiments/E333-fresh-verification/replay.json": "29153156d6d77062f954797403016e082080a202458381a2c8c1b73fcd04465e",
+        "research/experiments/E333-fresh-verification/results.json": "5ede55d0ad2bac9aaff0f23ff41a6d6f24c858c05a43e50a8e958b40085dc29b"
+      },
+      "proof": {
+        "bytes": 386913,
+        "sha256": "71807ceb5e659632ae7eac4927e6e577da9ec9a719077224e733d034f5cdb549",
+        "uncompressedSha256": "ac1a0375616b60634999d05b4506f30387781616bde33aab7076312e3b9c2279"
+      }
+    },
+    "E343-deeper-awards": {
+      "bound": {
+        "research/experiments/E343-deeper-awards/main.json": "ddd1d0e915a424947c0e2f17220766f8821128a434317d885770d7b5b7ea5d76",
+        "research/experiments/E343-deeper-awards/replay.json": "c1c1807f62aa599273bdbebed93b8d2ce703f20245aa909399d1bcf4141fdea5",
+        "research/experiments/E343-deeper-awards/results.json": "5cad28634da174f1c66480cb8f1d0a6fea8b346015fbfc21e44985c66cd6c1c8"
+      },
+      "proof": {
+        "bytes": 80807,
+        "sha256": "da43654e6d560fe74f820ee0d94bba1f828f378f8b0a72eb72a46611c685e6e7",
+        "uncompressedSha256": "edd9ac539b563207c1aeaa21f6a89819888afb1df3f6f6c77a04e8ef62aca7c2"
+      }
+    }
+  },
+  "identity": "Stockfish 19 Lite WASM",
+  "command": "node --max-old-space-size=6144 research/experiments/E365-extended-verification/study.mjs main 31582f73a3c858dc8b78103d635e07ec19ccad78",
+  "amendment": "31582f73a3c858dc8b78103d635e07ec19ccad78",
+  "extension": "bc7ec413d7c70ce05cd974fd97b3cfd01f2111c05e7a0b4ef2faa3dc608c6a4b",
+  "operationMs": {
+    "options": 15000,
+    "recovery": 15000,
+    "verification": 60000
+  },
+  "role": "D026 July first games, binary Brilliant disagreement with 1M proxy",
+  "seed": 333,
+  "screen": "bb9b43c86754e548b76891c850fbda148d0948fd442435900e681bce2864f780",
+  "final": "e8fcefeae1dc03df923049f495a15b0095bd0b044db8e91ec53957d05aa32aa5",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "depthProof": {
+    "bytes": 267410,
+    "sha256": "fe935641d977b28fa7d29284a12f0446245401af647fae4b6cb7591ecaa0bb60",
+    "uncompressedSha256": "0d0806499c3c1427e941a8a4aecb789b46dbd8995861e0070314ab6b8f75f8b7"
+  },
+  "appProof": {
+    "bytes": 62380,
+    "sha256": "74fa35fede04baa99f7b65f708997481c88a2ff44a8a4af3567ea4eca80db369",
+    "uncompressedSha256": "285492c8a548094a023c71eafbc3e63ce1e1ce736a8e757ace768925653e784c"
+  },
+  "cost": "2c818aa85a9941c8ff68fd684b5e50ccdec9225fd5cfcf55cce438acfcb78bd6",
+  "result": "3178b4dcc9d591b2b37daaf61dd3a3e6df27703e270f165d5d773178a95156fb"
+}

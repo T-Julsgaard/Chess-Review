@@ -235,7 +235,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | D016 | [June triplets](datasets/D016-protected-history/README.md) | consumed by E296 | 1,800 calibration games, 1,140 test games | No further confirmation |
 | F040 | [Protection and useful corrections](findings/F040-protected-history.md) | recorded | Only two calibration players below 800 | Check additional history before further searches |
 | E297 | [Longer histories](experiments/E297-longer-history/RESULT.md) | reproduced | General error down 14–15 points, beginner coverage unresolved | No rating cuts |
-| D017 | [Six-game groups](datasets/D017-longer-history/README.md) | development | 13,290 games, no new searches in E297 | No independent confirmation |
+| D017 | [Six-game groups](datasets/D017-longer-history/README.md) | development | 13,290 games, first half scored in E298 and second half in E361 | No independent confirmation |
 | F041 | [Strength from history](findings/F041-longer-history.md) | recorded | Three more games helped on average but cannot protect individuals | Evaluate game quality separately |
 | E298 | [One-sided positions](experiments/E298-performance-loss/RESULT.md) | reproduced | Moves only passed development, With rating failed below 800 | [Compare methods](experiments/E298-performance-loss/report.html) |
 | F042 | [Game ranks and beginner tails](findings/F042-performance-loss.md) | recorded | Better tactical separation with worse cross-engine stability | Verify independently before promotion |
@@ -305,7 +305,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E348 | [Response attribution](experiments/E348-response-attribution/RESULT.md) | development reproduced | D025 June | 25 visible declines in 2,068 improvements below 2000, largest negative contribution from second-largest loss |
 | E349 | [Time and errors](experiments/E349-time-evidence/RESULT.md) | development reproduced | D025 June | Pace saved about four points below 2000, alignment added no gain and both intermediate bands still lost |
 | E350 | [Positive Peers scores](experiments/E350-peer-tails/RESULT.md) | development reproduced | D025 June | Three extra cleaner and one other +300 flags on 221 exceptional pairs, missed ordering and recovery checks |
-| E351 | [July Brilliant replication](experiments/E351-july-awards/RESULT.md) | paused | D026 July first games | Matched selection of 906 decisions, depth 16 check timed out twice |
+| E351 | [July Brilliant replication](experiments/E351-july-awards/RESULT.md) | amended | D026 July first games | Original timeout twice, both stages completed under E365 |
 | E352 | [Smaller actions](experiments/E352-marginal-actions/RESULT.md) | development reproduced | D025 June | None of 25 increment thresholds protected intermediates while retaining both beginner gains |
 | E353 | [Monotone loss](experiments/E353-monotone-loss/RESULT.md) | development reproduced | D025 June first games | All 2,242 improvements increased raw scores, beginner error rose by 131 points |
 | E354 | [Longer history availability](experiments/E354-history-capacity/RESULT.md) | development reproduced | D025 June | Only seven calibration players below 800 could reach six games with fresh opponents |
@@ -315,11 +315,12 @@ them separate from the coach lineage, even when their E-number is higher.
 | E358 | [Cancellation](experiments/E358-cancel-check/RESULT.md) | diagnostic | Synthetic Chrome extension | All 72 trials completed including clean cancellation and forced replacement |
 | E359 | [Peer criteria](experiments/E359-peer-criteria/RESULT.md) | diagnostic | D018 | Peer ranking changes sign with loss definition across all eligible pairs |
 | E360 | [Second-largest loss](experiments/E360-loss-envelope/RESULT.md) | rejected | D025 June | Prevented 12 of 25 drops and introduced one, beginner error rose |
-| E361 | [Six-game histories](experiments/E361-six-games/RESULT.md) | collecting | D017 | Score the remaining 6,645 focal games and compare three against six |
+| E361 | [Six-game histories](experiments/E361-six-games/RESULT.md) | scored | D017 | Verified the remaining 6,645 focal games, paired estimation pending |
 | E362 | [Adaptive band weights](experiments/E362-band-regret/RESULT.md) | rejected | D025 June | Gains of 128 and 71 for beginners cost 3 and 12 at intermediate levels |
 | E363 | [Slow verification](experiments/E363-verification-timeout/RESULT.md) | diagnostic | Synthetic | A failed secondary request can strand later annotations in the same context |
 | E364 | [History limits](experiments/E364-history-limits/RESULT.md) | registered | D017 | Bound gains from blending early and late three-game predictions |
-| E365 | [Extended verification](experiments/E365-extended-verification/plan.md) | registered | D026 | Resume the frozen E351 comparison with a longer secondary deadline |
+| E365 | [Extended verification](experiments/E365-extended-verification/RESULT.md) | passed | D026 | Final disagreements with 1M fell from 114 to 53 on 906 selected July decisions |
+| E366 | [Browser queue recovery](experiments/E366-browser-queue/plan.md) | registered | Synthetic Chrome extension | Test two naturally requested verifications and staged worker failures |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

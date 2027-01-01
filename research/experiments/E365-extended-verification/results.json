@@ -1,0 +1,2013 @@
+{
+  "final": {
+    "role": "D026 July first games, binary Brilliant disagreement with 1M proxy",
+    "groups": {
+      "all": {
+        "decisions": 906,
+        "games": 803,
+        "people": 803,
+        "replayed": 217,
+        "guaranteedEqual": 689,
+        "bookMatches": 5,
+        "unresolved": 0,
+        "conservativeNet": 61,
+        "preliminary": {
+          "before": {
+            "fp": 94,
+            "fn": 32,
+            "total": 126
+          },
+          "next": {
+            "fp": 38,
+            "fn": 25,
+            "total": 63
+          },
+          "fixed": 92,
+          "broke": 29,
+          "net": 63,
+          "fixedEntry": 26,
+          "fixedExit": 66,
+          "wrongEntry": 10,
+          "wrongExit": 19,
+          "helped": {
+            "decisions": 92,
+            "games": 89,
+            "people": 89
+          },
+          "harmed": {
+            "decisions": 29,
+            "games": 28,
+            "people": 28
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        },
+        "actual": {
+          "before": {
+            "fp": 87,
+            "fn": 27,
+            "total": 114
+          },
+          "next": {
+            "fp": 38,
+            "fn": 15,
+            "total": 53
+          },
+          "fixed": 81,
+          "broke": 20,
+          "net": 61,
+          "fixedEntry": 23,
+          "fixedExit": 58,
+          "wrongEntry": 9,
+          "wrongExit": 11,
+          "helped": {
+            "decisions": 81,
+            "games": 79,
+            "people": 79
+          },
+          "harmed": {
+            "decisions": 20,
+            "games": 19,
+            "people": 19
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        }
+      },
+      "under": {
+        "decisions": 776,
+        "games": 689,
+        "people": 689,
+        "replayed": 187,
+        "guaranteedEqual": 589,
+        "bookMatches": 5,
+        "unresolved": 0,
+        "conservativeNet": 56,
+        "preliminary": {
+          "before": {
+            "fp": 82,
+            "fn": 28,
+            "total": 110
+          },
+          "next": {
+            "fp": 28,
+            "fn": 22,
+            "total": 50
+          },
+          "fixed": 83,
+          "broke": 23,
+          "net": 60,
+          "fixedEntry": 22,
+          "fixedExit": 61,
+          "wrongEntry": 7,
+          "wrongExit": 16,
+          "helped": {
+            "decisions": 83,
+            "games": 80,
+            "people": 80
+          },
+          "harmed": {
+            "decisions": 23,
+            "games": 22,
+            "people": 22
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        },
+        "actual": {
+          "before": {
+            "fp": 74,
+            "fn": 23,
+            "total": 97
+          },
+          "next": {
+            "fp": 28,
+            "fn": 13,
+            "total": 41
+          },
+          "fixed": 71,
+          "broke": 15,
+          "net": 56,
+          "fixedEntry": 19,
+          "fixedExit": 52,
+          "wrongEntry": 6,
+          "wrongExit": 9,
+          "helped": {
+            "decisions": 71,
+            "games": 69,
+            "people": 69
+          },
+          "harmed": {
+            "decisions": 15,
+            "games": 14,
+            "people": 14
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        }
+      },
+      "general": {
+        "decisions": 901,
+        "games": 799,
+        "people": 799,
+        "replayed": 217,
+        "guaranteedEqual": 684,
+        "bookMatches": 5,
+        "unresolved": 0,
+        "conservativeNet": 61,
+        "preliminary": {
+          "before": {
+            "fp": 94,
+            "fn": 32,
+            "total": 126
+          },
+          "next": {
+            "fp": 38,
+            "fn": 25,
+            "total": 63
+          },
+          "fixed": 92,
+          "broke": 29,
+          "net": 63,
+          "fixedEntry": 26,
+          "fixedExit": 66,
+          "wrongEntry": 10,
+          "wrongExit": 19,
+          "helped": {
+            "decisions": 92,
+            "games": 89,
+            "people": 89
+          },
+          "harmed": {
+            "decisions": 29,
+            "games": 28,
+            "people": 28
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        },
+        "actual": {
+          "before": {
+            "fp": 87,
+            "fn": 27,
+            "total": 114
+          },
+          "next": {
+            "fp": 38,
+            "fn": 15,
+            "total": 53
+          },
+          "fixed": 81,
+          "broke": 20,
+          "net": 61,
+          "fixedEntry": 23,
+          "fixedExit": 58,
+          "wrongEntry": 9,
+          "wrongExit": 11,
+          "helped": {
+            "decisions": 81,
+            "games": 79,
+            "people": 79
+          },
+          "harmed": {
+            "decisions": 20,
+            "games": 19,
+            "people": 19
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        }
+      },
+      "generalUnder": {
+        "decisions": 771,
+        "games": 685,
+        "people": 685,
+        "replayed": 187,
+        "guaranteedEqual": 584,
+        "bookMatches": 5,
+        "unresolved": 0,
+        "conservativeNet": 56,
+        "preliminary": {
+          "before": {
+            "fp": 82,
+            "fn": 28,
+            "total": 110
+          },
+          "next": {
+            "fp": 28,
+            "fn": 22,
+            "total": 50
+          },
+          "fixed": 83,
+          "broke": 23,
+          "net": 60,
+          "fixedEntry": 22,
+          "fixedExit": 61,
+          "wrongEntry": 7,
+          "wrongExit": 16,
+          "helped": {
+            "decisions": 83,
+            "games": 80,
+            "people": 80
+          },
+          "harmed": {
+            "decisions": 23,
+            "games": 22,
+            "people": 22
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        },
+        "actual": {
+          "before": {
+            "fp": 74,
+            "fn": 23,
+            "total": 97
+          },
+          "next": {
+            "fp": 28,
+            "fn": 13,
+            "total": 41
+          },
+          "fixed": 71,
+          "broke": 15,
+          "net": 56,
+          "fixedEntry": 19,
+          "fixedExit": 52,
+          "wrongEntry": 6,
+          "wrongExit": 9,
+          "helped": {
+            "decisions": 71,
+            "games": 69,
+            "people": 69
+          },
+          "harmed": {
+            "decisions": 15,
+            "games": 14,
+            "people": 14
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        }
+      },
+      "supplement": {
+        "decisions": 5,
+        "games": 4,
+        "people": 4,
+        "replayed": 0,
+        "guaranteedEqual": 5,
+        "bookMatches": 0,
+        "unresolved": 0,
+        "conservativeNet": 0,
+        "preliminary": {
+          "before": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "next": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "fixed": 0,
+          "broke": 0,
+          "net": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "next": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "fixed": 0,
+          "broke": 0,
+          "net": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "retained": {
+        "decisions": 898,
+        "games": 796,
+        "people": 796,
+        "replayed": 214,
+        "guaranteedEqual": 684,
+        "bookMatches": 5,
+        "unresolved": 0,
+        "conservativeNet": 61,
+        "preliminary": {
+          "before": {
+            "fp": 94,
+            "fn": 32,
+            "total": 126
+          },
+          "next": {
+            "fp": 38,
+            "fn": 24,
+            "total": 62
+          },
+          "fixed": 92,
+          "broke": 28,
+          "net": 64,
+          "fixedEntry": 26,
+          "fixedExit": 66,
+          "wrongEntry": 10,
+          "wrongExit": 18,
+          "helped": {
+            "decisions": 92,
+            "games": 89,
+            "people": 89
+          },
+          "harmed": {
+            "decisions": 28,
+            "games": 27,
+            "people": 27
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        },
+        "actual": {
+          "before": {
+            "fp": 87,
+            "fn": 27,
+            "total": 114
+          },
+          "next": {
+            "fp": 38,
+            "fn": 15,
+            "total": 53
+          },
+          "fixed": 81,
+          "broke": 20,
+          "net": 61,
+          "fixedEntry": 23,
+          "fixedExit": 58,
+          "wrongEntry": 9,
+          "wrongExit": 11,
+          "helped": {
+            "decisions": 81,
+            "games": 79,
+            "people": 79
+          },
+          "harmed": {
+            "decisions": 20,
+            "games": 19,
+            "people": 19
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        }
+      },
+      "top": {
+        "decisions": 520,
+        "games": 488,
+        "people": 488,
+        "replayed": 131,
+        "guaranteedEqual": 389,
+        "bookMatches": 4,
+        "unresolved": 0,
+        "conservativeNet": 28,
+        "preliminary": {
+          "before": {
+            "fp": 59,
+            "fn": 7,
+            "total": 66
+          },
+          "next": {
+            "fp": 23,
+            "fn": 10,
+            "total": 33
+          },
+          "fixed": 43,
+          "broke": 10,
+          "net": 33,
+          "fixedEntry": 5,
+          "fixedExit": 38,
+          "wrongEntry": 2,
+          "wrongExit": 8,
+          "helped": {
+            "decisions": 43,
+            "games": 42,
+            "people": 42
+          },
+          "harmed": {
+            "decisions": 10,
+            "games": 10,
+            "people": 10
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 44,
+            "fn": 7,
+            "total": 51
+          },
+          "next": {
+            "fp": 19,
+            "fn": 4,
+            "total": 23
+          },
+          "fixed": 32,
+          "broke": 4,
+          "net": 28,
+          "fixedEntry": 5,
+          "fixedExit": 27,
+          "wrongEntry": 2,
+          "wrongExit": 2,
+          "helped": {
+            "decisions": 32,
+            "games": 32,
+            "people": 32
+          },
+          "harmed": {
+            "decisions": 4,
+            "games": 4,
+            "people": 4
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "nonTop": {
+        "decisions": 386,
+        "games": 355,
+        "people": 355,
+        "replayed": 86,
+        "guaranteedEqual": 300,
+        "bookMatches": 1,
+        "unresolved": 0,
+        "conservativeNet": 33,
+        "preliminary": {
+          "before": {
+            "fp": 35,
+            "fn": 25,
+            "total": 60
+          },
+          "next": {
+            "fp": 15,
+            "fn": 15,
+            "total": 30
+          },
+          "fixed": 49,
+          "broke": 19,
+          "net": 30,
+          "fixedEntry": 21,
+          "fixedExit": 28,
+          "wrongEntry": 8,
+          "wrongExit": 11,
+          "helped": {
+            "decisions": 49,
+            "games": 48,
+            "people": 48
+          },
+          "harmed": {
+            "decisions": 19,
+            "games": 18,
+            "people": 18
+          },
+          "mixed": 1,
+          "mixedGames": 1
+        },
+        "actual": {
+          "before": {
+            "fp": 43,
+            "fn": 20,
+            "total": 63
+          },
+          "next": {
+            "fp": 19,
+            "fn": 11,
+            "total": 30
+          },
+          "fixed": 49,
+          "broke": 16,
+          "net": 33,
+          "fixedEntry": 18,
+          "fixedExit": 31,
+          "wrongEntry": 7,
+          "wrongExit": 9,
+          "helped": {
+            "decisions": 49,
+            "games": 48,
+            "people": 48
+          },
+          "harmed": {
+            "decisions": 16,
+            "games": 15,
+            "people": 15
+          },
+          "mixed": 1,
+          "mixedGames": 1
+        }
+      },
+      "ordinary": {
+        "decisions": 409,
+        "games": 382,
+        "people": 382,
+        "replayed": 130,
+        "guaranteedEqual": 279,
+        "bookMatches": 4,
+        "unresolved": 0,
+        "conservativeNet": 47,
+        "preliminary": {
+          "before": {
+            "fp": 64,
+            "fn": 0,
+            "total": 64
+          },
+          "next": {
+            "fp": 18,
+            "fn": 17,
+            "total": 35
+          },
+          "fixed": 46,
+          "broke": 17,
+          "net": 29,
+          "fixedEntry": 0,
+          "fixedExit": 46,
+          "wrongEntry": 0,
+          "wrongExit": 17,
+          "helped": {
+            "decisions": 46,
+            "games": 46,
+            "people": 46
+          },
+          "harmed": {
+            "decisions": 17,
+            "games": 16,
+            "people": 16
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 87,
+            "fn": 0,
+            "total": 87
+          },
+          "next": {
+            "fp": 29,
+            "fn": 11,
+            "total": 40
+          },
+          "fixed": 58,
+          "broke": 11,
+          "net": 47,
+          "fixedEntry": 0,
+          "fixedExit": 58,
+          "wrongEntry": 0,
+          "wrongExit": 11,
+          "helped": {
+            "decisions": 58,
+            "games": 58,
+            "people": 58
+          },
+          "harmed": {
+            "decisions": 11,
+            "games": 10,
+            "people": 10
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "decisive": {
+        "decisions": 178,
+        "games": 172,
+        "people": 172,
+        "replayed": 45,
+        "guaranteedEqual": 133,
+        "bookMatches": 0,
+        "unresolved": 0,
+        "conservativeNet": 0,
+        "preliminary": {
+          "before": {
+            "fp": 30,
+            "fn": 0,
+            "total": 30
+          },
+          "next": {
+            "fp": 10,
+            "fn": 2,
+            "total": 12
+          },
+          "fixed": 20,
+          "broke": 2,
+          "net": 18,
+          "fixedEntry": 0,
+          "fixedExit": 20,
+          "wrongEntry": 0,
+          "wrongExit": 2,
+          "helped": {
+            "decisions": 20,
+            "games": 19,
+            "people": 19
+          },
+          "harmed": {
+            "decisions": 2,
+            "games": 2,
+            "people": 2
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "next": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "fixed": 0,
+          "broke": 0,
+          "net": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "near": {
+        "decisions": 319,
+        "games": 293,
+        "people": 293,
+        "replayed": 42,
+        "guaranteedEqual": 277,
+        "bookMatches": 1,
+        "unresolved": 0,
+        "conservativeNet": 14,
+        "preliminary": {
+          "before": {
+            "fp": 0,
+            "fn": 32,
+            "total": 32
+          },
+          "next": {
+            "fp": 10,
+            "fn": 6,
+            "total": 16
+          },
+          "fixed": 26,
+          "broke": 10,
+          "net": 16,
+          "fixedEntry": 26,
+          "fixedExit": 0,
+          "wrongEntry": 10,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 26,
+            "games": 25,
+            "people": 25
+          },
+          "harmed": {
+            "decisions": 10,
+            "games": 10,
+            "people": 10
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 0,
+            "fn": 27,
+            "total": 27
+          },
+          "next": {
+            "fp": 9,
+            "fn": 4,
+            "total": 13
+          },
+          "fixed": 23,
+          "broke": 9,
+          "net": 14,
+          "fixedEntry": 23,
+          "fixedExit": 0,
+          "wrongEntry": 9,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 23,
+            "games": 22,
+            "people": 22
+          },
+          "harmed": {
+            "decisions": 9,
+            "games": 9,
+            "people": 9
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      }
+    },
+    "bands": {
+      "below": {
+        "decisions": 19,
+        "games": 17,
+        "people": 17,
+        "replayed": 2,
+        "guaranteedEqual": 17,
+        "bookMatches": 0,
+        "unresolved": 0,
+        "conservativeNet": 0,
+        "preliminary": {
+          "before": {
+            "fp": 2,
+            "fn": 0,
+            "total": 2
+          },
+          "next": {
+            "fp": 2,
+            "fn": 0,
+            "total": 2
+          },
+          "fixed": 0,
+          "broke": 0,
+          "net": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "next": {
+            "fp": 0,
+            "fn": 0,
+            "total": 0
+          },
+          "fixed": 0,
+          "broke": 0,
+          "net": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "lower": {
+        "decisions": 57,
+        "games": 47,
+        "people": 47,
+        "replayed": 11,
+        "guaranteedEqual": 46,
+        "bookMatches": 0,
+        "unresolved": 0,
+        "conservativeNet": 6,
+        "preliminary": {
+          "before": {
+            "fp": 4,
+            "fn": 2,
+            "total": 6
+          },
+          "next": {
+            "fp": 1,
+            "fn": 0,
+            "total": 1
+          },
+          "fixed": 5,
+          "broke": 0,
+          "net": 5,
+          "fixedEntry": 2,
+          "fixedExit": 3,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 5,
+            "games": 5,
+            "people": 5
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 7,
+            "fn": 2,
+            "total": 9
+          },
+          "next": {
+            "fp": 3,
+            "fn": 0,
+            "total": 3
+          },
+          "fixed": 6,
+          "broke": 0,
+          "net": 6,
+          "fixedEntry": 2,
+          "fixedExit": 4,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "helped": {
+            "decisions": 6,
+            "games": 6,
+            "people": 6
+          },
+          "harmed": {
+            "decisions": 0,
+            "games": 0,
+            "people": 0
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "midLow": {
+        "decisions": 248,
+        "games": 216,
+        "people": 216,
+        "replayed": 63,
+        "guaranteedEqual": 185,
+        "bookMatches": 1,
+        "unresolved": 0,
+        "conservativeNet": 14,
+        "preliminary": {
+          "before": {
+            "fp": 30,
+            "fn": 6,
+            "total": 36
+          },
+          "next": {
+            "fp": 9,
+            "fn": 4,
+            "total": 13
+          },
+          "fixed": 29,
+          "broke": 6,
+          "net": 23,
+          "fixedEntry": 4,
+          "fixedExit": 25,
+          "wrongEntry": 4,
+          "wrongExit": 2,
+          "helped": {
+            "decisions": 29,
+            "games": 27,
+            "people": 27
+          },
+          "harmed": {
+            "decisions": 6,
+            "games": 6,
+            "people": 6
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        },
+        "actual": {
+          "before": {
+            "fp": 21,
+            "fn": 4,
+            "total": 25
+          },
+          "next": {
+            "fp": 9,
+            "fn": 2,
+            "total": 11
+          },
+          "fixed": 19,
+          "broke": 5,
+          "net": 14,
+          "fixedEntry": 3,
+          "fixedExit": 16,
+          "wrongEntry": 4,
+          "wrongExit": 1,
+          "helped": {
+            "decisions": 19,
+            "games": 18,
+            "people": 18
+          },
+          "harmed": {
+            "decisions": 5,
+            "games": 5,
+            "people": 5
+          },
+          "mixed": 2,
+          "mixedGames": 2
+        }
+      },
+      "midHigh": {
+        "decisions": 304,
+        "games": 276,
+        "people": 276,
+        "replayed": 75,
+        "guaranteedEqual": 229,
+        "bookMatches": 3,
+        "unresolved": 0,
+        "conservativeNet": 19,
+        "preliminary": {
+          "before": {
+            "fp": 32,
+            "fn": 15,
+            "total": 47
+          },
+          "next": {
+            "fp": 15,
+            "fn": 12,
+            "total": 27
+          },
+          "fixed": 31,
+          "broke": 11,
+          "net": 20,
+          "fixedEntry": 11,
+          "fixedExit": 20,
+          "wrongEntry": 3,
+          "wrongExit": 8,
+          "helped": {
+            "decisions": 31,
+            "games": 31,
+            "people": 31
+          },
+          "harmed": {
+            "decisions": 11,
+            "games": 10,
+            "people": 10
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 28,
+            "fn": 12,
+            "total": 40
+          },
+          "next": {
+            "fp": 12,
+            "fn": 9,
+            "total": 21
+          },
+          "fixed": 27,
+          "broke": 8,
+          "net": 19,
+          "fixedEntry": 9,
+          "fixedExit": 18,
+          "wrongEntry": 2,
+          "wrongExit": 6,
+          "helped": {
+            "decisions": 27,
+            "games": 27,
+            "people": 27
+          },
+          "harmed": {
+            "decisions": 8,
+            "games": 7,
+            "people": 7
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "upper": {
+        "decisions": 143,
+        "games": 129,
+        "people": 129,
+        "replayed": 36,
+        "guaranteedEqual": 107,
+        "bookMatches": 1,
+        "unresolved": 0,
+        "conservativeNet": 17,
+        "preliminary": {
+          "before": {
+            "fp": 14,
+            "fn": 5,
+            "total": 19
+          },
+          "next": {
+            "fp": 1,
+            "fn": 6,
+            "total": 7
+          },
+          "fixed": 18,
+          "broke": 6,
+          "net": 12,
+          "fixedEntry": 5,
+          "fixedExit": 13,
+          "wrongEntry": 0,
+          "wrongExit": 6,
+          "helped": {
+            "decisions": 18,
+            "games": 17,
+            "people": 17
+          },
+          "harmed": {
+            "decisions": 6,
+            "games": 6,
+            "people": 6
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 18,
+            "fn": 5,
+            "total": 23
+          },
+          "next": {
+            "fp": 4,
+            "fn": 2,
+            "total": 6
+          },
+          "fixed": 19,
+          "broke": 2,
+          "net": 17,
+          "fixedEntry": 5,
+          "fixedExit": 14,
+          "wrongEntry": 0,
+          "wrongExit": 2,
+          "helped": {
+            "decisions": 19,
+            "games": 18,
+            "people": 18
+          },
+          "harmed": {
+            "decisions": 2,
+            "games": 2,
+            "people": 2
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      },
+      "high": {
+        "decisions": 130,
+        "games": 114,
+        "people": 114,
+        "replayed": 30,
+        "guaranteedEqual": 100,
+        "bookMatches": 0,
+        "unresolved": 0,
+        "conservativeNet": 5,
+        "preliminary": {
+          "before": {
+            "fp": 12,
+            "fn": 4,
+            "total": 16
+          },
+          "next": {
+            "fp": 10,
+            "fn": 3,
+            "total": 13
+          },
+          "fixed": 9,
+          "broke": 6,
+          "net": 3,
+          "fixedEntry": 4,
+          "fixedExit": 5,
+          "wrongEntry": 3,
+          "wrongExit": 3,
+          "helped": {
+            "decisions": 9,
+            "games": 9,
+            "people": 9
+          },
+          "harmed": {
+            "decisions": 6,
+            "games": 6,
+            "people": 6
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        },
+        "actual": {
+          "before": {
+            "fp": 13,
+            "fn": 4,
+            "total": 17
+          },
+          "next": {
+            "fp": 10,
+            "fn": 2,
+            "total": 12
+          },
+          "fixed": 10,
+          "broke": 5,
+          "net": 5,
+          "fixedEntry": 4,
+          "fixedExit": 6,
+          "wrongEntry": 3,
+          "wrongExit": 2,
+          "helped": {
+            "decisions": 10,
+            "games": 10,
+            "people": 10
+          },
+          "harmed": {
+            "decisions": 5,
+            "games": 5,
+            "people": 5
+          },
+          "mixed": 0,
+          "mixedGames": 0
+        }
+      }
+    },
+    "intervals": {
+      "all": {
+        "n": 803,
+        "total": 61,
+        "mean": 0.0759651307596513,
+        "lower": 0.05105853051058531,
+        "upper": 0.099626400996264
+      },
+      "under": {
+        "n": 689,
+        "total": 56,
+        "mean": 0.08127721335268505,
+        "lower": 0.055152394775036286,
+        "upper": 0.10595065312046444
+      }
+    },
+    "transition": {
+      "fixed": {
+        "fixed": 69,
+        "broke": 1,
+        "agreement": 22,
+        "persistent": 0
+      },
+      "broke": {
+        "fixed": 3,
+        "broke": 19,
+        "agreement": 7,
+        "persistent": 0
+      },
+      "agreement": {
+        "fixed": 7,
+        "broke": 0,
+        "agreement": 730,
+        "persistent": 14
+      },
+      "persistent": {
+        "fixed": 2,
+        "broke": 0,
+        "agreement": 13,
+        "persistent": 19
+      }
+    },
+    "replayedOnly": {
+      "from": {
+        "book": 5,
+        "direct": 126,
+        "awards": 132,
+        "requested": 45,
+        "accepted": 45,
+        "pending": 0,
+        "topChanged": 28,
+        "mateChanged": 0
+      },
+      "middle": {
+        "book": 5,
+        "direct": 68,
+        "awards": 95,
+        "requested": 56,
+        "accepted": 56,
+        "pending": 0,
+        "topChanged": 15,
+        "mateChanged": 1
+      },
+      "final": {
+        "book": 4,
+        "direct": 40,
+        "awards": 72,
+        "requested": 70,
+        "accepted": 70,
+        "pending": 0,
+        "topChanged": 10,
+        "mateChanged": 5
+      }
+    },
+    "gates": {
+      "gain": true,
+      "under": true,
+      "ratio": true,
+      "fp": true,
+      "fn": true,
+      "generalUnder": true,
+      "retained": true,
+      "interval": true,
+      "unresolved": true
+    },
+    "pass": true
+  },
+  "pass": true,
+  "preliminary": {
+    "all": {
+      "original": {
+        "n": 906,
+        "games": 803,
+        "people": 803,
+        "checked": 0,
+        "top": 520,
+        "both": 493,
+        "neither": 287,
+        "falsePositive": 94,
+        "falseNegative": 32,
+        "rerouted": 54,
+        "fixed": 0,
+        "broke": 0,
+        "helped": 0,
+        "harmed": 0,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 0,
+        "wrongEntry": 0,
+        "wrongExit": 0,
+        "net": 0
+      },
+      "current": {
+        "n": 906,
+        "games": 803,
+        "people": 803,
+        "checked": 587,
+        "top": 520,
+        "both": 474,
+        "neither": 353,
+        "falsePositive": 28,
+        "falseNegative": 51,
+        "rerouted": 23,
+        "fixed": 66,
+        "broke": 19,
+        "helped": 65,
+        "harmed": 18,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 66,
+        "wrongEntry": 0,
+        "wrongExit": 19,
+        "net": 47
+      },
+      "ordinary": {
+        "n": 906,
+        "games": 803,
+        "people": 803,
+        "checked": 409,
+        "top": 520,
+        "both": 476,
+        "neither": 333,
+        "falsePositive": 48,
+        "falseNegative": 49,
+        "rerouted": 21,
+        "fixed": 46,
+        "broke": 17,
+        "helped": 46,
+        "harmed": 16,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 46,
+        "wrongEntry": 0,
+        "wrongExit": 17,
+        "net": 29
+      },
+      "wide": {
+        "n": 906,
+        "games": 803,
+        "people": 803,
+        "checked": 906,
+        "top": 520,
+        "both": 500,
+        "neither": 343,
+        "falsePositive": 38,
+        "falseNegative": 25,
+        "rerouted": 24,
+        "fixed": 92,
+        "broke": 29,
+        "helped": 89,
+        "harmed": 28,
+        "mixed": 2,
+        "fixedEntry": 26,
+        "fixedExit": 66,
+        "wrongEntry": 10,
+        "wrongExit": 19,
+        "net": 63
+      }
+    },
+    "under": {
+      "original": {
+        "n": 776,
+        "games": 689,
+        "people": 689,
+        "checked": 0,
+        "top": 441,
+        "both": 414,
+        "neither": 252,
+        "falsePositive": 82,
+        "falseNegative": 28,
+        "rerouted": 47,
+        "fixed": 0,
+        "broke": 0,
+        "helped": 0,
+        "harmed": 0,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 0,
+        "wrongEntry": 0,
+        "wrongExit": 0,
+        "net": 0
+      },
+      "current": {
+        "n": 776,
+        "games": 689,
+        "people": 689,
+        "checked": 496,
+        "top": 441,
+        "both": 398,
+        "neither": 313,
+        "falsePositive": 21,
+        "falseNegative": 44,
+        "rerouted": 19,
+        "fixed": 61,
+        "broke": 16,
+        "helped": 60,
+        "harmed": 15,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 61,
+        "wrongEntry": 0,
+        "wrongExit": 16,
+        "net": 45
+      },
+      "ordinary": {
+        "n": 776,
+        "games": 689,
+        "people": 689,
+        "checked": 341,
+        "top": 441,
+        "both": 400,
+        "neither": 294,
+        "falsePositive": 40,
+        "falseNegative": 42,
+        "rerouted": 18,
+        "fixed": 42,
+        "broke": 14,
+        "helped": 42,
+        "harmed": 13,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 42,
+        "wrongEntry": 0,
+        "wrongExit": 14,
+        "net": 28
+      },
+      "wide": {
+        "n": 776,
+        "games": 689,
+        "people": 689,
+        "checked": 776,
+        "top": 441,
+        "both": 420,
+        "neither": 306,
+        "falsePositive": 28,
+        "falseNegative": 22,
+        "rerouted": 20,
+        "fixed": 83,
+        "broke": 23,
+        "helped": 80,
+        "harmed": 22,
+        "mixed": 2,
+        "fixedEntry": 22,
+        "fixedExit": 61,
+        "wrongEntry": 7,
+        "wrongExit": 16,
+        "net": 60
+      }
+    },
+    "general": {
+      "original": {
+        "n": 901,
+        "games": 799,
+        "people": 799,
+        "checked": 0,
+        "top": 520,
+        "both": 492,
+        "neither": 283,
+        "falsePositive": 94,
+        "falseNegative": 32,
+        "rerouted": 54,
+        "fixed": 0,
+        "broke": 0,
+        "helped": 0,
+        "harmed": 0,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 0,
+        "wrongEntry": 0,
+        "wrongExit": 0,
+        "net": 0
+      },
+      "current": {
+        "n": 901,
+        "games": 799,
+        "people": 799,
+        "checked": 586,
+        "top": 520,
+        "both": 473,
+        "neither": 349,
+        "falsePositive": 28,
+        "falseNegative": 51,
+        "rerouted": 23,
+        "fixed": 66,
+        "broke": 19,
+        "helped": 65,
+        "harmed": 18,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 66,
+        "wrongEntry": 0,
+        "wrongExit": 19,
+        "net": 47
+      },
+      "ordinary": {
+        "n": 901,
+        "games": 799,
+        "people": 799,
+        "checked": 408,
+        "top": 520,
+        "both": 475,
+        "neither": 329,
+        "falsePositive": 48,
+        "falseNegative": 49,
+        "rerouted": 21,
+        "fixed": 46,
+        "broke": 17,
+        "helped": 46,
+        "harmed": 16,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 46,
+        "wrongEntry": 0,
+        "wrongExit": 17,
+        "net": 29
+      },
+      "wide": {
+        "n": 901,
+        "games": 799,
+        "people": 799,
+        "checked": 901,
+        "top": 520,
+        "both": 499,
+        "neither": 339,
+        "falsePositive": 38,
+        "falseNegative": 25,
+        "rerouted": 24,
+        "fixed": 92,
+        "broke": 29,
+        "helped": 89,
+        "harmed": 28,
+        "mixed": 2,
+        "fixedEntry": 26,
+        "fixedExit": 66,
+        "wrongEntry": 10,
+        "wrongExit": 19,
+        "net": 63
+      }
+    },
+    "candidate": {
+      "original": {
+        "n": 898,
+        "games": 796,
+        "people": 796,
+        "checked": 0,
+        "top": 514,
+        "both": 485,
+        "neither": 287,
+        "falsePositive": 94,
+        "falseNegative": 32,
+        "rerouted": 54,
+        "fixed": 0,
+        "broke": 0,
+        "helped": 0,
+        "harmed": 0,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 0,
+        "wrongEntry": 0,
+        "wrongExit": 0,
+        "net": 0
+      },
+      "current": {
+        "n": 898,
+        "games": 796,
+        "people": 796,
+        "checked": 579,
+        "top": 514,
+        "both": 467,
+        "neither": 353,
+        "falsePositive": 28,
+        "falseNegative": 50,
+        "rerouted": 23,
+        "fixed": 66,
+        "broke": 18,
+        "helped": 65,
+        "harmed": 17,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 66,
+        "wrongEntry": 0,
+        "wrongExit": 18,
+        "net": 48
+      },
+      "ordinary": {
+        "n": 898,
+        "games": 796,
+        "people": 796,
+        "checked": 405,
+        "top": 514,
+        "both": 468,
+        "neither": 333,
+        "falsePositive": 48,
+        "falseNegative": 49,
+        "rerouted": 21,
+        "fixed": 46,
+        "broke": 17,
+        "helped": 46,
+        "harmed": 16,
+        "mixed": 0,
+        "fixedEntry": 0,
+        "fixedExit": 46,
+        "wrongEntry": 0,
+        "wrongExit": 17,
+        "net": 29
+      },
+      "wide": {
+        "n": 898,
+        "games": 796,
+        "people": 796,
+        "checked": 898,
+        "top": 514,
+        "both": 493,
+        "neither": 343,
+        "falsePositive": 38,
+        "falseNegative": 24,
+        "rerouted": 24,
+        "fixed": 92,
+        "broke": 28,
+        "helped": 89,
+        "harmed": 27,
+        "mixed": 2,
+        "fixedEntry": 26,
+        "fixedExit": 66,
+        "wrongEntry": 10,
+        "wrongExit": 18,
+        "net": 64
+      }
+    },
+    "checks": {
+      "current": {
+        "gates": {
+          "net": true,
+          "under": true,
+          "ratio": true,
+          "positive": true,
+          "negative": false,
+          "after": true,
+          "share": true,
+          "tail": true
+        },
+        "pass": false
+      },
+      "ordinary": {
+        "gates": {
+          "net": true,
+          "under": true,
+          "ratio": true,
+          "positive": true,
+          "negative": false,
+          "after": true,
+          "share": true,
+          "tail": true
+        },
+        "pass": false
+      },
+      "wide": {
+        "gates": {
+          "net": true,
+          "under": true,
+          "ratio": true,
+          "positive": true,
+          "negative": true,
+          "after": true,
+          "share": true,
+          "tail": true
+        },
+        "pass": true
+      }
+    },
+    "byOriginal": {
+      "ordinary": {
+        "original": {
+          "n": 409,
+          "games": 382,
+          "people": 382,
+          "checked": 0,
+          "top": 298,
+          "both": 345,
+          "neither": 0,
+          "falsePositive": 64,
+          "falseNegative": 0,
+          "rerouted": 52,
+          "fixed": 0,
+          "broke": 0,
+          "helped": 0,
+          "harmed": 0,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "net": 0
+        },
+        "current": {
+          "n": 409,
+          "games": 382,
+          "people": 382,
+          "checked": 409,
+          "top": 298,
+          "both": 328,
+          "neither": 46,
+          "falsePositive": 18,
+          "falseNegative": 17,
+          "rerouted": 19,
+          "fixed": 46,
+          "broke": 17,
+          "helped": 46,
+          "harmed": 16,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 46,
+          "wrongEntry": 0,
+          "wrongExit": 17,
+          "net": 29
+        },
+        "ordinary": {
+          "n": 409,
+          "games": 382,
+          "people": 382,
+          "checked": 409,
+          "top": 298,
+          "both": 328,
+          "neither": 46,
+          "falsePositive": 18,
+          "falseNegative": 17,
+          "rerouted": 19,
+          "fixed": 46,
+          "broke": 17,
+          "helped": 46,
+          "harmed": 16,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 46,
+          "wrongEntry": 0,
+          "wrongExit": 17,
+          "net": 29
+        },
+        "wide": {
+          "n": 409,
+          "games": 382,
+          "people": 382,
+          "checked": 409,
+          "top": 298,
+          "both": 328,
+          "neither": 46,
+          "falsePositive": 18,
+          "falseNegative": 17,
+          "rerouted": 19,
+          "fixed": 46,
+          "broke": 17,
+          "helped": 46,
+          "harmed": 16,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 46,
+          "wrongEntry": 0,
+          "wrongExit": 17,
+          "net": 29
+        }
+      },
+      "decisive": {
+        "original": {
+          "n": 178,
+          "games": 172,
+          "people": 172,
+          "checked": 0,
+          "top": 178,
+          "both": 148,
+          "neither": 0,
+          "falsePositive": 30,
+          "falseNegative": 0,
+          "rerouted": 2,
+          "fixed": 0,
+          "broke": 0,
+          "helped": 0,
+          "harmed": 0,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "net": 0
+        },
+        "current": {
+          "n": 178,
+          "games": 172,
+          "people": 172,
+          "checked": 178,
+          "top": 178,
+          "both": 146,
+          "neither": 20,
+          "falsePositive": 10,
+          "falseNegative": 2,
+          "rerouted": 4,
+          "fixed": 20,
+          "broke": 2,
+          "helped": 19,
+          "harmed": 2,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 20,
+          "wrongEntry": 0,
+          "wrongExit": 2,
+          "net": 18
+        },
+        "ordinary": {
+          "n": 178,
+          "games": 172,
+          "people": 172,
+          "checked": 0,
+          "top": 178,
+          "both": 148,
+          "neither": 0,
+          "falsePositive": 30,
+          "falseNegative": 0,
+          "rerouted": 2,
+          "fixed": 0,
+          "broke": 0,
+          "helped": 0,
+          "harmed": 0,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "net": 0
+        },
+        "wide": {
+          "n": 178,
+          "games": 172,
+          "people": 172,
+          "checked": 178,
+          "top": 178,
+          "both": 146,
+          "neither": 20,
+          "falsePositive": 10,
+          "falseNegative": 2,
+          "rerouted": 4,
+          "fixed": 20,
+          "broke": 2,
+          "helped": 19,
+          "harmed": 2,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 20,
+          "wrongEntry": 0,
+          "wrongExit": 2,
+          "net": 18
+        }
+      },
+      "near": {
+        "original": {
+          "n": 319,
+          "games": 293,
+          "people": 293,
+          "checked": 0,
+          "top": 44,
+          "both": 0,
+          "neither": 287,
+          "falsePositive": 0,
+          "falseNegative": 32,
+          "rerouted": 0,
+          "fixed": 0,
+          "broke": 0,
+          "helped": 0,
+          "harmed": 0,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "net": 0
+        },
+        "current": {
+          "n": 319,
+          "games": 293,
+          "people": 293,
+          "checked": 0,
+          "top": 44,
+          "both": 0,
+          "neither": 287,
+          "falsePositive": 0,
+          "falseNegative": 32,
+          "rerouted": 0,
+          "fixed": 0,
+          "broke": 0,
+          "helped": 0,
+          "harmed": 0,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "net": 0
+        },
+        "ordinary": {
+          "n": 319,
+          "games": 293,
+          "people": 293,
+          "checked": 0,
+          "top": 44,
+          "both": 0,
+          "neither": 287,
+          "falsePositive": 0,
+          "falseNegative": 32,
+          "rerouted": 0,
+          "fixed": 0,
+          "broke": 0,
+          "helped": 0,
+          "harmed": 0,
+          "mixed": 0,
+          "fixedEntry": 0,
+          "fixedExit": 0,
+          "wrongEntry": 0,
+          "wrongExit": 0,
+          "net": 0
+        },
+        "wide": {
+          "n": 319,
+          "games": 293,
+          "people": 293,
+          "checked": 319,
+          "top": 44,
+          "both": 26,
+          "neither": 277,
+          "falsePositive": 10,
+          "falseNegative": 6,
+          "rerouted": 1,
+          "fixed": 26,
+          "broke": 10,
+          "helped": 25,
+          "harmed": 10,
+          "mixed": 0,
+          "fixedEntry": 26,
+          "fixedExit": 0,
+          "wrongEntry": 10,
+          "wrongExit": 0,
+          "net": 16
+        }
+      }
+    },
+    "primary": {
+      "all": {
+        "n": 803,
+        "total": 63,
+        "mean": 0.0784557907845579,
+        "lower": 0.05105853051058531,
+        "upper": 0.10460772104607721
+      },
+      "under": {
+        "n": 689,
+        "total": 60,
+        "mean": 0.08708272859216255,
+        "lower": 0.05805515239477504,
+        "upper": 0.11465892597968069
+      },
+      "detailChanges": 0,
+      "pass": true
+    }
+  }
+}

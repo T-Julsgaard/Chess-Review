@@ -1,6 +1,11 @@
 # E351 · July tactical replication
 
-2027-01-01 · [Locked protocol](plan.md) · **Incomplete**
+2027-01-01 · [Locked protocol](plan.md) · **Original deadline failed twice**
+
+[The separately frozen E365 amendment](../E365-extended-verification/RESULT.md)
+completed both registered stages under a longer secondary deadline.
+Final disagreements fell from 114 to 53. Details below concern the
+original incomplete attempts only.
 
 At `c4c1b959`, both guarded clean registrations matched on 8,015
 first games and 906 decisions. They took 1,989 and 1,947 seconds.
@@ -18,9 +23,9 @@ twice at the 15-second per-operation limit in E326's depth 16,
 MultiPV 2 check. The second attempt reused validated checkpoints.
 No failed query counted as a classification. There are no final
 outcomes. Preserve both registrations and the frozen deeper evidence.
-Before another attempt, register a bounded extension to the research
-timeout with identical engine settings, position histories, sample,
-decisions and comparison rules. Keep the 40-minute phase budget.
+E365 registered a bounded extension to the research timeout with
+identical engine settings, position histories, sample, decisions,
+comparison rules and 40-minute phase budget.
 
 ## Original commands
 

@@ -1,0 +1,37 @@
+{
+  "stage": "main",
+  "durationMs": 118911,
+  "deep": {
+    "projected": 6115.5,
+    "ms": 6586
+  },
+  "app": {
+    "pilot": [
+      {
+        "name": "app",
+        "count": 167,
+        "n": 6,
+        "ms": 583.266300000003
+      },
+      {
+        "name": "verify",
+        "count": 30,
+        "n": 6,
+        "ms": 4425.115000000005
+      },
+      {
+        "name": "recover",
+        "count": 20,
+        "n": 6,
+        "ms": 3937.586700000007
+      }
+    ],
+    "projected": 52104.10935000014,
+    "ms": 81735
+  },
+  "freshVerifications": 50,
+  "over15s": 1,
+  "maxVerificationMs": 18682.306600000004,
+  "maxExitMs": 6.936100000006263,
+  "peakKiB": 775200
+}

@@ -4,6 +4,11 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Eighteenth round · 2027-01-01
+
+* [Independent July replay](../../../research/experiments/E365-extended-verification/RESULT.md) confirmed fewer Brilliant differences against the 1M SF19 comparison. Across 906 decisions the selective 200k policy corrected 81, introduced 20 and left no unresolved requests. Below 2000, disagreements fell from 97 to 41. The reference shares the same engine and cannot certify human judgment.
+* The selective policy adds 3.18% in requested nodes across 8,015 first games, excluding verification. One secondary search in each pass took over 15 seconds. Measure actual review delay and interruption costs before considering a prototype. [Browser queue recovery](../../../research/experiments/E366-browser-queue/plan.md) checks a separate failure mode with scripted workers.
+
 ## Seventeenth round · 2027-01-01
 
 * [Adaptive training](../../../research/experiments/E362-band-regret/RESULT.md) reduced beginner errors substantially but increased intermediate error by 8.16 points overall against the three-game control. Retain the control.

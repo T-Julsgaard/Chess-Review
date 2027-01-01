@@ -1,0 +1,55 @@
+{
+  "stage": "main",
+  "registration": "d343cc3b4b1549757ea0f787dfc7d70fe8180e304a751a94a4eb9da31ea3d062",
+  "prior": {
+    "E329-brilliant-depth": {
+      "bound": {
+        "research/experiments/E329-brilliant-depth/main.json": "d3f0cf7da14710641a43d7162b70a645c0045c082b48e452ddd91b2070df7d8b",
+        "research/experiments/E329-brilliant-depth/replay.json": "04f3906c12e40a26ad5e67cff7485a5e9c2f72dae186970ffd25bcb8b2b27e14",
+        "research/experiments/E329-brilliant-depth/results.json": "85c7b1c3a0163ae4f2c25975c0da3e9bf7e1276d2c38af141092a7c9fded3c91"
+      },
+      "proof": {
+        "bytes": 49954,
+        "sha256": "651a40811df4cd069e0dabf6467434ca66a2987ba4ec66a6ae0fed28c9811153",
+        "uncompressedSha256": "3cfce9bd977f7a2cc1a78a20a48e4283fadd77fc60d60351672855b4af98eaf6"
+      }
+    },
+    "E331-verification-cost": {
+      "bound": {
+        "research/experiments/E331-verification-cost/main.json": "b84855baff0df1e69f5c71dda411234d53011b6235895efa9328213762c2c1fc",
+        "research/experiments/E331-verification-cost/replay.json": "9db2c547e95b1b4c0481201b89595dc99c7097bde7634c06eae83111ceb62fdd",
+        "research/experiments/E331-verification-cost/results.json": "1fce77b105d4a1456a052a103f1550ce02b1629716050b7244d38aae21745a73"
+      },
+      "proof": {
+        "bytes": 50362,
+        "sha256": "9dae1fc1640493d94677212f59f97ae7af4f439a454bcf2189b7b5d7e9babd4c",
+        "uncompressedSha256": "bb7685ed9a3e63f92a1583eb495ea46cc824eca6aa76b3991170a7fb24191229"
+      }
+    },
+    "E333-fresh-verification": {
+      "bound": {
+        "research/experiments/E333-fresh-verification/main.json": "79a409412f5ba7caae4c46cbbc703089d344a19c632c836f99f18fc15b0628cd",
+        "research/experiments/E333-fresh-verification/replay.json": "29153156d6d77062f954797403016e082080a202458381a2c8c1b73fcd04465e",
+        "research/experiments/E333-fresh-verification/results.json": "5ede55d0ad2bac9aaff0f23ff41a6d6f24c858c05a43e50a8e958b40085dc29b"
+      },
+      "proof": {
+        "bytes": 386913,
+        "sha256": "71807ceb5e659632ae7eac4927e6e577da9ec9a719077224e733d034f5cdb549",
+        "uncompressedSha256": "ac1a0375616b60634999d05b4506f30387781616bde33aab7076312e3b9c2279"
+      }
+    },
+    "E343-deeper-awards": {
+      "bound": {
+        "research/experiments/E343-deeper-awards/main.json": "ddd1d0e915a424947c0e2f17220766f8821128a434317d885770d7b5b7ea5d76",
+        "research/experiments/E343-deeper-awards/replay.json": "c1c1807f62aa599273bdbebed93b8d2ce703f20245aa909399d1bcf4141fdea5",
+        "research/experiments/E343-deeper-awards/results.json": "5cad28634da174f1c66480cb8f1d0a6fea8b346015fbfc21e44985c66cd6c1c8"
+      },
+      "proof": {
+        "bytes": 80807,
+        "sha256": "da43654e6d560fe74f820ee0d94bba1f828f378f8b0a72eb72a46611c685e6e7",
+        "uncompressedSha256": "edd9ac539b563207c1aeaa21f6a89819888afb1df3f6f6c77a04e8ef62aca7c2"
+      }
+    }
+  },
+  "identity": "Stockfish 19 Lite WASM"
+}

@@ -1,0 +1,37 @@
+{
+  "stage": "replay",
+  "durationMs": 960306,
+  "deep": {
+    "projected": 424159,
+    "ms": 703937
+  },
+  "app": {
+    "pilot": [
+      {
+        "name": "app",
+        "count": 112,
+        "n": 6,
+        "ms": 1970.8801000000676
+      },
+      {
+        "name": "verify",
+        "count": 60,
+        "n": 6,
+        "ms": 7421.222599999979
+      },
+      {
+        "name": "recover",
+        "count": 45,
+        "n": 6,
+        "ms": 9945.852500000037
+      }
+    ],
+    "projected": 187152.881616668,
+    "ms": 215685
+  },
+  "freshVerifications": 105,
+  "over15s": 1,
+  "maxVerificationMs": 30840.97290000005,
+  "maxExitMs": 11.397700000088662,
+  "peakKiB": 777428
+}

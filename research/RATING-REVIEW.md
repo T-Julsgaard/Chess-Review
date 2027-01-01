@@ -5,7 +5,7 @@ cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
-[Game counts](RATING-COVERAGE.md) · This sprint added 115,350 distinct
+[Game counts](RATING-COVERAGE.md) · This sprint added 121,995 distinct
 games with engine evidence through D026. Repeated searches count once.
 
 **What the next decision depends on.**

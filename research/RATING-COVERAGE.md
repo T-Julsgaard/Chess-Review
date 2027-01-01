@@ -2,21 +2,26 @@
 
 2027-01-01 · Through D026 · [Readiness](RATING-REVIEW.md)
 
-**115,350 newly enrolled games received Stockfish analysis during
+**121,995 newly enrolled games received Stockfish analysis during
 the sprint** starting with [E281](experiments/E281-paired-accuracy/RESULT.md)
 and D003. Including earlier evidence in D001 and D002 brings the
-documented minimum to **117,725 distinct games**. These totals count
+documented minimum to **124,370 distinct games**. These totals count
 games with any engine evidence. Some have one position, some cover a
 single player's decisions and others have two full engine reviews.
 Each game counts once, including when later revisited at higher depth.
+
+The earlier sprint snapshot was **115,350**. The [verified E361
+collection](experiments/E361-six-games/last3-verification.json) added
+6,645 scored games on the same roster. No new enrollment. The extra
+211,776 nonforced decisions are separate from D025–D026 below.
 
 | Scope | New games enrolled or reserved | With engine evidence |
 |---|---:|---:|
 | D001–D002 earlier evidence | 2,900 | ≥2,375 |
 | D003–D016 | 28,631 | 12,031 |
-| D017–D024 | 91,811 | 28,718 |
+| D017–D024 | 91,811 | 35,363 |
 | D025–D026 | 127,482 | 74,601 |
-| Total | 250,824 | ≥117,725 |
+| Total | 250,824 | ≥124,370 |
 
 The 900 D004 follow-ups used for metadata alone bring the total
 including follow-ups to **251,724**. A broader exclusion list protects
@@ -62,7 +67,7 @@ independent test or the number of people.
 | [D014](datasets/D014-beginner-triplets/README.md) | 687 | 687 | Three per player. |
 | [D015](datasets/D015-recovery/README.md) | 1,035 | 1,035 | Three per player. |
 | [D016](datasets/D016-protected-history/README.md) | 2,940 | 1,140 | 1,800 calibration games had no new engine searches. |
-| [D017](datasets/D017-longer-history/README.md) | 13,290 | 6,645 | E298 scored three of six per player. |
+| [D017](datasets/D017-longer-history/README.md) | 13,290 | 13,290 | E298 scored the first three per player. E361 scored focal decisions for the remaining three. |
 | [D018](datasets/D018-independent-ranks/README.md) | 5,160 | 5,160 | Three per player. |
 | [D019](datasets/D019-beginner-evidence/README.md) | 3,660 | 3,660 | Single games. |
 | [D020](datasets/D020-under-800/README.md) | 1,217 | 1,217 | Under 800. |

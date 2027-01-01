@@ -1,0 +1,278 @@
+{
+  "id": "5d59fef20599669fcbee47c80c19dccb13af204388c409432b62ccb378353e80",
+  "binding": {
+    "dataset": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+    "code": {
+      "research/experiments/E281-paired-accuracy/panel.mjs": "7a2ae2c5d1a366a394e1728b2938500489e2900237566a6d8c58dd77c178ac51",
+      "research/experiments/E281-paired-accuracy/collect.mjs": "6ef084317c5db1b5b41295c3a71bfb6251ba45471433df98e51f4ec727b157d9",
+      "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+      "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+      "tools/calibration/engine-host.cjs": "1c1c1e635cc1ff43fdff8a1be921292500f79d8bbe1cff5e039934e37837b326",
+      "research/experiments/E361-six-games/admission.mjs": "405d621fc919f545ac0978fa54cb9b91fcfa429bee0773d7b9229163d20fdd4a",
+      "research/experiments/E361-six-games/plan.md": "8395e489d6b13859523dc3ead8c15e9476926d1be22d8467e5b1645d554e4a01",
+      "research/experiments/E361-six-games/analysis.md": "f1a79deb424f257a62387f9978c43816dc69c2891e79dba4e60a791eede9a6c0",
+      "research/experiments/E361-six-games/runbook.md": "b786f7b664cc4e0757ae653de9eeac3c48821ac577ad42b726fe8fe69dbe685b",
+      "research/experiments/E361-six-games/core.mjs": "f2ae584d6cac6f2a7cbee187ff6df6aae14cb334ddc7a42f0c782e7e92ed3372",
+      "research/experiments/E361-six-games/core.test.mjs": "21b238a3f80f26246bc2784f4f425e7c58a6ed58a726db5f34156aa733986551",
+      "research/experiments/E361-six-games/cache.mjs": "7c71c0eb1f30d72b52ec1707432a7660ff4d3521c1bd7fe61048706d7af8330e",
+      "research/experiments/E361-six-games/collect.mjs": "eeef5c36264fec3b91f0d0d0db59403e54bf56993611d301303c573df6f1e5c7",
+      "research/datasets/D017-longer-history/manifest.json": "175716e7c5d45285656c9d7490c2cf70be0b9888c3ca63327ac903bfee3a9984",
+      "research/datasets/D017-longer-history/registration-replay.json": "58891296a660859988936a800aa6b900bbb3c7be866405c64b75799a000be01b",
+      "research/datasets/D017-longer-history/first3-scores.json": "04fd158a53557d7e5045e3147cd3a3d8b1e228c9956f018f55433a59b2d83b10",
+      "research/experiments/E297-longer-history/panel.mjs": "653587b547128eaac54352bb291c96f8b222ec1cbd96181fdb62f5789a95d145",
+      "research/experiments/E297-longer-history/source.mjs": "6806feb4f87c57147193ed3a21b34e328d96bccf189de02e194de356d592f72e",
+      "research/experiments/E297-longer-history/prior.mjs": "88540bb9ee26bf4e9f2747bf2cf6301166c93461514f73d186885e580178da80",
+      "research/experiments/E298-performance-loss/panel.mjs": "b8471d54239927cb9d0132a1e390ad9d28c591395baafe8d9131a6d64ceb9143",
+      "research/experiments/E314-fresh-800/sparse.mjs": "1e67186ee798c48e1b69784602bf7899d93e5fc43463a97d3f9b8951c3549f0c",
+      "research/experiments/E294-decisive-mistakes/legal.mjs": "9219216b9865031424c1ebfd8bdfee30c24d9b580a4744867b44a705dea095a9",
+      "research/experiments/E008-human-quality-curves/code/queries.mjs": "d4859256401cdc1918f71cd5a1aa7d77d9ed0aa37782f010c5267730e7970758",
+      "research/experiments/E289-beginner-validation/scores.mjs": "c5e4cc51d0a59a7e6d9cff926a0abe4f0d437f9f445abeb7ca694bbe387a7aa3",
+      "research/experiments/E282-rating-models/runner.mjs": "6c576049ba3c87b4250b24b1eb7c769b614705ccdc76d44e2f3942298a14f0ec",
+      "research/experiments/E282-rating-models/compact.mjs": "61d6390c628af930b54123f6b1ed806848f182a1b8055db2b99b7195f0835cac",
+      "research/experiments/E282-rating-models/evidence.mjs": "1b2f94e1f8d3ed29628e1f71a2a856f6b87d10f560c50261aa88c97da0e51b9e",
+      "research/experiments/E282-rating-models/panel.mjs": "b682b4ae1adb93c518b51d7add7af6d780647ceb88a49270eb9bcb71c192fb01",
+      "research/experiments/E283-performance-review/fresh.mjs": "50978b94ec17abad5fb4bfd6527c7d537fe5879efe910dcffeb9c89257e77295",
+      "research/experiments/E284-high-ratings/source.mjs": "224f9ac06bdaa20e57711440f883e26ca8e927b2a4775f0bcd0405297129cb69",
+      "research/experiments/E284-high-ratings/panel.mjs": "9e75c5dd80c49341f1acadb87227115bc05ade2d809718e3a60d8a43844eb764",
+      "research/experiments/E285-engine-performance/cache.mjs": "60de917a561407c506c5da6febc4a490eb49a64fb62e3c568dd5894d5cf12779",
+      "research/experiments/E285-engine-performance/lines.mjs": "a58b689cbab9522c444360dcacfcc19806f4de51c3b7e3bf3c33fcbffc83d131"
+    },
+    "protocols": {
+      "nodes19": {
+        "path": "engine/stockfish-19-lite-single.js",
+        "config": {
+          "version": "Stockfish 19 (identity verified at UCI startup)",
+          "majorVersion": 19,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-61e7af4bb97d.nnue",
+          "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+          "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+          "budget": {
+            "kind": "nodes",
+            "value": 20000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "fdb09212ed137b44394201739fadaf5a422827a98a182ed45820b89e959486c5"
+      },
+      "nodes18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "nodes",
+            "value": 20000
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 32,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "4659128c7e837baa9fb1b5131db27cdcaa064bbf09378dab6c5c1817946ce6c3"
+      },
+      "depth18": {
+        "path": "engine/stockfish-nnue.js",
+        "config": {
+          "version": "Stockfish 18 (identity verified at UCI startup)",
+          "majorVersion": 18,
+          "build": "stockfish.js lite single-threaded",
+          "network": "nn-9067e33176e8.nnue",
+          "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+          "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+          "budget": {
+            "kind": "depth",
+            "value": 16
+          },
+          "options": {
+            "Threads": 1,
+            "Hash": 16,
+            "MultiPV": 1,
+            "Skill Level": 20,
+            "UCI_LimitStrength": false,
+            "UCI_ShowWDL": true,
+            "UCI_Chess960": false
+          },
+          "reset": "ucinewgame + Clear Hash + isready before every search",
+          "tablebases": "none",
+          "perspective": "side to move at root",
+          "position": "startpos with full move history"
+        },
+        "digest": "a0b30bac4d4c2130e457dc6b5cbdd9e86845540646c4ff135721ee874a4b1d9b"
+      }
+    },
+    "firstInventory": "04fd158a53557d7e5045e3147cd3a3d8b1e228c9956f018f55433a59b2d83b10",
+    "firstMembership": "fd26828b931738ea7eabc1d1d671dc69ef3e48c2adc0fa6322f433984f6ef418",
+    "membership": "fa21debdc7b2530a6b9861b71e5e93667ed661bdda1f070ca09f3c5e80d9ee1e",
+    "fullMembership": "eda7419fd397925ab7d4d2cb1b25e95a5eaae5c28277fb59a83812a6ffe6f188",
+    "seed": 361,
+    "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+    "workers": 8,
+    "role": "D017 development games 4-6, focal nonforced nodes19",
+    "parents": {
+      "parents": [
+        "417f5ac84ae1f93375ed4922fcf3d84904db3fa137a3d930d8a2dd12f07b648f",
+        "445b4d29311882e7262649721670c3b5a06d74fa1b823bc095a0f105ebc0c09f",
+        "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+        "227692193122c0ee03470d0c7959b0a67dbed5641fade1a65e982822276dfca8",
+        "583cdc9078ac5722995e72a0ca6c8407c9e66a21818926f6f986ea02b52763db"
+      ],
+      "meta": {
+        "research/datasets/D004-rating-prefix/observations.json": "4cc3fe166fad88a36b429506ca238ff6ce55ff158863d285724ae0560bd1fc53",
+        "research/datasets/D005-performance-review/scores.json": "227692193122c0ee03470d0c7959b0a67dbed5641fade1a65e982822276dfca8",
+        "research/datasets/D006-high-ratings/scores.json": "583cdc9078ac5722995e72a0ca6c8407c9e66a21818926f6f986ea02b52763db",
+        "research/experiments/E285-engine-performance/observations.json": "886252c6657c6c97222f6a223f9d5422df02caaf6aeab8d71687473aed113ad9",
+        "research/datasets/D007-decision-evidence/manifest.json": "153e6c2e68b3cad5d7da7dacd2bc4f0242245c0cc3e882bc23a939d88275be15",
+        "research/datasets/D007-decision-evidence/scores.json": "10b2bb225a9b9f282d5be8e91c094d03633b898474419704daa5587af78e2a9f",
+        "research/datasets/D008-performance-tails/manifest.json": "04ca4bf48d8e1f4e955e158e32b94bf149933f35e34bfec15f828a72715d3182",
+        "research/datasets/D008-performance-tails/scores.json": "90447e4a1c37815dca0d9f3681eb952a5e368f15ea69dfbd57804c0a68314139",
+        "research/datasets/D009-beginner-validation/manifest.json": "5e9be25440ff7109b4459696c41ea0eacc4ab37e8a65c61d90e6ed68c6f7a13e",
+        "research/datasets/D009-beginner-validation/scores.json": "84e8201045cf54867b2bd386384a5823bdbe43b579b292e409577dda8db38d91",
+        "research/datasets/D011-beginner-peers/manifest.json": "c642cd461c1821c6ec8cab66ea479903816b0d80c0c10d2859eabdeb4def9ce8",
+        "research/datasets/D011-beginner-peers/reference-scores.json": "ab6829ff9c481327840a722cab339ee0dc5510aa04b8dc2ba90c8d47477d1d6d",
+        "research/datasets/D011-beginner-peers/test-scores.json": "3bc7f8eb6d275e3e3cf8ebddf4628a7f281089ba207e3d9195e379e37c37bf06",
+        "research/datasets/D012-peer-confirmation/manifest.json": "37562c2ae3e4969c68ee70396c9f02dfef5ff498e722dd43f437e7a1500392f7",
+        "research/datasets/D012-peer-confirmation/test-scores.json": "23a420ebf82cf7f654aea645bb7b5e8ff871a9786cc4f5ee3d49f64cf9b1e1ac",
+        "research/datasets/D013-repeat-players/manifest.json": "182643fbb9752da090d943c600f52657be32321c1b99e67f9552b203d50455e8",
+        "research/datasets/D013-repeat-players/test-scores.json": "174fc85d82719252f0487db335a1cd555d8945742b4a6bc7910b5338f79e39fe",
+        "research/datasets/D014-beginner-triplets/manifest.json": "8fd104b6ee40713951a5391a4a0b34e17a6955b9cb416729abb9976e357385bb",
+        "research/datasets/D014-beginner-triplets/test-scores.json": "05b7bc3b942e81aadf1c6938b43ae6003ce6bbb2d3c023f77fe08985bbb8ac2f",
+        "research/datasets/D015-recovery/manifest.json": "7ef7bd22f4e7c68e96b59fdcc7a67955afab1174567a216b60ff9de1e1962439",
+        "research/datasets/D015-recovery/test-scores.json": "fe011422abbaeb9968f62a4e10f89898a1a628a87433ff5effc1bfccc385824b",
+        "research/datasets/D016-protected-history/manifest.json": "008f8b69f629b7cebbf1382beb09f79d154bbcea806cac1a0917baa722d45890",
+        "research/datasets/D016-protected-history/test-scores.json": "d65e3ffbfc9bcb7ba2e181f713ecefa9262c8c19aef1a27b9d699f579a60b01b",
+        "research/datasets/D018-independent-ranks/manifest.json": "ba167720f0e1d78ab9d9924bff010fae850a6034a3c2421ef4408530f78d405e",
+        "research/datasets/D018-independent-ranks/test-scores.json": "9e13552cde45bf914c6fc4836d8179f2578b70ba7f7f78d9cea75320b752a718",
+        "research/datasets/D019-beginner-evidence/manifest.json": "9518643ad0e44cdc117128fb4921fa60bb0bb564b9c1ff3449656a5e02092e03",
+        "research/datasets/D019-beginner-evidence/test-scores.json": "f225adce5e6a73b40f3e1eae28228d154483bca98e82a2bf769149defdc6d4f5",
+        "research/datasets/D020-under-800/manifest.json": "a2bfc7fc2391580c3238dbb3cf0285e9465a2b917dc3f69e35a4e8f6ceb7e9a0",
+        "research/datasets/D020-under-800/test-scores.json": "c9ed1ec479c940b3a0230d372cf1cf6a1012bc0ad50359187aa81472e9e25a1f",
+        "research/datasets/D021-fresh-800/manifest.json": "2e249150d47692d3eef1e5ca6f897aee2b010815fe8c12049898841c92b5e9b7",
+        "research/datasets/D021-fresh-800/test-scores.json": "0c77e740907a26c9f5d7cf92e132972f0c66868c5afe00e9fcce3f53513fc666",
+        "research/datasets/D023-sf19-bands/manifest.json": "42efeb51402d5f1f6011b920415e9ca5dc7c41f23d13f92203a45ae557f28236",
+        "research/datasets/D023-sf19-bands/scores.json": "5050bc5049b78c3551d7bbd4cbf7711f663cd4bdcd78d6644135df660110e0dc",
+        "research/datasets/D024-history-calibration/manifest.json": "12828cc762c21c6c8de0877617499ad151dec8d30009f701eef5dbc8406f2113",
+        "research/datasets/D024-history-calibration/scores.json": "39bdaccdfd1c079d661c90182dacb019e14303d0e20dc26d6042d1e95587f839",
+        "research/datasets/D025-population-histories/manifest.json": "3b64879d7f38317d67bb564e9c438492bf4d0931b45e54ab6225666b28ad0077",
+        "research/datasets/D025-population-histories/scores.json": "946befc3b96f6bd80e3ca5222fbdab001a0af0ae6e3a6261bfd67bb848e54778",
+        "research/datasets/D026-fresh-confirmation/manifest.json": "c142dd4e44920ad6d8f1a84924e245d0b10ae6cb2ce0ca1ed0da945b46e3dfae",
+        "research/datasets/D026-fresh-confirmation/scores.json": "cd814da89f83742cffcf41d604f7d282bb04d635962691ee0fec307597bc29ec"
+      },
+      "files": {
+        "research/datasets/D004-rating-prefix/nodes19-train.json.gz": "9653ebc4765373ae5ff0064822b636fb3ed722b88d2760eb299c00106def9c6c",
+        "research/datasets/D004-rating-prefix/nodes19-validation.json.gz": "83254b1087a11540d496ff8ad314b84f788d0656e1075ee63bcb4d8b86839608",
+        "research/datasets/D004-rating-prefix/nodes19-test.json.gz": "9482be274f7ea8946ee770253572dde0a779a411f4ee735d51385dbc3b55b390",
+        "research/datasets/D005-performance-review/nodes19.json.gz": "5c15f0e7174715d1402ff53611fd67bf4fe8306dd034e913f45b575bf969f3b9",
+        "research/datasets/D006-high-ratings/nodes19.json.gz": "911428fe5f70e87eda906d3d8fc48f63318d1164ffc380d73b2c43cb9806d037",
+        "research/experiments/E285-engine-performance/lines.json.gz": "11092ab1b68cc1fa2b88cf3196ac558c92f420b156a6346d11e272e35fe933c8",
+        "research/datasets/D007-decision-evidence/nodes19.json.gz": "600292272b4977a47067da0cd63c6e2263bc3d66af3f6765c4fed571a068cf7c",
+        "research/datasets/D008-performance-tails/nodes19.json.gz": "39a5d0dab46ec7371620c834777e5b898ef2d31c2cbe7238a14158f50dfaadd5",
+        "research/datasets/D009-beginner-validation/nodes19.json.gz": "42cb1b8d26c94c0a4d5a72d79cb266db1781d941bab236499f91d7ee97a63f78",
+        "research/datasets/D011-beginner-peers/reference-nodes19.json.gz": "a607c782e521b24918b1d8ee9ebafa6dc298eedf729bc9d7570bd474e57b7587",
+        "research/datasets/D011-beginner-peers/test-nodes19.json.gz": "381f58f26b81896f59b7df1fbcdf2bfe81a2edccb04cf0f3ef6ed04d55b3a686",
+        "research/datasets/D012-peer-confirmation/test-nodes19.json.gz": "7882770c5968226babd7cbe005b8a13b0e168fa6728c7a716035e4e8503cc2df",
+        "research/datasets/D013-repeat-players/test-nodes19.json.gz": "7c92096444aa38491db2bce84224dba74729d1ef41859ea1595f8cb34537384f",
+        "research/datasets/D014-beginner-triplets/test-nodes19.json.gz": "6499c9f29d2d07c3e65782e502d0650a4703932d3e46dbd9527c7b5a0a33bfa3",
+        "research/datasets/D015-recovery/test-nodes19.json.gz": "0fa2c410c8a0e8969c10e93a90bfaefff720898440a178cc94f109c9098ad88d",
+        "research/datasets/D016-protected-history/test-nodes19.json.gz": "811853c2d43060a69b54b40a5ce7a3b2b5e131cd38f9bdf2917dc5322f27069c",
+        "research/datasets/D018-independent-ranks/test-nodes19.json.gz": "6b3e8d819ac2c6e64350c78ae38d50a7718f9e0e64ce4bd9865f59af3b4cd613",
+        "research/datasets/D019-beginner-evidence/test-nodes19.json.gz": "ec3881c91e7d66b5360a226b1b69e99878a8531e00d076850bdc528fdaa7892b",
+        "research/datasets/D020-under-800/test-nodes19.json.gz": "f5015d06bb00538953eef83f61f5aed6f7c15d0639647bbad30d20310964dc03",
+        "research/datasets/D021-fresh-800/test.json.gz": "607335bae3d9ab3f24188f307fde917be26e7497d4180e79382762e9725fe0e4",
+        "research/datasets/D021-fresh-800/test-nodes19.json.gz": "0d0fc766031e5f4c355a699cd50b6d0dc83f37c512147f33558c78e7eb3f3d94",
+        "research/datasets/D023-sf19-bands/fit.json.gz": "30441d4a6bd99737e00f3fc6369efcb54c489bbcf361445e0ebcfd8e9e4dd740",
+        "research/datasets/D023-sf19-bands/fit-nodes19.json.gz": "b32fb02c690cef024a94af6ae9c49fae5631b157e99a3fb35aee15be65f00d47",
+        "research/datasets/D023-sf19-bands/cal.json.gz": "e64f5220ec5616dbfca4cb9a4a75d2e1a3f7fbb24847327bf39fa6c111cd89f8",
+        "research/datasets/D023-sf19-bands/cal-nodes19.json.gz": "96a00d803934e5fa8e13122147b6b6c19b0a66d9739417353b5c3a40b978cb9a",
+        "research/datasets/D023-sf19-bands/test.json.gz": "f99117bf838633c4f70ec242b5e828ef25b91efa259398522150cfdfe1e2641a",
+        "research/datasets/D023-sf19-bands/test-nodes19.json.gz": "74514bd54a4aadd1c6c20ab14b16358fc77022a9dedca5dd658b09dfae04f43c",
+        "research/datasets/D024-history-calibration/fit.json.gz": "558ee4fb50db958c7894cde513bb6d5ca510187473a50bdc9036b1cf3e10fca6",
+        "research/datasets/D024-history-calibration/fit-nodes19.json.gz": "2cd00113d003b1b22a8e0cf29c1552da9f71e3ed311ea26ddea6f7da21fcb2ea",
+        "research/datasets/D024-history-calibration/cal.json.gz": "320616dcf63a69824a52dacd45652790c7bb1a8fac87d0cc0073113df9beefd3",
+        "research/datasets/D024-history-calibration/cal-nodes19.json.gz": "fcf1327aa030a9b2f160e77d41fbbf70aac3e96a544824702272dce40d31361b",
+        "research/datasets/D024-history-calibration/test.json.gz": "e527c5fc5d593df089e05d9540a26d675fa2cefb62637db2a9e2ba1c191cb129",
+        "research/datasets/D024-history-calibration/test-nodes19.json.gz": "4c5162cd47e6f6f84de58bd1d6b9b46af1da30f1e79a9b40091dd68a03772297",
+        "research/datasets/D025-population-histories/fit.json.gz": "af1aeca6a67c8241f683a8c8e92d5579b124238ac117922765a4be46e636b4c6",
+        "research/datasets/D025-population-histories/fit-nodes19.json.gz": "b594483117fda2779e155f442c8a29289dda2c06ce9a10e7f4add3f56172b5c0",
+        "research/datasets/D025-population-histories/cal.json.gz": "54ee95c8a08002d5d0d90e5b4de9ec4777d78dd6072fa0fcd9fcabd560fda384",
+        "research/datasets/D025-population-histories/cal-nodes19.json.gz": "00450067599feb9a10c8fa18d031a5dec5fad43f9136451809dc40ffb4f3297d",
+        "research/datasets/D025-population-histories/test.json.gz": "0f11bde37c3255463b27aab6a806e88fd20beaf984c4dc1947c5636f95f3b234",
+        "research/datasets/D025-population-histories/test-nodes19.json.gz": "e9d75b4a65341b2ff1630b10485da3d991bcd71225da9c7db31b07cbeb924e7c",
+        "research/datasets/D026-fresh-confirmation/test.json.gz": "1061c80b027620b636fae616d68c28c0bbb748e9d177f61946987bbe8795776a",
+        "research/datasets/D026-fresh-confirmation/test-nodes19.json.gz": "bcee9e2ca6cc5ee057b7bde80534673f2f83afc9452ffd5ff14ab7d33ff5d2e2"
+      },
+      "uniqueRequests": 386516,
+      "historical": 15389
+    }
+  },
+  "stage": "last3",
+  "identity": "Stockfish 19 Lite WASM",
+  "files": {
+    "research/experiments/E361-six-games/last3-nodes19.json.gz": {
+      "bytes": 2805223,
+      "sha256": "202bddd0460bc932786264a0017cf9412e4d22b05eef7f9e5f58a1bb07a87bb9",
+      "uncompressedSha256": "95714bdb1db91085054cabfaad7866ceb0ce6dae5de5422cc15de87f7705d533"
+    }
+  },
+  "checks": "258606e14258cab9b78711ddf2b70481cc012c771e07f0c924c98a255d5ac226",
+  "stats": {
+    "done": 6645,
+    "compressed": 30537460,
+    "workerMs": 14902208,
+    "plies": 211776,
+    "calls": 303642,
+    "hits": 44761,
+    "totalPlies": 211776
+  },
+  "pilot": {
+    "id": "5d59fef20599669fcbee47c80c19dccb13af204388c409432b62ccb378353e80",
+    "stats": {
+      "done": 24,
+      "compressed": 103744,
+      "workerMs": 37922,
+      "plies": 738,
+      "calls": 1042,
+      "hits": 169,
+      "totalPlies": 211776
+    },
+    "projection": {
+      "hours": 0.37784973803071364,
+      "bytes": 29770311,
+      "pass": true
+    }
+  },
+  "session": {
+    "revision": "31582f73a3c858dc8b78103d635e07ec19ccad78",
+    "command": "node --max-old-space-size=6144 research/experiments/E361-six-games/collect.mjs resume",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "node": "v26.13.0",
+    "platform": "win32",
+    "started": 1798824765343
+  },
+  "elapsedMs": 1995362
+}

@@ -1,0 +1,23 @@
+{
+  "id": "5d59fef20599669fcbee47c80c19dccb13af204388c409432b62ccb378353e80",
+  "inventory": "c548d21e2930b6c847fca385581835509b19e449616cf68159af1b918e5177d5",
+  "files": {
+    "research/experiments/E361-six-games/last3-nodes19.json.gz": {
+      "bytes": 2805223,
+      "sha256": "202bddd0460bc932786264a0017cf9412e4d22b05eef7f9e5f58a1bb07a87bb9",
+      "uncompressedSha256": "95714bdb1db91085054cabfaad7866ceb0ce6dae5de5422cc15de87f7705d533"
+    }
+  },
+  "checks": "258606e14258cab9b78711ddf2b70481cc012c771e07f0c924c98a255d5ac226",
+  "parents": "1fb1230cf7da6c71d07832f0f2d60828adc9c93b7c28b9509ba16225143bf18f",
+  "receipt": "b9ffea8e06fb469d6d265fbef61575d3c07d72d7c0d45de09ce37128bb736b9c",
+  "stats": {
+    "done": 6645,
+    "compressed": 30537460,
+    "workerMs": 14902208,
+    "plies": 211776,
+    "calls": 303642,
+    "hits": 44761,
+    "totalPlies": 211776
+  }
+}

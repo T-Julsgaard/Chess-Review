@@ -1,0 +1,8 @@
+{
+  "stage": "replay",
+  "revision": "c4c1b959b6c408bb34618f09d3e18a791677d013",
+  "command": "node --max-old-space-size=6144 research/experiments/E351-july-awards/study.mjs register replay c4c1b959b6c408bb34618f09d3e18a791677d013",
+  "durationMs": 1946691,
+  "peakKiB": 1229712,
+  "registration": "d343cc3b4b1549757ea0f787dfc7d70fe8180e304a751a94a4eb9da31ea3d062"
+}

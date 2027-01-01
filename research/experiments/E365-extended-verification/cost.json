@@ -1,0 +1,231 @@
+{
+  "cost": {
+    "original": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 0,
+      "positions": 0,
+      "queries": 0,
+      "recoveries": 0,
+      "requested": 0,
+      "share": 0,
+      "perGame": {
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "targets": {
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      }
+    },
+    "current": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 546,
+      "positions": 587,
+      "queries": 708,
+      "recoveries": 7,
+      "requested": 143000000,
+      "share": 0.01732220512882633,
+      "perGame": {
+        "mean": 17841.54709918902,
+        "median": 0,
+        "p95": 200000,
+        "p99": 400000,
+        "max": 2400000
+      },
+      "targets": {
+        "mean": 0.07323767935121647,
+        "median": 0,
+        "p95": 1,
+        "p99": 1,
+        "max": 9
+      }
+    },
+    "ordinary": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 382,
+      "positions": 409,
+      "queries": 508,
+      "recoveries": 7,
+      "requested": 103000000,
+      "share": 0.012476833064818964,
+      "perGame": {
+        "mean": 12850.904553961322,
+        "median": 0,
+        "p95": 0,
+        "p99": 400000,
+        "max": 2400000
+      },
+      "targets": {
+        "mean": 0.051029320024953216,
+        "median": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 9
+      }
+    },
+    "wide": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 803,
+      "positions": 906,
+      "queries": 1298,
+      "recoveries": 13,
+      "requested": 262200000,
+      "share": 0.031761413879568275,
+      "perGame": {
+        "mean": 32713.66188396756,
+        "median": 0,
+        "p95": 200000,
+        "p99": 400000,
+        "max": 3000000
+      },
+      "targets": {
+        "mean": 0.11303805364940736,
+        "median": 0,
+        "p95": 1,
+        "p99": 1,
+        "max": 11
+      }
+    }
+  },
+  "correctedCost": {
+    "original": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 0,
+      "positions": 0,
+      "queries": 0,
+      "recoveries": 0,
+      "requested": 0,
+      "share": 0,
+      "perGame": {
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "targets": {
+        "mean": 0,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      }
+    },
+    "current": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 539,
+      "positions": 579,
+      "queries": 697,
+      "recoveries": 7,
+      "requested": 140800000,
+      "share": 0.017055709665305924,
+      "perGame": {
+        "mean": 17567.061759201497,
+        "median": 0,
+        "p95": 200000,
+        "p99": 400000,
+        "max": 2400000
+      },
+      "targets": {
+        "mean": 0.07223955084217093,
+        "median": 0,
+        "p95": 1,
+        "p99": 1,
+        "max": 9
+      }
+    },
+    "ordinary": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 378,
+      "positions": 405,
+      "queries": 502,
+      "recoveries": 7,
+      "requested": 101800000,
+      "share": 0.012331471902898744,
+      "perGame": {
+        "mean": 12701.18527760449,
+        "median": 0,
+        "p95": 0,
+        "p99": 400000,
+        "max": 2400000
+      },
+      "targets": {
+        "mean": 0.050530255770430445,
+        "median": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 9
+      }
+    },
+    "wide": {
+      "gameCount": 8015,
+      "baseline": 412765,
+      "affected": 796,
+      "positions": 898,
+      "queries": 1287,
+      "recoveries": 13,
+      "requested": 260000000,
+      "share": 0.03149491841604787,
+      "perGame": {
+        "mean": 32439.176543980037,
+        "median": 0,
+        "p95": 200000,
+        "p99": 400000,
+        "max": 3000000
+      },
+      "targets": {
+        "mean": 0.11203992514036182,
+        "median": 0,
+        "p95": 1,
+        "p99": 1,
+        "max": 11
+      }
+    }
+  },
+  "search": [
+    {
+      "value": 200000,
+      "occurrences": 1298,
+      "unique": 1290,
+      "reused": 16,
+      "newQueries": 1274,
+      "newRecoveries": 13,
+      "newRequested": 257400000
+    },
+    {
+      "value": 1000000,
+      "occurrences": 1308,
+      "unique": 1300,
+      "reused": 16,
+      "newQueries": 1284,
+      "newRecoveries": 7,
+      "newRequested": 1291000000
+    }
+  ],
+  "application": {
+    "primary": {
+      "distinct": 45,
+      "reused": 0,
+      "new": 45
+    },
+    "checks": {
+      "distinct": 105,
+      "reused": 0,
+      "new": 105
+    },
+    "recoveries": 1
+  }
+}
