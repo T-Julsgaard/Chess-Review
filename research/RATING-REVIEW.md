@@ -101,6 +101,12 @@ showed that keeping half of both beginner gains would lower at least
 Separate hindsight choices for 386 matching groups left the question
 open under weaker protections. No threshold selected.
 
+[The last apparent opening](experiments/E407-pace-support/RESULT.md)
+depended on groups of one. Requiring just one other eligible person
+left the best possible 800–999 improvement at 61.15 of 67.47 points.
+The held timing rule further lowered 195 displays. Stop tuning these
+cutoffs.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

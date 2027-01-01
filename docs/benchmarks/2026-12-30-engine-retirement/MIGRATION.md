@@ -6,6 +6,8 @@
 
 ## Thirtieth round · 2027-01-02
 
+* [Matched timing support](../../../research/experiments/E407-pace-support/RESULT.md) closes the remaining threshold question for groups with at least two people. The best 800–999 gain then falls short, even with hindsight. The held rule further lowered 195 displays.
+
 * [Threshold limits](../../../research/experiments/E406-pace-limits/RESULT.md) rule out a common cutoff on either held ranking. Pace reduced the necessary further cuts from 552 to 357. Only the separate 386-group hindsight check left the two individual targets open.
 
 ## Twenty-ninth round · 2027-01-01
