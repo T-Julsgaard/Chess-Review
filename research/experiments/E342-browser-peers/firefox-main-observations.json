@@ -1,0 +1,168 @@
+[
+  {
+    "page": "ordinary",
+    "identity": {
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "protocol": "moz-extension:",
+      "visibility": "visible"
+    },
+    "result": {
+      "inactive": 8,
+      "modules": 0,
+      "files": 0
+    },
+    "exposed": 0,
+    "unwanted": 0
+  },
+  {
+    "page": "developer",
+    "identity": {
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "protocol": "moz-extension:",
+      "visibility": "visible"
+    },
+    "result": {
+      "safety": {
+        "ineligible": 4,
+        "requests": 2,
+        "refreshes": 2,
+        "aborted": true,
+        "corruptLoads": 2
+      },
+      "expected": [
+        {
+          "status": "ready",
+          "w": {
+            "rating": 1200,
+            "quality": 19.31437525634253,
+            "effectiveSides": 14325.809100784834,
+            "percentile": 0.0006001051057585729,
+            "raw": -88.60479105059403,
+            "softened": 530.697604474703,
+            "estimate": 550
+          },
+          "b": {
+            "rating": 1500,
+            "quality": 20.144944868336495,
+            "effectiveSides": 19433.58573418841,
+            "percentile": 0.0003720390821988826,
+            "raw": 128.3000675624362,
+            "softened": 789.1500337812181,
+            "estimate": 800
+          }
+        },
+        {
+          "status": "ready",
+          "w": {
+            "rating": 1350,
+            "quality": 10.583531422797734,
+            "effectiveSides": 17770.746326096265,
+            "percentile": 0.000028134545183429355,
+            "raw": -470.299152923237,
+            "softened": 414.8504235383815,
+            "estimate": 400
+          },
+          "b": {
+            "rating": 1600,
+            "quality": 10.42744214139887,
+            "effectiveSides": 19438.90438508207,
+            "percentile": 0.000025720291113349997,
+            "raw": -235.88517994541985,
+            "softened": 657.0574100272901,
+            "estimate": 650
+          }
+        }
+      ],
+      "timing": {
+        "first": 32,
+        "import": 15,
+        "toHeaders": 24
+      },
+      "samples": {
+        "initial": [
+          10,
+          61,
+          27,
+          33,
+          20,
+          7,
+          8,
+          7,
+          11,
+          17,
+          12,
+          14,
+          17,
+          30,
+          7,
+          3,
+          8,
+          4,
+          3,
+          3,
+          3,
+          4,
+          9,
+          22,
+          12
+        ],
+        "alternating": [
+          2,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "repeat": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "modules": 1,
+      "files": 35
+    }
+  }
+]

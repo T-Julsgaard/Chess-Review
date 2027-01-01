@@ -64,3 +64,30 @@ parity checks, receipt, code, input and aggregate hashes. They took
 [replay.ps1](replay.ps1) with `-Task test` and compare against test.json.
 The [offline report verifier](../E330-peer-quality/report.mjs) with
 `--july` reproduced 90 views. No new searches were required.
+
+## Direction matters
+
+For the 649 exceptional contrasts below 2000, RMS put the cleaner
+game higher 430 times, tied 41 and put it lower 178 times. The 69.41%
+agreement figure includes half credit for ties. For all 3,859 contrasts
+the corresponding counts were 2,364, 331 and 1,164.
+
+The combined directional check passed, but the improvement came from
+the worse games. The following percentages concern a gap of at least
+300 points from the rounded account. The last column counts pairs
+with a large move in the wrong direction for either game.
+
+| Method | Cleaner game higher by 300+ | Worse game lower by 300+ | Either opposite |
+|---|---:|---:|---:|
+| Current SF19 | 19.88% | 26.04% | 21.57% |
+| E313 | 7.40% | 10.94% | 6.32% |
+| June arithmetic | 5.08% | 12.79% | 6.63% |
+| June RMS | 5.24% | 14.02% | 5.70% |
+
+The secondary mate comparison was also weaker than E313, 64.45%
+against 65.39% across 955 contrasts. The realized-material comparison
+improved from 55.41% to 58.04% across 1,747 contrasts. These are
+descriptive subgroup comparisons. The legal audit orders two games.
+It does not assign a correct rating difference to either one.
+Evaluate positive and negative responses separately on development
+data before considering any scale change.

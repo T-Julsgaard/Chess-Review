@@ -1,0 +1,141 @@
+{
+  "stage": "main",
+  "revision": "e9b44b4060740da102ad71c802e21098862c2be4",
+  "code": "75c0bf3a8524dbec4071d858cac622f3501b73f772fc72f35e565a5a6275d7dd",
+  "command": "node --max-old-space-size=6144 research/experiments/E343-deeper-awards/study.mjs main e9b44b4060740da102ad71c802e21098862c2be4",
+  "role": "D025 exposed E333 focal panel, binary Brilliant disagreement with 1M proxy",
+  "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+  "provenance": {
+    "screen": {
+      "dataset": "3b64879d7f38317d67bb564e9c438492bf4d0931b45e54ab6225666b28ad0077",
+      "membership": "79720568ee2be8def95dea0c88baf4388afa563076bc3bf63333c6591f72bd57",
+      "collection": "071a84b63cd014cda1f0d75878061007bd052395fc9a44b9fb7542adac090342",
+      "scores": "e9d75b4a65341b2ff1630b10485da3d991bcd71225da9c7db31b07cbeb924e7c",
+      "receipt": "7220440c63d3a38b826b34e1b73a2c67ed985d14cf58ce78da08e01d35c5318d",
+      "revision": "fe4da286d96e83ef79c67aedd6f65943733eef50",
+      "screen": {
+        "research/experiments/E332-fresh-brilliant-offers/main.json": "73e09b767d84543165702ae6571cacbc92481edc5c3788d3e23292166738d547",
+        "research/experiments/E332-fresh-brilliant-offers/replay.json": "95de2aaa9a87e6a7554380b5889bd7eac4b8351a7a94376eb468ee45cd5dc2fb",
+        "research/experiments/E332-fresh-brilliant-offers/results.json": "c244de4957a1eeb37a9ad72e2b5e26c4c722776f6f4cdce206e28d91a31e68b8"
+      },
+      "proof": {
+        "bytes": 36948,
+        "sha256": "605b785977f4561992da8ddb41448d773bc547e20eec3a41ba0bdf7c1a2c6de6",
+        "uncompressedSha256": "8671b71020bd6c992560bbde3260e4a0d29426c0322859d7147e168f17e71273"
+      },
+      "result": "c244de4957a1eeb37a9ad72e2b5e26c4c722776f6f4cdce206e28d91a31e68b8"
+    },
+    "book": {
+      "source": "https://github.com/lichess-org/chess-openings",
+      "license": "CC0",
+      "bookBlob": "115b43483947fced8677f973cf9b2c4da3a11f5e",
+      "dependency": "5979cc4d38dc4a28368db1077167eae175650497c30a35cd754aaa2cc7ab98b2",
+      "attribution": "0c7c07603465497dc8ad4712dfe288cf8492414635b501515bf1eab63fe2d77a"
+    },
+    "depth": {
+      "revision": "74dadbe4be25065b2ccc817990d7427e7a0d2000",
+      "bound": {
+        "research/experiments/E333-fresh-verification/main.json": "79a409412f5ba7caae4c46cbbc703089d344a19c632c836f99f18fc15b0628cd",
+        "research/experiments/E333-fresh-verification/replay.json": "29153156d6d77062f954797403016e082080a202458381a2c8c1b73fcd04465e",
+        "research/experiments/E333-fresh-verification/results.json": "5ede55d0ad2bac9aaff0f23ff41a6d6f24c858c05a43e50a8e958b40085dc29b"
+      },
+      "proof": {
+        "bytes": 386913,
+        "sha256": "71807ceb5e659632ae7eac4927e6e577da9ec9a719077224e733d034f5cdb549",
+        "uncompressedSha256": "ac1a0375616b60634999d05b4506f30387781616bde33aab7076312e3b9c2279"
+      }
+    },
+    "labels": {
+      "revision": "f8b450575c1e4ec493186935bbc8bbc3c02d74f6",
+      "bound": {
+        "research/experiments/E334-fresh-brilliant-labels/main.json": "3b7abfbcaf43c8f40e99f1e718a3ee64b1cc160d90f608849a70614c47366794",
+        "research/experiments/E334-fresh-brilliant-labels/replay.json": "69b77e4812c9b96a2e90e8229c34b70ae9bd409d69a69aec88c99ea97be8ab6a",
+        "research/experiments/E334-fresh-brilliant-labels/results.json": "23f54b2252a827c3ec4097d1ed110fdf59bcba4a491eaac85c3b79ef29bb1efb"
+      },
+      "proof": {
+        "bytes": 3187,
+        "sha256": "76c48ec6463ec417986fc2a8b13ab06e017ef6d15c188a52ae714d1aa79e97da",
+        "uncompressedSha256": "e9f7e30387efc33384bfd9b4a95c6c6eb87155c17133ec6dddaf3ef4d481b80b"
+      }
+    },
+    "selection": "a2dd004e4a4d4827c66dbadad735a38b15a152c1a9372d3c20b1c5e5fcb42df5",
+    "identity": "Stockfish 19 Lite WASM"
+  },
+  "proof": {
+    "bytes": 80807,
+    "sha256": "da43654e6d560fe74f820ee0d94bba1f828f378f8b0a72eb72a46611c685e6e7",
+    "uncompressedSha256": "edd9ac539b563207c1aeaa21f6a89819888afb1df3f6f6c77a04e8ef62aca7c2"
+  },
+  "result": "5cad28634da174f1c66480cb8f1d0a6fea8b346015fbfc21e44985c66cd6c1c8",
+  "seed": 333,
+  "workers": 1,
+  "engine": {
+    "version": "Stockfish 19 (identity verified at UCI startup)",
+    "majorVersion": 19,
+    "build": "stockfish.js lite single-threaded",
+    "network": "nn-61e7af4bb97d.nnue",
+    "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "budget": {
+      "kind": "nodes",
+      "value": 20000
+    },
+    "options": {
+      "Threads": 1,
+      "Hash": 32,
+      "MultiPV": 1,
+      "Skill Level": 20,
+      "UCI_LimitStrength": false,
+      "UCI_ShowWDL": true,
+      "UCI_Chess960": false
+    },
+    "reset": "ucinewgame + Clear Hash + isready before every search",
+    "tablebases": "none",
+    "perspective": "side to move at root",
+    "position": "standard start with full played history",
+    "verification": {
+      "freshWorker": true,
+      "depth": 16,
+      "Hash": 16,
+      "MultiPV": 2,
+      "skill": 20,
+      "reset": "ucinewgame"
+    }
+  },
+  "reusedBudgets": [
+    20000,
+    200000,
+    1000000
+  ],
+  "node": "v26.13.0",
+  "platform": "win32",
+  "arch": "x64",
+  "jsdom": "30.1.3",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "timing": {
+    "pilot": [
+      {
+        "name": "app",
+        "count": 137,
+        "n": 6,
+        "ms": 1582.9726000000373
+      },
+      {
+        "name": "verify",
+        "count": 60,
+        "n": 6,
+        "ms": 7117.166100000031
+      },
+      {
+        "name": "recover",
+        "count": 48,
+        "n": 6,
+        "ms": 6213.526300000027
+      }
+    ],
+    "admissionAndRoutingMs": 296650,
+    "projected": 453674.41243333474
+  },
+  "durationMs": 484570,
+  "peakKiB": 645908
+}
