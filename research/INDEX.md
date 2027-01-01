@@ -345,6 +345,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E388 | [Opening choices](experiments/E388-opening-signal/RESULT.md) | rejected | D025 June fit | Improved by 0.39 points below 2000, missed the two-point minimum and hurt below 800 |
 | E389 | [Reliability of unchanged estimates](experiments/E389-visible-reliability/RESULT.md) | diagnostic | D025 June fit | Below 800 even perfect selection gives at most 12 hits among 30 required displays. No fitting |
 | E390 | [Saving more analysis lines](experiments/E390-line-upgrade/RESULT.md) | reproduced | Synthetic scheduler | A valid third line can trip the E382 guard and repeat eight decision searches |
+| E391 | [One alternative at decision twenty](experiments/E391-terminal-choice/plan.md) | registered | Synthetic self-play | Separate severe misses and close alternatives after nineteen first choices |
+| E392 | [Thinking time and pre-move predictability](experiments/E392-time-allocation/plan.md) | registered | D025 June fit | Screen whether timing allocation distinguishes harmful corrections at matched predictions |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
