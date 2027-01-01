@@ -77,6 +77,12 @@ separated the smallest beginner group better. At 800–999 the gain
 over the trained control was uncertain. At 1400–1799 the guarded
 rule made 36 cuts and worsened 34 estimates. Reject this adjustment.
 
+[Limiting the same changes to one step](experiments/E403-cut-capacity/RESULT.md)
+prevented the biggest errors but still lowered 54 protected displays.
+At 800–999 the rule changed 34 scores. At least 94 would have to
+change even with perfect selection and individual amounts between
+the two research estimates. Stop tuning this rule.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

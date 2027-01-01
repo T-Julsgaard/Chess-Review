@@ -1,0 +1,1229 @@
+{
+  "scales": {
+    "grid": {
+      "groups": {
+        "all": {
+          "original": {
+            "n": 10000,
+            "cuts": 165,
+            "gain": -0.112,
+            "worse": 82,
+            "large": 64,
+            "further": 54,
+            "tie": 14
+          },
+          "step": {
+            "n": 10000,
+            "cuts": 165,
+            "gain": 0.216,
+            "worse": 61,
+            "large": 0,
+            "further": 54,
+            "tie": 14
+          },
+          "close": {
+            "original": {
+              "n": 36,
+              "cuts": 36,
+              "gain": 6.222222222222222,
+              "worse": 19,
+              "large": 8,
+              "further": 14,
+              "tie": 4
+            },
+            "step": {
+              "n": 36,
+              "cuts": 36,
+              "gain": 4.833333333333333,
+              "worse": 16,
+              "large": 0,
+              "further": 14,
+              "tie": 4
+            }
+          },
+          "far": {
+            "original": {
+              "n": 129,
+              "cuts": 129,
+              "gain": -10.418604651162791,
+              "worse": 63,
+              "large": 56,
+              "further": 40,
+              "tie": 10
+            },
+            "step": {
+              "n": 129,
+              "cuts": 129,
+              "gain": 15.395348837209303,
+              "worse": 45,
+              "large": 0,
+              "further": 40,
+              "tie": 10
+            }
+          }
+        },
+        "under2000": {
+          "original": {
+            "n": 8942,
+            "cuts": 164,
+            "gain": -0.1196600313129054,
+            "worse": 81,
+            "large": 64,
+            "further": 53,
+            "tie": 14
+          },
+          "step": {
+            "n": 8942,
+            "cuts": 164,
+            "gain": 0.24714828897338403,
+            "worse": 60,
+            "large": 0,
+            "further": 53,
+            "tie": 14
+          },
+          "close": {
+            "original": {
+              "n": 35,
+              "cuts": 35,
+              "gain": 7.828571428571428,
+              "worse": 18,
+              "large": 8,
+              "further": 13,
+              "tie": 4
+            },
+            "step": {
+              "n": 35,
+              "cuts": 35,
+              "gain": 6.4,
+              "worse": 15,
+              "large": 0,
+              "further": 13,
+              "tie": 4
+            }
+          },
+          "far": {
+            "original": {
+              "n": 129,
+              "cuts": 129,
+              "gain": -10.418604651162791,
+              "worse": 63,
+              "large": 56,
+              "further": 40,
+              "tie": 10
+            },
+            "step": {
+              "n": 129,
+              "cuts": 129,
+              "gain": 15.395348837209303,
+              "worse": 45,
+              "large": 0,
+              "further": 40,
+              "tie": 10
+            }
+          }
+        },
+        "below": {
+          "original": {
+            "n": 63,
+            "cuts": 11,
+            "gain": 33.333333333333336,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "step": {
+            "n": 63,
+            "cuts": 11,
+            "gain": 8.73015873015873,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "close": {
+            "original": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 83.33333333333333,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 8,
+              "cuts": 8,
+              "gain": 231.25,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 8,
+              "cuts": 8,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "lower": {
+          "original": {
+            "n": 363,
+            "cuts": 34,
+            "gain": 14.765840220385675,
+            "worse": 3,
+            "large": 2,
+            "further": 0,
+            "tie": 0
+          },
+          "step": {
+            "n": 363,
+            "cuts": 34,
+            "gain": 4.639118457300276,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "close": {
+            "original": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 61.333333333333336,
+              "worse": 1,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 44.666666666666664,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 31,
+              "cuts": 31,
+              "gain": 166.96774193548387,
+              "worse": 2,
+              "large": 2,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 31,
+              "cuts": 31,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "midLow": {
+          "original": {
+            "n": 2902,
+            "cuts": 81,
+            "gain": -0.9558924879393522,
+            "worse": 42,
+            "large": 34,
+            "further": 20,
+            "tie": 10
+          },
+          "step": {
+            "n": 2902,
+            "cuts": 81,
+            "gain": 0.5341144038594073,
+            "worse": 25,
+            "large": 0,
+            "further": 20,
+            "tie": 10
+          },
+          "close": {
+            "original": {
+              "n": 15,
+              "cuts": 15,
+              "gain": 54.266666666666666,
+              "worse": 3,
+              "large": 2,
+              "further": 2,
+              "tie": 1
+            },
+            "step": {
+              "n": 15,
+              "cuts": 15,
+              "gain": 34.266666666666666,
+              "worse": 2,
+              "large": 0,
+              "further": 2,
+              "tie": 1
+            }
+          },
+          "far": {
+            "original": {
+              "n": 66,
+              "cuts": 66,
+              "gain": -54.36363636363637,
+              "worse": 39,
+              "large": 32,
+              "further": 18,
+              "tie": 9
+            },
+            "step": {
+              "n": 66,
+              "cuts": 66,
+              "gain": 15.696969696969697,
+              "worse": 23,
+              "large": 0,
+              "further": 18,
+              "tie": 9
+            }
+          }
+        },
+        "midHigh": {
+          "original": {
+            "n": 4118,
+            "cuts": 36,
+            "gain": -1.3491986401165614,
+            "worse": 34,
+            "large": 27,
+            "further": 31,
+            "tie": 4
+          },
+          "step": {
+            "n": 4118,
+            "cuts": 36,
+            "gain": -0.3579407479358912,
+            "worse": 33,
+            "large": 0,
+            "further": 31,
+            "tie": 4
+          },
+          "close": {
+            "original": {
+              "n": 13,
+              "cuts": 13,
+              "gain": -71.07692307692308,
+              "worse": 13,
+              "large": 6,
+              "further": 10,
+              "tie": 3
+            },
+            "step": {
+              "n": 13,
+              "cuts": 13,
+              "gain": -40.30769230769231,
+              "worse": 12,
+              "large": 0,
+              "further": 10,
+              "tie": 3
+            }
+          },
+          "far": {
+            "original": {
+              "n": 23,
+              "cuts": 23,
+              "gain": -201.3913043478261,
+              "worse": 21,
+              "large": 21,
+              "further": 21,
+              "tie": 1
+            },
+            "step": {
+              "n": 23,
+              "cuts": 23,
+              "gain": -41.30434782608695,
+              "worse": 21,
+              "large": 0,
+              "further": 21,
+              "tie": 1
+            }
+          }
+        },
+        "upper": {
+          "original": {
+            "n": 1496,
+            "cuts": 2,
+            "gain": -0.13368983957219252,
+            "worse": 2,
+            "large": 1,
+            "further": 2,
+            "tie": 0
+          },
+          "step": {
+            "n": 1496,
+            "cuts": 2,
+            "gain": -0.06684491978609626,
+            "worse": 2,
+            "large": 0,
+            "further": 2,
+            "tie": 0
+          },
+          "close": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": 0
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -150,
+              "worse": 1,
+              "large": 1,
+              "further": 1,
+              "tie": 0
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": 0
+            }
+          }
+        },
+        "high": {
+          "original": {
+            "n": 1058,
+            "cuts": 1,
+            "gain": -0.04725897920604915,
+            "worse": 1,
+            "large": 0,
+            "further": 1,
+            "tie": 0
+          },
+          "step": {
+            "n": 1058,
+            "cuts": 1,
+            "gain": -0.04725897920604915,
+            "worse": 1,
+            "large": 0,
+            "further": 1,
+            "tie": 0
+          },
+          "close": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": 0
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 0
+            },
+            "step": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "targeted": {
+        "below": {
+          "original": {
+            "n": 76,
+            "cuts": 7,
+            "gain": 25,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "step": {
+            "n": 76,
+            "cuts": 7,
+            "gain": 4.605263157894737,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "close": {
+            "original": {
+              "n": 0
+            },
+            "step": {
+              "n": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 7,
+              "cuts": 7,
+              "gain": 271.42857142857144,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 7,
+              "cuts": 7,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "lower": {
+          "original": {
+            "n": 369,
+            "cuts": 24,
+            "gain": 9.653116531165312,
+            "worse": 3,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "step": {
+            "n": 369,
+            "cuts": 24,
+            "gain": 3.252032520325203,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": 0
+          },
+          "close": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 23,
+              "cuts": 23,
+              "gain": 152.69565217391303,
+              "worse": 3,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "n": 23,
+              "cuts": 23,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        }
+      },
+      "limits": {
+        "below": {
+          "required": 87.63492063492063,
+          "selected": 11,
+          "samePeople": 33.333333333333336,
+          "sameCount": 49.20634920634921,
+          "minimum": 21,
+          "eligible": 62,
+          "possible": 176.1904761904762,
+          "prefixCount": 19,
+          "prefix": 53.96825396825397
+        },
+        "lower": {
+          "required": 67.47107438016528,
+          "selected": 34,
+          "samePeople": 17.71900826446281,
+          "sameCount": 28.914600550964188,
+          "minimum": 94,
+          "eligible": 339,
+          "possible": 153.64187327823691,
+          "prefixCount": 25,
+          "prefix": 10.115702479338843
+        }
+      },
+      "retained": false,
+      "losses": [
+        "midHigh",
+        "upper"
+      ],
+      "unsafe": true
+    },
+    "raw": {
+      "groups": {
+        "all": {
+          "original": {
+            "n": 10000,
+            "cuts": 165,
+            "gain": -0.09432484227257858,
+            "worse": 81,
+            "large": 60,
+            "further": 53,
+            "tie": null
+          },
+          "step": {
+            "n": 10000,
+            "cuts": 165,
+            "gain": 0.21023585068868034,
+            "worse": 62,
+            "large": 0,
+            "further": 53,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 36,
+              "cuts": 36,
+              "gain": 8.455164726235962,
+              "worse": 19,
+              "large": 4,
+              "further": 14,
+              "tie": null
+            },
+            "step": {
+              "n": 36,
+              "cuts": 36,
+              "gain": 4.460811436484574,
+              "worse": 17,
+              "large": 0,
+              "further": 14,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 129,
+              "cuts": 129,
+              "gain": -9.671584130777362,
+              "worse": 62,
+              "large": 56,
+              "further": 39,
+              "tie": null
+            },
+            "step": {
+              "n": 129,
+              "cuts": 129,
+              "gain": 15.052475156382627,
+              "worse": 45,
+              "large": 0,
+              "further": 39,
+              "tie": null
+            }
+          }
+        },
+        "under2000": {
+          "original": {
+            "n": 8942,
+            "cuts": 164,
+            "gain": -0.09651568368971804,
+            "worse": 80,
+            "large": 60,
+            "further": 52,
+            "tie": null
+          },
+          "step": {
+            "n": 8942,
+            "cuts": 164,
+            "gain": 0.2407021367576385,
+            "worse": 61,
+            "large": 0,
+            "further": 52,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 35,
+              "cuts": 35,
+              "gain": 10.988317409052048,
+              "worse": 18,
+              "large": 4,
+              "further": 13,
+              "tie": null
+            },
+            "step": {
+              "n": 35,
+              "cuts": 35,
+              "gain": 6.016834620384134,
+              "worse": 16,
+              "large": 0,
+              "further": 13,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 129,
+              "cuts": 129,
+              "gain": -9.671584130777362,
+              "worse": 62,
+              "large": 56,
+              "further": 39,
+              "tie": null
+            },
+            "step": {
+              "n": 129,
+              "cuts": 129,
+              "gain": 15.052475156382627,
+              "worse": 45,
+              "large": 0,
+              "further": 39,
+              "tie": null
+            }
+          }
+        },
+        "below": {
+          "original": {
+            "n": 63,
+            "cuts": 11,
+            "gain": 33.78822831655006,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "step": {
+            "n": 63,
+            "cuts": 11,
+            "gain": 8.73015873015873,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 99.58569141110486,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 8,
+              "cuts": 8,
+              "gain": 228.7376637136674,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 8,
+              "cuts": 8,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "lower": {
+          "original": {
+            "n": 363,
+            "cuts": 34,
+            "gain": 15.02295675816841,
+            "worse": 3,
+            "large": 2,
+            "further": 0,
+            "tie": null
+          },
+          "step": {
+            "n": 363,
+            "cuts": 34,
+            "gain": 4.606820641789885,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 52.50878892173796,
+              "worse": 1,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 3,
+              "cuts": 3,
+              "gain": 43.18203340811366,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 31,
+              "cuts": 31,
+              "gain": 170.8324818209651,
+              "worse": 2,
+              "large": 2,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 31,
+              "cuts": 31,
+              "gain": 49.76547718533508,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "midLow": {
+          "original": {
+            "n": 2902,
+            "cuts": 81,
+            "gain": -1.0109975142763972,
+            "worse": 40,
+            "large": 33,
+            "further": 19,
+            "tie": null
+          },
+          "step": {
+            "n": 2902,
+            "cuts": 81,
+            "gain": 0.5116243967646755,
+            "worse": 25,
+            "large": 0,
+            "further": 19,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 15,
+              "cuts": 15,
+              "gain": 56.48129057755137,
+              "worse": 3,
+              "large": 1,
+              "further": 2,
+              "tie": null
+            },
+            "step": {
+              "n": 15,
+              "cuts": 15,
+              "gain": 32.379633132207786,
+              "worse": 2,
+              "large": 0,
+              "further": 2,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 66,
+              "cuts": 66,
+              "gain": -57.28991128929355,
+              "worse": 37,
+              "large": 32,
+              "further": 17,
+              "tie": null
+            },
+            "step": {
+              "n": 66,
+              "cuts": 66,
+              "gain": 15.136962157999568,
+              "worse": 23,
+              "large": 0,
+              "further": 17,
+              "tie": null
+            }
+          }
+        },
+        "midHigh": {
+          "original": {
+            "n": 4118,
+            "cuts": 36,
+            "gain": -1.3039006254130687,
+            "worse": 35,
+            "large": 24,
+            "further": 31,
+            "tie": null
+          },
+          "step": {
+            "n": 4118,
+            "cuts": 36,
+            "gain": -0.36210727341232374,
+            "worse": 34,
+            "large": 0,
+            "further": 31,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 13,
+              "cuts": 13,
+              "gain": -69.64754282791642,
+              "worse": 13,
+              "large": 3,
+              "further": 10,
+              "tie": null
+            },
+            "step": {
+              "n": 13,
+              "cuts": 13,
+              "gain": -41.62751937784224,
+              "worse": 13,
+              "large": 0,
+              "further": 10,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 23,
+              "cuts": 23,
+              "gain": -194.0889008125263,
+              "worse": 22,
+              "large": 21,
+              "further": 21,
+              "tie": null
+            },
+            "step": {
+              "n": 23,
+              "cuts": 23,
+              "gain": -41.30434782608695,
+              "worse": 21,
+              "large": 0,
+              "further": 21,
+              "tie": null
+            }
+          }
+        },
+        "upper": {
+          "original": {
+            "n": 1496,
+            "cuts": 2,
+            "gain": -0.09469075456558963,
+            "worse": 2,
+            "large": 1,
+            "further": 2,
+            "tie": null
+          },
+          "step": {
+            "n": 1496,
+            "cuts": 2,
+            "gain": -0.042442268437208504,
+            "worse": 2,
+            "large": 0,
+            "further": 2,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -13.493633582063921,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": null
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -13.493633582063921,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -128.16373524805817,
+              "worse": 1,
+              "large": 1,
+              "further": 1,
+              "tie": null
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": null
+            }
+          }
+        },
+        "high": {
+          "original": {
+            "n": 1058,
+            "cuts": 1,
+            "gain": -0.07580829789444897,
+            "worse": 1,
+            "large": 0,
+            "further": 1,
+            "tie": null
+          },
+          "step": {
+            "n": 1058,
+            "cuts": 1,
+            "gain": -0.04725897920604915,
+            "worse": 1,
+            "large": 0,
+            "further": 1,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -80.20517917232701,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": null
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": -50,
+              "worse": 1,
+              "large": 0,
+              "further": 1,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 0
+            },
+            "step": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "targeted": {
+        "below": {
+          "original": {
+            "n": 76,
+            "cuts": 7,
+            "gain": 25.660397628101737,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "step": {
+            "n": 76,
+            "cuts": 7,
+            "gain": 4.605263157894737,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 0
+            },
+            "step": {
+              "n": 0
+            }
+          },
+          "far": {
+            "original": {
+              "n": 7,
+              "cuts": 7,
+              "gain": 278.5986028193903,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 7,
+              "cuts": 7,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "lower": {
+          "original": {
+            "n": 369,
+            "cuts": 24,
+            "gain": 9.671572972823325,
+            "worse": 3,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "step": {
+            "n": 369,
+            "cuts": 24,
+            "gain": 3.2236634595151687,
+            "worse": 0,
+            "large": 0,
+            "further": 0,
+            "tie": null
+          },
+          "close": {
+            "original": {
+              "n": 1,
+              "cuts": 1,
+              "gain": 39.53181656109723,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 1,
+              "cuts": 1,
+              "gain": 39.53181656109723,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "far": {
+            "original": {
+              "n": 23,
+              "cuts": 23,
+              "gain": 153.44689610481348,
+              "worse": 3,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "n": 23,
+              "cuts": 23,
+              "gain": 50,
+              "worse": 0,
+              "large": 0,
+              "further": 0,
+              "tie": null
+            }
+          }
+        }
+      },
+      "limits": {
+        "below": {
+          "required": 90.0532427836151,
+          "selected": 11,
+          "samePeople": 33.78822831655006,
+          "sameCount": 49.618065308066335,
+          "minimum": 22,
+          "eligible": 62,
+          "possible": 181.04273389170714,
+          "prefixCount": 19,
+          "prefix": 54.249271115647176
+        },
+        "lower": {
+          "required": 68.73427146854364,
+          "selected": 34,
+          "samePeople": 18.49816604167093,
+          "sameCount": 28.870223472880138,
+          "minimum": 94,
+          "eligible": 339,
+          "possible": 158.6331958585617,
+          "prefixCount": 25,
+          "prefix": 10.716779293768237
+        }
+      },
+      "retained": false,
+      "losses": [
+        "midHigh",
+        "upper"
+      ],
+      "unsafe": true
+    }
+  },
+  "decision": "reject"
+}
