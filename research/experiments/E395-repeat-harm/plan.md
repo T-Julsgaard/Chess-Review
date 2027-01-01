@@ -70,3 +70,9 @@ D018 roster check. It lacked the E297 exclusion cache. As in
 `research/runs/E297/prior.json.gz` into each clean export after
 test preflight. The original guarded roster loader must still verify
 the cache. Restart both stages from scratch. No other change.
+
+At `f106ad69` the roster check proceeded and source validation then
+stopped before scoring because E299 frame zero was absent. Supply
+the complete local E299 frame cache as in the same transfer script.
+Keep frame verification and cohort reconstruction intact. No
+acquisition or new evidence. Restart both stages.

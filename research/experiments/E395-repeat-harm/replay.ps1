@@ -80,6 +80,9 @@ try {
       }
       New-Item -ItemType Directory -Path "$export/research/runs/E297" -Force | Out-Null
       Copy-Item -LiteralPath 'research/runs/E297/prior.json.gz' -Destination "$export/research/runs/E297/prior.json.gz"
+      $frames="$export/research/runs/E299/frames"
+      New-Item -ItemType Directory -Path $frames -Force | Out-Null
+      Get-ChildItem -LiteralPath 'research/runs/E299/frames' -Filter '*.zst' -File | Copy-Item -Destination $frames
       Write-Output $export
       Push-Location $export
       try {
