@@ -7,7 +7,7 @@ import {permission} from '../E284-high-ratings/source.mjs';
 import {locked} from '../E289-beginner-validation/scores.mjs';
 import {report as reproduce} from '../E361-six-games/effects.mjs';
 import {report,parity} from './metrics.mjs';
-import {decodeScores,pairedRuns,validate} from './proof.mjs';
+import {decodeScores,pairedRuns,validate,coverageHeader} from './proof.mjs';
 
 const [stage,revision]=process.argv.slice(2),start=Date.now();
 assert(['main','replay'].includes(stage)&&process.argv.length===4);
@@ -78,7 +78,9 @@ for(const dir of [original,'research/experiments/E283-performance-review','resea
 const scores=decodeScores(await readFile(folder+'/scores.json.gz'),run.scoreCache,run.proof.scores);
 validate(scores,run);
 console.log('Verified E361 cached scores',run.proof.scores);
-const previous=reproduce(scores);
+const coverage=coverageHeader(old.stats.nodes19,verification.stats);
+assert.deepEqual(coverage,evidence.coverage);
+const previous={coverage,...reproduce(scores)};
 assert.equal(hash(json(previous)),run.result);
 console.log('Reproduced E361',run.result);
 const results=report(scores);

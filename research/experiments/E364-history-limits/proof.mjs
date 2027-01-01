@@ -3,6 +3,18 @@ import {gunzipSync} from 'node:zlib';
 import {hash} from '../E281-paired-accuracy/panel.mjs';
 import {digest} from '../E282-rating-models/evidence.mjs';
 
+// Predictions carry no legal-move counts. Bind the independent E361
+// observation header separately from the outcomes rebuilt from predictions.
+export function coverageHeader(first,last){
+  assert.equal(first.done,6645);
+  assert.equal(last.done,first.done);
+  assert.equal(first.plies,426536); // includes forced moves
+  assert.equal(last.plies,211776);  // focal nonforced only
+  const checked=Array.from({length:first.done},(_,i)=>i).filter(i=>i<12||i%200===0).length;
+  return {first:{games:first.done,decisions:422086,checked},
+    last:{games:last.done,decisions:last.plies,checked:0}};
+}
+
 const cap=16*1024*1024;
 const sha=x=>assert.match(x,/^[a-f0-9]{64}$/);
 

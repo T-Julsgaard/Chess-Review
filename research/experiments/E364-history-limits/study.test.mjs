@@ -8,7 +8,18 @@ import {interval} from '../E297-longer-history/metrics.mjs';
 import {report as parent} from '../E361-six-games/effects.mjs';
 import {oracle,effect,blocks,shared} from './limits.mjs';
 import {paired,report,parity} from './metrics.mjs';
-import {decodeScores,pairedRuns,validate} from './proof.mjs';
+import {decodeScores,pairedRuns,validate,coverageHeader} from './proof.mjs';
+
+test('reconstruction preserves separate dense and focal coverage before the complete report',()=>{
+  const first={done:6645,plies:426536},last={done:6645,plies:211776};
+  const coverage=coverageHeader(first,last);
+  assert.deepEqual(coverage,{first:{games:6645,decisions:422086,checked:45},
+    last:{games:6645,decisions:211776,checked:0}});
+  const report={groups:{test:1},screen:{status:'synthetic'}};
+  assert.notEqual(digest({coverage,...report}),digest(report));
+  assert.throws(()=>coverageHeader({...first,plies:422086},last));
+  assert.throws(()=>coverageHeader(first,{...last,done:6644}));
+});
 
 const near=(x,y)=>assert(Math.abs(x-y)<1e-8);
 const seq=(a,b)=>[a,a,a,b,b,b];

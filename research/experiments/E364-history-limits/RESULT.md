@@ -1,10 +1,18 @@
 # E364 · How far can history averaging help?
 
-2027-01-01. [Frozen diagnostic](plan.md). **Prepared for guarded replay.**
-Only synthetic checks have run. No score cache or actual game was
-opened. No new estimator is proposed.
+2027-01-01. [Frozen diagnostic](plan.md). **Reproduction interrupted before the diagnostic.**
+At `9ced9b34`, the main stage verified the E361 prediction cache but
+stopped before computing the new diagnostic. The effects-only aggregate
+hash `92bc9045` matched E361 with its separate coverage header omitted.
+The required complete digest is `1395e1c2`. Predictions alone cannot
+reproduce the legal-decision count. The repair binds the previously
+verified first-block count of 422,086 nonforced decisions, checks
+both original inventory totals (426,536 dense plies and 211,776
+focal decisions), and reconstructs the parity-sample count. Require
+the entire original byte digest after recomputing all estimates and
+effects. No changed endpoints or weights. Retry in fresh exports.
 
-Eight tests check both directions of projection, clipping, grid ties,
+Nine tests check both directions of projection, clipping, grid ties,
 open and closed common-weight boundaries, near-equal ratios, opposing
 errors, drift, rounding residuals, paired resampling, E361 aggregate
 parity and rejection of changed predictions or mismatched stage records.
