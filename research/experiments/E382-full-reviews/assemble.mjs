@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 export const dir='research/experiments/E382-full-reviews';
 export const baseline='8d078eb12dc798e7bda7364b9acf5f5246e2b3c5';
 export const own=['plan.md','assemble.mjs','source.mjs','run.mjs','check.mjs','client.js','probe.js',
-  'policy.js','actions.js','fixture.js','oracle.mjs','study.test.mjs'];
+  'policy.js','actions.js','fixture.js','idle.js','oracle.mjs','study.test.mjs'];
 export const read=file=>readFileSync(file,'utf8').replaceAll('\r\n','\n');
 function once(text,from,to) {
   assert.equal(text.split(from).length,2,from);
@@ -58,6 +58,10 @@ export function assembled(text,arm) {
       confirmed:snapshot.confirmed,result:saved?'saved':snapshot.changed?'changed':'failed'});
     /* conflict */
     snapshot.failed = !saved;`);
+  swap('  _savingReviewSnapshots.set(snapshot, pending);',
+    '  probe.activeWrites++;\n  _savingReviewSnapshots.set(snapshot, pending);');
+  swap('  pending.finally(() => { _savingReviewSnapshots.delete(snapshot);',
+    '  pending.finally(() => { probe.activeWrites--; _savingReviewSnapshots.delete(snapshot);');
   if(arm==='guarded') {
     // Limit this archive branch to verified, complete SF18 controls with
     // exactly the same calibration and settings apart from the selection.

@@ -7,7 +7,7 @@
 ## Twenty-third round · 2027-01-01
 
 * [Peers by rating band](../../../research/experiments/E381-peer-tails/RESULT.md) corrected many misleading low flags for beginners. At 1000–1399 it also withdrew 105 of 282 useful low flags. No new high or low label is approved. Keep ranking, factual engine agreement and estimated strength separate.
-* [Range constraints](../../../research/experiments/E378-grid-bound/RESULT.md) conflict on the June training grid. The separate checker needs another run after correcting its band selection. [Tail prediction](../../../research/experiments/E380-tail-information/RESULT.md) hurt both beginner bands. Stop tuning these inputs.
+* [Range constraints](../../../research/experiments/E378-grid-bound/RESULT.md) conflict on the June training grid. [Two separate checks](../../../research/experiments/E378-grid-bound/verification.json) confirmed both bounds after correcting the checker’s band selection. [Tail prediction](../../../research/experiments/E380-tail-information/RESULT.md) hurt both beginner bands. Stop tuning these inputs.
 * [Two full review tabs](../../../research/experiments/E382-full-reviews/plan.md) will check the effect of rating settings, line preferences, retries, archive views and imports with real bundled engines and a synthetic game. Require a working recovery action and no silent loss of the newer saved review.
 
 ## Twenty-second round · 2027-01-01

@@ -72,8 +72,14 @@ costs in the first problem. This was specific to the additional
 checker. The frozen original calculation and certificate are unchanged.
 The corrected checker selects only groups with a cost constraint in
 each problem. The [regression cases](verify.test.mjs) isolate each
-intermediate cost and the additional beginner condition. Treat both
-bounds as provisional until this separate check has passed.
+intermediate cost and the additional beginner condition. An
+invocation with the revision argument missing stopped at startup.
+With the full revision `1efaef0d` specified, the [independent
+check](verification.json) and [repeat](verification-repeat.json)
+verified both lower bounds in 15.51 and 15.29 seconds. Both
+reproduced the original input and evidence hashes. To repeat,
+run `node research/experiments/E378-grid-bound/verify.mjs <full revision>`
+on one logical CPU after training preflight.
 
 See [E380](../E380-tail-information/plan.md) for a separate test
 of whether game variation can locate the ends more precisely.

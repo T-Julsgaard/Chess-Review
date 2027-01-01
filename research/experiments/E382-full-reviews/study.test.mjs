@@ -1,11 +1,79 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {runInNewContext} from 'node:vm';
+import {condition,queueMonitor} from './idle.js';
 import {Chess} from '../../../lib/chess.js';
 import {read,dir,assembled,own} from './assemble.mjs';
 import {decide,opened,advance,scores} from './policy.js';
 import {verify,changed} from './oracle.mjs';
 import {gameId,pgn,ids} from './fixture.js';
+
+const state=()=>({owner:null,foreground:null,analyzing:false,retrying:null,activeWrites:0,pending:new Map(),saving:new WeakMap()});
+
+test('panel owner survives an undefined fulfillment and the final save can outlive it',async()=>{
+  const idle=queueMonitor(),ctx=state(),text=read('analysis.js');
+  const timers=[];
+  // Use the real owner/timer/finally lifecycle. A root without lines skips
+  // search. Mark the job dirty so finally issues the synthetic pending save.
+  const app=runInNewContext(text.slice(text.indexOf('function stopPanelPrecalculation()'),
+      text.indexOf('async function requestPanelLines()'))+
+    '\n({start:schedulePanelPrecalculation,stop:stopPanelPrecalculation,owner:()=>panelWarmJob})',{
+    panelWarmJob:null,enginePanelLineCount:()=>1,panelContextKey:()=>1,
+    S:{settings:{classifyLines:1},brilliantChecks:[0],bests:[null],positions:[{}]},
+    waitForBackgroundAnalysis:async()=>true,
+    setTimeout:fn=>timers.push(fn),clearTimeout:()=>{},
+    saveToLibrary:()=>{ctx.activeWrites++;return new Promise(()=>{});}
+  });
+  app.start();
+  ctx.owner=app.owner();
+  assert.equal(await condition(()=>idle(ctx)),false);
+  ctx.owner.dirty=true;
+  timers.shift()();
+  assert.equal(idle(ctx),false);
+  assert.equal(await ctx.owner.promise,undefined);
+  await assert.rejects(condition(()=>ctx.owner.promise),/boolean/);
+  assert.equal(ctx.activeWrites,1);
+  assert.equal(await condition(()=>idle(ctx)),false);
+  ctx.activeWrites=0;
+  assert.equal(await condition(()=>idle(ctx)),true);
+  app.start();
+  assert.equal(app.owner(),ctx.owner);
+  app.stop();
+  ctx.owner=app.owner();
+  assert.equal(idle(ctx),true);
+});
+
+test('replacement, cancellation, rejection and retry are distinct idle states',async()=>{
+  const ctx=state(),idle=queueMonitor();
+  const a=Promise.withResolvers(),b=Promise.withResolvers();
+  ctx.owner={promise:a.promise};
+  assert.equal(idle(ctx),false);
+  ctx.owner={promise:b.promise};
+  a.resolve(true);
+  await a.promise;
+  assert.equal(idle(ctx),false);
+  b.resolve(false);
+  await b.promise;
+  assert.equal(idle(ctx),true);
+  for(const key of ['foreground','analyzing','retrying','activeWrites']){
+    assert.equal(idle({...ctx,[key]:1}),false);
+  }
+  const snapshot={failed:false};
+  ctx.pending.set('test',snapshot);
+  assert.equal(idle(ctx),false);
+  snapshot.failed=true;
+  ctx.saving.set(snapshot,Promise.resolve());
+  assert.equal(idle(ctx),false);
+  ctx.saving.delete(snapshot);
+  assert.equal(idle(ctx),true);
+  ctx.owner={promise:Promise.reject(Error('synthetic rejection'))};
+  assert.equal(idle(ctx),false);
+  await Promise.resolve();
+  assert.throws(()=>idle(ctx),/synthetic rejection/);
+  ctx.owner=null;
+  assert.equal(idle(ctx),true);
+});
 
 test('full application assembly is pinned to each save site and modules parse without launching a browser',()=>{
   const text=read('analysis.js');

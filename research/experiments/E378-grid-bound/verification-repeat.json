@@ -1,0 +1,21 @@
+{
+  "revision": "1efaef0de4d24e58c71d542ca527777e0961ff73",
+  "code": {
+    "research/experiments/E378-grid-bound/verify.mjs": "f6600f93f364a81e511ebe84ac0b02b47e921eb68144071e192e97a520b9f942",
+    "research/experiments/E378-grid-bound/train.json": "b77f661a23cc286ffb8a94f7fe15f7f018435483f69579cb943eb8f6cd033fd4",
+    "research/experiments/E378-grid-bound/train-replay.json": "a32626da1b1a55cf7395ba6e53ee4e42288301fa8b7aecd90fb93baf40df7a16",
+    "research/experiments/E378-grid-bound/train-results.json": "7cca83024aaabe6936964c21a9bd80897a2e6a61e3c7961bf378f7d6a7d51fca",
+    "research/experiments/E378-grid-bound/verify.test.mjs": "2d344a84f1f02c4f16622b475335961f60cdb7371a7de7222e7a753bf0d156f8"
+  },
+  "proof": "7cca83024aaabe6936964c21a9bd80897a2e6a61e3c7961bf378f7d6a7d51fca",
+  "receipt": "c8f4decaf286feea4566f1b59927954981171454663b0fb5cb64ff6017232436",
+  "role": "training proof verification only",
+  "seed": null,
+  "engine": "no searches",
+  "command": "node research/experiments/E378-grid-bound/verify.mjs 1efaef0de4d24e58c71d542ca527777e0961ff73",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "primary": true,
+  "retention": true,
+  "durationMs": 15289
+}

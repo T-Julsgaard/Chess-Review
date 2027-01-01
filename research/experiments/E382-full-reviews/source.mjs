@@ -33,7 +33,7 @@ export function sources(ref,arm) {
   files['analysis.js']=assembled(read('analysis.js'),arm);
   files['manifest.json']=JSON.stringify(manifest);
   files['audit.html']='<!doctype html><meta charset="utf-8"><title>E382</title><body><script type="module" src="client.js"></script>';
-  for(const name of ['client.js','fixture.js','probe.js','policy.js']) files[name]=read(dir+'/'+name);
+  for(const name of ['client.js','fixture.js','probe.js','policy.js','idle.js']) files[name]=read(dir+'/'+name);
   const index=tree(ref);
   assert.equal(hash(index),hash(tree(baseline)),'Application inputs moved');
   const list=index.split('\0').filter(Boolean).map(line=>{

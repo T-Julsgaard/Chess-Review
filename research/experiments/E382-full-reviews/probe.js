@@ -1,6 +1,6 @@
 const args=new URLSearchParams(location.search);
 export const probe={ticket:args.get('e382'),removed:args.has('removed'),results:[],primary:0,mounts:0,
-  attempts:0,failed:0,workers:0,go:0,reads:0,external:0,errors:[]};
+  attempts:0,failed:0,workers:0,go:0,reads:0,activeWrites:0,external:0,errors:[]};
 if(!probe.ticket || !/^[0-9a-f-]{36}$/.test(probe.ticket)) throw Error('E382 missing trial');
 window.addEventListener('securitypolicyviolation',e=>{
   if(/^(https?|wss?|file):/.test(e.blockedURI)) probe.external++;

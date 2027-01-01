@@ -1,6 +1,7 @@
 // Appended only to the isolated full analysis.js. Inspect the real state and
 // activate controls via DOM events. No direct save, analysis or retry calls.
 import {pgn as trialGame,gameId as trialId,digest as trialHash} from './fixture.js';
+import {condition as trialCondition,queueMonitor as trialQueueMonitor} from './idle.js';
 {
   const bus=new BroadcastChannel(probe.ticket);
   const local=chrome.storage.local;
@@ -21,19 +22,21 @@ import {pgn as trialGame,gameId as trialId,digest as trialHash} from './fixture.
       if(S.analysisError)throw Error(S.analysisError);
       const error=query('#error');
       if(error&&!error.hidden&&error.textContent)throw Error(error.textContent);
-      if(await fn())return;
+      if(await trialCondition(fn))return;
       await wait(35);
     }
     throw Error('Timed out '+label+' '+JSON.stringify([S.total,S.completed,S.analysisError,probe.results]));
   }
+  const idle=trialQueueMonitor();
+  const ready=()=>idle({owner:panelWarmJob,foreground:S._panelRequest,analyzing:S.analyzing,
+    retrying:_reviewSaveRetry,activeWrites:probe.activeWrites,pending:_pendingReviewSaves,saving:_savingReviewSnapshots});
   async function settle(){
     await wait(60);
-    if(panelWarmJob) {
-      await until(()=>!panelWarmJob||panelWarmJob.promise,'waiting for panel');
-      await panelWarmJob?.promise;
-    }
-    await until(()=>!S.analyzing&&!_reviewSaveRetry&&[..._pendingReviewSaves.values()].every(s=>s.failed&&!_savingReviewSnapshots.has(s)),'settling saves');
-    await wait(40);
+    await until(async()=>{
+      if(!ready())return false;
+      await wait(40);
+      return ready();
+    },'settling panel and saves');
     require(!probe.external && !probe.errors.length,'Unexpected request or error: '+JSON.stringify(probe.errors));
   }
   function status(){
@@ -58,12 +61,12 @@ import {pgn as trialGame,gameId as trialId,digest as trialHash} from './fixture.
   }
   async function settings(){
     if(UI.settings.hidden)click(query('[aria-label="Settings"]'),'settings');
-    await until(()=>!UI.settings.hidden&&query('.set-category .lib-dd-btn'),'settings category');
+    await until(()=>!UI.settings.hidden&&!!query('.set-category .lib-dd-btn'),'settings category');
     if(!query('[data-setting="classifyLines"]')) {
       click(query('.set-category .lib-dd-btn'),'category dropdown');
       click(byName('.set-category .lib-dd-opt .set-category-name','Engine'),'engine settings');
     }
-    await until(()=>query('[data-setting="classifyLines"]'),'analysis controls');
+    await until(()=>!!query('[data-setting="classifyLines"]'),'analysis controls');
   }
   function closeSettings(){
     if(!UI.settings.hidden)click(query('[aria-label="Settings"]'),'close settings');
@@ -99,7 +102,7 @@ import {pgn as trialGame,gameId as trialId,digest as trialHash} from './fixture.
       const input=query('.li-input');
       input.value='River';
       input.dispatchEvent(new Event('input'));
-      await until(()=>query('.li-go')?.textContent.trim().startsWith('Import 1 '),'offline preview');
+      await until(()=>!!query('.li-go')?.textContent.trim().startsWith('Import 1 '),'offline preview');
       query('.li-form').requestSubmit();
       await until(()=>query('#libraryImport')?.dataset.state==='done','import complete');
       await until(()=>probe.results.length>before,'import save');
@@ -111,7 +114,7 @@ import {pgn as trialGame,gameId as trialId,digest as trialHash} from './fixture.
       probe.reject=!!fail;
       if(command==='replace') {
         click(byName('.set-seg button','Stockfish 19 Lite'),'build');
-        await until(()=>query('.calibration-warning-actions'),'build warning');
+        await until(()=>!!query('.calibration-warning-actions'),'build warning');
         click(byName('.calibration-warning-actions button','Continue'),'confirmation');
       } else if(command==='mode'){
         const section=[...document.querySelectorAll('.set-section')].find(el=>el.textContent.includes('Estimated rating'));

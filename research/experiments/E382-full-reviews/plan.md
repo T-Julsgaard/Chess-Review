@@ -54,3 +54,11 @@ node "$d/check.mjs" research/runs/E382/run-XXXXXX research/runs/E382/run-YYYYYY
 ~~~
 
 The supported checkpoint is a completed arm with result.json. Pause between arms or interrupt with Ctrl+C and restart only the unfinished arm in a fresh directory at the same frozen revision. Retain the printed paths. An interrupted or timed-out directory is diagnostic only. The [offline check](check.mjs) replays both complete traces, verifies package and raw hashes, and requires the same build inputs, machine, browser and revision with non-overlapping sessions. Real searches need not be bit-identical across profiles. Compare each replacement to the actual baseline from that run.
+
+## Amendment 1 · 2027-01-01 UTC · Observe queue completion
+
+The initial stock run at `1efaef0de4d24e58c71d542ca527777e0961ff73` started at 20:11:57 UTC and stopped during **recover**. Preserve `research/runs/E382/run-P1oet9` as incomplete diagnostics. Its events.ndjson SHA-256 is `72e41b0f21e6f08b438bbd9fe5397d23af96d80ddbfa1c1315d4066fc56dca70`. The trace recorded the planned mode rejection, successful mode retry, successful lines save and successful final flush. The harness still timed out waiting for the panel.
+
+The [scheduler](../../../analysis.js#L6481) retains its owner after completing a context. Its promise resolves with no value after [final cleanup](../../../analysis.js#L6544). The original polling condition returned that promise, so awaiting it yielded undefined on every poll. The [revised monitor](idle.js) observes settlement independently of the promise's return value. It follows replacements, distinguishes the unpublished timer stage, checks foreground ownership, retry and all active persistence calls, and leaves a settled failed snapshot visible to the retry control. Every polled condition must resolve to a boolean. Synthetic regression checks include the application scheduler's actual timer and cleanup code, with no engine and a simulated outstanding flush.
+
+Restart both arms from the amended freeze. Keep the fixture, policy, trial order, expected outcomes, oracle, and 45-second per-condition, 65-second message and 240-second browser limits unchanged. No partial result from the interrupted run counts toward acceptance.
