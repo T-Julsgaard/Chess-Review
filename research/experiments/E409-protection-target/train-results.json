@@ -1,0 +1,610 @@
+{
+  "input": "3090e8d5233708a212349135907239fa3e0c9ec2b106958f79914617c9e0a24a",
+  "proof": [
+    {
+      "k": 0,
+      "n": 642,
+      "full": "287cf401399ee780a4afc1162e22213109561ed0cd5e5db5df456156de4c1580",
+      "direct": "de18afe00d4a053fee1abc391d272d844724def961fafb109f7baa3f61c2d628",
+      "plain": "f807f4397d6602da4b812e8c50909ae0defbcbb3d8a20b3905c81acfc24b51ab",
+      "held": "15812364f96ee97384318db13eed6dad6e68b4e1c9baab08673e92c33c4c9bd1"
+    },
+    {
+      "k": 1,
+      "n": 778,
+      "full": "1f8e58f477b3ae5d55b73c9effdec2aa052e2f812422e4cf5f84abbb13a981aa",
+      "direct": "a5799f108f59bb8810498e25798774a87766b6e865086107cfffcf57fb3f9396",
+      "plain": "1b567ceca9841af81b279c5e66462316956e681a523501c179306e54fc3a3a4a",
+      "held": "d23f6eab1a440a3b9e1d8bebdc2e6bef1ff258349958b3b9298c67e73a7b9522"
+    },
+    {
+      "k": 2,
+      "n": 690,
+      "full": "bbddcc0b67a31fcfdc4d32230f638d9c622fec3ada81bf35009db368ecf09eab",
+      "direct": "803362ff8ad5f52af23af75a917615cc041bffa091e9af92f4129db861f3cef6",
+      "plain": "b4c4ad8c59e18bc2a209ef6c950912723fb502c27c3e61cae48a02843ce42a84",
+      "held": "5e255ab44baa3d3ac78ada05066f9d7939b5db3eb23cb08fd76c09754201b801"
+    },
+    {
+      "k": 3,
+      "n": 1147,
+      "full": "9dde6ea2a9f83465e493a29e62adac0967f76373056b36f43f6c37faa08602ac",
+      "direct": "be2c30f2fbdac053e520aedcdbf9eae00865a8d1399960bace9adc81041d65f5",
+      "plain": "4b211d4324341791c682d8301715b85a3d8f0dbd28f7f762e4809a6cc9d66ca0",
+      "held": "b114d8f9a0eff9347ebb635fd63259fe6a6af6f2b8872bf0ac4d4ca3000ac2ed"
+    },
+    {
+      "k": 4,
+      "n": 950,
+      "full": "9008f9485220475235e7da00dd4b9c9beaa3bb75c0658ec150479d80a72cfcb5",
+      "direct": "c884412b6012c5f10a6b70f42cfea29f69e22f98a3ace48805ddb66883ba0cfc",
+      "plain": "20b2b56c759b86e5f2117e707746797f2afa1cb7f6d9e4b58ca3c6c3438d3a01",
+      "held": "f55ae6f217871bcf061b94dd2325e6aacc76e45fe7110caf1326a019097c11b9"
+    }
+  ],
+  "diagnostics": {
+    "byOutcome": {
+      "protected": 2148,
+      "overshoots": 360,
+      "neutral": 8,
+      "improved": 1691
+    },
+    "pace": {
+      "brier": {
+        "n": 4207,
+        "informative": 386,
+        "disjoint": null,
+        "control": 0.23504858146473065,
+        "pace": 0.22590798030465103,
+        "gain": 0.009140601160079614,
+        "lower": 0.0066386429429025956,
+        "upper": 0.011806434109825986,
+        "support": true
+      },
+      "order": {
+        "n": 25269,
+        "informative": 244,
+        "disjoint": 1573,
+        "control": 0.6166053266848708,
+        "pace": 0.6594245913965728,
+        "gain": 0.042819264711702054,
+        "lower": 0.02987894209268255,
+        "upper": 0.05583617747440273,
+        "support": true
+      },
+      "close": {
+        "n": 3533,
+        "informative": 203,
+        "disjoint": null,
+        "control": 0.610246249646193,
+        "pace": 0.6549674497594112,
+        "gain": 0.04472120011321823,
+        "lower": 0.02638888888888889,
+        "upper": 0.06332138590203107,
+        "support": true
+      }
+    },
+    "target": {
+      "brier": {
+        "n": 4207,
+        "informative": 386,
+        "disjoint": null,
+        "control": 0.23855432573115554,
+        "pace": 0.22590798030465103,
+        "gain": 0.012646345426504502,
+        "lower": 0.008736647938518395,
+        "upper": 0.016907684822741693,
+        "support": true
+      },
+      "order": {
+        "n": 25269,
+        "informative": 244,
+        "disjoint": 1573,
+        "control": 0.6629269064862084,
+        "pace": 0.6594245913965728,
+        "gain": -0.0035023150896356103,
+        "lower": -0.011397889977392614,
+        "upper": 0.0041239639051079986,
+        "support": true
+      },
+      "close": {
+        "n": 3533,
+        "informative": 203,
+        "disjoint": null,
+        "control": 0.6575148598924427,
+        "pace": 0.6549674497594112,
+        "gain": -0.0025474101330315024,
+        "lower": -0.016320474777448073,
+        "upper": 0.011516314779270634,
+        "support": true
+      }
+    },
+    "advance": false
+  },
+  "actions": {
+    "grid": {
+      "groups": {
+        "all": {
+          "n": 10000,
+          "cuts": 41,
+          "gain": 0.1792,
+          "required": 0,
+          "worse": 6,
+          "further": 5,
+          "tie": 1
+        },
+        "under2000": {
+          "n": 8942,
+          "cuts": 41,
+          "gain": 0.2004025944978752,
+          "required": 0,
+          "worse": 6,
+          "further": 5,
+          "tie": 1
+        },
+        "below": {
+          "n": 63,
+          "cuts": 10,
+          "gain": 9.523809523809524,
+          "required": 87.63492063492063,
+          "worse": 0,
+          "further": 0,
+          "tie": 0
+        },
+        "lower": {
+          "n": 363,
+          "cuts": 15,
+          "gain": 1.9008264462809918,
+          "required": 67.47107438016529,
+          "worse": 1,
+          "further": 0,
+          "tie": 0
+        },
+        "midLow": {
+          "n": 2902,
+          "cuts": 15,
+          "gain": 0.19021364576154376,
+          "required": 0,
+          "worse": 4,
+          "further": 4,
+          "tie": 1
+        },
+        "midHigh": {
+          "n": 4118,
+          "cuts": 1,
+          "gain": -0.012141816415735794,
+          "required": 0,
+          "worse": 1,
+          "further": 1,
+          "tie": 0
+        },
+        "upper": {
+          "n": 1496,
+          "cuts": 0,
+          "gain": 0,
+          "required": 20.864973262032084,
+          "worse": 0,
+          "further": 0,
+          "tie": 0
+        },
+        "high": {
+          "n": 1058,
+          "cuts": 0,
+          "gain": 0,
+          "required": 44.90359168241966,
+          "worse": 0,
+          "further": 0,
+          "tie": 0
+        }
+      },
+      "retained": false,
+      "losses": [
+        "midHigh"
+      ],
+      "unsafe": true,
+      "sparse": [
+        "below"
+      ],
+      "pass": false
+    },
+    "raw": {
+      "groups": {
+        "all": {
+          "n": 10000,
+          "cuts": 41,
+          "gain": 0.179523627129969,
+          "required": 0,
+          "worse": 5,
+          "further": 5,
+          "tie": null
+        },
+        "under2000": {
+          "n": 8942,
+          "cuts": 41,
+          "gain": 0.20076451255867703,
+          "required": 0,
+          "worse": 5,
+          "further": 5,
+          "tie": null
+        },
+        "below": {
+          "n": 63,
+          "cuts": 10,
+          "gain": 9.882599284560145,
+          "required": 90.05324278361516,
+          "worse": 0,
+          "further": 0,
+          "tie": null
+        },
+        "lower": {
+          "n": 363,
+          "cuts": 15,
+          "gain": 1.9296348393913365,
+          "required": 68.73427146854381,
+          "worse": 0,
+          "further": 0,
+          "tie": null
+        },
+        "midLow": {
+          "n": 2902,
+          "cuts": 15,
+          "gain": 0.17993627487020877,
+          "required": 0,
+          "worse": 4,
+          "further": 4,
+          "tie": null
+        },
+        "midHigh": {
+          "n": 4118,
+          "cuts": 1,
+          "gain": -0.012141816415735794,
+          "required": 0,
+          "worse": 1,
+          "further": 1,
+          "tie": null
+        },
+        "upper": {
+          "n": 1496,
+          "cuts": 0,
+          "gain": 0,
+          "required": 20.769035259340644,
+          "worse": 0,
+          "further": 0,
+          "tie": null
+        },
+        "high": {
+          "n": 1058,
+          "cuts": 0,
+          "gain": 0,
+          "required": 45.234093773510565,
+          "worse": 0,
+          "further": 0,
+          "tie": null
+        }
+      },
+      "retained": false,
+      "losses": [
+        "midHigh"
+      ],
+      "unsafe": true,
+      "sparse": [
+        "below"
+      ],
+      "pass": false
+    }
+  },
+  "limits": {
+    "common": {
+      "direct": {
+        "safe": 7,
+        "minimum": 198,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 10.317460317460318,
+              "minimum": 135
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 1.9008264462809918,
+              "minimum": 198
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 11.296727271169816,
+              "minimum": 136
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 1.893577988480028,
+              "minimum": 188
+            }
+          }
+        }
+      },
+      "dual": {
+        "safe": 19,
+        "minimum": 154,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 16.666666666666668,
+              "minimum": 90
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 4.2754820936639115,
+              "minimum": 154
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 17.436525817243464,
+              "minimum": 90
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 4.4837945321592105,
+              "minimum": 154
+            }
+          }
+        }
+      },
+      "all": {
+        "safe": 29,
+        "minimum": 116,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 23.80952380952381,
+              "minimum": 63
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 5.515151515151516,
+              "minimum": 116
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 24.503598956554953,
+              "minimum": 69
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 5.740006031867541,
+              "minimum": 113
+            }
+          }
+        }
+      }
+    },
+    "fold": {
+      "direct": {
+        "safe": 21,
+        "minimum": 43,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 14.285714285714286,
+              "minimum": 23
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 4.418732782369146,
+              "minimum": 43
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 15.293142921182886,
+              "minimum": 23
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 4.497491830981276,
+              "minimum": 42
+            }
+          }
+        }
+      },
+      "dual": {
+        "safe": 43,
+        "minimum": 30,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 33.333333333333336,
+              "minimum": 18
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 6.96969696969697,
+              "minimum": 30
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 33.01466997458428,
+              "minimum": 18
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 7.244467910154254,
+              "minimum": 30
+            }
+          }
+        }
+      },
+      "all": {
+        "safe": 65,
+        "minimum": 24,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 36.507936507936506,
+              "minimum": 12
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 10,
+              "minimum": 24
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 36.08532746388269,
+              "minimum": 13
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 10.330411313402271,
+              "minimum": 22
+            }
+          }
+        }
+      }
+    },
+    "display": {
+      "direct": {
+        "safe": 203,
+        "minimum": 3,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 80.95238095238095,
+              "minimum": 1
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 31.520661157024794,
+              "minimum": 3
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 82.4561676515928,
+              "minimum": 1
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 32.678510711583,
+              "minimum": 3
+            }
+          }
+        }
+      },
+      "dual": {
+        "safe": 291,
+        "minimum": 2,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 86.5079365079365,
+              "minimum": 1
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 38.34159779614325,
+              "minimum": 2
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 87.60512866877838,
+              "minimum": 1
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 39.45302963809886,
+              "minimum": 2
+            }
+          }
+        }
+      },
+      "all": {
+        "safe": 368,
+        "minimum": 1,
+        "groups": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "safe": 88.0952380952381,
+              "minimum": 0
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016529,
+              "safe": 45.4931129476584,
+              "minimum": 1
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.05324278361516,
+              "safe": 89.24868089942211,
+              "minimum": 1
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854381,
+              "safe": 47.02398151333594,
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

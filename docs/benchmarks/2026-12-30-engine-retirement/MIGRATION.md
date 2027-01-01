@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Combining risk warnings](../../../research/experiments/E409-protection-target/RESULT.md) changed 41 estimates, worsened six
+  and missed both beginner targets. Leave the point estimates unchanged.
+  Timing remains useful for studying risk.
+
 * [Repeated ordinary-clock mistakes](../../../research/experiments/E408-unhurried-errors/RESULT.md) were too widespread to identify safe reductions. They added little beyond pace and opportunity counts. Reject the extra features.
 
 ## Thirtieth round · 2027-01-02

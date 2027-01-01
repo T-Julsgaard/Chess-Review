@@ -112,6 +112,13 @@ was common in beginners and intermediate players alike. Lowering all
 3,905 qualifying displays would worsen 2,331. Keep timing as a risk
 signal only.
 
+[Separating low estimates from overshoots](experiments/E409-protection-target/RESULT.md)
+also failed. The combined rule lowered 41 of 10,000 estimates and
+worsened six, including five already-low or tied intermediate
+estimates. Even with perfect amounts, a shared rule following all
+three risk orderings would need at least 116 protected cuts to meet
+the beginner goals. Retire this family of adjustments.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
