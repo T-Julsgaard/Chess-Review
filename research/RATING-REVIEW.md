@@ -53,6 +53,11 @@ the count still left both protected gain ceilings too low.
 gave better separation. Eight of 253 changes hurt and both beginner
 targets failed. Any threshold on that score meeting the targets with
 full cuts would lower at least 13 protected estimates.
+[Allowing nonlinear adjustments](experiments/E399-score-response/RESULT.md)
+helped narrow the options. The responsive rule improved both intermediate
+means but lowered 15 protected displays. Even with hindsight, allowing
+plateaus and steep increases could save at most 52.3 of the required
+65.4 points at 800–999 under full protection using those two scores.
 
 **What the next decision depends on.**
 

@@ -6,6 +6,8 @@
 
 ## Twenty-seventh round · 2027-01-01
 
+* [Nonlinear corrections](../../../research/experiments/E399-score-response/RESULT.md) helped 610 players and hurt 21 on the display. The protected ceiling at 800–999 rules out even a flexible monotone reduction based only on the current SF19 score and E321 history. Stop tuning this combination.
+
 * [History-based ranking](../../../research/experiments/E398-protected-ranks/RESULT.md) allowed 253 changes. One lowered a protected estimate, seven overshot enough to hurt. No single threshold on that ranking can retain the required beginner gains with zero protected cuts. Do not tune the threshold.
 
 * [Attacks from the last opposing move](../../../research/experiments/E397-new-attacks/RESULT.md) supplied too little protection. The extra count still ruled out keeping half the beginner gain under both protected bounds. Reject the correction. These events do not establish mistakes.
