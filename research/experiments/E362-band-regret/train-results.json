@@ -1,0 +1,3750 @@
+{
+  "tables": {
+    "adaptive": {
+      "general": {
+        "n": 2317,
+        "weighted": 8000,
+        "effective": 2076.5427800763396,
+        "base": {
+          "mae": 188.39861448778393,
+          "bias": -47.25270954311662,
+          "shownMae": 189.12962883333336,
+          "shownBias": -47.35074427777781
+        },
+        "next": {
+          "mae": 175.86324405397855,
+          "bias": -37.002374566090815,
+          "shownMae": 176.2382375,
+          "shownBias": -37.285380388888896
+        },
+        "gain": {
+          "gain": 12.535370433805276,
+          "lower": 10.546661206817753,
+          "upper": 14.53219097394893
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1089,
+            "cuts": 1157,
+            "further": 345,
+            "helped": 1460,
+            "hurt": 857,
+            "hurt100": 78,
+            "crossed": 125
+          },
+          "weighted": {
+            "alreadyLow": 4584.128888888893,
+            "cuts": 3204.860888888897,
+            "further": 1334.114222222224,
+            "helped": 4773.716444444439,
+            "hurt": 3226.28355555556,
+            "hurt100": 274.3577777777779,
+            "crossed": 347.5600000000002
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1178,
+            "cuts": 853,
+            "further": 257,
+            "helped": 1083,
+            "hurt": 558,
+            "hurt100": 163,
+            "crossed": 53
+          },
+          "weighted": {
+            "alreadyLow": 4921.372888888894,
+            "cuts": 2159.2213333333293,
+            "further": 942.5279999999993,
+            "helped": 3395.9622222222133,
+            "hurt": 2097.7106666666673,
+            "hurt100": 603.9253333333334,
+            "crossed": 136.7093333333334
+          }
+        }
+      },
+      "below": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 395.31613393016534,
+          "bias": 395.31613393016534,
+          "shownMae": 393,
+          "shownBias": 393
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": 128.34065283102169,
+          "lower": 116.83281476453364,
+          "upper": 138.85588255181665
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "generalBelow": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 395.31613393016534,
+          "bias": 395.31613393016534,
+          "shownMae": 393,
+          "shownBias": 393
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": 128.34065283102169,
+          "lower": 116.83281476453364,
+          "upper": 138.85588255181665
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 322,
+        "weighted": 322,
+        "effective": 322,
+        "base": {
+          "mae": 294.60794717989086,
+          "bias": 293.94652766612177,
+          "shownMae": 294.7577639751553,
+          "shownBias": 294.2298136645963
+        },
+        "next": {
+          "mae": 223.42777028364407,
+          "bias": 213.1086262962584,
+          "shownMae": 222.98757763975155,
+          "shownBias": 212.86335403726707
+        },
+        "gain": {
+          "gain": 71.18017689624709,
+          "lower": 65.544757842308,
+          "upper": 76.7707423221481
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 2,
+            "cuts": 309,
+            "further": 2,
+            "helped": 301,
+            "hurt": 21,
+            "hurt100": 3,
+            "crossed": 30
+          },
+          "weighted": {
+            "alreadyLow": 2,
+            "cuts": 309,
+            "further": 2,
+            "helped": 301,
+            "hurt": 21,
+            "hurt100": 3,
+            "crossed": 30
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 5,
+            "cuts": 282,
+            "further": 5,
+            "helped": 274,
+            "hurt": 13,
+            "hurt100": 3,
+            "crossed": 16
+          },
+          "weighted": {
+            "alreadyLow": 5,
+            "cuts": 282,
+            "further": 5,
+            "helped": 274,
+            "hurt": 13,
+            "hurt100": 3,
+            "crossed": 16
+          }
+        }
+      },
+      "midLow": {
+        "n": 750,
+        "weighted": 2426,
+        "effective": 750,
+        "base": {
+          "mae": 161.07235577934637,
+          "bias": 131.75695121416646,
+          "shownMae": 162.09199999999998,
+          "shownBias": 132.2039999999999
+        },
+        "next": {
+          "mae": 164.50474850585067,
+          "bias": 97.29971860851217,
+          "shownMae": 164.20399999999998,
+          "shownBias": 97.13733333333333
+        },
+        "gain": {
+          "gain": -3.4323927265044087,
+          "lower": -7.315317145998428,
+          "upper": 0.4413551199123237
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 138,
+            "cuts": 560,
+            "further": 130,
+            "helped": 394,
+            "hurt": 356,
+            "hurt100": 48,
+            "crossed": 85
+          },
+          "weighted": {
+            "alreadyLow": 446.3840000000003,
+            "cuts": 1811.4133333333396,
+            "further": 420.50666666666694,
+            "helped": 1274.458666666663,
+            "hurt": 1151.5413333333274,
+            "hurt100": 155.2640000000001,
+            "crossed": 274.94666666666683
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 170,
+            "cuts": 403,
+            "further": 134,
+            "helped": 249,
+            "hurt": 237,
+            "hurt100": 80,
+            "crossed": 36
+          },
+          "weighted": {
+            "alreadyLow": 549.8933333333331,
+            "cuts": 1303.5706666666636,
+            "further": 433.4453333333336,
+            "helped": 805.4319999999955,
+            "hurt": 766.6159999999961,
+            "hurt100": 258.7733333333335,
+            "crossed": 116.44800000000006
+          }
+        }
+      },
+      "midHigh": {
+        "n": 750,
+        "weighted": 3195.9999999999995,
+        "effective": 749.9999999999998,
+        "base": {
+          "mae": 138.4976609202338,
+          "bias": -78.59277998198988,
+          "shownMae": 138.73200000000008,
+          "shownBias": -78.38266666666674
+        },
+        "next": {
+          "mae": 150.24780833446158,
+          "bias": -59.59842929427833,
+          "shownMae": 151.02266666666674,
+          "shownBias": -59.849333333333455
+        },
+        "gain": {
+          "gain": -11.750147414228003,
+          "lower": -14.970545833193835,
+          "upper": -8.640381705501877
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 507,
+            "cuts": 224,
+            "further": 194,
+            "helped": 310,
+            "hurt": 440,
+            "hurt100": 22,
+            "crossed": 10
+          },
+          "weighted": {
+            "alreadyLow": 2160.4960000000124,
+            "cuts": 954.5386666666693,
+            "further": 826.6986666666683,
+            "helped": 1321.013333333339,
+            "hurt": 1874.986666666677,
+            "hurt100": 93.74933333333337,
+            "crossed": 42.61333333333333
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 558,
+            "cuts": 118,
+            "further": 112,
+            "helped": 161,
+            "hurt": 281,
+            "hurt100": 74,
+            "crossed": 1
+          },
+          "weighted": {
+            "alreadyLow": 2377.824000000014,
+            "cuts": 502.83733333333237,
+            "further": 477.2693333333325,
+            "helped": 686.0746666666671,
+            "hurt": 1197.4346666666713,
+            "hurt100": 315.33866666666665,
+            "crossed": 4.261333333333333
+          }
+        }
+      },
+      "upper": {
+        "n": 266,
+        "weighted": 1188.7244444444443,
+        "effective": 266,
+        "base": {
+          "mae": 225.0481202291327,
+          "bias": -223.1853265693685,
+          "shownMae": 225.99624060150376,
+          "shownBias": -224.00375939849624
+        },
+        "next": {
+          "mae": 182.6382482317438,
+          "bias": -166.63618971346332,
+          "shownMae": 183.17669172932335,
+          "shownBias": -166.67293233082705
+        },
+        "gain": {
+          "gain": 42.409871997389054,
+          "lower": 36.559568092163985,
+          "upper": 47.861708247791455
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 258,
+            "cuts": 17,
+            "further": 17,
+            "helped": 231,
+            "hurt": 35,
+            "hurt100": 5,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1152.9733333333272,
+            "cuts": 75.97111111111111,
+            "further": 75.97111111111111,
+            "helped": 1032.3133333333285,
+            "hurt": 156.41111111111113,
+            "hurt100": 22.34444444444444,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 261,
+            "cuts": 6,
+            "further": 6,
+            "helped": 185,
+            "hurt": 25,
+            "hurt100": 6,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1166.3799999999937,
+            "cuts": 26.81333333333333,
+            "further": 26.81333333333333,
+            "helped": 826.7444444444418,
+            "hurt": 111.72222222222219,
+            "hurt100": 26.81333333333333,
+            "crossed": 0
+          }
+        }
+      },
+      "high": {
+        "n": 184,
+        "weighted": 822.2755555555555,
+        "effective": 184,
+        "base": {
+          "mae": 357.07697715847746,
+          "bias": -357.07697715847746,
+          "shownMae": 358.9673913043477,
+          "shownBias": -358.9673913043477
+        },
+        "next": {
+          "mae": 275.52959192887926,
+          "bias": -272.5873274591108,
+          "shownMae": 276.54347826086934,
+          "shownBias": -273.64130434782584
+        },
+        "gain": {
+          "gain": 81.5473852295982,
+          "lower": 76.19632034152211,
+          "upper": 86.9209567408382
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 184,
+            "cuts": 2,
+            "further": 2,
+            "helped": 179,
+            "hurt": 5,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 822.275555555553,
+            "cuts": 8.937777777777777,
+            "further": 8.937777777777777,
+            "helped": 799.9311111111087,
+            "hurt": 22.34444444444444,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 184,
+            "cuts": 0,
+            "further": 0,
+            "helped": 170,
+            "hurt": 2,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 822.275555555553,
+            "cuts": 0,
+            "further": 0,
+            "helped": 759.7111111111092,
+            "hurt": 8.937777777777777,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "intermediate": {
+        "n": 1500,
+        "weighted": 5622,
+        "effective": 1472.380249507264,
+        "base": {
+          "mae": 148.23907140194973,
+          "bias": 12.177132483658525,
+          "shownMae": 148.81228459622915,
+          "shownBias": 12.489487963951069
+        },
+        "next": {
+          "mae": 156.3999493618166,
+          "bias": 8.106107669821592,
+          "shownMae": 156.7106628720503,
+          "shownBias": 7.893401162101206
+        },
+        "gain": {
+          "gain": -8.16087795986702,
+          "lower": -10.570384821287787,
+          "upper": -5.732723691140025
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 645,
+            "cuts": 784,
+            "further": 324,
+            "helped": 704,
+            "hurt": 796,
+            "hurt100": 70,
+            "crossed": 95
+          },
+          "weighted": {
+            "alreadyLow": 2606.880000000013,
+            "cuts": 2765.952000000009,
+            "further": 1247.2053333333351,
+            "helped": 2595.472000000002,
+            "hurt": 3026.5280000000043,
+            "hurt100": 249.01333333333346,
+            "crossed": 317.5600000000002
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 728,
+            "cuts": 521,
+            "further": 246,
+            "helped": 410,
+            "hurt": 518,
+            "hurt100": 154,
+            "crossed": 37
+          },
+          "weighted": {
+            "alreadyLow": 2927.717333333347,
+            "cuts": 1806.4079999999958,
+            "further": 910.7146666666661,
+            "helped": 1491.5066666666626,
+            "hurt": 1964.0506666666674,
+            "hurt100": 574.1120000000001,
+            "crossed": 120.7093333333334
+          }
+        }
+      },
+      "under2000": {
+        "n": 2133,
+        "weighted": 7177.724444444444,
+        "effective": 1897.8894693357968,
+        "base": {
+          "mae": 169.0749283461963,
+          "bias": -11.759438137971124,
+          "shownMae": 169.67312258666942,
+          "shownBias": -11.652139025181668
+        },
+        "next": {
+          "mae": 164.44553051491133,
+          "bias": -10.013911924483939,
+          "shownMae": 164.74733279751928,
+          "shownBias": -10.20859579142388
+        },
+        "gain": {
+          "gain": 4.629397831284861,
+          "lower": 2.465226926962713,
+          "upper": 6.719183797647936
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 905,
+            "cuts": 1155,
+            "further": 343,
+            "helped": 1281,
+            "hurt": 852,
+            "hurt100": 78,
+            "crossed": 125
+          },
+          "weighted": {
+            "alreadyLow": 3761.85333333334,
+            "cuts": 3195.9231111111194,
+            "further": 1325.1764444444464,
+            "helped": 3973.7853333333305,
+            "hurt": 3203.9391111111154,
+            "hurt100": 274.3577777777779,
+            "crossed": 347.5600000000002
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 994,
+            "cuts": 853,
+            "further": 257,
+            "helped": 913,
+            "hurt": 556,
+            "hurt100": 163,
+            "crossed": 53
+          },
+          "weighted": {
+            "alreadyLow": 4099.09733333334,
+            "cuts": 2159.2213333333293,
+            "further": 942.5279999999993,
+            "helped": 2636.2511111111044,
+            "hurt": 2088.7728888888896,
+            "hurt100": 603.9253333333334,
+            "crossed": 136.7093333333334
+          }
+        }
+      },
+      "upperAll": {
+        "n": 450,
+        "weighted": 2010.9999999999998,
+        "effective": 450,
+        "base": {
+          "mae": 279.03325284024254,
+          "bias": -277.9321348102486,
+          "shownMae": 280.3666666666666,
+          "shownBias": -279.1888888888888
+        },
+        "next": {
+          "mae": 220.62048654346142,
+          "bias": -209.95843270279474,
+          "shownMae": 221.35333333333324,
+          "shownBias": -210.411111111111
+        },
+        "gain": {
+          "gain": 58.412766296781236,
+          "lower": 54.391903660243706,
+          "upper": 62.336919179038226
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 442,
+            "cuts": 19,
+            "further": 19,
+            "helped": 410,
+            "hurt": 40,
+            "hurt100": 5,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1975.2488888888802,
+            "cuts": 84.9088888888889,
+            "further": 84.9088888888889,
+            "helped": 1832.2444444444372,
+            "hurt": 178.75555555555556,
+            "hurt100": 22.34444444444444,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 445,
+            "cuts": 6,
+            "further": 6,
+            "helped": 355,
+            "hurt": 27,
+            "hurt100": 6,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1988.6555555555467,
+            "cuts": 26.81333333333333,
+            "further": 26.81333333333333,
+            "helped": 1586.455555555551,
+            "hurt": 120.65999999999997,
+            "hurt100": 26.81333333333333,
+            "crossed": 0
+          }
+        }
+      }
+    },
+    "fixed": {
+      "general": {
+        "n": 2317,
+        "weighted": 8000,
+        "effective": 2076.5427800763396,
+        "base": {
+          "mae": 188.39861448778393,
+          "bias": -47.25270954311662,
+          "shownMae": 189.12962883333336,
+          "shownBias": -47.35074427777781
+        },
+        "next": {
+          "mae": 174.3502848474223,
+          "bias": -18.4781077471027,
+          "shownMae": 175.09886149999997,
+          "shownBias": -18.502160944444476
+        },
+        "gain": {
+          "gain": 14.048329640361713,
+          "lower": 11.23203094426798,
+          "upper": 16.854520556693654
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1089,
+            "cuts": 1138,
+            "further": 335,
+            "helped": 1421,
+            "hurt": 896,
+            "hurt100": 215,
+            "crossed": 139
+          },
+          "weighted": {
+            "alreadyLow": 4584.128888888893,
+            "cuts": 3119.5964444444526,
+            "further": 1287.3831111111128,
+            "helped": 4628.824444444438,
+            "hurt": 3371.1755555555615,
+            "hurt100": 820.2111111111104,
+            "crossed": 374.9680000000002
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1178,
+            "cuts": 885,
+            "further": 280,
+            "helped": 1140,
+            "hurt": 711,
+            "hurt100": 303,
+            "crossed": 74
+          },
+          "weighted": {
+            "alreadyLow": 4921.372888888894,
+            "cuts": 2270.581333333331,
+            "further": 1030.2719999999995,
+            "helped": 3635.471111111102,
+            "hurt": 2707.8048888888907,
+            "hurt100": 1154.3755555555565,
+            "crossed": 180.0560000000001
+          }
+        }
+      },
+      "below": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 395.31613393016534,
+          "bias": 395.31613393016534,
+          "shownMae": 393,
+          "shownBias": 393
+        },
+        "next": {
+          "mae": 253.2194644940941,
+          "bias": 253.2194644940941,
+          "shownMae": 257.44444444444446,
+          "shownBias": 257.44444444444446
+        },
+        "gain": {
+          "gain": 142.09666943607118,
+          "lower": 130.95962841645357,
+          "upper": 151.57563365436292
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "generalBelow": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 395.31613393016534,
+          "bias": 395.31613393016534,
+          "shownMae": 393,
+          "shownBias": 393
+        },
+        "next": {
+          "mae": 253.2194644940941,
+          "bias": 253.2194644940941,
+          "shownMae": 257.44444444444446,
+          "shownBias": 257.44444444444446
+        },
+        "gain": {
+          "gain": 142.09666943607118,
+          "lower": 130.95962841645357,
+          "upper": 151.57563365436292
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 45,
+            "further": 0,
+            "helped": 45,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 44,
+            "further": 0,
+            "helped": 44,
+            "hurt": 0,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 322,
+        "weighted": 322,
+        "effective": 322,
+        "base": {
+          "mae": 294.60794717989086,
+          "bias": 293.94652766612177,
+          "shownMae": 294.7577639751553,
+          "shownBias": 294.2298136645963
+        },
+        "next": {
+          "mae": 213.83837926595237,
+          "bias": 198.6775690483098,
+          "shownMae": 213.32298136645963,
+          "shownBias": 198.88819875776397
+        },
+        "gain": {
+          "gain": 80.76956791393873,
+          "lower": 74.14148809168742,
+          "upper": 87.29318100054614
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 2,
+            "cuts": 310,
+            "further": 2,
+            "helped": 299,
+            "hurt": 23,
+            "hurt100": 4,
+            "crossed": 38
+          },
+          "weighted": {
+            "alreadyLow": 2,
+            "cuts": 310,
+            "further": 2,
+            "helped": 299,
+            "hurt": 23,
+            "hurt100": 4,
+            "crossed": 38
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 5,
+            "cuts": 284,
+            "further": 5,
+            "helped": 276,
+            "hurt": 12,
+            "hurt100": 5,
+            "crossed": 27
+          },
+          "weighted": {
+            "alreadyLow": 5,
+            "cuts": 284,
+            "further": 5,
+            "helped": 276,
+            "hurt": 12,
+            "hurt100": 5,
+            "crossed": 27
+          }
+        }
+      },
+      "midLow": {
+        "n": 750,
+        "weighted": 2426,
+        "effective": 750,
+        "base": {
+          "mae": 161.07235577934637,
+          "bias": 131.75695121416646,
+          "shownMae": 162.09199999999998,
+          "shownBias": 132.2039999999999
+        },
+        "next": {
+          "mae": 170.59093897813295,
+          "bias": 95.45963862892569,
+          "shownMae": 171.16399999999996,
+          "shownBias": 94.87066666666661
+        },
+        "gain": {
+          "gain": -9.518583198786716,
+          "lower": -14.13751435510782,
+          "upper": -4.819699498868676
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 138,
+            "cuts": 560,
+            "further": 133,
+            "helped": 379,
+            "hurt": 371,
+            "hurt100": 83,
+            "crossed": 91
+          },
+          "weighted": {
+            "alreadyLow": 446.3840000000003,
+            "cuts": 1811.4133333333396,
+            "further": 430.21066666666695,
+            "helped": 1225.9386666666621,
+            "hurt": 1200.0613333333283,
+            "hurt100": 268.4773333333335,
+            "crossed": 294.35466666666684
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 170,
+            "cuts": 421,
+            "further": 144,
+            "helped": 251,
+            "hurt": 283,
+            "hurt100": 120,
+            "crossed": 46
+          },
+          "weighted": {
+            "alreadyLow": 549.8933333333331,
+            "cuts": 1361.7946666666646,
+            "further": 465.7920000000003,
+            "helped": 811.9013333333287,
+            "hurt": 915.4106666666603,
+            "hurt100": 388.16000000000025,
+            "crossed": 148.79466666666676
+          }
+        }
+      },
+      "midHigh": {
+        "n": 750,
+        "weighted": 3195.9999999999995,
+        "effective": 749.9999999999998,
+        "base": {
+          "mae": 138.4976609202338,
+          "bias": -78.59277998198988,
+          "shownMae": 138.73200000000008,
+          "shownBias": -78.38266666666674
+        },
+        "next": {
+          "mae": 163.18889178232837,
+          "bias": -37.996289510441535,
+          "shownMae": 163.92133333333337,
+          "shownBias": -38.049333333333365
+        },
+        "gain": {
+          "gain": -24.691230862094358,
+          "lower": -29.503664626730107,
+          "upper": -20.064396746700144
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 507,
+            "cuts": 209,
+            "further": 186,
+            "helped": 291,
+            "hurt": 459,
+            "hurt100": 117,
+            "crossed": 10
+          },
+          "weighted": {
+            "alreadyLow": 2160.4960000000124,
+            "cuts": 890.6186666666688,
+            "further": 792.6080000000013,
+            "helped": 1240.048000000005,
+            "hurt": 1955.952000000011,
+            "hurt100": 498.57599999999906,
+            "crossed": 42.61333333333333
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 558,
+            "cuts": 130,
+            "further": 125,
+            "helped": 189,
+            "hurt": 379,
+            "hurt100": 165,
+            "crossed": 1
+          },
+          "weighted": {
+            "alreadyLow": 2377.824000000014,
+            "cuts": 553.9733333333327,
+            "further": 532.6666666666658,
+            "helped": 805.3920000000014,
+            "hurt": 1615.0453333333414,
+            "hurt100": 703.1200000000006,
+            "crossed": 4.261333333333333
+          }
+        }
+      },
+      "upper": {
+        "n": 266,
+        "weighted": 1188.7244444444443,
+        "effective": 266,
+        "base": {
+          "mae": 225.0481202291327,
+          "bias": -223.1853265693685,
+          "shownMae": 225.99624060150376,
+          "shownBias": -224.00375939849624
+        },
+        "next": {
+          "mae": 157.62005532257837,
+          "bias": -122.90120059817343,
+          "shownMae": 159.12406015037593,
+          "shownBias": -122.31203007518799
+        },
+        "gain": {
+          "gain": 67.42806490655445,
+          "lower": 58.664148647203206,
+          "upper": 75.82379203883235
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 258,
+            "cuts": 12,
+            "further": 12,
+            "helped": 229,
+            "hurt": 37,
+            "hurt100": 11,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1152.9733333333272,
+            "cuts": 53.62666666666667,
+            "further": 53.62666666666667,
+            "helped": 1023.3755555555508,
+            "hurt": 165.34888888888892,
+            "hurt100": 49.15777777777778,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 261,
+            "cuts": 5,
+            "further": 5,
+            "helped": 206,
+            "hurt": 32,
+            "hurt100": 13,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1166.3799999999937,
+            "cuts": 22.34444444444444,
+            "further": 22.34444444444444,
+            "helped": 920.5911111111075,
+            "hurt": 143.00444444444443,
+            "hurt100": 58.09555555555556,
+            "crossed": 0
+          }
+        }
+      },
+      "high": {
+        "n": 184,
+        "weighted": 822.2755555555555,
+        "effective": 184,
+        "base": {
+          "mae": 357.07697715847746,
+          "bias": -357.07697715847746,
+          "shownMae": 358.9673913043477,
+          "shownBias": -358.9673913043477
+        },
+        "next": {
+          "mae": 233.2299855734234,
+          "bias": -227.71830499312986,
+          "shownMae": 233.77173913043478,
+          "shownBias": -227.17391304347834
+        },
+        "gain": {
+          "gain": 123.84699158505403,
+          "lower": 116.90164688600903,
+          "upper": 130.8128904099482
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 184,
+            "cuts": 2,
+            "further": 2,
+            "helped": 178,
+            "hurt": 6,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 822.275555555553,
+            "cuts": 8.937777777777777,
+            "further": 8.937777777777777,
+            "helped": 795.4622222222199,
+            "hurt": 26.81333333333333,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 184,
+            "cuts": 1,
+            "further": 1,
+            "helped": 174,
+            "hurt": 5,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 822.275555555553,
+            "cuts": 4.4688888888888885,
+            "further": 4.4688888888888885,
+            "helped": 777.5866666666645,
+            "hurt": 22.34444444444444,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "intermediate": {
+        "n": 1500,
+        "weighted": 5622,
+        "effective": 1472.380249507264,
+        "base": {
+          "mae": 148.23907140194973,
+          "bias": 12.177132483658525,
+          "shownMae": 148.81228459622915,
+          "shownBias": 12.489487963951069
+        },
+        "next": {
+          "mae": 166.38301602583988,
+          "bias": 19.59248346467496,
+          "shownMae": 167.0466818451322,
+          "shownBias": 19.308176449662003
+        },
+        "gain": {
+          "gain": -18.1439446238901,
+          "lower": -21.468413710029164,
+          "upper": -14.838139620424103
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 645,
+            "cuts": 769,
+            "further": 319,
+            "helped": 670,
+            "hurt": 830,
+            "hurt100": 200,
+            "crossed": 101
+          },
+          "weighted": {
+            "alreadyLow": 2606.880000000013,
+            "cuts": 2702.0320000000083,
+            "further": 1222.8186666666684,
+            "helped": 2465.986666666667,
+            "hurt": 3156.0133333333392,
+            "hurt100": 767.0533333333326,
+            "crossed": 336.9680000000002
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 728,
+            "cuts": 551,
+            "further": 269,
+            "helped": 440,
+            "hurt": 662,
+            "hurt100": 285,
+            "crossed": 47
+          },
+          "weighted": {
+            "alreadyLow": 2927.717333333347,
+            "cuts": 1915.7679999999973,
+            "further": 998.4586666666662,
+            "helped": 1617.29333333333,
+            "hurt": 2530.456000000002,
+            "hurt100": 1091.2800000000009,
+            "crossed": 153.0560000000001
+          }
+        }
+      },
+      "under2000": {
+        "n": 2133,
+        "weighted": 7177.724444444444,
+        "effective": 1897.8894693357968,
+        "base": {
+          "mae": 169.0749283461963,
+          "bias": -11.759438137971124,
+          "shownMae": 169.67312258666942,
+          "shownBias": -11.652139025181668
+        },
+        "next": {
+          "mae": 167.6050637122071,
+          "bias": 5.492316412632215,
+          "shownMae": 168.3773338873106,
+          "shownBias": 5.403142500130001
+        },
+        "gain": {
+          "gain": 1.4698646339892754,
+          "lower": -1.5596800530476718,
+          "upper": 4.444731392293083
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 905,
+            "cuts": 1136,
+            "further": 333,
+            "helped": 1243,
+            "hurt": 890,
+            "hurt100": 215,
+            "crossed": 139
+          },
+          "weighted": {
+            "alreadyLow": 3761.85333333334,
+            "cuts": 3110.658666666675,
+            "further": 1278.4453333333352,
+            "helped": 3833.362222222218,
+            "hurt": 3344.362222222228,
+            "hurt100": 820.2111111111104,
+            "crossed": 374.9680000000002
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 994,
+            "cuts": 884,
+            "further": 279,
+            "helped": 966,
+            "hurt": 706,
+            "hurt100": 303,
+            "crossed": 74
+          },
+          "weighted": {
+            "alreadyLow": 4099.09733333334,
+            "cuts": 2266.1124444444417,
+            "further": 1025.8031111111106,
+            "helped": 2857.8844444444376,
+            "hurt": 2685.4604444444462,
+            "hurt100": 1154.3755555555565,
+            "crossed": 180.0560000000001
+          }
+        }
+      },
+      "upperAll": {
+        "n": 450,
+        "weighted": 2010.9999999999998,
+        "effective": 450,
+        "base": {
+          "mae": 279.03325284024254,
+          "bias": -277.9321348102486,
+          "shownMae": 280.3666666666666,
+          "shownBias": -279.1888888888888
+        },
+        "next": {
+          "mae": 188.5361156918128,
+          "bias": -165.75974995077783,
+          "shownMae": 189.64666666666665,
+          "shownBias": -165.18888888888893
+        },
+        "gain": {
+          "gain": 90.49713714842983,
+          "lower": 84.64790483439415,
+          "upper": 96.26217340087088
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 442,
+            "cuts": 14,
+            "further": 14,
+            "helped": 407,
+            "hurt": 43,
+            "hurt100": 11,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1975.2488888888802,
+            "cuts": 62.56444444444445,
+            "further": 62.56444444444445,
+            "helped": 1818.8377777777707,
+            "hurt": 192.16222222222225,
+            "hurt100": 49.15777777777778,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 445,
+            "cuts": 6,
+            "further": 6,
+            "helped": 380,
+            "hurt": 37,
+            "hurt100": 13,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1988.6555555555467,
+            "cuts": 26.81333333333333,
+            "further": 26.81333333333333,
+            "helped": 1698.177777777772,
+            "hurt": 165.34888888888887,
+            "hurt100": 58.09555555555556,
+            "crossed": 0
+          }
+        }
+      }
+    },
+    "vsFixed": {
+      "general": {
+        "n": 2317,
+        "weighted": 8000,
+        "effective": 2076.5427800763396,
+        "base": {
+          "mae": 174.3502848474223,
+          "bias": -18.4781077471027,
+          "shownMae": 175.09886149999997,
+          "shownBias": -18.502160944444476
+        },
+        "next": {
+          "mae": 175.86324405397855,
+          "bias": -37.002374566090815,
+          "shownMae": 176.2382375,
+          "shownBias": -37.285380388888896
+        },
+        "gain": {
+          "gain": -1.5129592065564557,
+          "lower": -2.8263691283813706,
+          "upper": -0.20943973932995685
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1058,
+            "cuts": 1343,
+            "further": 612,
+            "helped": 1115,
+            "hurt": 1202,
+            "hurt100": 0,
+            "crossed": 88
+          },
+          "weighted": {
+            "alreadyLow": 4220.130222222223,
+            "cuts": 5235.114666666665,
+            "further": 2620.9088888888873,
+            "helped": 3970.582666666678,
+            "hurt": 4029.4173333333238,
+            "hurt100": 0,
+            "crossed": 381.8688888888891
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1171,
+            "cuts": 817,
+            "further": 416,
+            "helped": 543,
+            "hurt": 601,
+            "hurt100": 47,
+            "crossed": 15
+          },
+          "weighted": {
+            "alreadyLow": 4612.824,
+            "cuts": 3378.3333333333358,
+            "further": 1829.8479999999972,
+            "helped": 2031.3511111111156,
+            "hurt": 2205.5373333333305,
+            "hurt100": 206.15377777777775,
+            "crossed": 65.58044444444444
+          }
+        }
+      },
+      "below": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 253.2194644940941,
+          "bias": 253.2194644940941,
+          "shownMae": 257.44444444444446,
+          "shownBias": 257.44444444444446
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": -13.75601660504948,
+          "lower": -19.474283345908802,
+          "upper": -7.937933854700565
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 11,
+            "further": 0,
+            "helped": 11,
+            "hurt": 34,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 11,
+            "further": 0,
+            "helped": 11,
+            "hurt": 34,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 6,
+            "further": 0,
+            "helped": 6,
+            "hurt": 13,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 6,
+            "further": 0,
+            "helped": 6,
+            "hurt": 13,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "generalBelow": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 253.2194644940941,
+          "bias": 253.2194644940941,
+          "shownMae": 257.44444444444446,
+          "shownBias": 257.44444444444446
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": -13.75601660504948,
+          "lower": -19.474283345908802,
+          "upper": -7.937933854700565
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 11,
+            "further": 0,
+            "helped": 11,
+            "hurt": 34,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 11,
+            "further": 0,
+            "helped": 11,
+            "hurt": 34,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 0,
+            "cuts": 6,
+            "further": 0,
+            "helped": 6,
+            "hurt": 13,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 0,
+            "cuts": 6,
+            "further": 0,
+            "helped": 6,
+            "hurt": 13,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 322,
+        "weighted": 322,
+        "effective": 322,
+        "base": {
+          "mae": 213.83837926595237,
+          "bias": 198.6775690483098,
+          "shownMae": 213.32298136645963,
+          "shownBias": 198.88819875776397
+        },
+        "next": {
+          "mae": 223.42777028364407,
+          "bias": 213.1086262962584,
+          "shownMae": 222.98757763975155,
+          "shownBias": 212.86335403726707
+        },
+        "gain": {
+          "gain": -9.589391017691641,
+          "lower": -12.041053836562826,
+          "upper": -7.161844313051589
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 40,
+            "cuts": 70,
+            "further": 4,
+            "helped": 96,
+            "hurt": 226,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 40,
+            "cuts": 70,
+            "further": 4,
+            "helped": 96,
+            "hurt": 226,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 58,
+            "cuts": 17,
+            "further": 0,
+            "helped": 31,
+            "hurt": 92,
+            "hurt100": 1,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 58,
+            "cuts": 17,
+            "further": 0,
+            "helped": 31,
+            "hurt": 92,
+            "hurt100": 1,
+            "crossed": 0
+          }
+        }
+      },
+      "midLow": {
+        "n": 750,
+        "weighted": 2426,
+        "effective": 750,
+        "base": {
+          "mae": 170.59093897813295,
+          "bias": 95.45963862892569,
+          "shownMae": 171.16399999999996,
+          "shownBias": 94.87066666666661
+        },
+        "next": {
+          "mae": 164.50474850585067,
+          "bias": 97.29971860851217,
+          "shownMae": 164.20399999999998,
+          "shownBias": 97.13733333333333
+        },
+        "gain": {
+          "gain": 6.086190472282305,
+          "lower": 4.532012262377266,
+          "upper": 7.592689095334031
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 228,
+            "cuts": 304,
+            "further": 44,
+            "helped": 437,
+            "hurt": 313,
+            "hurt100": 0,
+            "crossed": 2
+          },
+          "weighted": {
+            "alreadyLow": 737.5039999999966,
+            "cuts": 983.3386666666592,
+            "further": 142.32533333333342,
+            "helped": 1413.5493333333322,
+            "hurt": 1012.4506666666587,
+            "hurt100": 0,
+            "crossed": 6.469333333333333
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 262,
+            "cuts": 99,
+            "further": 5,
+            "helped": 169,
+            "hurt": 74,
+            "hurt100": 0,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 847.4826666666614,
+            "cuts": 320.2320000000002,
+            "further": 16.173333333333332,
+            "helped": 546.6586666666665,
+            "hurt": 239.3653333333335,
+            "hurt100": 0,
+            "crossed": 0
+          }
+        }
+      },
+      "midHigh": {
+        "n": 750,
+        "weighted": 3195.9999999999995,
+        "effective": 749.9999999999998,
+        "base": {
+          "mae": 163.18889178232837,
+          "bias": -37.996289510441535,
+          "shownMae": 163.92133333333337,
+          "shownBias": -38.049333333333365
+        },
+        "next": {
+          "mae": 150.24780833446158,
+          "bias": -59.59842929427833,
+          "shownMae": 151.02266666666674,
+          "shownBias": -59.849333333333455
+        },
+        "gain": {
+          "gain": 12.941083447866326,
+          "lower": 10.645840883537806,
+          "upper": 15.230051726007307
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 423,
+            "cuts": 532,
+            "further": 221,
+            "helped": 490,
+            "hurt": 260,
+            "hurt100": 0,
+            "crossed": 43
+          },
+          "weighted": {
+            "alreadyLow": 1802.5440000000096,
+            "cuts": 2267.0293333333466,
+            "further": 941.7546666666692,
+            "helped": 2088.053333333345,
+            "hurt": 1107.9466666666706,
+            "hurt100": 0,
+            "crossed": 183.2373333333335
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 461,
+            "cuts": 341,
+            "further": 111,
+            "helped": 281,
+            "hurt": 119,
+            "hurt100": 2,
+            "crossed": 7
+          },
+          "weighted": {
+            "alreadyLow": 1964.4746666666776,
+            "cuts": 1453.1146666666734,
+            "further": 473.0079999999992,
+            "helped": 1197.4346666666713,
+            "hurt": 507.0986666666657,
+            "hurt100": 8.522666666666666,
+            "crossed": 29.82933333333333
+          }
+        }
+      },
+      "upper": {
+        "n": 266,
+        "weighted": 1188.7244444444443,
+        "effective": 266,
+        "base": {
+          "mae": 157.62005532257837,
+          "bias": -122.90120059817343,
+          "shownMae": 159.12406015037593,
+          "shownBias": -122.31203007518799
+        },
+        "next": {
+          "mae": 182.6382482317438,
+          "bias": -166.63618971346332,
+          "shownMae": 183.17669172932335,
+          "shownBias": -166.67293233082705
+        },
+        "gain": {
+          "gain": -25.0181929091654,
+          "lower": -29.820045374932786,
+          "upper": -20.230642599727062
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 193,
+            "cuts": 246,
+            "further": 173,
+            "helped": 70,
+            "hurt": 196,
+            "hurt100": 0,
+            "crossed": 38
+          },
+          "weighted": {
+            "alreadyLow": 862.4955555555525,
+            "cuts": 1099.3466666666611,
+            "further": 773.1177777777757,
+            "helped": 312.82222222222254,
+            "hurt": 875.902222222219,
+            "hurt100": 0,
+            "crossed": 169.81777777777782
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 214,
+            "cuts": 202,
+            "further": 155,
+            "helped": 46,
+            "hurt": 159,
+            "hurt100": 22,
+            "crossed": 8
+          },
+          "weighted": {
+            "alreadyLow": 956.3422222222182,
+            "cuts": 902.7155555555521,
+            "further": 692.6777777777766,
+            "helped": 205.568888888889,
+            "hurt": 710.5533333333319,
+            "hurt100": 98.31555555555553,
+            "crossed": 35.75111111111111
+          }
+        }
+      },
+      "high": {
+        "n": 184,
+        "weighted": 822.2755555555555,
+        "effective": 184,
+        "base": {
+          "mae": 233.2299855734234,
+          "bias": -227.71830499312986,
+          "shownMae": 233.77173913043478,
+          "shownBias": -227.17391304347834
+        },
+        "next": {
+          "mae": 275.52959192887926,
+          "bias": -272.5873274591108,
+          "shownMae": 276.54347826086934,
+          "shownBias": -273.64130434782584
+        },
+        "gain": {
+          "gain": -42.299606355455865,
+          "lower": -45.85752407240871,
+          "upper": -38.76292723179616
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 174,
+            "cuts": 180,
+            "further": 170,
+            "helped": 11,
+            "hurt": 173,
+            "hurt100": 0,
+            "crossed": 5
+          },
+          "weighted": {
+            "alreadyLow": 777.5866666666645,
+            "cuts": 804.3999999999976,
+            "further": 759.7111111111092,
+            "helped": 49.15777777777778,
+            "hurt": 773.1177777777757,
+            "hurt100": 0,
+            "crossed": 22.34444444444444
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 176,
+            "cuts": 152,
+            "further": 145,
+            "helped": 10,
+            "hurt": 144,
+            "hurt100": 22,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 786.5244444444422,
+            "cuts": 679.27111111111,
+            "further": 647.9888888888881,
+            "helped": 44.68888888888889,
+            "hurt": 643.5199999999993,
+            "hurt100": 98.31555555555553,
+            "crossed": 0
+          }
+        }
+      },
+      "intermediate": {
+        "n": 1500,
+        "weighted": 5622,
+        "effective": 1472.380249507264,
+        "base": {
+          "mae": 166.38301602583988,
+          "bias": 19.59248346467496,
+          "shownMae": 167.0466818451322,
+          "shownBias": 19.308176449662003
+        },
+        "next": {
+          "mae": 156.3999493618166,
+          "bias": 8.106107669821592,
+          "shownMae": 156.7106628720503,
+          "shownBias": 7.893401162101206
+        },
+        "gain": {
+          "gain": 9.98306666402306,
+          "lower": 8.49184339565554,
+          "upper": 11.461890706307244
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 651,
+            "cuts": 836,
+            "further": 265,
+            "helped": 927,
+            "hurt": 573,
+            "hurt100": 0,
+            "crossed": 45
+          },
+          "weighted": {
+            "alreadyLow": 2540.048000000006,
+            "cuts": 3250.368000000006,
+            "further": 1084.0800000000027,
+            "helped": 3501.6026666666776,
+            "hurt": 2120.3973333333292,
+            "hurt100": 0,
+            "crossed": 189.70666666666685
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 723,
+            "cuts": 440,
+            "further": 116,
+            "helped": 450,
+            "hurt": 193,
+            "hurt100": 2,
+            "crossed": 7
+          },
+          "weighted": {
+            "alreadyLow": 2811.957333333339,
+            "cuts": 1773.3466666666736,
+            "further": 489.18133333333253,
+            "helped": 1744.0933333333378,
+            "hurt": 746.4639999999991,
+            "hurt100": 8.522666666666666,
+            "crossed": 29.82933333333333
+          }
+        }
+      },
+      "under2000": {
+        "n": 2133,
+        "weighted": 7177.724444444444,
+        "effective": 1897.8894693357968,
+        "base": {
+          "mae": 167.6050637122071,
+          "bias": 5.492316412632215,
+          "shownMae": 168.3773338873106,
+          "shownBias": 5.403142500130001
+        },
+        "next": {
+          "mae": 164.44553051491133,
+          "bias": -10.013911924483939,
+          "shownMae": 164.74733279751928,
+          "shownBias": -10.20859579142388
+        },
+        "gain": {
+          "gain": 3.159533197295571,
+          "lower": 1.7359447178969085,
+          "upper": 4.532925373808806
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 884,
+            "cuts": 1163,
+            "further": 442,
+            "helped": 1104,
+            "hurt": 1029,
+            "hurt100": 0,
+            "crossed": 83
+          },
+          "weighted": {
+            "alreadyLow": 3442.5435555555587,
+            "cuts": 4430.714666666667,
+            "further": 1861.1977777777784,
+            "helped": 3921.4248888889,
+            "hurt": 3256.299555555548,
+            "hurt100": 0,
+            "crossed": 359.52444444444467
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 995,
+            "cuts": 665,
+            "further": 271,
+            "helped": 533,
+            "hurt": 457,
+            "hurt100": 25,
+            "crossed": 15
+          },
+          "weighted": {
+            "alreadyLow": 3826.299555555557,
+            "cuts": 2699.0622222222255,
+            "further": 1181.859111111109,
+            "helped": 1986.6622222222268,
+            "hurt": 1562.0173333333312,
+            "hurt100": 107.8382222222222,
+            "crossed": 65.58044444444444
+          }
+        }
+      },
+      "upperAll": {
+        "n": 450,
+        "weighted": 2010.9999999999998,
+        "effective": 450,
+        "base": {
+          "mae": 188.5361156918128,
+          "bias": -165.75974995077783,
+          "shownMae": 189.64666666666665,
+          "shownBias": -165.18888888888893
+        },
+        "next": {
+          "mae": 220.62048654346142,
+          "bias": -209.95843270279474,
+          "shownMae": 221.35333333333324,
+          "shownBias": -210.411111111111
+        },
+        "gain": {
+          "gain": -32.084370851648615,
+          "lower": -35.24688627373933,
+          "upper": -28.956040358392507
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 367,
+            "cuts": 426,
+            "further": 343,
+            "helped": 81,
+            "hurt": 369,
+            "hurt100": 0,
+            "crossed": 43
+          },
+          "weighted": {
+            "alreadyLow": 1640.082222222217,
+            "cuts": 1903.7466666666587,
+            "further": 1532.8288888888849,
+            "helped": 361.9800000000003,
+            "hurt": 1649.0199999999948,
+            "hurt100": 0,
+            "crossed": 192.16222222222225
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 390,
+            "cuts": 354,
+            "further": 300,
+            "helped": 56,
+            "hurt": 303,
+            "hurt100": 44,
+            "crossed": 8
+          },
+          "weighted": {
+            "alreadyLow": 1742.8666666666604,
+            "cuts": 1581.9866666666621,
+            "further": 1340.6666666666647,
+            "helped": 250.2577777777779,
+            "hurt": 1354.0733333333312,
+            "hurt100": 196.63111111111107,
+            "crossed": 35.75111111111111
+          }
+        }
+      }
+    },
+    "vsOriginal": {
+      "general": {
+        "n": 2317,
+        "weighted": 8000,
+        "effective": 2076.5427800763396,
+        "base": {
+          "mae": 165.64623948726464,
+          "bias": -14.309840858784883,
+          "shownMae": 166.27689583333338,
+          "shownBias": -14.415677611111132
+        },
+        "next": {
+          "mae": 175.86324405397855,
+          "bias": -37.002374566090815,
+          "shownMae": 176.2382375,
+          "shownBias": -37.285380388888896
+        },
+        "gain": {
+          "gain": -10.217004566714103,
+          "lower": -12.43081931422584,
+          "upper": -7.9181753781342055
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1039,
+            "cuts": 1480,
+            "further": 685,
+            "helped": 1048,
+            "hurt": 1269,
+            "hurt100": 123,
+            "crossed": 141
+          },
+          "weighted": {
+            "alreadyLow": 4193.738222222224,
+            "cuts": 5372.341333333337,
+            "further": 2836.756000000001,
+            "helped": 3521.306222222225,
+            "hurt": 4478.693777777778,
+            "hurt100": 455.1364444444446,
+            "crossed": 533.8471111111114
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1158,
+            "cuts": 1087,
+            "further": 567,
+            "helped": 695,
+            "hurt": 910,
+            "hurt100": 258,
+            "crossed": 37
+          },
+          "weighted": {
+            "alreadyLow": 4621.135111111112,
+            "cuts": 4015.112444444443,
+            "further": 2357.572000000002,
+            "helped": 2332.480444444444,
+            "hurt": 3274.103111111109,
+            "hurt100": 954.7177777777786,
+            "crossed": 147.84
+          }
+        }
+      },
+      "below": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 273.1127764872265,
+          "bias": 271.69398834730964,
+          "shownMae": 272.77777777777777,
+          "shownBias": 271.8888888888889
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": 6.137295388083044,
+          "lower": -10.274751764755106,
+          "upper": 22.17414052214873
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 23,
+            "further": 0,
+            "helped": 24,
+            "hurt": 21,
+            "hurt100": 2,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 23,
+            "further": 0,
+            "helped": 24,
+            "hurt": 21,
+            "hurt100": 2,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 15,
+            "further": 0,
+            "helped": 15,
+            "hurt": 11,
+            "hurt100": 3,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 15,
+            "further": 0,
+            "helped": 15,
+            "hurt": 11,
+            "hurt100": 3,
+            "crossed": 0
+          }
+        }
+      },
+      "generalBelow": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 273.1127764872265,
+          "bias": 271.69398834730964,
+          "shownMae": 272.77777777777777,
+          "shownBias": 271.8888888888889
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": 6.137295388083044,
+          "lower": -10.274751764755106,
+          "upper": 22.17414052214873
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 23,
+            "further": 0,
+            "helped": 24,
+            "hurt": 21,
+            "hurt100": 2,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 23,
+            "further": 0,
+            "helped": 24,
+            "hurt": 21,
+            "hurt100": 2,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 15,
+            "further": 0,
+            "helped": 15,
+            "hurt": 11,
+            "hurt100": 3,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 15,
+            "further": 0,
+            "helped": 15,
+            "hurt": 11,
+            "hurt100": 3,
+            "crossed": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 322,
+        "weighted": 322,
+        "effective": 322,
+        "base": {
+          "mae": 219.53390114292125,
+          "bias": 209.24415852808076,
+          "shownMae": 220.32919254658384,
+          "shownBias": 209.13664596273293
+        },
+        "next": {
+          "mae": 223.42777028364407,
+          "bias": 213.1086262962584,
+          "shownMae": 222.98757763975155,
+          "shownBias": 212.86335403726707
+        },
+        "gain": {
+          "gain": -3.8938691407229977,
+          "lower": -9.925336953814233,
+          "upper": 2.0693812851548987
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 28,
+            "cuts": 157,
+            "further": 9,
+            "helped": 160,
+            "hurt": 162,
+            "hurt100": 17,
+            "crossed": 11
+          },
+          "weighted": {
+            "alreadyLow": 28,
+            "cuts": 157,
+            "further": 9,
+            "helped": 160,
+            "hurt": 162,
+            "hurt100": 17,
+            "crossed": 11
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 42,
+            "cuts": 104,
+            "further": 6,
+            "helped": 106,
+            "hurt": 108,
+            "hurt100": 31,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 42,
+            "cuts": 104,
+            "further": 6,
+            "helped": 106,
+            "hurt": 108,
+            "hurt100": 31,
+            "crossed": 0
+          }
+        }
+      },
+      "midLow": {
+        "n": 750,
+        "weighted": 2426,
+        "effective": 750,
+        "base": {
+          "mae": 161.96303214645843,
+          "bias": 100.89472779069024,
+          "shownMae": 162.44399999999993,
+          "shownBias": 101.40399999999995
+        },
+        "next": {
+          "mae": 164.50474850585067,
+          "bias": 97.29971860851217,
+          "shownMae": 164.20399999999998,
+          "shownBias": 97.13733333333333
+        },
+        "gain": {
+          "gain": -2.5417163593924217,
+          "lower": -6.243455756291935,
+          "upper": 1.1685886034026791
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 211,
+            "cuts": 416,
+            "further": 114,
+            "helped": 360,
+            "hurt": 390,
+            "hurt100": 20,
+            "crossed": 38
+          },
+          "weighted": {
+            "alreadyLow": 682.5146666666642,
+            "cuts": 1345.621333333331,
+            "further": 368.75200000000024,
+            "helped": 1164.4799999999943,
+            "hurt": 1261.5199999999961,
+            "hurt100": 64.69333333333336,
+            "crossed": 122.9173333333334
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 248,
+            "cuts": 287,
+            "further": 92,
+            "helped": 244,
+            "hurt": 265,
+            "hurt100": 57,
+            "crossed": 12
+          },
+          "weighted": {
+            "alreadyLow": 802.1973333333289,
+            "cuts": 928.3493333333267,
+            "further": 297.5893333333335,
+            "helped": 789.2586666666624,
+            "hurt": 857.1866666666613,
+            "hurt100": 184.37600000000012,
+            "crossed": 38.816
+          }
+        }
+      },
+      "midHigh": {
+        "n": 750,
+        "weighted": 3195.9999999999995,
+        "effective": 749.9999999999998,
+        "base": {
+          "mae": 150.6592945159031,
+          "bias": -38.75403637906191,
+          "shownMae": 151.23600000000022,
+          "shownBias": -39.049333333333394
+        },
+        "next": {
+          "mae": 150.24780833446158,
+          "bias": -59.59842929427833,
+          "shownMae": 151.02266666666674,
+          "shownBias": -59.849333333333455
+        },
+        "gain": {
+          "gain": 0.4114861814412255,
+          "lower": -3.1691863474956143,
+          "upper": 3.9808783047851946
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 426,
+            "cuts": 500,
+            "further": 253,
+            "helped": 383,
+            "hurt": 367,
+            "hurt100": 19,
+            "crossed": 54
+          },
+          "weighted": {
+            "alreadyLow": 1815.3280000000098,
+            "cuts": 2130.666666666679,
+            "further": 1078.117333333337,
+            "helped": 1632.090666666675,
+            "hurt": 1563.909333333341,
+            "hurt100": 80.96533333333335,
+            "crossed": 230.11200000000025
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 475,
+            "cuts": 364,
+            "further": 202,
+            "helped": 253,
+            "hurt": 254,
+            "hurt100": 48,
+            "crossed": 13
+          },
+          "weighted": {
+            "alreadyLow": 2024.1333333333448,
+            "cuts": 1551.125333333341,
+            "further": 860.7893333333352,
+            "helped": 1078.117333333337,
+            "hurt": 1082.3786666666704,
+            "hurt100": 204.5440000000002,
+            "crossed": 55.39733333333333
+          }
+        }
+      },
+      "upper": {
+        "n": 266,
+        "weighted": 1188.7244444444443,
+        "effective": 266,
+        "base": {
+          "mae": 162.36691603895633,
+          "bias": -126.62923094356758,
+          "shownMae": 162.74060150375934,
+          "shownBias": -125.6954887218045
+        },
+        "next": {
+          "mae": 182.6382482317438,
+          "bias": -166.63618971346332,
+          "shownMae": 183.17669172932335,
+          "shownBias": -166.67293233082705
+        },
+        "gain": {
+          "gain": -20.271332192787447,
+          "lower": -27.237296249925325,
+          "upper": -13.61146145277561
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 207,
+            "cuts": 213,
+            "further": 156,
+            "helped": 97,
+            "hurt": 169,
+            "hurt100": 17,
+            "crossed": 25
+          },
+          "weighted": {
+            "alreadyLow": 925.0599999999963,
+            "cuts": 951.8733333333294,
+            "further": 697.1466666666654,
+            "helped": 433.4822222222228,
+            "hurt": 755.2422222222203,
+            "hurt100": 75.97111111111111,
+            "crossed": 111.72222222222219
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 219,
+            "cuts": 169,
+            "further": 129,
+            "helped": 63,
+            "hurt": 132,
+            "hurt100": 43,
+            "crossed": 9
+          },
+          "weighted": {
+            "alreadyLow": 978.6866666666624,
+            "cuts": 755.2422222222203,
+            "further": 576.4866666666667,
+            "helped": 281.54000000000025,
+            "hurt": 589.8933333333332,
+            "hurt100": 192.1622222222223,
+            "crossed": 40.22
+          }
+        }
+      },
+      "high": {
+        "n": 184,
+        "weighted": 822.2755555555555,
+        "effective": 184,
+        "base": {
+          "mae": 212.52119229715333,
+          "bias": -200.0144859343945,
+          "shownMae": 214.1630434782607,
+          "shownBias": -202.71739130434776
+        },
+        "next": {
+          "mae": 275.52959192887926,
+          "bias": -272.5873274591108,
+          "shownMae": 276.54347826086934,
+          "shownBias": -273.64130434782584
+        },
+        "gain": {
+          "gain": -63.00839963172587,
+          "lower": -71.39449941889819,
+          "upper": -54.61285587944662
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 166,
+            "cuts": 171,
+            "further": 153,
+            "helped": 24,
+            "hurt": 160,
+            "hurt100": 48,
+            "crossed": 13
+          },
+          "weighted": {
+            "alreadyLow": 741.8355555555538,
+            "cuts": 764.179999999998,
+            "further": 683.7399999999989,
+            "helped": 107.2533333333333,
+            "hurt": 715.0222222222208,
+            "hurt100": 214.5066666666668,
+            "crossed": 58.09555555555556
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 173,
+            "cuts": 148,
+            "further": 138,
+            "helped": 14,
+            "hurt": 140,
+            "hurt100": 76,
+            "crossed": 3
+          },
+          "weighted": {
+            "alreadyLow": 773.1177777777757,
+            "cuts": 661.3955555555547,
+            "further": 616.7066666666663,
+            "helped": 62.564444444444455,
+            "hurt": 625.6444444444439,
+            "hurt100": 339.6355555555559,
+            "crossed": 13.406666666666666
+          }
+        }
+      },
+      "intermediate": {
+        "n": 1500,
+        "weighted": 5622,
+        "effective": 1472.380249507264,
+        "base": {
+          "mae": 155.5370724404366,
+          "bias": 21.507063207529825,
+          "shownMae": 156.07246531483466,
+          "shownBias": 21.558953160203906
+        },
+        "next": {
+          "mae": 156.3999493618166,
+          "bias": 8.106107669821592,
+          "shownMae": 156.7106628720503,
+          "shownBias": 7.893401162101206
+        },
+        "gain": {
+          "gain": -0.8628769213802665,
+          "lower": -3.422343172773894,
+          "upper": 1.6831925798113117
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 637,
+            "cuts": 916,
+            "further": 367,
+            "helped": 743,
+            "hurt": 757,
+            "hurt100": 39,
+            "crossed": 92
+          },
+          "weighted": {
+            "alreadyLow": 2497.8426666666737,
+            "cuts": 3476.2880000000096,
+            "further": 1446.8693333333372,
+            "helped": 2796.5706666666692,
+            "hurt": 2825.429333333337,
+            "hurt100": 145.6586666666667,
+            "crossed": 353.0293333333336
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 723,
+            "cuts": 651,
+            "further": 294,
+            "helped": 497,
+            "hurt": 519,
+            "hurt100": 105,
+            "crossed": 25
+          },
+          "weighted": {
+            "alreadyLow": 2826.3306666666736,
+            "cuts": 2479.474666666668,
+            "further": 1158.3786666666688,
+            "helped": 1867.3759999999993,
+            "hurt": 1939.5653333333316,
+            "hurt100": 388.9200000000003,
+            "crossed": 94.21333333333334
+          }
+        }
+      },
+      "under2000": {
+        "n": 2133,
+        "weighted": 7177.724444444444,
+        "effective": 1897.8894693357968,
+        "base": {
+          "mae": 160.27627465206888,
+          "bias": 6.964365385923238,
+          "shownMae": 160.7910891597957,
+          "shownBias": 7.1560471656755
+        },
+        "next": {
+          "mae": 164.44553051491133,
+          "bias": -10.013911924483939,
+          "shownMae": 164.74733279751928,
+          "shownBias": -10.20859579142388
+        },
+        "gain": {
+          "gain": -4.169255862842645,
+          "lower": -6.472697434041779,
+          "upper": -1.8324437661054829
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 873,
+            "cuts": 1309,
+            "further": 532,
+            "helped": 1024,
+            "hurt": 1109,
+            "hurt100": 75,
+            "crossed": 128
+          },
+          "weighted": {
+            "alreadyLow": 3451.90266666667,
+            "cuts": 4608.161333333339,
+            "further": 2153.0160000000024,
+            "helped": 3414.052888888892,
+            "hurt": 3763.6715555555575,
+            "hurt100": 240.6297777777778,
+            "crossed": 475.7515555555558
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 985,
+            "cuts": 939,
+            "further": 429,
+            "helped": 681,
+            "hurt": 770,
+            "hurt100": 182,
+            "crossed": 34
+          },
+          "weighted": {
+            "alreadyLow": 3848.017333333336,
+            "cuts": 3353.716888888888,
+            "further": 1740.8653333333355,
+            "helped": 2269.9159999999997,
+            "hurt": 2648.4586666666646,
+            "hurt100": 615.0822222222226,
+            "crossed": 134.43333333333334
+          }
+        }
+      },
+      "upperAll": {
+        "n": 450,
+        "weighted": 2010.9999999999998,
+        "effective": 450,
+        "base": {
+          "mae": 182.8744423311969,
+          "bias": -156.6356463175946,
+          "shownMae": 183.76666666666654,
+          "shownBias": -157.18888888888884
+        },
+        "next": {
+          "mae": 220.62048654346142,
+          "bias": -209.95843270279474,
+          "shownMae": 221.35333333333324,
+          "shownBias": -210.411111111111
+        },
+        "gain": {
+          "gain": -37.74604421226449,
+          "lower": -43.12613282159766,
+          "upper": -32.618630340290224
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 373,
+            "cuts": 384,
+            "further": 309,
+            "helped": 121,
+            "hurt": 329,
+            "hurt100": 65,
+            "crossed": 38
+          },
+          "weighted": {
+            "alreadyLow": 1666.8955555555501,
+            "cuts": 1716.0533333333274,
+            "further": 1380.8866666666643,
+            "helped": 540.7355555555561,
+            "hurt": 1470.264444444441,
+            "hurt100": 290.47777777777793,
+            "crossed": 169.81777777777774
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 392,
+            "cuts": 317,
+            "further": 267,
+            "helped": 77,
+            "hurt": 272,
+            "hurt100": 119,
+            "crossed": 12
+          },
+          "weighted": {
+            "alreadyLow": 1751.804444444438,
+            "cuts": 1416.637777777775,
+            "further": 1193.193333333333,
+            "helped": 344.1044444444447,
+            "hurt": 1215.5377777777771,
+            "hurt100": 531.7977777777783,
+            "crossed": 53.626666666666665
+          }
+        }
+      }
+    },
+    "vsShipped": {
+      "general": {
+        "n": 2317,
+        "weighted": 8000,
+        "effective": 2076.5427800763396,
+        "base": {
+          "mae": 220.22892557144473,
+          "bias": 37.43010560497861,
+          "shownMae": 220.232542611111,
+          "shownBias": 36.71782794444436
+        },
+        "next": {
+          "mae": 175.86324405397855,
+          "bias": -37.002374566090815,
+          "shownMae": 176.2382375,
+          "shownBias": -37.285380388888896
+        },
+        "gain": {
+          "gain": 44.36568151746599,
+          "lower": 38.274651851719504,
+          "upper": 50.76417295869661
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 858,
+            "cuts": 1576,
+            "further": 364,
+            "helped": 1487,
+            "hurt": 830,
+            "hurt100": 330,
+            "crossed": 390
+          },
+          "weighted": {
+            "alreadyLow": 3609.933777777779,
+            "cuts": 5174.108888888906,
+            "further": 1552.7635555555569,
+            "helped": 4849.5115555555685,
+            "hurt": 3150.4884444444483,
+            "hurt100": 1268.1648888888888,
+            "crossed": 1404.7906666666672
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 934,
+            "cuts": 1473,
+            "further": 363,
+            "helped": 1374,
+            "hurt": 735,
+            "hurt100": 411,
+            "crossed": 285
+          },
+          "weighted": {
+            "alreadyLow": 3903.06977777778,
+            "cuts": 4797.6626666666825,
+            "further": 1537.6168888888903,
+            "helped": 4432.260444444455,
+            "hurt": 2814.2515555555597,
+            "hurt100": 1582.5008888888901,
+            "crossed": 1028.7213333333327
+          }
+        }
+      },
+      "below": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 451.46151192331934,
+          "bias": 448.82373636475523,
+          "shownMae": 448.8666666666667,
+          "shownBias": 445.22222222222223
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": 184.4860308241757,
+          "lower": 114.37812639570504,
+          "upper": 255.8942227997326
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 32,
+            "further": 0,
+            "helped": 32,
+            "hurt": 13,
+            "hurt100": 5,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 32,
+            "further": 0,
+            "helped": 32,
+            "hurt": 13,
+            "hurt100": 5,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 31,
+            "further": 0,
+            "helped": 31,
+            "hurt": 10,
+            "hurt100": 6,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 31,
+            "further": 0,
+            "helped": 31,
+            "hurt": 10,
+            "hurt100": 6,
+            "crossed": 0
+          }
+        }
+      },
+      "generalBelow": {
+        "n": 45,
+        "weighted": 45,
+        "effective": 45,
+        "base": {
+          "mae": 451.46151192331934,
+          "bias": 448.82373636475523,
+          "shownMae": 448.8666666666667,
+          "shownBias": 445.22222222222223
+        },
+        "next": {
+          "mae": 266.97548109914345,
+          "bias": 266.97548109914345,
+          "shownMae": 265.22222222222223,
+          "shownBias": 265.22222222222223
+        },
+        "gain": {
+          "gain": 184.4860308241757,
+          "lower": 114.37812639570504,
+          "upper": 255.8942227997326
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 32,
+            "further": 0,
+            "helped": 32,
+            "hurt": 13,
+            "hurt100": 5,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 32,
+            "further": 0,
+            "helped": 32,
+            "hurt": 13,
+            "hurt100": 5,
+            "crossed": 0
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 1,
+            "cuts": 31,
+            "further": 0,
+            "helped": 31,
+            "hurt": 10,
+            "hurt100": 6,
+            "crossed": 0
+          },
+          "weighted": {
+            "alreadyLow": 1,
+            "cuts": 31,
+            "further": 0,
+            "helped": 31,
+            "hurt": 10,
+            "hurt100": 6,
+            "crossed": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 322,
+        "weighted": 322,
+        "effective": 322,
+        "base": {
+          "mae": 404.19310172683527,
+          "bias": 399.1099666694766,
+          "shownMae": 403.7577639751553,
+          "shownBias": 398.2670807453416
+        },
+        "next": {
+          "mae": 223.42777028364407,
+          "bias": 213.1086262962584,
+          "shownMae": 222.98757763975155,
+          "shownBias": 212.86335403726707
+        },
+        "gain": {
+          "gain": 180.7653314431914,
+          "lower": 161.79087037584517,
+          "upper": 198.95931085243726
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 10,
+            "cuts": 277,
+            "further": 1,
+            "helped": 276,
+            "hurt": 46,
+            "hurt100": 17,
+            "crossed": 29
+          },
+          "weighted": {
+            "alreadyLow": 10,
+            "cuts": 277,
+            "further": 1,
+            "helped": 276,
+            "hurt": 46,
+            "hurt100": 17,
+            "crossed": 29
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 12,
+            "cuts": 265,
+            "further": 2,
+            "helped": 263,
+            "hurt": 34,
+            "hurt100": 21,
+            "crossed": 18
+          },
+          "weighted": {
+            "alreadyLow": 12,
+            "cuts": 265,
+            "further": 2,
+            "helped": 263,
+            "hurt": 34,
+            "hurt100": 21,
+            "crossed": 18
+          }
+        }
+      },
+      "midLow": {
+        "n": 750,
+        "weighted": 2426,
+        "effective": 750,
+        "base": {
+          "mae": 256.4543758421664,
+          "bias": 230.02620549043306,
+          "shownMae": 255.52933333333306,
+          "shownBias": 228.67066666666636
+        },
+        "next": {
+          "mae": 164.50474850585067,
+          "bias": 97.29971860851217,
+          "shownMae": 164.20399999999998,
+          "shownBias": 97.13733333333333
+        },
+        "gain": {
+          "gain": 91.94962733631554,
+          "lower": 80.54344615846944,
+          "upper": 103.76540045545092
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 90,
+            "cuts": 564,
+            "further": 30,
+            "helped": 520,
+            "hurt": 230,
+            "hurt100": 83,
+            "crossed": 165
+          },
+          "weighted": {
+            "alreadyLow": 291.1200000000002,
+            "cuts": 1824.3520000000065,
+            "further": 97.04000000000005,
+            "helped": 1682.0266666666705,
+            "hurt": 743.9733333333298,
+            "hurt100": 268.4773333333335,
+            "crossed": 533.72
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 116,
+            "cuts": 540,
+            "further": 35,
+            "helped": 496,
+            "hurt": 207,
+            "hurt100": 102,
+            "crossed": 128
+          },
+          "weighted": {
+            "alreadyLow": 375.2213333333336,
+            "cuts": 1746.720000000005,
+            "further": 113.2133333333334,
+            "helped": 1604.394666666669,
+            "hurt": 669.5759999999977,
+            "hurt100": 329.9360000000002,
+            "crossed": 414.0373333333336
+          }
+        }
+      },
+      "midHigh": {
+        "n": 750,
+        "weighted": 3195.9999999999995,
+        "effective": 749.9999999999998,
+        "base": {
+          "mae": 164.45854557524044,
+          "bias": 3.51439696356044,
+          "shownMae": 165.0626666666667,
+          "shownBias": 3.284000000000002
+        },
+        "next": {
+          "mae": 150.24780833446158,
+          "bias": -59.59842929427833,
+          "shownMae": 151.02266666666674,
+          "shownBias": -59.849333333333455
+        },
+        "gain": {
+          "gain": 14.210737240778531,
+          "lower": 4.438350432664333,
+          "upper": 24.200308942044853
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 362,
+            "cuts": 486,
+            "further": 161,
+            "helped": 412,
+            "hurt": 338,
+            "hurt100": 134,
+            "crossed": 163
+          },
+          "weighted": {
+            "alreadyLow": 1542.6026666666742,
+            "cuts": 2071.0080000000116,
+            "further": 686.0746666666671,
+            "helped": 1755.6693333333426,
+            "hurt": 1440.3306666666733,
+            "hurt100": 571.0186666666661,
+            "crossed": 694.5973333333338
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 398,
+            "cuts": 442,
+            "further": 166,
+            "helped": 366,
+            "hurt": 300,
+            "hurt100": 167,
+            "crossed": 118
+          },
+          "weighted": {
+            "alreadyLow": 1696.0106666666754,
+            "cuts": 1883.5093333333436,
+            "further": 707.3813333333339,
+            "helped": 1559.6480000000076,
+            "hurt": 1278.4000000000053,
+            "hurt100": 711.6426666666673,
+            "crossed": 502.83733333333237
+          }
+        }
+      },
+      "upper": {
+        "n": 266,
+        "weighted": 1188.7244444444443,
+        "effective": 266,
+        "base": {
+          "mae": 190.27837534181046,
+          "bias": -154.8053798722383,
+          "shownMae": 190.0413533834586,
+          "shownBias": -155.01879699248124
+        },
+        "next": {
+          "mae": 182.6382482317438,
+          "bias": -166.63618971346332,
+          "shownMae": 183.17669172932335,
+          "shownBias": -166.67293233082705
+        },
+        "gain": {
+          "gain": 7.640127110066719,
+          "lower": -8.868017620497142,
+          "upper": 23.907799233490994
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 217,
+            "cuts": 138,
+            "further": 98,
+            "helped": 142,
+            "hurt": 124,
+            "hurt100": 54,
+            "crossed": 29
+          },
+          "weighted": {
+            "alreadyLow": 969.7488888888847,
+            "cuts": 616.7066666666663,
+            "further": 437.9511111111117,
+            "helped": 634.5822222222216,
+            "hurt": 554.1422222222225,
+            "hurt100": 241.3200000000002,
+            "crossed": 129.59777777777774
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 228,
+            "cuts": 122,
+            "further": 91,
+            "helped": 128,
+            "hurt": 111,
+            "hurt100": 67,
+            "crossed": 18
+          },
+          "weighted": {
+            "alreadyLow": 1018.906666666662,
+            "cuts": 545.2044444444448,
+            "further": 406.6688888888894,
+            "helped": 572.0177777777778,
+            "hurt": 496.04666666666736,
+            "hurt100": 299.41555555555584,
+            "crossed": 80.44
+          }
+        }
+      },
+      "high": {
+        "n": 184,
+        "weighted": 822.2755555555555,
+        "effective": 184,
+        "base": {
+          "mae": 288.7220381360082,
+          "bias": -285.21373280444493,
+          "shownMae": 289.7934782608695,
+          "shownBias": -286.4130434782608
+        },
+        "next": {
+          "mae": 275.52959192887926,
+          "bias": -272.5873274591108,
+          "shownMae": 276.54347826086934,
+          "shownBias": -273.64130434782584
+        },
+        "gain": {
+          "gain": 13.192446207128896,
+          "lower": -6.773092844111052,
+          "upper": 33.530669133999915
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 178,
+            "cuts": 79,
+            "further": 74,
+            "helped": 105,
+            "hurt": 79,
+            "hurt100": 37,
+            "crossed": 4
+          },
+          "weighted": {
+            "alreadyLow": 795.4622222222199,
+            "cuts": 353.0422222222226,
+            "further": 330.69777777777813,
+            "helped": 469.233333333334,
+            "hurt": 353.0422222222226,
+            "hurt100": 165.34888888888892,
+            "crossed": 17.875555555555554
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 179,
+            "cuts": 73,
+            "further": 69,
+            "helped": 90,
+            "hurt": 73,
+            "hurt100": 48,
+            "crossed": 3
+          },
+          "weighted": {
+            "alreadyLow": 799.9311111111087,
+            "cuts": 326.22888888888923,
+            "further": 308.35333333333364,
+            "helped": 402.2000000000005,
+            "hurt": 326.22888888888923,
+            "hurt100": 214.5066666666668,
+            "crossed": 13.406666666666666
+          }
+        }
+      },
+      "intermediate": {
+        "n": 1500,
+        "weighted": 5622,
+        "effective": 1472.380249507264,
+        "base": {
+          "mae": 204.15649723435862,
+          "bias": 101.25855340009423,
+          "shownMae": 204.10075512866112,
+          "shownBias": 100.54263630973543
+        },
+        "next": {
+          "mae": 156.3999493618166,
+          "bias": 8.106107669821592,
+          "shownMae": 156.7106628720503,
+          "shownBias": 7.893401162101206
+        },
+        "gain": {
+          "gain": 47.756547872541745,
+          "lower": 40.52177035351789,
+          "upper": 55.60713755414171
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 452,
+            "cuts": 1050,
+            "further": 191,
+            "helped": 932,
+            "hurt": 568,
+            "hurt100": 217,
+            "crossed": 328
+          },
+          "weighted": {
+            "alreadyLow": 1833.7226666666743,
+            "cuts": 3895.360000000018,
+            "further": 783.1146666666672,
+            "helped": 3437.696000000013,
+            "hurt": 2184.3040000000033,
+            "hurt100": 839.4959999999996,
+            "crossed": 1228.3173333333339
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 514,
+            "cuts": 982,
+            "further": 201,
+            "helped": 862,
+            "hurt": 507,
+            "hurt100": 269,
+            "crossed": 246
+          },
+          "weighted": {
+            "alreadyLow": 2071.232000000009,
+            "cuts": 3630.2293333333487,
+            "further": 820.5946666666673,
+            "helped": 3164.0426666666767,
+            "hurt": 1947.976000000003,
+            "hurt100": 1041.5786666666675,
+            "crossed": 916.8746666666659
+          }
+        }
+      },
+      "under2000": {
+        "n": 2133,
+        "weighted": 7177.724444444444,
+        "effective": 1897.8894693357968,
+        "base": {
+          "mae": 212.38239807910733,
+          "bias": 74.39197890174879,
+          "shownMae": 212.26368598404437,
+          "shownBias": 73.7354954340217
+        },
+        "next": {
+          "mae": 164.44553051491133,
+          "bias": -10.013911924483939,
+          "shownMae": 164.74733279751928,
+          "shownBias": -10.20859579142388
+        },
+        "gain": {
+          "gain": 47.9368675641958,
+          "lower": 41.7216492957187,
+          "upper": 54.56690400756411
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 680,
+            "cuts": 1497,
+            "further": 290,
+            "helped": 1382,
+            "hurt": 751,
+            "hurt100": 293,
+            "crossed": 386
+          },
+          "weighted": {
+            "alreadyLow": 2814.471555555559,
+            "cuts": 4821.066666666684,
+            "further": 1222.0657777777787,
+            "helped": 4380.278222222235,
+            "hurt": 2797.4462222222255,
+            "hurt100": 1102.8159999999998,
+            "crossed": 1386.9151111111116
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 755,
+            "cuts": 1400,
+            "further": 294,
+            "helped": 1284,
+            "hurt": 662,
+            "hurt100": 363,
+            "crossed": 282
+          },
+          "weighted": {
+            "alreadyLow": 3103.1386666666713,
+            "cuts": 4471.433777777794,
+            "further": 1229.2635555555566,
+            "helped": 4030.0604444444543,
+            "hurt": 2488.0226666666704,
+            "hurt100": 1367.9942222222232,
+            "crossed": 1015.314666666666
+          }
+        }
+      },
+      "upperAll": {
+        "n": 450,
+        "weighted": 2010.9999999999998,
+        "effective": 450,
+        "base": {
+          "mae": 230.53089523988245,
+          "bias": -208.12790640451834,
+          "shownMae": 230.82888888888883,
+          "shownBias": -208.7444444444444
+        },
+        "next": {
+          "mae": 220.62048654346142,
+          "bias": -209.95843270279474,
+          "shownMae": 221.35333333333324,
+          "shownBias": -210.411111111111
+        },
+        "gain": {
+          "gain": 9.91040869642103,
+          "lower": -2.8688178401373254,
+          "upper": 22.620574899826224
+        },
+        "raw": {
+          "sampled": {
+            "alreadyLow": 395,
+            "cuts": 217,
+            "further": 172,
+            "helped": 247,
+            "hurt": 203,
+            "hurt100": 91,
+            "crossed": 33
+          },
+          "weighted": {
+            "alreadyLow": 1765.2111111111046,
+            "cuts": 969.7488888888888,
+            "further": 768.6488888888898,
+            "helped": 1103.8155555555556,
+            "hurt": 907.184444444445,
+            "hurt100": 406.6688888888891,
+            "crossed": 147.4733333333333
+          }
+        },
+        "shown": {
+          "sampled": {
+            "alreadyLow": 407,
+            "cuts": 195,
+            "further": 160,
+            "helped": 218,
+            "hurt": 184,
+            "hurt100": 115,
+            "crossed": 21
+          },
+          "weighted": {
+            "alreadyLow": 1818.8377777777707,
+            "cuts": 871.4333333333341,
+            "further": 715.022222222223,
+            "helped": 974.2177777777783,
+            "hurt": 822.2755555555566,
+            "hurt100": 513.9222222222227,
+            "crossed": 93.84666666666666
+          }
+        }
+      }
+    }
+  },
+  "guard": {
+    "losses": [
+      "midLow",
+      "midHigh"
+    ],
+    "cuts": true,
+    "inactive": false,
+    "missing": [],
+    "beginnersMissed": [],
+    "uncertain": [],
+    "pass": false,
+    "supplementCuts": false
+  },
+  "middle": [
+    [
+      "midLow",
+      "mae"
+    ],
+    [
+      "midLow",
+      "shownMae"
+    ],
+    [
+      "midHigh",
+      "mae"
+    ],
+    [
+      "midHigh",
+      "shownMae"
+    ]
+  ],
+  "improves": true,
+  "pass": false,
+  "selection": "B",
+  "logs": {
+    "fixed": [
+      {
+        "round": 0,
+        "mean": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regret": [
+          93.03864467252468,
+          64.52841931202201,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shares": [
+          0.12657500000000035,
+          0.13395000000000173,
+          0.19757500000000275,
+          0.22897500000000234,
+          0.16192500000000012,
+          0.15099999999999744
+        ]
+      },
+      {
+        "round": 60,
+        "mean": [
+          -47.61268047363859,
+          -33.1374708782158,
+          1.3796672672933696,
+          7.215460275349648,
+          -26.79248093549762,
+          -45.60203490672254
+        ],
+        "regret": [
+          45.42596419888609,
+          31.39094843380621,
+          1.3796672672933696,
+          7.215460275349648,
+          -26.79248093549762,
+          -45.60203490672254
+        ],
+        "shares": [
+          0.12657500000000035,
+          0.13395000000000173,
+          0.19757500000000275,
+          0.22897500000000234,
+          0.16192500000000012,
+          0.15099999999999744
+        ]
+      },
+      {
+        "round": 120,
+        "mean": [
+          -87.00983115369377,
+          -54.66246081672935,
+          7.695065956071764,
+          14.560568448823755,
+          -45.42372571684934,
+          -81.78739038415738
+        ],
+        "regret": [
+          6.0288135188309155,
+          9.86595849529266,
+          7.695065956071764,
+          14.560568448823755,
+          -45.42372571684934,
+          -81.78739038415738
+        ],
+        "shares": [
+          0.12657500000000035,
+          0.13395000000000173,
+          0.19757500000000275,
+          0.22897500000000234,
+          0.16192500000000012,
+          0.15099999999999744
+        ]
+      },
+      {
+        "round": 180,
+        "mean": [
+          -120.39793777630132,
+          -69.61718281757794,
+          13.9625453162387,
+          21.257828763034283,
+          -57.67211716749687,
+          -110.01738927120903
+        ],
+        "regret": [
+          -27.359293103776636,
+          -5.0887635055559315,
+          13.9625453162387,
+          21.257828763034283,
+          -57.67211716749687,
+          -110.01738927120903
+        ],
+        "shares": [
+          0.12657500000000035,
+          0.13395000000000173,
+          0.19757500000000275,
+          0.22897500000000234,
+          0.16192500000000012,
+          0.15099999999999744
+        ]
+      },
+      {
+        "round": 240,
+        "mean": [
+          -149.3708905171761,
+          -80.02404321773862,
+          19.337727163645486,
+          26.884508189019442,
+          -65.83008884396399,
+          -131.08738547931563
+        ],
+        "regret": [
+          -56.33224584465141,
+          -15.495623905716613,
+          19.337727163645486,
+          26.884508189019442,
+          -65.83008884396399,
+          -131.08738547931563
+        ],
+        "shares": [
+          0.12657500000000035,
+          0.13395000000000173,
+          0.19757500000000275,
+          0.22897500000000234,
+          0.16192500000000012,
+          0.15099999999999744
+        ]
+      }
+    ],
+    "adaptive": [
+      {
+        "round": 0,
+        "mean": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "regret": [
+          93.03864467252468,
+          64.52841931202201,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shares": [
+          0.3962307542445572,
+          0.1634631260980029,
+          0.12278277991436018,
+          0.15418277991436202,
+          0.08713277991436176,
+          0.0762077799143582
+        ]
+      },
+      {
+        "round": 60,
+        "mean": [
+          -60.51425253317516,
+          -43.01475570240537,
+          1.9614487493042498,
+          8.884536156237365,
+          -21.35236784502012,
+          -39.422406510493964
+        ],
+        "regret": [
+          32.52439213934952,
+          21.513663609616643,
+          1.9614487493042498,
+          8.884536156237365,
+          -21.35236784502012,
+          -39.422406510493964
+        ],
+        "shares": [
+          0.24333403424630054,
+          0.17942814879326965,
+          0.17316642586472145,
+          0.22336728089576585,
+          0.10178137788779579,
+          0.07892273231214528
+        ]
+      },
+      {
+        "round": 120,
+        "mean": [
+          -100.80555721936103,
+          -63.953484794921316,
+          7.255068359932783,
+          12.81915364395706,
+          -31.620223469820413,
+          -64.5364171905806
+        ],
+        "regret": [
+          -7.766912546836352,
+          0.5749345171006937,
+          7.255068359932783,
+          12.81915364395706,
+          -31.620223469820413,
+          -64.5364171905806
+        ],
+        "shares": [
+          0.11480808581184163,
+          0.15052966994735295,
+          0.24475888951018088,
+          0.30869357485081644,
+          0.10615519662680076,
+          0.07505458325299556
+        ]
+      },
+      {
+        "round": 180,
+        "mean": [
+          -124.24566399541627,
+          -70.93853925234687,
+          8.52695017602823,
+          12.822218905747473,
+          -36.377270072690735,
+          -78.03264049886526
+        ],
+        "regret": [
+          -31.207019322891583,
+          -6.410119940324861,
+          8.52695017602823,
+          12.822218905747473,
+          -36.377270072690735,
+          -78.03264049886526
+        ],
+        "shares": [
+          0.07574515364688464,
+          0.13825542532977056,
+          0.2735284354905602,
+          0.3347872317840403,
+          0.10502266089398773,
+          0.07266109285474766
+        ]
+      },
+      {
+        "round": 240,
+        "mean": [
+          -140.0099588750806,
+          -74.45713616929152,
+          8.294295933849419,
+          12.239658589675576,
+          -39.26367320953129,
+          -87.73744257491882
+        ],
+        "regret": [
+          -46.97131420255592,
+          -9.928716857269507,
+          8.294295933849419,
+          12.239658589675576,
+          -39.26367320953129,
+          -87.73744257491882
+        ],
+        "shares": [
+          0.06192663843152829,
+          0.13283871102376563,
+          0.28467495634555745,
+          0.3452103518106646,
+          0.10402409819888514,
+          0.07132524418959287
+        ]
+      }
+    ],
+    "counts": [
+      139,
+      727,
+      2903,
+      4159,
+      1477,
+      1040
+    ],
+    "goal": [
+      93.03864467252468,
+      64.52841931202201,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -62,9 +62,12 @@ the starting estimate is already too low. A [joint screen](experiments/E356-join
 left too little room to reach either beginner goal even if every
 cut were perfectly chosen. [Estimated ranges](experiments/E357-strength-ranges/RESULT.md)
 missed 25 of the 45 lowest-rated players before rounding. Keep
-both out of the comparison UI. Test [longer histories](experiments/E361-six-games/plan.md)
-and [adaptive training weights](experiments/E362-band-regret/plan.md)
-separately before considering another holdout.
+both out of the comparison UI. [Adaptive training weights](experiments/E362-band-regret/RESULT.md)
+preserved substantial beginner gains in June, but gave up 3 points
+at 1000–1399 and 12 at 1400–1799 against the direct three-game
+baseline. Of 521 visible intermediate cuts, 246 lowered estimates
+already at or below target. Stop tuning weights on June. Check
+[longer histories](experiments/E361-six-games/RESULT.md) next.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review

@@ -4,6 +4,11 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Seventeenth round · 2027-01-01
+
+* [Adaptive training](../../../research/experiments/E362-band-regret/RESULT.md) reduced beginner errors substantially but increased intermediate error by 8.16 points overall against the three-game control. Retain the control.
+* [Simulated failures](../../../research/experiments/E363-verification-timeout/RESULT.md) showed that a failed secondary check can strand later requests in the same background job. Reproduce in a browser before proposing a scheduler change. [E365](../../../research/experiments/E365-extended-verification/plan.md) separately tests the same July cases with a longer secondary research deadline.
+
 ## Sixteenth round · 2027-01-01
 
 * [Beginner safeguards](../../../research/experiments/E356-joint-safety/RESULT.md) still let five of 49 cuts lower an already-low intermediate estimate. [Ranges](../../../research/experiments/E357-strength-ranges/RESULT.md) reached 89.9% overall coverage and just 44.4% below 800. The [narrower correction](../../../research/experiments/E360-loss-envelope/RESULT.md) left 14 visible reversals. Keep all three out of production.

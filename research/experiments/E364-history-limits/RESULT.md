@@ -1,0 +1,52 @@
+# E364 · How far can history averaging help?
+
+2027-01-01. [Frozen diagnostic](plan.md). **Prepared for guarded replay.**
+Only synthetic checks have run. No score cache or actual game was
+opened. No new estimator is proposed.
+
+Eight tests check both directions of projection, clipping, grid ties,
+open and closed common-weight boundaries, near-equal ratios, opposing
+errors, drift, rounding residuals, paired resampling, E361 aggregate
+parity and rejection of changed predictions or mismatched stage records.
+
+## Replay
+
+First complete both [E361](../E361-six-games/analysis.md) exports.
+Commit its matched `train.json`, `train-replay.json` and
+`train-results.json` before starting. Keep the two original local
+`scores.json.gz` files ignored. Use the full committed revision
+including those E361 summaries and the E364 protocol. The pair is the
+shared E361 export directory containing `main` and `replay`, not either
+individual stage. From the repository root in PowerShell, with the
+approved E281 snapshot available, run the following.
+
+```powershell
+$study = 'research/experiments/E364-history-limits'
+$pair = 'research/runs/E361/<32-hexadecimal-character-run-id>'
+node --test --test-concurrency=1 "$study/study.test.mjs"
+& "./$study/replay.ps1" -Revision $revision -Pair $pair
+```
+
+The runner repeats train preflight, local proof checks and the entire
+E361 aggregate in two sequential isolated one-CPU exports. No model
+fitting or engine work. It prints the matching hashes and both output
+paths in `research/runs/E364`. On interruption repeat the command in
+fresh exports. Preserve and document any mismatch before retrying.
+
+## Reading the result
+
+Start at `methods.direct.groups.general.raw.original`. Compare observed
+`gain` to `ceiling`, the maximum gain even with a separate hindsight
+weight per player. `minimum` is the residual MAE for this specific
+family. Inspect `firstTerm`, `cancellation`, `rounding` and `residual`
+for the four additive parts of observed gain. `later` in the same
+scale uses the game-four rating. `intervals` gives the paired limits.
+
+For each group, `limits.rawDown` counts exact witnesses against every
+positive shared weight if further cuts are forbidden. This concerns
+real-valued interpolation, excluding floating-point no-ops. The
+displayed upper bounds are printed approximately. The inclusion,
+half-weight and full-weight checks use exact ratio comparisons. A
+tie in displayed safety compares to the rounded target, while error
+always uses the original rating. A generous ceiling alone establishes
+no ability to pick the weight without seeing that rating.
