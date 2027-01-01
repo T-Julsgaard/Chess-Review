@@ -4,6 +4,10 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-seventh round · 2027-01-01
+
+* [Agreement across three forecasts](../../../research/experiments/E396-history-cap/RESULT.md) reduced beginner and intermediate errors against current SF19. It left 609 further cuts in 10,000 general games and worsened both groups above 1800. Even perfect information outside blocked cases cannot recover half the beginner gain using monotone reductions from the three gaps. Reject this cap.
+
 ## Twenty-sixth round · 2027-01-01
 
 * [Repeated errors](../../../research/experiments/E395-repeat-harm/RESULT.md) affected the same players over multiple games. Below 800, 104 of 147 E315 histories had at least two overestimates by 300 or more. Among 1,070 general players below 2000, 86 saw further cuts at least twice from SF18. Keep the candidate in research.

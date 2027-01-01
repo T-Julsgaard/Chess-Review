@@ -1,0 +1,2384 @@
+{
+  "general": {
+    "all": {
+      "n": 10000,
+      "raw": {
+        "S": {
+          "mae": 280.9171008427739,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 2287,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 214.4711158772597,
+          "gain": 66.44598496551464,
+          "cuts": 6481,
+          "changed": 10000,
+          "further": 1833,
+          "roundedTie": null,
+          "crossings": 1881,
+          "over300": 970,
+          "helped": 6150,
+          "harmed": 3850,
+          "harm100": 1964
+        },
+        "single": {
+          "mae": 241.2496272756437,
+          "gain": 39.667473567130436,
+          "cuts": 6481,
+          "changed": 6481,
+          "further": 1833,
+          "roundedTie": null,
+          "crossings": 1881,
+          "over300": 748,
+          "helped": 3805,
+          "harmed": 2676,
+          "harm100": 1477
+        },
+        "cap": {
+          "mae": 230.83613922991887,
+          "gain": 50.0809616128553,
+          "cuts": 4550,
+          "changed": 4550,
+          "further": 756,
+          "roundedTie": null,
+          "crossings": 1026,
+          "over300": 1081,
+          "helped": 3371,
+          "harmed": 1179,
+          "harm100": 499
+        },
+        "required": 33.22299248275732,
+        "prevented": 1497,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 69.34547495568583,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 31.787075063864503,
+            "blocked": 3590,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 33.93136888306854,
+            "blocked": 3482,
+            "possible": true
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 281.3018,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 2302,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 214.6704,
+          "gain": 66.6314,
+          "cuts": 6114,
+          "changed": 9254,
+          "further": 1627,
+          "roundedTie": 343,
+          "crossings": 1868,
+          "over300": 970,
+          "helped": 5776,
+          "harmed": 3467,
+          "harm100": 2241
+        },
+        "single": {
+          "mae": 241.6786,
+          "gain": 39.6232,
+          "cuts": 6114,
+          "changed": 6114,
+          "further": 1627,
+          "roundedTie": 343,
+          "crossings": 1868,
+          "over300": 743,
+          "helped": 3644,
+          "harmed": 2462,
+          "harm100": 1659
+        },
+        "cap": {
+          "mae": 231.2308,
+          "gain": 50.071,
+          "cuts": 4197,
+          "changed": 4197,
+          "further": 609,
+          "roundedTie": 202,
+          "crossings": 1023,
+          "over300": 1083,
+          "helped": 3155,
+          "harmed": 1039,
+          "harm100": 588
+        },
+        "required": 33.3157,
+        "prevented": 1423,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 68.1494,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 31.431,
+            "blocked": 3240,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 33.526,
+            "blocked": 3132,
+            "possible": true
+          }
+        }
+      }
+    },
+    "under2000": {
+      "n": 8942,
+      "raw": {
+        "S": {
+          "mae": 275.9761984769192,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 2274,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 198.4131228928543,
+          "gain": 77.56307558406553,
+          "cuts": 5834,
+          "changed": 8942,
+          "further": 1343,
+          "roundedTie": null,
+          "crossings": 1731,
+          "over300": 970,
+          "helped": 5695,
+          "harmed": 3247,
+          "harm100": 1568
+        },
+        "single": {
+          "mae": 220.96394017301907,
+          "gain": 55.012258303900055,
+          "cuts": 5834,
+          "changed": 5834,
+          "further": 1343,
+          "roundedTie": null,
+          "crossings": 1731,
+          "over300": 748,
+          "helped": 3759,
+          "harmed": 2075,
+          "harm100": 1081
+        },
+        "cap": {
+          "mae": 214.90277795718558,
+          "gain": 61.07342051973418,
+          "cuts": 4097,
+          "changed": 4097,
+          "further": 460,
+          "roundedTie": null,
+          "crossings": 880,
+          "over300": 1081,
+          "helped": 3315,
+          "harmed": 782,
+          "harm100": 274
+        },
+        "required": 38.781537792032765,
+        "prevented": 1293,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 75.47852292719541,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 34.38229353417957,
+            "blocked": 3195,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 36.252452722586796,
+            "blocked": 3128,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 276.3864907179602,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 2289,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 198.65287407738762,
+          "gain": 77.73361664057258,
+          "cuts": 5516,
+          "changed": 8296,
+          "further": 1183,
+          "roundedTie": 303,
+          "crossings": 1720,
+          "over300": 970,
+          "helped": 5370,
+          "harmed": 2915,
+          "harm100": 1805
+        },
+        "single": {
+          "mae": 221.4938492507269,
+          "gain": 54.89264146723328,
+          "cuts": 5516,
+          "changed": 5516,
+          "further": 1183,
+          "roundedTie": 303,
+          "crossings": 1720,
+          "over300": 743,
+          "helped": 3598,
+          "harmed": 1910,
+          "harm100": 1223
+        },
+        "cap": {
+          "mae": 215.37307090136434,
+          "gain": 61.01341981659584,
+          "cuts": 3791,
+          "changed": 3791,
+          "further": 356,
+          "roundedTie": 163,
+          "crossings": 879,
+          "over300": 1083,
+          "helped": 3100,
+          "harmed": 688,
+          "harm100": 329
+        },
+        "required": 38.86680832028629,
+        "prevented": 1222,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 74.30887944531425,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 34.056586893312456,
+            "blocked": 2892,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 35.913442182956835,
+            "blocked": 2825,
+            "possible": false
+          }
+        }
+      }
+    },
+    "below": {
+      "n": 63,
+      "raw": {
+        "S": {
+          "mae": 532.146172875868,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 43,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 401.2677720097766,
+          "gain": 130.87840086609125,
+          "cuts": 38,
+          "changed": 63,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 41,
+          "helped": 40,
+          "harmed": 23,
+          "harm100": 11
+        },
+        "single": {
+          "mae": 355.7567858457132,
+          "gain": 176.38938703015467,
+          "cuts": 38,
+          "changed": 38,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 34,
+          "helped": 38,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 415.1851984309278,
+          "gain": 116.96097444494022,
+          "cuts": 30,
+          "changed": 30,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 42,
+          "helped": 30,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 65.43920043304563,
+        "prevented": 0,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 116.96097444494022,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 48.17216165716065,
+            "blocked": 21,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 48.17216165716065,
+            "blocked": 21,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 531.984126984127,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 43,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 400.36507936507934,
+          "gain": 131.61904761904762,
+          "cuts": 38,
+          "changed": 59,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 43,
+          "helped": 40,
+          "harmed": 19,
+          "harm100": 13
+        },
+        "single": {
+          "mae": 355.7936507936508,
+          "gain": 176.1904761904762,
+          "cuts": 38,
+          "changed": 38,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 36,
+          "helped": 38,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 414.5238095238095,
+          "gain": 117.46031746031746,
+          "cuts": 30,
+          "changed": 30,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 42,
+          "helped": 30,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 65.80952380952381,
+        "prevented": 0,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 117.46031746031746,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 49.20634920634921,
+            "blocked": 21,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 49.20634920634921,
+            "blocked": 21,
+            "possible": false
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 363,
+      "raw": {
+        "S": {
+          "mae": 426.20996509908696,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 225,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 295.7827021925199,
+          "gain": 130.4272629065673,
+          "cuts": 227,
+          "changed": 363,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 16,
+          "over300": 174,
+          "helped": 244,
+          "harmed": 119,
+          "harm100": 60
+        },
+        "single": {
+          "mae": 267.05934027113113,
+          "gain": 159.15062482795597,
+          "cuts": 227,
+          "changed": 227,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 16,
+          "over300": 141,
+          "helped": 225,
+          "harmed": 2,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 324.30796986281285,
+          "gain": 101.90199523627443,
+          "cuts": 178,
+          "changed": 178,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 1,
+          "over300": 196,
+          "helped": 177,
+          "harmed": 1,
+          "harm100": 0
+        },
+        "required": 65.21363145328365,
+        "prevented": 1,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 102.08963535619918,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 50.90510266459909,
+            "blocked": 133,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 50.90510266459909,
+            "blocked": 133,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 425.87603305785126,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 223,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 295.0771349862259,
+          "gain": 130.79889807162533,
+          "cuts": 218,
+          "changed": 341,
+          "further": 0,
+          "roundedTie": 1,
+          "crossings": 16,
+          "over300": 173,
+          "helped": 234,
+          "harmed": 107,
+          "harm100": 71
+        },
+        "single": {
+          "mae": 266.37741046831957,
+          "gain": 159.4986225895317,
+          "cuts": 218,
+          "changed": 218,
+          "further": 0,
+          "roundedTie": 1,
+          "crossings": 16,
+          "over300": 136,
+          "helped": 216,
+          "harmed": 2,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 324.2396694214876,
+          "gain": 101.63636363636364,
+          "cuts": 164,
+          "changed": 164,
+          "further": 0,
+          "roundedTie": 1,
+          "crossings": 1,
+          "over300": 194,
+          "helped": 163,
+          "harmed": 1,
+          "harm100": 0
+        },
+        "required": 65.39944903581267,
+        "prevented": 1,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 101.79063360881543,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 51.239669421487605,
+            "blocked": 119,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 51.239669421487605,
+            "blocked": 119,
+            "possible": false
+          }
+        }
+      }
+    },
+    "midLow": {
+      "n": 2902,
+      "raw": {
+        "S": {
+          "mae": 326.39839350610106,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 1298,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 202.05102042022918,
+          "gain": 124.34737308587127,
+          "cuts": 1962,
+          "changed": 2902,
+          "further": 136,
+          "roundedTie": null,
+          "crossings": 374,
+          "over300": 636,
+          "helped": 2075,
+          "harmed": 827,
+          "harm100": 365
+        },
+        "single": {
+          "mae": 199.0835167341954,
+          "gain": 127.31487677190562,
+          "cuts": 1962,
+          "changed": 1962,
+          "further": 136,
+          "roundedTie": null,
+          "crossings": 374,
+          "over300": 503,
+          "helped": 1741,
+          "harmed": 221,
+          "harm100": 84
+        },
+        "cap": {
+          "mae": 229.35620686754572,
+          "gain": 97.04218663855582,
+          "cuts": 1404,
+          "changed": 1404,
+          "further": 19,
+          "roundedTie": null,
+          "crossings": 61,
+          "over300": 740,
+          "helped": 1378,
+          "harmed": 26,
+          "harm100": 3
+        },
+        "required": 62.173686542935634,
+        "prevented": 195,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 98.71643938897112,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 46.12206170541906,
+            "blocked": 1051,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 46.93855935175323,
+            "blocked": 1042,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 326.7026188835286,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 1311,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 202.14300482425912,
+          "gain": 124.55961405926946,
+          "cuts": 1859,
+          "changed": 2690,
+          "further": 113,
+          "roundedTie": 39,
+          "crossings": 370,
+          "over300": 637,
+          "helped": 1967,
+          "harmed": 719,
+          "harm100": 437
+        },
+        "single": {
+          "mae": 199.55720192970367,
+          "gain": 127.14541695382495,
+          "cuts": 1859,
+          "changed": 1859,
+          "further": 113,
+          "roundedTie": 39,
+          "crossings": 370,
+          "over300": 502,
+          "helped": 1660,
+          "harmed": 196,
+          "harm100": 104
+        },
+        "cap": {
+          "mae": 229.7329427980703,
+          "gain": 96.9696760854583,
+          "cuts": 1309,
+          "changed": 1309,
+          "further": 15,
+          "roundedTie": 7,
+          "crossings": 59,
+          "over300": 742,
+          "helped": 1287,
+          "harmed": 21,
+          "harm100": 7
+        },
+        "required": 62.27980702963473,
+        "prevented": 175,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 98.42522398345969,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 46.06409372846313,
+            "blocked": 956,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 46.87388008270158,
+            "blocked": 947,
+            "possible": false
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "n": 4118,
+      "raw": {
+        "S": {
+          "mae": 232.5785112355161,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 656,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 167.97224300338533,
+          "gain": 64.6062682321304,
+          "cuts": 2668,
+          "changed": 4118,
+          "further": 690,
+          "roundedTie": null,
+          "crossings": 1014,
+          "over300": 119,
+          "helped": 2612,
+          "harmed": 1506,
+          "harm100": 720
+        },
+        "single": {
+          "mae": 201.75767743325417,
+          "gain": 30.82083380226083,
+          "cuts": 2668,
+          "changed": 2668,
+          "further": 690,
+          "roundedTie": null,
+          "crossings": 1014,
+          "over300": 70,
+          "helped": 1542,
+          "harmed": 1126,
+          "harm100": 591
+        },
+        "cap": {
+          "mae": 178.19579071077797,
+          "gain": 54.38272052473737,
+          "cuts": 1848,
+          "changed": 1848,
+          "further": 203,
+          "roundedTie": null,
+          "crossings": 544,
+          "over300": 103,
+          "helped": 1479,
+          "harmed": 369,
+          "harm100": 107
+        },
+        "required": 32.3031341160652,
+        "prevented": 757,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 70.13344074109841,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 30.723520380088356,
+            "blocked": 1466,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 32.89084489942182,
+            "blocked": 1433,
+            "possible": true
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 233.18188440990772,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 659,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 168.42034968431278,
+          "gain": 64.76153472559496,
+          "cuts": 2527,
+          "changed": 3837,
+          "further": 615,
+          "roundedTie": 171,
+          "crossings": 1007,
+          "over300": 117,
+          "helped": 2461,
+          "harmed": 1370,
+          "harm100": 815
+        },
+        "single": {
+          "mae": 202.3878096163186,
+          "gain": 30.79407479358912,
+          "cuts": 2527,
+          "changed": 2527,
+          "further": 615,
+          "roundedTie": 171,
+          "crossings": 1007,
+          "over300": 69,
+          "helped": 1478,
+          "harmed": 1045,
+          "harm100": 660
+        },
+        "cap": {
+          "mae": 178.79917435648372,
+          "gain": 54.38271005342399,
+          "cuts": 1707,
+          "changed": 1707,
+          "further": 154,
+          "roundedTie": 80,
+          "crossings": 542,
+          "over300": 105,
+          "helped": 1383,
+          "harmed": 323,
+          "harm100": 137
+        },
+        "required": 32.38076736279748,
+        "prevented": 722,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 68.6104905293832,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 30.17921321029626,
+            "blocked": 1328,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 32.38271005342399,
+            "blocked": 1295,
+            "possible": true
+          }
+        }
+      }
+    },
+    "upper": {
+      "n": 1496,
+      "raw": {
+        "S": {
+          "mae": 250.38321747052825,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 52,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 242.980879965211,
+          "gain": 7.402337505317057,
+          "cuts": 939,
+          "changed": 1496,
+          "further": 517,
+          "roundedTie": null,
+          "crossings": 327,
+          "over300": 0,
+          "helped": 724,
+          "harmed": 772,
+          "harm100": 412
+        },
+        "single": {
+          "mae": 299.41567765218105,
+          "gain": -49.03246018165352,
+          "cuts": 939,
+          "changed": 939,
+          "further": 517,
+          "roundedTie": null,
+          "crossings": 327,
+          "over300": 0,
+          "helped": 213,
+          "harmed": 726,
+          "harm100": 406
+        },
+        "cap": {
+          "mae": 252.92660525080547,
+          "gain": -2.543387780277297,
+          "cuts": 637,
+          "changed": 637,
+          "further": 238,
+          "roundedTie": null,
+          "crossings": 274,
+          "over300": 0,
+          "helped": 251,
+          "harmed": 386,
+          "harm100": 164
+        },
+        "required": 3.7011687526585284,
+        "prevented": 340,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 36.90993109091576,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 17.090501561934385,
+            "blocked": 524,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 20.71914121598541,
+            "blocked": 499,
+            "possible": true
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 250.67245989304814,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 53,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 243.21122994652407,
+          "gain": 7.461229946524064,
+          "cuts": 874,
+          "changed": 1369,
+          "further": 455,
+          "roundedTie": 92,
+          "crossings": 327,
+          "over300": 0,
+          "helped": 668,
+          "harmed": 700,
+          "harm100": 469
+        },
+        "single": {
+          "mae": 300.0935828877005,
+          "gain": -49.42112299465241,
+          "cuts": 874,
+          "changed": 874,
+          "further": 455,
+          "roundedTie": 92,
+          "crossings": 327,
+          "over300": 0,
+          "helped": 206,
+          "harmed": 667,
+          "harm100": 459
+        },
+        "cap": {
+          "mae": 253.3903743315508,
+          "gain": -2.7179144385026737,
+          "cuts": 581,
+          "changed": 581,
+          "further": 187,
+          "roundedTie": 75,
+          "crossings": 277,
+          "over300": 0,
+          "helped": 237,
+          "harmed": 343,
+          "harm100": 185
+        },
+        "required": 3.730614973262032,
+        "prevented": 324,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 34.72727272727273,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 16.629679144385026,
+            "blocked": 468,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 20.092245989304814,
+            "blocked": 443,
+            "possible": true
+          }
+        }
+      }
+    },
+    "high": {
+      "n": 1058,
+      "raw": {
+        "S": {
+          "mae": 322.67659891033304,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 13,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 350.18999420104,
+          "gain": -27.513395290706594,
+          "cuts": 647,
+          "changed": 1058,
+          "further": 490,
+          "roundedTie": null,
+          "crossings": 150,
+          "over300": 0,
+          "helped": 455,
+          "harmed": 603,
+          "harm100": 396
+        },
+        "single": {
+          "mae": 412.700113165694,
+          "gain": -90.02351425536024,
+          "cuts": 647,
+          "changed": 647,
+          "further": 490,
+          "roundedTie": null,
+          "crossings": 150,
+          "over300": 0,
+          "helped": 46,
+          "harmed": 601,
+          "harm100": 396
+        },
+        "cap": {
+          "mae": 365.50165577130633,
+          "gain": -42.825056860973,
+          "cuts": 453,
+          "changed": 453,
+          "further": 296,
+          "roundedTie": null,
+          "crossings": 146,
+          "over300": 0,
+          "helped": 56,
+          "harmed": 397,
+          "harm100": 225
+        },
+        "required": 0,
+        "prevented": 204,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 17.51020561614057,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 9.852818389424806,
+            "blocked": 395,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 14.314042141128578,
+            "blocked": 354,
+            "possible": true
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 322.8449905482042,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 13,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 350.04725897920605,
+          "gain": -27.20226843100189,
+          "cuts": 598,
+          "changed": 958,
+          "further": 444,
+          "roundedTie": 40,
+          "crossings": 148,
+          "over300": 0,
+          "helped": 406,
+          "harmed": 552,
+          "harm100": 436
+        },
+        "single": {
+          "mae": 412.2759924385633,
+          "gain": -89.43100189035917,
+          "cuts": 598,
+          "changed": 598,
+          "further": 444,
+          "roundedTie": 40,
+          "crossings": 148,
+          "over300": 0,
+          "helped": 46,
+          "harmed": 552,
+          "harm100": 436
+        },
+        "cap": {
+          "mae": 365.2570888468809,
+          "gain": -42.412098298676746,
+          "cuts": 406,
+          "changed": 406,
+          "further": 253,
+          "roundedTie": 39,
+          "crossings": 144,
+          "over300": 0,
+          "helped": 55,
+          "harmed": 351,
+          "harm100": 259
+        },
+        "required": 0,
+        "prevented": 201,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 16.090737240075615,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 9.240075614366729,
+            "blocked": 348,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 13.347826086956522,
+            "blocked": 307,
+            "possible": true
+          }
+        }
+      }
+    }
+  },
+  "starting": {
+    "below": {
+      "n": 63,
+      "raw": {
+        "S": {
+          "mae": 534.6884717255102,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 43,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 397.31512190784946,
+          "gain": 137.37334981766068,
+          "cuts": 39,
+          "changed": 63,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 1,
+          "over300": 42,
+          "helped": 41,
+          "harmed": 22,
+          "harm100": 12
+        },
+        "single": {
+          "mae": 349.2210479561294,
+          "gain": 185.4674237693807,
+          "cuts": 39,
+          "changed": 39,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 1,
+          "over300": 34,
+          "helped": 39,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 406.47073786631205,
+          "gain": 128.21773385919826,
+          "cuts": 31,
+          "changed": 31,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 41,
+          "helped": 31,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 68.68667490883034,
+        "prevented": 0,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 128.21773385919826,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 57.218101639375654,
+            "blocked": 21,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 57.218101639375654,
+            "blocked": 21,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 535.1746031746031,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 43,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 397.46031746031747,
+          "gain": 137.71428571428572,
+          "cuts": 39,
+          "changed": 61,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 1,
+          "over300": 43,
+          "helped": 41,
+          "harmed": 20,
+          "harm100": 14
+        },
+        "single": {
+          "mae": 349.7142857142857,
+          "gain": 185.46031746031747,
+          "cuts": 39,
+          "changed": 39,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 1,
+          "over300": 35,
+          "helped": 39,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 405.015873015873,
+          "gain": 130.15873015873015,
+          "cuts": 31,
+          "changed": 31,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 41,
+          "helped": 31,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 68.85714285714286,
+        "prevented": 0,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 130.15873015873015,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 58.73015873015873,
+            "blocked": 21,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 58.73015873015873,
+            "blocked": 21,
+            "possible": false
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 358,
+      "raw": {
+        "S": {
+          "mae": 427.98896628080655,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 226,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 296.84575656766043,
+          "gain": 131.1432097131462,
+          "cuts": 227,
+          "changed": 358,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 15,
+          "over300": 171,
+          "helped": 243,
+          "harmed": 115,
+          "harm100": 54
+        },
+        "single": {
+          "mae": 270.1732657728332,
+          "gain": 157.8157005079735,
+          "cuts": 227,
+          "changed": 227,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 15,
+          "over300": 139,
+          "helped": 225,
+          "harmed": 2,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 330.35986126717626,
+          "gain": 97.62910501363058,
+          "cuts": 176,
+          "changed": 176,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 1,
+          "over300": 198,
+          "helped": 175,
+          "harmed": 1,
+          "harm100": 0
+        },
+        "required": 65.5716048565731,
+        "prevented": 1,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 97.81936580562132,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 45.705524676860314,
+            "blocked": 136,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 45.705524676860314,
+            "blocked": 136,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 428.1117318435754,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 225,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 296.4581005586592,
+          "gain": 131.6536312849162,
+          "cuts": 217,
+          "changed": 334,
+          "further": 0,
+          "roundedTie": 1,
+          "crossings": 15,
+          "over300": 171,
+          "helped": 232,
+          "harmed": 102,
+          "harm100": 65
+        },
+        "single": {
+          "mae": 270.2513966480447,
+          "gain": 157.86033519553072,
+          "cuts": 217,
+          "changed": 217,
+          "further": 0,
+          "roundedTie": 1,
+          "crossings": 15,
+          "over300": 136,
+          "helped": 215,
+          "harmed": 2,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 330.78212290502796,
+          "gain": 97.32960893854748,
+          "cuts": 162,
+          "changed": 162,
+          "further": 0,
+          "roundedTie": 1,
+          "crossings": 1,
+          "over300": 196,
+          "helped": 161,
+          "harmed": 1,
+          "harm100": 0
+        },
+        "required": 65.8268156424581,
+        "prevented": 1,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 97.48603351955308,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 45.81005586592179,
+            "blocked": 122,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 45.81005586592179,
+            "blocked": 122,
+            "possible": false
+          }
+        }
+      }
+    },
+    "midLow": {
+      "n": 2903,
+      "raw": {
+        "S": {
+          "mae": 325.2024015160903,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 1291,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 202.45654010761942,
+          "gain": 122.74586140847055,
+          "cuts": 1957,
+          "changed": 2903,
+          "further": 136,
+          "roundedTie": null,
+          "crossings": 385,
+          "over300": 631,
+          "helped": 2064,
+          "harmed": 839,
+          "harm100": 372
+        },
+        "single": {
+          "mae": 199.1616286988626,
+          "gain": 126.04077281722789,
+          "cuts": 1957,
+          "changed": 1957,
+          "further": 136,
+          "roundedTie": null,
+          "crossings": 385,
+          "over300": 501,
+          "helped": 1730,
+          "harmed": 227,
+          "harm100": 89
+        },
+        "cap": {
+          "mae": 228.2517342764886,
+          "gain": 96.95066723960228,
+          "cuts": 1398,
+          "changed": 1398,
+          "further": 19,
+          "roundedTie": null,
+          "crossings": 69,
+          "over300": 733,
+          "helped": 1370,
+          "harmed": 28,
+          "harm100": 3
+        },
+        "required": 61.37293070423527,
+        "prevented": 199,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 98.89920037953577,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 46.456040967221966,
+            "blocked": 1042,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 47.27225735360218,
+            "blocked": 1033,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 325.5494316224595,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 1300,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 202.64071650017223,
+          "gain": 122.90871512228729,
+          "cuts": 1854,
+          "changed": 2691,
+          "further": 115,
+          "roundedTie": 38,
+          "crossings": 380,
+          "over300": 632,
+          "helped": 1956,
+          "harmed": 731,
+          "harm100": 444
+        },
+        "single": {
+          "mae": 199.6403720289356,
+          "gain": 125.90905959352393,
+          "cuts": 1854,
+          "changed": 1854,
+          "further": 115,
+          "roundedTie": 38,
+          "crossings": 380,
+          "over300": 500,
+          "helped": 1648,
+          "harmed": 203,
+          "harm100": 110
+        },
+        "cap": {
+          "mae": 228.62555976575956,
+          "gain": 96.92387185669996,
+          "cuts": 1307,
+          "changed": 1307,
+          "further": 16,
+          "roundedTie": 7,
+          "crossings": 66,
+          "over300": 734,
+          "helped": 1283,
+          "harmed": 23,
+          "harm100": 8
+        },
+        "required": 61.454357561143645,
+        "prevented": 180,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 98.64485015501205,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 46.41749913882191,
+            "blocked": 951,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 47.2270065449535,
+            "blocked": 942,
+            "possible": false
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "n": 4159,
+      "raw": {
+        "S": {
+          "mae": 234.3033335778058,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 667,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 167.611432179261,
+          "gain": 66.69190139854454,
+          "cuts": 2692,
+          "changed": 4159,
+          "further": 697,
+          "roundedTie": null,
+          "crossings": 1011,
+          "over300": 126,
+          "helped": 2648,
+          "harmed": 1511,
+          "harm100": 714
+        },
+        "single": {
+          "mae": 202.134838487928,
+          "gain": 32.16849508987685,
+          "cuts": 2692,
+          "changed": 2692,
+          "further": 697,
+          "roundedTie": null,
+          "crossings": 1011,
+          "over300": 74,
+          "helped": 1560,
+          "harmed": 1132,
+          "harm100": 583
+        },
+        "cap": {
+          "mae": 179.4830710523361,
+          "gain": 54.820262525469126,
+          "cuts": 1871,
+          "changed": 1871,
+          "further": 206,
+          "roundedTie": null,
+          "crossings": 541,
+          "over300": 109,
+          "helped": 1499,
+          "harmed": 372,
+          "harm100": 106
+        },
+        "required": 33.34595069927227,
+        "prevented": 760,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 70.33470810925657,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 30.817634994311394,
+            "blocked": 1484,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 32.99174957236179,
+            "blocked": 1451,
+            "possible": false
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 234.83409473431112,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 672,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 167.90406347679732,
+          "gain": 66.93003125751383,
+          "cuts": 2552,
+          "changed": 3874,
+          "further": 621,
+          "roundedTie": 172,
+          "crossings": 1004,
+          "over300": 124,
+          "helped": 2494,
+          "harmed": 1374,
+          "harm100": 812
+        },
+        "single": {
+          "mae": 202.6787689348401,
+          "gain": 32.15532579947103,
+          "cuts": 2552,
+          "changed": 2552,
+          "further": 621,
+          "roundedTie": 172,
+          "crossings": 1004,
+          "over300": 72,
+          "helped": 1498,
+          "harmed": 1050,
+          "harm100": 654
+        },
+        "cap": {
+          "mae": 180.0420774224573,
+          "gain": 54.79201731185381,
+          "cuts": 1727,
+          "changed": 1727,
+          "further": 156,
+          "roundedTie": 78,
+          "crossings": 540,
+          "over300": 112,
+          "helped": 1401,
+          "harmed": 325,
+          "harm100": 135
+        },
+        "required": 33.465015628756916,
+        "prevented": 725,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 68.75354652560712,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 30.275547006491944,
+            "blocked": 1343,
+            "possible": false
+          },
+          "withScore": {
+            "gain": 32.490021639817265,
+            "blocked": 1310,
+            "possible": false
+          }
+        }
+      }
+    },
+    "upper": {
+      "n": 1477,
+      "raw": {
+        "S": {
+          "mae": 248.8828341449901,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 48,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 246.72275303560673,
+          "gain": 2.1600811093830963,
+          "cuts": 932,
+          "changed": 1477,
+          "further": 516,
+          "roundedTie": null,
+          "crossings": 326,
+          "over300": 0,
+          "helped": 710,
+          "harmed": 767,
+          "harm100": 425
+        },
+        "single": {
+          "mae": 301.49886435639354,
+          "gain": -52.61603021140408,
+          "cuts": 932,
+          "changed": 932,
+          "further": 516,
+          "roundedTie": null,
+          "crossings": 326,
+          "over300": 0,
+          "helped": 211,
+          "harmed": 721,
+          "harm100": 418
+        },
+        "cap": {
+          "mae": 253.9102279222031,
+          "gain": -5.027393777212981,
+          "cuts": 630,
+          "changed": 630,
+          "further": 237,
+          "roundedTie": null,
+          "crossings": 275,
+          "over300": 0,
+          "helped": 246,
+          "harmed": 384,
+          "harm100": 171
+        },
+        "required": 1.0800405546915481,
+        "prevented": 337,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 36.053145641287244,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 16.9871528259739,
+            "blocked": 518,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 20.69197063952184,
+            "blocked": 491,
+            "possible": true
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 249.17874069058902,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 50,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 247.062288422478,
+          "gain": 2.116452268111036,
+          "cuts": 866,
+          "changed": 1349,
+          "further": 452,
+          "roundedTie": 93,
+          "crossings": 327,
+          "over300": 0,
+          "helped": 654,
+          "harmed": 694,
+          "harm100": 479
+        },
+        "single": {
+          "mae": 302.12931618144887,
+          "gain": -52.95057549085985,
+          "cuts": 866,
+          "changed": 866,
+          "further": 452,
+          "roundedTie": 93,
+          "crossings": 327,
+          "over300": 0,
+          "helped": 204,
+          "harmed": 661,
+          "harm100": 468
+        },
+        "cap": {
+          "mae": 254.33243060257277,
+          "gain": -5.153689911983751,
+          "cuts": 573,
+          "changed": 573,
+          "further": 186,
+          "roundedTie": 78,
+          "crossings": 278,
+          "over300": 0,
+          "helped": 229,
+          "harmed": 343,
+          "harm100": 191
+        },
+        "required": 1.058226134055518,
+        "prevented": 318,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 33.89844278943805,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 16.495599187542314,
+            "blocked": 461,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 20.039268788083955,
+            "blocked": 434,
+            "possible": true
+          }
+        }
+      }
+    },
+    "high": {
+      "n": 1040,
+      "raw": {
+        "S": {
+          "mae": 323.2072142279427,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 12,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 350.16609292464346,
+          "gain": -26.958878696700534,
+          "cuts": 634,
+          "changed": 1040,
+          "further": 484,
+          "roundedTie": null,
+          "crossings": 143,
+          "over300": 0,
+          "helped": 444,
+          "harmed": 596,
+          "harm100": 387
+        },
+        "single": {
+          "mae": 413.09085918273996,
+          "gain": -89.88364495479675,
+          "cuts": 634,
+          "changed": 634,
+          "further": 484,
+          "roundedTie": null,
+          "crossings": 143,
+          "over300": 0,
+          "helped": 40,
+          "harmed": 594,
+          "harm100": 387
+        },
+        "cap": {
+          "mae": 365.74482858419793,
+          "gain": -42.537614356254764,
+          "cuts": 444,
+          "changed": 444,
+          "further": 294,
+          "roundedTie": null,
+          "crossings": 140,
+          "over300": 0,
+          "helped": 50,
+          "harmed": 394,
+          "harm100": 219
+        },
+        "required": 0,
+        "prevented": 200,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 16.808436081675136,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 9.404785392210787,
+            "blocked": 389,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 13.788731143803316,
+            "blocked": 350,
+            "possible": true
+          }
+        }
+      },
+      "grid": {
+        "S": {
+          "mae": 323.32307692307694,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 12,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 350.0403846153846,
+          "gain": -26.717307692307692,
+          "cuts": 586,
+          "changed": 945,
+          "further": 439,
+          "roundedTie": 39,
+          "crossings": 141,
+          "over300": 0,
+          "helped": 399,
+          "harmed": 546,
+          "harm100": 427
+        },
+        "single": {
+          "mae": 412.75192307692305,
+          "gain": -89.42884615384615,
+          "cuts": 586,
+          "changed": 586,
+          "further": 439,
+          "roundedTie": 39,
+          "crossings": 141,
+          "over300": 0,
+          "helped": 40,
+          "harmed": 546,
+          "harm100": 427
+        },
+        "cap": {
+          "mae": 365.6038461538462,
+          "gain": -42.28076923076923,
+          "cuts": 397,
+          "changed": 397,
+          "further": 251,
+          "roundedTie": 38,
+          "crossings": 138,
+          "over300": 0,
+          "helped": 50,
+          "harmed": 347,
+          "harm100": 254
+        },
+        "required": 0,
+        "prevented": 199,
+        "introduced": 0,
+        "ceilings": {
+          "free": {
+            "gain": 15.398076923076923,
+            "blocked": 0,
+            "possible": true
+          },
+          "margins": {
+            "gain": 8.826923076923077,
+            "blocked": 342,
+            "possible": true
+          },
+          "withScore": {
+            "gain": 12.823076923076924,
+            "blocked": 303,
+            "possible": true
+          }
+        }
+      }
+    }
+  },
+  "targeted": {
+    "below": {
+      "n": 76,
+      "raw": {
+        "S": {
+          "mae": 441.48274222665725,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 44,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 357.1344620481998,
+          "gain": 84.34828017845766,
+          "cuts": 41,
+          "changed": 76,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 44,
+          "helped": 43,
+          "harmed": 33,
+          "harm100": 22
+        },
+        "single": {
+          "mae": 286.48250518889904,
+          "gain": 155.0002370377583,
+          "cuts": 41,
+          "changed": 41,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 31,
+          "helped": 41,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 341.37819809461416,
+          "gain": 100.10454413204329,
+          "cuts": 29,
+          "changed": 29,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 42,
+          "helped": 29,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 42.17414008922883,
+        "prevented": 0,
+        "introduced": 0
+      },
+      "grid": {
+        "S": {
+          "mae": 443.5394736842105,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 46,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 354.9342105263158,
+          "gain": 88.60526315789474,
+          "cuts": 37,
+          "changed": 71,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 44,
+          "helped": 39,
+          "harmed": 32,
+          "harm100": 23
+        },
+        "single": {
+          "mae": 287.61842105263156,
+          "gain": 155.92105263157896,
+          "cuts": 37,
+          "changed": 37,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 32,
+          "helped": 37,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "cap": {
+          "mae": 342.2236842105263,
+          "gain": 101.3157894736842,
+          "cuts": 26,
+          "changed": 26,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 45,
+          "helped": 26,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 44.30263157894737,
+        "prevented": 0,
+        "introduced": 0
+      }
+    },
+    "lower": {
+      "n": 369,
+      "raw": {
+        "S": {
+          "mae": 421.2900979096752,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 225,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 279.7010861338488,
+          "gain": 141.58901177582675,
+          "cuts": 239,
+          "changed": 369,
+          "further": 5,
+          "roundedTie": null,
+          "crossings": 14,
+          "over300": 165,
+          "helped": 260,
+          "harmed": 109,
+          "harm100": 52
+        },
+        "single": {
+          "mae": 262.508557190671,
+          "gain": 158.78154071900437,
+          "cuts": 239,
+          "changed": 239,
+          "further": 5,
+          "roundedTie": null,
+          "crossings": 14,
+          "over300": 136,
+          "helped": 232,
+          "harmed": 7,
+          "harm100": 2
+        },
+        "cap": {
+          "mae": 317.36887761357866,
+          "gain": 103.92122029609666,
+          "cuts": 174,
+          "changed": 174,
+          "further": 0,
+          "roundedTie": null,
+          "crossings": 0,
+          "over300": 187,
+          "helped": 174,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 70.79450588791337,
+        "prevented": 7,
+        "introduced": 0
+      },
+      "grid": {
+        "S": {
+          "mae": 423.029810298103,
+          "gain": 0,
+          "cuts": 0,
+          "changed": 0,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 232,
+          "helped": 0,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "direct": {
+          "mae": 279.42547425474254,
+          "gain": 143.60433604336043,
+          "cuts": 219,
+          "changed": 333,
+          "further": 4,
+          "roundedTie": 5,
+          "crossings": 16,
+          "over300": 165,
+          "helped": 238,
+          "harmed": 95,
+          "harm100": 58
+        },
+        "single": {
+          "mae": 262.9539295392954,
+          "gain": 160.07588075880759,
+          "cuts": 219,
+          "changed": 219,
+          "further": 4,
+          "roundedTie": 5,
+          "crossings": 16,
+          "over300": 140,
+          "helped": 213,
+          "harmed": 6,
+          "harm100": 4
+        },
+        "cap": {
+          "mae": 317.88075880758805,
+          "gain": 105.1490514905149,
+          "cuts": 164,
+          "changed": 164,
+          "further": 0,
+          "roundedTie": 0,
+          "crossings": 0,
+          "over300": 191,
+          "helped": 164,
+          "harmed": 0,
+          "harm100": 0
+        },
+        "required": 71.80216802168022,
+        "prevented": 6,
+        "introduced": 0
+      }
+    }
+  },
+  "checks": {
+    "raw": {
+      "retained": true,
+      "losses": [
+        "upper"
+      ],
+      "unsafe": true,
+      "ruledOut": [
+        "margins",
+        "withScore"
+      ]
+    },
+    "grid": {
+      "retained": true,
+      "losses": [
+        "upper"
+      ],
+      "unsafe": true,
+      "ruledOut": [
+        "margins",
+        "withScore"
+      ]
+    }
+  },
+  "sparse": [
+    "below"
+  ],
+  "decision": "reject"
+}

@@ -39,6 +39,13 @@ of at least 300 affected 105 of 147 with SF18 and 104 with E315.
 At 1400–1799 repeated further cuts affected 37 of 583 under the full
 migration. No participant was used to fit E315.
 
+[Requiring all three forecasts to agree](experiments/E396-history-cap/RESULT.md)
+preserved more than half of the beginner improvement over current
+SF19 Moves only and lowered both intermediate averages. It still
+pushed 609 already-low or tied displays down. Even the optimistic
+bound for smaller cuts based on these three gaps missed both
+beginner requirements. Stop tuning this family.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
