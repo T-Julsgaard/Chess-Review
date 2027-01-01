@@ -6,11 +6,15 @@
 
 ## Twenty-sixth round · 2027-01-01
 
+* [Against SF18](../../../research/experiments/E393-default-migration/RESULT.md), the combined change gave 372 large Peers shifts instead of 695 with the engine switch alone. On 7,477 sides below 2500, SF19 E315 lowered 1,250 already-low or tied displays. The sample includes earlier training evidence. No promotion.
+
+* [Both packaged engines](../../../research/experiments/E394-real-lines/RESULT.md) reproduced 148/148 same-width pairs but preserved 0/148 exactly on widening. Distinguish stale writes by the saved review version, separately from the changed search.
+
 * [Time allocation](../../../research/experiments/E392-time-allocation/RESULT.md) could support only 49 of 50 required beginner comparisons against 1000–1399. Neither benefit nor harm was estimated.
 
 * [A severe last mistake](../../../research/experiments/E391-terminal-choice/RESULT.md) was confirmed in 19 positions by both engines at both budgets. It raised E315 direct five times. RMS dropped every time at 1500, but only three close controls qualified. Keep strength prediction separate from performance.
 
-* [Saving a third line](../../../research/experiments/E390-line-upgrade/RESULT.md) caused the E382 guard to report a conflict on one tab. A narrow exception passed tagged controls but rejects untagged results and score changes. Test actual search drift. Do not ship either guard.
+* [Saving a third line](../../../research/experiments/E390-line-upgrade/RESULT.md) caused the E382 guard to report a conflict on one tab. A narrow exception passed tagged controls but rejects untagged results and score changes. Do not ship either guard.
 
 ## Twenty-fifth round · 2027-01-01
 

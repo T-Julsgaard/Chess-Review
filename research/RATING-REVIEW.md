@@ -26,6 +26,13 @@ Current Moves only and both current and RMS Peers dropped on all 19
 at a 1500 header. The three matched close-alternative controls are
 too few to clear the comparison. Keep E315 out of performance scoring.
 
+**Against the current default.** [The full migration](experiments/E393-default-migration/RESULT.md)
+would reduce large Peers shifts from 695 to 372 of 2,549 sides
+below 2500. Moves only error fell from 285 to 221 points, while
+1,250 of 7,477 sides saw an already-low or tied estimate fall.
+These games were used in earlier development. Use these numbers
+to assess migration risk only.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
@@ -47,7 +54,9 @@ preserved the replacement and loaded it without a new primary
 search. The timing was scripted. Incidence in real use is unknown.
 [The same guard](experiments/E390-line-upgrade/RESULT.md) can block
 a legitimate third analysis line in one tab and prevent later saves.
-The exception tested so far requires tagged, unchanged prior lines.
+[Real searches](experiments/E394-real-lines/RESULT.md) preserved
+zero of 148 earlier pairs exactly after widening. Reject the strict
+exception even with engine identification.
 
 [July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
 passed the locked checks. With half credit for a tie, RMS Peers

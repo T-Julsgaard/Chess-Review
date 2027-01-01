@@ -347,8 +347,8 @@ them separate from the coach lineage, even when their E-number is higher.
 | E390 | [Saving more analysis lines](experiments/E390-line-upgrade/RESULT.md) | reproduced | Synthetic scheduler | A valid third line can trip the E382 guard and repeat eight decision searches |
 | E391 | [One alternative at decision twenty](experiments/E391-terminal-choice/RESULT.md) | diagnostic | Synthetic self-play | A severe miss raised E315 in 5/19 cases. RMS dropped on 19/19, close alternatives underpowered |
 | E392 | [Thinking time and pre-move predictability](experiments/E392-time-allocation/RESULT.md) | diagnostic | D025 June fit | Timed support allowed at most 49 of 50 required pairs below 800 against 1000–1399. No effect test |
-| E393 | [Impact of the full migration](experiments/E393-default-migration/plan.md) | registered | D004 development | Compare SF18 current with SF19 current and both research formulas on the same sides |
-| E394 | [Wider searches with both engines](experiments/E394-real-lines/plan.md) | registered | Synthetic controls | Check whether real three-line searches preserve previous two-line evidence |
+| E393 | [Impact of the full migration](experiments/E393-default-migration/RESULT.md) | diagnostic | D004 development | Against SF18, 695 to 372 large Peers shifts. E315 further lowered 1,250 estimates below 2500 |
+| E394 | [Wider searches with both engines](experiments/E394-real-lines/RESULT.md) | reproduced | Synthetic controls | 0/148 two-line results survived widening exactly, 148/148 repeated unchanged at the same width |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |

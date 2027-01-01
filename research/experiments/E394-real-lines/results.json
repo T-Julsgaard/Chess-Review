@@ -1,0 +1,719 @@
+{
+  "ref": "db41581f4c8211138cd3aba56a58fd89a84166fe",
+  "baseline": "454deb0dc7f2e2e2b9a70a4b3501cfa52cdd3ae7",
+  "inputs": {
+    "analysis.js": "f8d785a397eec667844c09d5b605bbfdda359507d36285bbcb850a4aab4269c3",
+    "engine/uci.js": "f9a3847e63d93f4358fbbf1b8ba586c112b1a99f992fc4a11cbe5077a162c0dc",
+    "engine/progress.js": "6a757163a46e552f93bbd05690ddd5864afdb053e45727fb728c7df762f0e1b1",
+    "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef",
+    "lib/game-statistics.js": "b351db9823efa3a6a10517fac085f781e6ae3dcae6b54de53ddd644a4b59c61a",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "lib/calibrated-review.js": "a94c6e27878f8277dfec6906f9d786c7156972c5e12c4ab1f40bce7a4944ed53",
+    "lib/variant.js": "ed8a442a5d394067008e54f7ae6b6d4790c280854d37c52a0aca540c7a0146d2",
+    "lib/category-badges.js": "8961365cb4f013d6ce2977026d3331ddd639501a1d94245ef76f228c9fc6f79d",
+    "lib/badge-enamel.js": "c4708e5f2466b645018a8aecd7d9113cf81659d3c6e84ce2c39d07aa9b32779e",
+    "move-grades.js": "d18a225eb0c1fea727f58f1d86c499a357bfb7292b094afe7d6ef1fa23636258",
+    "browser-compat.js": "75a6c1503ae33cd81cb3fbc8991371c680f2822661e7184e8a747ffd71c689ce",
+    "data/book.json": "5979cc4d38dc4a28368db1077167eae175650497c30a35cd754aaa2cc7ab98b2",
+    "data/calibration.json": "22366593977f4f910c060050ec2c6757b74c002924f8bc33cb8ee78792b55781",
+    "tools/calibration/engine.mjs": "1aa663a87150db86af12b10c9fc3b3d572a2ad96dea1f6cbe92c9d99a5bc45c6",
+    "tools/calibration/engine-host.cjs": "1c1c1e635cc1ff43fdff8a1be921292500f79d8bbe1cff5e039934e37837b326",
+    "tools/calibration/io.mjs": "b0411dfb063459e4652ab8785c112951f5d883e3dee4fa35b559a854d9332095",
+    "lib/calibrated-search.js": "76da777d107f87933978dc26f089ee54afaabeea310d621dabf65a155a09b11b",
+    "research/experiments/E366-browser-queue/source.mjs": "bfbd16aef092644470358adc52370467d005275eaed9926f17543ddea45113de",
+    "research/experiments/E385-live-peers/games.mjs": "9a58333404d6281f98a9dba535ede4258d41254f07faaefa62c3c8815c0c0e21",
+    "research/experiments/E390-line-upgrade/policy.mjs": "fddcf195859a716e6f9a432308a5a5d0daf0cf3478a8fc48bb468bc59099391f",
+    "research/experiments/E372-saved-verification/policy.mjs": "52f43d8b6871cb3ef9c0f4850f9aa1ebf217ce50f3af31254188d99b96dbff69",
+    "research/experiments/E382-full-reviews/policy.js": "467e5957474e3f00f2c18de59a1e897530f570149fbd3146bec42f84339fd2f9",
+    "research/experiments/E394-real-lines/plan.md": "9fa6514712a3dfaa3ddfd8556596fe871fd23675d4c24c835a627d6c72e3fd3b",
+    "research/experiments/E394-real-lines/source.mjs": "6fe2a0235305cedd6a24192a6b2a86f7c467a9dc4f2951dc8e86c30352188172",
+    "research/experiments/E394-real-lines/engine.mjs": "144ef8a4b1a60065ead67b8d02f6de56e201d7c42c152834c8b5ba0ef06255c2",
+    "research/experiments/E394-real-lines/review.mjs": "cd79f1b933ce85c2d810e5a6f740dff36b3b130d5f1d739294f49cd4374df5fc",
+    "research/experiments/E394-real-lines/compare.mjs": "cf37b84af089d2911ceeb9fc62669c5a5b7c9f7a69c61c72e82eeef787fcd214",
+    "research/experiments/E394-real-lines/run.mjs": "fa086f28f7e514e9c0410dc1e3ef5236085eaacc1c95e5d166c671cac01bc8ce",
+    "research/experiments/E394-real-lines/study.test.mjs": "b7e199432505726e43d0f54803bafd606e7f94f1af2dc65f20743d1df9b7915a"
+  },
+  "binaries": {
+    "nnue": {
+      "majorVersion": 18,
+      "loaderSha256": "2278005057f381491f1c9bb3e44c9f5920b3a00bef9759e33cc6582769a1f1fe",
+      "wasmSha256": "a8fbc05ec6920b56d7485826dcb02c5ffd2826bcbf751cf973046f237a9096f1",
+      "network": "nn-9067e33176e8.nnue"
+    },
+    "sf19lite": {
+      "majorVersion": 19,
+      "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+      "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+      "network": "nn-61e7af4bb97d.nnue"
+    }
+  },
+  "synthetic": true,
+  "seed": null,
+  "node": "v26.13.0",
+  "cpu": "Intel(R) Core(TM) i7-14700K",
+  "logical": 1,
+  "games": "4788251c376bcaa6bfd12b35b838905c24bc552e706f33f4d19e04f7ac75f160",
+  "trials": [
+    {
+      "id": "first-10-nnue",
+      "name": "first",
+      "depth": 10,
+      "build": "nnue"
+    },
+    {
+      "id": "first-10-sf19lite",
+      "name": "first",
+      "depth": 10,
+      "build": "sf19lite"
+    },
+    {
+      "id": "second-10-nnue",
+      "name": "second",
+      "depth": 10,
+      "build": "nnue"
+    },
+    {
+      "id": "second-10-sf19lite",
+      "name": "second",
+      "depth": 10,
+      "build": "sf19lite"
+    },
+    {
+      "id": "tactics-10-nnue",
+      "name": "tactics",
+      "depth": 10,
+      "build": "nnue"
+    },
+    {
+      "id": "tactics-10-sf19lite",
+      "name": "tactics",
+      "depth": 10,
+      "build": "sf19lite"
+    },
+    {
+      "id": "rooks-10-nnue",
+      "name": "rooks",
+      "depth": 10,
+      "build": "nnue"
+    },
+    {
+      "id": "rooks-10-sf19lite",
+      "name": "rooks",
+      "depth": 10,
+      "build": "sf19lite"
+    },
+    {
+      "id": "rooks-16-nnue",
+      "name": "rooks",
+      "depth": 16,
+      "build": "nnue"
+    },
+    {
+      "id": "rooks-16-sf19lite",
+      "name": "rooks",
+      "depth": 16,
+      "build": "sf19lite"
+    }
+  ],
+  "sessions": [
+    {
+      "path": "research/runs/E394/run-iAZdUr",
+      "started": "2027-01-01T21:08:55.583Z",
+      "finished": "2027-01-01T21:09:35.786Z",
+      "manifest": "3e91c6d1c20ac2509decdb48deb0a3bf706728075ab91de264990b091a8abec4"
+    },
+    {
+      "path": "research/runs/E394/run-4qp1Bv",
+      "started": "2027-01-01T21:09:42.119Z",
+      "finished": "2027-01-01T21:10:26.707Z",
+      "manifest": "3e91c6d1c20ac2509decdb48deb0a3bf706728075ab91de264990b091a8abec4"
+    }
+  ],
+  "digest": "192465d239a9408b62e38902251aa4cc7494c65da6553188685b50d40cb5fa44",
+  "summary": {
+    "nnue/10/panel/widen": {
+      "games": {
+        "n": 4,
+        "paired": 4,
+        "exact": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0
+      },
+      "decisions": {
+        "n": 66,
+        "paired": 66,
+        "exact": 0,
+        "top": 26,
+        "second": 38,
+        "swap": 12,
+        "changedScore": 64,
+        "continuation": 43,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 10,
+        "category": 0,
+        "grade": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0,
+        "stableControl": 66,
+        "driftWithStableControl": 66
+      },
+      "reasons": {
+        "runnerUp": 15,
+        "winner": 14,
+        "swap": 12,
+        "score": 24,
+        "continuation": 1
+      },
+      "matchedRankCp": {
+        "n": 62,
+        "mean": 8.870967741935484,
+        "max": 35
+      },
+      "changed": []
+    },
+    "nnue/10/panel/repeat": {
+      "games": {
+        "n": 4,
+        "paired": 4,
+        "exact": 4,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 66,
+        "paired": 66,
+        "exact": 66,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 7,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 66
+      },
+      "matchedRankCp": {
+        "n": 122,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "sf19lite/10/panel/widen": {
+      "games": {
+        "n": 4,
+        "paired": 4,
+        "exact": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0
+      },
+      "decisions": {
+        "n": 66,
+        "paired": 66,
+        "exact": 0,
+        "top": 20,
+        "second": 30,
+        "swap": 7,
+        "changedScore": 64,
+        "continuation": 49,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 7,
+        "category": 0,
+        "grade": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0,
+        "stableControl": 66,
+        "driftWithStableControl": 66
+      },
+      "reasons": {
+        "score": 31,
+        "winner": 13,
+        "swap": 7,
+        "runnerUp": 13,
+        "continuation": 2
+      },
+      "matchedRankCp": {
+        "n": 76,
+        "mean": 10.381578947368421,
+        "max": 71
+      },
+      "changed": []
+    },
+    "sf19lite/10/panel/repeat": {
+      "games": {
+        "n": 4,
+        "paired": 4,
+        "exact": 4,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 66,
+        "paired": 66,
+        "exact": 66,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 2,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 66
+      },
+      "matchedRankCp": {
+        "n": 125,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "nnue/10/cold/widen": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 0,
+        "top": 4,
+        "second": 10,
+        "swap": 1,
+        "changedScore": 18,
+        "continuation": 14,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 2,
+        "category": 0,
+        "grade": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0,
+        "stableControl": 18,
+        "driftWithStableControl": 18
+      },
+      "reasons": {
+        "runnerUp": 6,
+        "winner": 3,
+        "score": 8,
+        "swap": 1
+      },
+      "matchedRankCp": {
+        "n": 22,
+        "mean": 10.954545454545455,
+        "max": 35
+      },
+      "changed": []
+    },
+    "nnue/10/cold/repeat": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 18,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 0,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 18
+      },
+      "matchedRankCp": {
+        "n": 36,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "nnue/10/reset2/sameWidth": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 18,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 0,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 18
+      },
+      "matchedRankCp": {
+        "n": 36,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "nnue/10/reset3/sameWidth": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 18,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 2,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 18
+      },
+      "matchedRankCp": {
+        "n": 36,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "sf19lite/10/cold/widen": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 0,
+        "top": 5,
+        "second": 6,
+        "swap": 1,
+        "changedScore": 18,
+        "continuation": 15,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 2,
+        "category": 0,
+        "grade": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0,
+        "stableControl": 18,
+        "driftWithStableControl": 18
+      },
+      "reasons": {
+        "score": 10,
+        "winner": 4,
+        "swap": 1,
+        "runnerUp": 3
+      },
+      "matchedRankCp": {
+        "n": 25,
+        "mean": 13.32,
+        "max": 52
+      },
+      "changed": []
+    },
+    "sf19lite/10/cold/repeat": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 18,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 0,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 18
+      },
+      "matchedRankCp": {
+        "n": 36,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "sf19lite/10/reset2/sameWidth": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 18,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 0,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 18
+      },
+      "matchedRankCp": {
+        "n": 36,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "sf19lite/10/reset3/sameWidth": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 18,
+        "paired": 18,
+        "exact": 18,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 2,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 18
+      },
+      "matchedRankCp": {
+        "n": 36,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "nnue/16/panel/widen": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0
+      },
+      "decisions": {
+        "n": 8,
+        "paired": 8,
+        "exact": 0,
+        "top": 3,
+        "second": 4,
+        "swap": 2,
+        "changedScore": 4,
+        "continuation": 5,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 3,
+        "category": 0,
+        "grade": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0,
+        "stableControl": 8,
+        "driftWithStableControl": 8
+      },
+      "reasons": {
+        "continuation": 2,
+        "swap": 2,
+        "score": 2,
+        "winner": 1,
+        "runnerUp": 1
+      },
+      "matchedRankCp": {
+        "n": 3,
+        "mean": 68,
+        "max": 117
+      },
+      "changed": []
+    },
+    "nnue/16/panel/repeat": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 8,
+        "paired": 8,
+        "exact": 8,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 3,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 8
+      },
+      "matchedRankCp": {
+        "n": 6,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    },
+    "sf19lite/16/panel/widen": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0
+      },
+      "decisions": {
+        "n": 8,
+        "paired": 8,
+        "exact": 0,
+        "top": 0,
+        "second": 3,
+        "swap": 0,
+        "changedScore": 4,
+        "continuation": 8,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 3,
+        "category": 0,
+        "grade": 0,
+        "changed": 0,
+        "tagged": 0,
+        "original": 0,
+        "stableControl": 8,
+        "driftWithStableControl": 8
+      },
+      "reasons": {
+        "continuation": 4,
+        "runnerUp": 3,
+        "score": 1
+      },
+      "matchedRankCp": {
+        "n": 4,
+        "mean": 45.25,
+        "max": 88
+      },
+      "changed": []
+    },
+    "sf19lite/16/panel/repeat": {
+      "games": {
+        "n": 1,
+        "paired": 1,
+        "exact": 1,
+        "changed": 0
+      },
+      "decisions": {
+        "n": 8,
+        "paired": 8,
+        "exact": 8,
+        "top": 0,
+        "second": 0,
+        "swap": 0,
+        "changedScore": 0,
+        "continuation": 0,
+        "oldInverted": 0,
+        "nextInverted": 0,
+        "tied": 3,
+        "category": 0,
+        "grade": 0,
+        "changed": 0
+      },
+      "reasons": {
+        "exact": 8
+      },
+      "matchedRankCp": {
+        "n": 6,
+        "mean": 0,
+        "max": 0
+      },
+      "changed": []
+    }
+  }
+}
