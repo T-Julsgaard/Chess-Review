@@ -1,11 +1,38 @@
 # Rating research · Readiness checklist
 
-2026-12-31. **Ready for design review. No numerical replacement
+2027-01-01. **Ready for design review. No numerical replacement
 cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
 **What the next decision depends on.**
+
+[July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
+passed the locked checks. With half credit for a tie, RMS Peers
+scored 65.55% on 3,859 contrasts below 2000, against 58.06% for
+current SF19 Peers and 63.92% for E313. On 649 exceptional contrasts,
+RMS reached 69.41%. The cleaner game was 300+ points above the
+rounded account in just 5.24%, down from 7.40% with E313. Most of
+the improvement in large directional gaps came on worse games.
+Track both directions separately. The tactical ordering proxy does
+not certify a rating difference or replace independent human judgment.
+
+[Single corrections](experiments/E341-move-response/RESULT.md)
+exposed a different risk. Correcting a major mistake at a fixed
+root lowered the E315 direct display in 105 of 6,966 interventions
+below 2000. RMS never fell but rose less often than E313. These
+are artificial scoring changes with the other roots held fixed.
+
+[July strength estimates](experiments/E344-persistent-errors/RESULT.md)
+failed both intermediate safeguards against E315. The three-game
+adjustment saved 125 points of error below 800 and 74 at 800–999.
+It cost 19 at 1400–1799. The 147-point error there still beats the
+current SF19 Moves only formula's 159. The [risk filter](experiments/E336-direction-risk/RESULT.md)
+let through only 36 cuts on 8,000 natural histories, five of them
+unsafe on display. The [capacity check](experiments/E347-safe-capacity/RESULT.md)
+rules out a simple shared weight adjustment for each group on June
+while preserving the promised protections. Keep both raw and visible
+checks against both baselines in future development.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -20,10 +47,8 @@ rating is implied by perfect engine play.
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict
 unsafe downward changes. Only 14 of 2,317 June calibration players
 received a cut. Five ended with larger errors and the model made no
-progress below 800. The new [persistence test](experiments/E344-persistent-errors/plan.md)
-compares concentrated errors with mistakes across several games.
-[July](datasets/D026-fresh-confirmation/README.md) is reserved for
-independent player comparisons. [E339](experiments/E339-peer-parity/RESULT.md)
+progress below 800. [July](datasets/D026-fresh-confirmation/README.md)
+has now been used for independent player comparisons. [E339](experiments/E339-peer-parity/RESULT.md)
 verified numerical parity for a compact Peers reader with no further
 search. Its in-memory timings do not establish browser response time.
 

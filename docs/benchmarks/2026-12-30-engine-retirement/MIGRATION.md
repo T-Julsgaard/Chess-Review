@@ -4,6 +4,12 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Thirteenth round · 2027-01-01
+
+* [Peer ordering](../../../research/experiments/E335-peer-confirmation/RESULT.md) improved on independent July players. RMS gained 7.49 percentage points over current SF19 below 2000, with half credit for a tie. Gains in large directional gaps came from worse games. Check positive recognition separately. [Single mistakes](../../../research/experiments/E341-move-response/RESULT.md) exposed 105 displayed decreases for E315 on 6,966 controlled improvements below 2000.
+* [Three-game strength](../../../research/experiments/E344-persistent-errors/RESULT.md) improved below 1000 but lost 19 points against the prior research control at 1400–1799. The [risk filter](../../../research/experiments/E336-direction-risk/RESULT.md) made five unsafe displayed cuts among 36 on July players. A [June bound](../../../research/experiments/E347-safe-capacity/RESULT.md) showed why the same eight group weights cannot meet the beginner goals and protect already-low estimates.
+* [Final Brilliant labels](../../../research/experiments/E343-deeper-awards/RESULT.md) disagreed with a deeper reference 77 times instead of 140 on 1,279 selected August decisions. Of 91 repairs and 28 new disagreements, 81 and 25 involved players below 2000. Replicate on independent players before considering the added latency.
+
 ## Twelfth round · 2026-12-31
 
 * [Perfect moves](../../../research/experiments/E340-peer-perfect/RESULT.md). In 24 self-reviews SF19 agreed on all 719 decisions. The E315 strength model still gave a median 2050. RMS Peers rose on every supported self-review below 2000. At an input of 3200 current SF19 lacked peer support. Current Moves only gave a median 2550 on SF18 choices reviewed by SF19. Surface first-choice counts, engine and fallback reason separately from strength. These controls cannot identify a user's exact game.
