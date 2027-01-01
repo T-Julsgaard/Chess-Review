@@ -1,0 +1,1406 @@
+{
+  "input": "cea5f220359b4b1e4fe692fefe72ab3ff45fa7ec32a0de8b79de82601d1a094e",
+  "proof": [
+    {
+      "k": 0,
+      "n": 8127,
+      "test": 1814,
+      "control": {
+        "hash": "e6e4020f0da09bd3196f5a295a2f73eb74feb694fa5a323e06235c31ba1a67df",
+        "iterations": [
+          18,
+          22
+        ]
+      },
+      "candidate": {
+        "hash": "74efc0e38b94eb6ea3b4cd60bb6ba69d35c543b45fe8acd3ff52bcf8bbeb9dbc",
+        "iterations": [
+          31,
+          16
+        ]
+      },
+      "forecasts": "c8859e08496d2f6f1f4fe67933c799c4d3a0b7e6114d90204f92ce6c37b6fca5"
+    },
+    {
+      "k": 1,
+      "n": 7777,
+      "test": 2164,
+      "control": {
+        "hash": "261a17a1c9a13900f762b67744e82396ab22e754b1cd5466b37fb6ad21d476e4",
+        "iterations": [
+          17,
+          19
+        ]
+      },
+      "candidate": {
+        "hash": "3d72b718f6c47983ace4ab7d3d9e69de872ece5f19c4e5c46c895c2ead63527c",
+        "iterations": [
+          27,
+          25
+        ]
+      },
+      "forecasts": "86e5e528ed0af0fa158acfef885cf921a2485b7d014749d2456b1c4483a7c5dc"
+    },
+    {
+      "k": 2,
+      "n": 8104,
+      "test": 1833,
+      "control": {
+        "hash": "b151b58c112b9a09a055285efdd3625d09d8c444d7d462b0b56f40108776af3c",
+        "iterations": [
+          20,
+          15
+        ]
+      },
+      "candidate": {
+        "hash": "6d537bf86de23d2c970bf1bec14c868107323ae4afc303c8849337e17ee86a43",
+        "iterations": [
+          28,
+          25
+        ]
+      },
+      "forecasts": "8b6ceae01539caa980f44dffc6d010a04ee022a6fc31063b7505432d7bdf837e"
+    },
+    {
+      "k": 3,
+      "n": 7980,
+      "test": 1960,
+      "control": {
+        "hash": "2e9ca2ef242cfa403503ccb1d61d5d797d88da20a44756df8e93dae3cc98ff74",
+        "iterations": [
+          17,
+          20
+        ]
+      },
+      "candidate": {
+        "hash": "804ef42e0ac9438d4e0e1ba5c15c81923d4d922fe05e256a201d1b5a03967dcd",
+        "iterations": [
+          17,
+          25
+        ]
+      },
+      "forecasts": "06faa8dac410f8dc926bb453c375a001e19032cbcc57676b5855a26af8f77c45"
+    },
+    {
+      "k": 4,
+      "n": 7704,
+      "test": 2229,
+      "control": {
+        "hash": "a7cba41c98d97db8e962bc1f44c7fc780fe09249a5de05dc003055e612913f71",
+        "iterations": [
+          19,
+          18
+        ]
+      },
+      "candidate": {
+        "hash": "e802d3defab09ba0c1f65c3fb63b46d2410fc2158b06557ae7c61cc72461de51",
+        "iterations": [
+          28,
+          16
+        ]
+      },
+      "forecasts": "980a954c7aa75f5b5bdfd0c217c2afaea42a44b36de26c200e8f06c03f4d8307"
+    }
+  ],
+  "display": "3b1479ee9a0c4e6c39b2b9f2cc17bb3027c4032fdbff5f0ed83cab52330684dc",
+  "limits": {
+    "below": {
+      "n": 63,
+      "target": 54,
+      "covered": 27,
+      "low": 36,
+      "high": 0,
+      "widen": 21,
+      "shiftable": 15,
+      "impossible": 0,
+      "fixed": 48,
+      "cap": 850,
+      "maximum": 63,
+      "highRecoverable": 0,
+      "moves": 6,
+      "points": 300
+    },
+    "lower": {
+      "n": 363,
+      "target": 309,
+      "covered": 250,
+      "low": 113,
+      "high": 0,
+      "widen": 79,
+      "shiftable": 34,
+      "impossible": 0,
+      "fixed": 329,
+      "cap": 800,
+      "maximum": 363,
+      "highRecoverable": 0,
+      "moves": 0,
+      "points": 0
+    },
+    "midLow": {
+      "n": 2902,
+      "target": 2467,
+      "covered": 2605,
+      "low": 291,
+      "high": 6,
+      "widen": 201,
+      "shiftable": 90,
+      "impossible": 0,
+      "fixed": 2806,
+      "cap": 800,
+      "maximum": 2902,
+      "highRecoverable": 6,
+      "moves": 0,
+      "points": 0
+    },
+    "midHigh": {
+      "n": 4118,
+      "target": 3501,
+      "covered": 3923,
+      "low": 77,
+      "high": 118,
+      "widen": 69,
+      "shiftable": 8,
+      "impossible": 0,
+      "fixed": 3992,
+      "cap": 800,
+      "maximum": 4118,
+      "highRecoverable": 118,
+      "moves": 0,
+      "points": 0
+    },
+    "upper": {
+      "n": 1496,
+      "target": 1272,
+      "covered": 1328,
+      "low": 5,
+      "high": 163,
+      "widen": 5,
+      "shiftable": 0,
+      "impossible": 0,
+      "fixed": 1333,
+      "cap": 800,
+      "maximum": 1496,
+      "highRecoverable": 163,
+      "moves": 0,
+      "points": 0
+    },
+    "high": {
+      "n": 1058,
+      "target": 900,
+      "covered": 820,
+      "low": 0,
+      "high": 238,
+      "widen": 0,
+      "shiftable": 0,
+      "impossible": 0,
+      "fixed": 820,
+      "cap": null,
+      "maximum": 1057,
+      "highRecoverable": 237,
+      "moves": null,
+      "points": null
+    },
+    "under2000": {
+      "n": 8942,
+      "target": 7601,
+      "covered": 8133,
+      "low": 522,
+      "high": 287,
+      "widen": 375,
+      "shiftable": 147,
+      "impossible": 0,
+      "fixed": 8508,
+      "cap": 800,
+      "maximum": 8942,
+      "highRecoverable": 287,
+      "moves": 0,
+      "points": 0
+    },
+    "all": {
+      "n": 10000,
+      "target": 8500,
+      "covered": 8953,
+      "low": 522,
+      "high": 525,
+      "widen": 375,
+      "shiftable": 147,
+      "impossible": 0,
+      "fixed": 9328,
+      "cap": 800,
+      "maximum": 9999,
+      "highRecoverable": 524,
+      "moves": 0,
+      "points": 0
+    }
+  },
+  "control": {
+    "below": {
+      "count": 27,
+      "width": 645.2380952380952,
+      "score": 2111.2698412698414,
+      "newPossible": 0,
+      "possible": 60
+    },
+    "lower": {
+      "count": 245,
+      "width": 656.7493112947658,
+      "score": 1196.0881542699724,
+      "newPossible": 0,
+      "possible": 291
+    },
+    "midLow": {
+      "count": 2611,
+      "width": 686.4920744314267,
+      "score": 838.4631288766368,
+      "newPossible": 0,
+      "possible": 1064
+    },
+    "midHigh": {
+      "count": 3939,
+      "width": 697.656629431763,
+      "score": 764.5143273433706,
+      "newPossible": 0,
+      "possible": 264
+    },
+    "upper": {
+      "count": 1331,
+      "width": 679.144385026738,
+      "score": 865.3743315508021,
+      "newPossible": 0,
+      "possible": 13
+    },
+    "high": {
+      "count": 812,
+      "width": 633.2230623818525,
+      "score": 1046.890359168242,
+      "newPossible": 0,
+      "possible": 1
+    },
+    "under2000": {
+      "count": 8153,
+      "width": 688.9062849474391,
+      "score": 832.3954372623574,
+      "newPossible": 0,
+      "possible": 1692
+    },
+    "all": {
+      "count": 8965,
+      "width": 683.015,
+      "score": 855.089,
+      "newPossible": 0,
+      "possible": 1693
+    }
+  },
+  "all": [
+    {
+      "step": 0,
+      "table": {
+        "below": {
+          "count": 27,
+          "width": 634.9206349206349,
+          "score": 2097.777777777778,
+          "newPossible": 0,
+          "possible": 61
+        },
+        "lower": {
+          "count": 250,
+          "width": 644.9035812672176,
+          "score": 1198.953168044077,
+          "newPossible": 0,
+          "possible": 289
+        },
+        "midLow": {
+          "count": 2605,
+          "width": 673.3287388008271,
+          "score": 825.6788421778084,
+          "newPossible": 0,
+          "possible": 1005
+        },
+        "midHigh": {
+          "count": 3923,
+          "width": 682.1879553181155,
+          "score": 749.6818844099078,
+          "newPossible": 0,
+          "possible": 220
+        },
+        "upper": {
+          "count": 1328,
+          "width": 668.9171122994652,
+          "score": 851.4839572192514,
+          "newPossible": 0,
+          "possible": 10
+        },
+        "high": {
+          "count": 820,
+          "width": 631.0491493383743,
+          "score": 1037.1739130434783,
+          "newPossible": 0,
+          "possible": 1
+        },
+        "under2000": {
+          "count": 8133,
+          "width": 675.2460299709237,
+          "score": 819.1131737866249,
+          "newPossible": 0,
+          "possible": 1585
+        },
+        "all": {
+          "count": 8953,
+          "width": 670.57,
+          "score": 842.184,
+          "newPossible": 0,
+          "possible": 1586
+        }
+      },
+      "safe": true,
+      "protectedMiddle": false,
+      "fraction": 0,
+      "covered": false
+    },
+    {
+      "step": 50,
+      "table": {
+        "below": {
+          "count": 34,
+          "width": 684.1269841269841,
+          "score": 1653.015873015873,
+          "newPossible": 1,
+          "possible": 62
+        },
+        "lower": {
+          "count": 287,
+          "width": 694.3526170798898,
+          "score": 992.4793388429752,
+          "newPossible": 29,
+          "possible": 318
+        },
+        "midLow": {
+          "count": 2736,
+          "width": 721.157822191592,
+          "score": 802.6464507236388,
+          "newPossible": 396,
+          "possible": 1401
+        },
+        "midHigh": {
+          "count": 3958,
+          "width": 730.2209810587664,
+          "score": 783.3729966002915,
+          "newPossible": 218,
+          "possible": 438
+        },
+        "upper": {
+          "count": 1330,
+          "width": 717.0454545454545,
+          "score": 897.379679144385,
+          "newPossible": 9,
+          "possible": 19
+        },
+        "high": {
+          "count": 820,
+          "width": 679.867674858223,
+          "score": 1085.9924385633271,
+          "newPossible": 0,
+          "possible": 1
+        },
+        "under2000": {
+          "count": 8345,
+          "width": 723.2945649742787,
+          "score": 823.3169313352718,
+          "newPossible": 653,
+          "possible": 2238
+        },
+        "all": {
+          "count": 9165,
+          "width": 718.7,
+          "score": 851.108,
+          "newPossible": 653,
+          "possible": 2239
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.25925925925925924,
+      "covered": false
+    },
+    {
+      "step": 100,
+      "table": {
+        "below": {
+          "count": 40,
+          "width": 732.5396825396825,
+          "score": 1305.873015873016,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 311,
+          "width": 740.633608815427,
+          "score": 913.5812672176309,
+          "newPossible": 42,
+          "possible": 331
+        },
+        "midLow": {
+          "count": 2784,
+          "width": 761.7677463818056,
+          "score": 813.8904203997243,
+          "newPossible": 695,
+          "possible": 1700
+        },
+        "midHigh": {
+          "count": 3976,
+          "width": 769.9247207382224,
+          "score": 815.4322486644002,
+          "newPossible": 455,
+          "possible": 675
+        },
+        "upper": {
+          "count": 1333,
+          "width": 758.4224598930481,
+          "score": 937.9679144385027,
+          "newPossible": 23,
+          "possible": 33
+        },
+        "high": {
+          "count": 820,
+          "width": 723.5349716446125,
+          "score": 1129.6597353497164,
+          "newPossible": 0,
+          "possible": 1
+        },
+        "under2000": {
+          "count": 8444,
+          "width": 763.9006933571908,
+          "score": 842.8718407515097,
+          "newPossible": 1217,
+          "possible": 2802
+        },
+        "all": {
+          "count": 9264,
+          "width": 759.63,
+          "score": 873.214,
+          "newPossible": 1217,
+          "possible": 2803
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.48148148148148145,
+      "covered": false
+    },
+    {
+      "step": 150,
+      "table": {
+        "below": {
+          "count": 45,
+          "width": 769.047619047619,
+          "score": 1117.6190476190477,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 326,
+          "width": 776.8595041322315,
+          "score": 902.6446280991736,
+          "newPossible": 50,
+          "possible": 339
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 786.97450034459,
+          "score": 828.9317711922812,
+          "newPossible": 815,
+          "possible": 1820
+        },
+        "midHigh": {
+          "count": 3984,
+          "width": 792.1442447790189,
+          "score": 833.101019912579,
+          "newPossible": 588,
+          "possible": 808
+        },
+        "upper": {
+          "count": 1333,
+          "width": 784.1243315508021,
+          "score": 963.6697860962566,
+          "newPossible": 30,
+          "possible": 40
+        },
+        "high": {
+          "count": 820,
+          "width": 757.6559546313799,
+          "score": 1163.780718336484,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8494,
+          "width": 788.3415343323642,
+          "score": 858.4198165958398,
+          "newPossible": 1485,
+          "possible": 3070
+        },
+        "all": {
+          "count": 9314,
+          "width": 785.095,
+          "score": 890.727,
+          "newPossible": 1487,
+          "possible": 3073
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.6666666666666666,
+      "covered": false
+    },
+    {
+      "step": 200,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 792.8571428571429,
+          "score": 1056.984126984127,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 794.3526170798898,
+          "score": 909.5041322314049,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 797.0365265334252,
+          "score": 837.6154376292212,
+          "newPossible": 832,
+          "possible": 1837
+        },
+        "midHigh": {
+          "count": 3988,
+          "width": 798.6158329286061,
+          "score": 837.6153472559495,
+          "newPossible": 623,
+          "possible": 843
+        },
+        "upper": {
+          "count": 1333,
+          "width": 794.7526737967914,
+          "score": 974.298128342246,
+          "newPossible": 36,
+          "possible": 46
+        },
+        "high": {
+          "count": 820,
+          "width": 779.6786389413988,
+          "score": 1185.803402646503,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8504,
+          "width": 797.2433460076046,
+          "score": 864.9463207336166,
+          "newPossible": 1545,
+          "possible": 3130
+        },
+        "all": {
+          "count": 9324,
+          "width": 795.385,
+          "score": 898.893,
+          "newPossible": 1547,
+          "possible": 3133
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 250,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 799.1735537190083,
+          "score": 914.3250688705234,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 799.6381805651275,
+          "score": 839.8725017229497,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3990,
+          "width": 799.7935891209324,
+          "score": 837.7974745021855,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 798.4625668449198,
+          "score": 978.0080213903743,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 792.7221172022685,
+          "score": 1198.8468809073725,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8506,
+          "width": 799.496756877656,
+          "score": 866.5175575933796,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9326,
+          "width": 798.78,
+          "score": 901.678,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 300,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 799.9827705031013,
+          "score": 840.2170916609235,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 799.9757163671685,
+          "score": 837.5133559980574,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 799.7326203208556,
+          "score": 979.2780748663101,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 798.4877126654064,
+          "score": 1204.6124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 799.9384925072691,
+          "score": 866.7445761574592,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 799.785,
+          "score": 902.491,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 350,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 799.9878581835843,
+          "score": 837.525497814473,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 799.966577540107,
+          "score": 979.5120320855615,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 799.8109640831758,
+          "score": 1205.9357277882798,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 799.9888168195034,
+          "score": 866.7949004696936,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 799.97,
+          "score": 902.676,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 400,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 450,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 500,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 550,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 600,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 650,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 700,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 750,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    },
+    {
+      "step": 800,
+      "table": {
+        "below": {
+          "count": 48,
+          "width": 800,
+          "score": 1048.2539682539682,
+          "newPossible": 2,
+          "possible": 63
+        },
+        "lower": {
+          "count": 329,
+          "width": 800,
+          "score": 915.1515151515151,
+          "newPossible": 52,
+          "possible": 341
+        },
+        "midLow": {
+          "count": 2806,
+          "width": 800,
+          "score": 840.2343211578221,
+          "newPossible": 833,
+          "possible": 1838
+        },
+        "midHigh": {
+          "count": 3992,
+          "width": 800,
+          "score": 837.5376396308887,
+          "newPossible": 627,
+          "possible": 847
+        },
+        "upper": {
+          "count": 1333,
+          "width": 800,
+          "score": 979.5454545454545,
+          "newPossible": 37,
+          "possible": 47
+        },
+        "high": {
+          "count": 820,
+          "width": 800,
+          "score": 1206.124763705104,
+          "newPossible": 2,
+          "possible": 3
+        },
+        "under2000": {
+          "count": 8508,
+          "width": 800,
+          "score": 866.8060836501901,
+          "newPossible": 1551,
+          "possible": 3136
+        },
+        "all": {
+          "count": 9328,
+          "width": 800,
+          "score": 902.706,
+          "newPossible": 1553,
+          "possible": 3139
+        }
+      },
+      "safe": false,
+      "protectedMiddle": false,
+      "fraction": 0.7777777777777778,
+      "covered": false
+    }
+  ],
+  "beginner": 0,
+  "middle": 1,
+  "both": 0,
+  "strict": 0,
+  "best": 0
+}

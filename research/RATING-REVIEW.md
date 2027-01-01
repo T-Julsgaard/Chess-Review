@@ -125,6 +125,12 @@ There were 107 new misses and 85 resolved. Only 27 of 63 ratings
 below 800 and 250 of 363 at 800–999 fell inside the ranges.
 Withhold both endpoints. Point estimates did not change.
 
+[Widening downward](experiments/E411-range-capacity/RESULT.md)
+can cover at most 48 of 63 below 800 with fixed upper endpoints.
+Reaching 54 would require at least six upper cuts at the current
+width limit. A blanket 50-point expansion helped 44 beginners and
+lost the cost advantage at 1400–1799. Stop uniform widening.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

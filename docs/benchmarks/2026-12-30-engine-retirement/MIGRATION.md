@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Limits on wider ranges](../../../research/experiments/E411-range-capacity/RESULT.md) show that keeping every upper
+  endpoint cannot reach the below-800 target. A shared expansion
+  of 50 also lost the 1400–1799 score advantage.
+
 * [Clock-aware ranges](../../../research/experiments/E410-pace-ranges/RESULT.md) improved the combined cost of width
   and misses at intermediate levels. Coverage remained just 43%
   below 800 and 69% at 800–999. Withhold the ranges.
