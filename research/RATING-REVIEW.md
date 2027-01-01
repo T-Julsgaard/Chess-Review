@@ -20,7 +20,10 @@ the improvement in large directional gaps came on worse games.
 [A June test](experiments/E350-peer-tails/RESULT.md) boosted three
 more cleaner games past +300 on 221 exceptional pairs, along with
 one additional other game. It missed the ordering checks. Keep RMS
-as the research comparison. The tactical ordering proxy does
+as the research comparison. A [comparison with SF18](experiments/E355-peer-transfer/RESULT.md)
+found only 20 qualifying quiet pairs. On 399 primary contrasts,
+RMS agreed in 76.44% versus 86.47% for current SF19. The ordering
+reversed with another loss definition. The tactical ordering proxy does
 not certify a rating difference or replace independent human judgment.
 
 [Single corrections](experiments/E341-move-response/RESULT.md)
@@ -31,7 +34,9 @@ are artificial scoring changes with the other roots held fixed.
 [June attribution](experiments/E348-response-attribution/RESULT.md)
 found 25 visible drops in 2,068 cases. The largest negative
 contribution came from how E315 uses the second-largest loss.
-Check both response and strength error before recommending a fix.
+The [constrained predictor](experiments/E353-monotone-loss/RESULT.md)
+increased 2,242 of 2,242 raw estimates on fixed corrections. Its
+error below 1000 rose from 307 to 438, ruling it out.
 
 [July strength estimates](experiments/E344-persistent-errors/RESULT.md)
 failed both intermediate safeguards against E315. The three-game
@@ -47,6 +52,9 @@ checks against both baselines in future development.
 error by about four points below 2000 against matched clock-free
 models. Aligning mistakes with pressure did not improve on pace.
 Both full proposals still increased errors at 1400–1799.
+[Smaller adjustments](experiments/E352-marginal-actions/RESULT.md)
+reduced some overshoots, but even a 50-point cut can hurt when
+the starting estimate is already too low.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review

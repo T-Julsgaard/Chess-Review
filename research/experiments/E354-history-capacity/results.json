@@ -1,0 +1,3862 @@
+{
+  "scan": {
+    "frames": 383,
+    "complete": 5510431,
+    "metadata": 3237826,
+    "focalGames": 227511,
+    "invalid": 693
+  },
+  "coverage": {
+    "fit": {
+      "all": {
+        "players": 10445,
+        "weight": null,
+        "opportunities": {
+          "appearances": 190349,
+          "later": 92264,
+          "sameControl": 90031,
+          "eligible": 69389,
+          "newGame": 69389,
+          "freshOpponent": 11033,
+          "unique": 11033,
+          "legal": 10472
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 10445,
+              "later": 9132,
+              "sameControl": 9078,
+              "eligible": 8681,
+              "newGame": 8681,
+              "freshOpponent": 4861,
+              "unique": 4861,
+              "legal": 4728,
+              "distinct": 4728,
+              "assigned": 4440
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1313,
+              "sameControl": 54,
+              "eligible": 397,
+              "newGame": 0,
+              "freshOpponent": 3820,
+              "unique": 0,
+              "legal": 133,
+              "distinct": 0,
+              "assigned": 288
+            },
+            "rate": 0.4250837721397798,
+            "weightedRate": null,
+            "extraGames": 4440,
+            "decisions": 144604
+          },
+          "5": {
+            "stages": {
+              "appearances": 10445,
+              "later": 7986,
+              "sameControl": 7899,
+              "eligible": 7315,
+              "newGame": 7315,
+              "freshOpponent": 2523,
+              "unique": 2523,
+              "legal": 2407,
+              "distinct": 2337,
+              "assigned": 2155
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 2459,
+              "sameControl": 87,
+              "eligible": 584,
+              "newGame": 0,
+              "freshOpponent": 4792,
+              "unique": 0,
+              "legal": 116,
+              "distinct": 70,
+              "assigned": 182
+            },
+            "rate": 0.20631881282910483,
+            "weightedRate": null,
+            "extraGames": 4310,
+            "decisions": 139311
+          },
+          "6": {
+            "stages": {
+              "appearances": 10445,
+              "later": 7037,
+              "sameControl": 6927,
+              "eligible": 6254,
+              "newGame": 6254,
+              "freshOpponent": 1448,
+              "unique": 1448,
+              "legal": 1347,
+              "distinct": 1237,
+              "assigned": 1177
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 3408,
+              "sameControl": 110,
+              "eligible": 673,
+              "newGame": 0,
+              "freshOpponent": 4806,
+              "unique": 0,
+              "legal": 101,
+              "distinct": 110,
+              "assigned": 60
+            },
+            "rate": 0.11268549545236956,
+            "weightedRate": null,
+            "extraGames": 3531,
+            "decisions": 114309
+          }
+        }
+      },
+      "below": {
+        "players": 139,
+        "weight": null,
+        "opportunities": {
+          "appearances": 2058,
+          "later": 697,
+          "sameControl": 634,
+          "eligible": 420,
+          "newGame": 420,
+          "freshOpponent": 82,
+          "unique": 82,
+          "legal": 67
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 139,
+              "later": 112,
+              "sameControl": 111,
+              "eligible": 102,
+              "newGame": 102,
+              "freshOpponent": 47,
+              "unique": 47,
+              "legal": 39,
+              "distinct": 39,
+              "assigned": 38
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 27,
+              "sameControl": 1,
+              "eligible": 9,
+              "newGame": 0,
+              "freshOpponent": 55,
+              "unique": 0,
+              "legal": 8,
+              "distinct": 0,
+              "assigned": 1
+            },
+            "rate": 0.2733812949640288,
+            "weightedRate": null,
+            "extraGames": 38,
+            "decisions": 1165
+          },
+          "5": {
+            "stages": {
+              "appearances": 139,
+              "later": 93,
+              "sameControl": 87,
+              "eligible": 77,
+              "newGame": 77,
+              "freshOpponent": 18,
+              "unique": 18,
+              "legal": 15,
+              "distinct": 14,
+              "assigned": 14
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 46,
+              "sameControl": 6,
+              "eligible": 10,
+              "newGame": 0,
+              "freshOpponent": 59,
+              "unique": 0,
+              "legal": 3,
+              "distinct": 1,
+              "assigned": 0
+            },
+            "rate": 0.10071942446043165,
+            "weightedRate": null,
+            "extraGames": 28,
+            "decisions": 855
+          },
+          "6": {
+            "stages": {
+              "appearances": 139,
+              "later": 75,
+              "sameControl": 70,
+              "eligible": 52,
+              "newGame": 52,
+              "freshOpponent": 9,
+              "unique": 9,
+              "legal": 9,
+              "distinct": 8,
+              "assigned": 8
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 64,
+              "sameControl": 5,
+              "eligible": 18,
+              "newGame": 0,
+              "freshOpponent": 43,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 1,
+              "assigned": 0
+            },
+            "rate": 0.05755395683453238,
+            "weightedRate": null,
+            "extraGames": 24,
+            "decisions": 719
+          }
+        }
+      },
+      "lower": {
+        "players": 727,
+        "weight": null,
+        "opportunities": {
+          "appearances": 11052,
+          "later": 4141,
+          "sameControl": 4017,
+          "eligible": 3081,
+          "newGame": 3081,
+          "freshOpponent": 605,
+          "unique": 605,
+          "legal": 527
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 727,
+              "later": 598,
+              "sameControl": 592,
+              "eligible": 553,
+              "newGame": 553,
+              "freshOpponent": 292,
+              "unique": 292,
+              "legal": 268,
+              "distinct": 268,
+              "assigned": 256
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 129,
+              "sameControl": 6,
+              "eligible": 39,
+              "newGame": 0,
+              "freshOpponent": 261,
+              "unique": 0,
+              "legal": 24,
+              "distinct": 0,
+              "assigned": 12
+            },
+            "rate": 0.35213204951856947,
+            "weightedRate": null,
+            "extraGames": 256,
+            "decisions": 7189
+          },
+          "5": {
+            "stages": {
+              "appearances": 727,
+              "later": 502,
+              "sameControl": 493,
+              "eligible": 445,
+              "newGame": 445,
+              "freshOpponent": 138,
+              "unique": 138,
+              "legal": 120,
+              "distinct": 116,
+              "assigned": 107
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 225,
+              "sameControl": 9,
+              "eligible": 48,
+              "newGame": 0,
+              "freshOpponent": 307,
+              "unique": 0,
+              "legal": 18,
+              "distinct": 4,
+              "assigned": 9
+            },
+            "rate": 0.14718019257221457,
+            "weightedRate": null,
+            "extraGames": 214,
+            "decisions": 6159
+          },
+          "6": {
+            "stages": {
+              "appearances": 727,
+              "later": 421,
+              "sameControl": 408,
+              "eligible": 354,
+              "newGame": 354,
+              "freshOpponent": 66,
+              "unique": 66,
+              "legal": 53,
+              "distinct": 48,
+              "assigned": 47
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 306,
+              "sameControl": 13,
+              "eligible": 54,
+              "newGame": 0,
+              "freshOpponent": 288,
+              "unique": 0,
+              "legal": 13,
+              "distinct": 5,
+              "assigned": 1
+            },
+            "rate": 0.06464924346629987,
+            "weightedRate": null,
+            "extraGames": 141,
+            "decisions": 4025
+          }
+        }
+      },
+      "midLow": {
+        "players": 2903,
+        "weight": 2903,
+        "opportunities": {
+          "appearances": 44901,
+          "later": 21058,
+          "sameControl": 20491,
+          "eligible": 15835,
+          "newGame": 15835,
+          "freshOpponent": 3022,
+          "unique": 3022,
+          "legal": 2805
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 2903,
+              "later": 2486,
+              "sameControl": 2473,
+              "eligible": 2334,
+              "newGame": 2334,
+              "freshOpponent": 1348,
+              "unique": 1348,
+              "legal": 1296,
+              "distinct": 1296,
+              "assigned": 1233
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 417,
+              "sameControl": 13,
+              "eligible": 139,
+              "newGame": 0,
+              "freshOpponent": 986,
+              "unique": 0,
+              "legal": 52,
+              "distinct": 0,
+              "assigned": 63
+            },
+            "rate": 0.4247330347915949,
+            "weightedRate": 0.4247330347915949,
+            "extraGames": 1233,
+            "decisions": 39330
+          },
+          "5": {
+            "stages": {
+              "appearances": 2903,
+              "later": 2108,
+              "sameControl": 2085,
+              "eligible": 1902,
+              "newGame": 1902,
+              "freshOpponent": 699,
+              "unique": 699,
+              "legal": 656,
+              "distinct": 646,
+              "assigned": 602
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 795,
+              "sameControl": 23,
+              "eligible": 183,
+              "newGame": 0,
+              "freshOpponent": 1203,
+              "unique": 0,
+              "legal": 43,
+              "distinct": 10,
+              "assigned": 44
+            },
+            "rate": 0.20737168446434723,
+            "weightedRate": 0.20737168446434723,
+            "extraGames": 1204,
+            "decisions": 36581
+          },
+          "6": {
+            "stages": {
+              "appearances": 2903,
+              "later": 1809,
+              "sameControl": 1782,
+              "eligible": 1587,
+              "newGame": 1587,
+              "freshOpponent": 386,
+              "unique": 386,
+              "legal": 354,
+              "distinct": 332,
+              "assigned": 319
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1094,
+              "sameControl": 27,
+              "eligible": 195,
+              "newGame": 0,
+              "freshOpponent": 1201,
+              "unique": 0,
+              "legal": 32,
+              "distinct": 22,
+              "assigned": 13
+            },
+            "rate": 0.10988632449190493,
+            "weightedRate": 0.10988632449190493,
+            "extraGames": 957,
+            "decisions": 29246
+          }
+        }
+      },
+      "midHigh": {
+        "players": 4159,
+        "weight": 4159,
+        "opportunities": {
+          "appearances": 77113,
+          "later": 38313,
+          "sameControl": 37425,
+          "eligible": 29205,
+          "newGame": 29205,
+          "freshOpponent": 4556,
+          "unique": 4556,
+          "legal": 4375
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 4159,
+              "later": 3668,
+              "sameControl": 3652,
+              "eligible": 3523,
+              "newGame": 3523,
+              "freshOpponent": 1978,
+              "unique": 1978,
+              "legal": 1947,
+              "distinct": 1947,
+              "assigned": 1824
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 491,
+              "sameControl": 16,
+              "eligible": 129,
+              "newGame": 0,
+              "freshOpponent": 1545,
+              "unique": 0,
+              "legal": 31,
+              "distinct": 0,
+              "assigned": 123
+            },
+            "rate": 0.43856696321231065,
+            "weightedRate": 0.43856696321231065,
+            "extraGames": 1824,
+            "decisions": 59113
+          },
+          "5": {
+            "stages": {
+              "appearances": 4159,
+              "later": 3237,
+              "sameControl": 3207,
+              "eligible": 2993,
+              "newGame": 2993,
+              "freshOpponent": 1048,
+              "unique": 1048,
+              "legal": 1009,
+              "distinct": 973,
+              "assigned": 896
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 922,
+              "sameControl": 30,
+              "eligible": 214,
+              "newGame": 0,
+              "freshOpponent": 1945,
+              "unique": 0,
+              "legal": 39,
+              "distinct": 36,
+              "assigned": 77
+            },
+            "rate": 0.21543640298148595,
+            "weightedRate": 0.21543640298148595,
+            "extraGames": 1792,
+            "decisions": 58794
+          },
+          "6": {
+            "stages": {
+              "appearances": 4159,
+              "later": 2875,
+              "sameControl": 2834,
+              "eligible": 2576,
+              "newGame": 2576,
+              "freshOpponent": 619,
+              "unique": 619,
+              "legal": 575,
+              "distinct": 519,
+              "assigned": 494
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1284,
+              "sameControl": 41,
+              "eligible": 258,
+              "newGame": 0,
+              "freshOpponent": 1957,
+              "unique": 0,
+              "legal": 44,
+              "distinct": 56,
+              "assigned": 25
+            },
+            "rate": 0.11877855253666747,
+            "weightedRate": 0.11877855253666747,
+            "extraGames": 1482,
+            "decisions": 48530
+          }
+        }
+      },
+      "upper": {
+        "players": 1477,
+        "weight": 1477,
+        "opportunities": {
+          "appearances": 32023,
+          "later": 16417,
+          "sameControl": 16051,
+          "eligible": 12217,
+          "newGame": 12217,
+          "freshOpponent": 1622,
+          "unique": 1622,
+          "legal": 1577
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 1477,
+              "later": 1334,
+              "sameControl": 1321,
+              "eligible": 1266,
+              "newGame": 1266,
+              "freshOpponent": 685,
+              "unique": 685,
+              "legal": 673,
+              "distinct": 673,
+              "assigned": 612
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 143,
+              "sameControl": 13,
+              "eligible": 55,
+              "newGame": 0,
+              "freshOpponent": 581,
+              "unique": 0,
+              "legal": 12,
+              "distinct": 0,
+              "assigned": 61
+            },
+            "rate": 0.4143534190927556,
+            "weightedRate": 0.4143534190927556,
+            "extraGames": 612,
+            "decisions": 20943
+          },
+          "5": {
+            "stages": {
+              "appearances": 1477,
+              "later": 1193,
+              "sameControl": 1180,
+              "eligible": 1100,
+              "newGame": 1100,
+              "freshOpponent": 348,
+              "unique": 348,
+              "legal": 339,
+              "distinct": 326,
+              "assigned": 302
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 284,
+              "sameControl": 13,
+              "eligible": 80,
+              "newGame": 0,
+              "freshOpponent": 752,
+              "unique": 0,
+              "legal": 9,
+              "distinct": 13,
+              "assigned": 24
+            },
+            "rate": 0.20446851726472579,
+            "weightedRate": 0.20446851726472579,
+            "extraGames": 604,
+            "decisions": 20487
+          },
+          "6": {
+            "stages": {
+              "appearances": 1477,
+              "later": 1075,
+              "sameControl": 1061,
+              "eligible": 976,
+              "newGame": 976,
+              "freshOpponent": 204,
+              "unique": 204,
+              "legal": 198,
+              "distinct": 181,
+              "assigned": 171
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 402,
+              "sameControl": 14,
+              "eligible": 85,
+              "newGame": 0,
+              "freshOpponent": 772,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 17,
+              "assigned": 10
+            },
+            "rate": 0.11577522004062288,
+            "weightedRate": 0.11577522004062288,
+            "extraGames": 513,
+            "decisions": 17452
+          }
+        }
+      },
+      "high": {
+        "players": 1040,
+        "weight": 1040,
+        "opportunities": {
+          "appearances": 23202,
+          "later": 11638,
+          "sameControl": 11413,
+          "eligible": 8631,
+          "newGame": 8631,
+          "freshOpponent": 1146,
+          "unique": 1146,
+          "legal": 1121
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 1040,
+              "later": 934,
+              "sameControl": 929,
+              "eligible": 903,
+              "newGame": 903,
+              "freshOpponent": 511,
+              "unique": 511,
+              "legal": 505,
+              "distinct": 505,
+              "assigned": 477
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 106,
+              "sameControl": 5,
+              "eligible": 26,
+              "newGame": 0,
+              "freshOpponent": 392,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 0,
+              "assigned": 28
+            },
+            "rate": 0.45865384615384613,
+            "weightedRate": 0.45865384615384613,
+            "extraGames": 477,
+            "decisions": 16864
+          },
+          "5": {
+            "stages": {
+              "appearances": 1040,
+              "later": 853,
+              "sameControl": 847,
+              "eligible": 798,
+              "newGame": 798,
+              "freshOpponent": 272,
+              "unique": 272,
+              "legal": 268,
+              "distinct": 262,
+              "assigned": 234
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 187,
+              "sameControl": 6,
+              "eligible": 49,
+              "newGame": 0,
+              "freshOpponent": 526,
+              "unique": 0,
+              "legal": 4,
+              "distinct": 6,
+              "assigned": 28
+            },
+            "rate": 0.225,
+            "weightedRate": 0.225,
+            "extraGames": 468,
+            "decisions": 16435
+          },
+          "6": {
+            "stages": {
+              "appearances": 1040,
+              "later": 782,
+              "sameControl": 772,
+              "eligible": 709,
+              "newGame": 709,
+              "freshOpponent": 164,
+              "unique": 164,
+              "legal": 158,
+              "distinct": 149,
+              "assigned": 138
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 258,
+              "sameControl": 10,
+              "eligible": 63,
+              "newGame": 0,
+              "freshOpponent": 545,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 9,
+              "assigned": 11
+            },
+            "rate": 0.1326923076923077,
+            "weightedRate": 0.1326923076923077,
+            "extraGames": 414,
+            "decisions": 14337
+          }
+        }
+      },
+      "beginner": {
+        "players": 866,
+        "weight": null,
+        "opportunities": {
+          "appearances": 13110,
+          "later": 4838,
+          "sameControl": 4651,
+          "eligible": 3501,
+          "newGame": 3501,
+          "freshOpponent": 687,
+          "unique": 687,
+          "legal": 594
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 866,
+              "later": 710,
+              "sameControl": 703,
+              "eligible": 655,
+              "newGame": 655,
+              "freshOpponent": 339,
+              "unique": 339,
+              "legal": 307,
+              "distinct": 307,
+              "assigned": 294
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 156,
+              "sameControl": 7,
+              "eligible": 48,
+              "newGame": 0,
+              "freshOpponent": 316,
+              "unique": 0,
+              "legal": 32,
+              "distinct": 0,
+              "assigned": 13
+            },
+            "rate": 0.3394919168591224,
+            "weightedRate": null,
+            "extraGames": 294,
+            "decisions": 8354
+          },
+          "5": {
+            "stages": {
+              "appearances": 866,
+              "later": 595,
+              "sameControl": 580,
+              "eligible": 522,
+              "newGame": 522,
+              "freshOpponent": 156,
+              "unique": 156,
+              "legal": 135,
+              "distinct": 130,
+              "assigned": 121
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 271,
+              "sameControl": 15,
+              "eligible": 58,
+              "newGame": 0,
+              "freshOpponent": 366,
+              "unique": 0,
+              "legal": 21,
+              "distinct": 5,
+              "assigned": 9
+            },
+            "rate": 0.1397228637413395,
+            "weightedRate": null,
+            "extraGames": 242,
+            "decisions": 7014
+          },
+          "6": {
+            "stages": {
+              "appearances": 866,
+              "later": 496,
+              "sameControl": 478,
+              "eligible": 406,
+              "newGame": 406,
+              "freshOpponent": 75,
+              "unique": 75,
+              "legal": 62,
+              "distinct": 56,
+              "assigned": 55
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 370,
+              "sameControl": 18,
+              "eligible": 72,
+              "newGame": 0,
+              "freshOpponent": 331,
+              "unique": 0,
+              "legal": 13,
+              "distinct": 6,
+              "assigned": 1
+            },
+            "rate": 0.06351039260969978,
+            "weightedRate": null,
+            "extraGames": 165,
+            "decisions": 4744
+          }
+        }
+      },
+      "intermediate": {
+        "players": 7062,
+        "weight": 7062,
+        "opportunities": {
+          "appearances": 122014,
+          "later": 59371,
+          "sameControl": 57916,
+          "eligible": 45040,
+          "newGame": 45040,
+          "freshOpponent": 7578,
+          "unique": 7578,
+          "legal": 7180
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 7062,
+              "later": 6154,
+              "sameControl": 6125,
+              "eligible": 5857,
+              "newGame": 5857,
+              "freshOpponent": 3326,
+              "unique": 3326,
+              "legal": 3243,
+              "distinct": 3243,
+              "assigned": 3057
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 908,
+              "sameControl": 29,
+              "eligible": 268,
+              "newGame": 0,
+              "freshOpponent": 2531,
+              "unique": 0,
+              "legal": 83,
+              "distinct": 0,
+              "assigned": 186
+            },
+            "rate": 0.4328802039082413,
+            "weightedRate": 0.4328802039082413,
+            "extraGames": 3057,
+            "decisions": 98443
+          },
+          "5": {
+            "stages": {
+              "appearances": 7062,
+              "later": 5345,
+              "sameControl": 5292,
+              "eligible": 4895,
+              "newGame": 4895,
+              "freshOpponent": 1747,
+              "unique": 1747,
+              "legal": 1665,
+              "distinct": 1619,
+              "assigned": 1498
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1717,
+              "sameControl": 53,
+              "eligible": 397,
+              "newGame": 0,
+              "freshOpponent": 3148,
+              "unique": 0,
+              "legal": 82,
+              "distinct": 46,
+              "assigned": 121
+            },
+            "rate": 0.21212121212121213,
+            "weightedRate": 0.21212121212121213,
+            "extraGames": 2996,
+            "decisions": 95375
+          },
+          "6": {
+            "stages": {
+              "appearances": 7062,
+              "later": 4684,
+              "sameControl": 4616,
+              "eligible": 4163,
+              "newGame": 4163,
+              "freshOpponent": 1005,
+              "unique": 1005,
+              "legal": 929,
+              "distinct": 851,
+              "assigned": 813
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 2378,
+              "sameControl": 68,
+              "eligible": 453,
+              "newGame": 0,
+              "freshOpponent": 3158,
+              "unique": 0,
+              "legal": 76,
+              "distinct": 78,
+              "assigned": 38
+            },
+            "rate": 0.11512319456244689,
+            "weightedRate": 0.11512319456244689,
+            "extraGames": 2439,
+            "decisions": 77776
+          }
+        }
+      }
+    },
+    "cal": {
+      "all": {
+        "players": 2317,
+        "weight": 7999.999999999682,
+        "opportunities": {
+          "appearances": 40743,
+          "later": 19511,
+          "sameControl": 18876,
+          "eligible": 14500,
+          "newGame": 14500,
+          "freshOpponent": 2501,
+          "unique": 2501,
+          "legal": 2369
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 2317,
+              "later": 2014,
+              "sameControl": 2004,
+              "eligible": 1926,
+              "newGame": 1926,
+              "freshOpponent": 1108,
+              "unique": 1108,
+              "legal": 1073,
+              "distinct": 1073,
+              "assigned": 1017
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 303,
+              "sameControl": 10,
+              "eligible": 78,
+              "newGame": 0,
+              "freshOpponent": 818,
+              "unique": 0,
+              "legal": 35,
+              "distinct": 0,
+              "assigned": 56
+            },
+            "rate": 0.438929650410013,
+            "weightedRate": 0.4430876111111328,
+            "extraGames": 1017,
+            "decisions": 32674
+          },
+          "5": {
+            "stages": {
+              "appearances": 2317,
+              "later": 1746,
+              "sameControl": 1726,
+              "eligible": 1616,
+              "newGame": 1616,
+              "freshOpponent": 574,
+              "unique": 574,
+              "legal": 543,
+              "distinct": 528,
+              "assigned": 487
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 571,
+              "sameControl": 20,
+              "eligible": 110,
+              "newGame": 0,
+              "freshOpponent": 1042,
+              "unique": 0,
+              "legal": 31,
+              "distinct": 15,
+              "assigned": 41
+            },
+            "rate": 0.2101855848079413,
+            "weightedRate": 0.21241838888889764,
+            "extraGames": 974,
+            "decisions": 31789
+          },
+          "6": {
+            "stages": {
+              "appearances": 2317,
+              "later": 1538,
+              "sameControl": 1514,
+              "eligible": 1372,
+              "newGame": 1372,
+              "freshOpponent": 314,
+              "unique": 314,
+              "legal": 296,
+              "distinct": 274,
+              "assigned": 265
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 779,
+              "sameControl": 24,
+              "eligible": 142,
+              "newGame": 0,
+              "freshOpponent": 1058,
+              "unique": 0,
+              "legal": 18,
+              "distinct": 22,
+              "assigned": 9
+            },
+            "rate": 0.11437203280103582,
+            "weightedRate": 0.11651050000000432,
+            "extraGames": 795,
+            "decisions": 25754
+          }
+        }
+      },
+      "below": {
+        "players": 45,
+        "weight": 45,
+        "opportunities": {
+          "appearances": 931,
+          "later": 442,
+          "sameControl": 393,
+          "eligible": 256,
+          "newGame": 256,
+          "freshOpponent": 58,
+          "unique": 58,
+          "legal": 44
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 45,
+              "later": 44,
+              "sameControl": 44,
+              "eligible": 41,
+              "newGame": 41,
+              "freshOpponent": 25,
+              "unique": 25,
+              "legal": 20,
+              "distinct": 20,
+              "assigned": 19
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1,
+              "sameControl": 0,
+              "eligible": 3,
+              "newGame": 0,
+              "freshOpponent": 16,
+              "unique": 0,
+              "legal": 5,
+              "distinct": 0,
+              "assigned": 1
+            },
+            "rate": 0.4222222222222222,
+            "weightedRate": 0.4222222222222222,
+            "extraGames": 19,
+            "decisions": 627
+          },
+          "5": {
+            "stages": {
+              "appearances": 45,
+              "later": 39,
+              "sameControl": 39,
+              "eligible": 34,
+              "newGame": 34,
+              "freshOpponent": 12,
+              "unique": 12,
+              "legal": 8,
+              "distinct": 8,
+              "assigned": 8
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 6,
+              "sameControl": 0,
+              "eligible": 5,
+              "newGame": 0,
+              "freshOpponent": 22,
+              "unique": 0,
+              "legal": 4,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": 0.17777777777777778,
+            "weightedRate": 0.17777777777777778,
+            "extraGames": 16,
+            "decisions": 473
+          },
+          "6": {
+            "stages": {
+              "appearances": 45,
+              "later": 30,
+              "sameControl": 30,
+              "eligible": 27,
+              "newGame": 27,
+              "freshOpponent": 9,
+              "unique": 9,
+              "legal": 7,
+              "distinct": 7,
+              "assigned": 7
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 15,
+              "sameControl": 0,
+              "eligible": 3,
+              "newGame": 0,
+              "freshOpponent": 18,
+              "unique": 0,
+              "legal": 2,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": 0.15555555555555556,
+            "weightedRate": 0.15555555555555556,
+            "extraGames": 21,
+            "decisions": 651
+          }
+        }
+      },
+      "lower": {
+        "players": 322,
+        "weight": 322,
+        "opportunities": {
+          "appearances": 4801,
+          "later": 1997,
+          "sameControl": 1887,
+          "eligible": 1438,
+          "newGame": 1438,
+          "freshOpponent": 307,
+          "unique": 307,
+          "legal": 273
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 322,
+              "later": 263,
+              "sameControl": 261,
+              "eligible": 241,
+              "newGame": 241,
+              "freshOpponent": 150,
+              "unique": 150,
+              "legal": 141,
+              "distinct": 141,
+              "assigned": 134
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 59,
+              "sameControl": 2,
+              "eligible": 20,
+              "newGame": 0,
+              "freshOpponent": 91,
+              "unique": 0,
+              "legal": 9,
+              "distinct": 0,
+              "assigned": 7
+            },
+            "rate": 0.4161490683229814,
+            "weightedRate": 0.4161490683229814,
+            "extraGames": 134,
+            "decisions": 4090
+          },
+          "5": {
+            "stages": {
+              "appearances": 322,
+              "later": 218,
+              "sameControl": 216,
+              "eligible": 200,
+              "newGame": 200,
+              "freshOpponent": 78,
+              "unique": 78,
+              "legal": 67,
+              "distinct": 64,
+              "assigned": 62
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 104,
+              "sameControl": 2,
+              "eligible": 16,
+              "newGame": 0,
+              "freshOpponent": 122,
+              "unique": 0,
+              "legal": 11,
+              "distinct": 3,
+              "assigned": 2
+            },
+            "rate": 0.19254658385093168,
+            "weightedRate": 0.19254658385093168,
+            "extraGames": 124,
+            "decisions": 3804
+          },
+          "6": {
+            "stages": {
+              "appearances": 322,
+              "later": 190,
+              "sameControl": 185,
+              "eligible": 171,
+              "newGame": 171,
+              "freshOpponent": 35,
+              "unique": 35,
+              "legal": 31,
+              "distinct": 29,
+              "assigned": 29
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 132,
+              "sameControl": 5,
+              "eligible": 14,
+              "newGame": 0,
+              "freshOpponent": 136,
+              "unique": 0,
+              "legal": 4,
+              "distinct": 2,
+              "assigned": 0
+            },
+            "rate": 0.09006211180124224,
+            "weightedRate": 0.09006211180124224,
+            "extraGames": 87,
+            "decisions": 2694
+          }
+        }
+      },
+      "midLow": {
+        "players": 750,
+        "weight": 2426.0000000000173,
+        "opportunities": {
+          "appearances": 12059,
+          "later": 5879,
+          "sameControl": 5699,
+          "eligible": 4438,
+          "newGame": 4438,
+          "freshOpponent": 823,
+          "unique": 823,
+          "legal": 772
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 750,
+              "later": 656,
+              "sameControl": 651,
+              "eligible": 623,
+              "newGame": 623,
+              "freshOpponent": 347,
+              "unique": 347,
+              "legal": 332,
+              "distinct": 332,
+              "assigned": 324
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 94,
+              "sameControl": 5,
+              "eligible": 28,
+              "newGame": 0,
+              "freshOpponent": 276,
+              "unique": 0,
+              "legal": 15,
+              "distinct": 0,
+              "assigned": 8
+            },
+            "rate": 0.432,
+            "weightedRate": 0.4319999999999937,
+            "extraGames": 324,
+            "decisions": 10111
+          },
+          "5": {
+            "stages": {
+              "appearances": 750,
+              "later": 560,
+              "sameControl": 551,
+              "eligible": 511,
+              "newGame": 511,
+              "freshOpponent": 184,
+              "unique": 184,
+              "legal": 174,
+              "distinct": 172,
+              "assigned": 163
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 190,
+              "sameControl": 9,
+              "eligible": 40,
+              "newGame": 0,
+              "freshOpponent": 327,
+              "unique": 0,
+              "legal": 10,
+              "distinct": 2,
+              "assigned": 9
+            },
+            "rate": 0.21733333333333332,
+            "weightedRate": 0.21733333333333185,
+            "extraGames": 326,
+            "decisions": 10227
+          },
+          "6": {
+            "stages": {
+              "appearances": 750,
+              "later": 484,
+              "sameControl": 478,
+              "eligible": 418,
+              "newGame": 418,
+              "freshOpponent": 99,
+              "unique": 99,
+              "legal": 94,
+              "distinct": 89,
+              "assigned": 88
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 266,
+              "sameControl": 6,
+              "eligible": 60,
+              "newGame": 0,
+              "freshOpponent": 319,
+              "unique": 0,
+              "legal": 5,
+              "distinct": 5,
+              "assigned": 1
+            },
+            "rate": 0.11733333333333333,
+            "weightedRate": 0.11733333333333257,
+            "extraGames": 264,
+            "decisions": 8103
+          }
+        }
+      },
+      "midHigh": {
+        "players": 750,
+        "weight": 3196.000000000021,
+        "opportunities": {
+          "appearances": 13794,
+          "later": 6804,
+          "sameControl": 6619,
+          "eligible": 5226,
+          "newGame": 5226,
+          "freshOpponent": 826,
+          "unique": 826,
+          "legal": 803
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 750,
+              "later": 646,
+              "sameControl": 645,
+              "eligible": 627,
+              "newGame": 627,
+              "freshOpponent": 362,
+              "unique": 362,
+              "legal": 358,
+              "distinct": 358,
+              "assigned": 335
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 104,
+              "sameControl": 1,
+              "eligible": 18,
+              "newGame": 0,
+              "freshOpponent": 265,
+              "unique": 0,
+              "legal": 4,
+              "distinct": 0,
+              "assigned": 23
+            },
+            "rate": 0.44666666666666666,
+            "weightedRate": 0.44666666666666577,
+            "extraGames": 335,
+            "decisions": 10696
+          },
+          "5": {
+            "stages": {
+              "appearances": 750,
+              "later": 572,
+              "sameControl": 570,
+              "eligible": 541,
+              "newGame": 541,
+              "freshOpponent": 190,
+              "unique": 190,
+              "legal": 184,
+              "distinct": 179,
+              "assigned": 159
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 178,
+              "sameControl": 2,
+              "eligible": 29,
+              "newGame": 0,
+              "freshOpponent": 351,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 5,
+              "assigned": 20
+            },
+            "rate": 0.212,
+            "weightedRate": 0.21199999999999872,
+            "extraGames": 318,
+            "decisions": 10416
+          },
+          "6": {
+            "stages": {
+              "appearances": 750,
+              "later": 508,
+              "sameControl": 502,
+              "eligible": 469,
+              "newGame": 469,
+              "freshOpponent": 105,
+              "unique": 105,
+              "legal": 101,
+              "distinct": 94,
+              "assigned": 90
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 242,
+              "sameControl": 6,
+              "eligible": 33,
+              "newGame": 0,
+              "freshOpponent": 364,
+              "unique": 0,
+              "legal": 4,
+              "distinct": 7,
+              "assigned": 4
+            },
+            "rate": 0.12,
+            "weightedRate": 0.11999999999999911,
+            "extraGames": 270,
+            "decisions": 8784
+          }
+        }
+      },
+      "upper": {
+        "players": 266,
+        "weight": 1188.724444444438,
+        "opportunities": {
+          "appearances": 5086,
+          "later": 2276,
+          "sameControl": 2203,
+          "eligible": 1627,
+          "newGame": 1627,
+          "freshOpponent": 282,
+          "unique": 282,
+          "legal": 277
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 266,
+              "later": 244,
+              "sameControl": 242,
+              "eligible": 237,
+              "newGame": 237,
+              "freshOpponent": 136,
+              "unique": 136,
+              "legal": 135,
+              "distinct": 135,
+              "assigned": 123
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 22,
+              "sameControl": 2,
+              "eligible": 5,
+              "newGame": 0,
+              "freshOpponent": 101,
+              "unique": 0,
+              "legal": 1,
+              "distinct": 0,
+              "assigned": 12
+            },
+            "rate": 0.462406015037594,
+            "weightedRate": 0.46240601503759676,
+            "extraGames": 123,
+            "decisions": 4340
+          },
+          "5": {
+            "stages": {
+              "appearances": 266,
+              "later": 209,
+              "sameControl": 206,
+              "eligible": 195,
+              "newGame": 195,
+              "freshOpponent": 64,
+              "unique": 64,
+              "legal": 64,
+              "distinct": 62,
+              "assigned": 56
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 57,
+              "sameControl": 3,
+              "eligible": 11,
+              "newGame": 0,
+              "freshOpponent": 131,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 2,
+              "assigned": 6
+            },
+            "rate": 0.21052631578947367,
+            "weightedRate": 0.210526315789475,
+            "extraGames": 112,
+            "decisions": 4093
+          },
+          "6": {
+            "stages": {
+              "appearances": 266,
+              "later": 188,
+              "sameControl": 184,
+              "eligible": 165,
+              "newGame": 165,
+              "freshOpponent": 33,
+              "unique": 33,
+              "legal": 31,
+              "distinct": 29,
+              "assigned": 27
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 78,
+              "sameControl": 4,
+              "eligible": 19,
+              "newGame": 0,
+              "freshOpponent": 132,
+              "unique": 0,
+              "legal": 2,
+              "distinct": 2,
+              "assigned": 2
+            },
+            "rate": 0.10150375939849623,
+            "weightedRate": 0.10150375939849676,
+            "extraGames": 81,
+            "decisions": 2902
+          }
+        }
+      },
+      "high": {
+        "players": 184,
+        "weight": 822.275555555553,
+        "opportunities": {
+          "appearances": 4072,
+          "later": 2113,
+          "sameControl": 2075,
+          "eligible": 1515,
+          "newGame": 1515,
+          "freshOpponent": 205,
+          "unique": 205,
+          "legal": 200
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 184,
+              "later": 161,
+              "sameControl": 161,
+              "eligible": 157,
+              "newGame": 157,
+              "freshOpponent": 88,
+              "unique": 88,
+              "legal": 87,
+              "distinct": 87,
+              "assigned": 82
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 23,
+              "sameControl": 0,
+              "eligible": 4,
+              "newGame": 0,
+              "freshOpponent": 69,
+              "unique": 0,
+              "legal": 1,
+              "distinct": 0,
+              "assigned": 5
+            },
+            "rate": 0.44565217391304346,
+            "weightedRate": 0.4456521739130454,
+            "extraGames": 82,
+            "decisions": 2810
+          },
+          "5": {
+            "stages": {
+              "appearances": 184,
+              "later": 148,
+              "sameControl": 144,
+              "eligible": 135,
+              "newGame": 135,
+              "freshOpponent": 46,
+              "unique": 46,
+              "legal": 46,
+              "distinct": 43,
+              "assigned": 39
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 36,
+              "sameControl": 4,
+              "eligible": 9,
+              "newGame": 0,
+              "freshOpponent": 89,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 3,
+              "assigned": 4
+            },
+            "rate": 0.21195652173913043,
+            "weightedRate": 0.21195652173913118,
+            "extraGames": 78,
+            "decisions": 2776
+          },
+          "6": {
+            "stages": {
+              "appearances": 184,
+              "later": 138,
+              "sameControl": 135,
+              "eligible": 122,
+              "newGame": 122,
+              "freshOpponent": 33,
+              "unique": 33,
+              "legal": 32,
+              "distinct": 26,
+              "assigned": 24
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 46,
+              "sameControl": 3,
+              "eligible": 13,
+              "newGame": 0,
+              "freshOpponent": 89,
+              "unique": 0,
+              "legal": 1,
+              "distinct": 6,
+              "assigned": 2
+            },
+            "rate": 0.13043478260869565,
+            "weightedRate": 0.13043478260869604,
+            "extraGames": 72,
+            "decisions": 2620
+          }
+        }
+      },
+      "beginner": {
+        "players": 367,
+        "weight": 367,
+        "opportunities": {
+          "appearances": 5732,
+          "later": 2439,
+          "sameControl": 2280,
+          "eligible": 1694,
+          "newGame": 1694,
+          "freshOpponent": 365,
+          "unique": 365,
+          "legal": 317
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 367,
+              "later": 307,
+              "sameControl": 305,
+              "eligible": 282,
+              "newGame": 282,
+              "freshOpponent": 175,
+              "unique": 175,
+              "legal": 161,
+              "distinct": 161,
+              "assigned": 153
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 60,
+              "sameControl": 2,
+              "eligible": 23,
+              "newGame": 0,
+              "freshOpponent": 107,
+              "unique": 0,
+              "legal": 14,
+              "distinct": 0,
+              "assigned": 8
+            },
+            "rate": 0.41689373297002724,
+            "weightedRate": 0.41689373297002724,
+            "extraGames": 153,
+            "decisions": 4717
+          },
+          "5": {
+            "stages": {
+              "appearances": 367,
+              "later": 257,
+              "sameControl": 255,
+              "eligible": 234,
+              "newGame": 234,
+              "freshOpponent": 90,
+              "unique": 90,
+              "legal": 75,
+              "distinct": 72,
+              "assigned": 70
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 110,
+              "sameControl": 2,
+              "eligible": 21,
+              "newGame": 0,
+              "freshOpponent": 144,
+              "unique": 0,
+              "legal": 15,
+              "distinct": 3,
+              "assigned": 2
+            },
+            "rate": 0.1907356948228883,
+            "weightedRate": 0.1907356948228883,
+            "extraGames": 140,
+            "decisions": 4277
+          },
+          "6": {
+            "stages": {
+              "appearances": 367,
+              "later": 220,
+              "sameControl": 215,
+              "eligible": 198,
+              "newGame": 198,
+              "freshOpponent": 44,
+              "unique": 44,
+              "legal": 38,
+              "distinct": 36,
+              "assigned": 36
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 147,
+              "sameControl": 5,
+              "eligible": 17,
+              "newGame": 0,
+              "freshOpponent": 154,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 2,
+              "assigned": 0
+            },
+            "rate": 0.09809264305177112,
+            "weightedRate": 0.09809264305177112,
+            "extraGames": 108,
+            "decisions": 3345
+          }
+        }
+      },
+      "intermediate": {
+        "players": 1500,
+        "weight": 5621.999999999872,
+        "opportunities": {
+          "appearances": 25853,
+          "later": 12683,
+          "sameControl": 12318,
+          "eligible": 9664,
+          "newGame": 9664,
+          "freshOpponent": 1649,
+          "unique": 1649,
+          "legal": 1575
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 1500,
+              "later": 1302,
+              "sameControl": 1296,
+              "eligible": 1250,
+              "newGame": 1250,
+              "freshOpponent": 709,
+              "unique": 709,
+              "legal": 690,
+              "distinct": 690,
+              "assigned": 659
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 198,
+              "sameControl": 6,
+              "eligible": 46,
+              "newGame": 0,
+              "freshOpponent": 541,
+              "unique": 0,
+              "legal": 19,
+              "distinct": 0,
+              "assigned": 31
+            },
+            "rate": 0.43933333333333335,
+            "weightedRate": 0.44033772085854495,
+            "extraGames": 659,
+            "decisions": 20807
+          },
+          "5": {
+            "stages": {
+              "appearances": 1500,
+              "later": 1132,
+              "sameControl": 1121,
+              "eligible": 1052,
+              "newGame": 1052,
+              "freshOpponent": 374,
+              "unique": 374,
+              "legal": 358,
+              "distinct": 351,
+              "assigned": 322
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 368,
+              "sameControl": 11,
+              "eligible": 69,
+              "newGame": 0,
+              "freshOpponent": 678,
+              "unique": 0,
+              "legal": 16,
+              "distinct": 7,
+              "assigned": 29
+            },
+            "rate": 0.21466666666666667,
+            "weightedRate": 0.21430143483932673,
+            "extraGames": 644,
+            "decisions": 20643
+          },
+          "6": {
+            "stages": {
+              "appearances": 1500,
+              "later": 992,
+              "sameControl": 980,
+              "eligible": 887,
+              "newGame": 887,
+              "freshOpponent": 204,
+              "unique": 204,
+              "legal": 195,
+              "distinct": 183,
+              "assigned": 178
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 508,
+              "sameControl": 12,
+              "eligible": 93,
+              "newGame": 0,
+              "freshOpponent": 683,
+              "unique": 0,
+              "legal": 9,
+              "distinct": 12,
+              "assigned": 5
+            },
+            "rate": 0.11866666666666667,
+            "weightedRate": 0.11884928258034169,
+            "extraGames": 534,
+            "decisions": 16887
+          }
+        }
+      }
+    },
+    "fitGeneral": {
+      "all": {
+        "players": 10000,
+        "weight": 10000,
+        "opportunities": {
+          "appearances": 183816,
+          "later": 90149,
+          "sameControl": 87997,
+          "eligible": 67882,
+          "newGame": 67882,
+          "freshOpponent": 10712,
+          "unique": 10712,
+          "legal": 10191
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 10000,
+              "later": 8777,
+              "sameControl": 8726,
+              "eligible": 8362,
+              "newGame": 8362,
+              "freshOpponent": 4702,
+              "unique": 4702,
+              "legal": 4583,
+              "distinct": 4583,
+              "assigned": 4300
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1223,
+              "sameControl": 51,
+              "eligible": 364,
+              "newGame": 0,
+              "freshOpponent": 3660,
+              "unique": 0,
+              "legal": 119,
+              "distinct": 0,
+              "assigned": 283
+            },
+            "rate": 0.43,
+            "weightedRate": 0.43,
+            "extraGames": 4300,
+            "decisions": 140599
+          },
+          "5": {
+            "stages": {
+              "appearances": 10000,
+              "later": 7703,
+              "sameControl": 7626,
+              "eligible": 7071,
+              "newGame": 7071,
+              "freshOpponent": 2450,
+              "unique": 2450,
+              "legal": 2342,
+              "distinct": 2272,
+              "assigned": 2094
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 2297,
+              "sameControl": 77,
+              "eligible": 555,
+              "newGame": 0,
+              "freshOpponent": 4621,
+              "unique": 0,
+              "legal": 108,
+              "distinct": 70,
+              "assigned": 178
+            },
+            "rate": 0.2094,
+            "weightedRate": 0.2094,
+            "extraGames": 4188,
+            "decisions": 135876
+          },
+          "6": {
+            "stages": {
+              "appearances": 10000,
+              "later": 6807,
+              "sameControl": 6708,
+              "eligible": 6068,
+              "newGame": 6068,
+              "freshOpponent": 1414,
+              "unique": 1414,
+              "legal": 1318,
+              "distinct": 1211,
+              "assigned": 1152
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 3193,
+              "sameControl": 99,
+              "eligible": 640,
+              "newGame": 0,
+              "freshOpponent": 4654,
+              "unique": 0,
+              "legal": 96,
+              "distinct": 107,
+              "assigned": 59
+            },
+            "rate": 0.1152,
+            "weightedRate": 0.1152,
+            "extraGames": 3456,
+            "decisions": 112198
+          }
+        }
+      },
+      "below": {
+        "players": 63,
+        "weight": 63,
+        "opportunities": {
+          "appearances": 903,
+          "later": 345,
+          "sameControl": 299,
+          "eligible": 207,
+          "newGame": 207,
+          "freshOpponent": 40,
+          "unique": 40,
+          "legal": 30
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 63,
+              "later": 53,
+              "sameControl": 52,
+              "eligible": 50,
+              "newGame": 50,
+              "freshOpponent": 22,
+              "unique": 22,
+              "legal": 17,
+              "distinct": 17,
+              "assigned": 16
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 10,
+              "sameControl": 1,
+              "eligible": 2,
+              "newGame": 0,
+              "freshOpponent": 28,
+              "unique": 0,
+              "legal": 5,
+              "distinct": 0,
+              "assigned": 1
+            },
+            "rate": 0.25396825396825395,
+            "weightedRate": 0.25396825396825395,
+            "extraGames": 16,
+            "decisions": 456
+          },
+          "5": {
+            "stages": {
+              "appearances": 63,
+              "later": 46,
+              "sameControl": 43,
+              "eligible": 37,
+              "newGame": 37,
+              "freshOpponent": 9,
+              "unique": 9,
+              "legal": 7,
+              "distinct": 6,
+              "assigned": 6
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 17,
+              "sameControl": 3,
+              "eligible": 6,
+              "newGame": 0,
+              "freshOpponent": 28,
+              "unique": 0,
+              "legal": 2,
+              "distinct": 1,
+              "assigned": 0
+            },
+            "rate": 0.09523809523809523,
+            "weightedRate": 0.09523809523809523,
+            "extraGames": 12,
+            "decisions": 331
+          },
+          "6": {
+            "stages": {
+              "appearances": 63,
+              "later": 38,
+              "sameControl": 35,
+              "eligible": 25,
+              "newGame": 25,
+              "freshOpponent": 5,
+              "unique": 5,
+              "legal": 5,
+              "distinct": 4,
+              "assigned": 4
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 25,
+              "sameControl": 3,
+              "eligible": 10,
+              "newGame": 0,
+              "freshOpponent": 20,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 1,
+              "assigned": 0
+            },
+            "rate": 0.06349206349206349,
+            "weightedRate": 0.06349206349206349,
+            "extraGames": 12,
+            "decisions": 337
+          }
+        }
+      },
+      "lower": {
+        "players": 358,
+        "weight": 358,
+        "opportunities": {
+          "appearances": 5674,
+          "later": 2378,
+          "sameControl": 2318,
+          "eligible": 1787,
+          "newGame": 1787,
+          "freshOpponent": 326,
+          "unique": 326,
+          "legal": 283
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 358,
+              "later": 302,
+              "sameControl": 299,
+              "eligible": 286,
+              "newGame": 286,
+              "freshOpponent": 158,
+              "unique": 158,
+              "legal": 145,
+              "distinct": 145,
+              "assigned": 138
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 56,
+              "sameControl": 3,
+              "eligible": 13,
+              "newGame": 0,
+              "freshOpponent": 128,
+              "unique": 0,
+              "legal": 13,
+              "distinct": 0,
+              "assigned": 7
+            },
+            "rate": 0.3854748603351955,
+            "weightedRate": 0.3854748603351955,
+            "extraGames": 138,
+            "decisions": 3893
+          },
+          "5": {
+            "stages": {
+              "appearances": 358,
+              "later": 266,
+              "sameControl": 264,
+              "eligible": 241,
+              "newGame": 241,
+              "freshOpponent": 74,
+              "unique": 74,
+              "legal": 63,
+              "distinct": 59,
+              "assigned": 54
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 92,
+              "sameControl": 2,
+              "eligible": 23,
+              "newGame": 0,
+              "freshOpponent": 167,
+              "unique": 0,
+              "legal": 11,
+              "distinct": 4,
+              "assigned": 5
+            },
+            "rate": 0.15083798882681565,
+            "weightedRate": 0.15083798882681565,
+            "extraGames": 108,
+            "decisions": 3248
+          },
+          "6": {
+            "stages": {
+              "appearances": 358,
+              "later": 228,
+              "sameControl": 224,
+              "eligible": 195,
+              "newGame": 195,
+              "freshOpponent": 36,
+              "unique": 36,
+              "legal": 28,
+              "distinct": 26,
+              "assigned": 26
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 130,
+              "sameControl": 4,
+              "eligible": 29,
+              "newGame": 0,
+              "freshOpponent": 159,
+              "unique": 0,
+              "legal": 8,
+              "distinct": 2,
+              "assigned": 0
+            },
+            "rate": 0.07262569832402235,
+            "weightedRate": 0.07262569832402235,
+            "extraGames": 78,
+            "decisions": 2296
+          }
+        }
+      },
+      "midLow": {
+        "players": 2903,
+        "weight": 2903,
+        "opportunities": {
+          "appearances": 44901,
+          "later": 21058,
+          "sameControl": 20491,
+          "eligible": 15835,
+          "newGame": 15835,
+          "freshOpponent": 3022,
+          "unique": 3022,
+          "legal": 2805
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 2903,
+              "later": 2486,
+              "sameControl": 2473,
+              "eligible": 2334,
+              "newGame": 2334,
+              "freshOpponent": 1348,
+              "unique": 1348,
+              "legal": 1296,
+              "distinct": 1296,
+              "assigned": 1233
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 417,
+              "sameControl": 13,
+              "eligible": 139,
+              "newGame": 0,
+              "freshOpponent": 986,
+              "unique": 0,
+              "legal": 52,
+              "distinct": 0,
+              "assigned": 63
+            },
+            "rate": 0.4247330347915949,
+            "weightedRate": 0.4247330347915949,
+            "extraGames": 1233,
+            "decisions": 39330
+          },
+          "5": {
+            "stages": {
+              "appearances": 2903,
+              "later": 2108,
+              "sameControl": 2085,
+              "eligible": 1902,
+              "newGame": 1902,
+              "freshOpponent": 699,
+              "unique": 699,
+              "legal": 656,
+              "distinct": 646,
+              "assigned": 602
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 795,
+              "sameControl": 23,
+              "eligible": 183,
+              "newGame": 0,
+              "freshOpponent": 1203,
+              "unique": 0,
+              "legal": 43,
+              "distinct": 10,
+              "assigned": 44
+            },
+            "rate": 0.20737168446434723,
+            "weightedRate": 0.20737168446434723,
+            "extraGames": 1204,
+            "decisions": 36581
+          },
+          "6": {
+            "stages": {
+              "appearances": 2903,
+              "later": 1809,
+              "sameControl": 1782,
+              "eligible": 1587,
+              "newGame": 1587,
+              "freshOpponent": 386,
+              "unique": 386,
+              "legal": 354,
+              "distinct": 332,
+              "assigned": 319
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1094,
+              "sameControl": 27,
+              "eligible": 195,
+              "newGame": 0,
+              "freshOpponent": 1201,
+              "unique": 0,
+              "legal": 32,
+              "distinct": 22,
+              "assigned": 13
+            },
+            "rate": 0.10988632449190493,
+            "weightedRate": 0.10988632449190493,
+            "extraGames": 957,
+            "decisions": 29246
+          }
+        }
+      },
+      "midHigh": {
+        "players": 4159,
+        "weight": 4159,
+        "opportunities": {
+          "appearances": 77113,
+          "later": 38313,
+          "sameControl": 37425,
+          "eligible": 29205,
+          "newGame": 29205,
+          "freshOpponent": 4556,
+          "unique": 4556,
+          "legal": 4375
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 4159,
+              "later": 3668,
+              "sameControl": 3652,
+              "eligible": 3523,
+              "newGame": 3523,
+              "freshOpponent": 1978,
+              "unique": 1978,
+              "legal": 1947,
+              "distinct": 1947,
+              "assigned": 1824
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 491,
+              "sameControl": 16,
+              "eligible": 129,
+              "newGame": 0,
+              "freshOpponent": 1545,
+              "unique": 0,
+              "legal": 31,
+              "distinct": 0,
+              "assigned": 123
+            },
+            "rate": 0.43856696321231065,
+            "weightedRate": 0.43856696321231065,
+            "extraGames": 1824,
+            "decisions": 59113
+          },
+          "5": {
+            "stages": {
+              "appearances": 4159,
+              "later": 3237,
+              "sameControl": 3207,
+              "eligible": 2993,
+              "newGame": 2993,
+              "freshOpponent": 1048,
+              "unique": 1048,
+              "legal": 1009,
+              "distinct": 973,
+              "assigned": 896
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 922,
+              "sameControl": 30,
+              "eligible": 214,
+              "newGame": 0,
+              "freshOpponent": 1945,
+              "unique": 0,
+              "legal": 39,
+              "distinct": 36,
+              "assigned": 77
+            },
+            "rate": 0.21543640298148595,
+            "weightedRate": 0.21543640298148595,
+            "extraGames": 1792,
+            "decisions": 58794
+          },
+          "6": {
+            "stages": {
+              "appearances": 4159,
+              "later": 2875,
+              "sameControl": 2834,
+              "eligible": 2576,
+              "newGame": 2576,
+              "freshOpponent": 619,
+              "unique": 619,
+              "legal": 575,
+              "distinct": 519,
+              "assigned": 494
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1284,
+              "sameControl": 41,
+              "eligible": 258,
+              "newGame": 0,
+              "freshOpponent": 1957,
+              "unique": 0,
+              "legal": 44,
+              "distinct": 56,
+              "assigned": 25
+            },
+            "rate": 0.11877855253666747,
+            "weightedRate": 0.11877855253666747,
+            "extraGames": 1482,
+            "decisions": 48530
+          }
+        }
+      },
+      "upper": {
+        "players": 1477,
+        "weight": 1477,
+        "opportunities": {
+          "appearances": 32023,
+          "later": 16417,
+          "sameControl": 16051,
+          "eligible": 12217,
+          "newGame": 12217,
+          "freshOpponent": 1622,
+          "unique": 1622,
+          "legal": 1577
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 1477,
+              "later": 1334,
+              "sameControl": 1321,
+              "eligible": 1266,
+              "newGame": 1266,
+              "freshOpponent": 685,
+              "unique": 685,
+              "legal": 673,
+              "distinct": 673,
+              "assigned": 612
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 143,
+              "sameControl": 13,
+              "eligible": 55,
+              "newGame": 0,
+              "freshOpponent": 581,
+              "unique": 0,
+              "legal": 12,
+              "distinct": 0,
+              "assigned": 61
+            },
+            "rate": 0.4143534190927556,
+            "weightedRate": 0.4143534190927556,
+            "extraGames": 612,
+            "decisions": 20943
+          },
+          "5": {
+            "stages": {
+              "appearances": 1477,
+              "later": 1193,
+              "sameControl": 1180,
+              "eligible": 1100,
+              "newGame": 1100,
+              "freshOpponent": 348,
+              "unique": 348,
+              "legal": 339,
+              "distinct": 326,
+              "assigned": 302
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 284,
+              "sameControl": 13,
+              "eligible": 80,
+              "newGame": 0,
+              "freshOpponent": 752,
+              "unique": 0,
+              "legal": 9,
+              "distinct": 13,
+              "assigned": 24
+            },
+            "rate": 0.20446851726472579,
+            "weightedRate": 0.20446851726472579,
+            "extraGames": 604,
+            "decisions": 20487
+          },
+          "6": {
+            "stages": {
+              "appearances": 1477,
+              "later": 1075,
+              "sameControl": 1061,
+              "eligible": 976,
+              "newGame": 976,
+              "freshOpponent": 204,
+              "unique": 204,
+              "legal": 198,
+              "distinct": 181,
+              "assigned": 171
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 402,
+              "sameControl": 14,
+              "eligible": 85,
+              "newGame": 0,
+              "freshOpponent": 772,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 17,
+              "assigned": 10
+            },
+            "rate": 0.11577522004062288,
+            "weightedRate": 0.11577522004062288,
+            "extraGames": 513,
+            "decisions": 17452
+          }
+        }
+      },
+      "high": {
+        "players": 1040,
+        "weight": 1040,
+        "opportunities": {
+          "appearances": 23202,
+          "later": 11638,
+          "sameControl": 11413,
+          "eligible": 8631,
+          "newGame": 8631,
+          "freshOpponent": 1146,
+          "unique": 1146,
+          "legal": 1121
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 1040,
+              "later": 934,
+              "sameControl": 929,
+              "eligible": 903,
+              "newGame": 903,
+              "freshOpponent": 511,
+              "unique": 511,
+              "legal": 505,
+              "distinct": 505,
+              "assigned": 477
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 106,
+              "sameControl": 5,
+              "eligible": 26,
+              "newGame": 0,
+              "freshOpponent": 392,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 0,
+              "assigned": 28
+            },
+            "rate": 0.45865384615384613,
+            "weightedRate": 0.45865384615384613,
+            "extraGames": 477,
+            "decisions": 16864
+          },
+          "5": {
+            "stages": {
+              "appearances": 1040,
+              "later": 853,
+              "sameControl": 847,
+              "eligible": 798,
+              "newGame": 798,
+              "freshOpponent": 272,
+              "unique": 272,
+              "legal": 268,
+              "distinct": 262,
+              "assigned": 234
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 187,
+              "sameControl": 6,
+              "eligible": 49,
+              "newGame": 0,
+              "freshOpponent": 526,
+              "unique": 0,
+              "legal": 4,
+              "distinct": 6,
+              "assigned": 28
+            },
+            "rate": 0.225,
+            "weightedRate": 0.225,
+            "extraGames": 468,
+            "decisions": 16435
+          },
+          "6": {
+            "stages": {
+              "appearances": 1040,
+              "later": 782,
+              "sameControl": 772,
+              "eligible": 709,
+              "newGame": 709,
+              "freshOpponent": 164,
+              "unique": 164,
+              "legal": 158,
+              "distinct": 149,
+              "assigned": 138
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 258,
+              "sameControl": 10,
+              "eligible": 63,
+              "newGame": 0,
+              "freshOpponent": 545,
+              "unique": 0,
+              "legal": 6,
+              "distinct": 9,
+              "assigned": 11
+            },
+            "rate": 0.1326923076923077,
+            "weightedRate": 0.1326923076923077,
+            "extraGames": 414,
+            "decisions": 14337
+          }
+        }
+      },
+      "beginner": {
+        "players": 421,
+        "weight": 421,
+        "opportunities": {
+          "appearances": 6577,
+          "later": 2723,
+          "sameControl": 2617,
+          "eligible": 1994,
+          "newGame": 1994,
+          "freshOpponent": 366,
+          "unique": 366,
+          "legal": 313
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 421,
+              "later": 355,
+              "sameControl": 351,
+              "eligible": 336,
+              "newGame": 336,
+              "freshOpponent": 180,
+              "unique": 180,
+              "legal": 162,
+              "distinct": 162,
+              "assigned": 154
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 66,
+              "sameControl": 4,
+              "eligible": 15,
+              "newGame": 0,
+              "freshOpponent": 156,
+              "unique": 0,
+              "legal": 18,
+              "distinct": 0,
+              "assigned": 8
+            },
+            "rate": 0.3657957244655582,
+            "weightedRate": 0.3657957244655582,
+            "extraGames": 154,
+            "decisions": 4349
+          },
+          "5": {
+            "stages": {
+              "appearances": 421,
+              "later": 312,
+              "sameControl": 307,
+              "eligible": 278,
+              "newGame": 278,
+              "freshOpponent": 83,
+              "unique": 83,
+              "legal": 70,
+              "distinct": 65,
+              "assigned": 60
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 109,
+              "sameControl": 5,
+              "eligible": 29,
+              "newGame": 0,
+              "freshOpponent": 195,
+              "unique": 0,
+              "legal": 13,
+              "distinct": 5,
+              "assigned": 5
+            },
+            "rate": 0.14251781472684086,
+            "weightedRate": 0.14251781472684086,
+            "extraGames": 120,
+            "decisions": 3579
+          },
+          "6": {
+            "stages": {
+              "appearances": 421,
+              "later": 266,
+              "sameControl": 259,
+              "eligible": 220,
+              "newGame": 220,
+              "freshOpponent": 41,
+              "unique": 41,
+              "legal": 33,
+              "distinct": 30,
+              "assigned": 30
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 155,
+              "sameControl": 7,
+              "eligible": 39,
+              "newGame": 0,
+              "freshOpponent": 179,
+              "unique": 0,
+              "legal": 8,
+              "distinct": 3,
+              "assigned": 0
+            },
+            "rate": 0.07125890736342043,
+            "weightedRate": 0.07125890736342043,
+            "extraGames": 90,
+            "decisions": 2633
+          }
+        }
+      },
+      "intermediate": {
+        "players": 7062,
+        "weight": 7062,
+        "opportunities": {
+          "appearances": 122014,
+          "later": 59371,
+          "sameControl": 57916,
+          "eligible": 45040,
+          "newGame": 45040,
+          "freshOpponent": 7578,
+          "unique": 7578,
+          "legal": 7180
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 7062,
+              "later": 6154,
+              "sameControl": 6125,
+              "eligible": 5857,
+              "newGame": 5857,
+              "freshOpponent": 3326,
+              "unique": 3326,
+              "legal": 3243,
+              "distinct": 3243,
+              "assigned": 3057
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 908,
+              "sameControl": 29,
+              "eligible": 268,
+              "newGame": 0,
+              "freshOpponent": 2531,
+              "unique": 0,
+              "legal": 83,
+              "distinct": 0,
+              "assigned": 186
+            },
+            "rate": 0.4328802039082413,
+            "weightedRate": 0.4328802039082413,
+            "extraGames": 3057,
+            "decisions": 98443
+          },
+          "5": {
+            "stages": {
+              "appearances": 7062,
+              "later": 5345,
+              "sameControl": 5292,
+              "eligible": 4895,
+              "newGame": 4895,
+              "freshOpponent": 1747,
+              "unique": 1747,
+              "legal": 1665,
+              "distinct": 1619,
+              "assigned": 1498
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 1717,
+              "sameControl": 53,
+              "eligible": 397,
+              "newGame": 0,
+              "freshOpponent": 3148,
+              "unique": 0,
+              "legal": 82,
+              "distinct": 46,
+              "assigned": 121
+            },
+            "rate": 0.21212121212121213,
+            "weightedRate": 0.21212121212121213,
+            "extraGames": 2996,
+            "decisions": 95375
+          },
+          "6": {
+            "stages": {
+              "appearances": 7062,
+              "later": 4684,
+              "sameControl": 4616,
+              "eligible": 4163,
+              "newGame": 4163,
+              "freshOpponent": 1005,
+              "unique": 1005,
+              "legal": 929,
+              "distinct": 851,
+              "assigned": 813
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 2378,
+              "sameControl": 68,
+              "eligible": 453,
+              "newGame": 0,
+              "freshOpponent": 3158,
+              "unique": 0,
+              "legal": 76,
+              "distinct": 78,
+              "assigned": 38
+            },
+            "rate": 0.11512319456244689,
+            "weightedRate": 0.11512319456244689,
+            "extraGames": 2439,
+            "decisions": 77776
+          }
+        }
+      }
+    },
+    "fitSupplement": {
+      "all": {
+        "players": 445,
+        "weight": null,
+        "opportunities": {
+          "appearances": 6533,
+          "later": 2115,
+          "sameControl": 2034,
+          "eligible": 1507,
+          "newGame": 1507,
+          "freshOpponent": 321,
+          "unique": 321,
+          "legal": 281
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 445,
+              "later": 355,
+              "sameControl": 352,
+              "eligible": 319,
+              "newGame": 319,
+              "freshOpponent": 159,
+              "unique": 159,
+              "legal": 145,
+              "distinct": 145,
+              "assigned": 140
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 90,
+              "sameControl": 3,
+              "eligible": 33,
+              "newGame": 0,
+              "freshOpponent": 160,
+              "unique": 0,
+              "legal": 14,
+              "distinct": 0,
+              "assigned": 5
+            },
+            "rate": 0.3146067415730337,
+            "weightedRate": null,
+            "extraGames": 140,
+            "decisions": 4005
+          },
+          "5": {
+            "stages": {
+              "appearances": 445,
+              "later": 283,
+              "sameControl": 273,
+              "eligible": 244,
+              "newGame": 244,
+              "freshOpponent": 73,
+              "unique": 73,
+              "legal": 65,
+              "distinct": 65,
+              "assigned": 61
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 162,
+              "sameControl": 10,
+              "eligible": 29,
+              "newGame": 0,
+              "freshOpponent": 171,
+              "unique": 0,
+              "legal": 8,
+              "distinct": 0,
+              "assigned": 4
+            },
+            "rate": 0.13707865168539327,
+            "weightedRate": null,
+            "extraGames": 122,
+            "decisions": 3435
+          },
+          "6": {
+            "stages": {
+              "appearances": 445,
+              "later": 230,
+              "sameControl": 219,
+              "eligible": 186,
+              "newGame": 186,
+              "freshOpponent": 34,
+              "unique": 34,
+              "legal": 29,
+              "distinct": 26,
+              "assigned": 25
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 215,
+              "sameControl": 11,
+              "eligible": 33,
+              "newGame": 0,
+              "freshOpponent": 152,
+              "unique": 0,
+              "legal": 5,
+              "distinct": 3,
+              "assigned": 1
+            },
+            "rate": 0.056179775280898875,
+            "weightedRate": null,
+            "extraGames": 75,
+            "decisions": 2111
+          }
+        }
+      },
+      "below": {
+        "players": 76,
+        "weight": null,
+        "opportunities": {
+          "appearances": 1155,
+          "later": 352,
+          "sameControl": 335,
+          "eligible": 213,
+          "newGame": 213,
+          "freshOpponent": 42,
+          "unique": 42,
+          "legal": 37
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 76,
+              "later": 59,
+              "sameControl": 59,
+              "eligible": 52,
+              "newGame": 52,
+              "freshOpponent": 25,
+              "unique": 25,
+              "legal": 22,
+              "distinct": 22,
+              "assigned": 22
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 17,
+              "sameControl": 0,
+              "eligible": 7,
+              "newGame": 0,
+              "freshOpponent": 27,
+              "unique": 0,
+              "legal": 3,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": 0.2894736842105263,
+            "weightedRate": null,
+            "extraGames": 22,
+            "decisions": 709
+          },
+          "5": {
+            "stages": {
+              "appearances": 76,
+              "later": 47,
+              "sameControl": 44,
+              "eligible": 40,
+              "newGame": 40,
+              "freshOpponent": 9,
+              "unique": 9,
+              "legal": 8,
+              "distinct": 8,
+              "assigned": 8
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 29,
+              "sameControl": 3,
+              "eligible": 4,
+              "newGame": 0,
+              "freshOpponent": 31,
+              "unique": 0,
+              "legal": 1,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": 0.10526315789473684,
+            "weightedRate": null,
+            "extraGames": 16,
+            "decisions": 524
+          },
+          "6": {
+            "stages": {
+              "appearances": 76,
+              "later": 37,
+              "sameControl": 35,
+              "eligible": 27,
+              "newGame": 27,
+              "freshOpponent": 4,
+              "unique": 4,
+              "legal": 4,
+              "distinct": 4,
+              "assigned": 4
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 39,
+              "sameControl": 2,
+              "eligible": 8,
+              "newGame": 0,
+              "freshOpponent": 23,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": 0.05263157894736842,
+            "weightedRate": null,
+            "extraGames": 12,
+            "decisions": 382
+          }
+        }
+      },
+      "lower": {
+        "players": 369,
+        "weight": null,
+        "opportunities": {
+          "appearances": 5378,
+          "later": 1763,
+          "sameControl": 1699,
+          "eligible": 1294,
+          "newGame": 1294,
+          "freshOpponent": 279,
+          "unique": 279,
+          "legal": 244
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 369,
+              "later": 296,
+              "sameControl": 293,
+              "eligible": 267,
+              "newGame": 267,
+              "freshOpponent": 134,
+              "unique": 134,
+              "legal": 123,
+              "distinct": 123,
+              "assigned": 118
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 73,
+              "sameControl": 3,
+              "eligible": 26,
+              "newGame": 0,
+              "freshOpponent": 133,
+              "unique": 0,
+              "legal": 11,
+              "distinct": 0,
+              "assigned": 5
+            },
+            "rate": 0.31978319783197834,
+            "weightedRate": null,
+            "extraGames": 118,
+            "decisions": 3296
+          },
+          "5": {
+            "stages": {
+              "appearances": 369,
+              "later": 236,
+              "sameControl": 229,
+              "eligible": 204,
+              "newGame": 204,
+              "freshOpponent": 64,
+              "unique": 64,
+              "legal": 57,
+              "distinct": 57,
+              "assigned": 53
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 133,
+              "sameControl": 7,
+              "eligible": 25,
+              "newGame": 0,
+              "freshOpponent": 140,
+              "unique": 0,
+              "legal": 7,
+              "distinct": 0,
+              "assigned": 4
+            },
+            "rate": 0.14363143631436315,
+            "weightedRate": null,
+            "extraGames": 106,
+            "decisions": 2911
+          },
+          "6": {
+            "stages": {
+              "appearances": 369,
+              "later": 193,
+              "sameControl": 184,
+              "eligible": 159,
+              "newGame": 159,
+              "freshOpponent": 30,
+              "unique": 30,
+              "legal": 25,
+              "distinct": 22,
+              "assigned": 21
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 176,
+              "sameControl": 9,
+              "eligible": 25,
+              "newGame": 0,
+              "freshOpponent": 129,
+              "unique": 0,
+              "legal": 5,
+              "distinct": 3,
+              "assigned": 1
+            },
+            "rate": 0.056910569105691054,
+            "weightedRate": null,
+            "extraGames": 63,
+            "decisions": 1729
+          }
+        }
+      },
+      "midLow": {
+        "players": 0,
+        "weight": 0,
+        "opportunities": {
+          "appearances": 0,
+          "later": 0,
+          "sameControl": 0,
+          "eligible": 0,
+          "newGame": 0,
+          "freshOpponent": 0,
+          "unique": 0,
+          "legal": 0
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "5": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "6": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          }
+        }
+      },
+      "midHigh": {
+        "players": 0,
+        "weight": 0,
+        "opportunities": {
+          "appearances": 0,
+          "later": 0,
+          "sameControl": 0,
+          "eligible": 0,
+          "newGame": 0,
+          "freshOpponent": 0,
+          "unique": 0,
+          "legal": 0
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "5": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "6": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          }
+        }
+      },
+      "upper": {
+        "players": 0,
+        "weight": 0,
+        "opportunities": {
+          "appearances": 0,
+          "later": 0,
+          "sameControl": 0,
+          "eligible": 0,
+          "newGame": 0,
+          "freshOpponent": 0,
+          "unique": 0,
+          "legal": 0
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "5": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "6": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          }
+        }
+      },
+      "high": {
+        "players": 0,
+        "weight": 0,
+        "opportunities": {
+          "appearances": 0,
+          "later": 0,
+          "sameControl": 0,
+          "eligible": 0,
+          "newGame": 0,
+          "freshOpponent": 0,
+          "unique": 0,
+          "legal": 0
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "5": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "6": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          }
+        }
+      },
+      "beginner": {
+        "players": 445,
+        "weight": null,
+        "opportunities": {
+          "appearances": 6533,
+          "later": 2115,
+          "sameControl": 2034,
+          "eligible": 1507,
+          "newGame": 1507,
+          "freshOpponent": 321,
+          "unique": 321,
+          "legal": 281
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 445,
+              "later": 355,
+              "sameControl": 352,
+              "eligible": 319,
+              "newGame": 319,
+              "freshOpponent": 159,
+              "unique": 159,
+              "legal": 145,
+              "distinct": 145,
+              "assigned": 140
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 90,
+              "sameControl": 3,
+              "eligible": 33,
+              "newGame": 0,
+              "freshOpponent": 160,
+              "unique": 0,
+              "legal": 14,
+              "distinct": 0,
+              "assigned": 5
+            },
+            "rate": 0.3146067415730337,
+            "weightedRate": null,
+            "extraGames": 140,
+            "decisions": 4005
+          },
+          "5": {
+            "stages": {
+              "appearances": 445,
+              "later": 283,
+              "sameControl": 273,
+              "eligible": 244,
+              "newGame": 244,
+              "freshOpponent": 73,
+              "unique": 73,
+              "legal": 65,
+              "distinct": 65,
+              "assigned": 61
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 162,
+              "sameControl": 10,
+              "eligible": 29,
+              "newGame": 0,
+              "freshOpponent": 171,
+              "unique": 0,
+              "legal": 8,
+              "distinct": 0,
+              "assigned": 4
+            },
+            "rate": 0.13707865168539327,
+            "weightedRate": null,
+            "extraGames": 122,
+            "decisions": 3435
+          },
+          "6": {
+            "stages": {
+              "appearances": 445,
+              "later": 230,
+              "sameControl": 219,
+              "eligible": 186,
+              "newGame": 186,
+              "freshOpponent": 34,
+              "unique": 34,
+              "legal": 29,
+              "distinct": 26,
+              "assigned": 25
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 215,
+              "sameControl": 11,
+              "eligible": 33,
+              "newGame": 0,
+              "freshOpponent": 152,
+              "unique": 0,
+              "legal": 5,
+              "distinct": 3,
+              "assigned": 1
+            },
+            "rate": 0.056179775280898875,
+            "weightedRate": null,
+            "extraGames": 75,
+            "decisions": 2111
+          }
+        }
+      },
+      "intermediate": {
+        "players": 0,
+        "weight": 0,
+        "opportunities": {
+          "appearances": 0,
+          "later": 0,
+          "sameControl": 0,
+          "eligible": 0,
+          "newGame": 0,
+          "freshOpponent": 0,
+          "unique": 0,
+          "legal": 0
+        },
+        "horizons": {
+          "4": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "5": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          },
+          "6": {
+            "stages": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "lost": {
+              "appearances": 0,
+              "later": 0,
+              "sameControl": 0,
+              "eligible": 0,
+              "newGame": 0,
+              "freshOpponent": 0,
+              "unique": 0,
+              "legal": 0,
+              "distinct": 0,
+              "assigned": 0
+            },
+            "rate": null,
+            "weightedRate": null,
+            "extraGames": 0,
+            "decisions": 0
+          }
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "4": {
+      "distinct": [
+        "below"
+      ],
+      "assigned": [
+        "below"
+      ]
+    },
+    "5": {
+      "distinct": [
+        "below"
+      ],
+      "assigned": [
+        "below"
+      ]
+    },
+    "6": {
+      "distinct": [
+        "below"
+      ],
+      "assigned": [
+        "below"
+      ]
+    }
+  },
+  "allocation": "6b41c32f33483daff77bf6bd7d6ffde26cf9a4437cd12356db198913a163bd4b"
+}

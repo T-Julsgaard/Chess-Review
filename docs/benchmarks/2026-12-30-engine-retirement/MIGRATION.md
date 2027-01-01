@@ -4,6 +4,12 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Fifteenth round · 2027-01-01
+
+* [Score response](../../../research/experiments/E353-monotone-loss/RESULT.md) improved on all 2,242 controlled decisions before rounding. Replacing the whole one-game model increased average beginner error from 307 to 438 points. Reject the replacement.
+* [Graduated adjustments](../../../research/experiments/E352-marginal-actions/RESULT.md) reduced harmful overshoots from 26 to 18 among 58 selected players rated 1000–1399. All 22 with an already-low or tied estimate still received a cut.
+* [Cross-engine ranking](../../../research/experiments/E355-peer-transfer/RESULT.md) was unresolved with only 20 quiet pairs. RMS lagged current SF19 on a WDL incident ranking and led on both the fixed curve and legal audit. Keep the criteria separate and check which pairs they share.
+
 ## Fourteenth round · 2027-01-01
 
 * [Coverage](../../../research/RATING-COVERAGE.md) reached 115,350 newly enrolled games with engine evidence this sprint. The two latest datasets contributed 74,601 of them. A replay, a deeper search or a second engine does not add another game.
