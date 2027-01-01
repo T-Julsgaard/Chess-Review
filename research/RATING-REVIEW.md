@@ -59,6 +59,13 @@ means but lowered 15 protected displays. Even with hindsight, allowing
 plateaus and steep increases could save at most 52.3 of the required
 65.4 points at 800–999 under full protection using those two scores.
 
+[Rating changes across the three games](experiments/E400-rating-drift/RESULT.md)
+could not explain the tradeoff. Compared with the three-game E315
+average, E321 plain improved beginner errors and increased intermediate
+errors under every target within each observed range. In the two
+middle groups 1,608 of 1,669 further cuts remained even at the
+lowest of each player's three ratings.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

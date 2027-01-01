@@ -1,0 +1,3258 @@
+{
+  "raw": {
+    "third": {
+      "below": {
+        "all": {
+          "n": 63,
+          "median": 18,
+          "p90": 113,
+          "cross": 9,
+          "B": {
+            "first": 395.77703312793585,
+            "third": 399.0568463869069,
+            "best": 371.0677334082151,
+            "bias": 399.0568463869069,
+            "over300": 48,
+            "persistent": 43,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 223.5053363370546,
+            "third": 218.9503608196767,
+            "best": 194.87864222915925,
+            "bias": 218.77937468078798,
+            "over300": 18,
+            "persistent": 12,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 524.8515128041618,
+            "third": 532.146172875868,
+            "best": 502.40360474477677,
+            "bias": 496.8738702924586,
+            "over300": 43,
+            "persistent": 41,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 396.0911332481385,
+            "third": 401.2677720097766,
+            "best": 372.3302462797512,
+            "bias": 401.2677720097766,
+            "over300": 41,
+            "persistent": 37,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 172.27169679088132,
+            "third": 180.10648556723032,
+            "low": 172.1007106519926,
+            "high": 180.27747170611906
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 1
+          }
+        },
+        "stable": {
+          "n": 36,
+          "median": 12,
+          "p90": 21,
+          "cross": 3,
+          "B": {
+            "first": 401.1856978927294,
+            "third": 399.99125344828497,
+            "best": 394.65792011495165,
+            "bias": 399.99125344828497,
+            "over300": 26,
+            "persistent": 25,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 226.14587053320318,
+            "third": 224.95142608875872,
+            "best": 219.6180927554254,
+            "bias": 224.95142608875872,
+            "over300": 9,
+            "persistent": 9,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 564.9195666771521,
+            "third": 564.4473444549299,
+            "best": 559.1973444549299,
+            "bias": 503.7139269941298,
+            "over300": 26,
+            "persistent": 26,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 411.5251798078788,
+            "third": 410.33073536343437,
+            "best": 404.99740203010106,
+            "bias": 410.33073536343437,
+            "over300": 23,
+            "persistent": 23,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 175.03982735952627,
+            "third": 175.03982735952627,
+            "low": 175.03982735952627,
+            "high": 175.03982735952627
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 1
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "n": 363,
+          "median": 14,
+          "p90": 70,
+          "cross": 42,
+          "B": {
+            "first": 278.3065278639956,
+            "third": 279.2674522275362,
+            "best": 260.1657779245539,
+            "bias": 278.21372763737713,
+            "over300": 144,
+            "persistent": 133,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 152.27495313647682,
+            "third": 141.7989092904489,
+            "best": 128.37439677820115,
+            "bias": 100.50506116119875,
+            "over300": 51,
+            "persistent": 46,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 425.6903461184149,
+            "third": 426.20996509908696,
+            "best": 407.3210738405902,
+            "bias": 387.28888239575673,
+            "over300": 225,
+            "persistent": 217,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 293.34360718414894,
+            "third": 295.7827021925199,
+            "best": 276.07692879301766,
+            "bias": 291.29760596569304,
+            "over300": 174,
+            "persistent": 158,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 126.031574727519,
+            "third": 137.46854293708762,
+            "low": 121.66912073228103,
+            "high": 141.9136415604248
+          },
+          "harm": {
+            "alwaysFurther": 4,
+            "further": 5,
+            "worse": 31
+          }
+        },
+        "stable": {
+          "n": 262,
+          "median": 12,
+          "p90": 20,
+          "cross": 15,
+          "B": {
+            "first": 275.2982931733569,
+            "third": 275.1173571092723,
+            "best": 269.05897017948257,
+            "bias": 273.88492129157686,
+            "over300": 101,
+            "persistent": 98,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 140.8102159244295,
+            "third": 141.06990836223335,
+            "best": 134.81410794485816,
+            "bias": 96.09416464747882,
+            "over300": 37,
+            "persistent": 35,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 424.8106669960388,
+            "third": 425.51699041035204,
+            "best": 419.01150809841624,
+            "bias": 392.1702799826054,
+            "over300": 162,
+            "persistent": 161,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 294.43390092250087,
+            "third": 294.1395024956597,
+            "best": 288.2828849151872,
+            "bias": 288.5761312969581,
+            "over300": 124,
+            "persistent": 119,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 134.48807724892745,
+            "third": 134.04744874703897,
+            "low": 130.80793973138128,
+            "high": 137.68178473786756
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 4,
+            "worse": 24
+          }
+        }
+      },
+      "midLow": {
+        "all": {
+          "n": 2902,
+          "median": 12,
+          "p90": 33,
+          "cross": 124,
+          "B": {
+            "first": 166.02546667893716,
+            "third": 163.98552062184973,
+            "best": 155.2007910593174,
+            "bias": 135.43954884728748,
+            "over300": 390,
+            "persistent": 352,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 183.56099743486322,
+            "third": 181.57199163778535,
+            "best": 172.7076664000556,
+            "bias": 41.951325069948616,
+            "over300": 391,
+            "persistent": 368,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 327.8942954014138,
+            "third": 326.39839350610106,
+            "best": 317.0893574321245,
+            "bias": 248.11165901616192,
+            "over300": 1298,
+            "persistent": 1267,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 203.24138382506663,
+            "third": 202.05102042022918,
+            "best": 192.84441446254033,
+            "bias": 137.23139457382405,
+            "over300": 636,
+            "persistent": 592,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -17.535530755926192,
+            "third": -17.586471015935718,
+            "low": -22.801542185405527,
+            "high": -12.212208496070986
+          },
+          "harm": {
+            "alwaysFurther": 457,
+            "further": 489,
+            "worse": 1517
+          }
+        },
+        "stable": {
+          "n": 2434,
+          "median": 11,
+          "p90": 20,
+          "cross": 58,
+          "B": {
+            "first": 162.51024666690984,
+            "third": 161.95826134466841,
+            "best": 156.53462984220494,
+            "bias": 133.26922359426678,
+            "over300": 314,
+            "persistent": 296,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 180.75877990217813,
+            "third": 180.44973060443866,
+            "best": 174.90985729366818,
+            "bias": 40.904867849485846,
+            "over300": 320,
+            "persistent": 305,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 323.2501643697035,
+            "third": 322.84738693778223,
+            "best": 317.287411760669,
+            "bias": 247.95358907029828,
+            "over300": 1089,
+            "persistent": 1072,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 200.18698027736895,
+            "third": 199.73910186533928,
+            "best": 194.2871118003703,
+            "bias": 134.7699755468918,
+            "over300": 521,
+            "persistent": 498,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -18.248533235268383,
+            "third": -18.49146925977042,
+            "low": -21.521948077923913,
+            "high": -15.22850682500273
+          },
+          "harm": {
+            "alwaysFurther": 398,
+            "further": 417,
+            "worse": 1294
+          }
+        }
+      },
+      "midHigh": {
+        "all": {
+          "n": 4118,
+          "median": 12,
+          "p90": 30,
+          "cross": 163,
+          "B": {
+            "first": 130.01092601572338,
+            "third": 128.44215265457316,
+            "best": 120.45556505609359,
+            "bias": -70.33170888446249,
+            "over300": 18,
+            "persistent": 18,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 174.19380396945513,
+            "third": 173.45085702012142,
+            "best": 164.92899043367927,
+            "bias": -67.57726651052857,
+            "over300": 113,
+            "persistent": 104,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 235.34481078701307,
+            "third": 232.5785112355161,
+            "best": 225.013876624111,
+            "bias": 14.224400993150402,
+            "over300": 656,
+            "persistent": 623,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 169.44779024899017,
+            "third": 167.97224300338533,
+            "best": 159.85951925040123,
+            "bias": -70.1751147740494,
+            "over300": 119,
+            "persistent": 107,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -44.18287795373221,
+            "third": -45.0087043655485,
+            "low": -47.4973882321395,
+            "high": -41.44946252303197
+          },
+          "harm": {
+            "alwaysFurther": 1383,
+            "further": 1424,
+            "worse": 2643
+          }
+        },
+        "stable": {
+          "n": 3555,
+          "median": 11,
+          "p90": 20,
+          "cross": 91,
+          "B": {
+            "first": 128.88153877651553,
+            "third": 128.8338697904066,
+            "best": 123.01195096643167,
+            "bias": -72.43743920608662,
+            "over300": 15,
+            "persistent": 15,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 172.8560853715456,
+            "third": 173.0762865265833,
+            "best": 167.0852765802737,
+            "bias": -69.31641292295835,
+            "over300": 100,
+            "persistent": 94,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 232.3774568480839,
+            "third": 232.00095937355852,
+            "best": 226.33534199148988,
+            "bias": 13.784995723570646,
+            "over300": 562,
+            "persistent": 540,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 168.2121738300528,
+            "third": 168.29378643763957,
+            "best": 162.43112283167548,
+            "bias": -71.38581328136159,
+            "over300": 103,
+            "persistent": 92,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -43.97454659503044,
+            "third": -44.24241673617704,
+            "low": -46.14584646533027,
+            "high": -42.00080476235391
+          },
+          "harm": {
+            "alwaysFurther": 1209,
+            "further": 1231,
+            "worse": 2300
+          }
+        }
+      },
+      "upper": {
+        "all": {
+          "n": 1496,
+          "median": 12,
+          "p90": 30,
+          "cross": 130,
+          "B": {
+            "first": 229.11773675478366,
+            "third": 229.93005184143215,
+            "best": 220.52781424569972,
+            "bias": -226.862308465919,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 189.28162383377293,
+            "third": 188.39198132275052,
+            "best": 179.9493295716801,
+            "bias": -160.49694215995208,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 250.97264141704008,
+            "third": 250.38321747052825,
+            "best": 241.82579541333124,
+            "bias": -160.94961349763597,
+            "over300": 52,
+            "persistent": 50,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 242.1996976381549,
+            "third": 242.980879965211,
+            "best": 233.67222307843704,
+            "bias": -225.48392895344074,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 39.83611292101054,
+            "third": 41.53807051868129,
+            "low": 37.773736832922566,
+            "high": 43.38323251511565
+          },
+          "harm": {
+            "alwaysFurther": 292,
+            "further": 297,
+            "worse": 426
+          }
+        },
+        "stable": {
+          "n": 1275,
+          "median": 11,
+          "p90": 20,
+          "cross": 74,
+          "B": {
+            "first": 229.65586836617317,
+            "third": 229.77196869313997,
+            "best": 223.92153853747268,
+            "bias": -226.70617463987855,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 187.8109175632473,
+            "third": 187.87497790977315,
+            "best": 182.17485692486454,
+            "bias": -159.97403718029813,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 250.1093538584088,
+            "third": 250.1729058777812,
+            "best": 244.4937850899869,
+            "bias": -161.8116369115614,
+            "over300": 40,
+            "persistent": 39,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 243.6926106345292,
+            "third": 244.15348743372735,
+            "best": 238.2007078520105,
+            "bias": -226.5556054777612,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 41.84495080292605,
+            "third": 41.89699078336688,
+            "low": 39.968400413778284,
+            "high": 43.52496281143846
+          },
+          "harm": {
+            "alwaysFurther": 250,
+            "further": 252,
+            "worse": 363
+          }
+        }
+      },
+      "high": {
+        "all": {
+          "n": 1058,
+          "median": 12,
+          "p90": 31,
+          "cross": 51,
+          "B": {
+            "first": 347.8222997357385,
+            "third": 352.1956936914315,
+            "best": 340.3038927438309,
+            "bias": -352.1936450627257,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 258.31268521504893,
+            "third": 261.7275061444106,
+            "best": 250.33011458332138,
+            "bias": -260.15043325238264,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 321.5089053589854,
+            "third": 322.67659891033304,
+            "best": 312.44935246297445,
+            "bias": -286.6805290778282,
+            "over300": 13,
+            "persistent": 12,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 347.2617148324084,
+            "third": 350.18999420104,
+            "best": 339.0448492267152,
+            "bias": -349.5540163957944,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 89.5096145206898,
+            "third": 90.46818754702113,
+            "low": 88.98759308377566,
+            "high": 90.95996323724339
+          },
+          "harm": {
+            "alwaysFurther": 133,
+            "further": 134,
+            "worse": 135
+          }
+        },
+        "stable": {
+          "n": 895,
+          "median": 11,
+          "p90": 21,
+          "cross": 29,
+          "B": {
+            "first": 350.4201727302178,
+            "third": 350.8147732320845,
+            "best": 344.64149532751986,
+            "bias": -350.8123515011675,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 259.7617177596162,
+            "third": 260.1460323967753,
+            "best": 253.99465720110086,
+            "bias": -258.4040352725602,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 320.958513073242,
+            "third": 321.4315890705493,
+            "best": 315.29089816391524,
+            "bias": -283.274075951823,
+            "over300": 13,
+            "persistent": 12,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 347.3710336210343,
+            "third": 347.8920193290799,
+            "best": 341.68403642273375,
+            "bias": -347.17799972046794,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 90.65845497060154,
+            "third": 90.6687408353091,
+            "low": 90.38028558483909,
+            "high": 90.91339066799897
+          },
+          "harm": {
+            "alwaysFurther": 111,
+            "further": 111,
+            "worse": 113
+          }
+        }
+      }
+    },
+    "first": {
+      "below": {
+        "all": {
+          "n": 63,
+          "median": 21,
+          "p90": 95,
+          "cross": 9,
+          "B": {
+            "first": 409.399488905332,
+            "third": 388.06615557199876,
+            "best": 376.5899650958082,
+            "bias": 388.06615557199876,
+            "over300": 47,
+            "persistent": 43,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 222.2182063596969,
+            "third": 203.19546824463188,
+            "best": 190.5639801593072,
+            "bias": 200.88487302636355,
+            "over300": 15,
+            "persistent": 11,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 555.0416140403356,
+            "third": 534.6884717255102,
+            "best": 522.9761539940341,
+            "bias": 499.41616914210084,
+            "over300": 43,
+            "persistent": 42,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 417.67007291153493,
+            "third": 397.31512190784946,
+            "best": 385.349740266835,
+            "bias": 396.33673957820156,
+            "over300": 42,
+            "persistent": 40,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 187.18128254563524,
+            "third": 184.87068732736694,
+            "low": 184.87068732736694,
+            "high": 187.18128254563524
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 0
+          }
+        },
+        "stable": {
+          "n": 35,
+          "median": 12,
+          "p90": 21,
+          "cross": 2,
+          "B": {
+            "first": 396.2300121808165,
+            "third": 393.88715503795936,
+            "best": 389.0300121808165,
+            "bias": 393.88715503795936,
+            "over300": 25,
+            "persistent": 24,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 218.0655155516522,
+            "third": 215.72265840879504,
+            "best": 210.86551555165218,
+            "bias": 215.72265840879504,
+            "over300": 8,
+            "persistent": 8,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 559.4656899690895,
+            "third": 557.8656899690894,
+            "best": 553.0942613976608,
+            "bias": 495.3970320094095,
+            "over300": 25,
+            "persistent": 25,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 408.02717908034515,
+            "third": 405.68432193748805,
+            "best": 400.82717908034516,
+            "bias": 405.68432193748805,
+            "over300": 23,
+            "persistent": 23,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 178.16449662916435,
+            "third": 178.16449662916435,
+            "low": 178.16449662916435,
+            "high": 178.16449662916435
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 0
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "n": 358,
+          "median": 14,
+          "p90": 52,
+          "cross": 37,
+          "B": {
+            "first": 284.3397712080168,
+            "third": 280.4913487946742,
+            "best": 270.3443309510661,
+            "bias": 279.5634183389494,
+            "over300": 141,
+            "persistent": 135,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 148.7443830618362,
+            "third": 145.63495737033287,
+            "best": 135.18268697586112,
+            "bias": 102.04914071283008,
+            "over300": 53,
+            "persistent": 50,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 430.1055164310536,
+            "third": 427.98896628080655,
+            "best": 416.8618874960352,
+            "bias": 387.1795942204656,
+            "over300": 226,
+            "persistent": 224,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 299.4743642741453,
+            "third": 296.84575656766043,
+            "best": 286.2127428169833,
+            "bias": 290.9384597425848,
+            "over300": 171,
+            "persistent": 162,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 135.59538814618062,
+            "third": 134.8563914243414,
+            "low": 128.17317401165965,
+            "high": 142.15011393875074
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 5,
+            "worse": 32
+          }
+        },
+        "stable": {
+          "n": 263,
+          "median": 12,
+          "p90": 20,
+          "cross": 16,
+          "B": {
+            "first": 275.24439958014483,
+            "third": 274.26048649598283,
+            "best": 268.61936319015507,
+            "bias": 273.007504397535,
+            "over300": 99,
+            "persistent": 97,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 142.14793847301456,
+            "third": 142.04975853643919,
+            "best": 136.03420972145688,
+            "bias": 97.32235685067057,
+            "over300": 38,
+            "persistent": 36,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 424.8637981026607,
+            "third": 424.84500241653933,
+            "best": 418.71786794609375,
+            "bias": 391.4613709020386,
+            "over300": 165,
+            "persistent": 164,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 293.6236031205169,
+            "third": 292.50142674092615,
+            "best": 287.073921774828,
+            "bias": 286.95920904488116,
+            "over300": 122,
+            "persistent": 117,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 133.09646110713024,
+            "third": 132.21072795954362,
+            "low": 129.26301612767367,
+            "high": 135.9072908097227
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 4,
+            "worse": 27
+          }
+        }
+      },
+      "midLow": {
+        "all": {
+          "n": 2903,
+          "median": 12,
+          "p90": 33,
+          "cross": 125,
+          "B": {
+            "first": 165.24066509348955,
+            "third": 163.77638538482464,
+            "best": 154.86681337292106,
+            "bias": 133.86415335365714,
+            "over300": 391,
+            "persistent": 352,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 183.20213572595145,
+            "third": 181.44937738933626,
+            "best": 172.71902992764575,
+            "bias": 40.14549806598248,
+            "over300": 392,
+            "persistent": 368,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 327.3430969671703,
+            "third": 325.2024015160903,
+            "best": 316.4619640744258,
+            "bias": 247.28569873620233,
+            "over300": 1291,
+            "persistent": 1265,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 203.40388989187417,
+            "third": 202.45654010761942,
+            "best": 193.32937432112075,
+            "bias": 135.9092404728565,
+            "over300": 631,
+            "persistent": 589,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -17.961470632462017,
+            "third": -17.672992004511748,
+            "low": -23.313525021513307,
+            "high": -12.390908087936307
+          },
+          "harm": {
+            "alwaysFurther": 460,
+            "further": 495,
+            "worse": 1517
+          }
+        },
+        "stable": {
+          "n": 2434,
+          "median": 11,
+          "p90": 20,
+          "cross": 58,
+          "B": {
+            "first": 163.05762670557363,
+            "third": 162.53414358002917,
+            "best": 157.07900543279152,
+            "bias": 132.92713720699143,
+            "over300": 318,
+            "persistent": 299,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 181.20444560917218,
+            "third": 180.9027343319849,
+            "best": 175.34319350164515,
+            "bias": 39.58310190078539,
+            "over300": 320,
+            "persistent": 305,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 322.7444267379233,
+            "third": 322.15143775698743,
+            "best": 316.6824598909467,
+            "bias": 246.715569819585,
+            "over300": 1081,
+            "persistent": 1066,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 201.29256989008917,
+            "third": 200.91197448194373,
+            "best": 195.41397956144917,
+            "bias": 133.91826095115061,
+            "over300": 523,
+            "persistent": 501,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -18.146818903598657,
+            "third": -18.368590751955836,
+            "low": -21.416169983865036,
+            "high": -15.112206153842248
+          },
+          "harm": {
+            "alwaysFurther": 405,
+            "further": 424,
+            "worse": 1294
+          }
+        }
+      },
+      "midHigh": {
+        "all": {
+          "n": 4159,
+          "median": 12,
+          "p90": 30,
+          "cross": 204,
+          "B": {
+            "first": 129.13606040451253,
+            "third": 129.127100588862,
+            "best": 118.97775330171997,
+            "bias": -69.52930645166795,
+            "over300": 21,
+            "persistent": 16,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 174.16933996396915,
+            "third": 173.34017597025368,
+            "best": 163.40634448614904,
+            "bias": -65.95902190710656,
+            "over300": 113,
+            "persistent": 101,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 235.81145094930852,
+            "third": 234.3033335778058,
+            "best": 224.6840710078028,
+            "bias": 13.81753552787937,
+            "over300": 667,
+            "persistent": 623,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 167.73620236740229,
+            "third": 167.611432179261,
+            "best": 157.40710513318584,
+            "bias": -69.22943579254401,
+            "over300": 126,
+            "persistent": 103,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -45.03327955945704,
+            "third": -44.21307538139208,
+            "low": -47.940550670117254,
+            "high": -40.91663169874118
+          },
+          "harm": {
+            "alwaysFurther": 1388,
+            "further": 1428,
+            "worse": 2663
+          }
+        },
+        "stable": {
+          "n": 3564,
+          "median": 11,
+          "p90": 20,
+          "cross": 100,
+          "B": {
+            "first": 128.0488302968324,
+            "third": 128.33292858526295,
+            "best": 122.34726186471786,
+            "bias": -71.87165314939153,
+            "over300": 14,
+            "persistent": 14,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 172.28026803113866,
+            "third": 172.69024072714225,
+            "best": 166.61048096880614,
+            "bias": -68.02135907378387,
+            "over300": 100,
+            "persistent": 94,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 232.90147982014156,
+            "third": 232.82387628985407,
+            "best": 227.0070399926457,
+            "bias": 14.039282756091524,
+            "over300": 567,
+            "persistent": 543,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 167.0868609480122,
+            "third": 167.4501062503572,
+            "best": 161.44536061753644,
+            "bias": -70.61430702920093,
+            "over300": 103,
+            "persistent": 91,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -44.231437734306674,
+            "third": -44.357312141879675,
+            "low": -46.356819955566834,
+            "high": -42.16961825260999
+          },
+          "harm": {
+            "alwaysFurther": 1208,
+            "further": 1230,
+            "worse": 2309
+          }
+        }
+      },
+      "upper": {
+        "all": {
+          "n": 1477,
+          "median": 12,
+          "p90": 30,
+          "cross": 111,
+          "B": {
+            "first": 233.01714900565867,
+            "third": 233.08703488074093,
+            "best": 224.79237772024752,
+            "bias": -230.2753340954176,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 191.36648817624803,
+            "third": 190.8060121198052,
+            "best": 182.94381672437186,
+            "bias": -165.10639343774912,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 249.5910191903126,
+            "third": 248.8828341449901,
+            "best": 241.1124903036989,
+            "bias": -161.54026415427379,
+            "over300": 48,
+            "persistent": 45,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 246.44709064620147,
+            "third": 246.72275303560673,
+            "best": 238.428912144238,
+            "bias": -229.59290728296645,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 41.650660829410405,
+            "third": 42.281022760935436,
+            "low": 39.352056543650086,
+            "high": 44.34506544810028
+          },
+          "harm": {
+            "alwaysFurther": 292,
+            "further": 295,
+            "worse": 412
+          }
+        },
+        "stable": {
+          "n": 1274,
+          "median": 11,
+          "p90": 21,
+          "cross": 73,
+          "B": {
+            "first": 232.2384367453292,
+            "third": 231.99513055763887,
+            "best": 226.32378169698296,
+            "bias": -229.06299701829292,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 189.95625348655184,
+            "third": 189.89765800729168,
+            "best": 184.23636250920723,
+            "bias": -163.34067892182682,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 251.44322855014633,
+            "third": 251.3205712162073,
+            "best": 245.71520868059594,
+            "bias": -161.68199194290278,
+            "over300": 42,
+            "persistent": 41,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 246.18873265800315,
+            "third": 246.33827897656298,
+            "best": 240.54059764836617,
+            "bias": -228.70883135491133,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 42.282183258777586,
+            "third": 42.097472550347376,
+            "low": 40.342935420344745,
+            "high": 43.831902955207056
+          },
+          "harm": {
+            "alwaysFurther": 249,
+            "further": 251,
+            "worse": 356
+          }
+        }
+      },
+      "high": {
+        "all": {
+          "n": 1040,
+          "median": 12,
+          "p90": 29,
+          "cross": 33,
+          "B": {
+            "first": 351.3303718063955,
+            "third": 352.218994353675,
+            "best": 343.5227600031121,
+            "bias": -352.21691026793394,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 259.36177845875915,
+            "third": 260.3587382162837,
+            "best": 251.62179679905992,
+            "bias": -258.81018194755745,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 322.39783033494996,
+            "third": 323.2072142279427,
+            "best": 314.61048684621306,
+            "bias": -288.8650409487386,
+            "over300": 12,
+            "persistent": 11,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 349.17294324748525,
+            "third": 350.16609292464346,
+            "best": 341.4421107814207,
+            "bias": -349.5217142318039,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 91.96859334763647,
+            "third": 91.86025613739139,
+            "low": 91.64459180892746,
+            "high": 92.15733459917735
+          },
+          "harm": {
+            "alwaysFurther": 126,
+            "further": 126,
+            "worse": 129
+          }
+        },
+        "stable": {
+          "n": 887,
+          "median": 11,
+          "p90": 20,
+          "cross": 21,
+          "B": {
+            "first": 351.0197800732942,
+            "third": 350.80576366875164,
+            "best": 344.97477863539723,
+            "bias": -350.80332009584214,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 258.59016380705486,
+            "third": 258.51909458524807,
+            "best": 252.63241950054837,
+            "bias": -256.80741863543136,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 319.50123304652215,
+            "third": 319.8290827151088,
+            "best": 313.80640156442024,
+            "bias": -283.2978628335728,
+            "over300": 12,
+            "persistent": 11,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 347.4848233366246,
+            "third": 347.4308637523996,
+            "best": 341.54859484459166,
+            "bias": -346.7104042826053,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 92.42961626623934,
+            "third": 92.28666908350344,
+            "low": 92.11286136177777,
+            "high": 92.57185690791991
+          },
+          "harm": {
+            "alwaysFurther": 106,
+            "further": 106,
+            "worse": 109
+          }
+        }
+      }
+    },
+    "total": {
+      "all": {
+        "n": 10000,
+        "median": 12,
+        "p90": 31,
+        "cross": 519,
+        "B": {
+          "first": 185.39062476422788,
+          "third": 184.79238334374273,
+          "best": 175.41972857809975,
+          "bias": -48.24551319180245,
+          "over300": 600,
+          "persistent": 546,
+          "halfRemovable": false
+        },
+        "H": {
+          "first": 187.58408736928124,
+          "third": 186.5201531305407,
+          "best": 177.33059492581646,
+          "bias": -62.16165841832701,
+          "over300": 573,
+          "persistent": 530,
+          "halfRemovable": false
+        },
+        "S": {
+          "first": 282.3901910453154,
+          "third": 280.9171008427739,
+          "best": 271.86522409533313,
+          "bias": 40.63964143359722,
+          "over300": 2287,
+          "persistent": 2210,
+          "halfRemovable": false
+        },
+        "direct": {
+          "first": 214.87636088675265,
+          "third": 214.4711158772597,
+          "best": 204.98918179181368,
+          "bias": -46.6866822045233,
+          "over300": 970,
+          "persistent": 894,
+          "halfRemovable": false
+        },
+        "gain": {
+          "first": -2.193462605053027,
+          "third": -1.727769786798003,
+          "low": -5.609770078041684,
+          "high": 1.7880373826092684
+        },
+        "harm": {
+          "alwaysFurther": 2269,
+          "further": 2349,
+          "worse": 4753
+        }
+      },
+      "stable": {
+        "n": 8457,
+        "median": 11,
+        "p90": 20,
+        "cross": 270,
+        "B": {
+          "first": 182.89368989402126,
+          "third": 182.76335935095764,
+          "best": 177.00934255482503,
+          "bias": -53.21126864207777,
+          "over300": 456,
+          "persistent": 434,
+          "halfRemovable": false
+        },
+        "H": {
+          "first": 185.81641704826035,
+          "third": 185.87332458949757,
+          "best": 180.03363595726526,
+          "bias": -64.89546956278298,
+          "over300": 466,
+          "persistent": 443,
+          "halfRemovable": false
+        },
+        "S": {
+          "first": 277.9564329779053,
+          "third": 277.76176344800194,
+          "best": 272.0499882196765,
+          "bias": 37.07779062108405,
+          "over300": 1892,
+          "persistent": 1850,
+          "halfRemovable": false
+        },
+        "direct": {
+          "first": 212.70085492793936,
+          "third": 212.7166719440132,
+          "best": 206.92451332851252,
+          "bias": -51.43080283731623,
+          "over300": 771,
+          "persistent": 732,
+          "halfRemovable": false
+        },
+        "gain": {
+          "first": -2.922727154238523,
+          "third": -3.109965238539525,
+          "low": -5.203940603683661,
+          "high": -0.8446462011963178
+        },
+        "harm": {
+          "alwaysFurther": 1971,
+          "further": 2015,
+          "worse": 4095
+        }
+      }
+    },
+    "targeted": {
+      "below": {
+        "all": {
+          "n": 76,
+          "median": 17,
+          "p90": 94,
+          "cross": 10,
+          "B": {
+            "first": 389.0988227339448,
+            "third": 378.2698753655238,
+            "best": 365.20408589183955,
+            "bias": 378.2698753655238,
+            "over300": 59,
+            "persistent": 55,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 202.48896845327909,
+            "third": 191.85551910637005,
+            "best": 178.69198062192984,
+            "bias": 189.33570068779983,
+            "over300": 9,
+            "persistent": 7,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 447.0511983798487,
+            "third": 441.48274222665725,
+            "best": 425.97091767167416,
+            "bias": 405.2998704186144,
+            "over300": 44,
+            "persistent": 43,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 368.4527426221909,
+            "third": 357.1344620481998,
+            "best": 344.31333917730063,
+            "bias": 357.1344620481998,
+            "over300": 44,
+            "persistent": 42,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 186.60985428066587,
+            "third": 186.41435625915383,
+            "low": 184.74102827122178,
+            "high": 188.28318226859793
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 2
+          }
+        },
+        "stable": {
+          "n": 46,
+          "median": 13,
+          "p90": 19,
+          "cross": 3,
+          "B": {
+            "first": 382.628345133156,
+            "third": 381.128345133156,
+            "best": 375.08486687228645,
+            "bias": 381.128345133156,
+            "over300": 36,
+            "persistent": 36,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 204.99630630940354,
+            "third": 204.19195848331657,
+            "best": 197.8006541354905,
+            "bias": 202.420753633456,
+            "over300": 6,
+            "persistent": 4,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 438.9829395445342,
+            "third": 438.65685258801244,
+            "best": 432.3307656314907,
+            "bias": 404.9370614685455,
+            "over300": 25,
+            "persistent": 24,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 370.19290433763325,
+            "third": 368.69290433763325,
+            "best": 362.6494260767637,
+            "bias": 368.69290433763325,
+            "over300": 27,
+            "persistent": 27,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 177.6320388237525,
+            "third": 176.93638664983948,
+            "low": 176.93638664983948,
+            "high": 177.6320388237525
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 1
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "n": 369,
+          "median": 14,
+          "p90": 48,
+          "cross": 49,
+          "B": {
+            "first": 282.03786412892515,
+            "third": 277.09634664892155,
+            "best": 267.59324464318394,
+            "bias": 276.15532404814434,
+            "over300": 163,
+            "persistent": 153,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 155.38229218921313,
+            "third": 151.75126812117702,
+            "best": 141.84758208769924,
+            "bias": 105.53040705332616,
+            "over300": 50,
+            "persistent": 49,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 424.7675471126272,
+            "third": 421.2900979096752,
+            "best": 411.0437276602026,
+            "bias": 369.98411940577824,
+            "over300": 225,
+            "persistent": 223,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 283.05688546387603,
+            "third": 279.7010861338488,
+            "best": 269.4872141998771,
+            "bias": 270.6934914338382,
+            "over300": 165,
+            "persistent": 160,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 126.65557193971178,
+            "third": 125.34507852774423,
+            "low": 119.13687885315912,
+            "high": 132.35444625780974
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 6,
+            "worse": 46
+          }
+        },
+        "stable": {
+          "n": 273,
+          "median": 10,
+          "p90": 20,
+          "cross": 19,
+          "B": {
+            "first": 275.1417818827086,
+            "third": 273.37281552866807,
+            "best": 268.6583976067872,
+            "bias": 272.6083385298123,
+            "over300": 118,
+            "persistent": 115,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 144.42560901029876,
+            "third": 142.4562251470631,
+            "best": 137.8790706064979,
+            "bias": 99.5500389139365,
+            "over300": 36,
+            "persistent": 36,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 416.7101185609694,
+            "third": 414.99305410198014,
+            "best": 410.13180611169463,
+            "bias": 358.5387077831427,
+            "over300": 169,
+            "persistent": 169,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 277.8051998103013,
+            "third": 276.18000318898595,
+            "best": 271.387972488561,
+            "bias": 270.20147737323276,
+            "over300": 123,
+            "persistent": 120,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 130.71617287240971,
+            "third": 130.91659038160492,
+            "low": 127.34550450859446,
+            "high": 134.21314949198404
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 4,
+            "worse": 32
+          }
+        }
+      }
+    }
+  },
+  "grid": {
+    "third": {
+      "below": {
+        "all": {
+          "n": 63,
+          "median": 18,
+          "p90": 113,
+          "cross": 9,
+          "B": {
+            "first": 394.6190476190476,
+            "third": 397.984126984127,
+            "best": 369.95238095238096,
+            "bias": 397.984126984127,
+            "over300": 49,
+            "persistent": 45,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 226.3968253968254,
+            "third": 222.71428571428572,
+            "best": 198.20634920634922,
+            "bias": 221.79365079365078,
+            "over300": 19,
+            "persistent": 12,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 524.1428571428571,
+            "third": 531.984126984127,
+            "best": 501.968253968254,
+            "bias": 496.3968253968254,
+            "over300": 43,
+            "persistent": 41,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 395.41269841269843,
+            "third": 400.36507936507934,
+            "best": 371.53968253968253,
+            "bias": 400.36507936507934,
+            "over300": 43,
+            "persistent": 38,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 168.22222222222223,
+            "third": 175.26984126984127,
+            "low": 167.33333333333334,
+            "high": 176.15873015873015
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 1
+          }
+        },
+        "stable": {
+          "n": 36,
+          "median": 12,
+          "p90": 21,
+          "cross": 3,
+          "B": {
+            "first": 398.27777777777777,
+            "third": 397.0833333333333,
+            "best": 391.75,
+            "bias": 397.0833333333333,
+            "over300": 26,
+            "persistent": 25,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 231.61111111111111,
+            "third": 230.41666666666666,
+            "best": 225.08333333333334,
+            "bias": 230.41666666666666,
+            "over300": 10,
+            "persistent": 10,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 563.7777777777778,
+            "third": 563.3055555555555,
+            "best": 558.0555555555555,
+            "bias": 502.6388888888889,
+            "over300": 26,
+            "persistent": 26,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 410.77777777777777,
+            "third": 409.5833333333333,
+            "best": 404.25,
+            "bias": 409.5833333333333,
+            "over300": 24,
+            "persistent": 23,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 166.66666666666666,
+            "third": 166.66666666666666,
+            "low": 166.66666666666666,
+            "high": 166.66666666666666
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 1
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "n": 363,
+          "median": 14,
+          "p90": 70,
+          "cross": 42,
+          "B": {
+            "first": 276.6115702479339,
+            "third": 277.58953168044076,
+            "best": 258.465564738292,
+            "bias": 276.68595041322317,
+            "over300": 148,
+            "persistent": 135,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 152.86501377410468,
+            "third": 142.6473829201102,
+            "best": 129.17079889807164,
+            "bias": 100.79063360881543,
+            "over300": 52,
+            "persistent": 43,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 425.57575757575756,
+            "third": 425.87603305785126,
+            "best": 407.0771349862259,
+            "bias": 386.74104683195594,
+            "over300": 223,
+            "persistent": 215,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 292.94765840220384,
+            "third": 295.0771349862259,
+            "best": 275.5179063360882,
+            "bias": 290.73553719008265,
+            "over300": 173,
+            "persistent": 159,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 123.7465564738292,
+            "third": 134.94214876033058,
+            "low": 119.32231404958678,
+            "high": 139.267217630854
+          },
+          "harm": {
+            "alwaysFurther": 4,
+            "further": 4,
+            "worse": 27
+          }
+        },
+        "stable": {
+          "n": 262,
+          "median": 12,
+          "p90": 20,
+          "cross": 15,
+          "B": {
+            "first": 273.67175572519085,
+            "third": 273.46564885496184,
+            "best": 267.41984732824426,
+            "bias": 272.4961832061069,
+            "over300": 102,
+            "persistent": 99,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 141.45801526717557,
+            "third": 141.70229007633588,
+            "best": 135.55343511450383,
+            "bias": 96.35114503816794,
+            "over300": 39,
+            "persistent": 34,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 424.4503816793893,
+            "third": 425.0381679389313,
+            "best": 418.59923664122135,
+            "bias": 391.3893129770992,
+            "over300": 161,
+            "persistent": 159,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 293.76335877862596,
+            "third": 293.42748091603056,
+            "best": 287.58015267175574,
+            "bias": 288.3358778625954,
+            "over300": 124,
+            "persistent": 121,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 132.21374045801528,
+            "third": 131.76335877862596,
+            "low": 128.51908396946564,
+            "high": 135.21374045801528
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 3,
+            "worse": 21
+          }
+        }
+      },
+      "midLow": {
+        "all": {
+          "n": 2902,
+          "median": 12,
+          "p90": 33,
+          "cross": 124,
+          "B": {
+            "first": 166.26361130254998,
+            "third": 164.10578911095797,
+            "best": 155.40868366643693,
+            "bias": 135.5882150241213,
+            "over300": 405,
+            "persistent": 359,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 184.447622329428,
+            "third": 182.4724328049621,
+            "best": 173.6013094417643,
+            "bias": 41.704686423156446,
+            "over300": 389,
+            "persistent": 370,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 328.24086836664367,
+            "third": 326.7026188835286,
+            "best": 317.395244658856,
+            "bias": 248.2002067539628,
+            "over300": 1311,
+            "persistent": 1276,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 203.3800827015851,
+            "third": 202.14300482425912,
+            "best": 192.97932460372158,
+            "bias": 136.8631977946244,
+            "over300": 637,
+            "persistent": 591,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -18.184011026878014,
+            "third": -18.366643694004136,
+            "low": -23.587181254307374,
+            "high": -12.798070296347346
+          },
+          "harm": {
+            "alwaysFurther": 438,
+            "further": 465,
+            "worse": 1368
+          }
+        },
+        "stable": {
+          "n": 2434,
+          "median": 11,
+          "p90": 20,
+          "cross": 58,
+          "B": {
+            "first": 162.8064913722268,
+            "third": 162.13640098603122,
+            "best": 156.78553820870994,
+            "bias": 133.38044371405095,
+            "over300": 327,
+            "persistent": 303,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 181.4506984387839,
+            "third": 181.19474116680362,
+            "best": 175.61709120788825,
+            "bias": 40.69350862777321,
+            "over300": 320,
+            "persistent": 309,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 323.702958093673,
+            "third": 323.3048479868529,
+            "best": 317.73500410846344,
+            "bias": 247.9860312243221,
+            "over300": 1104,
+            "persistent": 1080,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 200.2912900575185,
+            "third": 199.84798685291702,
+            "best": 194.4165981922761,
+            "bias": 134.20213640098603,
+            "over300": 517,
+            "persistent": 493,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -18.644207066557108,
+            "third": -19.05834018077239,
+            "low": -22.019720624486443,
+            "high": -15.643385373870172
+          },
+          "harm": {
+            "alwaysFurther": 384,
+            "further": 399,
+            "worse": 1164
+          }
+        }
+      },
+      "midHigh": {
+        "all": {
+          "n": 4118,
+          "median": 12,
+          "p90": 30,
+          "cross": 163,
+          "B": {
+            "first": 130.8861097620204,
+            "third": 129.40335114133075,
+            "best": 121.3613404565323,
+            "bias": -70.60636231180185,
+            "over300": 16,
+            "persistent": 16,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 174.3810101991258,
+            "third": 173.6155900922778,
+            "best": 165.09494900437105,
+            "bias": -67.78946090335114,
+            "over300": 113,
+            "persistent": 106,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 235.94099077221952,
+            "third": 233.18188440990772,
+            "best": 225.61049052938318,
+            "bias": 14.19208353569694,
+            "over300": 659,
+            "persistent": 636,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 169.84191355026712,
+            "third": 168.42034968431278,
+            "best": 160.28241864983002,
+            "bias": -70.58207867897038,
+            "over300": 117,
+            "persistent": 112,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -43.49490043710539,
+            "third": -44.21223895094706,
+            "low": -46.6716852841185,
+            "high": -40.79553181155901
+          },
+          "harm": {
+            "alwaysFurther": 1170,
+            "further": 1204,
+            "worse": 2288
+          }
+        },
+        "stable": {
+          "n": 3555,
+          "median": 11,
+          "p90": 20,
+          "cross": 91,
+          "B": {
+            "first": 129.78649789029535,
+            "third": 129.7690576652602,
+            "best": 123.91448663853727,
+            "bias": -72.70520393811533,
+            "over300": 13,
+            "persistent": 13,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 172.9645569620253,
+            "third": 173.17440225035162,
+            "best": 167.18143459915612,
+            "bias": -69.49845288326301,
+            "over300": 97,
+            "persistent": 93,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 233.03881856540085,
+            "third": 232.67257383966245,
+            "best": 226.99549929676513,
+            "bias": 13.69423347398031,
+            "over300": 562,
+            "persistent": 549,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 168.54261603375528,
+            "third": 168.6028129395218,
+            "best": 162.74936708860758,
+            "bias": -71.81912798874824,
+            "over300": 100,
+            "persistent": 96,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -43.178059071729955,
+            "third": -43.40534458509142,
+            "low": -45.31251758087201,
+            "high": -41.22137834036568
+          },
+          "harm": {
+            "alwaysFurther": 1027,
+            "further": 1047,
+            "worse": 1997
+          }
+        }
+      },
+      "upper": {
+        "all": {
+          "n": 1496,
+          "median": 12,
+          "p90": 30,
+          "cross": 130,
+          "B": {
+            "first": 229.72326203208556,
+            "third": 230.32219251336898,
+            "best": 221.04946524064172,
+            "bias": -226.93716577540107,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 189.4331550802139,
+            "third": 188.5922459893048,
+            "best": 180.12566844919786,
+            "bias": -160.12566844919786,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 251.39705882352942,
+            "third": 250.67245989304814,
+            "best": 242.17914438502675,
+            "bias": -161.1283422459893,
+            "over300": 53,
+            "persistent": 51,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 242.39171122994654,
+            "third": 243.21122994652407,
+            "best": 233.8850267379679,
+            "bias": -225.46657754010695,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 40.29010695187166,
+            "third": 41.72994652406417,
+            "low": 38.19251336898396,
+            "high": 43.655080213903744
+          },
+          "harm": {
+            "alwaysFurther": 211,
+            "further": 214,
+            "worse": 336
+          }
+        },
+        "stable": {
+          "n": 1275,
+          "median": 11,
+          "p90": 20,
+          "cross": 74,
+          "B": {
+            "first": 230.23529411764707,
+            "third": 230.27529411764706,
+            "best": 224.4792156862745,
+            "bias": -226.84470588235294,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 187.98901960784315,
+            "third": 188.07294117647058,
+            "best": 182.35450980392156,
+            "bias": -159.62901960784313,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 250.27137254901962,
+            "third": 250.3192156862745,
+            "best": 244.63686274509803,
+            "bias": -161.9819607843137,
+            "over300": 41,
+            "persistent": 40,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 244.09725490196078,
+            "third": 244.48078431372548,
+            "best": 238.56313725490196,
+            "bias": -226.6094117647059,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 42.246274509803925,
+            "third": 42.20235294117647,
+            "low": 40.36705882352941,
+            "high": 43.88235294117647
+          },
+          "harm": {
+            "alwaysFurther": 182,
+            "further": 183,
+            "worse": 289
+          }
+        }
+      },
+      "high": {
+        "all": {
+          "n": 1058,
+          "median": 12,
+          "p90": 31,
+          "cross": 51,
+          "B": {
+            "first": 347.66540642722117,
+            "third": 352.0396975425331,
+            "best": 340.14744801512285,
+            "bias": -352.0396975425331,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 258.84877126654067,
+            "third": 262.23251417769376,
+            "best": 250.84782608695653,
+            "bias": -260.54631379962194,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 321.5992438563327,
+            "third": 322.8449905482042,
+            "best": 312.5708884688091,
+            "bias": -286.3497164461248,
+            "over300": 13,
+            "persistent": 11,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 347.0964083175803,
+            "third": 350.04725897920605,
+            "best": 338.86200378071834,
+            "bias": -349.3459357277883,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 88.81663516068053,
+            "third": 89.80718336483932,
+            "low": 88.27221172022685,
+            "high": 90.32703213610586
+          },
+          "harm": {
+            "alwaysFurther": 89,
+            "further": 90,
+            "worse": 90
+          }
+        },
+        "stable": {
+          "n": 895,
+          "median": 11,
+          "p90": 21,
+          "cross": 29,
+          "B": {
+            "first": 350.43351955307264,
+            "third": 350.82569832402237,
+            "best": 344.6536312849162,
+            "bias": -350.82569832402237,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 260.44469273743016,
+            "third": 260.8391061452514,
+            "best": 254.67932960893856,
+            "bias": -258.98212290502795,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 320.99664804469273,
+            "third": 321.4938547486033,
+            "best": 315.331843575419,
+            "bias": -282.8927374301676,
+            "over300": 13,
+            "persistent": 11,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 347.5262569832402,
+            "third": 348.02569832402236,
+            "best": 341.79441340782125,
+            "bias": -347.30614525139663,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 89.98882681564245,
+            "third": 89.98659217877095,
+            "low": 89.74525139664804,
+            "high": 90.20335195530727
+          },
+          "harm": {
+            "alwaysFurther": 72,
+            "further": 72,
+            "worse": 73
+          }
+        }
+      }
+    },
+    "first": {
+      "below": {
+        "all": {
+          "n": 63,
+          "median": 21,
+          "p90": 95,
+          "cross": 9,
+          "B": {
+            "first": 408.22222222222223,
+            "third": 386.8888888888889,
+            "best": 375.41269841269843,
+            "bias": 386.8888888888889,
+            "over300": 49,
+            "persistent": 46,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 225.71428571428572,
+            "third": 207.9047619047619,
+            "best": 194.66666666666666,
+            "bias": 204.34920634920636,
+            "over300": 16,
+            "persistent": 11,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 555.2063492063492,
+            "third": 535.1746031746031,
+            "best": 523.3015873015873,
+            "bias": 499.58730158730157,
+            "over300": 43,
+            "persistent": 42,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 417.74603174603175,
+            "third": 397.46031746031747,
+            "best": 385.46031746031747,
+            "bias": 396.41269841269843,
+            "over300": 43,
+            "persistent": 41,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 182.5079365079365,
+            "third": 178.984126984127,
+            "low": 178.984126984127,
+            "high": 182.5079365079365
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 0
+          }
+        },
+        "stable": {
+          "n": 35,
+          "median": 12,
+          "p90": 21,
+          "cross": 2,
+          "B": {
+            "first": 393.2857142857143,
+            "third": 390.9428571428571,
+            "best": 386.0857142857143,
+            "bias": 390.9428571428571,
+            "over300": 25,
+            "persistent": 24,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 223.28571428571428,
+            "third": 220.94285714285715,
+            "best": 216.0857142857143,
+            "bias": 220.94285714285715,
+            "over300": 9,
+            "persistent": 9,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 559.2285714285714,
+            "third": 557.6285714285714,
+            "best": 552.8571428571429,
+            "bias": 495.22857142857146,
+            "over300": 25,
+            "persistent": 25,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 406.14285714285717,
+            "third": 403.8,
+            "best": 398.9428571428571,
+            "bias": 403.8,
+            "over300": 23,
+            "persistent": 23,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 170,
+            "third": 170,
+            "low": 170,
+            "high": 170
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 0
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "n": 358,
+          "median": 14,
+          "p90": 52,
+          "cross": 37,
+          "B": {
+            "first": 282.6173184357542,
+            "third": 278.8212290502793,
+            "best": 268.6340782122905,
+            "bias": 278.0949720670391,
+            "over300": 144,
+            "persistent": 137,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 149.7513966480447,
+            "third": 146.07262569832403,
+            "best": 135.9832402234637,
+            "bias": 102.39664804469274,
+            "over300": 53,
+            "persistent": 49,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 430.304469273743,
+            "third": 428.1117318435754,
+            "best": 417.0027932960894,
+            "bias": 386.47486033519556,
+            "over300": 225,
+            "persistent": 222,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 299.2262569832402,
+            "third": 296.4581005586592,
+            "best": 285.8519553072626,
+            "bias": 290.52513966480444,
+            "over300": 171,
+            "persistent": 163,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 132.8659217877095,
+            "third": 132.7486033519553,
+            "low": 125.85474860335195,
+            "high": 139.44692737430168
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 4,
+            "worse": 28
+          }
+        },
+        "stable": {
+          "n": 263,
+          "median": 12,
+          "p90": 20,
+          "cross": 16,
+          "B": {
+            "first": 273.4182509505703,
+            "third": 272.4068441064639,
+            "best": 266.7794676806084,
+            "bias": 271.4182509505703,
+            "over300": 100,
+            "persistent": 99,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 142.61977186311788,
+            "third": 142.574144486692,
+            "best": 136.63117870722434,
+            "bias": 97.84410646387833,
+            "over300": 39,
+            "persistent": 37,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 424.72623574144484,
+            "third": 424.61216730038024,
+            "best": 418.5399239543726,
+            "bias": 390.6197718631179,
+            "over300": 164,
+            "persistent": 162,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 293.4334600760456,
+            "third": 292.2699619771863,
+            "best": 286.851711026616,
+            "bias": 287.1977186311787,
+            "over300": 123,
+            "persistent": 119,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 130.79847908745248,
+            "third": 129.83269961977186,
+            "low": 126.88212927756653,
+            "high": 133.41444866920153
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 3,
+            "worse": 24
+          }
+        }
+      },
+      "midLow": {
+        "all": {
+          "n": 2903,
+          "median": 12,
+          "p90": 33,
+          "cross": 125,
+          "B": {
+            "first": 165.5866345160179,
+            "third": 164.02755769893213,
+            "best": 155.17085773337925,
+            "bias": 134.05718222528418,
+            "over300": 406,
+            "persistent": 358,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 183.98759903548054,
+            "third": 182.3561832586979,
+            "best": 173.5659662418188,
+            "bias": 39.91319324836376,
+            "over300": 390,
+            "persistent": 369,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 327.6562177058216,
+            "third": 325.5494316224595,
+            "best": 316.77333792628315,
+            "bias": 247.37099552187394,
+            "over300": 1300,
+            "persistent": 1273,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 203.66724078539443,
+            "third": 202.64071650017223,
+            "best": 193.5745780227351,
+            "bias": 135.59007922838444,
+            "over300": 632,
+            "persistent": 589,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -18.400964519462626,
+            "third": -18.328625559765758,
+            "low": -23.939373062349294,
+            "high": -12.850843954529797
+          },
+          "harm": {
+            "alwaysFurther": 440,
+            "further": 473,
+            "worse": 1366
+          }
+        },
+        "stable": {
+          "n": 2434,
+          "median": 11,
+          "p90": 20,
+          "cross": 58,
+          "B": {
+            "first": 163.4774034511093,
+            "third": 162.81963845521776,
+            "best": 157.44207066557107,
+            "bias": 133.07682826622843,
+            "over300": 331,
+            "persistent": 305,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 181.86113393590796,
+            "third": 181.59778142974528,
+            "best": 176.0090386195563,
+            "bias": 39.34223500410847,
+            "over300": 320,
+            "persistent": 307,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 323.1577649958915,
+            "third": 322.58463434675434,
+            "best": 317.09819227608875,
+            "bias": 246.73746918652424,
+            "over300": 1092,
+            "persistent": 1073,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 201.39687756778966,
+            "third": 201.01766639276912,
+            "best": 195.5390304026294,
+            "bias": 133.3849630238291,
+            "over300": 519,
+            "persistent": 497,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -18.383730484798686,
+            "third": -18.778142974527526,
+            "low": -21.76253081347576,
+            "high": -15.371405094494659
+          },
+          "harm": {
+            "alwaysFurther": 389,
+            "further": 407,
+            "worse": 1162
+          }
+        }
+      },
+      "midHigh": {
+        "all": {
+          "n": 4159,
+          "median": 12,
+          "p90": 30,
+          "cross": 204,
+          "B": {
+            "first": 129.98485212791536,
+            "third": 130.00697283000721,
+            "best": 119.84948304880982,
+            "bias": -69.83577783120943,
+            "over300": 19,
+            "persistent": 14,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 174.3286847799952,
+            "third": 173.45491704736716,
+            "best": 163.5378696802116,
+            "bias": -66.15700889636932,
+            "over300": 114,
+            "persistent": 102,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 236.40418369800432,
+            "third": 234.83409473431112,
+            "best": 225.24236595335418,
+            "bias": 13.754027410435201,
+            "over300": 672,
+            "persistent": 636,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 167.95263284443377,
+            "third": 167.90406347679732,
+            "best": 157.66506371723972,
+            "bias": -69.61937965857177,
+            "over300": 124,
+            "persistent": 107,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -44.343832652079826,
+            "third": -43.44794421735994,
+            "low": -47.1310411156528,
+            "high": -40.245732147150754
+          },
+          "harm": {
+            "alwaysFurther": 1174,
+            "further": 1204,
+            "worse": 2307
+          }
+        },
+        "stable": {
+          "n": 3564,
+          "median": 11,
+          "p90": 20,
+          "cross": 100,
+          "B": {
+            "first": 128.8827160493827,
+            "third": 129.20482603815938,
+            "best": 123.18967452300785,
+            "bias": -72.12345679012346,
+            "over300": 12,
+            "persistent": 12,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 172.35521885521885,
+            "third": 172.75813692480358,
+            "best": 166.67283950617283,
+            "bias": -68.1672278338945,
+            "over300": 98,
+            "persistent": 93,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 233.52244668911337,
+            "third": 233.4539842873176,
+            "best": 227.62682379349047,
+            "bias": 13.931537598204265,
+            "over300": 571,
+            "persistent": 553,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 167.3462401795735,
+            "third": 167.67620650953984,
+            "best": 161.6885521885522,
+            "bias": -71.02918069584736,
+            "over300": 100,
+            "persistent": 94,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": -43.472502805836136,
+            "third": -43.55331088664422,
+            "low": -45.55106621773288,
+            "high": -41.415263748597084
+          },
+          "harm": {
+            "alwaysFurther": 1025,
+            "further": 1043,
+            "worse": 2005
+          }
+        }
+      },
+      "upper": {
+        "all": {
+          "n": 1477,
+          "median": 12,
+          "p90": 30,
+          "cross": 111,
+          "B": {
+            "first": 233.43601895734596,
+            "third": 233.39404197698036,
+            "best": 225.16858496953284,
+            "bias": -230.32430602572782,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 191.83547731888964,
+            "third": 191.31956668923493,
+            "best": 183.4211238997969,
+            "bias": -164.88761002031146,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 249.9993229519296,
+            "third": 249.17874069058902,
+            "best": 241.46039268788084,
+            "bias": -161.6039268788084,
+            "over300": 50,
+            "persistent": 47,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 246.8009478672986,
+            "third": 247.062288422478,
+            "best": 238.7772511848341,
+            "bias": -229.78266756939743,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 41.60054163845633,
+            "third": 42.07447528774543,
+            "low": 39.29587000677048,
+            "high": 44.199052132701425
+          },
+          "harm": {
+            "alwaysFurther": 213,
+            "further": 214,
+            "worse": 325
+          }
+        },
+        "stable": {
+          "n": 1274,
+          "median": 11,
+          "p90": 21,
+          "cross": 73,
+          "B": {
+            "first": 232.85086342229198,
+            "third": 232.5408163265306,
+            "best": 226.90580847723706,
+            "bias": -229.3116169544741,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 190.51177394034536,
+            "third": 190.45447409733123,
+            "best": 184.78649921507065,
+            "bias": -163.1813186813187,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 251.7629513343799,
+            "third": 251.59105180533751,
+            "best": 245.99764521193092,
+            "bias": -161.7684458398744,
+            "over300": 43,
+            "persistent": 42,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 246.76766091051806,
+            "third": 246.87205651491365,
+            "best": 241.0934065934066,
+            "bias": -228.99764521193092,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 42.33908948194662,
+            "third": 42.086342229199374,
+            "low": 40.417582417582416,
+            "high": 43.82103610675039
+          },
+          "harm": {
+            "alwaysFurther": 184,
+            "further": 184,
+            "worse": 285
+          }
+        }
+      },
+      "high": {
+        "all": {
+          "n": 1040,
+          "median": 12,
+          "p90": 29,
+          "cross": 33,
+          "B": {
+            "first": 351.21923076923076,
+            "third": 352.1057692307692,
+            "best": 343.4105769230769,
+            "bias": -352.1057692307692,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 259.6673076923077,
+            "third": 260.6942307692308,
+            "best": 251.9403846153846,
+            "bias": -259.125,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 322.4423076923077,
+            "third": 323.32307692307694,
+            "best": 314.6826923076923,
+            "bias": -288.5480769230769,
+            "over300": 12,
+            "persistent": 10,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 349.0269230769231,
+            "third": 350.0403846153846,
+            "best": 341.2769230769231,
+            "bias": -349.3173076923077,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 91.55192307692307,
+            "third": 91.41153846153846,
+            "low": 91.2326923076923,
+            "high": 91.70769230769231
+          },
+          "harm": {
+            "alwaysFurther": 82,
+            "further": 82,
+            "worse": 84
+          }
+        },
+        "stable": {
+          "n": 887,
+          "median": 11,
+          "p90": 20,
+          "cross": 21,
+          "B": {
+            "first": 350.98308906426155,
+            "third": 350.7666290868095,
+            "best": 344.9368658399098,
+            "bias": -350.7666290868095,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 259.03494926719276,
+            "third": 259.00789177001127,
+            "best": 253.0969560315671,
+            "bias": -257.24915445321307,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 319.4746335963923,
+            "third": 319.83089064261554,
+            "best": 313.78466741826384,
+            "bias": -282.95377677564824,
+            "over300": 12,
+            "persistent": 10,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 347.576099210823,
+            "third": 347.510710259301,
+            "best": 341.59977452085684,
+            "bias": -346.76437429537765,
+            "over300": 0,
+            "persistent": 0,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 91.94813979706878,
+            "third": 91.75873731679819,
+            "low": 91.6369785794814,
+            "high": 92.04284103720406
+          },
+          "harm": {
+            "alwaysFurther": 67,
+            "further": 67,
+            "worse": 69
+          }
+        }
+      }
+    },
+    "total": {
+      "all": {
+        "n": 10000,
+        "median": 12,
+        "p90": 31,
+        "cross": 519,
+        "B": {
+          "first": 185.8253,
+          "third": 185.1976,
+          "best": 175.8458,
+          "bias": -48.3726,
+          "over300": 618,
+          "persistent": 555,
+          "halfRemovable": false
+        },
+        "H": {
+          "first": 188.0375,
+          "third": 186.9872,
+          "best": 177.7893,
+          "bias": -62.2776,
+          "over300": 573,
+          "persistent": 531,
+          "halfRemovable": false
+        },
+        "S": {
+          "first": 282.8007,
+          "third": 281.3018,
+          "best": 272.2538,
+          "bias": 40.6374,
+          "over300": 2302,
+          "persistent": 2230,
+          "halfRemovable": false
+        },
+        "direct": {
+          "first": 215.0715,
+          "third": 214.6704,
+          "best": 205.1897,
+          "bias": -46.9626,
+          "over300": 970,
+          "persistent": 900,
+          "halfRemovable": false
+        },
+        "gain": {
+          "first": -2.2122,
+          "third": -1.7896,
+          "low": -5.626,
+          "high": 1.739
+        },
+        "harm": {
+          "alwaysFurther": 1912,
+          "further": 1977,
+          "worse": 4110
+        }
+      },
+      "stable": {
+        "n": 8457,
+        "median": 11,
+        "p90": 20,
+        "cross": 270,
+        "B": {
+          "first": 183.3853612392101,
+          "third": 183.221236845217,
+          "best": 177.48315005321035,
+          "bias": -53.36951637696583,
+          "over300": 468,
+          "persistent": 440,
+          "halfRemovable": false
+        },
+        "H": {
+          "first": 186.20361830436326,
+          "third": 186.27503842970322,
+          "best": 180.42331796145206,
+          "bias": -65.01076031689725,
+          "over300": 466,
+          "persistent": 446,
+          "halfRemovable": false
+        },
+        "S": {
+          "first": 278.3772023176067,
+          "third": 278.1846990658626,
+          "best": 272.4645855504316,
+          "bias": 37.03488234598557,
+          "over300": 1907,
+          "persistent": 1865,
+          "halfRemovable": false
+        },
+        "direct": {
+          "first": 212.92325883883174,
+          "third": 212.916164124394,
+          "best": 207.13692798864847,
+          "bias": -51.808679200662176,
+          "over300": 765,
+          "persistent": 733,
+          "halfRemovable": false
+        },
+        "gain": {
+          "first": -2.818257065153128,
+          "third": -3.0538015844862243,
+          "low": -5.110559299988175,
+          "high": -0.7697765164952111
+        },
+        "harm": {
+          "alwaysFurther": 1668,
+          "further": 1704,
+          "worse": 3545
+        }
+      }
+    },
+    "targeted": {
+      "below": {
+        "all": {
+          "n": 76,
+          "median": 17,
+          "p90": 94,
+          "cross": 10,
+          "B": {
+            "first": 385.5,
+            "third": 374.67105263157896,
+            "best": 361.60526315789474,
+            "bias": 374.67105263157896,
+            "over300": 59,
+            "persistent": 55,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 202.8421052631579,
+            "third": 192.53947368421052,
+            "best": 179.21052631578948,
+            "bias": 189.14473684210526,
+            "over300": 10,
+            "persistent": 8,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 449.42105263157896,
+            "third": 443.5394736842105,
+            "best": 428.1842105263158,
+            "bias": 404.9342105263158,
+            "over300": 46,
+            "persistent": 43,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 365.7631578947368,
+            "third": 354.9342105263158,
+            "best": 341.86842105263156,
+            "bias": 354.9342105263158,
+            "over300": 44,
+            "persistent": 42,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 182.6578947368421,
+            "third": 182.1315789473684,
+            "low": 179.76315789473685,
+            "high": 185.02631578947367
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 2
+          }
+        },
+        "stable": {
+          "n": 46,
+          "median": 13,
+          "p90": 19,
+          "cross": 3,
+          "B": {
+            "first": 378.4782608695652,
+            "third": 376.9782608695652,
+            "best": 370.9347826086956,
+            "bias": 376.9782608695652,
+            "over300": 36,
+            "persistent": 36,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 206.47826086956522,
+            "third": 205.67391304347825,
+            "best": 199.2826086956522,
+            "bias": 204.15217391304347,
+            "over300": 6,
+            "persistent": 5,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 441.4782608695652,
+            "third": 441.1521739130435,
+            "best": 434.82608695652175,
+            "bias": 404.1521739130435,
+            "over300": 26,
+            "persistent": 24,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 368.69565217391306,
+            "third": 367.19565217391306,
+            "best": 361.1521739130435,
+            "bias": 367.19565217391306,
+            "over300": 27,
+            "persistent": 27,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 172,
+            "third": 171.30434782608697,
+            "low": 171.30434782608697,
+            "high": 172
+          },
+          "harm": {
+            "alwaysFurther": 0,
+            "further": 0,
+            "worse": 1
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "n": 369,
+          "median": 14,
+          "p90": 48,
+          "cross": 49,
+          "B": {
+            "first": 282.8319783197832,
+            "third": 277.869918699187,
+            "best": 268.38482384823845,
+            "bias": 276.72628726287263,
+            "over300": 163,
+            "persistent": 156,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 154.6910569105691,
+            "third": 151.19241192411923,
+            "best": 141.26558265582656,
+            "bias": 105.04607046070461,
+            "over300": 49,
+            "persistent": 46,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 426.36043360433604,
+            "third": 423.029810298103,
+            "best": 412.70460704607046,
+            "bias": 371.5772357723577,
+            "over300": 232,
+            "persistent": 227,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 282.91327913279133,
+            "third": 279.42547425474254,
+            "best": 269.25474254742545,
+            "bias": 270.49322493224935,
+            "over300": 165,
+            "persistent": 161,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 128.1409214092141,
+            "third": 126.67750677506776,
+            "low": 120.5420054200542,
+            "high": 133.69647696476966
+          },
+          "harm": {
+            "alwaysFurther": 4,
+            "further": 6,
+            "worse": 39
+          }
+        },
+        "stable": {
+          "n": 273,
+          "median": 10,
+          "p90": 20,
+          "cross": 19,
+          "B": {
+            "first": 275.87545787545787,
+            "third": 274.02564102564105,
+            "best": 269.3772893772894,
+            "bias": 273.02930402930406,
+            "over300": 119,
+            "persistent": 116,
+            "halfRemovable": false
+          },
+          "H": {
+            "first": 143.8095238095238,
+            "third": 141.9084249084249,
+            "best": 137.35531135531136,
+            "bias": 98.85347985347985,
+            "over300": 35,
+            "persistent": 33,
+            "halfRemovable": false
+          },
+          "S": {
+            "first": 418.38827838827837,
+            "third": 416.75824175824175,
+            "best": 411.8534798534798,
+            "bias": 360.2087912087912,
+            "over300": 172,
+            "persistent": 168,
+            "halfRemovable": false
+          },
+          "direct": {
+            "first": 277.8534798534798,
+            "third": 276.3040293040293,
+            "best": 271.43223443223445,
+            "bias": 270.0989010989011,
+            "over300": 121,
+            "persistent": 119,
+            "halfRemovable": false
+          },
+          "gain": {
+            "first": 132.06593406593407,
+            "third": 132.11721611721612,
+            "low": 128.67399267399267,
+            "high": 135.36996336996336
+          },
+          "harm": {
+            "alwaysFurther": 3,
+            "further": 4,
+            "worse": 28
+          }
+        }
+      }
+    }
+  }
+}
