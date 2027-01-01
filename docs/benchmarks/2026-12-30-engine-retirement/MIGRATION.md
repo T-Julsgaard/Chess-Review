@@ -6,6 +6,8 @@
 
 ## Twentieth round · 2027-01-01
 
+* [Choice agreement](../../../research/experiments/E369-choice-evidence/RESULT.md) changed with the reviewer. On 24 synthetic SF19 games all passed 90% first-choice agreement with SF19 and only one with SF18. None of the 5,160 human games reached this threshold. Keep the engine version attached to comparisons.
+
 * [History limits](../../../research/experiments/E364-history-limits/RESULT.md) show that even a hindsight blend of the two three-game estimates leaves 343 points of error below 800. Both estimates were too high for all 57 beginners. [Explore the results](../../../research/experiments/E364-history-limits/report.html).
 * [Startup validation in Chrome](../../../research/experiments/E368-browser-identity/RESULT.md) confirmed that fallback can mix engines. In two profiles the same-build prototype prevented mismatches but deferred work during persistent failures. Require verification tied to the primary build and explicit pending status. Both real engine names matched the expected major during search-free handshakes. The failure trials used scripted responses.
 

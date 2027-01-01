@@ -75,7 +75,9 @@ The [block comparison](experiments/E364-history-limits/RESULT.md)
 found both three-game estimates too high for all 57. Even choosing
 the best blend separately with hindsight leaves 343 points of error
 for this band. Do not collect longer histories or change the defaults
-on this evidence.
+on this evidence. [E370](experiments/E370-repeat-confirmation/plan.md)
+tests whether a model trained directly on triples can lower the
+estimate safely when both sets of three support a beginner rating.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review
@@ -86,6 +88,11 @@ The extension can fall back to Moves only, which gave a median 2550
 when SF19 evaluated SF18 moves. Keep first-choice agreement, supplied
 account rating and inferred strength distinct. No precise human
 rating is implied by perfect engine play.
+[E369](experiments/E369-choice-evidence/RESULT.md) found no 90%
+first-choice matches among 5,160 focal games. Allowing near-equal
+moves below 2000 flagged 14 games with SF18 and 16 with SF19 in the
+general sample. Only six qualified with both. Keep this measure
+descriptive and separate from any exceptional performance label.
 
 [E336](experiments/E336-direction-risk/RESULT.md) tried to predict
 unsafe downward changes. Only 14 of 2,317 June calibration players
