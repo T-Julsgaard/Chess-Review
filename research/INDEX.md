@@ -357,6 +357,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E400 | [Sensitivity to rating changes](experiments/E400-rating-drift/RESULT.md) | diagnostic | D025 June fit | E321 plain gains for beginners and losses for intermediate players survive every target within the observed three-game ranges |
 | E401 | [Three-game ordering and calibration](experiments/E401-history-order/RESULT.md) | diagnostic | D025 June fit | At 800–999 ordering accounted for 4 of 135 points. Retaining both gains needs at least 364 further cuts for a monotone replacement, 168 for a cap |
 | E402 | [Training on equal displayed estimates](experiments/E402-matched-order/RESULT.md) | rejected | D025 June fit | At 800–999 ordering improved 3.30 percentage points over the trained control with an interval spanning zero. 54 further displayed cuts |
+| E403 | [Capacity of smaller matched changes](experiments/E403-cut-capacity/plan.md) | registered | D025 June fit | Check whether one step or even ideal individual reductions can retain both beginner gains with protected displays |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
