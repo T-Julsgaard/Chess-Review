@@ -39,6 +39,9 @@ the save or changing the number of analysis lines. Reloading then
 reruns the analysis and can hide the overwrite. The prototype
 preserved the replacement and loaded it without a new primary
 search. The timing was scripted. Incidence in real use is unknown.
+[The same guard](experiments/E390-line-upgrade/RESULT.md) can block
+a legitimate third analysis line in one tab and prevent later saves.
+The exception tested so far requires tagged, unchanged prior lines.
 
 [July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
 passed the locked checks. With half credit for a tie, RMS Peers

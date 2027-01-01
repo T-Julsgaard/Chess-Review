@@ -4,6 +4,10 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Twenty-sixth round · 2027-01-01
+
+* [Saving a third line](../../../research/experiments/E390-line-upgrade/RESULT.md) caused the E382 guard to report a conflict on one tab. A narrow exception passed tagged controls but rejects untagged results and score changes. Test actual search drift. Do not ship either guard.
+
 ## Twenty-fifth round · 2027-01-01
 
 * [Withholding unchanged estimates](../../../research/experiments/E389-visible-reliability/RESULT.md) failed the minimum of 30 displays below 800. Perfect selection at 70% within 200 points could show at most 17. Skip training this filter.

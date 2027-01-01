@@ -1,0 +1,221 @@
+{
+  "ref": "454deb0dc7f2e2e2b9a70a4b3501cfa52cdd3ae7",
+  "baseline": "42175aab308a0f1b3081d053a723e958d4d1659c",
+  "inputs": {
+    "analysis.js": "f8d785a397eec667844c09d5b605bbfdda359507d36285bbcb850a4aab4269c3",
+    "research/experiments/E367-verification-identity/driver.js": "9203a1fb61868ef323ba31768f5f78037a04773943597c53da5ef81b6b08e001",
+    "research/experiments/E366-browser-queue/source.mjs": "bfbd16aef092644470358adc52370467d005275eaed9926f17543ddea45113de",
+    "research/experiments/E372-saved-verification/policy.mjs": "52f43d8b6871cb3ef9c0f4850f9aa1ebf217ce50f3af31254188d99b96dbff69",
+    "research/experiments/E382-full-reviews/assemble.mjs": "60855240f4ad21438a210757f656228bacb0c529a75099558c28c7685d72d0f9",
+    "research/experiments/E382-full-reviews/policy.js": "467e5957474e3f00f2c18de59a1e897530f570149fbd3146bec42f84339fd2f9",
+    "research/experiments/E382-full-reviews/actions.js": "62d48f8007e0492c2de5d1312cbcfc99e746ef08e4c18ce45131255a87c9fffb",
+    "engine/uci.js": "f9a3847e63d93f4358fbbf1b8ba586c112b1a99f992fc4a11cbe5077a162c0dc",
+    "engine/progress.js": "6a757163a46e552f93bbd05690ddd5864afdb053e45727fb728c7df762f0e1b1",
+    "lib/chess.js": "d7b393dcb83a15697efbf09a2a9a63144b8e402bc406ed8dc78827423c4334ef",
+    "lib/game-statistics.js": "b351db9823efa3a6a10517fac085f781e6ae3dcae6b54de53ddd644a4b59c61a",
+    "lib/public-scoring.js": "36268fb6dce224d4f55cd9a2f3f3b8df195f6f5821c2ae7314d502b5ef28c705",
+    "lib/calibrated-review.js": "a94c6e27878f8277dfec6906f9d786c7156972c5e12c4ab1f40bce7a4944ed53",
+    "lib/variant.js": "ed8a442a5d394067008e54f7ae6b6d4790c280854d37c52a0aca540c7a0146d2",
+    "lib/category-badges.js": "8961365cb4f013d6ce2977026d3331ddd639501a1d94245ef76f228c9fc6f79d",
+    "lib/badge-enamel.js": "c4708e5f2466b645018a8aecd7d9113cf81659d3c6e84ce2c39d07aa9b32779e",
+    "move-grades.js": "d18a225eb0c1fea727f58f1d86c499a357bfb7292b094afe7d6ef1fa23636258",
+    "browser-compat.js": "75a6c1503ae33cd81cb3fbc8991371c680f2822661e7184e8a747ffd71c689ce",
+    "lib/brilliant-moves.js": "bdd04ca6930894cd9a6be21e69e28c12a8dc318fb793fcef2a0e478bbf357078",
+    "lib/button-preview.js": "5928fc3c570c2096d541da5549f2b9d0756817d381da28c2934d95fadb5b5328",
+    "lib/button-insights.js": "dc78320af95c4d59f06b2413587a78c35b52ed65f5d7e7e8777667701902c024",
+    "lib/move-explanation.js": "ab498e3ccbcf5da85169c899a8adedf30b229072fc59910c06f4aa82e208dbf2",
+    "lib/library-capacity.js": "86c2eb1d95e96c8328e3edb38e4b7fd169c922f006a95d75f9643424d4ca3da6",
+    "research/experiments/E390-line-upgrade/plan.md": "5705a63d06164682d2a37269921d52c4b74380a8f0584d13fddbbb10aca95175",
+    "research/experiments/E390-line-upgrade/source.mjs": "9311a7fba1136bcab5dfb92652b30223c0dc9387e20646d3fc488401d7c2fa74",
+    "research/experiments/E390-line-upgrade/driver.js": "98d1963ddf6475236a6e25eb2fd7e7de16211955e98ea7ebabce4af1975352a4",
+    "research/experiments/E390-line-upgrade/policy.mjs": "fddcf195859a716e6f9a432308a5a5d0daf0cf3478a8fc48bb468bc59099391f",
+    "research/experiments/E390-line-upgrade/study.mjs": "389f5549ca7bb223b546993ef462cab42a3c67f5a8d04254c27f015b18123b58",
+    "research/experiments/E390-line-upgrade/study.test.mjs": "e7ab07ea304ac736d3af623627e1296fcf53d38f55fb3a471595a3ab60d9e960",
+    "research/experiments/E390-line-upgrade/run.mjs": "4af579e5c9e2580650dbe1ca45a27c9053d58641349d2d5bb4738bb173282374"
+  },
+  "synthetic": true,
+  "node": "v26.13.0",
+  "digest": "40adc8763a2db6b53ac967f474bd8e210e6e653eee9fe02aa6cd485fe3d466f3",
+  "results": [
+    {
+      "scenario": "compatible",
+      "arm": "stock",
+      "afterThree": "saved",
+      "retry": null,
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    },
+    {
+      "scenario": "compatible",
+      "arm": "guarded",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "compatible",
+      "arm": "upgrade",
+      "afterThree": "saved",
+      "retry": null,
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    },
+    {
+      "scenario": "untagged",
+      "arm": "stock",
+      "afterThree": "saved",
+      "retry": null,
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    },
+    {
+      "scenario": "untagged",
+      "arm": "guarded",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "untagged",
+      "arm": "upgrade",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "drift",
+      "arm": "stock",
+      "afterThree": "saved",
+      "retry": null,
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    },
+    {
+      "scenario": "drift",
+      "arm": "guarded",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "drift",
+      "arm": "upgrade",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "wrong-major",
+      "arm": "stock",
+      "afterThree": "saved",
+      "retry": null,
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    },
+    {
+      "scenario": "wrong-major",
+      "arm": "guarded",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "wrong-major",
+      "arm": "upgrade",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "different-primary",
+      "arm": "stock",
+      "afterThree": "saved",
+      "retry": null,
+      "storedWidth": 3,
+      "primaryPreserved": false,
+      "repeatedDecisions": null,
+      "modeSaved": null
+    },
+    {
+      "scenario": "different-primary",
+      "arm": "guarded",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": null,
+      "modeSaved": null
+    },
+    {
+      "scenario": "different-primary",
+      "arm": "upgrade",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": null,
+      "modeSaved": null
+    },
+    {
+      "scenario": "quota",
+      "arm": "stock",
+      "afterThree": "failed",
+      "retry": "saved",
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    },
+    {
+      "scenario": "quota",
+      "arm": "guarded",
+      "afterThree": "changed",
+      "retry": null,
+      "storedWidth": 2,
+      "primaryPreserved": true,
+      "repeatedDecisions": 8,
+      "modeSaved": false
+    },
+    {
+      "scenario": "quota",
+      "arm": "upgrade",
+      "afterThree": "failed",
+      "retry": "saved",
+      "storedWidth": 3,
+      "primaryPreserved": true,
+      "repeatedDecisions": 0,
+      "modeSaved": true
+    }
+  ]
+}
