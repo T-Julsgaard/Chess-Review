@@ -349,6 +349,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E392 | [Thinking time and pre-move predictability](experiments/E392-time-allocation/RESULT.md) | diagnostic | D025 June fit | Timed support allowed at most 49 of 50 required pairs below 800 against 1000–1399. No effect test |
 | E393 | [Impact of the full migration](experiments/E393-default-migration/RESULT.md) | diagnostic | D004 development | Against SF18, 695 to 372 large Peers shifts. E315 further lowered 1,250 estimates below 2500 |
 | E394 | [Wider searches with both engines](experiments/E394-real-lines/RESULT.md) | reproduced | Synthetic controls | 0/148 two-line results survived widening exactly, 148/148 repeated unchanged at the same width |
+| E395 | [Repeated harms from migration](experiments/E395-repeat-harm/plan.md) | registered | D018 paired games | Count players facing lower estimates when already low in two or three individual games |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
