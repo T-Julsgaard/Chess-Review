@@ -9,6 +9,10 @@ export function invariant(sample){
 }
 export function verify(events,remaining){
   assert.equal(remaining,0);
+  return verifyTrace(events);
+}
+// Diagnostic only. Neither campaign acceptance nor replay can skip verify().
+export function verifyTrace(events){
   assert.equal(events.length,names.length*2+1);
   const views=[],ordinary=[];
   function identity(item,name,mode,restored){

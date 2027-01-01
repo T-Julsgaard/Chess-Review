@@ -6,7 +6,7 @@ import {canonical as trialCanonical} from './policy.js';
 {
   /* E382 helpers */
   let hold=null,pending=null;
-  const counts=()=>({go:probe.go,workers:probe.workers,save:probe.attempts,results:probe.results.length,
+  const counts=()=>({go:probe.go,workers:probe.workers,terminated:probe.terminated,save:probe.attempts,results:probe.results.length,
     primary:probe.primary,mounts:probe.mounts,external:probe.external});
   const owner=()=>({id:currentGameId(),...counts(),restored:S.restoredAnalysis,mode:S.settings.ratingMode,
     ordinary:S.settings.devRatingView,build:S.activeEngineBuild,decisions:[S.calibrated.w.decisions,S.calibrated.b.decisions]});

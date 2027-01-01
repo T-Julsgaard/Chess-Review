@@ -7,7 +7,7 @@ import {pools} from './reference.mjs';
 export const dir='research/experiments/E385-live-peers';
 export const baseline='42175aab308a0f1b3081d053a723e958d4d1659c';
 export const own=['plan.md','assemble.mjs','source.mjs','client.js','actions.js','gate.mjs','games.mjs','reference.mjs',
-  'independent.mjs','oracle.mjs','run.mjs','check.mjs','study.test.mjs'];
+  'independent.mjs','oracle.mjs','lifecycle.mjs','run.mjs','check.mjs','study.test.mjs'];
 const old='research/experiments/E337-peer-runtime',browser='research/experiments/E342-browser-peers/flow.mjs';
 export const prior=[old+'/runtime.mjs',old+'/reference.mjs',browser];
 const get=name=>read(dir+'/'+name);
@@ -34,7 +34,13 @@ export function build(stock=assembled(read('analysis.js'),'stock')){
   const analysis=change(body,'function resetReviewGame() {','function resetReviewGame() {\n  probe.peers?.reset();');
   const tabs=change(between(controller,'let sequence=0;','async function seed('),
     '  const ticket=crypto.randomUUID()', '  const {pgn}=game(name);\n  const ticket=crypto.randomUUID()');
-  return {'analysis.js':analysis,'client.js':change(get('client.js'),'/* E382 controller */',tabs),
+  const instrumented=change(change(read(app+'/probe.js'),'workers:0,go:0','workers:0,terminated:0,go:0'),
+    '  postMessage(message,...args) {',`  terminate(){
+    if(this.stockfish&&!this.probeClosed){this.probeClosed=true;probe.terminated++;}
+    return super.terminate();
+  }
+  postMessage(message,...args) {`);
+  return {'analysis.js':analysis,'client.js':change(get('client.js'),'/* E382 controller */',tabs),'probe.js':instrumented,
     'games.mjs':get('games.mjs'),'gate.mjs':change(get('gate.mjs'),'../E342-browser-peers/flow.mjs','./flow.mjs'),
     'flow.mjs':read(browser),'synthetic.bin':bytes,
     'reference.mjs':get('reference.mjs'),'independent.mjs':local(get('independent.mjs')),

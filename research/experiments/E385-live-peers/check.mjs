@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {baseline,fingerprint,hash,sources} from './source.mjs';
 import {verify} from './oracle.mjs';
+import {verifyLifecycle} from './lifecycle.mjs';
 
 const roots=process.argv.slice(2).map(s=>s.replaceAll('\\','/'));
 assert.equal(roots.length,2,'Provide two completed disposable run directories');
@@ -24,6 +25,10 @@ function replay(root){
   assert.equal(hash(raw),result.rawSha256);
   const events=raw.toString('utf8').trimEnd().split('\n').map(l=>JSON.parse(l));
   const summary=verify(events,result.remaining);
+  const log=bytes('lifecycle.ndjson');
+  assert.equal(hash(log),result.lifecycleSha256);
+  const lifecycle=log.toString('utf8').trimEnd().split('\n').map(l=>JSON.parse(l));
+  assert.deepEqual(result.closure,verifyLifecycle(lifecycle,events));
   for(const [k,v] of Object.entries(summary))assert.deepEqual(result[k],v,k);
   return {...result,summary};
 }
@@ -31,6 +36,7 @@ const [a,b]=roots.map(replay);
 for(const k of ['ref','node','browser','cpu','packageHash','summary'])assert.deepEqual(a[k],b[k],k);
 assert(Date.parse(a.finished)<=Date.parse(b.started)||Date.parse(b.finished)<=Date.parse(a.started));
 const {ref,browser,cpu,node,summary,packageHash}=a;
-const sessions=[a,b].map(({run,started,finished,rawSha256,remaining})=>({run,started,finished,rawSha256,remaining}));
+const sessions=[a,b].map(({run,started,finished,rawSha256,lifecycleSha256,closure,remaining})=>
+  ({run,started,finished,rawSha256,lifecycleSha256,closure,remaining}));
 console.log(JSON.stringify({ref,baseline,synthetic:true,browser,cpu,node,packageHash,
   digest:hash(JSON.stringify(summary)),sessions,...summary},null,2));

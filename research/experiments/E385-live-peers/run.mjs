@@ -7,6 +7,7 @@ import {basename,resolve} from 'node:path';
 import {loadUnpacked} from '../../../scripts/load-unpacked.mjs';
 import {dir,head,sources,baseline,hash,prepare,fingerprint} from './source.mjs';
 import {verify} from './oracle.mjs';
+import {describe,counts,verifyLifecycle} from './lifecycle.mjs';
 
 const [ref,...extra]=process.argv.slice(2);
 assert.equal(extra.length,0);
@@ -32,6 +33,19 @@ const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',[
   '--remote-debugging-pipe','about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe','pipe','pipe']});
 chrome.stderr.on('data',bytes=>appendFileSync(root+'/chrome.log',bytes));
 const pending=new Map(),events=[],done=Promise.withResolvers();
+const lifecycle=[];
+function record(item){
+  if(closing)return;
+  lifecycle.push(item);
+  appendFileSync(root+'/lifecycle.ndjson',JSON.stringify(item)+'\n');
+}
+async function snapshot(phase){
+  const {targetInfos}=await send('Target.getTargets',{},false);
+  const targets=targetInfos.map(t=>describe(t,extensionId));
+  const census=counts(targets);
+  record({phase,counts:census,targets});
+  return census.remaining;
+}
 done.promise.catch(()=>{});
 let failure,sessionId,extensionId,browser,remaining,id=1,buffer='',closing=false;
 function fail(error){
@@ -59,12 +73,18 @@ function receive(chunk){
         pending.delete(event.id);
         request.resolve(event.result);
       }
+      if(event.method==='Target.targetCreated'||event.method==='Target.targetInfoChanged')
+        record({phase:event.method,target:describe(event.params.targetInfo,extensionId)});
+      if(event.method==='Target.targetDestroyed'||event.method==='Target.targetCrashed')
+        record({phase:event.method,id:event.params.targetId});
       if(!sessionId||event.sessionId!==sessionId)continue;
       if(event.method==='Runtime.exceptionThrown')throw Error(event.params.exceptionDetails.text);
       if(event.method==='Network.requestWillBeSent'&&!event.params.request.url.startsWith('chrome-extension://'+extensionId+'/'))
         throw Error('Unexpected nonextension request');
       if(event.method!=='Runtime.consoleAPICalled')continue;
       const message=event.params.args[0]?.value;
+      if(typeof message==='string'&&message.startsWith('lifecycle-check:'))
+        record(JSON.parse(message.slice('lifecycle-check:'.length)));
       if(typeof message!=='string'||!message.startsWith('review-check:'))continue;
       const text=message.slice('review-check:'.length);
       appendFileSync(root+'/events.ndjson',text+'\n');
@@ -72,6 +92,7 @@ function receive(chunk){
       if(data.type==='failed')throw Error(data.error);
       if(data.type==='trial')console.log('Completed',data.name);
       events.push(data);
+      record({phase:'controller',event:data.type,name:data.name});
       if(data.type==='done')done.resolve();
     }
   }catch(error){fail(error);}
@@ -92,16 +113,19 @@ try{
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setBlockedURLs',{urls:['http://*','https://*','ws://*','wss://*','file://*']});
+  await send('Target.setDiscoverTargets',{discover:true},false);
+  await snapshot('initial');
   await send('Page.navigate',{url:'chrome-extension://'+extensionId+'/audit.html'});
   await done.promise;
   const end=Date.now()+5000;
   do{
-    const {targetInfos}=await send('Target.getTargets',{},false);
-    remaining=targetInfos.filter(t=>t.type.includes('worker')||t.url.startsWith('chrome-extension://'+extensionId+'/analysis.html')).length;
+    remaining=await snapshot('final');
     if(!remaining)break;
     await new Promise(resolve=>setTimeout(resolve,80));
   }while(Date.now()<end);
   if(failure)throw failure;
+  const last=lifecycle.filter(e=>e.phase==='final').at(-1);
+  console.log('Pre-shutdown targets',last.counts,last.targets.filter(t=>t.worker||t.review));
 }finally{
   closing=true;
   clearTimeout(watchdog);
@@ -113,10 +137,12 @@ try{
   }
 }
 const summary=verify(events,remaining);
+const closure=verifyLifecycle(lifecycle,events);
 assert.equal(head(),ref);
 const frozen=sources(ref);
 assert.deepEqual(frozen.lock,lock);
 assert.deepEqual(fingerprint(app,frozen.list,frozen.files),packageHash);
 const rawSha256=hash(readFileSync(root+'/events.ndjson'));
-save('result',{...metadata,browser,remaining,finished:new Date().toISOString(),rawSha256,...summary});
+const lifecycleSha256=hash(readFileSync(root+'/lifecycle.ndjson'));
+save('result',{...metadata,browser,remaining,finished:new Date().toISOString(),rawSha256,lifecycleSha256,closure,...summary});
 console.log(root,'verified',browser,summary.views.length,'checked scores');

@@ -115,6 +115,10 @@ made one-game estimates less variable. Compared with E315, they
 saved 40 points of error at 1400–1799 but cost 29 at 1000–1399
 and 176 below 800. The average improvement of five points below
 2000 conceals both failures. Reject this penalty.
+[Exchanging the lists of predictions](experiments/E386-order-scale/RESULT.md)
+attributed 3.83 of the 5.20 points saved to changes in the distribution,
+including its center and spread. Ordering alone did little to
+separate beginners from 1000–1399 players.
 
 [E340](experiments/E340-peer-perfect/RESULT.md) measured the original
 failure mode directly in synthetic games. All 719 SF19 self-review

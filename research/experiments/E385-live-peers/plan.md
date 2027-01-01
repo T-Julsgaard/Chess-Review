@@ -45,3 +45,13 @@ node "$d/run.mjs" $rev
 node "$d/run.mjs" $rev
 node "$d/check.mjs" research/runs/E385/run-XXXXXX research/runs/E385/run-YYYYYY
 ~~~
+
+## Amendment 1 · 2027-01-01 UTC · Diagnose three remaining targets
+
+The first Chrome run at `09e0663186f801df64514ff7156ad133c0c54695` began at 20:28:33 UTC and **failed** the final zero-target assertion with a count of three. Keep `research/runs/E385/run-Gu95Dh` as incomplete diagnostics. The events.ndjson SHA-256 is `4583f2f09e171f43b96846f8c8c00ba68bfc6b20a95dff321ba5a44c927209cf` and the plan.json SHA-256 is `d2191994b8e8e59adadfccf776fe6129d41e4dde244de1a51231d92a098a8fb6`. No result.json was produced.
+
+The four trial events were emitted after awaiting each chrome.tabs.remove request and checking that the controller's open set was empty. Each fresh game recorded one Stockfish worker and respectively 68, 9, 31 and 29 UCI go commands. The application [terminates the batch engine](../../../analysis.js#L9735) before the primary save. The original trace lacked independent removal events, worker termination calls and target identities. The count combined every worker-like target and every target with the review URL, including non-pages. It cannot establish whether a tab, worker, cached document or unrelated target remained.
+
+Diagnostic-only replay with [verifyTrace](oracle.mjs) found no additional discrepancy. Six ordinary starts and ten projection checks matched, including seven ready views and three abstentions. The delayed response was superseded after one cancellation. These observations cannot establish acceptance.
+
+Before any rerun, add [lifecycle evidence](lifecycle.mjs). Record Chrome's target discovery events, an initial inventory, and each terminal inventory before browser shutdown. Preserve IDs, types, subtypes, attachment flags and coarse routes without full URLs. Require the original union to reach zero within the original five-second polling window. Do not ignore preexisting or non-page matches. Independently require removal notifications and absence from the final tab query for all four owned IDs. Record termination requests per Stockfish worker and check the four primary documents. Calling terminate is distinct from observed target disappearance. Bind lifecycle.ndjson by SHA-256 in the result and recheck it offline. Keep the 180-second browser deadline and every numerical, availability and side-effect gate unchanged. Require two complete fresh profiles from the amended freeze.

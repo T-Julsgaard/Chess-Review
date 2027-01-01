@@ -12,7 +12,8 @@ import {calculate} from './independent.mjs';
 import {projection} from './gate.mjs';
 import {game,names} from './games.mjs';
 import {pools} from './reference.mjs';
-import {verify} from './oracle.mjs';
+import {verify,verifyTrace} from './oracle.mjs';
+import {counts,describe,verifyLifecycle} from './lifecycle.mjs';
 
 const {rows,prior}=pools(),bytes=encodeReference(rows,prior),digest=await sha256(bytes);
 test('full app syntax, module references, legal controls and exact reference binding',()=>{
@@ -151,4 +152,42 @@ test('offline replay rejects wrong evidence, extra work, DOM changes and stale e
     assert.throws(()=>verify(copy,0));
   }
   assert.throws(()=>verify(sample,1));
+});
+
+test('diagnostic replay cannot waive the original combined zero-target gate',()=>{
+  const sample=control();
+  assert.equal(verifyTrace(sample).views.length,10);
+  assert.throws(()=>verify(sample,3));
+  const page='chrome-extension://control/analysis.html?secret=hidden#job';
+  const rows=[
+    ['page',page],['iframe',page],['other',page],['worker',page],
+    ['shared_worker',''],['service_worker','chrome-extension://foreign/file.js'],
+    ['worker','chrome-extension://control/engine/stockfish-19-lite-single.js'],
+    ['page','chrome-extension://control/audit.html'],['tab','about:blank']
+  ];
+  const targets=rows.map(([type,url],i)=>describe({type,url,targetId:String(i),attached:false},'control'));
+  assert.deepEqual(counts(targets),{worker:4,review:4,both:1,remaining:7});
+  assert.equal(counts(targets).remaining,
+    rows.filter(([type,url])=>type.includes('worker')||url.startsWith('chrome-extension://control/analysis.html')).length);
+  assert.doesNotMatch(JSON.stringify(targets),/secret|hidden|foreign/);
+  const census=(phase,items)=>({phase,targets:items,counts:counts(items)});
+  const tabs={phase:'tabs',closed:names.map((name,i)=>({name,id:i+1,removed:true,absent:true}))};
+  const log=[census('initial',[]),tabs,census('final',targets),census('final',targets.slice(-2))];
+  for(const entry of sample.filter(e=>e.type==='trial')){
+    entry.trace.live.identity.terminated=1;
+    if(entry.trace.mode)entry.trace.mode.identity.terminated=1;
+  }
+  assert.equal(verifyLifecycle(log,sample).terminationCalls,4);
+  assert.throws(()=>verifyLifecycle(log.slice(0,-1),sample));
+  assert.throws(()=>verifyLifecycle(log.slice(0,2),sample));
+  for(const field of ['removed','absent']){
+    const tampered=structuredClone(log);
+    tampered[1].closed[0][field]=false;
+    assert.throws(()=>verifyLifecycle(tampered,sample));
+  }
+  const mismatch=structuredClone(log);
+  mismatch.at(-1).targets.push(targets[0]);
+  assert.throws(()=>verifyLifecycle(mismatch,sample));
+  sample[1].trace.live.identity.terminated=0;
+  assert.throws(()=>verifyLifecycle(log,sample));
 });
