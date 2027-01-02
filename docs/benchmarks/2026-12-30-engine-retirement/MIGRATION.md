@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E485](../../../research/experiments/E485-exposure-audit/RESULT.md) checked all 141 exposures in pre-veto additions.
+  The four declines with no actual capture broaden the earlier
+  five-case finding. Both filters retain 12 beginner target flags,
+  but persistent errors and uncertain intermediate effects block adoption.
+
 * [E484](../../../research/experiments/E484-material-warning/RESULT.md) combined a legal exposure and two existing score
   drops at one move. Seven additional Peers flags and three Moves
   only flags were withheld, all in intermediate fit games. Both

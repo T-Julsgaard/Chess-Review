@@ -534,6 +534,13 @@ relative to the post-mate additions. The one deeper severe error
 missed by both and unchanged exceptional wrong-way flags block
 adoption. Check unpunished exposures before judging precision.
 
+[E485 measured both warnings from E479](experiments/E485-exposure-audit/RESULT.md)
+on the original 5,118 pairs. The cumulative Peers change improved
+five and worsened two, all in intermediate fit. Moves only improved
+three without losses. Three confirmed declines survived per method.
+Two exceptional worse-game additions per method were ties, leaving
+seven Peers and five Moves only worse-only highs for deeper audit.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
