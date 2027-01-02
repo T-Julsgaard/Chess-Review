@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E455](../../../research/experiments/E455-move-leverage/RESULT.md) separates pregame anchor movement, display rounding and the worst decision. Neither below-800 sample justifies capping that move. Keep testing relative performance separately.
+
 * [E454](../../../research/experiments/E454-paired-loss/RESULT.md) fits a continuous penalty on within-player training pairs. The learned Peers and account-free percentile gained on average but failed the 800–999 and intermediate checks. No change to either rating method.
 
 * [E453](../../../research/experiments/E453-early-influence/RESULT.md) measured 4,602 early losses using the same screen on all 29,385 games below 1800. Forgiving the first severe move lost more correct rankings than it gained. No numerical recovery adjustment.

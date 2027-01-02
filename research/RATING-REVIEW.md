@@ -339,6 +339,8 @@ another scoring-rule switch.
 
 [Learning how much each mistake counts](experiments/E454-paired-loss/RESULT.md) improved average ordering, including exceptional games, and never lowered a score after a fixed-position correction. Both candidates still missed the protection checks. Keep the existing research reference.
 
+[Where below-800 rankings change](experiments/E455-move-leverage/RESULT.md). The fitted curve is more sensitive to the worst move. Its raw ranking held or improved below 800 in both general samples. The small loss emerged at account conversion and rounding.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
