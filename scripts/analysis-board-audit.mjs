@@ -106,6 +106,14 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   await waitFor(review,"!!document.querySelector('.coach-frame.ready')",'Naturalist');
   await sleep(1280);
   await shot('portrait');
+  const stage = await rect('.coach-stage'), portrait = await rect('.coach-live');
+  await click('[data-focus="study-Start game"]');
+  await sleep(500);
+  assert.equal((await rect('.coach-stage')).height,stage.height);
+  assert.deepEqual(await rect('.coach-live'),portrait);
+  const undo = '.coach-stage .coach-takeback';
+  assert.ok(await run(`document.querySelector('${undo}').disabled`));
+  await click('[data-focus="study-New game"]');
   await click('[data-focus=coach-drunk_uncle]');
   await waitFor(review,"!!document.querySelector('.coach-frame')",'Coach portrait');
   await run("window.coachFrame=document.querySelector('.coach-frame'); true");
@@ -118,12 +126,25 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   assert.ok(await run("window.coachFrame===document.querySelector('.coach-frame')"));
   assert.equal(await run("document.querySelectorAll('.coach-stage.is-playing .coach-copy .coach-commentary').length"),1);
   assert.equal(await run("document.querySelector('.coach-rating, .coach-stage h2, .coach-status, .coach-commentary .study-reason')"),null);
+  const checkTakeBack = async ()=>{
+    const card = await rect('.coach-stage'), button = await rect(undo), comment = await rect('.coach-commentary');
+    assert.ok(button.top>=card.top && button.top-card.top<16 && button.right<=card.right && card.right-button.right<16);
+    assert.ok(button.bottom<=comment.top && comment.bottom<=card.bottom);
+    assert.equal(await run(`document.querySelector('${undo}').disabled`),false);
+  };
+  await checkTakeBack();
   await shot('coach');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
   await sleep(500);
   await run("document.querySelector('.coach-commentary').scrollIntoView({block:'center',behavior:'instant'})");
+  await checkTakeBack();
   await shot('narrow-coach');
+  // Force a longer reply even if the limited engine picked a quiet move.
+  await run("document.querySelector('.coach-commentary').textContent='I develop the bishop, pressuring your knight on c6, which guards e5. Nobody earns a medal on the back rank.'");
+  await checkTakeBack();
   assert.ok(await run("document.querySelector('.study-panel').scrollWidth<=document.querySelector('.study-panel').clientWidth+1"));
+  await click(undo);
+  assert.equal(await run("document.querySelectorAll('.study-moves button').length"),2);
   await cdp('Emulation.setDeviceMetricsOverride',{width:1366,height:768,deviceScaleFactor:1,mobile:false});
   await click('.learn-nav [data-focus=puzzles]');
   await waitFor(review,"!!document.querySelector('.learn-puzzles')",'Return to puzzles');

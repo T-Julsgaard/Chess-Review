@@ -343,6 +343,7 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   assert.equal(get('[data-focus="study-Flip board"]'),null);
   get('[data-focus=coach-mentor]').click();
   assert.equal(get('.coach-stage h2').textContent,'Ralph');
+  assert.equal(get('[data-focus="study-Take back"]'),null);
   const frame = get('.coach-live iframe');
   w.submitMove('e2e4');
   assert.equal(status(),'Thinking…');
@@ -368,7 +369,9 @@ test('moving a piece starts a coach game without any engine advice on screen',as
   assert.doesNotMatch(get('.coach-commentary').textContent,/defend it/);
   w.stepPuzzleAnalysis(4);
   assert.deepEqual(log.searches[1].moves,['e2e4','e7e5','g1f3']);
-  click('Take back');
+  const takeBack = get('.coach-stage [data-focus="study-Take back"]');
+  assert.equal(takeBack.disabled,false);
+  takeBack.click();
   assert.equal(get('.coach-commentary').textContent,lines);
   assert.equal(moves(),'e2e4 e7e5','one step returns to the user’s previous turn');
   w.stepPuzzleAnalysis(0);

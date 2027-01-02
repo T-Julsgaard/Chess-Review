@@ -3,7 +3,39 @@ import assert from 'node:assert/strict';
 import {Chess} from '../lib/chess.js';
 import {explainMove} from '../lib/move-explanation.js';
 import {COACHES} from '../lib/learning/coaches.js';
-import {coachReply, coachVoice} from '../lib/learning/coach-voice.js';
+import {coachPicker, coachReply, coachVoice} from '../lib/learning/coach-voice.js';
+
+test('coaches vary recurring lines, then let the move speak for itself',()=>{
+  const move=new Chess().move('Nf3');
+  for (const {id} of COACHES) {
+    const history=[];
+    const speak=ply=>coachVoice(id,move,true,ply,coachPicker(history,ply)).voice('develop the knight','develops the knight');
+    const lines=[0,2,4,6].map(speak);
+    assert.notEqual(lines[0],lines[1],id);
+    assert.match(lines[3],/^(I develop|The rival develops) the knight\.$/,id);
+    assert.deepEqual([0,2,4,6].map(speak),lines,id);
+    const quiet=ply=>coachReply(id,{move,generic:true},null,coachPicker(history,ply));
+    const prompts=[0,2,4,6].map(quiet);
+    for (const [index,prompt] of prompts.entries()) {
+      assert.doesNotMatch(prompt,/[{}]|undefined/,id);
+      assert.notEqual(prompt,prompts[index-1],id);
+    }
+  }
+});
+
+test('the Soviet coach responds to pawn chases and to the actual winner',()=>{
+  const history=[];
+  const chase=ply=>coachVoice('old_soviet',{san:'a6'},true,ply,coachPicker(history,ply))
+    .voice('kick your bishop on b5 with a pawn');
+  const first=chase(5),second=chase(11);
+  assert.notEqual(first,second);
+  assert.equal(chase(5),first);
+  assert.match(first,/kick your bishop on b5 with a pawn/);
+  assert.equal(chase(13),'I kick your bishop on b5 with a pawn.');
+  const mate={san:'Qh4#'};
+  assert.match(coachVoice('old_soviet',mate,false,3).mate,/first loss since 1974/);
+  assert.doesNotMatch(coachVoice('old_soviet',mate,true,3).mate,/loss/);
+});
 
 test('all ten opponents voice the same board facts without grading the move',()=>{
   const move=new Chess().move('e4');
