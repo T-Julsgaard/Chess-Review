@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E482](../../../research/experiments/E482-longer-mates/RESULT.md) verified 22 of 25 alternatives with complete legal defenses, including all seven beginner cases. Three positions require more evidence.
+
 * [E481](../../../research/experiments/E481-cost-of-material/RESULT.md) located material losses for flagged and unflagged games. Over half the affected Peers flags had only top choices or retained wins at those moments. Engine agreement cannot prove sacrifices or predicted mates.
 
 * [E480](../../../research/experiments/E480-search-warnings/RESULT.md) reproduced 4,530 immediate-mate offers on the same decisions. No beginner flag was lost under the narrow warning. The broader veto failed and other safety concerns remain.

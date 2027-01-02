@@ -522,6 +522,8 @@ mixed. Direct failed both samples.
 
 [E481](experiments/E481-cost-of-material/RESULT.md) found only top moves or retained wins on every realized loss in 35 of 66 affected Peers games. Four had a substantial joint decline. One of the 12 targeted cleaner games had a loss and retained a winning position. Independent proof is still needed for the predicted mates.
 
+[E482](experiments/E482-longer-mates/RESULT.md) proved every outstanding missed finish still forced a win in 18 of 20 selected games, including all beginner cases. Three positions in two games at 1000–1399 remain unresolved. No rating change.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

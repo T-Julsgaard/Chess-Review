@@ -1,0 +1,1896 @@
+{
+  "total": {
+    "unique": {
+      "games": 20,
+      "events": 25,
+      "verified": 22,
+      "every": 18,
+      "any": 18,
+      "checksOnly": 15,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 8,
+        "4": 4,
+        "5": 10
+      },
+      "exhausted": 0,
+      "limited": 3,
+      "branches": 566,
+      "trials": 4001180
+    },
+    "shared": {
+      "games": 12,
+      "events": 16,
+      "verified": 15,
+      "every": 11,
+      "any": 11,
+      "checksOnly": 10,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 3,
+        "5": 7
+      },
+      "exhausted": 0,
+      "limited": 1,
+      "branches": 439,
+      "trials": 1405472
+    },
+    "peers": {
+      "games": 20,
+      "events": 25,
+      "verified": 22,
+      "every": 18,
+      "any": 18,
+      "checksOnly": 15,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 8,
+        "4": 4,
+        "5": 10
+      },
+      "exhausted": 0,
+      "limited": 3,
+      "branches": 566,
+      "trials": 4001180
+    },
+    "moves": {
+      "games": 12,
+      "events": 16,
+      "verified": 15,
+      "every": 11,
+      "any": 11,
+      "checksOnly": 10,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 3,
+        "5": 7
+      },
+      "exhausted": 0,
+      "limited": 1,
+      "branches": 439,
+      "trials": 1405472
+    }
+  },
+  "main": {
+    "unique": {
+      "games": 17,
+      "events": 19,
+      "verified": 16,
+      "every": 15,
+      "any": 15,
+      "checksOnly": 12,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 7,
+        "4": 2,
+        "5": 7
+      },
+      "exhausted": 0,
+      "limited": 3,
+      "branches": 382,
+      "trials": 3516705
+    },
+    "shared": {
+      "games": 11,
+      "events": 12,
+      "verified": 11,
+      "every": 10,
+      "any": 10,
+      "checksOnly": 8,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 4,
+        "4": 2,
+        "5": 5
+      },
+      "exhausted": 0,
+      "limited": 1,
+      "branches": 329,
+      "trials": 1329144
+    },
+    "peers": {
+      "games": 17,
+      "events": 19,
+      "verified": 16,
+      "every": 15,
+      "any": 15,
+      "checksOnly": 12,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 7,
+        "4": 2,
+        "5": 7
+      },
+      "exhausted": 0,
+      "limited": 3,
+      "branches": 382,
+      "trials": 3516705
+    },
+    "moves": {
+      "games": 11,
+      "events": 12,
+      "verified": 11,
+      "every": 10,
+      "any": 10,
+      "checksOnly": 8,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 4,
+        "4": 2,
+        "5": 5
+      },
+      "exhausted": 0,
+      "limited": 1,
+      "branches": 329,
+      "trials": 1329144
+    }
+  },
+  "mainExtra": {
+    "unique": {
+      "games": 13,
+      "events": 15,
+      "verified": 12,
+      "every": 11,
+      "any": 11,
+      "checksOnly": 9,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 2,
+        "5": 5
+      },
+      "exhausted": 0,
+      "limited": 3,
+      "branches": 201,
+      "trials": 3482436
+    },
+    "shared": {
+      "games": 7,
+      "events": 8,
+      "verified": 7,
+      "every": 6,
+      "any": 6,
+      "checksOnly": 5,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 3
+      },
+      "exhausted": 0,
+      "limited": 1,
+      "branches": 148,
+      "trials": 1294875
+    },
+    "peers": {
+      "games": 13,
+      "events": 15,
+      "verified": 12,
+      "every": 11,
+      "any": 11,
+      "checksOnly": 9,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 2,
+        "5": 5
+      },
+      "exhausted": 0,
+      "limited": 3,
+      "branches": 201,
+      "trials": 3482436
+    },
+    "moves": {
+      "games": 7,
+      "events": 8,
+      "verified": 7,
+      "every": 6,
+      "any": 6,
+      "checksOnly": 5,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 3
+      },
+      "exhausted": 0,
+      "limited": 1,
+      "branches": 148,
+      "trials": 1294875
+    }
+  },
+  "supplement": {
+    "unique": {
+      "games": 3,
+      "events": 6,
+      "verified": 6,
+      "every": 3,
+      "any": 3,
+      "checksOnly": 3,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 2,
+        "5": 3
+      },
+      "exhausted": 0,
+      "limited": 0,
+      "branches": 184,
+      "trials": 484475
+    },
+    "shared": {
+      "games": 1,
+      "events": 4,
+      "verified": 4,
+      "every": 1,
+      "any": 1,
+      "checksOnly": 2,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 2
+      },
+      "exhausted": 0,
+      "limited": 0,
+      "branches": 110,
+      "trials": 76328
+    },
+    "peers": {
+      "games": 3,
+      "events": 6,
+      "verified": 6,
+      "every": 3,
+      "any": 3,
+      "checksOnly": 3,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 2,
+        "5": 3
+      },
+      "exhausted": 0,
+      "limited": 0,
+      "branches": 184,
+      "trials": 484475
+    },
+    "moves": {
+      "games": 1,
+      "events": 4,
+      "verified": 4,
+      "every": 1,
+      "any": 1,
+      "checksOnly": 2,
+      "depth": {
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 2
+      },
+      "exhausted": 0,
+      "limited": 0,
+      "branches": 110,
+      "trials": 76328
+    }
+  },
+  "cells": {
+    "cal-below": {
+      "all": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "cal-lower": {
+      "all": {
+        "unique": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 3,
+          "trials": 102
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 3,
+          "trials": 102
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 3,
+          "trials": 102
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 3,
+          "trials": 102
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "cal-midHigh": {
+      "all": {
+        "unique": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 42,
+          "trials": 1631
+        },
+        "shared": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 42,
+          "trials": 1631
+        },
+        "peers": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 42,
+          "trials": 1631
+        },
+        "moves": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 42,
+          "trials": 1631
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "cal-midLow": {
+      "all": {
+        "unique": {
+          "games": 3,
+          "events": 4,
+          "verified": 2,
+          "every": 2,
+          "any": 2,
+          "checksOnly": 2,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 2,
+          "branches": 70,
+          "trials": 2134334
+        },
+        "shared": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 61,
+          "trials": 6244
+        },
+        "peers": {
+          "games": 3,
+          "events": 4,
+          "verified": 2,
+          "every": 2,
+          "any": 2,
+          "checksOnly": 2,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 2,
+          "branches": 70,
+          "trials": 2134334
+        },
+        "moves": {
+          "games": 1,
+          "events": 1,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 61,
+          "trials": 6244
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 2,
+          "events": 3,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 2,
+          "branches": 9,
+          "trials": 2128090
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 2,
+          "events": 3,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 2,
+          "branches": 9,
+          "trials": 2128090
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "general-below": {
+      "all": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "general-lower": {
+      "all": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "general-midHigh": {
+      "all": {
+        "unique": {
+          "games": 6,
+          "events": 7,
+          "verified": 7,
+          "every": 6,
+          "any": 6,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 3,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 107,
+          "trials": 154816
+        },
+        "shared": {
+          "games": 5,
+          "events": 6,
+          "verified": 6,
+          "every": 5,
+          "any": 5,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 87,
+          "trials": 139732
+        },
+        "peers": {
+          "games": 6,
+          "events": 7,
+          "verified": 7,
+          "every": 6,
+          "any": 6,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 3,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 107,
+          "trials": 154816
+        },
+        "moves": {
+          "games": 5,
+          "events": 6,
+          "verified": 6,
+          "every": 5,
+          "any": 5,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 87,
+          "trials": 139732
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 6,
+          "events": 7,
+          "verified": 7,
+          "every": 6,
+          "any": 6,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 3,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 107,
+          "trials": 154816
+        },
+        "shared": {
+          "games": 5,
+          "events": 6,
+          "verified": 6,
+          "every": 5,
+          "any": 5,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 87,
+          "trials": 139732
+        },
+        "peers": {
+          "games": 6,
+          "events": 7,
+          "verified": 7,
+          "every": 6,
+          "any": 6,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 3,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 107,
+          "trials": 154816
+        },
+        "moves": {
+          "games": 5,
+          "events": 6,
+          "verified": 6,
+          "every": 5,
+          "any": 5,
+          "checksOnly": 4,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 2,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 87,
+          "trials": 139732
+        }
+      }
+    },
+    "general-midLow": {
+      "all": {
+        "unique": {
+          "games": 6,
+          "events": 6,
+          "verified": 5,
+          "every": 5,
+          "any": 5,
+          "checksOnly": 5,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 160,
+          "trials": 1225822
+        },
+        "shared": {
+          "games": 4,
+          "events": 4,
+          "verified": 3,
+          "every": 3,
+          "any": 3,
+          "checksOnly": 3,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 139,
+          "trials": 1181537
+        },
+        "peers": {
+          "games": 6,
+          "events": 6,
+          "verified": 5,
+          "every": 5,
+          "any": 5,
+          "checksOnly": 5,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 3
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 160,
+          "trials": 1225822
+        },
+        "moves": {
+          "games": 4,
+          "events": 4,
+          "verified": 3,
+          "every": 3,
+          "any": 3,
+          "checksOnly": 3,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 139,
+          "trials": 1181537
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 4,
+          "events": 4,
+          "verified": 3,
+          "every": 3,
+          "any": 3,
+          "checksOnly": 3,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 82,
+          "trials": 1199428
+        },
+        "shared": {
+          "games": 2,
+          "events": 2,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 61,
+          "trials": 1155143
+        },
+        "peers": {
+          "games": 4,
+          "events": 4,
+          "verified": 3,
+          "every": 3,
+          "any": 3,
+          "checksOnly": 3,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 82,
+          "trials": 1199428
+        },
+        "moves": {
+          "games": 2,
+          "events": 2,
+          "verified": 1,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 1,
+          "branches": 61,
+          "trials": 1155143
+        }
+      }
+    },
+    "supplement-below": {
+      "all": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    },
+    "supplement-lower": {
+      "all": {
+        "unique": {
+          "games": 3,
+          "events": 6,
+          "verified": 6,
+          "every": 3,
+          "any": 3,
+          "checksOnly": 3,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 3
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 184,
+          "trials": 484475
+        },
+        "shared": {
+          "games": 1,
+          "events": 4,
+          "verified": 4,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 2,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 110,
+          "trials": 76328
+        },
+        "peers": {
+          "games": 3,
+          "events": 6,
+          "verified": 6,
+          "every": 3,
+          "any": 3,
+          "checksOnly": 3,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 3
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 184,
+          "trials": 484475
+        },
+        "moves": {
+          "games": 1,
+          "events": 4,
+          "verified": 4,
+          "every": 1,
+          "any": 1,
+          "checksOnly": 2,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 1,
+            "5": 2
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 110,
+          "trials": 76328
+        }
+      },
+      "extra": {
+        "unique": {
+          "games": 2,
+          "events": 2,
+          "verified": 2,
+          "every": 2,
+          "any": 2,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 74,
+          "trials": 408147
+        },
+        "shared": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        },
+        "peers": {
+          "games": 2,
+          "events": 2,
+          "verified": 2,
+          "every": 2,
+          "any": 2,
+          "checksOnly": 1,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 1
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 74,
+          "trials": 408147
+        },
+        "moves": {
+          "games": 0,
+          "events": 0,
+          "verified": 0,
+          "every": 0,
+          "any": 0,
+          "checksOnly": 0,
+          "depth": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "exhausted": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0
+        }
+      }
+    }
+  }
+}
