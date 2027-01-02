@@ -281,6 +281,11 @@ preserve both raw and displayed means in each band. Including
 individual protection raises that minimum to 226. E434 disagreement
 finds 38. Stop working on that veto.
 
+[Three-game consistency](experiments/E436-game-consistency/RESULT.md) found repeated low estimates in 93% of
+timed further cuts. Cancelling cuts on two opposing game pairs left
+294 unsafe displays and worsened 800–999 by 18.40 points against the
+mean. Check whether game order actually predicts strength.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

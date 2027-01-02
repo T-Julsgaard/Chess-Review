@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E436](../../../research/experiments/E436-game-consistency/RESULT.md) found repeated low estimates for 1,539 of 1,654
+  timed further cuts. Protecting both references rules out monotone
+  blends even with chronological scores at 800–999. No new searches.
+
 * [E435](../../../research/experiments/E435-veto-budget/RESULT.md) measured 226 required intermediate reversals
   in the timed model with individual protection. Only 38 were
   flagged by E434 disagreement. Reverting every switch still
