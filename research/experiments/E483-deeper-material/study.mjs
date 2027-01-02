@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import {availableParallelism,cpus} from 'node:os';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {hash,json,read,fingerprints} from '../E281-paired-accuracy/panel.mjs';
+import {permission} from '../E284-high-ratings/source.mjs';
+import {locked} from '../E289-beginner-validation/scores.mjs';
+import {matched} from '../E322-weighted-histories/inputs.mjs';
+import {report as mates} from '../E474-alternative-mates/analysis.mjs';
+import {evaluate as replay} from '../E480-search-warnings/warnings.mjs';
+import {evaluate} from '../E481-cost-of-material/material.mjs';
+import {reconstruct} from '../E482-longer-mates/jobs.mjs';
+import {resolve,basename} from 'node:path';
+import {gzipSync} from 'node:zlib';
+import {digest} from '../E282-rating-models/evidence.mjs';
+import {pinned} from '../E284-high-ratings/source.mjs';
+import {collectCases} from './panel.mjs';
+import {workers,collect} from './deeper.mjs';
+import {report} from './measure.mjs';
+
+const self='research/experiments/E483-deeper-material',root='research/runs/E483';
+const paths=["research/experiments/E473-mate-consequences","research/experiments/E474-alternative-mates","research/experiments/E479-supported-switch","research/experiments/E480-search-warnings","research/experiments/E481-cost-of-material"];
+let phase='verification';
+async function run(){
+  const start=Date.now(),[stage,revision,...rest]=process.argv.slice(2);
+  assert(!rest.length&&['main','replay'].includes(stage));
+  assert.equal(availableParallelism(),workers);
+  const external=resolve(process.env.E483_RUN);
+  assert.match(basename(external),/^[0-9a-f]{32}$/);
+  assert.equal(resolve('../..'),external);
+  const {data,verifyArtifact}=await permission('train');
+  const sources=[];
+  for(const d of paths)sources.push(await matched(d,'train','train',data.receipt));
+  const [legal,proof,switches,parent,material]=sources;
+  assert.equal(material.original,parent.result);
+  assert.deepEqual(material.warnings,parent.evidence);
+  assert.equal(parent.original,switches.result);
+  assert.deepEqual(parent.games,legal.evidence);
+  assert.deepEqual(parent.proofs,proof.evidence);
+  assert.equal(proof.original,legal.result);
+  for(const src of sources)for(const k of ['dataset','membership','collection','protocols'])assert.equal(src[k],parent[k]);
+  const records=await fingerprints(paths.flatMap(d=>['','-replay','-results'].map(s=>d+'/train'+s+'.json')));
+  const code={...material.code,...await fingerprints(
+    ['study.mjs','plan.md','replay.ps1','panel.mjs','deeper.mjs','measure.mjs','study.test.mjs'].map(k=>self+'/'+k)
+      .concat(['research/experiments/E482-longer-mates/jobs.mjs','research/experiments/E482-longer-mates/proof.mjs',
+        'tools/calibration/engine.mjs','tools/calibration/engine-host.cjs','tools/calibration/io.mjs',
+        'research/experiments/E008-human-quality-curves/code/queries.mjs']))};
+  await locked(records,revision);await locked(code,revision);
+  async function get(name,entry){
+    const base=root+'/held/'+name+'-';
+    const a=await readFile(base+'main.json.gz'),b=await readFile(base+'replay.json.gz');
+    assert(a.equals(b)&&a.length===entry.bytes);
+    return JSON.parse(verifyArtifact(a,entry,name+'.json.gz'));
+  }
+  phase='verify paired inputs';
+  const games=await get('games',legal.evidence),proofs=await get('proofs',proof.evidence);
+  const rows=await get('warnings',parent.evidence);
+  assert.equal(rows.length,9795);
+  assert.equal(hash(json(mates(games,proofs))),proof.result);
+  const original=replay(rows,await read(paths[2]+'/train-results.json'));
+  assert.equal(hash(json(original)),parent.result);
+  phase='material evidence';
+  const masks=await get('masks',material.evidence);
+  reconstruct(rows,games,proofs,masks);
+  const baseline=evaluate(rows,original);
+  assert.equal(hash(json(baseline)),material.result);
+  phase='verify material positions';
+  const {Chess}=await import(pinned('lib/chess.js'));
+  const {cases,queries}=await collectCases(Chess,rows,baseline,parent,data,verifyArtifact);
+  const receipt=hash(json(data.receipt)),selection=digest([cases,queries]);
+  const binding=digest({revision,selection,receipt,code,records,workers});
+  console.log('events and requests',cases.length,queries.length);
+  phase='deep comparison';
+  const searches=await collect(queries,Chess,binding,external,stage);
+  if(!searches){process.exitCode=75;return;}
+  phase='measure confirmation';
+  const {results,summary}=searches;
+  const output=report(cases,results);
+  const raw=Buffer.from(JSON.stringify(results)),compressed=gzipSync(raw);
+  assert(compressed.length<16*2**20);
+  const archive={bytes:compressed.length,sha256:hash(compressed),uncompressedSha256:hash(raw)};
+  await locked(code,revision);await locked(records,revision);
+  const durationMs=Date.now()-start;
+  assert(durationMs<7200000);
+  const record={stage,revision,task:'train',role:'June deeper material',original:material.result,masks:material.evidence,proof:archive,artifacts:parent.artifacts,
+    command:'node --max-old-space-size=6144 '+self+'/study.mjs '+stage+' '+revision,
+    code,records,receipt:hash(json(data.receipt)),warnings:parent.evidence,games:legal.evidence,proofs:proof.evidence,
+    dataset:parent.dataset,collection:parent.collection,membership:parent.membership,
+    workers,selection,binding,configs:searches.configs,summary,cpu:cpus()[0].model,node:process.version,platform:process.platform,
+    protocols:parent.protocols,engine:'packaged SF19 Lite and SF18 at 500k nodes',seed:481,bootstrap:5000,
+    result:hash(json(output)),durationMs};
+  const out=root+'/'+stage;
+  await mkdir(out,{recursive:true});
+  for(const [k,v] of Object.entries({run:record,results:output,receipt:data.receipt})){
+    assert(Buffer.byteLength(json(v))<4*2**20);
+    await writeFile(out+'/'+k+'.json',json(v),{flag:'wx'});
+  }
+  await writeFile(out+'/proof.json.gz',compressed,{flag:'wx'});
+  console.log(out,record.result,durationMs,archive.bytes);
+}
+run().catch(error=>{
+  console.error('E483 stopped',phase,error.code||error.name,String(error.stack)
+    .split('\n').filter(l=>/^\s+at .*mjs:\d+/.test(l)).slice(0,5));
+  process.exitCode=1;
+});
