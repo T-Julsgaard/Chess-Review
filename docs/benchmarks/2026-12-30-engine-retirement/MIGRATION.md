@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E431](../../../research/experiments/E431-stationary-targets/RESULT.md) used 10,983 existing games to test stationary pieces
+  left open to a clean capture avoided by the engine's first move.
+  Requiring that event capped timed 800–999 gains at 59.11 of 67.47.
+  The matched ordering interval included chance. No new searches.
+
 * [E430](../../../research/experiments/E430-vote-limits/RESULT.md) all four timed decisions preserved the same 160
   further cuts. Even allowing any decision per sixteen-vote pattern
   with hindsight missed both beginner targets under the single

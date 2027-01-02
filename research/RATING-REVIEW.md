@@ -249,6 +249,13 @@ most 43.28 of the 67.47 points required at 800–999 under the sole
 constraint of no further cuts from timed rank. Stop varying votes.
 Check additional board evidence before training another model.
 
+[E431 narrowed the test for leaving another piece exposed](experiments/E431-stationary-targets/RESULT.md).
+On timed estimates, cutting all 993 flagged histories helped 102
+of 107 at 800–999 but hurt 269 of 278 at 1400–1799. The primary
+matched result was inconclusive and coverage insufficient even
+with hindsight. Check successful defenses and exposure before
+considering another fit.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
