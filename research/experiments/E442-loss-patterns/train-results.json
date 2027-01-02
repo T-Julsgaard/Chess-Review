@@ -1,0 +1,737 @@
+{
+  "groups": {
+    "below": {
+      "n": 6,
+      "players": 6,
+      "clean": 3,
+      "useful": 3,
+      "missing": 0,
+      "need": 0,
+      "capacities": {
+        "peak": {
+          "safe": 1,
+          "eligible": 3,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 1
+        },
+        "rate": {
+          "safe": 0,
+          "eligible": 3,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 0
+        },
+        "product": {
+          "safe": 0,
+          "eligible": 3,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 0
+        },
+        "peakRate": {
+          "safe": 1,
+          "eligible": 3,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 1
+        },
+        "peakSpread": {
+          "safe": 1,
+          "eligible": 3,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 3,
+          "heldUseful": 1
+        },
+        "peakConcentration": {
+          "safe": 2,
+          "eligible": 3,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 1,
+          "heldClean": 1,
+          "heldUseful": 2
+        },
+        "repeated": {
+          "safe": 2,
+          "eligible": 3,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 3,
+          "heldUseful": 2
+        },
+        "isolated": {
+          "safe": 2,
+          "eligible": 3,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 2
+        }
+      },
+      "matched": {
+        "n": 1,
+        "same": 0,
+        "outcomes": {
+          "peak": {
+            "win": 0,
+            "loss": 1,
+            "tie": 0
+          },
+          "rate": {
+            "win": 0,
+            "loss": 1,
+            "tie": 0
+          },
+          "spread": {
+            "win": 0,
+            "loss": 1,
+            "tie": 0
+          },
+          "concentration": {
+            "win": 1,
+            "loss": 0,
+            "tie": 0
+          },
+          "peakRate": {
+            "win": 0,
+            "loss": 1,
+            "tie": 0
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 57,
+      "players": 51,
+      "clean": 26,
+      "useful": 31,
+      "missing": 0,
+      "need": 5,
+      "capacities": {
+        "peak": {
+          "safe": 2,
+          "eligible": 31,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 1,
+          "heldClean": 1,
+          "heldUseful": 2
+        },
+        "rate": {
+          "safe": 1,
+          "eligible": 31,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 1
+        },
+        "product": {
+          "safe": 1,
+          "eligible": 31,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 1
+        },
+        "peakRate": {
+          "safe": 3,
+          "eligible": 31,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 1,
+          "heldClean": 2,
+          "heldUseful": 3
+        },
+        "peakSpread": {
+          "safe": 6,
+          "eligible": 31,
+          "oneBlock": 2,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 2,
+          "heldClean": 4,
+          "heldUseful": 6
+        },
+        "peakConcentration": {
+          "safe": 7,
+          "eligible": 31,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 2,
+          "heldClean": 4,
+          "heldUseful": 7
+        },
+        "repeated": {
+          "safe": 6,
+          "eligible": 31,
+          "oneBlock": 5,
+          "maxRise": 2,
+          "maxFall": 1,
+          "supportedByOther": 2,
+          "heldClean": 6,
+          "heldUseful": 6
+        },
+        "isolated": {
+          "safe": 14,
+          "eligible": 31,
+          "oneBlock": 7,
+          "maxRise": 5,
+          "maxFall": 1,
+          "supportedByOther": 5,
+          "heldClean": 9,
+          "heldUseful": 14
+        }
+      },
+      "matched": {
+        "n": 19,
+        "same": 1,
+        "outcomes": {
+          "peak": {
+            "win": 13,
+            "loss": 6,
+            "tie": 0
+          },
+          "rate": {
+            "win": 7,
+            "loss": 12,
+            "tie": 0
+          },
+          "spread": {
+            "win": 8,
+            "loss": 11,
+            "tie": 0
+          },
+          "concentration": {
+            "win": 11,
+            "loss": 8,
+            "tie": 0
+          },
+          "peakRate": {
+            "win": 11,
+            "loss": 8,
+            "tie": 0
+          }
+        }
+      }
+    },
+    "midLow": {
+      "n": 11,
+      "players": 10,
+      "clean": 6,
+      "useful": 5,
+      "missing": 0,
+      "need": 0,
+      "capacities": {
+        "peak": {
+          "safe": 0,
+          "eligible": 5,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 0
+        },
+        "rate": {
+          "safe": 0,
+          "eligible": 5,
+          "oneBlock": 3,
+          "maxRise": 3,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 0
+        },
+        "product": {
+          "safe": 1,
+          "eligible": 5,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 1,
+          "heldUseful": 1
+        },
+        "peakRate": {
+          "safe": 1,
+          "eligible": 5,
+          "oneBlock": 2,
+          "maxRise": 2,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 4,
+          "heldUseful": 1
+        },
+        "peakSpread": {
+          "safe": 3,
+          "eligible": 5,
+          "oneBlock": 2,
+          "maxRise": 2,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 4,
+          "heldUseful": 3
+        },
+        "peakConcentration": {
+          "safe": 0,
+          "eligible": 5,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 3,
+          "heldUseful": 0
+        },
+        "repeated": {
+          "safe": 3,
+          "eligible": 5,
+          "oneBlock": 2,
+          "maxRise": 2,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 5,
+          "heldUseful": 3
+        },
+        "isolated": {
+          "safe": 2,
+          "eligible": 5,
+          "oneBlock": 2,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 5,
+          "heldUseful": 2
+        }
+      },
+      "matched": {
+        "n": 1,
+        "same": 0,
+        "outcomes": {
+          "peak": {
+            "win": 1,
+            "loss": 0,
+            "tie": 0
+          },
+          "rate": {
+            "win": 1,
+            "loss": 0,
+            "tie": 0
+          },
+          "spread": {
+            "win": 0,
+            "loss": 1,
+            "tie": 0
+          },
+          "concentration": {
+            "win": 1,
+            "loss": 0,
+            "tie": 0
+          },
+          "peakRate": {
+            "win": 1,
+            "loss": 0,
+            "tie": 0
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "n": 0,
+      "players": 0,
+      "clean": 0,
+      "useful": 0,
+      "missing": 0,
+      "need": 0,
+      "capacities": {
+        "peak": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "rate": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "product": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakRate": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakSpread": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakConcentration": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "repeated": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "isolated": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        }
+      },
+      "matched": {
+        "n": 0,
+        "same": 0,
+        "outcomes": {
+          "peak": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "rate": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "spread": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "concentration": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "peakRate": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          }
+        }
+      }
+    },
+    "upper": {
+      "n": 0,
+      "players": 0,
+      "clean": 0,
+      "useful": 0,
+      "missing": 0,
+      "need": 0,
+      "capacities": {
+        "peak": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "rate": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "product": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakRate": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakSpread": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakConcentration": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "repeated": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "isolated": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        }
+      },
+      "matched": {
+        "n": 0,
+        "same": 0,
+        "outcomes": {
+          "peak": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "rate": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "spread": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "concentration": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "peakRate": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          }
+        }
+      }
+    },
+    "high": {
+      "n": 0,
+      "players": 0,
+      "clean": 0,
+      "useful": 0,
+      "missing": 0,
+      "need": 0,
+      "capacities": {
+        "peak": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "rate": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "product": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakRate": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakSpread": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "peakConcentration": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "repeated": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "isolated": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        }
+      },
+      "matched": {
+        "n": 0,
+        "same": 0,
+        "outcomes": {
+          "peak": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "rate": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "spread": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "concentration": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          },
+          "peakRate": {
+            "win": 0,
+            "loss": 0,
+            "tie": 0
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "room": false,
+    "held": false,
+    "support": false,
+    "ordering": true
+  },
+  "advance": false
+}

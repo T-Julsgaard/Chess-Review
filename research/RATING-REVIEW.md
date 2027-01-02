@@ -310,6 +310,11 @@ At 800–999 the switch restored one useful low and two cleaner lows.
 One severe loss anywhere restored every flag. Keep the two rules
 as research controls and reject the switch.
 
+[Joint loss patterns](experiments/E442-loss-patterns/RESULT.md) capped the 800–999 recovery at three
+useful flags under the primary monotonicity and cleaner protections.
+Only 19 matched comparisons qualified. Increase support before trying
+another scoring-rule switch.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

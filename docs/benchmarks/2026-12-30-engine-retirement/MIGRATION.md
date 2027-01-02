@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E442](../../../research/experiments/E442-loss-patterns/RESULT.md) found only 19 disjoint matched comparisons at 800–999.
+  Peak and rate restored three useful and two cleaner flags when
+  holding out players. Stop this selector. No production changes.
+
 * [E441](../../../research/experiments/E441-severe-recovery/RESULT.md) compared two rules and a selector on the same engine
   evidence. The selector recovered 1 useful low and 2 cleaner lows
   at 800–999. All six single-severity measures missed the target
