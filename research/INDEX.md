@@ -458,6 +458,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E501 | [Predicting the same first rating step](experiments/E501-fixed-action/RESULT.md) | diagnostic | D025 June general fit | Extra details increased prediction error by 0.0261 for a timed cut, losing 0.76 displayed points versus E499 at equal volume. |
 | E502 | [Keeping cut counts within rating groups](experiments/E502-rank-quotas/RESULT.md) | diagnostic | D025 June general fit | Fixed rank and control force 63 harmful cuts at 1400–1799. Removing rank alone reduces the lower bound to four. |
 | E503 | [Learning when to skip a first step](experiments/E503-first-step-safety/RESULT.md) | diagnostic | D025 June general fit | Conservative timed safety rule hurt 30 of 86, retained 11% of first-step gain at 800–999. Reject both branches. |
+| E504 | [Limits of combining safety and benefit](experiments/E504-monotone-safety/plan.md) | registered | D025 June general fit | Test every joint cutoff, then every monotone selection under the same protections. |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
