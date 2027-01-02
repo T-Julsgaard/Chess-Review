@@ -481,6 +481,11 @@ would give 218 cleaner highs versus 60 on 955 exceptional pairs,
 with 171 versus 48 pairs showing an opposite swing. Preserve the
 scale while investigating a separate performance signal.
 
+[Two earlier games as context](experiments/E471-prior-performance/RESULT.md)
+reduced opposite low flags below 1000 while losing useful lows.
+No replacement. Strong-game flags need an independent check on the
+third game itself.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

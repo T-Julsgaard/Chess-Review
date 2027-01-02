@@ -1,0 +1,3859 @@
+{
+  "combined": {
+    "n": 9350,
+    "minEffective": 411.5302907612514,
+    "favorable": 1188,
+    "adverse": 1356,
+    "ties": 912,
+    "bothFavorable": 383,
+    "bothAdverse": 1005,
+    "main": {
+      "global": {
+        "unsupported": 0,
+        "neutral": 7458,
+        "high": {
+          "n": 653,
+          "right": 105,
+          "wrong": 41,
+          "inconclusive": 507
+        },
+        "low": {
+          "n": 1239,
+          "right": 346,
+          "wrong": 137,
+          "inconclusive": 756
+        },
+        "right": 451,
+        "wrong": 178,
+        "net": 273
+      },
+      "length": {
+        "unsupported": 0,
+        "neutral": 7474,
+        "high": {
+          "n": 647,
+          "right": 103,
+          "wrong": 34,
+          "inconclusive": 510
+        },
+        "low": {
+          "n": 1229,
+          "right": 333,
+          "wrong": 135,
+          "inconclusive": 761
+        },
+        "right": 436,
+        "wrong": 169,
+        "net": 267
+      },
+      "prior": {
+        "unsupported": 0,
+        "neutral": 7476,
+        "high": {
+          "n": 736,
+          "right": 127,
+          "wrong": 47,
+          "inconclusive": 562
+        },
+        "low": {
+          "n": 1138,
+          "right": 316,
+          "wrong": 110,
+          "inconclusive": 712
+        },
+        "right": 443,
+        "wrong": 157,
+        "net": 286
+      },
+      "joint": {
+        "unsupported": 0,
+        "neutral": 7478,
+        "high": {
+          "n": 740,
+          "right": 126,
+          "wrong": 44,
+          "inconclusive": 570
+        },
+        "low": {
+          "n": 1132,
+          "right": 309,
+          "wrong": 109,
+          "inconclusive": 714
+        },
+        "right": 435,
+        "wrong": 153,
+        "net": 282
+      },
+      "account": {
+        "unsupported": 0,
+        "neutral": 7507,
+        "high": {
+          "n": 807,
+          "right": 137,
+          "wrong": 54,
+          "inconclusive": 616
+        },
+        "low": {
+          "n": 1036,
+          "right": 277,
+          "wrong": 99,
+          "inconclusive": 660
+        },
+        "right": 414,
+        "wrong": 153,
+        "net": 261
+      }
+    },
+    "strict": {
+      "global": {
+        "unsupported": 0,
+        "neutral": 7458,
+        "high": {
+          "n": 653,
+          "right": 23,
+          "wrong": 26,
+          "inconclusive": 604
+        },
+        "low": {
+          "n": 1239,
+          "right": 253,
+          "wrong": 56,
+          "inconclusive": 930
+        },
+        "right": 276,
+        "wrong": 82,
+        "net": 194
+      },
+      "length": {
+        "unsupported": 0,
+        "neutral": 7474,
+        "high": {
+          "n": 647,
+          "right": 20,
+          "wrong": 25,
+          "inconclusive": 602
+        },
+        "low": {
+          "n": 1229,
+          "right": 244,
+          "wrong": 53,
+          "inconclusive": 932
+        },
+        "right": 264,
+        "wrong": 78,
+        "net": 186
+      },
+      "prior": {
+        "unsupported": 0,
+        "neutral": 7476,
+        "high": {
+          "n": 736,
+          "right": 30,
+          "wrong": 32,
+          "inconclusive": 674
+        },
+        "low": {
+          "n": 1138,
+          "right": 244,
+          "wrong": 45,
+          "inconclusive": 849
+        },
+        "right": 274,
+        "wrong": 77,
+        "net": 197
+      },
+      "joint": {
+        "unsupported": 0,
+        "neutral": 7478,
+        "high": {
+          "n": 740,
+          "right": 30,
+          "wrong": 30,
+          "inconclusive": 680
+        },
+        "low": {
+          "n": 1132,
+          "right": 237,
+          "wrong": 44,
+          "inconclusive": 851
+        },
+        "right": 267,
+        "wrong": 74,
+        "net": 193
+      },
+      "account": {
+        "unsupported": 0,
+        "neutral": 7507,
+        "high": {
+          "n": 807,
+          "right": 37,
+          "wrong": 35,
+          "inconclusive": 735
+        },
+        "low": {
+          "n": 1036,
+          "right": 208,
+          "wrong": 42,
+          "inconclusive": 786
+        },
+        "right": 245,
+        "wrong": 77,
+        "net": 168
+      }
+    },
+    "volume": {
+      "matched": {
+        "unsupported": 0,
+        "neutral": 7478,
+        "high": {
+          "n": 740,
+          "right": 117,
+          "wrong": 47,
+          "inconclusive": 576
+        },
+        "low": {
+          "n": 1132,
+          "right": 319,
+          "wrong": 127,
+          "inconclusive": 686
+        },
+        "right": 436,
+        "wrong": 174,
+        "net": 262
+      },
+      "joint": {
+        "unsupported": 0,
+        "neutral": 7478,
+        "high": {
+          "n": 740,
+          "right": 126,
+          "wrong": 44,
+          "inconclusive": 570
+        },
+        "low": {
+          "n": 1132,
+          "right": 309,
+          "wrong": 109,
+          "inconclusive": 714
+        },
+        "right": 435,
+        "wrong": 153,
+        "net": 282
+      }
+    },
+    "diffs": {
+      "right": {
+        "total": -16,
+        "perPlayer": -0.001711229946524064,
+        "ci": [
+          -0.0037433155080213902,
+          0.000427807486631016
+        ]
+      },
+      "wrong": {
+        "total": -25,
+        "perPlayer": -0.00267379679144385,
+        "ci": [
+          -0.004064171122994653,
+          -0.0012834224598930481
+        ]
+      }
+    },
+    "keep": {
+      "high": {
+        "right": true,
+        "wrong": false
+      },
+      "low": {
+        "right": false,
+        "wrong": true
+      }
+    },
+    "coverage": true,
+    "volumeKept": true,
+    "pass": false
+  },
+  "samples": {
+    "cal": {
+      "byBand": {
+        "below": {
+          "n": 45,
+          "minEffective": 596.8594396182689,
+          "favorable": 7,
+          "adverse": 12,
+          "ties": 1,
+          "bothFavorable": 5,
+          "bothAdverse": 9,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 22,
+              "high": {
+                "n": 4,
+                "right": 1,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 19,
+                "right": 6,
+                "wrong": 3,
+                "inconclusive": 10
+              },
+              "right": 7,
+              "wrong": 4,
+              "net": 3
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 23,
+              "high": {
+                "n": 4,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 18,
+                "right": 6,
+                "wrong": 2,
+                "inconclusive": 10
+              },
+              "right": 7,
+              "wrong": 2,
+              "net": 5
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 25,
+              "high": {
+                "n": 6,
+                "right": 2,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 14,
+                "right": 4,
+                "wrong": 2,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 3,
+              "net": 3
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 24,
+              "high": {
+                "n": 7,
+                "right": 2,
+                "wrong": 2,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 14,
+                "right": 4,
+                "wrong": 2,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 4,
+              "net": 2
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 27,
+              "high": {
+                "n": 7,
+                "right": 2,
+                "wrong": 2,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 11,
+                "right": 3,
+                "wrong": 1,
+                "inconclusive": 7
+              },
+              "right": 5,
+              "wrong": 3,
+              "net": 2
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 22,
+              "high": {
+                "n": 4,
+                "right": 1,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 19,
+                "right": 4,
+                "wrong": 2,
+                "inconclusive": 13
+              },
+              "right": 5,
+              "wrong": 3,
+              "net": 2
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 23,
+              "high": {
+                "n": 4,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 18,
+                "right": 4,
+                "wrong": 1,
+                "inconclusive": 13
+              },
+              "right": 5,
+              "wrong": 1,
+              "net": 4
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 25,
+              "high": {
+                "n": 6,
+                "right": 2,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 14,
+                "right": 3,
+                "wrong": 1,
+                "inconclusive": 10
+              },
+              "right": 5,
+              "wrong": 2,
+              "net": 3
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 24,
+              "high": {
+                "n": 7,
+                "right": 2,
+                "wrong": 1,
+                "inconclusive": 4
+              },
+              "low": {
+                "n": 14,
+                "right": 3,
+                "wrong": 1,
+                "inconclusive": 10
+              },
+              "right": 5,
+              "wrong": 2,
+              "net": 3
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 27,
+              "high": {
+                "n": 7,
+                "right": 2,
+                "wrong": 1,
+                "inconclusive": 4
+              },
+              "low": {
+                "n": 11,
+                "right": 2,
+                "wrong": 0,
+                "inconclusive": 9
+              },
+              "right": 4,
+              "wrong": 1,
+              "net": 3
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 24,
+              "high": {
+                "n": 7,
+                "right": 2,
+                "wrong": 2,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 14,
+                "right": 4,
+                "wrong": 2,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 4,
+              "net": 2
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 24,
+              "high": {
+                "n": 7,
+                "right": 2,
+                "wrong": 2,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 14,
+                "right": 4,
+                "wrong": 2,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 4,
+              "net": 2
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -1,
+              "perPlayer": -0.022222222222222223,
+              "ci": [
+                -0.08888888888888889,
+                0.044444444444444446
+              ]
+            },
+            "wrong": {
+              "total": 0,
+              "perPlayer": 0,
+              "ci": [
+                -0.06666666666666667,
+                0.06666666666666667
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": false
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        },
+        "lower": {
+          "n": 322,
+          "minEffective": 441.2552949563751,
+          "favorable": 59,
+          "adverse": 72,
+          "ties": 13,
+          "bothFavorable": 25,
+          "bothAdverse": 47,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 219,
+              "high": {
+                "n": 13,
+                "right": 3,
+                "wrong": 2,
+                "inconclusive": 8
+              },
+              "low": {
+                "n": 90,
+                "right": 33,
+                "wrong": 18,
+                "inconclusive": 39
+              },
+              "right": 36,
+              "wrong": 20,
+              "net": 16
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 223,
+              "high": {
+                "n": 11,
+                "right": 2,
+                "wrong": 1,
+                "inconclusive": 8
+              },
+              "low": {
+                "n": 88,
+                "right": 31,
+                "wrong": 18,
+                "inconclusive": 39
+              },
+              "right": 33,
+              "wrong": 19,
+              "net": 14
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 235,
+              "high": {
+                "n": 19,
+                "right": 7,
+                "wrong": 3,
+                "inconclusive": 9
+              },
+              "low": {
+                "n": 68,
+                "right": 28,
+                "wrong": 12,
+                "inconclusive": 28
+              },
+              "right": 35,
+              "wrong": 15,
+              "net": 20
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 240,
+              "high": {
+                "n": 17,
+                "right": 4,
+                "wrong": 3,
+                "inconclusive": 10
+              },
+              "low": {
+                "n": 65,
+                "right": 26,
+                "wrong": 11,
+                "inconclusive": 28
+              },
+              "right": 30,
+              "wrong": 14,
+              "net": 16
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 253,
+              "high": {
+                "n": 25,
+                "right": 7,
+                "wrong": 3,
+                "inconclusive": 15
+              },
+              "low": {
+                "n": 44,
+                "right": 19,
+                "wrong": 8,
+                "inconclusive": 17
+              },
+              "right": 26,
+              "wrong": 11,
+              "net": 15
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 219,
+              "high": {
+                "n": 13,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 12
+              },
+              "low": {
+                "n": 90,
+                "right": 23,
+                "wrong": 11,
+                "inconclusive": 56
+              },
+              "right": 24,
+              "wrong": 11,
+              "net": 13
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 223,
+              "high": {
+                "n": 11,
+                "right": 0,
+                "wrong": 0,
+                "inconclusive": 11
+              },
+              "low": {
+                "n": 88,
+                "right": 22,
+                "wrong": 9,
+                "inconclusive": 57
+              },
+              "right": 22,
+              "wrong": 9,
+              "net": 13
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 235,
+              "high": {
+                "n": 19,
+                "right": 2,
+                "wrong": 0,
+                "inconclusive": 17
+              },
+              "low": {
+                "n": 68,
+                "right": 20,
+                "wrong": 6,
+                "inconclusive": 42
+              },
+              "right": 22,
+              "wrong": 6,
+              "net": 16
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 240,
+              "high": {
+                "n": 17,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 16
+              },
+              "low": {
+                "n": 65,
+                "right": 18,
+                "wrong": 5,
+                "inconclusive": 42
+              },
+              "right": 19,
+              "wrong": 5,
+              "net": 14
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 253,
+              "high": {
+                "n": 25,
+                "right": 2,
+                "wrong": 0,
+                "inconclusive": 23
+              },
+              "low": {
+                "n": 44,
+                "right": 11,
+                "wrong": 4,
+                "inconclusive": 29
+              },
+              "right": 13,
+              "wrong": 4,
+              "net": 9
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 240,
+              "high": {
+                "n": 17,
+                "right": 5,
+                "wrong": 3,
+                "inconclusive": 9
+              },
+              "low": {
+                "n": 65,
+                "right": 26,
+                "wrong": 13,
+                "inconclusive": 26
+              },
+              "right": 31,
+              "wrong": 16,
+              "net": 15
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 240,
+              "high": {
+                "n": 17,
+                "right": 4,
+                "wrong": 3,
+                "inconclusive": 10
+              },
+              "low": {
+                "n": 65,
+                "right": 26,
+                "wrong": 11,
+                "inconclusive": 28
+              },
+              "right": 30,
+              "wrong": 14,
+              "net": 16
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -6,
+              "perPlayer": -0.018633540372670808,
+              "ci": [
+                -0.037267080745341616,
+                -0.003105590062111801
+              ]
+            },
+            "wrong": {
+              "total": -6,
+              "perPlayer": -0.018633540372670808,
+              "ci": [
+                -0.037267080745341616,
+                -0.003105590062111801
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": false
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        },
+        "midLow": {
+          "n": 750,
+          "minEffective": 411.5302907612514,
+          "favorable": 120,
+          "adverse": 119,
+          "ties": 61,
+          "bothFavorable": 35,
+          "bothAdverse": 90,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 570,
+              "high": {
+                "n": 38,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 28
+              },
+              "low": {
+                "n": 142,
+                "right": 36,
+                "wrong": 18,
+                "inconclusive": 88
+              },
+              "right": 44,
+              "wrong": 20,
+              "net": 24
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 575,
+              "high": {
+                "n": 35,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 25
+              },
+              "low": {
+                "n": 140,
+                "right": 36,
+                "wrong": 18,
+                "inconclusive": 86
+              },
+              "right": 44,
+              "wrong": 20,
+              "net": 24
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 582,
+              "high": {
+                "n": 47,
+                "right": 10,
+                "wrong": 2,
+                "inconclusive": 35
+              },
+              "low": {
+                "n": 121,
+                "right": 32,
+                "wrong": 16,
+                "inconclusive": 73
+              },
+              "right": 42,
+              "wrong": 18,
+              "net": 24
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 581,
+              "high": {
+                "n": 47,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 37
+              },
+              "low": {
+                "n": 122,
+                "right": 30,
+                "wrong": 16,
+                "inconclusive": 76
+              },
+              "right": 38,
+              "wrong": 18,
+              "net": 20
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 598,
+              "high": {
+                "n": 56,
+                "right": 12,
+                "wrong": 3,
+                "inconclusive": 41
+              },
+              "low": {
+                "n": 96,
+                "right": 23,
+                "wrong": 14,
+                "inconclusive": 59
+              },
+              "right": 35,
+              "wrong": 17,
+              "net": 18
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 570,
+              "high": {
+                "n": 38,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 35
+              },
+              "low": {
+                "n": 142,
+                "right": 23,
+                "wrong": 4,
+                "inconclusive": 115
+              },
+              "right": 24,
+              "wrong": 6,
+              "net": 18
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 575,
+              "high": {
+                "n": 35,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 32
+              },
+              "low": {
+                "n": 140,
+                "right": 24,
+                "wrong": 4,
+                "inconclusive": 112
+              },
+              "right": 25,
+              "wrong": 6,
+              "net": 19
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 582,
+              "high": {
+                "n": 47,
+                "right": 2,
+                "wrong": 2,
+                "inconclusive": 43
+              },
+              "low": {
+                "n": 121,
+                "right": 22,
+                "wrong": 4,
+                "inconclusive": 95
+              },
+              "right": 24,
+              "wrong": 6,
+              "net": 18
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 581,
+              "high": {
+                "n": 47,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 44
+              },
+              "low": {
+                "n": 122,
+                "right": 21,
+                "wrong": 4,
+                "inconclusive": 97
+              },
+              "right": 22,
+              "wrong": 6,
+              "net": 16
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 598,
+              "high": {
+                "n": 56,
+                "right": 3,
+                "wrong": 2,
+                "inconclusive": 51
+              },
+              "low": {
+                "n": 96,
+                "right": 15,
+                "wrong": 4,
+                "inconclusive": 77
+              },
+              "right": 18,
+              "wrong": 6,
+              "net": 12
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 584,
+              "high": {
+                "n": 47,
+                "right": 9,
+                "wrong": 2,
+                "inconclusive": 36
+              },
+              "low": {
+                "n": 119,
+                "right": 32,
+                "wrong": 17,
+                "inconclusive": 70
+              },
+              "right": 41,
+              "wrong": 19,
+              "net": 22
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 581,
+              "high": {
+                "n": 47,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 37
+              },
+              "low": {
+                "n": 122,
+                "right": 30,
+                "wrong": 16,
+                "inconclusive": 76
+              },
+              "right": 38,
+              "wrong": 18,
+              "net": 20
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -6,
+              "perPlayer": -0.008,
+              "ci": [
+                -0.014666666666666666,
+                -0.0026666666666666666
+              ]
+            },
+            "wrong": {
+              "total": -2,
+              "perPlayer": -0.0026666666666666666,
+              "ci": [
+                -0.006666666666666667,
+                0
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": true
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": false,
+          "pass": false
+        },
+        "midHigh": {
+          "n": 750,
+          "minEffective": 1171.998904050987,
+          "favorable": 56,
+          "adverse": 103,
+          "ties": 82,
+          "bothFavorable": 15,
+          "bothAdverse": 86,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 625,
+              "high": {
+                "n": 57,
+                "right": 7,
+                "wrong": 2,
+                "inconclusive": 48
+              },
+              "low": {
+                "n": 68,
+                "right": 18,
+                "wrong": 6,
+                "inconclusive": 44
+              },
+              "right": 25,
+              "wrong": 8,
+              "net": 17
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 622,
+              "high": {
+                "n": 59,
+                "right": 7,
+                "wrong": 2,
+                "inconclusive": 50
+              },
+              "low": {
+                "n": 69,
+                "right": 18,
+                "wrong": 6,
+                "inconclusive": 45
+              },
+              "right": 25,
+              "wrong": 8,
+              "net": 17
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 616,
+              "high": {
+                "n": 61,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 51
+              },
+              "low": {
+                "n": 73,
+                "right": 17,
+                "wrong": 5,
+                "inconclusive": 51
+              },
+              "right": 25,
+              "wrong": 7,
+              "net": 18
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 617,
+              "high": {
+                "n": 61,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 51
+              },
+              "low": {
+                "n": 72,
+                "right": 17,
+                "wrong": 5,
+                "inconclusive": 50
+              },
+              "right": 25,
+              "wrong": 7,
+              "net": 18
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 607,
+              "high": {
+                "n": 59,
+                "right": 7,
+                "wrong": 3,
+                "inconclusive": 49
+              },
+              "low": {
+                "n": 84,
+                "right": 21,
+                "wrong": 6,
+                "inconclusive": 57
+              },
+              "right": 28,
+              "wrong": 9,
+              "net": 19
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 625,
+              "high": {
+                "n": 57,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 54
+              },
+              "low": {
+                "n": 68,
+                "right": 14,
+                "wrong": 1,
+                "inconclusive": 53
+              },
+              "right": 15,
+              "wrong": 3,
+              "net": 12
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 622,
+              "high": {
+                "n": 59,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 56
+              },
+              "low": {
+                "n": 69,
+                "right": 14,
+                "wrong": 1,
+                "inconclusive": 54
+              },
+              "right": 15,
+              "wrong": 3,
+              "net": 12
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 616,
+              "high": {
+                "n": 61,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 58
+              },
+              "low": {
+                "n": 73,
+                "right": 13,
+                "wrong": 0,
+                "inconclusive": 60
+              },
+              "right": 14,
+              "wrong": 2,
+              "net": 12
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 617,
+              "high": {
+                "n": 61,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 58
+              },
+              "low": {
+                "n": 72,
+                "right": 13,
+                "wrong": 0,
+                "inconclusive": 59
+              },
+              "right": 14,
+              "wrong": 2,
+              "net": 12
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 607,
+              "high": {
+                "n": 59,
+                "right": 1,
+                "wrong": 3,
+                "inconclusive": 55
+              },
+              "low": {
+                "n": 84,
+                "right": 17,
+                "wrong": 1,
+                "inconclusive": 66
+              },
+              "right": 18,
+              "wrong": 4,
+              "net": 14
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 617,
+              "high": {
+                "n": 61,
+                "right": 7,
+                "wrong": 2,
+                "inconclusive": 52
+              },
+              "low": {
+                "n": 72,
+                "right": 18,
+                "wrong": 6,
+                "inconclusive": 48
+              },
+              "right": 25,
+              "wrong": 8,
+              "net": 17
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 617,
+              "high": {
+                "n": 61,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 51
+              },
+              "low": {
+                "n": 72,
+                "right": 17,
+                "wrong": 5,
+                "inconclusive": 50
+              },
+              "right": 25,
+              "wrong": 7,
+              "net": 18
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": 0,
+              "perPlayer": 0,
+              "ci": [
+                -0.005333333333333333,
+                0.005333333333333333
+              ]
+            },
+            "wrong": {
+              "total": -1,
+              "perPlayer": -0.0013333333333333333,
+              "ci": [
+                -0.006666666666666667,
+                0.0026666666666666666
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": true
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        }
+      },
+      "beginners": {
+        "n": 367,
+        "minEffective": 441.2552949563751,
+        "favorable": 66,
+        "adverse": 84,
+        "ties": 14,
+        "bothFavorable": 30,
+        "bothAdverse": 56,
+        "main": {
+          "global": {
+            "unsupported": 0,
+            "neutral": 241,
+            "high": {
+              "n": 17,
+              "right": 4,
+              "wrong": 3,
+              "inconclusive": 10
+            },
+            "low": {
+              "n": 109,
+              "right": 39,
+              "wrong": 21,
+              "inconclusive": 49
+            },
+            "right": 43,
+            "wrong": 24,
+            "net": 19
+          },
+          "length": {
+            "unsupported": 0,
+            "neutral": 246,
+            "high": {
+              "n": 15,
+              "right": 3,
+              "wrong": 1,
+              "inconclusive": 11
+            },
+            "low": {
+              "n": 106,
+              "right": 37,
+              "wrong": 20,
+              "inconclusive": 49
+            },
+            "right": 40,
+            "wrong": 21,
+            "net": 19
+          },
+          "prior": {
+            "unsupported": 0,
+            "neutral": 260,
+            "high": {
+              "n": 25,
+              "right": 9,
+              "wrong": 4,
+              "inconclusive": 12
+            },
+            "low": {
+              "n": 82,
+              "right": 32,
+              "wrong": 14,
+              "inconclusive": 36
+            },
+            "right": 41,
+            "wrong": 18,
+            "net": 23
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 264,
+            "high": {
+              "n": 24,
+              "right": 6,
+              "wrong": 5,
+              "inconclusive": 13
+            },
+            "low": {
+              "n": 79,
+              "right": 30,
+              "wrong": 13,
+              "inconclusive": 36
+            },
+            "right": 36,
+            "wrong": 18,
+            "net": 18
+          },
+          "account": {
+            "unsupported": 0,
+            "neutral": 280,
+            "high": {
+              "n": 32,
+              "right": 9,
+              "wrong": 5,
+              "inconclusive": 18
+            },
+            "low": {
+              "n": 55,
+              "right": 22,
+              "wrong": 9,
+              "inconclusive": 24
+            },
+            "right": 31,
+            "wrong": 14,
+            "net": 17
+          }
+        },
+        "strict": {
+          "global": {
+            "unsupported": 0,
+            "neutral": 241,
+            "high": {
+              "n": 17,
+              "right": 2,
+              "wrong": 1,
+              "inconclusive": 14
+            },
+            "low": {
+              "n": 109,
+              "right": 27,
+              "wrong": 13,
+              "inconclusive": 69
+            },
+            "right": 29,
+            "wrong": 14,
+            "net": 15
+          },
+          "length": {
+            "unsupported": 0,
+            "neutral": 246,
+            "high": {
+              "n": 15,
+              "right": 1,
+              "wrong": 0,
+              "inconclusive": 14
+            },
+            "low": {
+              "n": 106,
+              "right": 26,
+              "wrong": 10,
+              "inconclusive": 70
+            },
+            "right": 27,
+            "wrong": 10,
+            "net": 17
+          },
+          "prior": {
+            "unsupported": 0,
+            "neutral": 260,
+            "high": {
+              "n": 25,
+              "right": 4,
+              "wrong": 1,
+              "inconclusive": 20
+            },
+            "low": {
+              "n": 82,
+              "right": 23,
+              "wrong": 7,
+              "inconclusive": 52
+            },
+            "right": 27,
+            "wrong": 8,
+            "net": 19
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 264,
+            "high": {
+              "n": 24,
+              "right": 3,
+              "wrong": 1,
+              "inconclusive": 20
+            },
+            "low": {
+              "n": 79,
+              "right": 21,
+              "wrong": 6,
+              "inconclusive": 52
+            },
+            "right": 24,
+            "wrong": 7,
+            "net": 17
+          },
+          "account": {
+            "unsupported": 0,
+            "neutral": 280,
+            "high": {
+              "n": 32,
+              "right": 4,
+              "wrong": 1,
+              "inconclusive": 27
+            },
+            "low": {
+              "n": 55,
+              "right": 13,
+              "wrong": 4,
+              "inconclusive": 38
+            },
+            "right": 17,
+            "wrong": 5,
+            "net": 12
+          }
+        },
+        "volume": {
+          "matched": {
+            "unsupported": 0,
+            "neutral": 264,
+            "high": {
+              "n": 24,
+              "right": 7,
+              "wrong": 4,
+              "inconclusive": 13
+            },
+            "low": {
+              "n": 79,
+              "right": 30,
+              "wrong": 15,
+              "inconclusive": 34
+            },
+            "right": 37,
+            "wrong": 19,
+            "net": 18
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 264,
+            "high": {
+              "n": 24,
+              "right": 6,
+              "wrong": 5,
+              "inconclusive": 13
+            },
+            "low": {
+              "n": 79,
+              "right": 30,
+              "wrong": 13,
+              "inconclusive": 36
+            },
+            "right": 36,
+            "wrong": 18,
+            "net": 18
+          }
+        },
+        "diffs": {
+          "right": {
+            "total": -7,
+            "perPlayer": -0.01907356948228883,
+            "ci": [
+              -0.03814713896457766,
+              -0.0027247956403269754
+            ]
+          },
+          "wrong": {
+            "total": -6,
+            "perPlayer": -0.01634877384196185,
+            "ci": [
+              -0.0326975476839237,
+              0
+            ]
+          }
+        },
+        "keep": {
+          "high": {
+            "right": true,
+            "wrong": false
+          },
+          "low": {
+            "right": false,
+            "wrong": true
+          }
+        },
+        "coverage": true,
+        "volumeKept": true,
+        "pass": false
+      },
+      "improves": false,
+      "pass": false
+    },
+    "general": {
+      "byBand": {
+        "below": {
+          "n": 63,
+          "minEffective": 623.4495592059329,
+          "favorable": 14,
+          "adverse": 16,
+          "ties": 1,
+          "bothFavorable": 5,
+          "bothAdverse": 10,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 36,
+              "high": {
+                "n": 2,
+                "right": 0,
+                "wrong": 0,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 25,
+                "right": 9,
+                "wrong": 6,
+                "inconclusive": 10
+              },
+              "right": 9,
+              "wrong": 6,
+              "net": 3
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 37,
+              "high": {
+                "n": 2,
+                "right": 0,
+                "wrong": 0,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 24,
+                "right": 8,
+                "wrong": 6,
+                "inconclusive": 10
+              },
+              "right": 8,
+              "wrong": 6,
+              "net": 2
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 40,
+              "high": {
+                "n": 4,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 19,
+                "right": 6,
+                "wrong": 5,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 6,
+              "net": 0
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 40,
+              "high": {
+                "n": 4,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 19,
+                "right": 6,
+                "wrong": 5,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 6,
+              "net": 0
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 41,
+              "high": {
+                "n": 7,
+                "right": 1,
+                "wrong": 2,
+                "inconclusive": 4
+              },
+              "low": {
+                "n": 15,
+                "right": 5,
+                "wrong": 3,
+                "inconclusive": 7
+              },
+              "right": 6,
+              "wrong": 5,
+              "net": 1
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 36,
+              "high": {
+                "n": 2,
+                "right": 0,
+                "wrong": 0,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 25,
+                "right": 7,
+                "wrong": 3,
+                "inconclusive": 15
+              },
+              "right": 7,
+              "wrong": 3,
+              "net": 4
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 37,
+              "high": {
+                "n": 2,
+                "right": 0,
+                "wrong": 0,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 24,
+                "right": 6,
+                "wrong": 3,
+                "inconclusive": 15
+              },
+              "right": 6,
+              "wrong": 3,
+              "net": 3
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 40,
+              "high": {
+                "n": 4,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 19,
+                "right": 5,
+                "wrong": 2,
+                "inconclusive": 12
+              },
+              "right": 5,
+              "wrong": 3,
+              "net": 2
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 40,
+              "high": {
+                "n": 4,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 19,
+                "right": 5,
+                "wrong": 2,
+                "inconclusive": 12
+              },
+              "right": 5,
+              "wrong": 3,
+              "net": 2
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 41,
+              "high": {
+                "n": 7,
+                "right": 0,
+                "wrong": 2,
+                "inconclusive": 5
+              },
+              "low": {
+                "n": 15,
+                "right": 4,
+                "wrong": 1,
+                "inconclusive": 10
+              },
+              "right": 4,
+              "wrong": 3,
+              "net": 1
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 40,
+              "high": {
+                "n": 4,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 19,
+                "right": 6,
+                "wrong": 6,
+                "inconclusive": 7
+              },
+              "right": 6,
+              "wrong": 7,
+              "net": -1
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 40,
+              "high": {
+                "n": 4,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 3
+              },
+              "low": {
+                "n": 19,
+                "right": 6,
+                "wrong": 5,
+                "inconclusive": 8
+              },
+              "right": 6,
+              "wrong": 6,
+              "net": 0
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -3,
+              "perPlayer": -0.047619047619047616,
+              "ci": [
+                -0.1111111111111111,
+                0
+              ]
+            },
+            "wrong": {
+              "total": 0,
+              "perPlayer": 0,
+              "ci": [
+                -0.047619047619047616,
+                0.047619047619047616
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": false
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        },
+        "lower": {
+          "n": 358,
+          "minEffective": 415.26526324258276,
+          "favorable": 81,
+          "adverse": 72,
+          "ties": 18,
+          "bothFavorable": 33,
+          "bothAdverse": 47,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 246,
+              "high": {
+                "n": 13,
+                "right": 3,
+                "wrong": 0,
+                "inconclusive": 10
+              },
+              "low": {
+                "n": 99,
+                "right": 35,
+                "wrong": 17,
+                "inconclusive": 47
+              },
+              "right": 38,
+              "wrong": 17,
+              "net": 21
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 250,
+              "high": {
+                "n": 10,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 9
+              },
+              "low": {
+                "n": 98,
+                "right": 34,
+                "wrong": 16,
+                "inconclusive": 48
+              },
+              "right": 35,
+              "wrong": 16,
+              "net": 19
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 19,
+                "right": 5,
+                "wrong": 0,
+                "inconclusive": 14
+              },
+              "low": {
+                "n": 74,
+                "right": 28,
+                "wrong": 12,
+                "inconclusive": 34
+              },
+              "right": 33,
+              "wrong": 12,
+              "net": 21
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 263,
+              "high": {
+                "n": 20,
+                "right": 6,
+                "wrong": 0,
+                "inconclusive": 14
+              },
+              "low": {
+                "n": 75,
+                "right": 28,
+                "wrong": 12,
+                "inconclusive": 35
+              },
+              "right": 34,
+              "wrong": 12,
+              "net": 22
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 276,
+              "high": {
+                "n": 29,
+                "right": 10,
+                "wrong": 0,
+                "inconclusive": 19
+              },
+              "low": {
+                "n": 53,
+                "right": 19,
+                "wrong": 10,
+                "inconclusive": 24
+              },
+              "right": 29,
+              "wrong": 10,
+              "net": 19
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 246,
+              "high": {
+                "n": 13,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 12
+              },
+              "low": {
+                "n": 99,
+                "right": 25,
+                "wrong": 7,
+                "inconclusive": 67
+              },
+              "right": 26,
+              "wrong": 7,
+              "net": 19
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 250,
+              "high": {
+                "n": 10,
+                "right": 0,
+                "wrong": 0,
+                "inconclusive": 10
+              },
+              "low": {
+                "n": 98,
+                "right": 24,
+                "wrong": 7,
+                "inconclusive": 67
+              },
+              "right": 24,
+              "wrong": 7,
+              "net": 17
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 19,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 18
+              },
+              "low": {
+                "n": 74,
+                "right": 21,
+                "wrong": 6,
+                "inconclusive": 47
+              },
+              "right": 22,
+              "wrong": 6,
+              "net": 16
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 263,
+              "high": {
+                "n": 20,
+                "right": 1,
+                "wrong": 0,
+                "inconclusive": 19
+              },
+              "low": {
+                "n": 75,
+                "right": 21,
+                "wrong": 6,
+                "inconclusive": 48
+              },
+              "right": 22,
+              "wrong": 6,
+              "net": 16
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 276,
+              "high": {
+                "n": 29,
+                "right": 3,
+                "wrong": 0,
+                "inconclusive": 26
+              },
+              "low": {
+                "n": 53,
+                "right": 14,
+                "wrong": 5,
+                "inconclusive": 34
+              },
+              "right": 17,
+              "wrong": 5,
+              "net": 12
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 263,
+              "high": {
+                "n": 20,
+                "right": 5,
+                "wrong": 0,
+                "inconclusive": 15
+              },
+              "low": {
+                "n": 75,
+                "right": 27,
+                "wrong": 14,
+                "inconclusive": 34
+              },
+              "right": 32,
+              "wrong": 14,
+              "net": 18
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 263,
+              "high": {
+                "n": 20,
+                "right": 6,
+                "wrong": 0,
+                "inconclusive": 14
+              },
+              "low": {
+                "n": 75,
+                "right": 28,
+                "wrong": 12,
+                "inconclusive": 35
+              },
+              "right": 34,
+              "wrong": 12,
+              "net": 22
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -4,
+              "perPlayer": -0.0111731843575419,
+              "ci": [
+                -0.027932960893854747,
+                0.00558659217877095
+              ]
+            },
+            "wrong": {
+              "total": -5,
+              "perPlayer": -0.013966480446927373,
+              "ci": [
+                -0.027932960893854747,
+                -0.002793296089385475
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": true
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        },
+        "midLow": {
+          "n": 2903,
+          "minEffective": 520.5397737675636,
+          "favorable": 424,
+          "adverse": 461,
+          "ties": 243,
+          "bothFavorable": 143,
+          "bothAdverse": 329,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 2274,
+              "high": {
+                "n": 179,
+                "right": 32,
+                "wrong": 16,
+                "inconclusive": 131
+              },
+              "low": {
+                "n": 450,
+                "right": 128,
+                "wrong": 47,
+                "inconclusive": 275
+              },
+              "right": 160,
+              "wrong": 63,
+              "net": 97
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 2282,
+              "high": {
+                "n": 172,
+                "right": 30,
+                "wrong": 13,
+                "inconclusive": 129
+              },
+              "low": {
+                "n": 449,
+                "right": 122,
+                "wrong": 48,
+                "inconclusive": 279
+              },
+              "right": 152,
+              "wrong": 61,
+              "net": 91
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 2294,
+              "high": {
+                "n": 216,
+                "right": 39,
+                "wrong": 19,
+                "inconclusive": 158
+              },
+              "low": {
+                "n": 393,
+                "right": 111,
+                "wrong": 36,
+                "inconclusive": 246
+              },
+              "right": 150,
+              "wrong": 55,
+              "net": 95
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 2288,
+              "high": {
+                "n": 219,
+                "right": 42,
+                "wrong": 16,
+                "inconclusive": 161
+              },
+              "low": {
+                "n": 396,
+                "right": 111,
+                "wrong": 35,
+                "inconclusive": 250
+              },
+              "right": 153,
+              "wrong": 51,
+              "net": 102
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 2323,
+              "high": {
+                "n": 258,
+                "right": 43,
+                "wrong": 23,
+                "inconclusive": 192
+              },
+              "low": {
+                "n": 322,
+                "right": 93,
+                "wrong": 31,
+                "inconclusive": 198
+              },
+              "right": 136,
+              "wrong": 54,
+              "net": 82
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 2274,
+              "high": {
+                "n": 179,
+                "right": 12,
+                "wrong": 9,
+                "inconclusive": 158
+              },
+              "low": {
+                "n": 450,
+                "right": 99,
+                "wrong": 21,
+                "inconclusive": 330
+              },
+              "right": 111,
+              "wrong": 30,
+              "net": 81
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 2282,
+              "high": {
+                "n": 172,
+                "right": 10,
+                "wrong": 10,
+                "inconclusive": 152
+              },
+              "low": {
+                "n": 449,
+                "right": 95,
+                "wrong": 21,
+                "inconclusive": 333
+              },
+              "right": 105,
+              "wrong": 31,
+              "net": 74
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 2294,
+              "high": {
+                "n": 216,
+                "right": 14,
+                "wrong": 12,
+                "inconclusive": 190
+              },
+              "low": {
+                "n": 393,
+                "right": 92,
+                "wrong": 19,
+                "inconclusive": 282
+              },
+              "right": 106,
+              "wrong": 31,
+              "net": 75
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 2288,
+              "high": {
+                "n": 219,
+                "right": 17,
+                "wrong": 11,
+                "inconclusive": 191
+              },
+              "low": {
+                "n": 396,
+                "right": 91,
+                "wrong": 18,
+                "inconclusive": 287
+              },
+              "right": 108,
+              "wrong": 29,
+              "net": 79
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 2323,
+              "high": {
+                "n": 258,
+                "right": 18,
+                "wrong": 14,
+                "inconclusive": 226
+              },
+              "low": {
+                "n": 322,
+                "right": 75,
+                "wrong": 18,
+                "inconclusive": 229
+              },
+              "right": 93,
+              "wrong": 32,
+              "net": 61
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 2289,
+              "high": {
+                "n": 218,
+                "right": 37,
+                "wrong": 20,
+                "inconclusive": 161
+              },
+              "low": {
+                "n": 396,
+                "right": 116,
+                "wrong": 39,
+                "inconclusive": 241
+              },
+              "right": 153,
+              "wrong": 59,
+              "net": 94
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 2288,
+              "high": {
+                "n": 219,
+                "right": 42,
+                "wrong": 16,
+                "inconclusive": 161
+              },
+              "low": {
+                "n": 396,
+                "right": 111,
+                "wrong": 35,
+                "inconclusive": 250
+              },
+              "right": 153,
+              "wrong": 51,
+              "net": 102
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -7,
+              "perPlayer": -0.002411298656562177,
+              "ci": [
+                -0.006200482259731312,
+                0.001722356183258698
+              ]
+            },
+            "wrong": {
+              "total": -12,
+              "perPlayer": -0.004133654839820875,
+              "ci": [
+                -0.006889424733034792,
+                -0.001722356183258698
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": true
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        },
+        "midHigh": {
+          "n": 4159,
+          "minEffective": 482.17310108438403,
+          "favorable": 427,
+          "adverse": 501,
+          "ties": 493,
+          "bothFavorable": 122,
+          "bothAdverse": 387,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 3466,
+              "high": {
+                "n": 347,
+                "right": 51,
+                "wrong": 18,
+                "inconclusive": 278
+              },
+              "low": {
+                "n": 346,
+                "right": 81,
+                "wrong": 22,
+                "inconclusive": 243
+              },
+              "right": 132,
+              "wrong": 40,
+              "net": 92
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 3462,
+              "high": {
+                "n": 354,
+                "right": 54,
+                "wrong": 16,
+                "inconclusive": 284
+              },
+              "low": {
+                "n": 343,
+                "right": 78,
+                "wrong": 21,
+                "inconclusive": 244
+              },
+              "right": 132,
+              "wrong": 37,
+              "net": 95
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 3419,
+              "high": {
+                "n": 364,
+                "right": 56,
+                "wrong": 19,
+                "inconclusive": 289
+              },
+              "low": {
+                "n": 376,
+                "right": 90,
+                "wrong": 22,
+                "inconclusive": 264
+              },
+              "right": 146,
+              "wrong": 41,
+              "net": 105
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 3425,
+              "high": {
+                "n": 365,
+                "right": 56,
+                "wrong": 18,
+                "inconclusive": 291
+              },
+              "low": {
+                "n": 369,
+                "right": 87,
+                "wrong": 23,
+                "inconclusive": 259
+              },
+              "right": 143,
+              "wrong": 41,
+              "net": 102
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 3382,
+              "high": {
+                "n": 366,
+                "right": 55,
+                "wrong": 18,
+                "inconclusive": 293
+              },
+              "low": {
+                "n": 411,
+                "right": 94,
+                "wrong": 26,
+                "inconclusive": 291
+              },
+              "right": 149,
+              "wrong": 44,
+              "net": 105
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 3466,
+              "high": {
+                "n": 347,
+                "right": 6,
+                "wrong": 12,
+                "inconclusive": 329
+              },
+              "low": {
+                "n": 346,
+                "right": 58,
+                "wrong": 7,
+                "inconclusive": 281
+              },
+              "right": 64,
+              "wrong": 19,
+              "net": 45
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 3462,
+              "high": {
+                "n": 354,
+                "right": 7,
+                "wrong": 11,
+                "inconclusive": 336
+              },
+              "low": {
+                "n": 343,
+                "right": 55,
+                "wrong": 7,
+                "inconclusive": 281
+              },
+              "right": 62,
+              "wrong": 18,
+              "net": 44
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 3419,
+              "high": {
+                "n": 364,
+                "right": 8,
+                "wrong": 14,
+                "inconclusive": 342
+              },
+              "low": {
+                "n": 376,
+                "right": 68,
+                "wrong": 7,
+                "inconclusive": 301
+              },
+              "right": 76,
+              "wrong": 21,
+              "net": 55
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 3425,
+              "high": {
+                "n": 365,
+                "right": 7,
+                "wrong": 13,
+                "inconclusive": 345
+              },
+              "low": {
+                "n": 369,
+                "right": 65,
+                "wrong": 8,
+                "inconclusive": 296
+              },
+              "right": 72,
+              "wrong": 21,
+              "net": 51
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 3382,
+              "high": {
+                "n": 366,
+                "right": 8,
+                "wrong": 13,
+                "inconclusive": 345
+              },
+              "low": {
+                "n": 411,
+                "right": 70,
+                "wrong": 9,
+                "inconclusive": 332
+              },
+              "right": 78,
+              "wrong": 22,
+              "net": 56
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 3425,
+              "high": {
+                "n": 365,
+                "right": 53,
+                "wrong": 20,
+                "inconclusive": 292
+              },
+              "low": {
+                "n": 369,
+                "right": 89,
+                "wrong": 24,
+                "inconclusive": 256
+              },
+              "right": 142,
+              "wrong": 44,
+              "net": 98
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 3425,
+              "high": {
+                "n": 365,
+                "right": 56,
+                "wrong": 18,
+                "inconclusive": 291
+              },
+              "low": {
+                "n": 369,
+                "right": 87,
+                "wrong": 23,
+                "inconclusive": 259
+              },
+              "right": 143,
+              "wrong": 41,
+              "net": 102
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": 11,
+              "perPlayer": 0.002644866554460207,
+              "ci": [
+                0.00024044241404183698,
+                0.005049290694878576
+              ]
+            },
+            "wrong": {
+              "total": 1,
+              "perPlayer": 0.00024044241404183698,
+              "ci": [
+                -0.0009617696561673479,
+                0.001442654484251022
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": true
+            },
+            "low": {
+              "right": true,
+              "wrong": false
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        }
+      },
+      "beginners": {
+        "n": 421,
+        "minEffective": 415.26526324258276,
+        "favorable": 95,
+        "adverse": 88,
+        "ties": 19,
+        "bothFavorable": 38,
+        "bothAdverse": 57,
+        "main": {
+          "global": {
+            "unsupported": 0,
+            "neutral": 282,
+            "high": {
+              "n": 15,
+              "right": 3,
+              "wrong": 0,
+              "inconclusive": 12
+            },
+            "low": {
+              "n": 124,
+              "right": 44,
+              "wrong": 23,
+              "inconclusive": 57
+            },
+            "right": 47,
+            "wrong": 23,
+            "net": 24
+          },
+          "length": {
+            "unsupported": 0,
+            "neutral": 287,
+            "high": {
+              "n": 12,
+              "right": 1,
+              "wrong": 0,
+              "inconclusive": 11
+            },
+            "low": {
+              "n": 122,
+              "right": 42,
+              "wrong": 22,
+              "inconclusive": 58
+            },
+            "right": 43,
+            "wrong": 22,
+            "net": 21
+          },
+          "prior": {
+            "unsupported": 0,
+            "neutral": 305,
+            "high": {
+              "n": 23,
+              "right": 5,
+              "wrong": 1,
+              "inconclusive": 17
+            },
+            "low": {
+              "n": 93,
+              "right": 34,
+              "wrong": 17,
+              "inconclusive": 42
+            },
+            "right": 39,
+            "wrong": 18,
+            "net": 21
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 303,
+            "high": {
+              "n": 24,
+              "right": 6,
+              "wrong": 1,
+              "inconclusive": 17
+            },
+            "low": {
+              "n": 94,
+              "right": 34,
+              "wrong": 17,
+              "inconclusive": 43
+            },
+            "right": 40,
+            "wrong": 18,
+            "net": 22
+          },
+          "account": {
+            "unsupported": 0,
+            "neutral": 317,
+            "high": {
+              "n": 36,
+              "right": 11,
+              "wrong": 2,
+              "inconclusive": 23
+            },
+            "low": {
+              "n": 68,
+              "right": 24,
+              "wrong": 13,
+              "inconclusive": 31
+            },
+            "right": 35,
+            "wrong": 15,
+            "net": 20
+          }
+        },
+        "strict": {
+          "global": {
+            "unsupported": 0,
+            "neutral": 282,
+            "high": {
+              "n": 15,
+              "right": 1,
+              "wrong": 0,
+              "inconclusive": 14
+            },
+            "low": {
+              "n": 124,
+              "right": 32,
+              "wrong": 10,
+              "inconclusive": 82
+            },
+            "right": 33,
+            "wrong": 10,
+            "net": 23
+          },
+          "length": {
+            "unsupported": 0,
+            "neutral": 287,
+            "high": {
+              "n": 12,
+              "right": 0,
+              "wrong": 0,
+              "inconclusive": 12
+            },
+            "low": {
+              "n": 122,
+              "right": 30,
+              "wrong": 10,
+              "inconclusive": 82
+            },
+            "right": 30,
+            "wrong": 10,
+            "net": 20
+          },
+          "prior": {
+            "unsupported": 0,
+            "neutral": 305,
+            "high": {
+              "n": 23,
+              "right": 1,
+              "wrong": 1,
+              "inconclusive": 21
+            },
+            "low": {
+              "n": 93,
+              "right": 26,
+              "wrong": 8,
+              "inconclusive": 59
+            },
+            "right": 27,
+            "wrong": 9,
+            "net": 18
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 303,
+            "high": {
+              "n": 24,
+              "right": 1,
+              "wrong": 1,
+              "inconclusive": 22
+            },
+            "low": {
+              "n": 94,
+              "right": 26,
+              "wrong": 8,
+              "inconclusive": 60
+            },
+            "right": 27,
+            "wrong": 9,
+            "net": 18
+          },
+          "account": {
+            "unsupported": 0,
+            "neutral": 317,
+            "high": {
+              "n": 36,
+              "right": 3,
+              "wrong": 2,
+              "inconclusive": 31
+            },
+            "low": {
+              "n": 68,
+              "right": 18,
+              "wrong": 6,
+              "inconclusive": 44
+            },
+            "right": 21,
+            "wrong": 8,
+            "net": 13
+          }
+        },
+        "volume": {
+          "matched": {
+            "unsupported": 0,
+            "neutral": 303,
+            "high": {
+              "n": 24,
+              "right": 4,
+              "wrong": 1,
+              "inconclusive": 19
+            },
+            "low": {
+              "n": 94,
+              "right": 34,
+              "wrong": 18,
+              "inconclusive": 42
+            },
+            "right": 38,
+            "wrong": 19,
+            "net": 19
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 303,
+            "high": {
+              "n": 24,
+              "right": 6,
+              "wrong": 1,
+              "inconclusive": 17
+            },
+            "low": {
+              "n": 94,
+              "right": 34,
+              "wrong": 17,
+              "inconclusive": 43
+            },
+            "right": 40,
+            "wrong": 18,
+            "net": 22
+          }
+        },
+        "diffs": {
+          "right": {
+            "total": -7,
+            "perPlayer": -0.0166270783847981,
+            "ci": [
+              -0.0332541567695962,
+              0
+            ]
+          },
+          "wrong": {
+            "total": -5,
+            "perPlayer": -0.011876484560570071,
+            "ci": [
+              -0.023752969121140142,
+              0
+            ]
+          }
+        },
+        "keep": {
+          "high": {
+            "right": true,
+            "wrong": false
+          },
+          "low": {
+            "right": false,
+            "wrong": true
+          }
+        },
+        "coverage": true,
+        "volumeKept": true,
+        "pass": false
+      },
+      "improves": false,
+      "pass": false
+    },
+    "supplement": {
+      "byBand": {
+        "below": {
+          "n": 76,
+          "minEffective": 360.8693959519677,
+          "favorable": 21,
+          "adverse": 10,
+          "ties": 2,
+          "bothFavorable": 11,
+          "bothAdverse": 9,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 37,
+              "high": {
+                "n": 2,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 1
+              },
+              "low": {
+                "n": 37,
+                "right": 7,
+                "wrong": 10,
+                "inconclusive": 20
+              },
+              "right": 7,
+              "wrong": 11,
+              "net": -4
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 37,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 36,
+                "right": 7,
+                "wrong": 10,
+                "inconclusive": 19
+              },
+              "right": 7,
+              "wrong": 11,
+              "net": -4
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 45,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 28,
+                "right": 6,
+                "wrong": 7,
+                "inconclusive": 15
+              },
+              "right": 6,
+              "wrong": 8,
+              "net": -2
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 45,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 28,
+                "right": 6,
+                "wrong": 7,
+                "inconclusive": 15
+              },
+              "right": 6,
+              "wrong": 8,
+              "net": -2
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 51,
+              "high": {
+                "n": 5,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 4
+              },
+              "low": {
+                "n": 20,
+                "right": 4,
+                "wrong": 4,
+                "inconclusive": 12
+              },
+              "right": 4,
+              "wrong": 5,
+              "net": -1
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 37,
+              "high": {
+                "n": 2,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 1
+              },
+              "low": {
+                "n": 37,
+                "right": 6,
+                "wrong": 6,
+                "inconclusive": 25
+              },
+              "right": 6,
+              "wrong": 7,
+              "net": -1
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 37,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 36,
+                "right": 6,
+                "wrong": 6,
+                "inconclusive": 24
+              },
+              "right": 6,
+              "wrong": 7,
+              "net": -1
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 45,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 28,
+                "right": 5,
+                "wrong": 4,
+                "inconclusive": 19
+              },
+              "right": 5,
+              "wrong": 5,
+              "net": 0
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 45,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 28,
+                "right": 5,
+                "wrong": 4,
+                "inconclusive": 19
+              },
+              "right": 5,
+              "wrong": 5,
+              "net": 0
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 51,
+              "high": {
+                "n": 5,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 4
+              },
+              "low": {
+                "n": 20,
+                "right": 4,
+                "wrong": 2,
+                "inconclusive": 14
+              },
+              "right": 4,
+              "wrong": 3,
+              "net": 1
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 45,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 28,
+                "right": 6,
+                "wrong": 7,
+                "inconclusive": 15
+              },
+              "right": 6,
+              "wrong": 8,
+              "net": -2
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 45,
+              "high": {
+                "n": 3,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 2
+              },
+              "low": {
+                "n": 28,
+                "right": 6,
+                "wrong": 7,
+                "inconclusive": 15
+              },
+              "right": 6,
+              "wrong": 8,
+              "net": -2
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -1,
+              "perPlayer": -0.013157894736842105,
+              "ci": [
+                -0.039473684210526314,
+                0
+              ]
+            },
+            "wrong": {
+              "total": -3,
+              "perPlayer": -0.039473684210526314,
+              "ci": [
+                -0.09210526315789473,
+                0
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": true
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        },
+        "lower": {
+          "n": 369,
+          "minEffective": 373.36943759986593,
+          "favorable": 91,
+          "adverse": 69,
+          "ties": 14,
+          "bothFavorable": 30,
+          "bothAdverse": 52,
+          "main": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 245,
+              "high": {
+                "n": 19,
+                "right": 6,
+                "wrong": 1,
+                "inconclusive": 12
+              },
+              "low": {
+                "n": 105,
+                "right": 32,
+                "wrong": 20,
+                "inconclusive": 53
+              },
+              "right": 38,
+              "wrong": 21,
+              "net": 17
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 256,
+              "high": {
+                "n": 13,
+                "right": 3,
+                "wrong": 1,
+                "inconclusive": 9
+              },
+              "low": {
+                "n": 100,
+                "right": 28,
+                "wrong": 21,
+                "inconclusive": 51
+              },
+              "right": 31,
+              "wrong": 22,
+              "net": 9
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 26,
+                "right": 11,
+                "wrong": 1,
+                "inconclusive": 14
+              },
+              "low": {
+                "n": 78,
+                "right": 24,
+                "wrong": 13,
+                "inconclusive": 41
+              },
+              "right": 35,
+              "wrong": 14,
+              "net": 21
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 25,
+                "right": 11,
+                "wrong": 2,
+                "inconclusive": 12
+              },
+              "low": {
+                "n": 79,
+                "right": 24,
+                "wrong": 13,
+                "inconclusive": 42
+              },
+              "right": 35,
+              "wrong": 15,
+              "net": 20
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 277,
+              "high": {
+                "n": 33,
+                "right": 13,
+                "wrong": 2,
+                "inconclusive": 18
+              },
+              "low": {
+                "n": 59,
+                "right": 15,
+                "wrong": 12,
+                "inconclusive": 32
+              },
+              "right": 28,
+              "wrong": 14,
+              "net": 14
+            }
+          },
+          "strict": {
+            "global": {
+              "unsupported": 0,
+              "neutral": 245,
+              "high": {
+                "n": 19,
+                "right": 1,
+                "wrong": 1,
+                "inconclusive": 17
+              },
+              "low": {
+                "n": 105,
+                "right": 21,
+                "wrong": 6,
+                "inconclusive": 78
+              },
+              "right": 22,
+              "wrong": 7,
+              "net": 15
+            },
+            "length": {
+              "unsupported": 0,
+              "neutral": 256,
+              "high": {
+                "n": 13,
+                "right": 0,
+                "wrong": 1,
+                "inconclusive": 12
+              },
+              "low": {
+                "n": 100,
+                "right": 19,
+                "wrong": 6,
+                "inconclusive": 75
+              },
+              "right": 19,
+              "wrong": 7,
+              "net": 12
+            },
+            "prior": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 26,
+                "right": 2,
+                "wrong": 1,
+                "inconclusive": 23
+              },
+              "low": {
+                "n": 78,
+                "right": 17,
+                "wrong": 3,
+                "inconclusive": 58
+              },
+              "right": 19,
+              "wrong": 4,
+              "net": 15
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 25,
+                "right": 2,
+                "wrong": 2,
+                "inconclusive": 21
+              },
+              "low": {
+                "n": 79,
+                "right": 17,
+                "wrong": 3,
+                "inconclusive": 59
+              },
+              "right": 19,
+              "wrong": 5,
+              "net": 14
+            },
+            "account": {
+              "unsupported": 0,
+              "neutral": 277,
+              "high": {
+                "n": 33,
+                "right": 3,
+                "wrong": 2,
+                "inconclusive": 28
+              },
+              "low": {
+                "n": 59,
+                "right": 9,
+                "wrong": 3,
+                "inconclusive": 47
+              },
+              "right": 12,
+              "wrong": 5,
+              "net": 7
+            }
+          },
+          "volume": {
+            "matched": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 25,
+                "right": 8,
+                "wrong": 2,
+                "inconclusive": 15
+              },
+              "low": {
+                "n": 79,
+                "right": 21,
+                "wrong": 14,
+                "inconclusive": 44
+              },
+              "right": 29,
+              "wrong": 16,
+              "net": 13
+            },
+            "joint": {
+              "unsupported": 0,
+              "neutral": 265,
+              "high": {
+                "n": 25,
+                "right": 11,
+                "wrong": 2,
+                "inconclusive": 12
+              },
+              "low": {
+                "n": 79,
+                "right": 24,
+                "wrong": 13,
+                "inconclusive": 42
+              },
+              "right": 35,
+              "wrong": 15,
+              "net": 20
+            }
+          },
+          "diffs": {
+            "right": {
+              "total": -3,
+              "perPlayer": -0.008130081300813009,
+              "ci": [
+                -0.02710027100271003,
+                0.01084010840108401
+              ]
+            },
+            "wrong": {
+              "total": -6,
+              "perPlayer": -0.016260162601626018,
+              "ci": [
+                -0.032520325203252036,
+                -0.0027100271002710027
+              ]
+            }
+          },
+          "keep": {
+            "high": {
+              "right": true,
+              "wrong": false
+            },
+            "low": {
+              "right": false,
+              "wrong": true
+            }
+          },
+          "coverage": true,
+          "volumeKept": true,
+          "pass": false
+        }
+      },
+      "beginners": {
+        "n": 445,
+        "minEffective": 360.8693959519677,
+        "favorable": 112,
+        "adverse": 79,
+        "ties": 16,
+        "bothFavorable": 41,
+        "bothAdverse": 61,
+        "main": {
+          "global": {
+            "unsupported": 0,
+            "neutral": 282,
+            "high": {
+              "n": 21,
+              "right": 6,
+              "wrong": 2,
+              "inconclusive": 13
+            },
+            "low": {
+              "n": 142,
+              "right": 39,
+              "wrong": 30,
+              "inconclusive": 73
+            },
+            "right": 45,
+            "wrong": 32,
+            "net": 13
+          },
+          "length": {
+            "unsupported": 0,
+            "neutral": 293,
+            "high": {
+              "n": 16,
+              "right": 3,
+              "wrong": 2,
+              "inconclusive": 11
+            },
+            "low": {
+              "n": 136,
+              "right": 35,
+              "wrong": 31,
+              "inconclusive": 70
+            },
+            "right": 38,
+            "wrong": 33,
+            "net": 5
+          },
+          "prior": {
+            "unsupported": 0,
+            "neutral": 310,
+            "high": {
+              "n": 29,
+              "right": 11,
+              "wrong": 2,
+              "inconclusive": 16
+            },
+            "low": {
+              "n": 106,
+              "right": 30,
+              "wrong": 20,
+              "inconclusive": 56
+            },
+            "right": 41,
+            "wrong": 22,
+            "net": 19
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 310,
+            "high": {
+              "n": 28,
+              "right": 11,
+              "wrong": 3,
+              "inconclusive": 14
+            },
+            "low": {
+              "n": 107,
+              "right": 30,
+              "wrong": 20,
+              "inconclusive": 57
+            },
+            "right": 41,
+            "wrong": 23,
+            "net": 18
+          },
+          "account": {
+            "unsupported": 0,
+            "neutral": 328,
+            "high": {
+              "n": 38,
+              "right": 13,
+              "wrong": 3,
+              "inconclusive": 22
+            },
+            "low": {
+              "n": 79,
+              "right": 19,
+              "wrong": 16,
+              "inconclusive": 44
+            },
+            "right": 32,
+            "wrong": 19,
+            "net": 13
+          }
+        },
+        "strict": {
+          "global": {
+            "unsupported": 0,
+            "neutral": 282,
+            "high": {
+              "n": 21,
+              "right": 1,
+              "wrong": 2,
+              "inconclusive": 18
+            },
+            "low": {
+              "n": 142,
+              "right": 27,
+              "wrong": 12,
+              "inconclusive": 103
+            },
+            "right": 28,
+            "wrong": 14,
+            "net": 14
+          },
+          "length": {
+            "unsupported": 0,
+            "neutral": 293,
+            "high": {
+              "n": 16,
+              "right": 0,
+              "wrong": 2,
+              "inconclusive": 14
+            },
+            "low": {
+              "n": 136,
+              "right": 25,
+              "wrong": 12,
+              "inconclusive": 99
+            },
+            "right": 25,
+            "wrong": 14,
+            "net": 11
+          },
+          "prior": {
+            "unsupported": 0,
+            "neutral": 310,
+            "high": {
+              "n": 29,
+              "right": 2,
+              "wrong": 2,
+              "inconclusive": 25
+            },
+            "low": {
+              "n": 106,
+              "right": 22,
+              "wrong": 7,
+              "inconclusive": 77
+            },
+            "right": 24,
+            "wrong": 9,
+            "net": 15
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 310,
+            "high": {
+              "n": 28,
+              "right": 2,
+              "wrong": 3,
+              "inconclusive": 23
+            },
+            "low": {
+              "n": 107,
+              "right": 22,
+              "wrong": 7,
+              "inconclusive": 78
+            },
+            "right": 24,
+            "wrong": 10,
+            "net": 14
+          },
+          "account": {
+            "unsupported": 0,
+            "neutral": 328,
+            "high": {
+              "n": 38,
+              "right": 3,
+              "wrong": 3,
+              "inconclusive": 32
+            },
+            "low": {
+              "n": 79,
+              "right": 13,
+              "wrong": 5,
+              "inconclusive": 61
+            },
+            "right": 16,
+            "wrong": 8,
+            "net": 8
+          }
+        },
+        "volume": {
+          "matched": {
+            "unsupported": 0,
+            "neutral": 310,
+            "high": {
+              "n": 28,
+              "right": 8,
+              "wrong": 3,
+              "inconclusive": 17
+            },
+            "low": {
+              "n": 107,
+              "right": 27,
+              "wrong": 21,
+              "inconclusive": 59
+            },
+            "right": 35,
+            "wrong": 24,
+            "net": 11
+          },
+          "joint": {
+            "unsupported": 0,
+            "neutral": 310,
+            "high": {
+              "n": 28,
+              "right": 11,
+              "wrong": 3,
+              "inconclusive": 14
+            },
+            "low": {
+              "n": 107,
+              "right": 30,
+              "wrong": 20,
+              "inconclusive": 57
+            },
+            "right": 41,
+            "wrong": 23,
+            "net": 18
+          }
+        },
+        "diffs": {
+          "right": {
+            "total": -4,
+            "perPlayer": -0.008988764044943821,
+            "ci": [
+              -0.02696629213483146,
+              0.006741573033707865
+            ]
+          },
+          "wrong": {
+            "total": -9,
+            "perPlayer": -0.020224719101123594,
+            "ci": [
+              -0.035955056179775284,
+              -0.006741573033707865
+            ]
+          }
+        },
+        "keep": {
+          "high": {
+            "right": true,
+            "wrong": false
+          },
+          "low": {
+            "right": false,
+            "wrong": true
+          }
+        },
+        "coverage": true,
+        "volumeKept": true,
+        "pass": false
+      },
+      "improves": false,
+      "pass": false
+    }
+  },
+  "pass": false
+}

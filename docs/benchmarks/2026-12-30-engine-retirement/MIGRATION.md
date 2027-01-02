@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E471](../../../research/experiments/E471-prior-performance/RESULT.md) compared chronological third-game performance against a reference matched on two earlier E315 estimates and length. Useful and opposite flags both declined in beginners. Intermediate protections failed.
+
 * [E470](../../../research/experiments/E470-peer-swing-audit/RESULT.md) isolated RMS scale and rounding on identical June games. Softening removes 3075 of 4476 high swings on the display grid but protects against many opposite swings. No Elo changes.
 
 * [E469](../../../research/experiments/E469-july-mate-audit/RESULT.md) reproduced E335 exactly, then corrected only proven mating-move errors. The below-2000 RMS gain held at +7.52 percentage points on 3803 pairs. Single-game ordering remains distinct from scale and three-game strength.
