@@ -366,6 +366,12 @@ required rounding. Only 51 of 28,050 half displays equaled the exact
 header. The risk marker missed confirmation. Capping the influence
 of disagreement missed protection below 800 and at 1400–1799.
 
+[E462](experiments/E462-pooled-ranks/RESULT.md) combined ranks before a single peer lookup. Rounded
+matches fell from 2752 to 2036, nine above RMS across beginners
+and 39 below RMS overall. Peers retained roughly 2.8 points of
+800–999 agreement gain but missed the below-800 and incomplete
+1400–1799 checks. Hold both displays.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

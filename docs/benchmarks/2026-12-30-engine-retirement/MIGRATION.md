@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E462](../../../research/experiments/E462-pooled-ranks/RESULT.md) pooled the game ranks before peer conversion.
+  Rounded matches dropped below RMS overall but remained above
+  RMS for beginners. Same-player protection is unresolved.
+
 * [E461](../../../research/experiments/E461-score-disagreement/RESULT.md) separated rounding and cancellation. The experimental
   half blend matched the exact account on 51/28,050 games. Neither
   a disagreement marker nor a cap cleared validation.
