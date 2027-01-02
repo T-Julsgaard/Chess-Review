@@ -137,6 +137,12 @@ At identical widths the model covered 27 more beginners and lost
 94 intermediate ratings. Both intermediate groups paid more for
 width and misses. Withhold this policy.
 
+[Learning rank directly](experiments/E413-rank-pace/RESULT.md)
+improved average errors in all six groups at fixed scale. Gains
+were about 20 points in both beginner bands and 11 and 9 in the
+middle. This comparison needs other players at scoring time and
+further lowered 1,490 displays. Retain the ordering signal only.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Ranking at fixed scale](../../../research/experiments/E413-rank-pace/RESULT.md) improved all four pair comparisons
+  against both controls. The cohort swap still lowered 1,490 estimates
+  starting at or below the recorded rating. Test a training-only
+  conversion for individual predictions.
+
 * [Personalized endpoints](../../../research/experiments/E412-paired-endpoints/RESULT.md) improved coverage for beginners
   but reduced intermediate coverage by 94 at matched widths.
   Keep the ranges out of scoring.
