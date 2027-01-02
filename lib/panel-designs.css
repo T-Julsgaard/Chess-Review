@@ -293,11 +293,9 @@
 /* Fitted Accuracy pages never scroll (scheduleAccuracyFit). A sub-pixel remainder
    at fractional display scaling (125%, 150%) must not draw a scroll bar either. */
 .stage .mod .accuracy-panel .acc-fit-page { overflow-y: hidden; }
-/* Short panels (laptops, scaled displays): the same figures in a tighter
-   arrangement, before any zoom. Every row reads across one line with the same
-   three columns (score, label, score), so all score boxes share one size and the
-   dials sit over their columns. scheduleAccuracyFit sizes the dials (--acc-dial)
-   to the height left over. */
+/* Default at all sizes, and other modern designs on short panels. Each row
+   uses the same three columns (score, label, score) so the dials sit over
+   their scores. scheduleAccuracyFit sizes the dials to the height left over. */
 .stage .accuracy-phase-modern .acc-compact { --phase-name-w: 72px; --phase-cols: minmax(0,1fr) var(--phase-name-w) minmax(0,1fr); }
 .stage .accuracy-phase-modern .acc-compact .acc-players { margin-bottom: 4px; }
 .stage .accuracy-phase-modern .acc-compact .phase-overview { gap: 6px; }
@@ -319,15 +317,21 @@
 .stage .accuracy-phase-modern .acc-compact .phase-rating { padding-top: 6px; }
 .stage .accuracy-phase-modern .acc-compact .phase-rating > .acc-elo-label { font-size: 10px; line-height: 1.15; }
 .stage .accuracy-phase-modern .acc-compact .phase-rating-values .acc-elo { font-size: 18px; text-align: center; }
-/* Default version 2 keeps the compact arrangement at every size. On taller panels
-   its rows and figures grow into part of the spare height: --acc-room runs from 0
-   (the laptop size above) to 1, set by fitCompactRoom. */
+/* Use taller panels for larger score cards and clearer labels. fitCompactRoom
+   sets --acc-room from 0 (laptop) to 1 (full size). */
+.stage .accuracy-phase-compact .acc-compact { --phase-name-w: calc(72px + 8px * var(--acc-room, 0)); }
+.stage .accuracy-phase-compact .acc-compact :is(.phase-summary-label, .phase-report-name, .phase-rating > .acc-elo-label) {
+  color: var(--ink-2); overflow-wrap: anywhere; }
+/* The column can be narrower than --acc-dial. Fit the number to the actual ring. */
+.stage .accuracy-phase-band .acc-compact:not(.acc-compact-tight) .acc-dial { container-type: inline-size; }
+.stage .accuracy-phase-band .acc-compact:not(.acc-compact-tight) .acc-dial strong.acc-val { font-size: 41cqw; }
 .stage .accuracy-phase-compact .acc-compact .phase-summary-label { font-size: calc(9.5px + 1.5px * var(--acc-room, 0)); }
-.stage .accuracy-phase-compact .acc-compact .phase-report { gap: calc(5px + 5px * var(--acc-room, 0)); }
-.stage .accuracy-phase-compact .acc-compact .phase-report-name { font-size: calc(11px + 1px * var(--acc-room, 0)); }
-.stage .accuracy-phase-compact .acc-compact .phase-report-cell { padding-block: calc(5px + 8px * var(--acc-room, 0)); }
+.stage .accuracy-phase-compact .acc-compact .phase-report { gap: calc(5px + 7px * var(--acc-room, 0)); }
+.stage .accuracy-phase-compact .acc-compact .phase-report-name { font-size: calc(11px + 2px * var(--acc-room, 0)); font-weight: 500; line-height: 1.15; }
+.stage .accuracy-phase-compact .acc-compact .phase-report-cell { padding-block: calc(5px + 11px * var(--acc-room, 0)); }
 .stage .accuracy-phase-compact .acc-compact .phase-report-score { font-size: calc(18px + 4px * var(--acc-room, 0)); }
 .stage .accuracy-phase-compact .acc-compact .phase-rating { padding-top: calc(6px + 6px * var(--acc-room, 0)); }
+.stage .accuracy-phase-compact .acc-compact .phase-rating > .acc-elo-label { font-size: calc(10px + 2px * var(--acc-room, 0)); }
 .stage .accuracy-phase-compact .acc-compact .phase-rating-values .acc-elo { font-size: calc(18px + 5px * var(--acc-room, 0)); }
 /* The shortest windows (1080p at 150% with bookmarks): the dials keep their
    figures without rings, and every row tightens. */
@@ -342,7 +346,7 @@
 .stage .accuracy-phase-modern .acc-compact-tight .phase-report-score { font-size: 16px; }
 .stage .accuracy-phase-modern .acc-compact-tight .phase-rating { padding-top: 3px; }
 .stage .accuracy-phase-modern .acc-compact-tight .phase-rating-values .acc-elo { font-size: 16px; }
-/* Default version 2 keeps its names the size they are on Quality and Advanced, and
+/* Default keeps its names the size they are on Quality and Advanced, and
    grows the tightened rows back towards the compact size as room allows. */
 .stage .accuracy-phase-compact .acc-compact-tight .acc-player { padding-block: 5px; }
 .stage .accuracy-phase-compact .acc-compact-tight .phase-overview { gap: calc(3px + 3px * var(--acc-room, 0)); }

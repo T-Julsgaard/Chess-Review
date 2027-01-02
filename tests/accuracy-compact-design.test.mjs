@@ -57,10 +57,10 @@ test('retired Default version 2 still renders, and migrates to Default on reload
   assert.equal(restored.state.settings.accuracyDesign, 'phases-band');
 });
 
-test('retired Default version 2 stays compact at every height and grows its rows into spare room', async t => {
+test('Default keeps labels between scores at every height and grows its rows into spare room', async t => {
   const a = review(t), doc = a.dom.window.document;
   await a.call('applyUiSetup', 'modern');
-  await a.call('setSetting', 'accuracyDesign', 'phases-compact');
+  assert.ok(doc.querySelector('.accuracy-phase-band.accuracy-phase-compact'));
   const fit = async height => {
     const nodes = measure(doc, height);
     a.call('scheduleAccuracyFit'); await Promise.resolve();
@@ -76,10 +76,11 @@ test('retired Default version 2 stays compact at every height and grows its rows
   assert.equal(page.scrollHeight, page.clientHeight);
   // Shorter: the rows take only the room there is.
   ({content, page} = await fit(352));
+  assert.ok(content.classList.contains('acc-compact'));
   const room = Number(content.style.getPropertyValue('--acc-room'));
   assert.ok(room > .45 && room < .5, String(room));
   assert.equal(page.scrollHeight, page.clientHeight);
-  // Default keeps its full arrangement when the panel has room for it.
+  // Default v2 keeps its stacked arrangement when the panel has room for it.
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
   ({content} = await fit(500));
   assert.equal(content.classList.contains('acc-compact'), false);

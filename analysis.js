@@ -5493,9 +5493,9 @@ function renderModernAdvanced(sides, busy) {
 }
 // Modern overviews share their Quality and Advanced pages. "Default" (phases-band)
 // sets each overall score as a large whole number with a smaller decimal and
-// colours it, its ring and the rating by performance band. "Default v2"
-// (phases-modern) is the earlier Default. Retired: phases-compact always used the
-// compact overview; phases-gauge was phases-band without the colours.
+// colours it, its ring and the rating by performance band. It shares the retired
+// phases-compact layout. "Default v2" (phases-modern) keeps labels above the
+// scores when there is room.
 const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band'];
 const SPLIT_SCORE_DESIGNS = ['phases-gauge', 'phases-band'];
 function updateRatingProgress(done, total) {
@@ -5599,7 +5599,8 @@ function renderStats() {
   }
   if (livePhases) content.querySelector('.acc-phases,.phase-report')?.replaceWith(livePhases);
   const fitPage = phaseModern && page < 2;
-  UI.stats.replaceChildren(el('div', {class: 'panel accuracy-panel accuracy-dials accuracy-book' + (reveal ? ' accuracy-reveal' : '') + (phaseReport ? ' accuracy-phase-report' : '') + (phaseReport2 && page === 0 ? ' accuracy-phase-report-2' : '') + (phaseModern ? ' accuracy-phase-modern' : '') + (design === 'phases-modern-v2' ? ' accuracy-phase-modern-v2' : '') + (design === 'phases-compact' ? ' accuracy-phase-compact' : '') + (SPLIT_SCORE_DESIGNS.includes(design) ? ' accuracy-phase-gauge' : '') + (design === 'phases-band' ? ' accuracy-phase-band' : ''), 'data-design': design, 'aria-label': 'Accuracy'},
+  const compactOverview = design === 'phases-band' || design === 'phases-compact';
+  UI.stats.replaceChildren(el('div', {class: 'panel accuracy-panel accuracy-dials accuracy-book' + (reveal ? ' accuracy-reveal' : '') + (phaseReport ? ' accuracy-phase-report' : '') + (phaseReport2 && page === 0 ? ' accuracy-phase-report-2' : '') + (phaseModern ? ' accuracy-phase-modern' : '') + (design === 'phases-modern-v2' ? ' accuracy-phase-modern-v2' : '') + (compactOverview ? ' accuracy-phase-compact' : '') + (SPLIT_SCORE_DESIGNS.includes(design) ? ' accuracy-phase-gauge' : '') + (design === 'phases-band' ? ' accuracy-phase-band' : ''), 'data-design': design, 'aria-label': 'Accuracy'},
     accuracyPager(),
     el('div', {class: 'panel-body acc-page' + (fitPage ? ' acc-fit-page' : '') + (page === 0 ? ' acc-page-overview' : phaseModern ? page === 1 ? ' acc-page-quality' : ' acc-page-advanced' : ''), id: 'accuracy-page', role: 'tabpanel', tabindex: 0,
       'aria-labelledby': 'accuracy-tab-' + page}, ...(fitPage ? [el('div', {class: 'acc-fit-content'}, players, content)] : [players, content]))));
@@ -5636,8 +5637,8 @@ function scheduleAccuracyFit() {
     content.style.removeProperty('--acc-dial');
     content.style.removeProperty('--acc-room');
     const phaseOverview = page.classList.contains('acc-page-overview') && content.querySelector('.phase-overview');
-    // Default version 2 uses the compact arrangement at every size, with
-    // full-size dials until the panel runs short.
+    // Keep Default's labels between the scores, growing the rows before
+    // distributing any remaining space between sections.
     const alwaysCompact = phaseOverview && page.closest('.accuracy-phase-compact');
     if (alwaysCompact) {
       content.classList.add('acc-compact');
@@ -5683,9 +5684,8 @@ function fitAccuracyDials(page, content) {
   }
   return page.scrollHeight <= page.clientHeight;
 }
-// Default version 2 on taller panels: its rows and figures grow into part of the
-// spare height (--acc-room, 0 to 1, read by panel-designs.css). Whatever is left
-// is shared below the names and between the sections, as in Default.
+// Grow rows and figures into spare height (--acc-room, 0 to 1, read by
+// panel-designs.css). Share the rest below the names and between sections.
 function fitCompactRoom(content, available) {
   const overview = content.querySelector('.phase-overview');
   // Measure the content's own layout height (not stretched to the panel). It grows

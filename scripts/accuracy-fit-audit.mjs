@@ -11,19 +11,26 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   const original=await snapshot(),evidence=[];
   for(const busy of [false,true]) {
     await run(`import('./analysis.js').then(m=>{m.S.analyzing=${busy};m.renderStats()})`);
-    for(const [width,height]of [[1920,1080],[1920,919],[1920,880],[1920,800],[1536,704],[1366,768],[1280,600],[1280,560],[1100,480],[820,900],[1366,657],[1280,590]]) {
+    for(const [width,height]of [[1920,1080],[2560,1440],[3840,2160],[1920,919],[1920,880],[1920,800],[1536,704],[1366,768],[1280,600],[1280,560],[1100,480],[820,900],[1366,657],[1280,590]]) {
       await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false},review.sessionId);
       await sleep(250);
       await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
       const boxes=await run("JSON.stringify([...document.querySelectorAll('.mod')].map(n=>n.getBoundingClientRect().toJSON()))");
       for(const page of [0,1]) {
         await run(`import('./analysis.js').then(m=>m.setAccuracyPage(${page}))`);
+        await waitFor(review,"!document.querySelector('.acc-turn-leaf,.acc-reveal-slot') && !document.querySelector('.acc-nav-current').getAnimations().length",'Settled Accuracy panel');
         await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
         const fit=await run(`(()=>{
           const body=document.querySelector('.acc-fit-page'),content=body.querySelector('.acc-fit-content'),r=body.getBoundingClientRect();
           return {body:body.clientHeight,content:body.scrollHeight,horizontal:body.scrollWidth-body.clientWidth,
             zoom:Number(content.style.zoom),overflowY:getComputedStyle(body).overflowY,scrollbar:body.offsetWidth-body.clientWidth,
             dials:content.querySelectorAll('.acc-dial').length,phases:content.querySelectorAll('.phase-report-row').length,
+            centered:[...content.querySelectorAll('.phase-report-row')].every(row=>{
+              const label=row.querySelector('.phase-report-name').getBoundingClientRect();
+              const [left,right]=[...row.querySelectorAll('.phase-report-cell')].map(n=>n.getBoundingClientRect());
+              return left.right<=label.left && label.right<=right.left &&
+                Math.abs(label.top+label.height/2-left.top-left.height/2)<1;
+            }),
             rows:content.querySelectorAll('.qbreak-row').length,
             row:parseFloat(content.style.getPropertyValue('--q-row'))||null,
             labelFont:Math.min(...[...content.querySelectorAll('.qlabel .nm')].map(n=>parseFloat(getComputedStyle(n).fontSize))),
@@ -47,7 +54,15 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
         // Fitted pages hide only sub-pixel remainders (no scroll bar at 125%/150% scaling); nothing visible is clipped.
         if(fit.content<=fit.body)assert.equal(fit.visible,true,'Fit the data without clipping it');
         assert.equal(fit.boxes,boxes,'Keep the surrounding panels and page dimensions unchanged');
-        if(page===0){assert.equal(fit.dials,2);assert.equal(fit.phases,3);}
+        if(page===0){
+          assert.equal(fit.dials,2);assert.equal(fit.phases,3);
+          assert.ok(fit.centered,`Phase labels between scores at ${width}x${height}`);
+          if(!busy){
+            const clip=await run("document.querySelector('.accuracy-panel').getBoundingClientRect().toJSON()");
+            const panel=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{...clip,scale:1}},review.sessionId);
+            await fs.writeFile(path.join(out,`overview-${width}x${height}.png`),Buffer.from(panel.data,'base64'));
+          }
+        }
         else {assert.equal(fit.rows,10);assert.equal(fit.columns,1,'Keep the existing single category list');}
         const shot=await call('Page.captureScreenshot',{format:'png'},review.sessionId);
         await fs.writeFile(path.join(out,`accuracy-fit-${busy?'pending':'complete'}-${page}-${width}x${height}.png`),Buffer.from(shot.data,'base64'));
@@ -56,5 +71,5 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   }
   await run("import('./analysis.js').then(m=>{m.S.analyzing=false;m.renderStats()})");
   assert.equal(await snapshot(),original,'Preserve the saved layout and review');
-  console.log('Accuracy fits and Quality stays readable (tightened rows, scrolling only below 13px rows) at twelve viewport sizes, with the existing dials, phase cards, single Quality list and unchanged panel geometry. Evidence: '+out);
+  console.log('Accuracy labels stay between scores and Quality stays readable with unchanged panel geometry. Evidence: '+out);
 }
