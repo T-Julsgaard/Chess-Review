@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E480](../../../research/experiments/E480-search-warnings/RESULT.md) reproduced 4,530 immediate-mate offers on the same decisions. No beginner flag was lost under the narrow warning. The broader veto failed and other safety concerns remain.
+
 * [E479](../../../research/experiments/E479-supported-switch/RESULT.md) retained the earlier beginner gain using one saved analysis. A new avoidable mate and new material losses blocked the supported switches. Check search warnings separately from actual replies.
 
 * [E478](../../../research/experiments/E478-sustained-play/RESULT.md) used saved searches only. Requiring support in both chronological halves lost most useful beginner flags, even though the split helped Peers at equal volume. No production change.

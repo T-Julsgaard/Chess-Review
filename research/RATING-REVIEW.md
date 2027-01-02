@@ -518,6 +518,8 @@ mixed. Direct failed both samples.
 
 [E479](experiments/E479-supported-switch/RESULT.md) kept the original score on short or one-sided games and retained the 12 cleaner 800–999 flags in the E477 disagreement subset. Peers midpoint improved 32 intermediate comparisons versus 12 worse but newly praised an avoidable mate. No switch passed safety.
 
+[E480](experiments/E480-search-warnings/RESULT.md) reproduced all 4,530 legal avoidable immediate mates from saved SF19 scores. The narrow check kept all 12 cleaner Peers flags at 800–999. The broader WDL rule lost four and mainly fired away from the realized losses. Audit the remaining events before any change.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
