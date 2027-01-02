@@ -325,6 +325,8 @@ another scoring-rule switch.
 
 [Missing evidence](experiments/E447-missing-comparisons/RESULT.md) affected 75 worse vs 36 cleaner games among 255 general fit comparisons at 800–999. Both other June groups showed the same direction. D025 already requires ten choices. Test feedback on decisive early errors separately from numerical strength.
 
+[Early move feedback](experiments/E448-early-feedback/RESULT.md) localized more immediate tactical events than comparable moves in the same game. Most selections lacked that narrow corroboration. Check their engine stability at higher budgets before interpreting them.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

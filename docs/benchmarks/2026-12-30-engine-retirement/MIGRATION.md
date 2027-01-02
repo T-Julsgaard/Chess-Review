@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Early loss replay](../../../research/experiments/E448-early-feedback/RESULT.md) verified 3,295 unsupported games and the exact missing evidence requirements. Fewer than half the early selections had immediate tactical confirmation. Keep ratings unchanged.
+
 * [Missing scores](../../../research/experiments/E447-missing-comparisons/RESULT.md) were more common on tactically worse games in each 800–999 sample. E377's ten-opportunity requirement excluded many games with enough total decisions. Measure targeted move feedback before considering changes to strength estimation.
 
 * [Same-player comparison](../../../research/experiments/E446-within-player-order/RESULT.md) found ten changed orders across the three 800–999 groups. Updating the rating between games added no net credit there. Check which performances score coverage omits.

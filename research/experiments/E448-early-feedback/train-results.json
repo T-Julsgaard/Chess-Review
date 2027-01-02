@@ -1,0 +1,2811 @@
+{
+  "n": 3295,
+  "samples": {
+    "cal": {
+      "below": {
+        "total": {
+          "total": 54,
+          "n": 29,
+          "hits": 7,
+          "unconfirmed": 22,
+          "coverage": 0.5370370370370371,
+          "rate": 0.2413793103448276,
+          "realized": 7,
+          "mate": 0,
+          "broad": 10,
+          "peak": 8,
+          "changed": 7,
+          "otherMean": 0.03831417624521074,
+          "paired": {
+            "players": 35,
+            "contributors": 16,
+            "n": 23,
+            "hits": 4,
+            "expected": 0.6583333333333333,
+            "gain": 0.14528985507246378,
+            "ci": null
+          }
+        },
+        "gates": {
+          "opportunity": 29,
+          "competitive": 18,
+          "both": 7
+        },
+        "subsets": {
+          "long": {
+            "total": 33,
+            "n": 17,
+            "hits": 6,
+            "unconfirmed": 11,
+            "coverage": 0.5151515151515151,
+            "rate": 0.35294117647058826,
+            "realized": 6,
+            "mate": 0,
+            "broad": 7,
+            "peak": 7,
+            "changed": 4,
+            "otherMean": 0.03921568627450981,
+            "paired": {
+              "players": 24,
+              "contributors": 11,
+              "n": 15,
+              "hits": 4,
+              "expected": 0.325,
+              "gain": 0.245,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 29,
+            "n": 18,
+            "hits": 4,
+            "unconfirmed": 14,
+            "coverage": 0.6206896551724138,
+            "rate": 0.2222222222222222,
+            "realized": 4,
+            "mate": 0,
+            "broad": 7,
+            "peak": 5,
+            "changed": 3,
+            "otherMean": 0.0308641975308642,
+            "paired": {
+              "players": 23,
+              "contributors": 11,
+              "n": 14,
+              "hits": 2,
+              "expected": 0.4583333333333333,
+              "gain": 0.11011904761904763,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 25,
+            "n": 11,
+            "hits": 3,
+            "unconfirmed": 8,
+            "coverage": 0.44,
+            "rate": 0.2727272727272727,
+            "realized": 3,
+            "mate": 0,
+            "broad": 3,
+            "peak": 3,
+            "changed": 4,
+            "otherMean": 0.050505050505050504,
+            "paired": {
+              "players": 18,
+              "contributors": 7,
+              "n": 9,
+              "hits": 2,
+              "expected": 0.2,
+              "gain": 0.2,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 25,
+            "n": 9,
+            "hits": 2,
+            "unconfirmed": 7,
+            "coverage": 0.36,
+            "rate": 0.2222222222222222,
+            "realized": 2,
+            "mate": 0,
+            "broad": 2,
+            "peak": 3,
+            "changed": 3,
+            "otherMean": 0.037037037037037035,
+            "paired": {
+              "players": 23,
+              "contributors": 7,
+              "n": 8,
+              "hits": 2,
+              "expected": 0.125,
+              "gain": 0.234375,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 13,
+              "n": 7,
+              "hits": 1,
+              "unconfirmed": 6,
+              "coverage": 0.5384615384615384,
+              "rate": 0.14285714285714285,
+              "realized": 1,
+              "mate": 0,
+              "broad": 2,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 13,
+                "contributors": 6,
+                "n": 6,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 16,
+              "n": 13,
+              "hits": 4,
+              "unconfirmed": 9,
+              "coverage": 0.8125,
+              "rate": 0.3076923076923077,
+              "realized": 4,
+              "mate": 0,
+              "broad": 6,
+              "peak": 4,
+              "changed": 4,
+              "otherMean": 0.05982905982905984,
+              "paired": {
+                "players": 16,
+                "contributors": 9,
+                "n": 9,
+                "hits": 2,
+                "expected": 0.5333333333333333,
+                "gain": 0.16296296296296298,
+                "ci": null
+              }
+            },
+            "extra": 6,
+            "confirmedExtra": 3
+          },
+          "exceptional": {
+            "clean": {
+              "total": 0,
+              "n": 0,
+              "hits": 0,
+              "unconfirmed": 0,
+              "coverage": null,
+              "rate": null,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": null,
+              "paired": {
+                "players": 0,
+                "contributors": 0,
+                "n": 0,
+                "hits": 0,
+                "expected": 0,
+                "gain": null,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 3,
+              "n": 2,
+              "hits": 1,
+              "unconfirmed": 1,
+              "coverage": 0.6666666666666666,
+              "rate": 0.5,
+              "realized": 1,
+              "mate": 0,
+              "broad": 1,
+              "peak": 1,
+              "changed": 1,
+              "otherMean": 0.05555555555555555,
+              "paired": {
+                "players": 3,
+                "contributors": 2,
+                "n": 2,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.5,
+                "ci": null
+              }
+            },
+            "extra": 2,
+            "confirmedExtra": 1
+          },
+          "longPair": {
+            "clean": {
+              "total": 5,
+              "n": 3,
+              "hits": 1,
+              "unconfirmed": 2,
+              "coverage": 0.6,
+              "rate": 0.3333333333333333,
+              "realized": 1,
+              "mate": 0,
+              "broad": 1,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 5,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 6,
+              "n": 4,
+              "hits": 3,
+              "unconfirmed": 1,
+              "coverage": 0.6666666666666666,
+              "rate": 0.75,
+              "realized": 3,
+              "mate": 0,
+              "broad": 3,
+              "peak": 3,
+              "changed": 2,
+              "otherMean": 0.05555555555555555,
+              "paired": {
+                "players": 6,
+                "contributors": 3,
+                "n": 3,
+                "hits": 2,
+                "expected": 0.2,
+                "gain": 0.6,
+                "ci": null
+              }
+            },
+            "extra": 1,
+            "confirmedExtra": 2
+          }
+        }
+      },
+      "lower": {
+        "total": {
+          "total": 198,
+          "n": 94,
+          "hits": 22,
+          "unconfirmed": 72,
+          "coverage": 0.47474747474747475,
+          "rate": 0.23404255319148937,
+          "realized": 21,
+          "mate": 2,
+          "broad": 36,
+          "peak": 23,
+          "changed": 14,
+          "otherMean": 0.024822695035460998,
+          "paired": {
+            "players": 157,
+            "contributors": 63,
+            "n": 67,
+            "hits": 18,
+            "expected": 0.5833333333333333,
+            "gain": 0.2599502487562189,
+            "ci": [
+              0.15639269406392695,
+              0.37106918238993714
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 133,
+          "competitive": 44,
+          "both": 21
+        },
+        "subsets": {
+          "long": {
+            "total": 95,
+            "n": 47,
+            "hits": 10,
+            "unconfirmed": 37,
+            "coverage": 0.49473684210526314,
+            "rate": 0.2127659574468085,
+            "realized": 10,
+            "mate": 1,
+            "broad": 16,
+            "peak": 12,
+            "changed": 8,
+            "otherMean": 0.021276595744680857,
+            "paired": {
+              "players": 82,
+              "contributors": 33,
+              "n": 36,
+              "hits": 8,
+              "expected": 0.3333333333333333,
+              "gain": 0.21296296296296297,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 126,
+            "n": 68,
+            "hits": 12,
+            "unconfirmed": 56,
+            "coverage": 0.5396825396825397,
+            "rate": 0.17647058823529413,
+            "realized": 11,
+            "mate": 1,
+            "broad": 22,
+            "peak": 13,
+            "changed": 10,
+            "otherMean": 0.027777777777777783,
+            "paired": {
+              "players": 112,
+              "contributors": 43,
+              "n": 45,
+              "hits": 10,
+              "expected": 0.3333333333333333,
+              "gain": 0.2148148148148148,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 72,
+            "n": 26,
+            "hits": 10,
+            "unconfirmed": 16,
+            "coverage": 0.3611111111111111,
+            "rate": 0.38461538461538464,
+            "realized": 10,
+            "mate": 1,
+            "broad": 14,
+            "peak": 10,
+            "changed": 4,
+            "otherMean": 0.017094017094017092,
+            "paired": {
+              "players": 64,
+              "contributors": 22,
+              "n": 22,
+              "hits": 8,
+              "expected": 0.25,
+              "gain": 0.3522727272727273,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 95,
+            "n": 42,
+            "hits": 7,
+            "unconfirmed": 35,
+            "coverage": 0.4421052631578947,
+            "rate": 0.16666666666666666,
+            "realized": 7,
+            "mate": 0,
+            "broad": 12,
+            "peak": 8,
+            "changed": 4,
+            "otherMean": 0.03174603174603176,
+            "paired": {
+              "players": 85,
+              "contributors": 24,
+              "n": 25,
+              "hits": 5,
+              "expected": 0.25,
+              "gain": 0.19,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 38,
+              "n": 13,
+              "hits": 1,
+              "unconfirmed": 12,
+              "coverage": 0.34210526315789475,
+              "rate": 0.07692307692307693,
+              "realized": 1,
+              "mate": 0,
+              "broad": 1,
+              "peak": 1,
+              "changed": 1,
+              "otherMean": 0,
+              "paired": {
+                "players": 38,
+                "contributors": 10,
+                "n": 10,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.1,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 65,
+              "n": 39,
+              "hits": 14,
+              "unconfirmed": 25,
+              "coverage": 0.6,
+              "rate": 0.358974358974359,
+              "realized": 13,
+              "mate": 2,
+              "broad": 23,
+              "peak": 14,
+              "changed": 9,
+              "otherMean": 0.02564102564102564,
+              "paired": {
+                "players": 65,
+                "contributors": 32,
+                "n": 32,
+                "hits": 12,
+                "expected": 0.3333333333333333,
+                "gain": 0.3645833333333333,
+                "ci": null
+              }
+            },
+            "extra": 26,
+            "confirmedExtra": 13
+          },
+          "exceptional": {
+            "clean": {
+              "total": 5,
+              "n": 4,
+              "hits": 0,
+              "unconfirmed": 4,
+              "coverage": 0.8,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 5,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 14,
+              "n": 9,
+              "hits": 4,
+              "unconfirmed": 5,
+              "coverage": 0.6428571428571429,
+              "rate": 0.4444444444444444,
+              "realized": 4,
+              "mate": 1,
+              "broad": 6,
+              "peak": 4,
+              "changed": 0,
+              "otherMean": 0.012345679012345678,
+              "paired": {
+                "players": 14,
+                "contributors": 7,
+                "n": 7,
+                "hits": 2,
+                "expected": 0,
+                "gain": 0.2857142857142857,
+                "ci": null
+              }
+            },
+            "extra": 5,
+            "confirmedExtra": 4
+          },
+          "longPair": {
+            "clean": {
+              "total": 14,
+              "n": 6,
+              "hits": 0,
+              "unconfirmed": 6,
+              "coverage": 0.42857142857142855,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 14,
+                "contributors": 4,
+                "n": 4,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 17,
+              "n": 11,
+              "hits": 3,
+              "unconfirmed": 8,
+              "coverage": 0.6470588235294118,
+              "rate": 0.2727272727272727,
+              "realized": 3,
+              "mate": 1,
+              "broad": 6,
+              "peak": 3,
+              "changed": 3,
+              "otherMean": 0.0101010101010101,
+              "paired": {
+                "players": 17,
+                "contributors": 9,
+                "n": 9,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.1111111111111111,
+                "ci": null
+              }
+            },
+            "extra": 5,
+            "confirmedExtra": 3
+          }
+        }
+      },
+      "midLow": {
+        "total": {
+          "total": 298,
+          "n": 129,
+          "hits": 33,
+          "unconfirmed": 96,
+          "coverage": 0.43288590604026844,
+          "rate": 0.2558139534883721,
+          "realized": 33,
+          "mate": 0,
+          "broad": 40,
+          "peak": 31,
+          "changed": 6,
+          "otherMean": 0.021533161068044794,
+          "paired": {
+            "players": 249,
+            "contributors": 98,
+            "n": 100,
+            "hits": 23,
+            "expected": 0,
+            "gain": 0.23,
+            "ci": [
+              0.14772727272727273,
+              0.32098765432098764
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 207,
+          "competitive": 62,
+          "both": 29
+        },
+        "subsets": {
+          "long": {
+            "total": 163,
+            "n": 68,
+            "hits": 19,
+            "unconfirmed": 49,
+            "coverage": 0.4171779141104294,
+            "rate": 0.27941176470588236,
+            "realized": 19,
+            "mate": 0,
+            "broad": 23,
+            "peak": 18,
+            "changed": 3,
+            "otherMean": 0.016339869281045756,
+            "paired": {
+              "players": 144,
+              "contributors": 50,
+              "n": 50,
+              "hits": 13,
+              "expected": 0,
+              "gain": 0.26,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 202,
+            "n": 102,
+            "hits": 25,
+            "unconfirmed": 77,
+            "coverage": 0.504950495049505,
+            "rate": 0.24509803921568626,
+            "realized": 25,
+            "mate": 0,
+            "broad": 30,
+            "peak": 23,
+            "changed": 5,
+            "otherMean": 0.01525054466230937,
+            "paired": {
+              "players": 177,
+              "contributors": 78,
+              "n": 79,
+              "hits": 18,
+              "expected": 0,
+              "gain": 0.22784810126582278,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 96,
+            "n": 27,
+            "hits": 8,
+            "unconfirmed": 19,
+            "coverage": 0.28125,
+            "rate": 0.2962962962962963,
+            "realized": 8,
+            "mate": 0,
+            "broad": 10,
+            "peak": 8,
+            "changed": 1,
+            "otherMean": 0.045267489711934165,
+            "paired": {
+              "players": 87,
+              "contributors": 21,
+              "n": 21,
+              "hits": 5,
+              "expected": 0,
+              "gain": 0.23809523809523808,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 149,
+            "n": 56,
+            "hits": 10,
+            "unconfirmed": 46,
+            "coverage": 0.37583892617449666,
+            "rate": 0.17857142857142858,
+            "realized": 10,
+            "mate": 0,
+            "broad": 11,
+            "peak": 10,
+            "changed": 1,
+            "otherMean": 0.009920634920634922,
+            "paired": {
+              "players": 136,
+              "contributors": 44,
+              "n": 44,
+              "hits": 7,
+              "expected": 0,
+              "gain": 0.1590909090909091,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 47,
+              "n": 14,
+              "hits": 1,
+              "unconfirmed": 13,
+              "coverage": 0.2978723404255319,
+              "rate": 0.07142857142857142,
+              "realized": 1,
+              "mate": 0,
+              "broad": 1,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 47,
+                "contributors": 13,
+                "n": 13,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.07692307692307693,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 102,
+              "n": 59,
+              "hits": 22,
+              "unconfirmed": 37,
+              "coverage": 0.5784313725490197,
+              "rate": 0.3728813559322034,
+              "realized": 22,
+              "mate": 0,
+              "broad": 28,
+              "peak": 20,
+              "changed": 5,
+              "otherMean": 0.0376647834274953,
+              "paired": {
+                "players": 102,
+                "contributors": 43,
+                "n": 43,
+                "hits": 15,
+                "expected": 0,
+                "gain": 0.3488372093023256,
+                "ci": null
+              }
+            },
+            "extra": 45,
+            "confirmedExtra": 21
+          },
+          "exceptional": {
+            "clean": {
+              "total": 8,
+              "n": 2,
+              "hits": 0,
+              "unconfirmed": 2,
+              "coverage": 0.25,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 8,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 28,
+              "n": 19,
+              "hits": 6,
+              "unconfirmed": 13,
+              "coverage": 0.6785714285714286,
+              "rate": 0.3157894736842105,
+              "realized": 6,
+              "mate": 0,
+              "broad": 12,
+              "peak": 5,
+              "changed": 4,
+              "otherMean": 0.04678362573099416,
+              "paired": {
+                "players": 28,
+                "contributors": 14,
+                "n": 14,
+                "hits": 5,
+                "expected": 0,
+                "gain": 0.35714285714285715,
+                "ci": null
+              }
+            },
+            "extra": 17,
+            "confirmedExtra": 6
+          },
+          "longPair": {
+            "clean": {
+              "total": 12,
+              "n": 4,
+              "hits": 0,
+              "unconfirmed": 4,
+              "coverage": 0.3333333333333333,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 12,
+                "contributors": 3,
+                "n": 3,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 39,
+              "n": 19,
+              "hits": 8,
+              "unconfirmed": 11,
+              "coverage": 0.48717948717948717,
+              "rate": 0.42105263157894735,
+              "realized": 8,
+              "mate": 0,
+              "broad": 11,
+              "peak": 7,
+              "changed": 2,
+              "otherMean": 0.017543859649122806,
+              "paired": {
+                "players": 39,
+                "contributors": 12,
+                "n": 12,
+                "hits": 4,
+                "expected": 0,
+                "gain": 0.3333333333333333,
+                "ci": null
+              }
+            },
+            "extra": 15,
+            "confirmedExtra": 8
+          }
+        }
+      },
+      "midHigh": {
+        "total": {
+          "total": 182,
+          "n": 61,
+          "hits": 9,
+          "unconfirmed": 52,
+          "coverage": 0.33516483516483514,
+          "rate": 0.14754098360655737,
+          "realized": 9,
+          "mate": 0,
+          "broad": 11,
+          "peak": 10,
+          "changed": 2,
+          "otherMean": 0.012750455373406196,
+          "paired": {
+            "players": 165,
+            "contributors": 50,
+            "n": 53,
+            "hits": 6,
+            "expected": 0.2,
+            "gain": 0.10943396226415095,
+            "ci": [
+              0.031578947368421054,
+              0.20701754385964913
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 128,
+          "competitive": 37,
+          "both": 17
+        },
+        "subsets": {
+          "long": {
+            "total": 119,
+            "n": 37,
+            "hits": 5,
+            "unconfirmed": 32,
+            "coverage": 0.31092436974789917,
+            "rate": 0.13513513513513514,
+            "realized": 5,
+            "mate": 0,
+            "broad": 7,
+            "peak": 6,
+            "changed": 2,
+            "otherMean": 0.012012012012012012,
+            "paired": {
+              "players": 110,
+              "contributors": 31,
+              "n": 34,
+              "hits": 4,
+              "expected": 0.2,
+              "gain": 0.11176470588235293,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 127,
+            "n": 48,
+            "hits": 8,
+            "unconfirmed": 40,
+            "coverage": 0.3779527559055118,
+            "rate": 0.16666666666666666,
+            "realized": 8,
+            "mate": 0,
+            "broad": 10,
+            "peak": 9,
+            "changed": 2,
+            "otherMean": 0.01388888888888889,
+            "paired": {
+              "players": 120,
+              "contributors": 42,
+              "n": 43,
+              "hits": 5,
+              "expected": 0.2,
+              "gain": 0.11162790697674418,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 55,
+            "n": 13,
+            "hits": 1,
+            "unconfirmed": 12,
+            "coverage": 0.23636363636363636,
+            "rate": 0.07692307692307693,
+            "realized": 1,
+            "mate": 0,
+            "broad": 1,
+            "peak": 1,
+            "changed": 0,
+            "otherMean": 0.008547008547008546,
+            "paired": {
+              "players": 53,
+              "contributors": 9,
+              "n": 10,
+              "hits": 1,
+              "expected": 0,
+              "gain": 0.1,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 113,
+            "n": 42,
+            "hits": 4,
+            "unconfirmed": 38,
+            "coverage": 0.37168141592920356,
+            "rate": 0.09523809523809523,
+            "realized": 4,
+            "mate": 0,
+            "broad": 5,
+            "peak": 4,
+            "changed": 1,
+            "otherMean": 0.007936507936507936,
+            "paired": {
+              "players": 108,
+              "contributors": 36,
+              "n": 39,
+              "hits": 3,
+              "expected": 0.2,
+              "gain": 0.07179487179487179,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 28,
+              "n": 7,
+              "hits": 0,
+              "unconfirmed": 7,
+              "coverage": 0.25,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0.015873015873015872,
+              "paired": {
+                "players": 28,
+                "contributors": 6,
+                "n": 6,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 41,
+              "n": 12,
+              "hits": 5,
+              "unconfirmed": 7,
+              "coverage": 0.2926829268292683,
+              "rate": 0.4166666666666667,
+              "realized": 5,
+              "mate": 0,
+              "broad": 6,
+              "peak": 6,
+              "changed": 1,
+              "otherMean": 0.027777777777777776,
+              "paired": {
+                "players": 41,
+                "contributors": 8,
+                "n": 8,
+                "hits": 3,
+                "expected": 0,
+                "gain": 0.375,
+                "ci": null
+              }
+            },
+            "extra": 5,
+            "confirmedExtra": 5
+          },
+          "exceptional": {
+            "clean": {
+              "total": 3,
+              "n": 0,
+              "hits": 0,
+              "unconfirmed": 0,
+              "coverage": 0,
+              "rate": null,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": null,
+              "paired": {
+                "players": 3,
+                "contributors": 0,
+                "n": 0,
+                "hits": 0,
+                "expected": 0,
+                "gain": null,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 5,
+              "n": 3,
+              "hits": 1,
+              "unconfirmed": 2,
+              "coverage": 0.6,
+              "rate": 0.3333333333333333,
+              "realized": 1,
+              "mate": 0,
+              "broad": 2,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 5,
+                "contributors": 1,
+                "n": 1,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "extra": 3,
+            "confirmedExtra": 1
+          },
+          "longPair": {
+            "clean": {
+              "total": 9,
+              "n": 2,
+              "hits": 0,
+              "unconfirmed": 2,
+              "coverage": 0.2222222222222222,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 9,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 17,
+              "n": 5,
+              "hits": 2,
+              "unconfirmed": 3,
+              "coverage": 0.29411764705882354,
+              "rate": 0.4,
+              "realized": 2,
+              "mate": 0,
+              "broad": 3,
+              "peak": 3,
+              "changed": 1,
+              "otherMean": 0.02222222222222222,
+              "paired": {
+                "players": 17,
+                "contributors": 3,
+                "n": 3,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.3333333333333333,
+                "ci": null
+              }
+            },
+            "extra": 3,
+            "confirmedExtra": 2
+          }
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "total": {
+          "total": 51,
+          "n": 25,
+          "hits": 7,
+          "unconfirmed": 18,
+          "coverage": 0.49019607843137253,
+          "rate": 0.28,
+          "realized": 7,
+          "mate": 0,
+          "broad": 10,
+          "peak": 7,
+          "changed": 3,
+          "otherMean": 0.035555555555555556,
+          "paired": {
+            "players": 38,
+            "contributors": 16,
+            "n": 19,
+            "hits": 3,
+            "expected": 0,
+            "gain": 0.15789473684210525,
+            "ci": null
+          }
+        },
+        "gates": {
+          "opportunity": 22,
+          "competitive": 16,
+          "both": 13
+        },
+        "subsets": {
+          "long": {
+            "total": 28,
+            "n": 14,
+            "hits": 3,
+            "unconfirmed": 11,
+            "coverage": 0.5,
+            "rate": 0.21428571428571427,
+            "realized": 3,
+            "mate": 0,
+            "broad": 6,
+            "peak": 3,
+            "changed": 1,
+            "otherMean": 0.023809523809523808,
+            "paired": {
+              "players": 22,
+              "contributors": 11,
+              "n": 12,
+              "hits": 1,
+              "expected": 0,
+              "gain": 0.08333333333333333,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 21,
+            "n": 11,
+            "hits": 3,
+            "unconfirmed": 8,
+            "coverage": 0.5238095238095238,
+            "rate": 0.2727272727272727,
+            "realized": 3,
+            "mate": 0,
+            "broad": 4,
+            "peak": 3,
+            "changed": 2,
+            "otherMean": 0.0303030303030303,
+            "paired": {
+              "players": 19,
+              "contributors": 8,
+              "n": 8,
+              "hits": 1,
+              "expected": 0,
+              "gain": 0.125,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 30,
+            "n": 14,
+            "hits": 4,
+            "unconfirmed": 10,
+            "coverage": 0.4666666666666667,
+            "rate": 0.2857142857142857,
+            "realized": 4,
+            "mate": 0,
+            "broad": 6,
+            "peak": 4,
+            "changed": 1,
+            "otherMean": 0.03968253968253969,
+            "paired": {
+              "players": 27,
+              "contributors": 10,
+              "n": 11,
+              "hits": 2,
+              "expected": 0,
+              "gain": 0.18181818181818182,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 21,
+            "n": 11,
+            "hits": 3,
+            "unconfirmed": 8,
+            "coverage": 0.5238095238095238,
+            "rate": 0.2727272727272727,
+            "realized": 3,
+            "mate": 0,
+            "broad": 3,
+            "peak": 3,
+            "changed": 1,
+            "otherMean": 0.0101010101010101,
+            "paired": {
+              "players": 17,
+              "contributors": 7,
+              "n": 9,
+              "hits": 2,
+              "expected": 0,
+              "gain": 0.2222222222222222,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 12,
+              "n": 4,
+              "hits": 1,
+              "unconfirmed": 3,
+              "coverage": 0.3333333333333333,
+              "rate": 0.25,
+              "realized": 1,
+              "mate": 0,
+              "broad": 2,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0.027777777777777776,
+              "paired": {
+                "players": 12,
+                "contributors": 3,
+                "n": 3,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 18,
+              "n": 10,
+              "hits": 3,
+              "unconfirmed": 7,
+              "coverage": 0.5555555555555556,
+              "rate": 0.3,
+              "realized": 3,
+              "mate": 0,
+              "broad": 5,
+              "peak": 3,
+              "changed": 2,
+              "otherMean": 0.06666666666666667,
+              "paired": {
+                "players": 18,
+                "contributors": 7,
+                "n": 7,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.14285714285714285,
+                "ci": null
+              }
+            },
+            "extra": 6,
+            "confirmedExtra": 2
+          },
+          "exceptional": {
+            "clean": {
+              "total": 1,
+              "n": 1,
+              "hits": 0,
+              "unconfirmed": 1,
+              "coverage": 1,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0.1111111111111111,
+              "paired": {
+                "players": 1,
+                "contributors": 1,
+                "n": 1,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 2,
+              "n": 1,
+              "hits": 0,
+              "unconfirmed": 1,
+              "coverage": 0.5,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 2,
+                "contributors": 1,
+                "n": 1,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "extra": 0,
+            "confirmedExtra": 0
+          },
+          "longPair": {
+            "clean": {
+              "total": 6,
+              "n": 3,
+              "hits": 1,
+              "unconfirmed": 2,
+              "coverage": 0.5,
+              "rate": 0.3333333333333333,
+              "realized": 1,
+              "mate": 0,
+              "broad": 2,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0.037037037037037035,
+              "paired": {
+                "players": 6,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 5,
+              "n": 2,
+              "hits": 0,
+              "unconfirmed": 2,
+              "coverage": 0.4,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 1,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 5,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "extra": -1,
+            "confirmedExtra": -1
+          }
+        }
+      },
+      "lower": {
+        "total": {
+          "total": 200,
+          "n": 89,
+          "hits": 15,
+          "unconfirmed": 74,
+          "coverage": 0.445,
+          "rate": 0.16853932584269662,
+          "realized": 14,
+          "mate": 1,
+          "broad": 24,
+          "peak": 16,
+          "changed": 8,
+          "otherMean": 0.032459425717852694,
+          "paired": {
+            "players": 161,
+            "contributors": 63,
+            "n": 70,
+            "hits": 14,
+            "expected": 0,
+            "gain": 0.2,
+            "ci": [
+              0.11428571428571428,
+              0.29850746268656714
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 118,
+          "competitive": 57,
+          "both": 25
+        },
+        "subsets": {
+          "long": {
+            "total": 112,
+            "n": 50,
+            "hits": 9,
+            "unconfirmed": 41,
+            "coverage": 0.44642857142857145,
+            "rate": 0.18,
+            "realized": 9,
+            "mate": 0,
+            "broad": 14,
+            "peak": 9,
+            "changed": 3,
+            "otherMean": 0.02444444444444445,
+            "paired": {
+              "players": 101,
+              "contributors": 37,
+              "n": 40,
+              "hits": 8,
+              "expected": 0,
+              "gain": 0.2,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 117,
+            "n": 60,
+            "hits": 10,
+            "unconfirmed": 50,
+            "coverage": 0.5128205128205128,
+            "rate": 0.16666666666666666,
+            "realized": 10,
+            "mate": 0,
+            "broad": 14,
+            "peak": 11,
+            "changed": 7,
+            "otherMean": 0.038888888888888896,
+            "paired": {
+              "players": 104,
+              "contributors": 45,
+              "n": 48,
+              "hits": 9,
+              "expected": 0,
+              "gain": 0.1875,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 83,
+            "n": 29,
+            "hits": 5,
+            "unconfirmed": 24,
+            "coverage": 0.3493975903614458,
+            "rate": 0.1724137931034483,
+            "realized": 4,
+            "mate": 1,
+            "broad": 10,
+            "peak": 5,
+            "changed": 1,
+            "otherMean": 0.019157088122605366,
+            "paired": {
+              "players": 77,
+              "contributors": 21,
+              "n": 22,
+              "hits": 5,
+              "expected": 0,
+              "gain": 0.22727272727272727,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 89,
+            "n": 40,
+            "hits": 6,
+            "unconfirmed": 34,
+            "coverage": 0.449438202247191,
+            "rate": 0.15,
+            "realized": 6,
+            "mate": 0,
+            "broad": 9,
+            "peak": 6,
+            "changed": 4,
+            "otherMean": 0.02777777777777778,
+            "paired": {
+              "players": 83,
+              "contributors": 30,
+              "n": 30,
+              "hits": 5,
+              "expected": 0,
+              "gain": 0.16666666666666666,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 36,
+              "n": 12,
+              "hits": 0,
+              "unconfirmed": 12,
+              "coverage": 0.3333333333333333,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 1,
+              "peak": 0,
+              "changed": 1,
+              "otherMean": 0.037037037037037035,
+              "paired": {
+                "players": 36,
+                "contributors": 11,
+                "n": 11,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 75,
+              "n": 37,
+              "hits": 9,
+              "unconfirmed": 28,
+              "coverage": 0.49333333333333335,
+              "rate": 0.24324324324324326,
+              "realized": 8,
+              "mate": 1,
+              "broad": 14,
+              "peak": 10,
+              "changed": 3,
+              "otherMean": 0.03603603603603604,
+              "paired": {
+                "players": 75,
+                "contributors": 29,
+                "n": 29,
+                "hits": 9,
+                "expected": 0,
+                "gain": 0.3103448275862069,
+                "ci": null
+              }
+            },
+            "extra": 25,
+            "confirmedExtra": 9
+          },
+          "exceptional": {
+            "clean": {
+              "total": 4,
+              "n": 0,
+              "hits": 0,
+              "unconfirmed": 0,
+              "coverage": 0,
+              "rate": null,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": null,
+              "paired": {
+                "players": 4,
+                "contributors": 0,
+                "n": 0,
+                "hits": 0,
+                "expected": 0,
+                "gain": null,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 13,
+              "n": 6,
+              "hits": 0,
+              "unconfirmed": 6,
+              "coverage": 0.46153846153846156,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 1,
+              "peak": 1,
+              "changed": 1,
+              "otherMean": 0.07407407407407407,
+              "paired": {
+                "players": 13,
+                "contributors": 3,
+                "n": 3,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "extra": 6,
+            "confirmedExtra": 0
+          },
+          "longPair": {
+            "clean": {
+              "total": 15,
+              "n": 4,
+              "hits": 0,
+              "unconfirmed": 4,
+              "coverage": 0.26666666666666666,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 1,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0.027777777777777776,
+              "paired": {
+                "players": 15,
+                "contributors": 3,
+                "n": 3,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 16,
+              "n": 10,
+              "hits": 3,
+              "unconfirmed": 7,
+              "coverage": 0.625,
+              "rate": 0.3,
+              "realized": 3,
+              "mate": 0,
+              "broad": 5,
+              "peak": 3,
+              "changed": 1,
+              "otherMean": 0.01111111111111111,
+              "paired": {
+                "players": 16,
+                "contributors": 9,
+                "n": 9,
+                "hits": 3,
+                "expected": 0,
+                "gain": 0.3333333333333333,
+                "ci": null
+              }
+            },
+            "extra": 6,
+            "confirmedExtra": 3
+          }
+        }
+      },
+      "midLow": {
+        "total": {
+          "total": 1073,
+          "n": 411,
+          "hits": 88,
+          "unconfirmed": 323,
+          "coverage": 0.3830382106244175,
+          "rate": 0.2141119221411192,
+          "realized": 87,
+          "mate": 1,
+          "broad": 126,
+          "peak": 97,
+          "changed": 24,
+          "otherMean": 0.021086780210867784,
+          "paired": {
+            "players": 916,
+            "contributors": 295,
+            "n": 317,
+            "hits": 68,
+            "expected": 2.517857142857143,
+            "gain": 0.2065682739972961,
+            "ci": [
+              0.16129218677762366,
+              0.2517911419887104
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 717,
+          "competitive": 241,
+          "both": 115
+        },
+        "subsets": {
+          "long": {
+            "total": 634,
+            "n": 240,
+            "hits": 56,
+            "unconfirmed": 184,
+            "coverage": 0.3785488958990536,
+            "rate": 0.23333333333333334,
+            "realized": 56,
+            "mate": 0,
+            "broad": 75,
+            "peak": 60,
+            "changed": 10,
+            "otherMean": 0.019444444444444445,
+            "paired": {
+              "players": 580,
+              "contributors": 171,
+              "n": 182,
+              "hits": 42,
+              "expected": 1.8928571428571428,
+              "gain": 0.2203689167974882,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 701,
+            "n": 307,
+            "hits": 60,
+            "unconfirmed": 247,
+            "coverage": 0.43794579172610554,
+            "rate": 0.19543973941368079,
+            "realized": 59,
+            "mate": 1,
+            "broad": 88,
+            "peak": 68,
+            "changed": 20,
+            "otherMean": 0.02207745204487874,
+            "paired": {
+              "players": 633,
+              "contributors": 224,
+              "n": 233,
+              "hits": 47,
+              "expected": 2.517857142857143,
+              "gain": 0.19091048436541996,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 372,
+            "n": 104,
+            "hits": 28,
+            "unconfirmed": 76,
+            "coverage": 0.27956989247311825,
+            "rate": 0.2692307692307692,
+            "realized": 28,
+            "mate": 0,
+            "broad": 38,
+            "peak": 29,
+            "changed": 4,
+            "otherMean": 0.018162393162393167,
+            "paired": {
+              "players": 353,
+              "contributors": 82,
+              "n": 84,
+              "hits": 21,
+              "expected": 0,
+              "gain": 0.25,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 559,
+            "n": 192,
+            "hits": 35,
+            "unconfirmed": 157,
+            "coverage": 0.3434704830053667,
+            "rate": 0.18229166666666666,
+            "realized": 35,
+            "mate": 0,
+            "broad": 45,
+            "peak": 37,
+            "changed": 10,
+            "otherMean": 0.013310185185185189,
+            "paired": {
+              "players": 519,
+              "contributors": 146,
+              "n": 149,
+              "hits": 24,
+              "expected": 1.75,
+              "gain": 0.1493288590604027,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 184,
+              "n": 59,
+              "hits": 3,
+              "unconfirmed": 56,
+              "coverage": 0.32065217391304346,
+              "rate": 0.05084745762711865,
+              "realized": 3,
+              "mate": 0,
+              "broad": 3,
+              "peak": 3,
+              "changed": 1,
+              "otherMean": 0.003766478342749529,
+              "paired": {
+                "players": 184,
+                "contributors": 48,
+                "n": 48,
+                "hits": 3,
+                "expected": 0,
+                "gain": 0.0625,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 330,
+              "n": 160,
+              "hits": 50,
+              "unconfirmed": 110,
+              "coverage": 0.48484848484848486,
+              "rate": 0.3125,
+              "realized": 49,
+              "mate": 1,
+              "broad": 78,
+              "peak": 57,
+              "changed": 13,
+              "otherMean": 0.03680555555555555,
+              "paired": {
+                "players": 330,
+                "contributors": 120,
+                "n": 120,
+                "hits": 41,
+                "expected": 0.7678571428571428,
+                "gain": 0.3352678571428571,
+                "ci": null
+              }
+            },
+            "extra": 101,
+            "confirmedExtra": 47
+          },
+          "exceptional": {
+            "clean": {
+              "total": 24,
+              "n": 5,
+              "hits": 0,
+              "unconfirmed": 5,
+              "coverage": 0.20833333333333334,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 24,
+                "contributors": 5,
+                "n": 5,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 79,
+              "n": 42,
+              "hits": 10,
+              "unconfirmed": 32,
+              "coverage": 0.5316455696202531,
+              "rate": 0.23809523809523808,
+              "realized": 10,
+              "mate": 0,
+              "broad": 21,
+              "peak": 10,
+              "changed": 1,
+              "otherMean": 0.01851851851851852,
+              "paired": {
+                "players": 79,
+                "contributors": 35,
+                "n": 35,
+                "hits": 10,
+                "expected": 0,
+                "gain": 0.2857142857142857,
+                "ci": null
+              }
+            },
+            "extra": 37,
+            "confirmedExtra": 10
+          },
+          "longPair": {
+            "clean": {
+              "total": 69,
+              "n": 22,
+              "hits": 1,
+              "unconfirmed": 21,
+              "coverage": 0.3188405797101449,
+              "rate": 0.045454545454545456,
+              "realized": 1,
+              "mate": 0,
+              "broad": 1,
+              "peak": 1,
+              "changed": 0,
+              "otherMean": 0.0101010101010101,
+              "paired": {
+                "players": 69,
+                "contributors": 20,
+                "n": 20,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.05,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 130,
+              "n": 60,
+              "hits": 19,
+              "unconfirmed": 41,
+              "coverage": 0.46153846153846156,
+              "rate": 0.31666666666666665,
+              "realized": 19,
+              "mate": 0,
+              "broad": 28,
+              "peak": 20,
+              "changed": 3,
+              "otherMean": 0.029629629629629634,
+              "paired": {
+                "players": 130,
+                "contributors": 42,
+                "n": 42,
+                "hits": 16,
+                "expected": 0.14285714285714285,
+                "gain": 0.3775510204081633,
+                "ci": null
+              }
+            },
+            "extra": 38,
+            "confirmedExtra": 18
+          }
+        }
+      },
+      "midHigh": {
+        "total": {
+          "total": 949,
+          "n": 335,
+          "hits": 54,
+          "unconfirmed": 281,
+          "coverage": 0.3530031612223393,
+          "rate": 0.16119402985074627,
+          "realized": 54,
+          "mate": 0,
+          "broad": 75,
+          "peak": 57,
+          "changed": 16,
+          "otherMean": 0.014262023217247092,
+          "paired": {
+            "players": 847,
+            "contributors": 265,
+            "n": 279,
+            "hits": 37,
+            "expected": 1,
+            "gain": 0.12903225806451613,
+            "ci": [
+              0.08873720136518772,
+              0.17192982456140352
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 701,
+          "competitive": 163,
+          "both": 85
+        },
+        "subsets": {
+          "long": {
+            "total": 556,
+            "n": 192,
+            "hits": 37,
+            "unconfirmed": 155,
+            "coverage": 0.34532374100719426,
+            "rate": 0.19270833333333334,
+            "realized": 37,
+            "mate": 0,
+            "broad": 47,
+            "peak": 37,
+            "changed": 10,
+            "otherMean": 0.013888888888888893,
+            "paired": {
+              "players": 519,
+              "contributors": 160,
+              "n": 163,
+              "hits": 25,
+              "expected": 0,
+              "gain": 0.15337423312883436,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 684,
+            "n": 277,
+            "hits": 35,
+            "unconfirmed": 242,
+            "coverage": 0.40497076023391815,
+            "rate": 0.1263537906137184,
+            "realized": 35,
+            "mate": 0,
+            "broad": 53,
+            "peak": 37,
+            "changed": 14,
+            "otherMean": 0.012835940633774573,
+            "paired": {
+              "players": 625,
+              "contributors": 222,
+              "n": 231,
+              "hits": 25,
+              "expected": 0,
+              "gain": 0.10822510822510822,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 265,
+            "n": 58,
+            "hits": 19,
+            "unconfirmed": 39,
+            "coverage": 0.2188679245283019,
+            "rate": 0.3275862068965517,
+            "realized": 19,
+            "mate": 0,
+            "broad": 22,
+            "peak": 20,
+            "changed": 2,
+            "otherMean": 0.0210727969348659,
+            "paired": {
+              "players": 256,
+              "contributors": 48,
+              "n": 48,
+              "hits": 12,
+              "expected": 1,
+              "gain": 0.22916666666666666,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 535,
+            "n": 178,
+            "hits": 23,
+            "unconfirmed": 155,
+            "coverage": 0.33271028037383177,
+            "rate": 0.12921348314606743,
+            "realized": 23,
+            "mate": 0,
+            "broad": 32,
+            "peak": 24,
+            "changed": 6,
+            "otherMean": 0.010611735330836458,
+            "paired": {
+              "players": 514,
+              "contributors": 150,
+              "n": 152,
+              "hits": 15,
+              "expected": 1,
+              "gain": 0.09210526315789473,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 153,
+              "n": 43,
+              "hits": 1,
+              "unconfirmed": 42,
+              "coverage": 0.28104575163398693,
+              "rate": 0.023255813953488372,
+              "realized": 1,
+              "mate": 0,
+              "broad": 2,
+              "peak": 2,
+              "changed": 1,
+              "otherMean": 0.005167958656330749,
+              "paired": {
+                "players": 153,
+                "contributors": 36,
+                "n": 36,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 261,
+              "n": 114,
+              "hits": 30,
+              "unconfirmed": 84,
+              "coverage": 0.4367816091954023,
+              "rate": 0.2631578947368421,
+              "realized": 30,
+              "mate": 0,
+              "broad": 41,
+              "peak": 31,
+              "changed": 9,
+              "otherMean": 0.02339181286549708,
+              "paired": {
+                "players": 261,
+                "contributors": 91,
+                "n": 91,
+                "hits": 22,
+                "expected": 0,
+                "gain": 0.24175824175824176,
+                "ci": null
+              }
+            },
+            "extra": 71,
+            "confirmedExtra": 29
+          },
+          "exceptional": {
+            "clean": {
+              "total": 17,
+              "n": 3,
+              "hits": 0,
+              "unconfirmed": 3,
+              "coverage": 0.17647058823529413,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 17,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 53,
+              "n": 26,
+              "hits": 8,
+              "unconfirmed": 18,
+              "coverage": 0.49056603773584906,
+              "rate": 0.3076923076923077,
+              "realized": 8,
+              "mate": 0,
+              "broad": 12,
+              "peak": 9,
+              "changed": 3,
+              "otherMean": 0.02991452991452992,
+              "paired": {
+                "players": 53,
+                "contributors": 22,
+                "n": 22,
+                "hits": 7,
+                "expected": 0,
+                "gain": 0.3181818181818182,
+                "ci": null
+              }
+            },
+            "extra": 23,
+            "confirmedExtra": 8
+          },
+          "longPair": {
+            "clean": {
+              "total": 62,
+              "n": 21,
+              "hits": 1,
+              "unconfirmed": 20,
+              "coverage": 0.3387096774193548,
+              "rate": 0.047619047619047616,
+              "realized": 1,
+              "mate": 0,
+              "broad": 2,
+              "peak": 2,
+              "changed": 1,
+              "otherMean": 0.005291005291005291,
+              "paired": {
+                "players": 62,
+                "contributors": 19,
+                "n": 19,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 102,
+              "n": 44,
+              "hits": 17,
+              "unconfirmed": 27,
+              "coverage": 0.43137254901960786,
+              "rate": 0.38636363636363635,
+              "realized": 17,
+              "mate": 0,
+              "broad": 21,
+              "peak": 16,
+              "changed": 3,
+              "otherMean": 0.025252525252525252,
+              "paired": {
+                "players": 102,
+                "contributors": 36,
+                "n": 36,
+                "hits": 13,
+                "expected": 0,
+                "gain": 0.3611111111111111,
+                "ci": null
+              }
+            },
+            "extra": 23,
+            "confirmedExtra": 16
+          }
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "total": {
+          "total": 71,
+          "n": 33,
+          "hits": 7,
+          "unconfirmed": 26,
+          "coverage": 0.4647887323943662,
+          "rate": 0.21212121212121213,
+          "realized": 7,
+          "mate": 0,
+          "broad": 12,
+          "peak": 8,
+          "changed": 6,
+          "otherMean": 0.04377104377104379,
+          "paired": {
+            "players": 51,
+            "contributors": 24,
+            "n": 25,
+            "hits": 5,
+            "expected": 0.5,
+            "gain": 0.18,
+            "ci": null
+          }
+        },
+        "gates": {
+          "opportunity": 39,
+          "competitive": 24,
+          "both": 8
+        },
+        "subsets": {
+          "long": {
+            "total": 40,
+            "n": 19,
+            "hits": 5,
+            "unconfirmed": 14,
+            "coverage": 0.475,
+            "rate": 0.2631578947368421,
+            "realized": 5,
+            "mate": 0,
+            "broad": 8,
+            "peak": 5,
+            "changed": 3,
+            "otherMean": 0.023391812865497075,
+            "paired": {
+              "players": 33,
+              "contributors": 14,
+              "n": 14,
+              "hits": 4,
+              "expected": 0,
+              "gain": 0.2857142857142857,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 38,
+            "n": 23,
+            "hits": 4,
+            "unconfirmed": 19,
+            "coverage": 0.6052631578947368,
+            "rate": 0.17391304347826086,
+            "realized": 4,
+            "mate": 0,
+            "broad": 7,
+            "peak": 5,
+            "changed": 5,
+            "otherMean": 0.04347826086956523,
+            "paired": {
+              "players": 33,
+              "contributors": 18,
+              "n": 18,
+              "hits": 3,
+              "expected": 0.5,
+              "gain": 0.1388888888888889,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 33,
+            "n": 10,
+            "hits": 3,
+            "unconfirmed": 7,
+            "coverage": 0.30303030303030304,
+            "rate": 0.3,
+            "realized": 3,
+            "mate": 0,
+            "broad": 5,
+            "peak": 3,
+            "changed": 1,
+            "otherMean": 0.04444444444444444,
+            "paired": {
+              "players": 31,
+              "contributors": 7,
+              "n": 7,
+              "hits": 2,
+              "expected": 0,
+              "gain": 0.2857142857142857,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 30,
+            "n": 15,
+            "hits": 3,
+            "unconfirmed": 12,
+            "coverage": 0.5,
+            "rate": 0.2,
+            "realized": 3,
+            "mate": 0,
+            "broad": 6,
+            "peak": 4,
+            "changed": 2,
+            "otherMean": 0.044444444444444446,
+            "paired": {
+              "players": 28,
+              "contributors": 12,
+              "n": 13,
+              "hits": 3,
+              "expected": 0.5,
+              "gain": 0.19230769230769232,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 15,
+              "n": 6,
+              "hits": 2,
+              "unconfirmed": 4,
+              "coverage": 0.4,
+              "rate": 0.3333333333333333,
+              "realized": 2,
+              "mate": 0,
+              "broad": 2,
+              "peak": 2,
+              "changed": 2,
+              "otherMean": 0.018518518518518517,
+              "paired": {
+                "players": 15,
+                "contributors": 4,
+                "n": 4,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.25,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 26,
+              "n": 12,
+              "hits": 2,
+              "unconfirmed": 10,
+              "coverage": 0.46153846153846156,
+              "rate": 0.16666666666666666,
+              "realized": 2,
+              "mate": 0,
+              "broad": 4,
+              "peak": 2,
+              "changed": 2,
+              "otherMean": 0.05555555555555556,
+              "paired": {
+                "players": 26,
+                "contributors": 8,
+                "n": 8,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.125,
+                "ci": null
+              }
+            },
+            "extra": 6,
+            "confirmedExtra": 0
+          },
+          "exceptional": {
+            "clean": {
+              "total": 1,
+              "n": 0,
+              "hits": 0,
+              "unconfirmed": 0,
+              "coverage": 0,
+              "rate": null,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": null,
+              "paired": {
+                "players": 1,
+                "contributors": 0,
+                "n": 0,
+                "hits": 0,
+                "expected": 0,
+                "gain": null,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 3,
+              "n": 0,
+              "hits": 0,
+              "unconfirmed": 0,
+              "coverage": 0,
+              "rate": null,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": null,
+              "paired": {
+                "players": 3,
+                "contributors": 0,
+                "n": 0,
+                "hits": 0,
+                "expected": 0,
+                "gain": null,
+                "ci": null
+              }
+            },
+            "extra": 0,
+            "confirmedExtra": 0
+          },
+          "longPair": {
+            "clean": {
+              "total": 7,
+              "n": 4,
+              "hits": 2,
+              "unconfirmed": 2,
+              "coverage": 0.5714285714285714,
+              "rate": 0.5,
+              "realized": 2,
+              "mate": 0,
+              "broad": 2,
+              "peak": 2,
+              "changed": 1,
+              "otherMean": 0,
+              "paired": {
+                "players": 7,
+                "contributors": 2,
+                "n": 2,
+                "hits": 1,
+                "expected": 0,
+                "gain": 0.5,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 12,
+              "n": 3,
+              "hits": 0,
+              "unconfirmed": 3,
+              "coverage": 0.25,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 1,
+              "peak": 0,
+              "changed": 2,
+              "otherMean": 0.037037037037037035,
+              "paired": {
+                "players": 12,
+                "contributors": 2,
+                "n": 2,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "extra": -1,
+            "confirmedExtra": -2
+          }
+        }
+      },
+      "lower": {
+        "total": {
+          "total": 219,
+          "n": 112,
+          "hits": 29,
+          "unconfirmed": 83,
+          "coverage": 0.5114155251141552,
+          "rate": 0.25892857142857145,
+          "realized": 29,
+          "mate": 0,
+          "broad": 36,
+          "peak": 31,
+          "changed": 14,
+          "otherMean": 0.018849206349206355,
+          "paired": {
+            "players": 171,
+            "contributors": 79,
+            "n": 86,
+            "hits": 20,
+            "expected": 0.4523809523809524,
+            "gain": 0.22729789590254706,
+            "ci": [
+              0.14082462253193961,
+              0.3156966490299824
+            ]
+          }
+        },
+        "gates": {
+          "opportunity": 138,
+          "competitive": 54,
+          "both": 27
+        },
+        "subsets": {
+          "long": {
+            "total": 134,
+            "n": 65,
+            "hits": 20,
+            "unconfirmed": 45,
+            "coverage": 0.48507462686567165,
+            "rate": 0.3076923076923077,
+            "realized": 20,
+            "mate": 0,
+            "broad": 22,
+            "peak": 20,
+            "changed": 7,
+            "otherMean": 0.013675213675213679,
+            "paired": {
+              "players": 109,
+              "contributors": 49,
+              "n": 54,
+              "hits": 15,
+              "expected": 0.16666666666666666,
+              "gain": 0.27469135802469136,
+              "ci": null
+            }
+          },
+          "certain": {
+            "total": 137,
+            "n": 85,
+            "hits": 22,
+            "unconfirmed": 63,
+            "coverage": 0.6204379562043796,
+            "rate": 0.25882352941176473,
+            "realized": 22,
+            "mate": 0,
+            "broad": 26,
+            "peak": 23,
+            "changed": 10,
+            "otherMean": 0.018300653594771246,
+            "paired": {
+              "players": 118,
+              "contributors": 61,
+              "n": 66,
+              "hits": 16,
+              "expected": 0.4523809523809524,
+              "gain": 0.23556998556998557,
+              "ci": null
+            }
+          },
+          "shortEvidence": {
+            "total": 82,
+            "n": 27,
+            "hits": 7,
+            "unconfirmed": 20,
+            "coverage": 0.32926829268292684,
+            "rate": 0.25925925925925924,
+            "realized": 7,
+            "mate": 0,
+            "broad": 10,
+            "peak": 8,
+            "changed": 4,
+            "otherMean": 0.0205761316872428,
+            "paired": {
+              "players": 70,
+              "contributors": 20,
+              "n": 20,
+              "hits": 4,
+              "expected": 0,
+              "gain": 0.2,
+              "ci": null
+            }
+          },
+          "unpaired": {
+            "total": 100,
+            "n": 45,
+            "hits": 10,
+            "unconfirmed": 35,
+            "coverage": 0.45,
+            "rate": 0.2222222222222222,
+            "realized": 10,
+            "mate": 0,
+            "broad": 12,
+            "peak": 11,
+            "changed": 5,
+            "otherMean": 0.014814814814814817,
+            "paired": {
+              "players": 90,
+              "contributors": 35,
+              "n": 36,
+              "hits": 7,
+              "expected": 0.14285714285714285,
+              "gain": 0.19047619047619047,
+              "ci": null
+            }
+          }
+        },
+        "pairs": {
+          "all": {
+            "clean": {
+              "total": 39,
+              "n": 14,
+              "hits": 2,
+              "unconfirmed": 12,
+              "coverage": 0.358974358974359,
+              "rate": 0.14285714285714285,
+              "realized": 2,
+              "mate": 0,
+              "broad": 2,
+              "peak": 2,
+              "changed": 1,
+              "otherMean": 0.007936507936507936,
+              "paired": {
+                "players": 39,
+                "contributors": 12,
+                "n": 12,
+                "hits": 1,
+                "expected": 0.16666666666666666,
+                "gain": 0.06944444444444445,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 80,
+              "n": 53,
+              "hits": 17,
+              "unconfirmed": 36,
+              "coverage": 0.6625,
+              "rate": 0.32075471698113206,
+              "realized": 17,
+              "mate": 0,
+              "broad": 22,
+              "peak": 18,
+              "changed": 8,
+              "otherMean": 0.025157232704402517,
+              "paired": {
+                "players": 80,
+                "contributors": 38,
+                "n": 38,
+                "hits": 12,
+                "expected": 0.14285714285714285,
+                "gain": 0.31203007518796994,
+                "ci": null
+              }
+            },
+            "extra": 39,
+            "confirmedExtra": 15
+          },
+          "exceptional": {
+            "clean": {
+              "total": 4,
+              "n": 2,
+              "hits": 0,
+              "unconfirmed": 2,
+              "coverage": 0.5,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 0,
+              "otherMean": 0,
+              "paired": {
+                "players": 4,
+                "contributors": 1,
+                "n": 1,
+                "hits": 0,
+                "expected": 0,
+                "gain": 0,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 16,
+              "n": 12,
+              "hits": 4,
+              "unconfirmed": 8,
+              "coverage": 0.75,
+              "rate": 0.3333333333333333,
+              "realized": 4,
+              "mate": 0,
+              "broad": 4,
+              "peak": 5,
+              "changed": 3,
+              "otherMean": 0.05555555555555556,
+              "paired": {
+                "players": 16,
+                "contributors": 9,
+                "n": 9,
+                "hits": 3,
+                "expected": 0.14285714285714285,
+                "gain": 0.31746031746031744,
+                "ci": null
+              }
+            },
+            "extra": 10,
+            "confirmedExtra": 4
+          },
+          "longPair": {
+            "clean": {
+              "total": 13,
+              "n": 7,
+              "hits": 0,
+              "unconfirmed": 7,
+              "coverage": 0.5384615384615384,
+              "rate": 0,
+              "realized": 0,
+              "mate": 0,
+              "broad": 0,
+              "peak": 0,
+              "changed": 1,
+              "otherMean": 0.015873015873015872,
+              "paired": {
+                "players": 13,
+                "contributors": 6,
+                "n": 6,
+                "hits": 0,
+                "expected": 0.16666666666666666,
+                "gain": -0.027777777777777776,
+                "ci": null
+              }
+            },
+            "other": {
+              "total": 32,
+              "n": 17,
+              "hits": 4,
+              "unconfirmed": 13,
+              "coverage": 0.53125,
+              "rate": 0.23529411764705882,
+              "realized": 4,
+              "mate": 0,
+              "broad": 4,
+              "peak": 4,
+              "changed": 3,
+              "otherMean": 0.0130718954248366,
+              "paired": {
+                "players": 32,
+                "contributors": 16,
+                "n": 16,
+                "hits": 3,
+                "expected": 0,
+                "gain": 0.1875,
+                "ci": null
+              }
+            },
+            "extra": 10,
+            "confirmedExtra": 4
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "cal": {
+      "support": true,
+      "localized": true,
+      "majority": false,
+      "contrast": true,
+      "long": true,
+      "protection": true
+    },
+    "general": {
+      "support": true,
+      "localized": true,
+      "majority": false,
+      "contrast": true,
+      "long": true,
+      "protection": true
+    }
+  },
+  "advance": false
+}
