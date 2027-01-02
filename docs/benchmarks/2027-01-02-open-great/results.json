@@ -1,0 +1,1172 @@
+{
+  "games": 100,
+  "rawEvidence": "1673fb8a3305da455fd6f927a5e6cb2a577d3b5fa3ed04dfbf5bf829f3de50a5",
+  "development": {
+    "games": 50,
+    "plies": 3476,
+    "old": {
+      "count": 58,
+      "recaptures": 6,
+      "captures": 37,
+      "quiet": 17,
+      "saves": 6,
+      "recaptureSaves": 1,
+      "stillBehind": 1,
+      "runnerAhead": 17,
+      "screenedOut": 0
+    },
+    "oldCandidates": 99,
+    "wideCandidates": 1950,
+    "offers": 13,
+    "brilliant": 7,
+    "roots": 1953,
+    "protected": 111,
+    "coldProbes": 1842,
+    "additionalChecks": 343,
+    "baselineNodes": 35186388,
+    "expandedNodes": 838776695,
+    "scheduledNodes": 201698900,
+    "modelMs": {
+      "current": {
+        "median": 831.55975,
+        "p90": 2534.1739
+      },
+      "expanded": {
+        "median": 22966.27495,
+        "p90": 40241.6805
+      },
+      "scheduled": {
+        "median": 5536.97002,
+        "p90": 12869.20873
+      }
+    },
+    "uniform15": {
+      "count": 147,
+      "recaptures": 65,
+      "captures": 106,
+      "quiet": 35,
+      "saves": 47,
+      "recaptureSaves": 25,
+      "stillBehind": 11,
+      "runnerAhead": 6,
+      "screenedOut": 0
+    },
+    "removed15": {
+      "count": 18,
+      "recaptures": 1,
+      "captures": 11,
+      "quiet": 7,
+      "saves": 0,
+      "recaptureSaves": 0,
+      "stillBehind": 1,
+      "runnerAhead": 12,
+      "screenedOut": 0
+    },
+    "thresholds": {
+      "5": {
+        "extra": {
+          "count": 282,
+          "recaptures": 104,
+          "captures": 161,
+          "quiet": 111,
+          "saves": 41,
+          "recaptureSaves": 24,
+          "stillBehind": 65,
+          "runnerAhead": 38,
+          "screenedOut": 40
+        },
+        "uniformLost": 0,
+        "uniform": 340,
+        "hybrid": 340,
+        "perGame": {
+          "median": 6,
+          "p90": 13,
+          "max": 16,
+          "zero": 1
+        },
+        "screen": {
+          "candidates": 1842,
+          "searches": 343,
+          "additional": 282,
+          "miss": 40,
+          "missedSaves": 0,
+          "recall": 0.85816,
+          "restartShare": 0.20721,
+          "earlyStopShare": 0.19862
+        }
+      },
+      "10": {
+        "extra": {
+          "count": 168,
+          "recaptures": 77,
+          "captures": 112,
+          "quiet": 50,
+          "saves": 41,
+          "recaptureSaves": 24,
+          "stillBehind": 26,
+          "runnerAhead": 14,
+          "screenedOut": 4
+        },
+        "uniformLost": 7,
+        "uniform": 219,
+        "hybrid": 226,
+        "perGame": {
+          "median": 4,
+          "p90": 8,
+          "max": 12,
+          "zero": 2
+        },
+        "screen": {
+          "candidates": 1842,
+          "searches": 343,
+          "additional": 168,
+          "miss": 4,
+          "missedSaves": 0,
+          "recall": 0.97619,
+          "restartShare": 0.20721,
+          "earlyStopShare": 0.19862
+        }
+      },
+      "15": {
+        "extra": {
+          "count": 107,
+          "recaptures": 60,
+          "captures": 80,
+          "quiet": 25,
+          "saves": 41,
+          "recaptureSaves": 24,
+          "stillBehind": 11,
+          "runnerAhead": 1,
+          "screenedOut": 0
+        },
+        "uniformLost": 18,
+        "uniform": 147,
+        "hybrid": 165,
+        "perGame": {
+          "median": 3,
+          "p90": 6,
+          "max": 11,
+          "zero": 4
+        },
+        "screen": {
+          "candidates": 1842,
+          "searches": 343,
+          "additional": 107,
+          "miss": 0,
+          "missedSaves": 0,
+          "recall": 1,
+          "restartShare": 0.20721,
+          "earlyStopShare": 0.19862
+        }
+      },
+      "20": {
+        "extra": {
+          "count": 87,
+          "recaptures": 53,
+          "captures": 66,
+          "quiet": 19,
+          "saves": 38,
+          "recaptureSaves": 23,
+          "stillBehind": 3,
+          "runnerAhead": 0,
+          "screenedOut": 0
+        },
+        "uniformLost": 30,
+        "uniform": 115,
+        "hybrid": 145,
+        "perGame": {
+          "median": 2,
+          "p90": 5,
+          "max": 11,
+          "zero": 5
+        },
+        "screen": {
+          "candidates": 1842,
+          "searches": 343,
+          "additional": 87,
+          "miss": 0,
+          "missedSaves": 0,
+          "recall": 1,
+          "restartShare": 0.20721,
+          "earlyStopShare": 0.19862
+        }
+      }
+    },
+    "policies": {
+      "all": {
+        "candidates": 1842,
+        "searches": 1842,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 1,
+        "earlyStopShare": 1
+      },
+      "top": {
+        "candidates": 1842,
+        "searches": 1037,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99065,
+        "restartShare": 0.53921,
+        "earlyStopShare": 0.53921
+      },
+      "either10": {
+        "candidates": 1842,
+        "searches": 343,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.20721,
+        "earlyStopShare": 0.19862
+      },
+      "either12": {
+        "candidates": 1842,
+        "searches": 340,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.27675,
+        "earlyStopShare": 0.2536
+      },
+      "bothTop10": {
+        "candidates": 1842,
+        "searches": 336,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99065,
+        "restartShare": 0.185,
+        "earlyStopShare": 0.17673
+      },
+      "bothTop12": {
+        "candidates": 1842,
+        "searches": 334,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99065,
+        "restartShare": 0.2252,
+        "earlyStopShare": 0.20264
+      },
+      "d8": {
+        "candidates": 1842,
+        "searches": 473,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99065,
+        "restartShare": 0.2484,
+        "earlyStopShare": 0.24415
+      },
+      "d10": {
+        "candidates": 1842,
+        "searches": 460,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 1,
+        "recall": 0.99065,
+        "restartShare": 0.25781,
+        "earlyStopShare": 0.24627
+      },
+      "d12": {
+        "candidates": 1842,
+        "searches": 474,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.34015,
+        "earlyStopShare": 0.30851
+      },
+      "d14": {
+        "candidates": 1842,
+        "searches": 481,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.59315,
+        "earlyStopShare": 0.50183
+      },
+      "top10": {
+        "candidates": 1842,
+        "searches": 447,
+        "additional": 107,
+        "miss": 2,
+        "missedSaves": 1,
+        "recall": 0.98131,
+        "restartShare": 0.23364,
+        "earlyStopShare": 0.22253
+      },
+      "top12": {
+        "candidates": 1842,
+        "searches": 452,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99065,
+        "restartShare": 0.28062,
+        "earlyStopShare": 0.25086
+      },
+      "gap10": {
+        "candidates": 1842,
+        "searches": 553,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 1,
+        "recall": 0.99065,
+        "restartShare": 0.31479,
+        "earlyStopShare": 0.30055
+      },
+      "gap12": {
+        "candidates": 1842,
+        "searches": 565,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.39592,
+        "earlyStopShare": 0.3556
+      },
+      "match10": {
+        "candidates": 1842,
+        "searches": 974,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.52955,
+        "earlyStopShare": 0.50788
+      },
+      "match12": {
+        "candidates": 1842,
+        "searches": 974,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.62838,
+        "earlyStopShare": 0.56811
+      },
+      "tight10": {
+        "candidates": 1842,
+        "searches": 294,
+        "additional": 107,
+        "miss": 1,
+        "missedSaves": 1,
+        "recall": 0.99065,
+        "restartShare": 0.17693,
+        "earlyStopShare": 0.16991
+      },
+      "tight12": {
+        "candidates": 1842,
+        "searches": 305,
+        "additional": 107,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.25732,
+        "earlyStopShare": 0.23728
+      }
+    }
+  },
+  "replication": {
+    "games": 50,
+    "plies": 3615,
+    "old": {
+      "count": 55,
+      "recaptures": 7,
+      "captures": 41,
+      "quiet": 11,
+      "saves": 2,
+      "recaptureSaves": 0,
+      "stillBehind": 9,
+      "runnerAhead": 5,
+      "screenedOut": 0
+    },
+    "oldCandidates": 95,
+    "wideCandidates": 2052,
+    "offers": 15,
+    "brilliant": 7,
+    "roots": 2054,
+    "protected": 107,
+    "coldProbes": 1947,
+    "additionalChecks": 390,
+    "baselineNodes": 41062874,
+    "expandedNodes": 857338552,
+    "scheduledNodes": 232634181,
+    "modelMs": {
+      "current": {
+        "median": 946.2319,
+        "p90": 3344.8793
+      },
+      "expanded": {
+        "median": 27821.94995,
+        "p90": 52995.5687
+      },
+      "scheduled": {
+        "median": 7208.89112,
+        "p90": 18168.44288
+      }
+    },
+    "uniform15": {
+      "count": 169,
+      "recaptures": 58,
+      "captures": 118,
+      "quiet": 41,
+      "saves": 39,
+      "recaptureSaves": 16,
+      "stillBehind": 9,
+      "runnerAhead": 8,
+      "screenedOut": 0
+    },
+    "removed15": {
+      "count": 12,
+      "recaptures": 0,
+      "captures": 5,
+      "quiet": 7,
+      "saves": 0,
+      "recaptureSaves": 0,
+      "stillBehind": 5,
+      "runnerAhead": 4,
+      "screenedOut": 0
+    },
+    "thresholds": {
+      "5": {
+        "extra": {
+          "count": 312,
+          "recaptures": 97,
+          "captures": 165,
+          "quiet": 126,
+          "saves": 37,
+          "recaptureSaves": 16,
+          "stillBehind": 58,
+          "runnerAhead": 47,
+          "screenedOut": 33
+        },
+        "uniformLost": 0,
+        "uniform": 367,
+        "hybrid": 367,
+        "perGame": {
+          "median": 5,
+          "p90": 15,
+          "max": 21,
+          "zero": 0
+        },
+        "screen": {
+          "candidates": 1947,
+          "searches": 390,
+          "additional": 311,
+          "miss": 33,
+          "missedSaves": 0,
+          "recall": 0.89389,
+          "restartShare": 0.23469,
+          "earlyStopShare": 0.22486
+        }
+      },
+      "10": {
+        "extra": {
+          "count": 185,
+          "recaptures": 73,
+          "captures": 115,
+          "quiet": 61,
+          "saves": 37,
+          "recaptureSaves": 16,
+          "stillBehind": 26,
+          "runnerAhead": 18,
+          "screenedOut": 2
+        },
+        "uniformLost": 8,
+        "uniform": 232,
+        "hybrid": 240,
+        "perGame": {
+          "median": 4,
+          "p90": 10,
+          "max": 13,
+          "zero": 3
+        },
+        "screen": {
+          "candidates": 1947,
+          "searches": 390,
+          "additional": 185,
+          "miss": 2,
+          "missedSaves": 0,
+          "recall": 0.98919,
+          "restartShare": 0.23469,
+          "earlyStopShare": 0.22486
+        }
+      },
+      "15": {
+        "extra": {
+          "count": 126,
+          "recaptures": 51,
+          "captures": 82,
+          "quiet": 37,
+          "saves": 37,
+          "recaptureSaves": 16,
+          "stillBehind": 5,
+          "runnerAhead": 7,
+          "screenedOut": 0
+        },
+        "uniformLost": 12,
+        "uniform": 169,
+        "hybrid": 181,
+        "perGame": {
+          "median": 3,
+          "p90": 8,
+          "max": 11,
+          "zero": 4
+        },
+        "screen": {
+          "candidates": 1947,
+          "searches": 390,
+          "additional": 126,
+          "miss": 0,
+          "missedSaves": 0,
+          "recall": 1,
+          "restartShare": 0.23469,
+          "earlyStopShare": 0.22486
+        }
+      },
+      "20": {
+        "extra": {
+          "count": 107,
+          "recaptures": 47,
+          "captures": 72,
+          "quiet": 31,
+          "saves": 33,
+          "recaptureSaves": 15,
+          "stillBehind": 2,
+          "runnerAhead": 3,
+          "screenedOut": 0
+        },
+        "uniformLost": 17,
+        "uniform": 145,
+        "hybrid": 162,
+        "perGame": {
+          "median": 2,
+          "p90": 7,
+          "max": 11,
+          "zero": 4
+        },
+        "screen": {
+          "candidates": 1947,
+          "searches": 390,
+          "additional": 107,
+          "miss": 0,
+          "missedSaves": 0,
+          "recall": 1,
+          "restartShare": 0.23469,
+          "earlyStopShare": 0.22486
+        }
+      }
+    },
+    "policies": {
+      "all": {
+        "candidates": 1947,
+        "searches": 1947,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 1,
+        "earlyStopShare": 1
+      },
+      "top": {
+        "candidates": 1947,
+        "searches": 1115,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.54722,
+        "earlyStopShare": 0.54722
+      },
+      "either10": {
+        "candidates": 1947,
+        "searches": 390,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.23469,
+        "earlyStopShare": 0.22486
+      },
+      "either12": {
+        "candidates": 1947,
+        "searches": 379,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.30423,
+        "earlyStopShare": 0.27755
+      },
+      "bothTop10": {
+        "candidates": 1947,
+        "searches": 383,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.21481,
+        "earlyStopShare": 0.20517
+      },
+      "bothTop12": {
+        "candidates": 1947,
+        "searches": 375,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.25609,
+        "earlyStopShare": 0.22985
+      },
+      "d8": {
+        "candidates": 1947,
+        "searches": 502,
+        "additional": 126,
+        "miss": 1,
+        "missedSaves": 1,
+        "recall": 0.99206,
+        "restartShare": 0.25591,
+        "earlyStopShare": 0.2516
+      },
+      "d10": {
+        "candidates": 1947,
+        "searches": 495,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.2832,
+        "earlyStopShare": 0.27057
+      },
+      "d12": {
+        "candidates": 1947,
+        "searches": 512,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.36574,
+        "earlyStopShare": 0.33025
+      },
+      "d14": {
+        "candidates": 1947,
+        "searches": 497,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.62001,
+        "earlyStopShare": 0.52293
+      },
+      "top10": {
+        "candidates": 1947,
+        "searches": 475,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.25652,
+        "earlyStopShare": 0.24439
+      },
+      "top12": {
+        "candidates": 1947,
+        "searches": 497,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.31228,
+        "earlyStopShare": 0.27791
+      },
+      "gap10": {
+        "candidates": 1947,
+        "searches": 584,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.3306,
+        "earlyStopShare": 0.31546
+      },
+      "gap12": {
+        "candidates": 1947,
+        "searches": 591,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.40695,
+        "earlyStopShare": 0.36478
+      },
+      "match10": {
+        "candidates": 1947,
+        "searches": 1003,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.52349,
+        "earlyStopShare": 0.50065
+      },
+      "match12": {
+        "candidates": 1947,
+        "searches": 1036,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.6276,
+        "earlyStopShare": 0.56456
+      },
+      "tight10": {
+        "candidates": 1947,
+        "searches": 333,
+        "additional": 126,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99206,
+        "restartShare": 0.20318,
+        "earlyStopShare": 0.19527
+      },
+      "tight12": {
+        "candidates": 1947,
+        "searches": 327,
+        "additional": 126,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.27758,
+        "earlyStopShare": 0.25515
+      }
+    }
+  },
+  "all": {
+    "games": 100,
+    "plies": 7091,
+    "old": {
+      "count": 113,
+      "recaptures": 13,
+      "captures": 78,
+      "quiet": 28,
+      "saves": 8,
+      "recaptureSaves": 1,
+      "stillBehind": 10,
+      "runnerAhead": 22,
+      "screenedOut": 0
+    },
+    "oldCandidates": 194,
+    "wideCandidates": 4002,
+    "offers": 28,
+    "brilliant": 14,
+    "roots": 4007,
+    "protected": 218,
+    "coldProbes": 3789,
+    "additionalChecks": 733,
+    "baselineNodes": 76249262,
+    "expandedNodes": 1696115247,
+    "scheduledNodes": 434333081,
+    "modelMs": {
+      "current": {
+        "median": 890.38475,
+        "p90": 2935.2866
+      },
+      "expanded": {
+        "median": 24818.5369,
+        "p90": 52199.0227
+      },
+      "scheduled": {
+        "median": 6371.70054,
+        "p90": 16016.43299
+      }
+    },
+    "uniform15": {
+      "count": 316,
+      "recaptures": 123,
+      "captures": 224,
+      "quiet": 76,
+      "saves": 86,
+      "recaptureSaves": 41,
+      "stillBehind": 20,
+      "runnerAhead": 14,
+      "screenedOut": 0
+    },
+    "removed15": {
+      "count": 30,
+      "recaptures": 1,
+      "captures": 16,
+      "quiet": 14,
+      "saves": 0,
+      "recaptureSaves": 0,
+      "stillBehind": 6,
+      "runnerAhead": 16,
+      "screenedOut": 0
+    },
+    "thresholds": {
+      "5": {
+        "extra": {
+          "count": 594,
+          "recaptures": 201,
+          "captures": 326,
+          "quiet": 237,
+          "saves": 78,
+          "recaptureSaves": 40,
+          "stillBehind": 123,
+          "runnerAhead": 85,
+          "screenedOut": 73
+        },
+        "uniformLost": 0,
+        "uniform": 707,
+        "hybrid": 707,
+        "perGame": {
+          "median": 6,
+          "p90": 15,
+          "max": 21,
+          "zero": 1
+        },
+        "screen": {
+          "candidates": 3789,
+          "searches": 733,
+          "additional": 593,
+          "miss": 73,
+          "missedSaves": 0,
+          "recall": 0.8769,
+          "restartShare": 0.22106,
+          "earlyStopShare": 0.21184
+        }
+      },
+      "10": {
+        "extra": {
+          "count": 353,
+          "recaptures": 150,
+          "captures": 227,
+          "quiet": 111,
+          "saves": 78,
+          "recaptureSaves": 40,
+          "stillBehind": 52,
+          "runnerAhead": 32,
+          "screenedOut": 6
+        },
+        "uniformLost": 15,
+        "uniform": 451,
+        "hybrid": 466,
+        "perGame": {
+          "median": 4,
+          "p90": 10,
+          "max": 13,
+          "zero": 5
+        },
+        "screen": {
+          "candidates": 3789,
+          "searches": 733,
+          "additional": 353,
+          "miss": 6,
+          "missedSaves": 0,
+          "recall": 0.983,
+          "restartShare": 0.22106,
+          "earlyStopShare": 0.21184
+        }
+      },
+      "15": {
+        "extra": {
+          "count": 233,
+          "recaptures": 111,
+          "captures": 162,
+          "quiet": 62,
+          "saves": 78,
+          "recaptureSaves": 40,
+          "stillBehind": 16,
+          "runnerAhead": 8,
+          "screenedOut": 0
+        },
+        "uniformLost": 30,
+        "uniform": 316,
+        "hybrid": 346,
+        "perGame": {
+          "median": 3,
+          "p90": 7,
+          "max": 11,
+          "zero": 8
+        },
+        "screen": {
+          "candidates": 3789,
+          "searches": 733,
+          "additional": 233,
+          "miss": 0,
+          "missedSaves": 0,
+          "recall": 1,
+          "restartShare": 0.22106,
+          "earlyStopShare": 0.21184
+        }
+      },
+      "20": {
+        "extra": {
+          "count": 194,
+          "recaptures": 100,
+          "captures": 138,
+          "quiet": 50,
+          "saves": 71,
+          "recaptureSaves": 38,
+          "stillBehind": 5,
+          "runnerAhead": 3,
+          "screenedOut": 0
+        },
+        "uniformLost": 47,
+        "uniform": 260,
+        "hybrid": 307,
+        "perGame": {
+          "median": 2,
+          "p90": 7,
+          "max": 11,
+          "zero": 9
+        },
+        "screen": {
+          "candidates": 3789,
+          "searches": 733,
+          "additional": 194,
+          "miss": 0,
+          "missedSaves": 0,
+          "recall": 1,
+          "restartShare": 0.22106,
+          "earlyStopShare": 0.21184
+        }
+      }
+    },
+    "policies": {
+      "all": {
+        "candidates": 3789,
+        "searches": 3789,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 1,
+        "earlyStopShare": 1
+      },
+      "top": {
+        "candidates": 3789,
+        "searches": 2152,
+        "additional": 233,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99571,
+        "restartShare": 0.54325,
+        "earlyStopShare": 0.54325
+      },
+      "either10": {
+        "candidates": 3789,
+        "searches": 733,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.22106,
+        "earlyStopShare": 0.21184
+      },
+      "either12": {
+        "candidates": 3789,
+        "searches": 719,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.2906,
+        "earlyStopShare": 0.26567
+      },
+      "bothTop10": {
+        "candidates": 3789,
+        "searches": 719,
+        "additional": 233,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99571,
+        "restartShare": 0.20002,
+        "earlyStopShare": 0.19106
+      },
+      "bothTop12": {
+        "candidates": 3789,
+        "searches": 709,
+        "additional": 233,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99571,
+        "restartShare": 0.24076,
+        "earlyStopShare": 0.21636
+      },
+      "d8": {
+        "candidates": 3789,
+        "searches": 975,
+        "additional": 233,
+        "miss": 2,
+        "missedSaves": 1,
+        "recall": 0.99142,
+        "restartShare": 0.25218,
+        "earlyStopShare": 0.2479
+      },
+      "d10": {
+        "candidates": 3789,
+        "searches": 955,
+        "additional": 233,
+        "miss": 1,
+        "missedSaves": 1,
+        "recall": 0.99571,
+        "restartShare": 0.27061,
+        "earlyStopShare": 0.25851
+      },
+      "d12": {
+        "candidates": 3789,
+        "searches": 986,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.35305,
+        "earlyStopShare": 0.31947
+      },
+      "d14": {
+        "candidates": 3789,
+        "searches": 978,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.60668,
+        "earlyStopShare": 0.51246
+      },
+      "top10": {
+        "candidates": 3789,
+        "searches": 922,
+        "additional": 233,
+        "miss": 2,
+        "missedSaves": 1,
+        "recall": 0.99142,
+        "restartShare": 0.24517,
+        "earlyStopShare": 0.23354
+      },
+      "top12": {
+        "candidates": 3789,
+        "searches": 949,
+        "additional": 233,
+        "miss": 1,
+        "missedSaves": 0,
+        "recall": 0.99571,
+        "restartShare": 0.29658,
+        "earlyStopShare": 0.26449
+      },
+      "gap10": {
+        "candidates": 3789,
+        "searches": 1137,
+        "additional": 233,
+        "miss": 1,
+        "missedSaves": 1,
+        "recall": 0.99571,
+        "restartShare": 0.32276,
+        "earlyStopShare": 0.30806
+      },
+      "gap12": {
+        "candidates": 3789,
+        "searches": 1156,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.40148,
+        "earlyStopShare": 0.36023
+      },
+      "match10": {
+        "candidates": 3789,
+        "searches": 1977,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.5265,
+        "earlyStopShare": 0.50423
+      },
+      "match12": {
+        "candidates": 3789,
+        "searches": 2010,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.62798,
+        "earlyStopShare": 0.56632
+      },
+      "tight10": {
+        "candidates": 3789,
+        "searches": 627,
+        "additional": 233,
+        "miss": 2,
+        "missedSaves": 1,
+        "recall": 0.99142,
+        "restartShare": 0.19016,
+        "earlyStopShare": 0.18269
+      },
+      "tight12": {
+        "candidates": 3789,
+        "searches": 632,
+        "additional": 233,
+        "miss": 0,
+        "missedSaves": 0,
+        "recall": 1,
+        "restartShare": 0.26753,
+        "earlyStopShare": 0.24629
+      }
+    }
+  },
+  "controls": {
+    "games": 15,
+    "plies": 937,
+    "savings": {
+      "old": {
+        "medianVsFull": 0.82345,
+        "medianAlternativesVsFull": 0.97337,
+        "faster": 15
+      },
+      "expanded": {
+        "medianVsFull": 0.34083,
+        "medianAlternativesVsFull": 0.39011,
+        "faster": 15
+      },
+      "scheduled": {
+        "medianVsFull": 0.73852,
+        "medianAlternativesVsFull": 0.87631,
+        "faster": 15
+      },
+      "sensitivity": {
+        "medianVsFull": 0.73041,
+        "medianAlternativesVsFull": 0.85874,
+        "faster": 15
+      }
+    },
+    "roots": {
+      "roots": 948,
+      "oldRoots": 38,
+      "expandedRoots": 581,
+      "confirmRoots": 115,
+      "probes": 543
+    },
+    "cold10": {
+      "n": 543,
+      "sameFacts": 543,
+      "sameWork": 543,
+      "sameLines": 541
+    },
+    "deep18": {
+      "n": 58,
+      "sameBest": 58,
+      "held": 54,
+      "recaptures": 32,
+      "heldRecaptures": 30
+    }
+  }
+}
