@@ -315,6 +315,8 @@ useful flags under the primary monotonicity and cleaner protections.
 Only 19 matched comparisons qualified. Increase support before trying
 another scoring-rule switch.
 
+[Larger June comparison](experiments/E443-peer-crossfit/RESULT.md) reproduced the five-flag shortfall at 800–999 on 255 pairs. E440 removed 24 cleaner and 29 useful lows there, then 14 cleaner and 22 useful at 1000–1399. Overall retention below 2000 was 91.16%. Both net intervals span zero. Withhold the switch.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

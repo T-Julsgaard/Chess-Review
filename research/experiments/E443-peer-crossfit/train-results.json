@@ -1,0 +1,1988 @@
+{
+  "folds": [
+    {
+      "support": {
+        "beginner": {
+          "wdl": {
+            "accounts": 362,
+            "games": 828
+          },
+          "curve": {
+            "accounts": 370,
+            "games": 940
+          }
+        },
+        "midLow": {
+          "wdl": {
+            "accounts": 2375,
+            "games": 6034
+          },
+          "curve": {
+            "accounts": 2389,
+            "games": 6637
+          }
+        },
+        "midHigh": {
+          "wdl": {
+            "accounts": 3442,
+            "games": 9225
+          },
+          "curve": {
+            "accounts": 3456,
+            "games": 9760
+          }
+        },
+        "upper": {
+          "wdl": {
+            "accounts": 2098,
+            "games": 5840
+          },
+          "curve": {
+            "accounts": 2104,
+            "games": 6051
+          }
+        },
+        "broad": {
+          "wdl": {
+            "accounts": 7978,
+            "games": 21927
+          },
+          "curve": {
+            "accounts": 7990,
+            "games": 23388
+          }
+        }
+      },
+      "held": 2005
+    },
+    {
+      "support": {
+        "beginner": {
+          "wdl": {
+            "accounts": 352,
+            "games": 804
+          },
+          "curve": {
+            "accounts": 362,
+            "games": 921
+          }
+        },
+        "midLow": {
+          "wdl": {
+            "accounts": 2434,
+            "games": 6199
+          },
+          "curve": {
+            "accounts": 2447,
+            "games": 6813
+          }
+        },
+        "midHigh": {
+          "wdl": {
+            "accounts": 3415,
+            "games": 9140
+          },
+          "curve": {
+            "accounts": 3430,
+            "games": 9687
+          }
+        },
+        "upper": {
+          "wdl": {
+            "accounts": 2101,
+            "games": 5865
+          },
+          "curve": {
+            "accounts": 2104,
+            "games": 6061
+          }
+        },
+        "broad": {
+          "wdl": {
+            "accounts": 8007,
+            "games": 22008
+          },
+          "curve": {
+            "accounts": 8020,
+            "games": 23482
+          }
+        }
+      },
+      "held": 1977
+    },
+    {
+      "support": {
+        "beginner": {
+          "wdl": {
+            "accounts": 339,
+            "games": 781
+          },
+          "curve": {
+            "accounts": 349,
+            "games": 884
+          }
+        },
+        "midLow": {
+          "wdl": {
+            "accounts": 2398,
+            "games": 6083
+          },
+          "curve": {
+            "accounts": 2411,
+            "games": 6698
+          }
+        },
+        "midHigh": {
+          "wdl": {
+            "accounts": 3478,
+            "games": 9303
+          },
+          "curve": {
+            "accounts": 3492,
+            "games": 9845
+          }
+        },
+        "upper": {
+          "wdl": {
+            "accounts": 2075,
+            "games": 5743
+          },
+          "curve": {
+            "accounts": 2080,
+            "games": 5966
+          }
+        },
+        "broad": {
+          "wdl": {
+            "accounts": 7976,
+            "games": 21910
+          },
+          "curve": {
+            "accounts": 7989,
+            "games": 23393
+          }
+        }
+      },
+      "held": 2007
+    },
+    {
+      "support": {
+        "beginner": {
+          "wdl": {
+            "accounts": 351,
+            "games": 810
+          },
+          "curve": {
+            "accounts": 358,
+            "games": 920
+          }
+        },
+        "midLow": {
+          "wdl": {
+            "accounts": 2401,
+            "games": 6117
+          },
+          "curve": {
+            "accounts": 2415,
+            "games": 6716
+          }
+        },
+        "midHigh": {
+          "wdl": {
+            "accounts": 3391,
+            "games": 9039
+          },
+          "curve": {
+            "accounts": 3402,
+            "games": 9584
+          }
+        },
+        "upper": {
+          "wdl": {
+            "accounts": 2115,
+            "games": 5869
+          },
+          "curve": {
+            "accounts": 2119,
+            "games": 6080
+          }
+        },
+        "broad": {
+          "wdl": {
+            "accounts": 7956,
+            "games": 21835
+          },
+          "curve": {
+            "accounts": 7969,
+            "games": 23300
+          }
+        }
+      },
+      "held": 2028
+    },
+    {
+      "support": {
+        "beginner": {
+          "wdl": {
+            "accounts": 364,
+            "games": 829
+          },
+          "curve": {
+            "accounts": 373,
+            "games": 943
+          }
+        },
+        "midLow": {
+          "wdl": {
+            "accounts": 2416,
+            "games": 6123
+          },
+          "curve": {
+            "accounts": 2426,
+            "games": 6740
+          }
+        },
+        "midHigh": {
+          "wdl": {
+            "accounts": 3438,
+            "games": 9165
+          },
+          "curve": {
+            "accounts": 3452,
+            "games": 9732
+          }
+        },
+        "upper": {
+          "wdl": {
+            "accounts": 2087,
+            "games": 5807
+          },
+          "curve": {
+            "accounts": 2093,
+            "games": 6014
+          }
+        },
+        "broad": {
+          "wdl": {
+            "accounts": 7999,
+            "games": 21924
+          },
+          "curve": {
+            "accounts": 8012,
+            "games": 23429
+          }
+        }
+      },
+      "held": 1983
+    }
+  ],
+  "general": {
+    "volumes": {
+      "below": {
+        "n": 20,
+        "total": 36,
+        "fractional": 0
+      },
+      "lower": {
+        "n": 55,
+        "total": 161,
+        "fractional": 0
+      },
+      "midLow": {
+        "n": 749,
+        "total": 828,
+        "fractional": 0
+      },
+      "midHigh": {
+        "n": 607,
+        "total": 609,
+        "fractional": 0
+      },
+      "upper": {
+        "n": 106,
+        "total": 106,
+        "fractional": 0
+      },
+      "high": {
+        "n": 28,
+        "total": 28,
+        "fractional": 0
+      }
+    },
+    "outcomes": {
+      "below": {
+        "players": 63,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 48,
+              "counts": {
+                "legacy": 11,
+                "broad": 11,
+                "peer": 5,
+                "transition": 5,
+                "matched": 5
+              }
+            },
+            "other": {
+              "pairs": 48,
+              "counts": {
+                "legacy": 7,
+                "broad": 7,
+                "peer": 6,
+                "transition": 6,
+                "matched": 6
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 4,
+              "counts": {
+                "legacy": 1,
+                "broad": 1,
+                "peer": 0,
+                "transition": 0,
+                "matched": 0
+              }
+            },
+            "other": {
+              "pairs": 4,
+              "counts": {
+                "legacy": 0,
+                "broad": 0,
+                "peer": 0,
+                "transition": 0,
+                "matched": 0
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": 2.5,
+            "d": 48,
+            "players": 48,
+            "weightedN": 2.5,
+            "weightedD": 48,
+            "effective": 48,
+            "rate": 0.052083333333333336,
+            "ci": [
+              0,
+              0.10638297872340426
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 0.5,
+            "d": 4,
+            "players": 4,
+            "weightedN": 0.5,
+            "weightedD": 4,
+            "effective": 4,
+            "rate": 0.125,
+            "ci": null
+          },
+          "vs.legacy.lowTwice": {
+            "n": -4,
+            "d": 63,
+            "players": 63,
+            "weightedN": -4,
+            "weightedD": 63,
+            "effective": 63,
+            "rate": -0.06349206349206349,
+            "ci": [
+              -0.12698412698412698,
+              -0.015873015873015872
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 6,
+            "d": 7,
+            "players": 7,
+            "weightedN": 6,
+            "weightedD": 7,
+            "effective": 7,
+            "rate": 0.8571428571428571,
+            "ci": null
+          },
+          "kept.all.cleanerHigh": {
+            "n": 1,
+            "d": 1,
+            "players": 1,
+            "weightedN": 1,
+            "weightedD": 1,
+            "effective": 1,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 138,
+            "d": 189,
+            "players": 63,
+            "weightedN": 138,
+            "weightedD": 189,
+            "effective": 63,
+            "rate": 0.7301587301587301
+          },
+          "peer.low": {
+            "n": 20,
+            "d": 189,
+            "players": 63,
+            "weightedN": 20,
+            "weightedD": 189,
+            "effective": 63,
+            "rate": 0.10582010582010581
+          },
+          "peer.all.net": {
+            "n": 0.5,
+            "d": 48,
+            "players": 48,
+            "weightedN": 0.5,
+            "weightedD": 48,
+            "effective": 48,
+            "rate": 0.010416666666666666
+          },
+          "peer.exceptional.net": {
+            "n": 0,
+            "d": 4,
+            "players": 4,
+            "weightedN": 0,
+            "weightedD": 4,
+            "effective": 4,
+            "rate": 0
+          }
+        }
+      },
+      "lower": {
+        "players": 358,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 255,
+              "counts": {
+                "legacy": 29,
+                "broad": 29,
+                "peer": 6,
+                "transition": 5,
+                "matched": 5
+              }
+            },
+            "other": {
+              "pairs": 255,
+              "counts": {
+                "legacy": 56,
+                "broad": 57,
+                "peer": 28,
+                "transition": 27,
+                "matched": 26
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 46,
+              "counts": {
+                "legacy": 5,
+                "broad": 5,
+                "peer": 1,
+                "transition": 0,
+                "matched": 0
+              }
+            },
+            "other": {
+              "pairs": 46,
+              "counts": {
+                "legacy": 14,
+                "broad": 14,
+                "peer": 8,
+                "transition": 8,
+                "matched": 8
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": -2.5,
+            "d": 255,
+            "players": 255,
+            "weightedN": -2.5,
+            "weightedD": 255,
+            "effective": 255,
+            "rate": -0.00980392156862745,
+            "ci": [
+              -0.03696498054474708,
+              0.017716535433070866
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": -0.5,
+            "d": 46,
+            "players": 46,
+            "weightedN": -0.5,
+            "weightedD": 46,
+            "effective": 46,
+            "rate": -0.010869565217391304,
+            "ci": [
+              -0.08333333333333333,
+              0.0625
+            ]
+          },
+          "vs.legacy.lowTwice": {
+            "n": -22,
+            "d": 358,
+            "players": 358,
+            "weightedN": -22,
+            "weightedD": 358,
+            "effective": 358,
+            "rate": -0.061452513966480445,
+            "ci": [
+              -0.0893854748603352,
+              -0.036312849162011177
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 27,
+            "d": 56,
+            "players": 56,
+            "weightedN": 27,
+            "weightedD": 56,
+            "effective": 56,
+            "rate": 0.48214285714285715,
+            "ci": [
+              0.35294117647058826,
+              0.6170212765957447
+            ]
+          },
+          "kept.all.cleanerHigh": {
+            "n": 13,
+            "d": 13,
+            "players": 13,
+            "weightedN": 13,
+            "weightedD": 13,
+            "effective": 13,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 874,
+            "d": 1074,
+            "players": 358,
+            "weightedN": 874,
+            "weightedD": 1074,
+            "effective": 358,
+            "rate": 0.813780260707635
+          },
+          "peer.low": {
+            "n": 55,
+            "d": 1074,
+            "players": 358,
+            "weightedN": 55,
+            "weightedD": 1074,
+            "effective": 358,
+            "rate": 0.051210428305400374
+          },
+          "peer.all.net": {
+            "n": 16.5,
+            "d": 255,
+            "players": 255,
+            "weightedN": 16.5,
+            "weightedD": 255,
+            "effective": 255,
+            "rate": 0.06470588235294118
+          },
+          "peer.exceptional.net": {
+            "n": 4.5,
+            "d": 46,
+            "players": 46,
+            "weightedN": 4.5,
+            "weightedD": 46,
+            "effective": 46,
+            "rate": 0.09782608695652174
+          }
+        }
+      },
+      "midLow": {
+        "players": 2903,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 1759,
+              "counts": {
+                "legacy": 112,
+                "broad": 105,
+                "peer": 68,
+                "transition": 98,
+                "matched": 96
+              }
+            },
+            "other": {
+              "pairs": 1759,
+              "counts": {
+                "legacy": 295,
+                "broad": 289,
+                "peer": 191,
+                "transition": 273,
+                "matched": 268
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 359,
+              "counts": {
+                "legacy": 26,
+                "broad": 22,
+                "peer": 13,
+                "transition": 23,
+                "matched": 19
+              }
+            },
+            "other": {
+              "pairs": 359,
+              "counts": {
+                "legacy": 62,
+                "broad": 61,
+                "peer": 41,
+                "transition": 61,
+                "matched": 55
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": -4,
+            "d": 1759,
+            "players": 1759,
+            "weightedN": -4,
+            "weightedD": 1759,
+            "effective": 1759,
+            "rate": -0.0022740193291642978,
+            "ci": [
+              -0.005346088913899831,
+              0.0008403361344537816
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 1,
+            "d": 359,
+            "players": 359,
+            "weightedN": 1,
+            "weightedD": 359,
+            "effective": 359,
+            "rate": 0.002785515320334262,
+            "ci": [
+              -0.00267379679144385,
+              0.0085995085995086
+            ]
+          },
+          "vs.legacy.lowTwice": {
+            "n": -16,
+            "d": 2903,
+            "players": 2903,
+            "weightedN": -16,
+            "weightedD": 2903,
+            "effective": 2903,
+            "rate": -0.005511539786427834,
+            "ci": [
+              -0.00826730967964175,
+              -0.003100241129865656
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 273,
+            "d": 295,
+            "players": 295,
+            "weightedN": 273,
+            "weightedD": 295,
+            "effective": 295,
+            "rate": 0.9254237288135593,
+            "ci": [
+              0.8947368421052632,
+              0.9543973941368078
+            ]
+          },
+          "kept.all.cleanerHigh": {
+            "n": 90,
+            "d": 90,
+            "players": 90,
+            "weightedN": 90,
+            "weightedD": 90,
+            "effective": 90,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 7636,
+            "d": 8709,
+            "players": 2903,
+            "weightedN": 7636,
+            "weightedD": 8709,
+            "effective": 2903,
+            "rate": 0.8767941210242278
+          },
+          "peer.low": {
+            "n": 749,
+            "d": 8709,
+            "players": 2903,
+            "weightedN": 749,
+            "weightedD": 8709,
+            "effective": 2903,
+            "rate": 0.08600298541738431
+          },
+          "peer.all.net": {
+            "n": 109,
+            "d": 1759,
+            "players": 1759,
+            "weightedN": 109,
+            "weightedD": 1759,
+            "effective": 1759,
+            "rate": 0.06196702671972712
+          },
+          "peer.exceptional.net": {
+            "n": 26.5,
+            "d": 359,
+            "players": 359,
+            "weightedN": 26.5,
+            "weightedD": 359,
+            "effective": 359,
+            "rate": 0.07381615598885793
+          }
+        }
+      },
+      "midHigh": {
+        "players": 4159,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 2037,
+              "counts": {
+                "legacy": 65,
+                "broad": 63,
+                "peer": 82,
+                "transition": 65,
+                "matched": 64
+              }
+            },
+            "other": {
+              "pairs": 2037,
+              "counts": {
+                "legacy": 194,
+                "broad": 196,
+                "peer": 225,
+                "transition": 194,
+                "matched": 194
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 357,
+              "counts": {
+                "legacy": 12,
+                "broad": 13,
+                "peer": 15,
+                "transition": 12,
+                "matched": 12
+              }
+            },
+            "other": {
+              "pairs": 357,
+              "counts": {
+                "legacy": 44,
+                "broad": 45,
+                "peer": 49,
+                "transition": 44,
+                "matched": 44
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": 0,
+            "d": 2037,
+            "players": 2037,
+            "weightedN": 0,
+            "weightedD": 2037,
+            "effective": 2037,
+            "rate": 0,
+            "ci": null
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 0,
+            "d": 357,
+            "players": 357,
+            "weightedN": 0,
+            "weightedD": 357,
+            "effective": 357,
+            "rate": 0,
+            "ci": null
+          },
+          "vs.legacy.lowTwice": {
+            "n": -1,
+            "d": 4159,
+            "players": 4159,
+            "weightedN": -1,
+            "weightedD": 4159,
+            "effective": 4159,
+            "rate": -0.00024044241404183698,
+            "ci": [
+              -0.000721327242125511,
+              0
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 194,
+            "d": 194,
+            "players": 194,
+            "weightedN": 194,
+            "weightedD": 194,
+            "effective": 194,
+            "rate": 1,
+            "ci": null
+          },
+          "kept.all.cleanerHigh": {
+            "n": 120,
+            "d": 120,
+            "players": 120,
+            "weightedN": 120,
+            "weightedD": 120,
+            "effective": 120,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 11528,
+            "d": 12477,
+            "players": 4159,
+            "weightedN": 11528,
+            "weightedD": 12477,
+            "effective": 4159,
+            "rate": 0.9239400496914323
+          },
+          "peer.low": {
+            "n": 607,
+            "d": 12477,
+            "players": 4159,
+            "weightedN": 607,
+            "weightedD": 12477,
+            "effective": 4159,
+            "rate": 0.04864951510779835
+          },
+          "peer.all.net": {
+            "n": 89.5,
+            "d": 2037,
+            "players": 2037,
+            "weightedN": 89.5,
+            "weightedD": 2037,
+            "effective": 2037,
+            "rate": 0.04393716249386352
+          },
+          "peer.exceptional.net": {
+            "n": 21,
+            "d": 357,
+            "players": 357,
+            "weightedN": 21,
+            "weightedD": 357,
+            "effective": 357,
+            "rate": 0.058823529411764705
+          }
+        }
+      },
+      "upper": {
+        "players": 1477,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 635,
+              "counts": {
+                "legacy": 7,
+                "broad": 7,
+                "peer": 31,
+                "transition": 7,
+                "matched": 7
+              }
+            },
+            "other": {
+              "pairs": 635,
+              "counts": {
+                "legacy": 36,
+                "broad": 35,
+                "peer": 80,
+                "transition": 36,
+                "matched": 36
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 115,
+              "counts": {
+                "legacy": 2,
+                "broad": 2,
+                "peer": 6,
+                "transition": 2,
+                "matched": 2
+              }
+            },
+            "other": {
+              "pairs": 115,
+              "counts": {
+                "legacy": 5,
+                "broad": 5,
+                "peer": 16,
+                "transition": 5,
+                "matched": 5
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": 0,
+            "d": 635,
+            "players": 635,
+            "weightedN": 0,
+            "weightedD": 635,
+            "effective": 635,
+            "rate": 0,
+            "ci": null
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 0,
+            "d": 115,
+            "players": 115,
+            "weightedN": 0,
+            "weightedD": 115,
+            "effective": 115,
+            "rate": 0,
+            "ci": null
+          },
+          "vs.legacy.lowTwice": {
+            "n": 0,
+            "d": 1477,
+            "players": 1477,
+            "weightedN": 0,
+            "weightedD": 1477,
+            "effective": 1477,
+            "rate": 0,
+            "ci": null
+          },
+          "kept.all.otherLow": {
+            "n": 36,
+            "d": 36,
+            "players": 36,
+            "weightedN": 36,
+            "weightedD": 36,
+            "effective": 36,
+            "rate": 1,
+            "ci": null
+          },
+          "kept.all.cleanerHigh": {
+            "n": 40,
+            "d": 40,
+            "players": 40,
+            "weightedN": 40,
+            "weightedD": 40,
+            "effective": 40,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 4212,
+            "d": 4431,
+            "players": 1477,
+            "weightedN": 4212,
+            "weightedD": 4431,
+            "effective": 1477,
+            "rate": 0.950575490859851
+          },
+          "peer.low": {
+            "n": 106,
+            "d": 4431,
+            "players": 1477,
+            "weightedN": 106,
+            "weightedD": 4431,
+            "effective": 1477,
+            "rate": 0.023922365154592642
+          },
+          "peer.all.net": {
+            "n": 17.5,
+            "d": 635,
+            "players": 635,
+            "weightedN": 17.5,
+            "weightedD": 635,
+            "effective": 635,
+            "rate": 0.027559055118110236
+          },
+          "peer.exceptional.net": {
+            "n": 2.5,
+            "d": 115,
+            "players": 115,
+            "weightedN": 2.5,
+            "weightedD": 115,
+            "effective": 115,
+            "rate": 0.021739130434782608
+          }
+        }
+      },
+      "high": {
+        "players": 1040,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 367,
+              "counts": {
+                "legacy": 3,
+                "broad": 3,
+                "peer": 11,
+                "transition": 3,
+                "matched": 3
+              }
+            },
+            "other": {
+              "pairs": 367,
+              "counts": {
+                "legacy": 6,
+                "broad": 6,
+                "peer": 18,
+                "transition": 6,
+                "matched": 6
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 71,
+              "counts": {
+                "legacy": 1,
+                "broad": 1,
+                "peer": 2,
+                "transition": 1,
+                "matched": 1
+              }
+            },
+            "other": {
+              "pairs": 71,
+              "counts": {
+                "legacy": 2,
+                "broad": 2,
+                "peer": 6,
+                "transition": 2,
+                "matched": 2
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": 0,
+            "d": 367,
+            "players": 367,
+            "weightedN": 0,
+            "weightedD": 367,
+            "effective": 367,
+            "rate": 0,
+            "ci": null
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 0,
+            "d": 71,
+            "players": 71,
+            "weightedN": 0,
+            "weightedD": 71,
+            "effective": 71,
+            "rate": 0,
+            "ci": null
+          },
+          "vs.legacy.lowTwice": {
+            "n": 0,
+            "d": 1040,
+            "players": 1040,
+            "weightedN": 0,
+            "weightedD": 1040,
+            "effective": 1040,
+            "rate": 0,
+            "ci": null
+          },
+          "kept.all.otherLow": {
+            "n": 6,
+            "d": 6,
+            "players": 6,
+            "weightedN": 6,
+            "weightedD": 6,
+            "effective": 6,
+            "rate": 1,
+            "ci": null
+          },
+          "kept.all.cleanerHigh": {
+            "n": 40,
+            "d": 40,
+            "players": 40,
+            "weightedN": 40,
+            "weightedD": 40,
+            "effective": 40,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 3013,
+            "d": 3120,
+            "players": 1040,
+            "weightedN": 3013,
+            "weightedD": 3120,
+            "effective": 1040,
+            "rate": 0.9657051282051282
+          },
+          "peer.low": {
+            "n": 28,
+            "d": 3120,
+            "players": 1040,
+            "weightedN": 28,
+            "weightedD": 3120,
+            "effective": 1040,
+            "rate": 0.008974358974358974
+          },
+          "peer.all.net": {
+            "n": 7,
+            "d": 367,
+            "players": 367,
+            "weightedN": 7,
+            "weightedD": 367,
+            "effective": 367,
+            "rate": 0.01907356948228883
+          },
+          "peer.exceptional.net": {
+            "n": 1.5,
+            "d": 71,
+            "players": 71,
+            "weightedN": 1.5,
+            "weightedD": 71,
+            "effective": 71,
+            "rate": 0.02112676056338028
+          }
+        }
+      },
+      "under2000": {
+        "players": 8960,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 4734,
+              "counts": {
+                "legacy": 224,
+                "broad": 215,
+                "peer": 192,
+                "transition": 180,
+                "matched": 177
+              }
+            },
+            "other": {
+              "pairs": 4734,
+              "counts": {
+                "legacy": 588,
+                "broad": 584,
+                "peer": 530,
+                "transition": 536,
+                "matched": 530
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 881,
+              "counts": {
+                "legacy": 46,
+                "broad": 43,
+                "peer": 35,
+                "transition": 37,
+                "matched": 33
+              }
+            },
+            "other": {
+              "pairs": 881,
+              "counts": {
+                "legacy": 125,
+                "broad": 125,
+                "peer": 114,
+                "transition": 118,
+                "matched": 112
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": -4,
+            "d": 4734,
+            "players": 4734,
+            "weightedN": -4,
+            "weightedD": 4734,
+            "effective": 4734,
+            "rate": -0.0008449514152936206,
+            "ci": [
+              -0.002840311382284873,
+              0.001059322033898305
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 1,
+            "d": 881,
+            "players": 881,
+            "weightedN": 1,
+            "weightedD": 881,
+            "effective": 881,
+            "rate": 0.0011350737797956867,
+            "ci": [
+              -0.003355704697986577,
+              0.005688282138794084
+            ]
+          },
+          "vs.legacy.lowTwice": {
+            "n": -43,
+            "d": 8960,
+            "players": 8960,
+            "weightedN": -43,
+            "weightedD": 8960,
+            "effective": 8960,
+            "rate": -0.004799107142857143,
+            "ci": [
+              -0.006255585344057194,
+              -0.003442531926707385
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 536,
+            "d": 588,
+            "players": 588,
+            "weightedN": 536,
+            "weightedD": 588,
+            "effective": 588,
+            "rate": 0.9115646258503401,
+            "ci": [
+              0.8884955752212389,
+              0.9327868852459016
+            ]
+          },
+          "kept.all.cleanerHigh": {
+            "n": 264,
+            "d": 264,
+            "players": 264,
+            "weightedN": 264,
+            "weightedD": 264,
+            "effective": 264,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 24388,
+            "d": 26880,
+            "players": 8960,
+            "weightedN": 24388,
+            "weightedD": 26880,
+            "effective": 8960,
+            "rate": 0.9072916666666667
+          },
+          "peer.low": {
+            "n": 1537,
+            "d": 26880,
+            "players": 8960,
+            "weightedN": 1537,
+            "weightedD": 26880,
+            "effective": 8960,
+            "rate": 0.05718005952380952
+          },
+          "peer.all.net": {
+            "n": 233,
+            "d": 4734,
+            "players": 4734,
+            "weightedN": 233,
+            "weightedD": 4734,
+            "effective": 4734,
+            "rate": 0.0492184199408534
+          },
+          "peer.exceptional.net": {
+            "n": 54.5,
+            "d": 881,
+            "players": 881,
+            "weightedN": 54.5,
+            "weightedD": 881,
+            "effective": 881,
+            "rate": 0.061861520998864925
+          }
+        }
+      },
+      "general": {
+        "players": 10000,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 5101,
+              "counts": {
+                "legacy": 227,
+                "broad": 218,
+                "peer": 203,
+                "transition": 183,
+                "matched": 180
+              }
+            },
+            "other": {
+              "pairs": 5101,
+              "counts": {
+                "legacy": 594,
+                "broad": 590,
+                "peer": 548,
+                "transition": 542,
+                "matched": 536
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 952,
+              "counts": {
+                "legacy": 47,
+                "broad": 44,
+                "peer": 37,
+                "transition": 38,
+                "matched": 34
+              }
+            },
+            "other": {
+              "pairs": 952,
+              "counts": {
+                "legacy": 127,
+                "broad": 127,
+                "peer": 120,
+                "transition": 120,
+                "matched": 114
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": -4,
+            "d": 5101,
+            "players": 5101,
+            "weightedN": -4,
+            "weightedD": 5101,
+            "effective": 5101,
+            "rate": -0.0007841599686336013,
+            "ci": [
+              -0.0026398122800156435,
+              0.0009823182711198428
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 1,
+            "d": 952,
+            "players": 952,
+            "weightedN": 1,
+            "weightedD": 952,
+            "effective": 952,
+            "rate": 0.0010504201680672268,
+            "ci": [
+              -0.0031023784901758012,
+              0.005274261603375527
+            ]
+          },
+          "vs.legacy.lowTwice": {
+            "n": -43,
+            "d": 10000,
+            "players": 10000,
+            "weightedN": -43,
+            "weightedD": 10000,
+            "effective": 10000,
+            "rate": -0.0043,
+            "ci": [
+              -0.0056,
+              -0.0031
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 542,
+            "d": 594,
+            "players": 594,
+            "weightedN": 542,
+            "weightedD": 594,
+            "effective": 594,
+            "rate": 0.9124579124579124,
+            "ci": [
+              0.8894645941278065,
+              0.9333333333333333
+            ]
+          },
+          "kept.all.cleanerHigh": {
+            "n": 304,
+            "d": 304,
+            "players": 304,
+            "weightedN": 304,
+            "weightedD": 304,
+            "effective": 304,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 27401,
+            "d": 30000,
+            "players": 10000,
+            "weightedN": 27401,
+            "weightedD": 30000,
+            "effective": 10000,
+            "rate": 0.9133666666666667
+          },
+          "peer.low": {
+            "n": 1565,
+            "d": 30000,
+            "players": 10000,
+            "weightedN": 1565,
+            "weightedD": 30000,
+            "effective": 10000,
+            "rate": 0.05216666666666667
+          },
+          "peer.all.net": {
+            "n": 240,
+            "d": 5101,
+            "players": 5101,
+            "weightedN": 240,
+            "weightedD": 5101,
+            "effective": 5101,
+            "rate": 0.047049598118016074
+          },
+          "peer.exceptional.net": {
+            "n": 56,
+            "d": 952,
+            "players": 952,
+            "weightedN": 56,
+            "weightedD": 952,
+            "effective": 952,
+            "rate": 0.058823529411764705
+          }
+        }
+      }
+    },
+    "loss": {
+      "below": {
+        "clean": 6,
+        "other": 1,
+        "players": 7,
+        "needed": 0,
+        "bounds": {
+          "safe": 1,
+          "eligible": 1,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 4,
+          "heldUseful": 1
+        },
+        "restored": {
+          "clean": 1,
+          "other": 1
+        },
+        "pairs": 1,
+        "win": 1,
+        "loss": 0,
+        "tie": 0
+      },
+      "lower": {
+        "clean": 24,
+        "other": 29,
+        "players": 52,
+        "needed": 5,
+        "bounds": {
+          "safe": 4,
+          "eligible": 29,
+          "oneBlock": 3,
+          "maxRise": 2,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 3,
+          "heldUseful": 4
+        },
+        "restored": {
+          "clean": 0,
+          "other": 4
+        },
+        "pairs": 23,
+        "win": 12,
+        "loss": 11,
+        "tie": 0
+      },
+      "midLow": {
+        "clean": 14,
+        "other": 22,
+        "players": 33,
+        "needed": 8,
+        "bounds": {
+          "safe": 5,
+          "eligible": 22,
+          "oneBlock": 1,
+          "maxRise": 1,
+          "maxFall": 1,
+          "supportedByOther": 3,
+          "heldClean": 2,
+          "heldUseful": 5
+        },
+        "restored": {
+          "clean": 1,
+          "other": 0
+        },
+        "pairs": 10,
+        "win": 5,
+        "loss": 5,
+        "tie": 0
+      },
+      "midHigh": {
+        "clean": 0,
+        "other": 0,
+        "players": 0,
+        "needed": 0,
+        "bounds": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "restored": {
+          "clean": 0,
+          "other": 0
+        },
+        "pairs": 0,
+        "win": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "upper": {
+        "clean": 0,
+        "other": 0,
+        "players": 0,
+        "needed": 0,
+        "bounds": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "restored": {
+          "clean": 0,
+          "other": 0
+        },
+        "pairs": 0,
+        "win": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "high": {
+        "clean": 0,
+        "other": 0,
+        "players": 0,
+        "needed": 0,
+        "bounds": {
+          "safe": 0,
+          "eligible": 0,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 0,
+          "supportedByOther": 0,
+          "heldClean": 0,
+          "heldUseful": 0
+        },
+        "restored": {
+          "clean": 0,
+          "other": 0
+        },
+        "pairs": 0,
+        "win": 0,
+        "loss": 0,
+        "tie": 0
+      }
+    },
+    "checks": {
+      "retained": true,
+      "belowProtection": true,
+      "belowMatched": true,
+      "belowNet": true,
+      "belowRepeated": true,
+      "lowerProtection": true,
+      "lowerMatched": true,
+      "lowerNet": false,
+      "lowerRepeated": true,
+      "midLowNet": false,
+      "midLowRepeated": true,
+      "midHighNet": true,
+      "midHighRepeated": true
+    },
+    "pass": false
+  },
+  "supplement": {
+    "volumes": {
+      "below": {
+        "n": 18,
+        "total": 47,
+        "fractional": 0
+      },
+      "lower": {
+        "n": 42,
+        "total": 155,
+        "fractional": 0
+      }
+    },
+    "outcomes": {
+      "below": {
+        "players": 76,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 61,
+              "counts": {
+                "legacy": 12,
+                "broad": 12,
+                "peer": 5,
+                "transition": 5,
+                "matched": 4
+              }
+            },
+            "other": {
+              "pairs": 61,
+              "counts": {
+                "legacy": 14,
+                "broad": 13,
+                "peer": 5,
+                "transition": 5,
+                "matched": 6
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 8,
+              "counts": {
+                "legacy": 3,
+                "broad": 3,
+                "peer": 0,
+                "transition": 0,
+                "matched": 0
+              }
+            },
+            "other": {
+              "pairs": 8,
+              "counts": {
+                "legacy": 1,
+                "broad": 1,
+                "peer": 1,
+                "transition": 1,
+                "matched": 1
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": -1,
+            "d": 61,
+            "players": 61,
+            "weightedN": -1,
+            "weightedD": 61,
+            "effective": 61,
+            "rate": -0.01639344262295082,
+            "ci": [
+              -0.07258064516129033,
+              0.041666666666666664
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": 1.5,
+            "d": 8,
+            "players": 8,
+            "weightedN": 1.5,
+            "weightedD": 8,
+            "effective": 8,
+            "rate": 0.1875,
+            "ci": null
+          },
+          "vs.legacy.lowTwice": {
+            "n": -8,
+            "d": 76,
+            "players": 76,
+            "weightedN": -8,
+            "weightedD": 76,
+            "effective": 76,
+            "rate": -0.10526315789473684,
+            "ci": [
+              -0.18421052631578946,
+              -0.039473684210526314
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 5,
+            "d": 14,
+            "players": 14,
+            "weightedN": 5,
+            "weightedD": 14,
+            "effective": 14,
+            "rate": 0.35714285714285715,
+            "ci": null
+          },
+          "kept.all.cleanerHigh": {
+            "n": 1,
+            "d": 1,
+            "players": 1,
+            "weightedN": 1,
+            "weightedD": 1,
+            "effective": 1,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 157,
+            "d": 228,
+            "players": 76,
+            "weightedN": 157,
+            "weightedD": 228,
+            "effective": 76,
+            "rate": 0.6885964912280702
+          },
+          "peer.low": {
+            "n": 18,
+            "d": 228,
+            "players": 76,
+            "weightedN": 18,
+            "weightedD": 228,
+            "effective": 76,
+            "rate": 0.07894736842105263
+          },
+          "peer.all.net": {
+            "n": -1,
+            "d": 61,
+            "players": 61,
+            "weightedN": -1,
+            "weightedD": 61,
+            "effective": 61,
+            "rate": -0.01639344262295082
+          },
+          "peer.exceptional.net": {
+            "n": 0.5,
+            "d": 8,
+            "players": 8,
+            "weightedN": 0.5,
+            "weightedD": 8,
+            "effective": 8,
+            "rate": 0.0625
+          }
+        }
+      },
+      "lower": {
+        "players": 369,
+        "cases": {
+          "all": {
+            "clean": {
+              "pairs": 260,
+              "counts": {
+                "legacy": 26,
+                "broad": 26,
+                "peer": 4,
+                "transition": 4,
+                "matched": 4
+              }
+            },
+            "other": {
+              "pairs": 260,
+              "counts": {
+                "legacy": 42,
+                "broad": 44,
+                "peer": 16,
+                "transition": 16,
+                "matched": 17
+              }
+            }
+          },
+          "exceptional": {
+            "clean": {
+              "pairs": 57,
+              "counts": {
+                "legacy": 4,
+                "broad": 4,
+                "peer": 0,
+                "transition": 0,
+                "matched": 0
+              }
+            },
+            "other": {
+              "pairs": 57,
+              "counts": {
+                "legacy": 14,
+                "broad": 14,
+                "peer": 5,
+                "transition": 5,
+                "matched": 5
+              }
+            }
+          }
+        },
+        "metrics": {
+          "vs.legacy.all.net": {
+            "n": -2,
+            "d": 260,
+            "players": 260,
+            "weightedN": -2,
+            "weightedD": 260,
+            "effective": 260,
+            "rate": -0.007692307692307693,
+            "ci": [
+              -0.03088803088803089,
+              0.015625
+            ]
+          },
+          "vs.legacy.exceptional.net": {
+            "n": -2.5,
+            "d": 57,
+            "players": 57,
+            "weightedN": -2.5,
+            "weightedD": 57,
+            "effective": 57,
+            "rate": -0.043859649122807015,
+            "ci": [
+              -0.10655737704918032,
+              0.018867924528301886
+            ]
+          },
+          "vs.legacy.lowTwice": {
+            "n": -18,
+            "d": 369,
+            "players": 369,
+            "weightedN": -18,
+            "weightedD": 369,
+            "effective": 369,
+            "rate": -0.04878048780487805,
+            "ci": [
+              -0.07317073170731707,
+              -0.02710027100271003
+            ]
+          },
+          "kept.all.otherLow": {
+            "n": 16,
+            "d": 42,
+            "players": 42,
+            "weightedN": 16,
+            "weightedD": 42,
+            "effective": 42,
+            "rate": 0.38095238095238093,
+            "ci": [
+              0.23404255319148937,
+              0.5294117647058824
+            ]
+          },
+          "kept.all.cleanerHigh": {
+            "n": 12,
+            "d": 12,
+            "players": 12,
+            "weightedN": 12,
+            "weightedD": 12,
+            "effective": 12,
+            "rate": 1,
+            "ci": null
+          },
+          "peer.supported": {
+            "n": 888,
+            "d": 1107,
+            "players": 369,
+            "weightedN": 888,
+            "weightedD": 1107,
+            "effective": 369,
+            "rate": 0.8021680216802168
+          },
+          "peer.low": {
+            "n": 42,
+            "d": 1107,
+            "players": 369,
+            "weightedN": 42,
+            "weightedD": 1107,
+            "effective": 369,
+            "rate": 0.037940379403794036
+          },
+          "peer.all.net": {
+            "n": 9,
+            "d": 260,
+            "players": 260,
+            "weightedN": 9,
+            "weightedD": 260,
+            "effective": 260,
+            "rate": 0.03461538461538462
+          },
+          "peer.exceptional.net": {
+            "n": 3,
+            "d": 57,
+            "players": 57,
+            "weightedN": 3,
+            "weightedD": 57,
+            "effective": 57,
+            "rate": 0.05263157894736842
+          }
+        }
+      }
+    },
+    "loss": {
+      "below": {
+        "clean": 7,
+        "other": 9,
+        "players": 14,
+        "needed": 2,
+        "bounds": {
+          "safe": 7,
+          "eligible": 9,
+          "oneBlock": 0,
+          "maxRise": 0,
+          "maxFall": 1,
+          "supportedByOther": 4,
+          "heldClean": 5,
+          "heldUseful": 7
+        },
+        "restored": {
+          "clean": 0,
+          "other": 1
+        },
+        "pairs": 0,
+        "win": 0,
+        "loss": 0,
+        "tie": 0
+      },
+      "lower": {
+        "clean": 22,
+        "other": 26,
+        "players": 43,
+        "needed": 4,
+        "bounds": {
+          "safe": 3,
+          "eligible": 26,
+          "oneBlock": 5,
+          "maxRise": 4,
+          "maxFall": 1,
+          "supportedByOther": 0,
+          "heldClean": 3,
+          "heldUseful": 3
+        },
+        "restored": {
+          "clean": 1,
+          "other": 1
+        },
+        "pairs": 18,
+        "win": 8,
+        "loss": 10,
+        "tie": 0
+      }
+    }
+  }
+}
