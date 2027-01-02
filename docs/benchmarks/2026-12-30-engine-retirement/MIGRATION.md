@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E469](../../../research/experiments/E469-july-mate-audit/RESULT.md) reproduced E335 exactly, then corrected only proven mating-move errors. The below-2000 RMS gain held at +7.52 percentage points on 3803 pairs. Single-game ordering remains distinct from scale and three-game strength.
+
 * [E468](../../../research/experiments/E468-mate-aware-fit/RESULT.md) refit the pooled scores with verified labels. On 5118 fixed comparisons Peers lost 0.049 points of agreement. The 800–999 gains survived, the below-800 and incomplete intermediate issues remained. Hold both fits.
 
 * [E467](../../../research/experiments/E467-mating-decision/RESULT.md) found 427 adverse labels on nonforced mating moves.

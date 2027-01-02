@@ -16,7 +16,7 @@ research below. These benchmarks use historical Lichess blitz games.
 One game's performance and an estimate of account strength answer
 different questions.
 
-**Peers measures a single game.** On [separate July players](experiments/E335-peer-confirmation/RESULT.md),
+**Peers measures a single game.** On [separate July players](experiments/E469-july-mate-audit/RESULT.md),
 the RMS formula ranked the tactically cleaner game higher more
 often than the existing SF19 formula. It gives larger mistakes more
 weight. Each player contributed one qualifying pair. Ties count
@@ -25,16 +25,18 @@ certify a particular Elo or replace independent human judgment.
 
 | Player rating | Pairs | Existing SF19 | RMS Peers |
 |---|---:|---:|---:|
-| Below 800 | 98 | 65.31% | 69.90% |
-| 800–999 | 292 | 55.65% | 68.84% |
-| 1000–1399 | 1554 | 57.79% | 65.09% |
-| 1400–1799 | 1477 | 58.53% | 65.74% |
-| All below 2000 | 3859 | 58.06% | 65.55% |
-| Exceptional contrasts below 2000 | 649 | 59.94% | 69.41% |
+| Below 800 | 98 | 64.29% | 69.39% |
+| 800–999 | 288 | 55.38% | 68.92% |
+| 1000–1399 | 1540 | 58.02% | 65.29% |
+| 1400–1799 | 1447 | 58.88% | 66.00% |
+| All below 2000 | 3803 | 58.22% | 65.74% |
+| Exceptional contrasts below 2000 | 629 | 59.86% | 69.79% |
 
-This table retains the original July labels. [June verification](experiments/E467-mating-decision/RESULT.md)
-found that the same audit could penalize delivering mate instead
-of capturing material. The July comparison needs a fixed-score check.
+The [original July comparison](experiments/E335-peer-confirmation/RESULT.md)
+gave a 7.49 percentage point gain below 2000. After correcting
+[verified mating moves](experiments/E467-mating-decision/RESULT.md)
+with scores fixed, the gain was 7.52 points (95% interval +5.90
+to +9.12). The table uses the corrected benchmark.
 
 The last row overlaps the others. These numbers compare two SF19
 scoring formulas. They cannot establish the effect of replacing
@@ -467,6 +469,12 @@ held fixed, pooled agreement slipped from 67.16% to 67.12%. Both
 displays still fail protections. The recorded three-game strength
 targets are independent of this label correction.
 
+[The corrected July audit](experiments/E469-july-mate-audit/RESULT.md)
+preserved the RMS decision, including positive gains against the
+existing formula in both intermediate bands. Of 629 exceptional
+pairs, 32 cleaner games exceeded the rounded rating by at least
+300 with RMS. The legal audit cannot certify how many deserved it.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
@@ -492,12 +500,12 @@ a legitimate third analysis line in one tab and prevent later saves.
 zero of 148 earlier pairs exactly after widening. Reject the strict
 exception even with engine identification.
 
-[July performance rankings](experiments/E335-peer-confirmation/RESULT.md)
+[Corrected July performance rankings](experiments/E469-july-mate-audit/RESULT.md)
 passed the locked checks. With half credit for a tie, RMS Peers
-scored 65.55% on 3,859 contrasts below 2000, against 58.06% for
-current SF19 Peers and 63.92% for E313. On 649 exceptional contrasts,
-RMS reached 69.41%. The cleaner game was 300+ points above the
-rounded account in just 5.24%, down from 7.40% with E313. Most of
+scored 65.74% on 3,803 contrasts below 2000, against 58.22% for
+current SF19 Peers and 64.16% for E313. On 629 exceptional contrasts,
+RMS reached 69.79%. The cleaner game was 300+ points above the
+rounded account in just 5.09%, down from 7.15% with E313. Most of
 the improvement in large directional gaps came on worse games.
 [A June test](experiments/E350-peer-tails/RESULT.md) boosted three
 more cleaner games past +300 on 221 exceptional pairs, along with
@@ -824,7 +832,7 @@ rules and the wording still require a product decision.
 | Question | Strongest evidence | Remaining work |
 |---|---|---|
 | Did the rating freeze? | [E299](experiments/E299-independent-ranks/RESULT.md) found 388 matches to the rounded recorded rating in 5,160 games. None of 1,720 players got that match three times. [E387](experiments/E387-account-matches/RESULT.md) found 3/7,201 such matches below 2000 for current Peers and zero for current Moves only. Repeated numbers were more common with the candidates | The original game, version and settings are unknown |
-| Which performance method orders games better? | The earlier [F043](findings/F043-independent-ranks.md) comparisons failed. In [E335](experiments/E335-peer-confirmation/RESULT.md) RMS Peers scored 65.55% versus 58.06% for current SF19 Peers on 3,859 July pairs below 2000, counting ties as half. [E359](experiments/E359-peer-criteria/RESULT.md) found the preference depends on how quality is defined | Compare RMS offline. Require independent judgments before calling a game exceptional |
+| Which performance method orders games better? | The earlier [F043](findings/F043-independent-ranks.md) comparisons failed. In [E469](experiments/E469-july-mate-audit/RESULT.md) RMS Peers scored 65.74% versus 58.22% for current SF19 Peers on 3,803 July pairs below 2000, counting ties as half. [E359](experiments/E359-peer-criteria/RESULT.md) found the preference depends on how quality is defined | Compare RMS offline. Require independent judgments before calling a game exceptional |
 | Would a perfect game return 3200? | [E340](experiments/E340-peer-perfect/RESULT.md) saw all 719 first choices match while median estimated strength was 2050 for E315. The reference thins out above the studied bands | Show the engine, match evidence and support separately from strength. Do not assign a precise human rating based on matching moves |
 | Can a low flag describe someone's own bad game? | A global comparison can highlight the player's usual level. [E377](experiments/E377-broad-tails/RESULT.md) flagged the cleaner game low for 16 of 98 July pairs below 800 | [E381](experiments/E381-peer-tails/RESULT.md) cut this to 6 of 98 but retained only 72% of useful lows below 2000. Withhold both labels |
 | Are beginners protected? | [E304](experiments/E304-under-800/RESULT.md) found 120 large peer estimate rises in 120 qualifying cases among 1,217 new players below 800. Moves only often fell | Avoid a universal correction. Check beginner and intermediate groups separately |
