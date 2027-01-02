@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E472](../../../research/experiments/E472-additional-highs/RESULT.md) preserved all original high and low markers, but 138 additions included 26 games with realized loss and 15 with a mate error. No basis to present them as exceptional performances.
+
 * [E471](../../../research/experiments/E471-prior-performance/RESULT.md) compared chronological third-game performance against a reference matched on two earlier E315 estimates and length. Useful and opposite flags both declined in beginners. Intermediate protections failed.
 
 * [E470](../../../research/experiments/E470-peer-swing-audit/RESULT.md) isolated RMS scale and rounding on identical June games. Softening removes 3075 of 4476 high swings on the display grid but protects against many opposite swings. No Elo changes.

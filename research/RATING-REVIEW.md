@@ -486,6 +486,12 @@ reduced opposite low flags below 1000 while losing useful lows.
 No replacement. Strong-game flags need an independent check on the
 third game itself.
 
+[Keeping both original tails](experiments/E472-additional-highs/RESULT.md)
+preserved every existing flag. Among 138 additional highs, 24
+agreed with improvement and seven ran against it. Substituting
+other earlier histories gave 23.65 expected improvements. Hold the
+marker and check mate evidence separately.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

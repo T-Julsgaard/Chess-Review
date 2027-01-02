@@ -1,0 +1,1686 @@
+{
+  "combined": {
+    "players": 9350,
+    "initial": {
+      "n": 653,
+      "right": 105,
+      "wrong": 41,
+      "bothRight": 23,
+      "bothWrong": 26,
+      "clean": 286,
+      "adverse": 17,
+      "realized": 55,
+      "mateError": 49
+    },
+    "joint": {
+      "n": 740,
+      "right": 126,
+      "wrong": 44,
+      "bothRight": 30,
+      "bothWrong": 30,
+      "clean": 352,
+      "adverse": 22,
+      "realized": 78,
+      "mateError": 61
+    },
+    "retained": {
+      "n": 602,
+      "right": 102,
+      "wrong": 37,
+      "bothRight": 23,
+      "bothWrong": 25,
+      "clean": 281,
+      "adverse": 16,
+      "realized": 52,
+      "mateError": 46
+    },
+    "missed": {
+      "n": 51,
+      "right": 3,
+      "wrong": 4,
+      "bothRight": 0,
+      "bothWrong": 1,
+      "clean": 5,
+      "adverse": 1,
+      "realized": 3,
+      "mateError": 3
+    },
+    "conflict": {
+      "n": 0,
+      "right": 0,
+      "wrong": 0,
+      "bothRight": 0,
+      "bothWrong": 0,
+      "clean": 0,
+      "adverse": 0,
+      "realized": 0,
+      "mateError": 0
+    },
+    "added": {
+      "n": 138,
+      "right": 24,
+      "wrong": 7,
+      "bothRight": 7,
+      "bothWrong": 5,
+      "clean": 71,
+      "adverse": 6,
+      "realized": 26,
+      "mateError": 15
+    },
+    "after": {
+      "n": 791,
+      "right": 129,
+      "wrong": 48,
+      "bothRight": 30,
+      "bothWrong": 31,
+      "clean": 357,
+      "adverse": 23,
+      "realized": 81,
+      "mateError": 64
+    },
+    "matched": {
+      "n": 138,
+      "right": 22.5,
+      "wrong": 9,
+      "bothRight": 9.5,
+      "bothWrong": 7,
+      "clean": 63.5,
+      "adverse": 6,
+      "realized": 20,
+      "mateError": 19
+    },
+    "overlap": 85,
+    "expected": {
+      "expectedRight": 23.64613770767259,
+      "expectedWrong": 10.874125051782643
+    },
+    "low": {
+      "n": 1239,
+      "right": 346,
+      "wrong": 137,
+      "bothRight": 253,
+      "bothWrong": 56,
+      "clean": 198,
+      "adverse": 270,
+      "realized": 621,
+      "mateError": 398
+    },
+    "lowJoint": {
+      "n": 1132,
+      "right": 309,
+      "wrong": 109,
+      "bothRight": 237,
+      "bothWrong": 44,
+      "clean": 179,
+      "adverse": 228,
+      "realized": 560,
+      "mateError": 364
+    },
+    "pass": false
+  },
+  "samples": {
+    "cal": {
+      "beginners": {
+        "players": 367,
+        "initial": {
+          "n": 17,
+          "right": 4,
+          "wrong": 3,
+          "bothRight": 2,
+          "bothWrong": 1,
+          "clean": 6,
+          "adverse": 1,
+          "realized": 0,
+          "mateError": 6
+        },
+        "joint": {
+          "n": 24,
+          "right": 6,
+          "wrong": 5,
+          "bothRight": 3,
+          "bothWrong": 1,
+          "clean": 9,
+          "adverse": 4,
+          "realized": 0,
+          "mateError": 8
+        },
+        "retained": {
+          "n": 17,
+          "right": 4,
+          "wrong": 3,
+          "bothRight": 2,
+          "bothWrong": 1,
+          "clean": 6,
+          "adverse": 1,
+          "realized": 0,
+          "mateError": 6
+        },
+        "missed": {
+          "n": 0,
+          "right": 0,
+          "wrong": 0,
+          "bothRight": 0,
+          "bothWrong": 0,
+          "clean": 0,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 0
+        },
+        "conflict": {
+          "n": 0,
+          "right": 0,
+          "wrong": 0,
+          "bothRight": 0,
+          "bothWrong": 0,
+          "clean": 0,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 0
+        },
+        "added": {
+          "n": 7,
+          "right": 2,
+          "wrong": 2,
+          "bothRight": 1,
+          "bothWrong": 0,
+          "clean": 3,
+          "adverse": 3,
+          "realized": 0,
+          "mateError": 2
+        },
+        "after": {
+          "n": 24,
+          "right": 6,
+          "wrong": 5,
+          "bothRight": 3,
+          "bothWrong": 1,
+          "clean": 9,
+          "adverse": 4,
+          "realized": 0,
+          "mateError": 8
+        },
+        "matched": {
+          "n": 7,
+          "right": 3,
+          "wrong": 2,
+          "bothRight": 1,
+          "bothWrong": 0,
+          "clean": 2,
+          "adverse": 3,
+          "realized": 0,
+          "mateError": 2
+        },
+        "overlap": 5,
+        "expected": {
+          "expectedRight": 1.8055083545737751,
+          "expectedWrong": 2.02131124327386
+        },
+        "low": {
+          "n": 109,
+          "right": 39,
+          "wrong": 21,
+          "bothRight": 27,
+          "bothWrong": 13,
+          "clean": 9,
+          "adverse": 42,
+          "realized": 71,
+          "mateError": 49
+        },
+        "lowJoint": {
+          "n": 79,
+          "right": 30,
+          "wrong": 13,
+          "bothRight": 21,
+          "bothWrong": 6,
+          "clean": 7,
+          "adverse": 33,
+          "realized": 53,
+          "mateError": 38
+        },
+        "pass": false
+      },
+      "byBand": {
+        "below": {
+          "players": 45,
+          "initial": {
+            "n": 4,
+            "right": 1,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 1,
+            "clean": 2,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 1
+          },
+          "joint": {
+            "n": 7,
+            "right": 2,
+            "wrong": 2,
+            "bothRight": 2,
+            "bothWrong": 1,
+            "clean": 3,
+            "adverse": 2,
+            "realized": 0,
+            "mateError": 3
+          },
+          "retained": {
+            "n": 4,
+            "right": 1,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 1,
+            "clean": 2,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 1
+          },
+          "missed": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 3,
+            "right": 1,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 2,
+            "realized": 0,
+            "mateError": 2
+          },
+          "after": {
+            "n": 7,
+            "right": 2,
+            "wrong": 2,
+            "bothRight": 2,
+            "bothWrong": 1,
+            "clean": 3,
+            "adverse": 2,
+            "realized": 0,
+            "mateError": 3
+          },
+          "matched": {
+            "n": 3,
+            "right": 1,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 2,
+            "realized": 0,
+            "mateError": 2
+          },
+          "overlap": 3,
+          "expected": {
+            "expectedRight": 0.6590909090909091,
+            "expectedWrong": 1.2954545454545454
+          },
+          "low": {
+            "n": 19,
+            "right": 6,
+            "wrong": 3,
+            "bothRight": 4,
+            "bothWrong": 2,
+            "clean": 0,
+            "adverse": 10,
+            "realized": 14,
+            "mateError": 14
+          },
+          "lowJoint": {
+            "n": 14,
+            "right": 4,
+            "wrong": 2,
+            "bothRight": 3,
+            "bothWrong": 1,
+            "clean": 0,
+            "adverse": 8,
+            "realized": 11,
+            "mateError": 10
+          },
+          "pass": false
+        },
+        "lower": {
+          "players": 322,
+          "initial": {
+            "n": 13,
+            "right": 3,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 4,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 5
+          },
+          "joint": {
+            "n": 17,
+            "right": 4,
+            "wrong": 3,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 6,
+            "adverse": 2,
+            "realized": 0,
+            "mateError": 5
+          },
+          "retained": {
+            "n": 13,
+            "right": 3,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 4,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 5
+          },
+          "missed": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 4,
+            "right": 1,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 2,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 0
+          },
+          "after": {
+            "n": 17,
+            "right": 4,
+            "wrong": 3,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 6,
+            "adverse": 2,
+            "realized": 0,
+            "mateError": 5
+          },
+          "matched": {
+            "n": 4,
+            "right": 2,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 0
+          },
+          "overlap": 2,
+          "expected": {
+            "expectedRight": 1.146417445482866,
+            "expectedWrong": 0.7258566978193146
+          },
+          "low": {
+            "n": 90,
+            "right": 33,
+            "wrong": 18,
+            "bothRight": 23,
+            "bothWrong": 11,
+            "clean": 9,
+            "adverse": 32,
+            "realized": 57,
+            "mateError": 35
+          },
+          "lowJoint": {
+            "n": 65,
+            "right": 26,
+            "wrong": 11,
+            "bothRight": 18,
+            "bothWrong": 5,
+            "clean": 7,
+            "adverse": 25,
+            "realized": 42,
+            "mateError": 28
+          },
+          "pass": false
+        },
+        "midLow": {
+          "players": 750,
+          "initial": {
+            "n": 38,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 13,
+            "adverse": 1,
+            "realized": 5,
+            "mateError": 1
+          },
+          "joint": {
+            "n": 47,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 20,
+            "adverse": 1,
+            "realized": 6,
+            "mateError": 2
+          },
+          "retained": {
+            "n": 37,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 13,
+            "adverse": 1,
+            "realized": 5,
+            "mateError": 1
+          },
+          "missed": {
+            "n": 1,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 10,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 7,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 1
+          },
+          "after": {
+            "n": 48,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 20,
+            "adverse": 1,
+            "realized": 6,
+            "mateError": 2
+          },
+          "matched": {
+            "n": 10,
+            "right": 2,
+            "wrong": 0,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 8,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 2
+          },
+          "overlap": 8,
+          "expected": {
+            "expectedRight": 2.4926568758344465,
+            "expectedWrong": 0.4005340453938585
+          },
+          "low": {
+            "n": 142,
+            "right": 36,
+            "wrong": 18,
+            "bothRight": 23,
+            "bothWrong": 4,
+            "clean": 17,
+            "adverse": 31,
+            "realized": 74,
+            "mateError": 38
+          },
+          "lowJoint": {
+            "n": 122,
+            "right": 30,
+            "wrong": 16,
+            "bothRight": 21,
+            "bothWrong": 4,
+            "clean": 15,
+            "adverse": 27,
+            "realized": 66,
+            "mateError": 35
+          },
+          "pass": false
+        },
+        "midHigh": {
+          "players": 750,
+          "initial": {
+            "n": 57,
+            "right": 7,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 31,
+            "adverse": 1,
+            "realized": 4,
+            "mateError": 8
+          },
+          "joint": {
+            "n": 61,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 35,
+            "adverse": 1,
+            "realized": 6,
+            "mateError": 8
+          },
+          "retained": {
+            "n": 53,
+            "right": 7,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 31,
+            "adverse": 1,
+            "realized": 4,
+            "mateError": 8
+          },
+          "missed": {
+            "n": 4,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 8,
+            "right": 1,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 4,
+            "adverse": 0,
+            "realized": 2,
+            "mateError": 0
+          },
+          "after": {
+            "n": 65,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 35,
+            "adverse": 1,
+            "realized": 6,
+            "mateError": 8
+          },
+          "matched": {
+            "n": 8,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 4,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 1
+          },
+          "overlap": 4,
+          "expected": {
+            "expectedRight": 0.8811748998664886,
+            "expectedWrong": 0
+          },
+          "low": {
+            "n": 68,
+            "right": 18,
+            "wrong": 6,
+            "bothRight": 14,
+            "bothWrong": 1,
+            "clean": 14,
+            "adverse": 9,
+            "realized": 26,
+            "mateError": 17
+          },
+          "lowJoint": {
+            "n": 72,
+            "right": 17,
+            "wrong": 5,
+            "bothRight": 13,
+            "bothWrong": 0,
+            "clean": 14,
+            "adverse": 8,
+            "realized": 27,
+            "mateError": 17
+          },
+          "pass": true
+        }
+      },
+      "pass": false
+    },
+    "general": {
+      "beginners": {
+        "players": 421,
+        "initial": {
+          "n": 15,
+          "right": 3,
+          "wrong": 0,
+          "bothRight": 1,
+          "bothWrong": 0,
+          "clean": 4,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 3
+        },
+        "joint": {
+          "n": 24,
+          "right": 6,
+          "wrong": 1,
+          "bothRight": 1,
+          "bothWrong": 1,
+          "clean": 6,
+          "adverse": 1,
+          "realized": 2,
+          "mateError": 7
+        },
+        "retained": {
+          "n": 14,
+          "right": 3,
+          "wrong": 0,
+          "bothRight": 1,
+          "bothWrong": 0,
+          "clean": 4,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 3
+        },
+        "missed": {
+          "n": 1,
+          "right": 0,
+          "wrong": 0,
+          "bothRight": 0,
+          "bothWrong": 0,
+          "clean": 0,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 0
+        },
+        "conflict": {
+          "n": 0,
+          "right": 0,
+          "wrong": 0,
+          "bothRight": 0,
+          "bothWrong": 0,
+          "clean": 0,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 0
+        },
+        "added": {
+          "n": 10,
+          "right": 3,
+          "wrong": 1,
+          "bothRight": 0,
+          "bothWrong": 1,
+          "clean": 2,
+          "adverse": 1,
+          "realized": 2,
+          "mateError": 4
+        },
+        "after": {
+          "n": 25,
+          "right": 6,
+          "wrong": 1,
+          "bothRight": 1,
+          "bothWrong": 1,
+          "clean": 6,
+          "adverse": 1,
+          "realized": 2,
+          "mateError": 7
+        },
+        "matched": {
+          "n": 10,
+          "right": 3,
+          "wrong": 1,
+          "bothRight": 1,
+          "bothWrong": 1,
+          "clean": 1,
+          "adverse": 1,
+          "realized": 2,
+          "mateError": 3
+        },
+        "overlap": 7,
+        "expected": {
+          "expectedRight": 2.5101653564651665,
+          "expectedWrong": 1.6371193638745822
+        },
+        "low": {
+          "n": 124,
+          "right": 44,
+          "wrong": 23,
+          "bothRight": 32,
+          "bothWrong": 10,
+          "clean": 17,
+          "adverse": 43,
+          "realized": 74,
+          "mateError": 48
+        },
+        "lowJoint": {
+          "n": 94,
+          "right": 34,
+          "wrong": 17,
+          "bothRight": 26,
+          "bothWrong": 8,
+          "clean": 12,
+          "adverse": 33,
+          "realized": 55,
+          "mateError": 41
+        },
+        "pass": false
+      },
+      "byBand": {
+        "below": {
+          "players": 63,
+          "initial": {
+            "n": 2,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "joint": {
+            "n": 4,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 1,
+            "adverse": 1,
+            "realized": 1,
+            "mateError": 2
+          },
+          "retained": {
+            "n": 2,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "missed": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 2,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 0,
+            "adverse": 1,
+            "realized": 1,
+            "mateError": 2
+          },
+          "after": {
+            "n": 4,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 1,
+            "adverse": 1,
+            "realized": 1,
+            "mateError": 2
+          },
+          "matched": {
+            "n": 2,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 0,
+            "adverse": 1,
+            "realized": 1,
+            "mateError": 2
+          },
+          "overlap": 2,
+          "expected": {
+            "expectedRight": 0.25806451612903225,
+            "expectedWrong": 0.9032258064516129
+          },
+          "low": {
+            "n": 25,
+            "right": 9,
+            "wrong": 6,
+            "bothRight": 7,
+            "bothWrong": 3,
+            "clean": 2,
+            "adverse": 11,
+            "realized": 20,
+            "mateError": 11
+          },
+          "lowJoint": {
+            "n": 19,
+            "right": 6,
+            "wrong": 5,
+            "bothRight": 5,
+            "bothWrong": 2,
+            "clean": 1,
+            "adverse": 8,
+            "realized": 15,
+            "mateError": 10
+          },
+          "pass": false
+        },
+        "lower": {
+          "players": 358,
+          "initial": {
+            "n": 13,
+            "right": 3,
+            "wrong": 0,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 3,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 3
+          },
+          "joint": {
+            "n": 20,
+            "right": 6,
+            "wrong": 0,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 5,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 5
+          },
+          "retained": {
+            "n": 12,
+            "right": 3,
+            "wrong": 0,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 3,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 3
+          },
+          "missed": {
+            "n": 1,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 8,
+            "right": 3,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 2,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 2
+          },
+          "after": {
+            "n": 21,
+            "right": 6,
+            "wrong": 0,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 5,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 5
+          },
+          "matched": {
+            "n": 8,
+            "right": 3,
+            "wrong": 0,
+            "bothRight": 1,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 0,
+            "realized": 1,
+            "mateError": 1
+          },
+          "overlap": 5,
+          "expected": {
+            "expectedRight": 2.252100840336134,
+            "expectedWrong": 0.7338935574229692
+          },
+          "low": {
+            "n": 99,
+            "right": 35,
+            "wrong": 17,
+            "bothRight": 25,
+            "bothWrong": 7,
+            "clean": 15,
+            "adverse": 32,
+            "realized": 54,
+            "mateError": 37
+          },
+          "lowJoint": {
+            "n": 75,
+            "right": 28,
+            "wrong": 12,
+            "bothRight": 21,
+            "bothWrong": 6,
+            "clean": 11,
+            "adverse": 25,
+            "realized": 40,
+            "mateError": 31
+          },
+          "pass": true
+        },
+        "midLow": {
+          "players": 2903,
+          "initial": {
+            "n": 179,
+            "right": 32,
+            "wrong": 16,
+            "bothRight": 12,
+            "bothWrong": 9,
+            "clean": 65,
+            "adverse": 9,
+            "realized": 23,
+            "mateError": 15
+          },
+          "joint": {
+            "n": 219,
+            "right": 42,
+            "wrong": 16,
+            "bothRight": 17,
+            "bothWrong": 11,
+            "clean": 86,
+            "adverse": 10,
+            "realized": 35,
+            "mateError": 22
+          },
+          "retained": {
+            "n": 168,
+            "right": 32,
+            "wrong": 14,
+            "bothRight": 12,
+            "bothWrong": 9,
+            "clean": 63,
+            "adverse": 9,
+            "realized": 23,
+            "mateError": 14
+          },
+          "missed": {
+            "n": 11,
+            "right": 0,
+            "wrong": 2,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 2,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 1
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 51,
+            "right": 10,
+            "wrong": 2,
+            "bothRight": 5,
+            "bothWrong": 2,
+            "clean": 23,
+            "adverse": 1,
+            "realized": 12,
+            "mateError": 8
+          },
+          "after": {
+            "n": 230,
+            "right": 42,
+            "wrong": 18,
+            "bothRight": 17,
+            "bothWrong": 11,
+            "clean": 88,
+            "adverse": 10,
+            "realized": 35,
+            "mateError": 23
+          },
+          "matched": {
+            "n": 51,
+            "right": 7,
+            "wrong": 4,
+            "bothRight": 4,
+            "bothWrong": 4,
+            "clean": 21,
+            "adverse": 1,
+            "realized": 8,
+            "mateError": 9
+          },
+          "overlap": 35,
+          "expected": {
+            "expectedRight": 9.276016540317027,
+            "expectedWrong": 3.9541695382494835
+          },
+          "low": {
+            "n": 450,
+            "right": 128,
+            "wrong": 47,
+            "bothRight": 99,
+            "bothWrong": 21,
+            "clean": 66,
+            "adverse": 101,
+            "realized": 229,
+            "mateError": 158
+          },
+          "lowJoint": {
+            "n": 396,
+            "right": 111,
+            "wrong": 35,
+            "bothRight": 91,
+            "bothWrong": 18,
+            "clean": 53,
+            "adverse": 86,
+            "realized": 199,
+            "mateError": 144
+          },
+          "pass": false
+        },
+        "midHigh": {
+          "players": 4159,
+          "initial": {
+            "n": 347,
+            "right": 51,
+            "wrong": 18,
+            "bothRight": 6,
+            "bothWrong": 12,
+            "clean": 167,
+            "adverse": 5,
+            "realized": 23,
+            "mateError": 16
+          },
+          "joint": {
+            "n": 365,
+            "right": 56,
+            "wrong": 18,
+            "bothRight": 7,
+            "bothWrong": 13,
+            "clean": 196,
+            "adverse": 5,
+            "realized": 29,
+            "mateError": 14
+          },
+          "retained": {
+            "n": 313,
+            "right": 48,
+            "wrong": 16,
+            "bothRight": 6,
+            "bothWrong": 11,
+            "clean": 164,
+            "adverse": 4,
+            "realized": 20,
+            "mateError": 14
+          },
+          "missed": {
+            "n": 34,
+            "right": 3,
+            "wrong": 2,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 3,
+            "adverse": 1,
+            "realized": 3,
+            "mateError": 2
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 52,
+            "right": 8,
+            "wrong": 2,
+            "bothRight": 1,
+            "bothWrong": 2,
+            "clean": 32,
+            "adverse": 1,
+            "realized": 9,
+            "mateError": 0
+          },
+          "after": {
+            "n": 399,
+            "right": 59,
+            "wrong": 20,
+            "bothRight": 7,
+            "bothWrong": 14,
+            "clean": 199,
+            "adverse": 6,
+            "realized": 32,
+            "mateError": 16
+          },
+          "matched": {
+            "n": 52,
+            "right": 7.5,
+            "wrong": 2,
+            "bothRight": 2.5,
+            "bothWrong": 2,
+            "clean": 27.5,
+            "adverse": 1,
+            "realized": 8,
+            "mateError": 2
+          },
+          "overlap": 26,
+          "expected": {
+            "expectedRight": 6.68061568061568,
+            "expectedWrong": 2.8609908609908614
+          },
+          "low": {
+            "n": 346,
+            "right": 81,
+            "wrong": 22,
+            "bothRight": 58,
+            "bothWrong": 7,
+            "clean": 75,
+            "adverse": 44,
+            "realized": 147,
+            "mateError": 88
+          },
+          "lowJoint": {
+            "n": 369,
+            "right": 87,
+            "wrong": 23,
+            "bothRight": 65,
+            "bothWrong": 8,
+            "clean": 78,
+            "adverse": 41,
+            "realized": 160,
+            "mateError": 89
+          },
+          "pass": false
+        }
+      },
+      "pass": false
+    },
+    "supplement": {
+      "beginners": {
+        "players": 445,
+        "initial": {
+          "n": 21,
+          "right": 6,
+          "wrong": 2,
+          "bothRight": 1,
+          "bothWrong": 2,
+          "clean": 8,
+          "adverse": 2,
+          "realized": 1,
+          "mateError": 5
+        },
+        "joint": {
+          "n": 28,
+          "right": 11,
+          "wrong": 3,
+          "bothRight": 2,
+          "bothWrong": 3,
+          "clean": 9,
+          "adverse": 4,
+          "realized": 3,
+          "mateError": 9
+        },
+        "retained": {
+          "n": 19,
+          "right": 6,
+          "wrong": 2,
+          "bothRight": 1,
+          "bothWrong": 2,
+          "clean": 8,
+          "adverse": 2,
+          "realized": 1,
+          "mateError": 5
+        },
+        "missed": {
+          "n": 2,
+          "right": 0,
+          "wrong": 0,
+          "bothRight": 0,
+          "bothWrong": 0,
+          "clean": 0,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 0
+        },
+        "conflict": {
+          "n": 0,
+          "right": 0,
+          "wrong": 0,
+          "bothRight": 0,
+          "bothWrong": 0,
+          "clean": 0,
+          "adverse": 0,
+          "realized": 0,
+          "mateError": 0
+        },
+        "added": {
+          "n": 9,
+          "right": 5,
+          "wrong": 1,
+          "bothRight": 1,
+          "bothWrong": 1,
+          "clean": 1,
+          "adverse": 2,
+          "realized": 2,
+          "mateError": 4
+        },
+        "after": {
+          "n": 30,
+          "right": 11,
+          "wrong": 3,
+          "bothRight": 2,
+          "bothWrong": 3,
+          "clean": 9,
+          "adverse": 4,
+          "realized": 3,
+          "mateError": 9
+        },
+        "matched": {
+          "n": 9,
+          "right": 4,
+          "wrong": 1,
+          "bothRight": 0,
+          "bothWrong": 1,
+          "clean": 1,
+          "adverse": 2,
+          "realized": 1,
+          "mateError": 3
+        },
+        "overlap": 7,
+        "expected": {
+          "expectedRight": 2.1345652173913043,
+          "expectedWrong": 1.8994565217391304
+        },
+        "low": {
+          "n": 142,
+          "right": 39,
+          "wrong": 30,
+          "bothRight": 27,
+          "bothWrong": 12,
+          "clean": 14,
+          "adverse": 43,
+          "realized": 89,
+          "mateError": 50
+        },
+        "lowJoint": {
+          "n": 107,
+          "right": 30,
+          "wrong": 20,
+          "bothRight": 22,
+          "bothWrong": 7,
+          "clean": 10,
+          "adverse": 33,
+          "realized": 68,
+          "mateError": 45
+        },
+        "pass": false
+      },
+      "byBand": {
+        "below": {
+          "players": 76,
+          "initial": {
+            "n": 2,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 1,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 1
+          },
+          "joint": {
+            "n": 3,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 2,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 2
+          },
+          "retained": {
+            "n": 2,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 1,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 1
+          },
+          "missed": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 1,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 1
+          },
+          "after": {
+            "n": 3,
+            "right": 0,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 2,
+            "adverse": 1,
+            "realized": 0,
+            "mateError": 2
+          },
+          "matched": {
+            "n": 1,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 1,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 1
+          },
+          "overlap": 1,
+          "expected": {
+            "expectedRight": 0.64,
+            "expectedWrong": 0
+          },
+          "low": {
+            "n": 37,
+            "right": 7,
+            "wrong": 10,
+            "bothRight": 6,
+            "bothWrong": 6,
+            "clean": 4,
+            "adverse": 11,
+            "realized": 24,
+            "mateError": 15
+          },
+          "lowJoint": {
+            "n": 28,
+            "right": 6,
+            "wrong": 7,
+            "bothRight": 5,
+            "bothWrong": 4,
+            "clean": 2,
+            "adverse": 9,
+            "realized": 20,
+            "mateError": 14
+          },
+          "pass": true
+        },
+        "lower": {
+          "players": 369,
+          "initial": {
+            "n": 19,
+            "right": 6,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 1,
+            "clean": 7,
+            "adverse": 1,
+            "realized": 1,
+            "mateError": 4
+          },
+          "joint": {
+            "n": 25,
+            "right": 11,
+            "wrong": 2,
+            "bothRight": 2,
+            "bothWrong": 2,
+            "clean": 7,
+            "adverse": 3,
+            "realized": 3,
+            "mateError": 7
+          },
+          "retained": {
+            "n": 17,
+            "right": 6,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 1,
+            "clean": 7,
+            "adverse": 1,
+            "realized": 1,
+            "mateError": 4
+          },
+          "missed": {
+            "n": 2,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "conflict": {
+            "n": 0,
+            "right": 0,
+            "wrong": 0,
+            "bothRight": 0,
+            "bothWrong": 0,
+            "clean": 0,
+            "adverse": 0,
+            "realized": 0,
+            "mateError": 0
+          },
+          "added": {
+            "n": 8,
+            "right": 5,
+            "wrong": 1,
+            "bothRight": 1,
+            "bothWrong": 1,
+            "clean": 0,
+            "adverse": 2,
+            "realized": 2,
+            "mateError": 3
+          },
+          "after": {
+            "n": 27,
+            "right": 11,
+            "wrong": 2,
+            "bothRight": 2,
+            "bothWrong": 2,
+            "clean": 7,
+            "adverse": 3,
+            "realized": 3,
+            "mateError": 7
+          },
+          "matched": {
+            "n": 8,
+            "right": 4,
+            "wrong": 1,
+            "bothRight": 0,
+            "bothWrong": 1,
+            "clean": 0,
+            "adverse": 2,
+            "realized": 1,
+            "mateError": 2
+          },
+          "overlap": 6,
+          "expected": {
+            "expectedRight": 1.4945652173913042,
+            "expectedWrong": 1.8994565217391304
+          },
+          "low": {
+            "n": 105,
+            "right": 32,
+            "wrong": 20,
+            "bothRight": 21,
+            "bothWrong": 6,
+            "clean": 10,
+            "adverse": 32,
+            "realized": 65,
+            "mateError": 35
+          },
+          "lowJoint": {
+            "n": 79,
+            "right": 24,
+            "wrong": 13,
+            "bothRight": 17,
+            "bothWrong": 3,
+            "clean": 8,
+            "adverse": 24,
+            "realized": 48,
+            "mateError": 31
+          },
+          "pass": false
+        }
+      },
+      "pass": false
+    }
+  },
+  "pass": false
+}
