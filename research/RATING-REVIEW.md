@@ -475,6 +475,12 @@ existing formula in both intermediate bands. Of 629 exceptional
 pairs, 32 cleaner games exceeded the rounded rating by at least
 300 with RMS. The legal audit cannot certify how many deserved it.
 
+[Separating score conversion from rounding](experiments/E470-peer-swing-audit/RESULT.md)
+shows that softening cuts large swings on both sides. Unsoftened RMS
+would give 218 cleaner highs versus 60 on 955 exceptional pairs,
+with 171 versus 48 pairs showing an opposite swing. Preserve the
+scale while investigating a separate performance signal.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

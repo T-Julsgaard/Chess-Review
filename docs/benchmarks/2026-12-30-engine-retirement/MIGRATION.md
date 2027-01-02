@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E470](../../../research/experiments/E470-peer-swing-audit/RESULT.md) isolated RMS scale and rounding on identical June games. Softening removes 3075 of 4476 high swings on the display grid but protects against many opposite swings. No Elo changes.
+
 * [E469](../../../research/experiments/E469-july-mate-audit/RESULT.md) reproduced E335 exactly, then corrected only proven mating-move errors. The below-2000 RMS gain held at +7.52 percentage points on 3803 pairs. Single-game ordering remains distinct from scale and three-game strength.
 
 * [E468](../../../research/experiments/E468-mate-aware-fit/RESULT.md) refit the pooled scores with verified labels. On 5118 fixed comparisons Peers lost 0.049 points of agreement. The 800–999 gains survived, the below-800 and incomplete intermediate issues remained. Hold both fits.
