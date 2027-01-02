@@ -1,0 +1,69 @@
+{
+  "analysis": {
+    "plain": {
+      "bounds": {
+        "early": 6625,
+        "late": 11153
+      },
+      "count": {
+        "cells": 73888625,
+        "beginners": 54522922,
+        "intermediate": 79,
+        "means": 0,
+        "protected": 2,
+        "protectedMeans": 0
+      },
+      "best": {
+        "minBeginner": 624,
+        "minJoint": null,
+        "intermediate": [
+          9.977961432506888,
+          11.456015543677353
+        ],
+        "safe": [
+          -22.37465564738292,
+          -21.605100752553735
+        ]
+      },
+      "originalUnsafe": 733
+    },
+    "pace": {
+      "bounds": {
+        "early": 6936,
+        "late": 11337
+      },
+      "count": {
+        "cells": 78633432,
+        "beginners": 61746727,
+        "intermediate": 94,
+        "means": 0,
+        "protected": 10,
+        "protectedMeans": 0
+      },
+      "best": {
+        "minBeginner": 511,
+        "minJoint": null,
+        "intermediate": [
+          18.628099173553718,
+          20.131534046903045
+        ],
+        "safe": [
+          -19.911845730027547,
+          -19.73321667636985
+        ]
+      },
+      "originalUnsafe": 665
+    }
+  },
+  "paths": "efa5c3e3202a80c8b9f128093f59153268318edd8f5eaaac9c220c3a63c01273",
+  "targets": [
+    5521,
+    24491.999999999996,
+    0,
+    0,
+    5673.354295367752,
+    24950.54054308134,
+    0,
+    0
+  ]
+}

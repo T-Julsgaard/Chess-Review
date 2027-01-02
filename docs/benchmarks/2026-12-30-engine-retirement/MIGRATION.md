@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E498 two-stage threshold search](../../../research/experiments/E498-two-cutoffs/RESULT.md) found no
+  global pair preserving both beginner and intermediate goals.
+  The failure precedes the individual protection test. Keep
+  production unchanged.
+
 * [E497 joint step decisions](../../../research/experiments/E497-joint-steps/RESULT.md) removed 1,421 inherited
   timed further cuts. At 1000–1399, 723 of 749 raises worsened
   the rank estimate. The timed model retained both beginner goals,

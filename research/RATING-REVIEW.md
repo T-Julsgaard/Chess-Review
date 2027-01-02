@@ -627,6 +627,13 @@ the model raised 749 rank estimates, worsening 723 and losing
 20.71 points against rank overall in that band. Check the limits
 of separate thresholds for the two stages.
 
+[E498 checked every pair of step thresholds](experiments/E498-two-cutoffs/RESULT.md)
+on the 10,000 June histories. None of the 78,633,432 timed or
+73,888,625 plain regions preserved all four group means. At
+800–999 the highest possible displayed improvement preserving
+both intermediate means was 18.63 timed or 9.98 plain, far below
+67.47. Close threshold tuning on these scores.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
