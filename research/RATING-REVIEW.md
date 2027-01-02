@@ -228,6 +228,13 @@ All three timed intervals included chance or zero. The fixed rule
 raised 1,885 displays and worsened 987. It cost 2.48 points per
 player versus keeping the earlier history decision.
 
+[E428 tested extra beginner histories in rank training](experiments/E428-beginner-augmentation/RESULT.md).
+At the original population mix, 438 more usable histories increased
+timed error by 1.86 points at 800–999. Of 10,000 general players, 212
+improved and 220 worsened. Further cuts from the original rank
+estimate rose from 200 to 308. Keep the original rank control.
+The separate decision to lower an estimate remains unresolved.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

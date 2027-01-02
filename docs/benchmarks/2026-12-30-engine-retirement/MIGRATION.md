@@ -6,6 +6,12 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E428](../../../research/experiments/E428-beginner-augmentation/RESULT.md) more than doubled the beginner pool available to train
+  the rank model. Timed error at 800–999 rose 1.86 points at fixed
+  mix. None of the designs protected intermediate players against
+  the original rank estimate while meeting beginner and safety goals.
+  No new searches or production changes.
+
 * [E427](../../../research/experiments/E427-july-raw-evidence/RESULT.md) found the primary within-display signal inconclusive on
   897 disjoint July pairs. The fixed rule worsened 987 of 1,885
   timed raises. Keep the extension unchanged.
