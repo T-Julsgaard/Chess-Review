@@ -6,6 +6,12 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E486](../../../research/experiments/E486-whole-pair-audit/RESULT.md) replayed both builds across 2,184 decisions in
+  82 games. The material proxy conflicted with deeper game loss
+  on five of seven disputed Peers single highs and four of five
+  Moves only. Two intermediate Peers losses remain supported.
+  Diagnostic results only.
+
 * [E485](../../../research/experiments/E485-exposure-audit/RESULT.md) checked all 141 exposures in pre-veto additions.
   The four declines with no actual capture broaden the earlier
   five-case finding. Both filters retain 12 beginner target flags,

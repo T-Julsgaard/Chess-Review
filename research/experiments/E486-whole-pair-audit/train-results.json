@@ -1,0 +1,7006 @@
+{
+  "pairs": 41,
+  "queries": 2184,
+  "matches": {
+    "peers": {
+      "paired": 9,
+      "exact": 9
+    },
+    "moves": {
+      "paired": 7,
+      "exact": 7
+    }
+  },
+  "methods": {
+    "peers": {
+      "wrong": {
+        "all": {
+          "n": 9,
+          "cleaner": {
+            "n": 302,
+            "substantial": 21,
+            "severe": 4,
+            "split": 8,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 3,
+            "withSubstantial": 9
+          },
+          "worse": {
+            "n": 189,
+            "substantial": 6,
+            "severe": 0,
+            "split": 5,
+            "adverse": 24,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 5
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 3,
+            "worse": 6,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 7,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 6,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 4,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 1,
+          "cleaner": {
+            "n": 33,
+            "substantial": 5,
+            "severe": 2,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 32,
+            "substantial": 0,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 87,
+            "substantial": 4,
+            "severe": 1,
+            "split": 2,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 36,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 6,
+          "cleaner": {
+            "n": 182,
+            "substantial": 12,
+            "severe": 1,
+            "split": 5,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 6
+          },
+          "worse": {
+            "n": 121,
+            "substantial": 5,
+            "severe": 0,
+            "split": 3,
+            "adverse": 16,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 4
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 5,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 8,
+          "cleaner": {
+            "n": 269,
+            "substantial": 16,
+            "severe": 2,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 8
+          },
+          "worse": {
+            "n": 157,
+            "substantial": 6,
+            "severe": 0,
+            "split": 4,
+            "adverse": 20,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 5
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 3,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 6,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 6,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 4,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 1,
+          "cleaner": {
+            "n": 33,
+            "substantial": 5,
+            "severe": 2,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 32,
+            "substantial": 0,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "reverse": {
+        "all": {
+          "n": 7,
+          "cleaner": {
+            "n": 253,
+            "substantial": 19,
+            "severe": 4,
+            "split": 8,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 3,
+            "withSubstantial": 7
+          },
+          "worse": {
+            "n": 151,
+            "substantial": 4,
+            "severe": 0,
+            "split": 5,
+            "adverse": 19,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 3
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 6,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 7,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 1,
+          "cleaner": {
+            "n": 33,
+            "substantial": 5,
+            "severe": 2,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 32,
+            "substantial": 0,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 87,
+            "substantial": 4,
+            "severe": 1,
+            "split": 2,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 36,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 4,
+          "cleaner": {
+            "n": 133,
+            "substantial": 10,
+            "severe": 1,
+            "split": 5,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 4
+          },
+          "worse": {
+            "n": 83,
+            "substantial": 3,
+            "severe": 0,
+            "split": 3,
+            "adverse": 11,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 3,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 6,
+          "cleaner": {
+            "n": 220,
+            "substantial": 14,
+            "severe": 2,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 6
+          },
+          "worse": {
+            "n": 119,
+            "substantial": 4,
+            "severe": 0,
+            "split": 4,
+            "adverse": 15,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 3
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 6,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 1,
+          "cleaner": {
+            "n": 33,
+            "substantial": 5,
+            "severe": 2,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 32,
+            "substantial": 0,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "tie": {
+        "all": {
+          "n": 2,
+          "cleaner": {
+            "n": 49,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 38,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 2,
+          "cleaner": {
+            "n": 49,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 38,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 2,
+          "cleaner": {
+            "n": 49,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 38,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "matched": {
+        "all": {
+          "n": 9,
+          "cleaner": {
+            "n": 287,
+            "substantial": 8,
+            "severe": 0,
+            "split": 9,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 7
+          },
+          "worse": {
+            "n": 201,
+            "substantial": 27,
+            "severe": 12,
+            "split": 4,
+            "adverse": 23,
+            "material": 8,
+            "exposed": 5,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 7,
+            "withSubstantial": 9
+          },
+          "mean": {
+            "cleaner": 8,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 6,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 9,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 9,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 7,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 8,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 1,
+          "cleaner": {
+            "n": 23,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 27,
+            "substantial": 4,
+            "severe": 2,
+            "split": 1,
+            "adverse": 3,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 83,
+            "substantial": 2,
+            "severe": 0,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 48,
+            "substantial": 7,
+            "severe": 4,
+            "split": 0,
+            "adverse": 5,
+            "material": 3,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 6,
+          "cleaner": {
+            "n": 181,
+            "substantial": 5,
+            "severe": 0,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 5
+          },
+          "worse": {
+            "n": 126,
+            "substantial": 16,
+            "severe": 6,
+            "split": 3,
+            "adverse": 15,
+            "material": 4,
+            "exposed": 3,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 4,
+            "withSubstantial": 6
+          },
+          "mean": {
+            "cleaner": 5,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 4,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 6,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 6,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 4,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 5,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 8,
+          "cleaner": {
+            "n": 264,
+            "substantial": 7,
+            "severe": 0,
+            "split": 8,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 6
+          },
+          "worse": {
+            "n": 174,
+            "substantial": 23,
+            "severe": 10,
+            "split": 3,
+            "adverse": 20,
+            "material": 7,
+            "exposed": 5,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 6,
+            "withSubstantial": 8
+          },
+          "mean": {
+            "cleaner": 7,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 5,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 8,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 8,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 6,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 7,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 1,
+          "cleaner": {
+            "n": 23,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 27,
+            "substantial": 4,
+            "severe": 2,
+            "split": 1,
+            "adverse": 3,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "improved": {
+        "all": {
+          "n": 5,
+          "cleaner": {
+            "n": 164,
+            "substantial": 5,
+            "severe": 2,
+            "split": 2,
+            "adverse": 2,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 119,
+            "substantial": 5,
+            "severe": 0,
+            "split": 2,
+            "adverse": 10,
+            "material": 3,
+            "exposed": 3,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 4
+          },
+          "mean": {
+            "cleaner": 3,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 3,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 4,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 3,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 3,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 3,
+          "cleaner": {
+            "n": 75,
+            "substantial": 2,
+            "severe": 2,
+            "split": 2,
+            "adverse": 2,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 69,
+            "substantial": 4,
+            "severe": 0,
+            "split": 0,
+            "adverse": 7,
+            "material": 2,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 3
+          },
+          "mean": {
+            "cleaner": 2,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 3,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 2,
+          "cleaner": {
+            "n": 89,
+            "substantial": 3,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 50,
+            "substantial": 1,
+            "severe": 0,
+            "split": 2,
+            "adverse": 3,
+            "material": 1,
+            "exposed": 1,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 5,
+          "cleaner": {
+            "n": 164,
+            "substantial": 5,
+            "severe": 2,
+            "split": 2,
+            "adverse": 2,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 119,
+            "substantial": 5,
+            "severe": 0,
+            "split": 2,
+            "adverse": 10,
+            "material": 3,
+            "exposed": 3,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 4
+          },
+          "mean": {
+            "cleaner": 3,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 3,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 4,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 3,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 3,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "worsened": {
+        "all": {
+          "n": 2,
+          "cleaner": {
+            "n": 79,
+            "substantial": 3,
+            "severe": 0,
+            "split": 0,
+            "adverse": 1,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 51,
+            "substantial": 9,
+            "severe": 4,
+            "split": 1,
+            "adverse": 5,
+            "material": 2,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 79,
+            "substantial": 3,
+            "severe": 0,
+            "split": 0,
+            "adverse": 1,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 51,
+            "substantial": 9,
+            "severe": 4,
+            "split": 1,
+            "adverse": 5,
+            "material": 2,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 2,
+          "cleaner": {
+            "n": 79,
+            "substantial": 3,
+            "severe": 0,
+            "split": 0,
+            "adverse": 1,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 51,
+            "substantial": 9,
+            "severe": 4,
+            "split": 1,
+            "adverse": 5,
+            "material": 2,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      }
+    },
+    "moves": {
+      "wrong": {
+        "all": {
+          "n": 7,
+          "cleaner": {
+            "n": 238,
+            "substantial": 13,
+            "severe": 2,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 7
+          },
+          "worse": {
+            "n": 131,
+            "substantial": 4,
+            "severe": 0,
+            "split": 2,
+            "adverse": 17,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 4
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 3,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 5,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 87,
+            "substantial": 4,
+            "severe": 1,
+            "split": 2,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 36,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 5,
+          "cleaner": {
+            "n": 151,
+            "substantial": 9,
+            "severe": 1,
+            "split": 5,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 5
+          },
+          "worse": {
+            "n": 95,
+            "substantial": 3,
+            "severe": 0,
+            "split": 1,
+            "adverse": 13,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 3
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 7,
+          "cleaner": {
+            "n": 238,
+            "substantial": 13,
+            "severe": 2,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 7
+          },
+          "worse": {
+            "n": 131,
+            "substantial": 4,
+            "severe": 0,
+            "split": 2,
+            "adverse": 17,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 4
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 3,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 5,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 3,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "reverse": {
+        "all": {
+          "n": 5,
+          "cleaner": {
+            "n": 189,
+            "substantial": 11,
+            "severe": 2,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 5
+          },
+          "worse": {
+            "n": 93,
+            "substantial": 2,
+            "severe": 0,
+            "split": 2,
+            "adverse": 12,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 3,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 87,
+            "substantial": 4,
+            "severe": 1,
+            "split": 2,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 36,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 3,
+          "cleaner": {
+            "n": 102,
+            "substantial": 7,
+            "severe": 1,
+            "split": 5,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 3
+          },
+          "worse": {
+            "n": 57,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 8,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 3,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 5,
+          "cleaner": {
+            "n": 189,
+            "substantial": 11,
+            "severe": 2,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 5
+          },
+          "worse": {
+            "n": 93,
+            "substantial": 2,
+            "severe": 0,
+            "split": 2,
+            "adverse": 12,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 5,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 3,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 4,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "tie": {
+        "all": {
+          "n": 2,
+          "cleaner": {
+            "n": 49,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 38,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 2,
+          "cleaner": {
+            "n": 49,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 38,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 2,
+          "cleaner": {
+            "n": 49,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 38,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 2,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "matched": {
+        "all": {
+          "n": 7,
+          "cleaner": {
+            "n": 235,
+            "substantial": 6,
+            "severe": 0,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 6
+          },
+          "worse": {
+            "n": 147,
+            "substantial": 24,
+            "severe": 6,
+            "split": 5,
+            "adverse": 20,
+            "material": 5,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 3,
+            "withSubstantial": 6
+          },
+          "mean": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 6,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 3,
+            "worse": 0,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 2,
+          "cleaner": {
+            "n": 82,
+            "substantial": 1,
+            "severe": 0,
+            "split": 1,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "worse": {
+            "n": 50,
+            "substantial": 9,
+            "severe": 2,
+            "split": 1,
+            "adverse": 5,
+            "material": 1,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 5,
+          "cleaner": {
+            "n": 153,
+            "substantial": 5,
+            "severe": 0,
+            "split": 6,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 5
+          },
+          "worse": {
+            "n": 97,
+            "substantial": 15,
+            "severe": 4,
+            "split": 4,
+            "adverse": 15,
+            "material": 4,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 2,
+            "withSubstantial": 4
+          },
+          "mean": {
+            "cleaner": 4,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 4,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 4,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 4,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 2,
+            "worse": 0,
+            "tie": 3,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 4,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 7,
+          "cleaner": {
+            "n": 235,
+            "substantial": 6,
+            "severe": 0,
+            "split": 7,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 6
+          },
+          "worse": {
+            "n": 147,
+            "substantial": 24,
+            "severe": 6,
+            "split": 5,
+            "adverse": 20,
+            "material": 5,
+            "exposed": 2,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 3,
+            "withSubstantial": 6
+          },
+          "mean": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 6,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 3,
+            "worse": 0,
+            "tie": 4,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 6,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "improved": {
+        "all": {
+          "n": 3,
+          "cleaner": {
+            "n": 134,
+            "substantial": 7,
+            "severe": 1,
+            "split": 0,
+            "adverse": 1,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 77,
+            "substantial": 3,
+            "severe": 0,
+            "split": 2,
+            "adverse": 6,
+            "material": 1,
+            "exposed": 1,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 1,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 1,
+          "cleaner": {
+            "n": 38,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 1,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 22,
+            "substantial": 2,
+            "severe": 0,
+            "split": 0,
+            "adverse": 2,
+            "material": 1,
+            "exposed": 1,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 1,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 2,
+          "cleaner": {
+            "n": 96,
+            "substantial": 7,
+            "severe": 1,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 55,
+            "substantial": 1,
+            "severe": 0,
+            "split": 2,
+            "adverse": 4,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 1
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 1,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 3,
+          "cleaner": {
+            "n": 134,
+            "substantial": 7,
+            "severe": 1,
+            "split": 0,
+            "adverse": 1,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 1,
+            "withSubstantial": 2
+          },
+          "worse": {
+            "n": 77,
+            "substantial": 3,
+            "severe": 0,
+            "split": 2,
+            "adverse": 6,
+            "material": 1,
+            "exposed": 1,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 2
+          },
+          "mean": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 1,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 1,
+            "worse": 2,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 1,
+            "tie": 2,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 1,
+            "worse": 1,
+            "tie": 0,
+            "mixed": 1,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      },
+      "worsened": {
+        "all": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "below": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "lower": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midLow": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "midHigh": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "general": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        },
+        "cal": {
+          "n": 0,
+          "cleaner": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "worse": {
+            "n": 0,
+            "substantial": 0,
+            "severe": 0,
+            "split": 0,
+            "adverse": 0,
+            "material": 0,
+            "exposed": 0,
+            "offer": 0,
+            "miss": 0,
+            "withSevere": 0,
+            "withSubstantial": 0
+          },
+          "mean": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "other": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "rate": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "worst": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "severe": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          },
+          "unanimous": {
+            "cleaner": 0,
+            "worse": 0,
+            "tie": 0,
+            "mixed": 0,
+            "missing": 0
+          }
+        }
+      }
+    }
+  },
+  "union": {
+    "all": {
+      "n": 9,
+      "cleaner": {
+        "n": 302,
+        "substantial": 21,
+        "severe": 4,
+        "split": 8,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 3,
+        "withSubstantial": 9
+      },
+      "worse": {
+        "n": 189,
+        "substantial": 6,
+        "severe": 0,
+        "split": 5,
+        "adverse": 24,
+        "material": 1,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 5
+      },
+      "mean": {
+        "cleaner": 1,
+        "worse": 5,
+        "tie": 0,
+        "mixed": 3,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 2,
+        "worse": 5,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 3,
+        "worse": 6,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 2,
+        "worse": 7,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 3,
+        "tie": 6,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 5,
+        "tie": 0,
+        "mixed": 4,
+        "missing": 0
+      }
+    },
+    "below": {
+      "n": 0,
+      "cleaner": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "worse": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      }
+    },
+    "lower": {
+      "n": 1,
+      "cleaner": {
+        "n": 33,
+        "substantial": 5,
+        "severe": 2,
+        "split": 1,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 1
+      },
+      "worse": {
+        "n": 32,
+        "substantial": 0,
+        "severe": 0,
+        "split": 1,
+        "adverse": 4,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      }
+    },
+    "midLow": {
+      "n": 2,
+      "cleaner": {
+        "n": 87,
+        "substantial": 4,
+        "severe": 1,
+        "split": 2,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 2
+      },
+      "worse": {
+        "n": 36,
+        "substantial": 1,
+        "severe": 0,
+        "split": 1,
+        "adverse": 4,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 1
+      },
+      "mean": {
+        "cleaner": 1,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 1,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 1,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 2,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 1,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      }
+    },
+    "midHigh": {
+      "n": 6,
+      "cleaner": {
+        "n": 182,
+        "substantial": 12,
+        "severe": 1,
+        "split": 5,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 6
+      },
+      "worse": {
+        "n": 121,
+        "substantial": 5,
+        "severe": 0,
+        "split": 3,
+        "adverse": 16,
+        "material": 1,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 4
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 3,
+        "tie": 0,
+        "mixed": 3,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 1,
+        "worse": 3,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 2,
+        "worse": 4,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 2,
+        "worse": 4,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 5,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 3,
+        "tie": 0,
+        "mixed": 3,
+        "missing": 0
+      }
+    },
+    "general": {
+      "n": 8,
+      "cleaner": {
+        "n": 269,
+        "substantial": 16,
+        "severe": 2,
+        "split": 7,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 2,
+        "withSubstantial": 8
+      },
+      "worse": {
+        "n": 157,
+        "substantial": 6,
+        "severe": 0,
+        "split": 4,
+        "adverse": 20,
+        "material": 1,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 5
+      },
+      "mean": {
+        "cleaner": 1,
+        "worse": 4,
+        "tie": 0,
+        "mixed": 3,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 2,
+        "worse": 4,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 3,
+        "worse": 5,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 2,
+        "worse": 6,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 2,
+        "tie": 6,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 4,
+        "tie": 0,
+        "mixed": 4,
+        "missing": 0
+      }
+    },
+    "cal": {
+      "n": 1,
+      "cleaner": {
+        "n": 33,
+        "substantial": 5,
+        "severe": 2,
+        "split": 1,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 1
+      },
+      "worse": {
+        "n": 32,
+        "substantial": 0,
+        "severe": 0,
+        "split": 1,
+        "adverse": 4,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      }
+    }
+  },
+  "target": {
+    "all": {
+      "n": 12,
+      "cleaner": {
+        "n": 314,
+        "substantial": 6,
+        "severe": 1,
+        "split": 9,
+        "adverse": 2,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 6
+      },
+      "worse": {
+        "n": 262,
+        "substantial": 40,
+        "severe": 17,
+        "split": 11,
+        "adverse": 28,
+        "material": 11,
+        "exposed": 8,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 9,
+        "withSubstantial": 10
+      },
+      "mean": {
+        "cleaner": 10,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 9,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 10,
+        "worse": 1,
+        "tie": 1,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 10,
+        "worse": 2,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 9,
+        "worse": 0,
+        "tie": 3,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 10,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      }
+    },
+    "below": {
+      "n": 0,
+      "cleaner": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "worse": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      }
+    },
+    "lower": {
+      "n": 12,
+      "cleaner": {
+        "n": 314,
+        "substantial": 6,
+        "severe": 1,
+        "split": 9,
+        "adverse": 2,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 6
+      },
+      "worse": {
+        "n": 262,
+        "substantial": 40,
+        "severe": 17,
+        "split": 11,
+        "adverse": 28,
+        "material": 11,
+        "exposed": 8,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 9,
+        "withSubstantial": 10
+      },
+      "mean": {
+        "cleaner": 10,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 9,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 10,
+        "worse": 1,
+        "tie": 1,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 10,
+        "worse": 2,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 9,
+        "worse": 0,
+        "tie": 3,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 10,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 2,
+        "missing": 0
+      }
+    },
+    "midLow": {
+      "n": 0,
+      "cleaner": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "worse": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      }
+    },
+    "midHigh": {
+      "n": 0,
+      "cleaner": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "worse": {
+        "n": 0,
+        "substantial": 0,
+        "severe": 0,
+        "split": 0,
+        "adverse": 0,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 0
+      },
+      "mean": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 0,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      }
+    },
+    "general": {
+      "n": 8,
+      "cleaner": {
+        "n": 214,
+        "substantial": 2,
+        "severe": 1,
+        "split": 7,
+        "adverse": 1,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 1,
+        "withSubstantial": 2
+      },
+      "worse": {
+        "n": 177,
+        "substantial": 28,
+        "severe": 10,
+        "split": 6,
+        "adverse": 20,
+        "material": 6,
+        "exposed": 5,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 6,
+        "withSubstantial": 7
+      },
+      "mean": {
+        "cleaner": 7,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 6,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 7,
+        "worse": 0,
+        "tie": 1,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 7,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 6,
+        "worse": 0,
+        "tie": 2,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 7,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      }
+    },
+    "cal": {
+      "n": 4,
+      "cleaner": {
+        "n": 100,
+        "substantial": 4,
+        "severe": 0,
+        "split": 2,
+        "adverse": 1,
+        "material": 0,
+        "exposed": 0,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 0,
+        "withSubstantial": 4
+      },
+      "worse": {
+        "n": 85,
+        "substantial": 12,
+        "severe": 7,
+        "split": 5,
+        "adverse": 8,
+        "material": 5,
+        "exposed": 3,
+        "offer": 0,
+        "miss": 0,
+        "withSevere": 3,
+        "withSubstantial": 3
+      },
+      "mean": {
+        "cleaner": 3,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      },
+      "other": {
+        "cleaner": 3,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      },
+      "rate": {
+        "cleaner": 3,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "worst": {
+        "cleaner": 3,
+        "worse": 1,
+        "tie": 0,
+        "mixed": 0,
+        "missing": 0
+      },
+      "severe": {
+        "cleaner": 3,
+        "worse": 0,
+        "tie": 1,
+        "mixed": 0,
+        "missing": 0
+      },
+      "unanimous": {
+        "cleaner": 3,
+        "worse": 0,
+        "tie": 0,
+        "mixed": 1,
+        "missing": 0
+      }
+    }
+  }
+}

@@ -541,6 +541,14 @@ three without losses. Three confirmed declines survived per method.
 Two exceptional worse-game additions per method were ties, leaving
 seven Peers and five Moves only worse-only highs for deeper audit.
 
+[E486 checked every decision in 41 paired comparisons](experiments/E486-whole-pair-audit/RESULT.md).
+All four deep measurements favored the praised game in 10 of 12
+beginner targets, five of seven disputed single Peers highs and
+four of five disputed single Moves only highs. Both intermediate
+Peers regressions also remained visible on error rate, mean and
+worst loss. Check the starting positions of the mate warnings
+before changing any scoring rule.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
