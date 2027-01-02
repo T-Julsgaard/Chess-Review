@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E456](../../../research/experiments/E456-relative-performance/RESULT.md) tests signed differences against identical underlying Peers formulas. The small average change masks intermediate losses. Preserve separate definitions for estimates and relative performance.
+
 * [E455](../../../research/experiments/E455-move-leverage/RESULT.md) separates pregame anchor movement, display rounding and the worst decision. Neither below-800 sample justifies capping that move. Keep testing relative performance separately.
 
 * [E454](../../../research/experiments/E454-paired-loss/RESULT.md) fits a continuous penalty on within-player training pairs. The learned Peers and account-free percentile gained on average but failed the 800–999 and intermediate checks. No change to either rating method.

@@ -341,6 +341,8 @@ another scoring-rule switch.
 
 [Where below-800 rankings change](experiments/E455-move-leverage/RESULT.md). The fitted curve is more sensitive to the worst move. Its raw ranking held or improved below 800 in both general samples. The small loss emerged at account conversion and rounding.
 
+[Relative performance](experiments/E456-relative-performance/RESULT.md) gained only 0.37 points of agreement with the learned curve. In about a quarter of games, subtracting rounded numbers gives a different result from rounding their difference. Neither signed display passes.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
