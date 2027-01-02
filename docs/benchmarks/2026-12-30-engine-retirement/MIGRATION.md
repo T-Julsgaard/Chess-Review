@@ -15,6 +15,12 @@ failed, so compare accuracy on the existing formula. The two builds run
 one at a time. No default, engine binary or saved format changes.
 [Instructions](../../../research/RATING-REVIEW.md#compare-your-own-games).
 
+## Three-game strength after P014 · 2027-01-02
+
+* [E509](../../../research/experiments/E509-opening-consistency/RESULT.md)
+  rejected repeated opening choices for first-step safety. At the same
+  volume, unsafe timed cuts increased from 30 to 31. P014 is unchanged.
+
 ## Thirty-first round · 2027-01-02
 
 * [E508](../../../research/experiments/E508-vote-weight/RESULT.md) ruled out rescue by changing the influence of the

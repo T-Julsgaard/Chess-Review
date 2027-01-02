@@ -720,6 +720,13 @@ received a vote. Reject the rule.
 by vote count and ideal depths reached only 22.39 displayed points
 saved at 800–999 with 67.47 required. Leave the vote rule out.
 
+[E509](experiments/E509-opening-consistency/RESULT.md) found repeated
+opening moves in 3,479 of 3,519 timed opportunities. The extra evidence
+did not reliably identify safe reductions. At 800–999 it saved 7.28
+displayed points per eligible player against rank, but both intermediate
+bands lost ground. With equal numbers of cuts the new model made 31
+unsafe changes versus 30 for E503. Keep it out of the comparison.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
