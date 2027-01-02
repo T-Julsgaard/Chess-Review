@@ -337,6 +337,8 @@ another scoring-rule switch.
 
 [Single-move credit](experiments/E453-early-influence/RESULT.md) erased 175 prior Peers gains and restored 46 losses. Two thirds of Peers regressions occurred without either early flag. Strong subsequent play was too rare under the registered definition for a matched test.
 
+[Learning how much each mistake counts](experiments/E454-paired-loss/RESULT.md) improved average ordering, including exceptional games, and never lowered a score after a fixed-position correction. Both candidates still missed the protection checks. Keep the existing research reference.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

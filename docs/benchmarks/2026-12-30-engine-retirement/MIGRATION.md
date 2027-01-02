@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E454](../../../research/experiments/E454-paired-loss/RESULT.md) fits a continuous penalty on within-player training pairs. The learned Peers and account-free percentile gained on average but failed the 800–999 and intermediate checks. No change to either rating method.
+
 * [E453](../../../research/experiments/E453-early-influence/RESULT.md) measured 4,602 early losses using the same screen on all 29,385 games below 1800. Forgiving the first severe move lost more correct rankings than it gained. No numerical recovery adjustment.
 
 * [E452](../../../research/experiments/E452-rating-contrasts/RESULT.md) reproduced all four SF19 formulas. RMS gained 15.73 and 17.50 points of agreement at 800–999 on incomplete comparisons. Rounding explains the visible ties. No blanket change to either method is justified.
