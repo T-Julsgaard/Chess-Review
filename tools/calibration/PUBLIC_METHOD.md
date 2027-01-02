@@ -147,8 +147,18 @@ of the weighted mean squared deficit from 100 move quality. The weight
 rises smoothly from zero to one as the best expected outcome rises from
 zero to 0.05. Adjustments beyond 50 points are halved on the excess.
 Require 20 effective observations, at least 20 within 200 rating points
-and a rating inside the reference range. A long ending with no remaining
-measurable loss after a decisive reversal can suppress the estimate.
+and a rating inside the reference range.
+
+For SF19 Performance, flag an ending when the last three or more nonforced
+decisions have zero expected points even with best play, span at least a
+quarter of that player's decisions, and immediately follow a drop from at
+least 0.35 to at most 0.10 expected points. The existing peer score keeps
+the mistake and gives zero weight to those final decisions. Count all
+nonforced decisions with positive weight across the game, including the
+mistake. With ten or more, show the peer estimate with an asterisk and
+explain the reduced evidence in the details. Otherwise show **Limited**.
+The marker is a caution about the evidence, not a statistical confidence
+interval. It changes neither the score nor the Strength model.
 
 Strength uses the [E315 tree model](../../lib/developer-direct.js).
 Inputs include the earlier SF19 regression, position and error patterns,

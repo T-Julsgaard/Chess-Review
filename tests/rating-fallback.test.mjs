@@ -72,6 +72,62 @@ async function analyse(t, build, game, top = true) {
   return {a, S, fixed, saved};
 }
 
+test('SF19 shows a lower-confidence Performance only with enough weighted decisions after a decisive loss', async t => {
+  const game = pgn(1250, 1700) + ' 11. c4 c6 12. Nc3 Qc7 13. a3 Re8 14. Ba2 Bf8';
+  const {a, S, fixed} = await analyse(t, 'sf19lite', game);
+  const doc = a.dom.window.document, model = await loadPeerModel(), searches = fixed.length;
+  const buttons = () => [...doc.querySelectorAll('.rating-result .match-count')];
+  const lost = {cp:-1200, wdl:[0,0,1000]};
+  function setBlack(move, mistake = false) {
+    const i = move * 2 - 1, root = S.bests[i];
+    if (mistake) {
+      root.bestmove = new Chess(S.positions[i].fen).moves({verbose:true}).find(m=>m.lan!==root.bestmove).lan;
+    } else root.score = lost;
+    root.playedScore = lost;
+    Object.assign(root.ratingEvidence, {bestmove:root.bestmove, best:root.score, played:lost});
+  }
+  const refresh = () => {
+    S.calibrated = calibratedReview(S.positions, S.bests, calibration, S.players);
+    a.call('refreshOverviewRating');
+  };
+  const white = buttons()[0].textContent;
+  setBlack(10, true);
+  for (let move = 11; move <= 14; move++) setBlack(move);
+  refresh();
+  const peer = estimatePeers(S, model).b;
+  assert.equal(peer.contributing, 10);
+  // The full peer model retains the mistake and gives the lost ending zero weight.
+  const prefix = {...S, positions:S.positions.slice(0,21), bests:S.bests.slice(0,21)};
+  prefix.calibrated = calibratedReview(prefix.positions, prefix.bests, calibration, prefix.players);
+  assert.equal(peer.value, estimatePeers(prefix,model).b.value);
+  assert.ok(peer.quality < 100);
+  const expected = '≈ ' + Math.round(peer.value / 50) * 50 + '*';
+  assert.equal(buttons()[0].textContent, white);
+  const button = buttons()[1];
+  assert.equal(button.textContent, expected);
+  assert.match(button.getAttribute('aria-label'), /Lower confidence/);
+  assert.match(button.title, /10 of 14/);
+  const dialogs = a.dom.window.HTMLDialogElement.prototype;
+  dialogs.showModal = function() { this.open = true; };
+  dialogs.close = function() { this.open = false; };
+  button.click();
+  assert.match(doc.querySelector('.match-review').textContent, /Lower confidence.*decisive mistake.*final 4 decisions/i);
+  assert.equal(doc.querySelector('.match-estimate').textContent, expected.slice(0,-1));
+  doc.querySelector('.match-close').click();
+  await a.call('selectOverviewRating','moves');
+  await waitForRatings(doc);
+  assert.match(buttons()[1].textContent, /^≈ [0-9]+$/);
+  await a.call('selectOverviewRating','context');
+  assert.equal(buttons()[1].textContent, expected);
+  // A separate zero-weight decision earlier in the game cannot pad the count.
+  setBlack(3);
+  refresh();
+  assert.equal(buttons()[1].textContent,'Limited');
+  assert.match(buttons()[1].getAttribute('aria-description'), /Only 9 qualified/);
+  assert.equal(buttons()[0].textContent,white);
+  assert.equal(fixed.length, searches);
+});
+
 test('Default switches both estimates in place and remembers the Engine preference', async t => {
   const {a, S, fixed} = await analyse(t, 'sf19lite', pgn(1250, 1700));
   const doc = a.dom.window.document;

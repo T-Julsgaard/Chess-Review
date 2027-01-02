@@ -91,10 +91,10 @@ test('Switching games or cancelling discards late SF18 results', async t => {
   }
 });
 
-test('Peer comparisons with an already lost ending are withheld, including after switching modes', async t => {
+test('Nine contributing decisions still leave limited peer evidence, while Strength stays available', async t => {
   const {s} = game(t), side = s.calibrated.w;
   const ratings = createRatingEstimates(()=>{}, async () => () => ({
-    peers:{w:{value:1700,effectiveSides:125,nearby:55}},moves:{w:{value:1500}},
+    peers:{w:{value:1700,effectiveSides:125,nearby:55,contributing:9}},moves:{w:{value:1500}},
   }));
   const detail = () => ratings.detail(s,calibration,'w');
   Object.assign(side.ratingMoves.at(-4),{bestExpected:.6,loss:.6});
@@ -103,6 +103,7 @@ test('Peer comparisons with an already lost ending are withheld, including after
   await settle();
   assert.equal(detail().state,'limited');
   assert.equal(detail().estimate,null);
+  assert.match(detail().note,/Only 9 qualified/);
   s.settings.ratingMode='moves';
   side.ratingMethod='moves';
   assert.ok(detail().pending);

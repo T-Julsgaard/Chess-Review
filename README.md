@@ -104,6 +104,10 @@ details. Switching this selection leaves the accuracy scores unchanged.
 - **Performance** compares this game with games by similarly rated players.
   When the recorded rating is missing or there are too few peers, the review
   shows Strength for that player if possible.
+  In Stockfish 19 Lite, an asterisk marks a lower-confidence comparison
+  after a decisive mistake. Click the estimate to see how many decisions
+  counted. If fewer than ten counted in such a game, the review shows
+  **Limited** for that player.
 - **Strength** estimates a Lichess blitz rating without using either account
   rating. One game can give a misleading estimate, especially for beginners,
   unusually strong play, bots and other time controls.
