@@ -212,6 +212,12 @@ Requiring two supporting games still left 377 of 394 worse. No fixed
 combination or shared blend of these decisions preserved both
 intermediate means.
 
+[E425 found conflicting needs at matching displays](experiments/E425-score-conflicts/RESULT.md).
+The timed history switch identified the lower-rated player in 60.13%
+of matched pairs. Even perfect protected decisions shared within
+the finest grouping missed the 800–999 target and cost at least
+7.20 points versus rank at 1000–1399.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -1,0 +1,1556 @@
+{
+  "plain": {
+    "matches": [
+      {
+        "groups": 11,
+        "left": 645,
+        "right": 2569,
+        "pairs": 120400,
+        "byPair": {
+          "lower": 0.5950041528239203,
+          "difference": 65.22121262458472,
+          "risk": 0.12739202657807308
+        },
+        "byPerson": {
+          "lower": 0.600879057645824,
+          "difference": 66.85354305602574,
+          "risk": 0.13413957745168403
+        }
+      },
+      {
+        "groups": 61,
+        "left": 626,
+        "right": 2274,
+        "pairs": 23732,
+        "byPair": {
+          "lower": 0.5892676554862633,
+          "difference": 60.059287038597674,
+          "risk": 0.1296140232597337
+        },
+        "byPerson": {
+          "lower": 0.6058019226153131,
+          "difference": 68.77864924895574,
+          "risk": 0.14980438266337748
+        }
+      },
+      {
+        "groups": 181,
+        "left": 561,
+        "right": 1725,
+        "pairs": 4992,
+        "byPair": {
+          "lower": 0.5973557692307693,
+          "difference": 66.0458733974359,
+          "risk": 0.14102564102564102
+        },
+        "byPerson": {
+          "lower": 0.5972056595169732,
+          "difference": 64.49213448251952,
+          "risk": 0.14468580226722355
+        }
+      }
+    ],
+    "bounds": [
+      {
+        "groups": 1021,
+        "singletons": 254,
+        "multi": 609,
+        "multiPlayers": 9137,
+        "both": {
+          "best": {
+            "m": 8,
+            "upper": -593.8033805886696
+          },
+          "excluded": true,
+          "proof": [
+            {
+              "m": 0,
+              "upper": -18.482425913163297
+            },
+            {
+              "m": 0.015625,
+              "upper": -19.616724857749816
+            },
+            {
+              "m": 0.03125,
+              "upper": -20.74723924604097
+            },
+            {
+              "m": 0.0625,
+              "upper": -23.003093240531328
+            },
+            {
+              "m": 0.125,
+              "upper": -27.497595464702762
+            },
+            {
+              "m": 0.25,
+              "upper": -36.486576180956185
+            },
+            {
+              "m": 0.5,
+              "upper": -54.46453761346307
+            },
+            {
+              "m": 1,
+              "upper": -90.42046047847681
+            },
+            {
+              "m": 2,
+              "upper": -162.3323062085044
+            },
+            {
+              "m": 4,
+              "upper": -306.15599766855945
+            },
+            {
+              "m": 8,
+              "upper": -593.8033805886696
+            }
+          ]
+        },
+        "support": {
+          "1": {
+            "open": 123,
+            "people": 191,
+            "output": {
+              "below": {
+                "gain": 31.746031746031747,
+                "required": 87.63492063492063,
+                "flexible": 17,
+                "meets": false
+              },
+              "lower": {
+                "gain": -4.440771349862259,
+                "required": 67.47107438016528,
+                "flexible": 45,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -18.482425913163336,
+                "required": 0,
+                "flexible": 100,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 7.3035454103933946,
+                "required": 0,
+                "flexible": 28,
+                "meets": true
+              }
+            }
+          },
+          "2": {
+            "open": 44,
+            "people": 112,
+            "output": {
+              "below": {
+                "gain": 0.7936507936507936,
+                "required": 87.63492063492063,
+                "flexible": 9,
+                "meets": false
+              },
+              "lower": {
+                "gain": -16.90909090909091,
+                "required": 67.47107438016528,
+                "flexible": 19,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -19.715368711233634,
+                "required": 0,
+                "flexible": 68,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.924235065565808,
+                "required": 0,
+                "flexible": 16,
+                "meets": true
+              }
+            }
+          },
+          "5": {
+            "open": 2,
+            "people": 11,
+            "output": {
+              "below": {
+                "gain": -22.22222222222222,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -22.236914600550964,
+                "required": 67.47107438016528,
+                "flexible": 1,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -21.78221915920055,
+                "required": 0,
+                "flexible": 10,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.748421563865954,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "20": {
+            "open": 0,
+            "people": 0,
+            "output": {
+              "below": {
+                "gain": -22.22222222222222,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -22.512396694214875,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -22.08959338387319,
+                "required": 0,
+                "flexible": 0,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.748421563865954,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "fold": {
+            "open": 23,
+            "people": 67,
+            "output": {
+              "below": {
+                "gain": -4.761904761904762,
+                "required": 87.63492063492063,
+                "flexible": 6,
+                "meets": false
+              },
+              "lower": {
+                "gain": -18.011019283746556,
+                "required": 67.47107438016528,
+                "flexible": 14,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -20.70778773259821,
+                "required": 0,
+                "flexible": 42,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.790189412336085,
+                "required": 0,
+                "flexible": 5,
+                "meets": true
+              }
+            }
+          }
+        },
+        "free": {
+          "open": 444,
+          "people": 3725,
+          "output": {
+            "below": {
+              "gain": 79.36507936507937,
+              "required": 87.63492063492063,
+              "flexible": 43,
+              "meets": false
+            },
+            "lower": {
+              "gain": 23.267217630853995,
+              "required": 67.47107438016528,
+              "flexible": 180,
+              "meets": false
+            },
+            "midLow": {
+              "gain": 1.4114403859407305,
+              "required": 0,
+              "flexible": 1205,
+              "meets": true
+            },
+            "midHigh": {
+              "gain": 9.828071879553182,
+              "required": 0,
+              "flexible": 1503,
+              "meets": true
+            }
+          }
+        }
+      },
+      {
+        "groups": 1202,
+        "singletons": 338,
+        "multi": 670,
+        "multiPlayers": 8968,
+        "both": {
+          "best": {
+            "m": 8,
+            "upper": -437.3754853212279
+          },
+          "excluded": true,
+          "proof": [
+            {
+              "m": 0,
+              "upper": -15.031013094417645
+            },
+            {
+              "m": 0.015625,
+              "upper": -15.905585976138799
+            },
+            {
+              "m": 0.03125,
+              "upper": -16.772589745269244
+            },
+            {
+              "m": 0.0625,
+              "upper": -18.486272410212017
+            },
+            {
+              "m": 0.125,
+              "upper": -21.801105155938806
+            },
+            {
+              "m": 0.25,
+              "upper": -28.397523888721175
+            },
+            {
+              "m": 0.5,
+              "upper": -41.59036135428589
+            },
+            {
+              "m": 1,
+              "upper": -67.97603628541536
+            },
+            {
+              "m": 2,
+              "upper": -120.7473861476743
+            },
+            {
+              "m": 4,
+              "upper": -226.2900858721922
+            },
+            {
+              "m": 8,
+              "upper": -437.3754853212279
+            }
+          ]
+        },
+        "support": {
+          "1": {
+            "open": 207,
+            "people": 344,
+            "output": {
+              "below": {
+                "gain": 62.698412698412696,
+                "required": 87.63492063492063,
+                "flexible": 26,
+                "meets": false
+              },
+              "lower": {
+                "gain": 14.699724517906336,
+                "required": 67.47107438016528,
+                "flexible": 91,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -15.031013094417643,
+                "required": 0,
+                "flexible": 197,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 7.315687226809131,
+                "required": 0,
+                "flexible": 29,
+                "meets": true
+              }
+            }
+          },
+          "2": {
+            "open": 85,
+            "people": 222,
+            "output": {
+              "below": {
+                "gain": 11.904761904761905,
+                "required": 87.63492063492063,
+                "flexible": 13,
+                "meets": false
+              },
+              "lower": {
+                "gain": -2.4077134986225897,
+                "required": 67.47107438016528,
+                "flexible": 54,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -17.556857339765678,
+                "required": 0,
+                "flexible": 139,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.924235065565808,
+                "required": 0,
+                "flexible": 16,
+                "meets": true
+              }
+            }
+          },
+          "5": {
+            "open": 4,
+            "people": 23,
+            "output": {
+              "below": {
+                "gain": -22.22222222222222,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -20.308539944903583,
+                "required": 67.47107438016528,
+                "flexible": 9,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -21.648518263266713,
+                "required": 0,
+                "flexible": 14,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.748421563865954,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "20": {
+            "open": 0,
+            "people": 0,
+            "output": {
+              "below": {
+                "gain": -22.22222222222222,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -22.512396694214875,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -22.08959338387319,
+                "required": 0,
+                "flexible": 0,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.748421563865954,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "fold": {
+            "open": 49,
+            "people": 139,
+            "output": {
+              "below": {
+                "gain": 6.349206349206349,
+                "required": 87.63492063492063,
+                "flexible": 10,
+                "meets": false
+              },
+              "lower": {
+                "gain": -6.815426997245179,
+                "required": 67.47107438016528,
+                "flexible": 42,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -19.697450034458996,
+                "required": 0,
+                "flexible": 82,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.790189412336085,
+                "required": 0,
+                "flexible": 5,
+                "meets": true
+              }
+            }
+          }
+        },
+        "free": {
+          "open": 625,
+          "people": 4051,
+          "output": {
+            "below": {
+              "gain": 157.14285714285714,
+              "required": 87.63492063492063,
+              "flexible": 60,
+              "meets": true
+            },
+            "lower": {
+              "gain": 74.51790633608816,
+              "required": 67.47107438016528,
+              "flexible": 254,
+              "meets": true
+            },
+            "midLow": {
+              "gain": 5.202618883528601,
+              "required": 0,
+              "flexible": 1395,
+              "meets": true
+            },
+            "midHigh": {
+              "gain": 9.840213695968917,
+              "required": 0,
+              "flexible": 1545,
+              "meets": true
+            }
+          }
+        }
+      },
+      {
+        "groups": 3447,
+        "singletons": 1767,
+        "multi": 1171,
+        "multiPlayers": 6717,
+        "both": {
+          "best": {
+            "m": 8,
+            "upper": -139.37768386198985
+          },
+          "excluded": true,
+          "proof": [
+            {
+              "m": 0,
+              "upper": -6.269469331495543
+            },
+            {
+              "m": 0.015625,
+              "upper": -6.546070571164956
+            },
+            {
+              "m": 0.03125,
+              "upper": -6.822671810834367
+            },
+            {
+              "m": 0.0625,
+              "upper": -7.374157273505695
+            },
+            {
+              "m": 0.125,
+              "upper": -8.471953416756387
+            },
+            {
+              "m": 0.25,
+              "upper": -10.552614991465948
+            },
+            {
+              "m": 0.5,
+              "upper": -14.708262374386067
+            },
+            {
+              "m": 1,
+              "upper": -23.019557140226276
+            },
+            {
+              "m": 2,
+              "upper": -39.64214667190669
+            },
+            {
+              "m": 4,
+              "upper": -72.88732573526767
+            },
+            {
+              "m": 8,
+              "upper": -139.37768386198985
+            }
+          ]
+        },
+        "support": {
+          "1": {
+            "open": 674,
+            "people": 840,
+            "output": {
+              "below": {
+                "gain": 119.84126984126983,
+                "required": 87.63492063492063,
+                "flexible": 47,
+                "meets": true
+              },
+              "lower": {
+                "gain": 50.84848484848485,
+                "required": 67.47107438016528,
+                "flexible": 172,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -6.269469331495521,
+                "required": 0,
+                "flexible": 485,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 8.975230694511898,
+                "required": 0,
+                "flexible": 134,
+                "meets": true
+              }
+            }
+          },
+          "2": {
+            "open": 117,
+            "people": 283,
+            "output": {
+              "below": {
+                "gain": 6.349206349206349,
+                "required": 87.63492063492063,
+                "flexible": 11,
+                "meets": false
+              },
+              "lower": {
+                "gain": -6.892561983471074,
+                "required": 67.47107438016528,
+                "flexible": 42,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -17.032391454169538,
+                "required": 0,
+                "flexible": 175,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 7.5866925692083536,
+                "required": 0,
+                "flexible": 55,
+                "meets": true
+              }
+            }
+          },
+          "5": {
+            "open": 3,
+            "people": 19,
+            "output": {
+              "below": {
+                "gain": -22.22222222222222,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -22.512396694214875,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -21.54858718125431,
+                "required": 0,
+                "flexible": 16,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.815930063137445,
+                "required": 0,
+                "flexible": 3,
+                "meets": true
+              }
+            }
+          },
+          "20": {
+            "open": 0,
+            "people": 0,
+            "output": {
+              "below": {
+                "gain": -22.22222222222222,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -22.512396694214875,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -22.08959338387319,
+                "required": 0,
+                "flexible": 0,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.748421563865954,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "fold": {
+            "open": 60,
+            "people": 159,
+            "output": {
+              "below": {
+                "gain": 0,
+                "required": 87.63492063492063,
+                "flexible": 8,
+                "meets": false
+              },
+              "lower": {
+                "gain": -14.022038567493112,
+                "required": 67.47107438016528,
+                "flexible": 25,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -19.16264645072364,
+                "required": 0,
+                "flexible": 109,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 7.050509956289461,
+                "required": 0,
+                "flexible": 17,
+                "meets": true
+              }
+            }
+          }
+        },
+        "free": {
+          "open": 1568,
+          "people": 4051,
+          "output": {
+            "below": {
+              "gain": 157.14285714285714,
+              "required": 87.63492063492063,
+              "flexible": 60,
+              "meets": true
+            },
+            "lower": {
+              "gain": 76.41322314049587,
+              "required": 67.47107438016528,
+              "flexible": 254,
+              "meets": true
+            },
+            "midLow": {
+              "gain": 7.681598897312199,
+              "required": 0,
+              "flexible": 1395,
+              "meets": true
+            },
+            "midHigh": {
+              "gain": 11.573093734822729,
+              "required": 0,
+              "flexible": 1545,
+              "meets": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "pace": {
+    "matches": [
+      {
+        "groups": 10,
+        "left": 613,
+        "right": 2275,
+        "pairs": 105652,
+        "byPair": {
+          "lower": 0.5981950176049673,
+          "difference": 61.77019838715784,
+          "risk": 0.14408624540945747
+        },
+        "byPerson": {
+          "lower": 0.5843685134070126,
+          "difference": 53.81625425881029,
+          "risk": 0.13749678308730526
+        }
+      },
+      {
+        "groups": 62,
+        "left": 598,
+        "right": 2145,
+        "pairs": 19917,
+        "byPair": {
+          "lower": 0.5987096450268615,
+          "difference": 60.8959682683135,
+          "risk": 0.14675905005773962
+        },
+        "byPerson": {
+          "lower": 0.5846816543385991,
+          "difference": 51.66632497470305,
+          "risk": 0.12906249259909203
+        }
+      },
+      {
+        "groups": 165,
+        "left": 490,
+        "right": 1477,
+        "pairs": 4160,
+        "byPair": {
+          "lower": 0.6013221153846153,
+          "difference": 61.28870192307692,
+          "risk": 0.1516826923076923
+        },
+        "byPerson": {
+          "lower": 0.5927579451142347,
+          "difference": 62.52290143249473,
+          "risk": 0.16464229301160863
+        }
+      }
+    ],
+    "bounds": [
+      {
+        "groups": 1113,
+        "singletons": 278,
+        "multi": 665,
+        "multiPlayers": 9075,
+        "both": {
+          "best": {
+            "m": 8,
+            "upper": -499.6540620793486
+          },
+          "excluded": true,
+          "proof": [
+            {
+              "m": 0,
+              "upper": -19.606478290833905
+            },
+            {
+              "m": 0.015625,
+              "upper": -20.561109833533617
+            },
+            {
+              "m": 0.03125,
+              "upper": -21.51557204777552
+            },
+            {
+              "m": 0.0625,
+              "upper": -23.420530725461497
+            },
+            {
+              "m": 0.125,
+              "upper": -27.197450509100797
+            },
+            {
+              "m": 0.25,
+              "upper": -34.6967618038666
+            },
+            {
+              "m": 0.5,
+              "upper": -49.69538439339828
+            },
+            {
+              "m": 1,
+              "upper": -79.6926295724616
+            },
+            {
+              "m": 2,
+              "upper": -139.68711993058832
+            },
+            {
+              "m": 4,
+              "upper": -259.67610064684175
+            },
+            {
+              "m": 8,
+              "upper": -499.6540620793486
+            }
+          ]
+        },
+        "support": {
+          "1": {
+            "open": 155,
+            "people": 285,
+            "output": {
+              "below": {
+                "gain": 40.476190476190474,
+                "required": 87.63492063492063,
+                "flexible": 24,
+                "meets": false
+              },
+              "lower": {
+                "gain": 7.476584022038567,
+                "required": 67.47107438016528,
+                "flexible": 72,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -19.60647829083391,
+                "required": 0,
+                "flexible": 153,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.989315201554152,
+                "required": 0,
+                "flexible": 33,
+                "meets": true
+              }
+            }
+          },
+          "2": {
+            "open": 71,
+            "people": 201,
+            "output": {
+              "below": {
+                "gain": 13.492063492063492,
+                "required": 87.63492063492063,
+                "flexible": 16,
+                "meets": false
+              },
+              "lower": {
+                "gain": -2.4958677685950414,
+                "required": 67.47107438016528,
+                "flexible": 52,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -21.26671261199173,
+                "required": 0,
+                "flexible": 112,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.612918892666343,
+                "required": 0,
+                "flexible": 21,
+                "meets": true
+              }
+            }
+          },
+          "5": {
+            "open": 6,
+            "people": 34,
+            "output": {
+              "below": {
+                "gain": -16.666666666666668,
+                "required": 87.63492063492063,
+                "flexible": 2,
+                "meets": false
+              },
+              "lower": {
+                "gain": -16.881542699724516,
+                "required": 67.47107438016528,
+                "flexible": 13,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -24.749827705031013,
+                "required": 0,
+                "flexible": 19,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.208839242350655,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "20": {
+            "open": 0,
+            "people": 0,
+            "output": {
+              "below": {
+                "gain": -19.841269841269842,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -20.325068870523417,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -25.20330806340455,
+                "required": 0,
+                "flexible": 0,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.208839242350655,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "fold": {
+            "open": 41,
+            "people": 126,
+            "output": {
+              "below": {
+                "gain": 3.1746031746031744,
+                "required": 87.63492063492063,
+                "flexible": 9,
+                "meets": false
+              },
+              "lower": {
+                "gain": -9.410468319559229,
+                "required": 67.47107438016528,
+                "flexible": 32,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -22.6960716747071,
+                "required": 0,
+                "flexible": 71,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.498785818358426,
+                "required": 0,
+                "flexible": 14,
+                "meets": true
+              }
+            }
+          }
+        },
+        "free": {
+          "open": 492,
+          "people": 3853,
+          "output": {
+            "below": {
+              "gain": 88.88888888888889,
+              "required": 87.63492063492063,
+              "flexible": 46,
+              "meets": true
+            },
+            "lower": {
+              "gain": 32.925619834710744,
+              "required": 67.47107438016528,
+              "flexible": 191,
+              "meets": false
+            },
+            "midLow": {
+              "gain": 1.5368711233631978,
+              "required": 0,
+              "flexible": 1270,
+              "meets": true
+            },
+            "midHigh": {
+              "gain": 9.959203496843127,
+              "required": 0,
+              "flexible": 1544,
+              "meets": true
+            }
+          }
+        }
+      },
+      {
+        "groups": 1278,
+        "singletons": 363,
+        "multi": 715,
+        "multiPlayers": 8924,
+        "both": {
+          "best": {
+            "m": 8,
+            "upper": -334.9811984894998
+          },
+          "excluded": true,
+          "proof": [
+            {
+              "m": 0,
+              "upper": -16.501033769813915
+            },
+            {
+              "m": 0.015625,
+              "upper": -17.167271419634595
+            },
+            {
+              "m": 0.03125,
+              "upper": -17.825081448530767
+            },
+            {
+              "m": 0.0625,
+              "upper": -19.12330268096666
+            },
+            {
+              "m": 0.125,
+              "upper": -21.673276053562375
+            },
+            {
+              "m": 0.25,
+              "upper": -26.646487745698316
+            },
+            {
+              "m": 0.5,
+              "upper": -36.59276873743384
+            },
+            {
+              "m": 1,
+              "upper": -56.48533072090491
+            },
+            {
+              "m": 2,
+              "upper": -96.27045468784705
+            },
+            {
+              "m": 4,
+              "upper": -175.84070262173128
+            },
+            {
+              "m": 8,
+              "upper": -334.9811984894998
+            }
+          ]
+        },
+        "support": {
+          "1": {
+            "open": 229,
+            "people": 397,
+            "output": {
+              "below": {
+                "gain": 65.07936507936508,
+                "required": 87.63492063492063,
+                "flexible": 31,
+                "meets": false
+              },
+              "lower": {
+                "gain": 27.68595041322314,
+                "required": 67.47107438016528,
+                "flexible": 103,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -16.501033769813922,
+                "required": 0,
+                "flexible": 226,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.992714910150559,
+                "required": 0,
+                "flexible": 34,
+                "meets": true
+              }
+            }
+          },
+          "2": {
+            "open": 96,
+            "people": 264,
+            "output": {
+              "below": {
+                "gain": 33.333333333333336,
+                "required": 87.63492063492063,
+                "flexible": 22,
+                "meets": false
+              },
+              "lower": {
+                "gain": 9.068870523415978,
+                "required": 67.47107438016528,
+                "flexible": 68,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -19.91247415575465,
+                "required": 0,
+                "flexible": 153,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.612918892666343,
+                "required": 0,
+                "flexible": 21,
+                "meets": true
+              }
+            }
+          },
+          "5": {
+            "open": 9,
+            "people": 46,
+            "output": {
+              "below": {
+                "gain": -16.666666666666668,
+                "required": 87.63492063492063,
+                "flexible": 1,
+                "meets": false
+              },
+              "lower": {
+                "gain": -12.887052341597796,
+                "required": 67.47107438016528,
+                "flexible": 17,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -24.172294968986904,
+                "required": 0,
+                "flexible": 28,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.208839242350655,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "20": {
+            "open": 0,
+            "people": 0,
+            "output": {
+              "below": {
+                "gain": -19.841269841269842,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -20.325068870523417,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -25.20330806340455,
+                "required": 0,
+                "flexible": 0,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.208839242350655,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "fold": {
+            "open": 52,
+            "people": 157,
+            "output": {
+              "below": {
+                "gain": 11.11111111111111,
+                "required": 87.63492063492063,
+                "flexible": 14,
+                "meets": false
+              },
+              "lower": {
+                "gain": -5.8347107438016526,
+                "required": 67.47107438016528,
+                "flexible": 34,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -21.99104066161268,
+                "required": 0,
+                "flexible": 95,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.498785818358426,
+                "required": 0,
+                "flexible": 14,
+                "meets": true
+              }
+            }
+          }
+        },
+        "free": {
+          "open": 657,
+          "people": 4112,
+          "output": {
+            "below": {
+              "gain": 146.82539682539684,
+              "required": 87.63492063492063,
+              "flexible": 54,
+              "meets": true
+            },
+            "lower": {
+              "gain": 80.84297520661157,
+              "required": 67.47107438016528,
+              "flexible": 254,
+              "meets": true
+            },
+            "midLow": {
+              "gain": 4.926257753273604,
+              "required": 0,
+              "flexible": 1426,
+              "meets": true
+            },
+            "midHigh": {
+              "gain": 9.962603205439533,
+              "required": 0,
+              "flexible": 1574,
+              "meets": true
+            }
+          }
+        }
+      },
+      {
+        "groups": 3640,
+        "singletons": 1857,
+        "multi": 1238,
+        "multiPlayers": 6633,
+        "both": {
+          "best": {
+            "m": 8,
+            "upper": -80.36461222715263
+          },
+          "excluded": true,
+          "proof": [
+            {
+              "m": 0,
+              "upper": -7.199172984148888
+            },
+            {
+              "m": 0.015625,
+              "upper": -7.375999476944772
+            },
+            {
+              "m": 0.03125,
+              "upper": -7.550758430112816
+            },
+            {
+              "m": 0.0625,
+              "upper": -7.891679387066583
+            },
+            {
+              "m": 0.125,
+              "upper": -8.556630460991101
+            },
+            {
+              "m": 0.25,
+              "upper": -9.696568150017182
+            },
+            {
+              "m": 0.5,
+              "upper": -11.976182475086084
+            },
+            {
+              "m": 1,
+              "upper": -16.535411125223867
+            },
+            {
+              "m": 2,
+              "upper": -25.65386842549917
+            },
+            {
+              "m": 4,
+              "upper": -43.89078302605017
+            },
+            {
+              "m": 8,
+              "upper": -80.36461222715263
+            }
+          ]
+        },
+        "support": {
+          "1": {
+            "open": 718,
+            "people": 898,
+            "output": {
+              "below": {
+                "gain": 103.96825396825396,
+                "required": 87.63492063492063,
+                "flexible": 40,
+                "meets": true
+              },
+              "lower": {
+                "gain": 58.352617079889804,
+                "required": 67.47107438016528,
+                "flexible": 178,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -7.199172984148863,
+                "required": 0,
+                "flexible": 531,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 8.82904322486644,
+                "required": 0,
+                "flexible": 142,
+                "meets": true
+              }
+            }
+          },
+          "2": {
+            "open": 137,
+            "people": 317,
+            "output": {
+              "below": {
+                "gain": 11.11111111111111,
+                "required": 87.63492063492063,
+                "flexible": 10,
+                "meets": false
+              },
+              "lower": {
+                "gain": 1.9228650137741048,
+                "required": 67.47107438016528,
+                "flexible": 53,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -18.841488628532048,
+                "required": 0,
+                "flexible": 213,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.891694997571637,
+                "required": 0,
+                "flexible": 40,
+                "meets": true
+              }
+            }
+          },
+          "5": {
+            "open": 1,
+            "people": 5,
+            "output": {
+              "below": {
+                "gain": -16.666666666666668,
+                "required": 87.63492063492063,
+                "flexible": 1,
+                "meets": false
+              },
+              "lower": {
+                "gain": -18.672176308539946,
+                "required": 67.47107438016528,
+                "flexible": 3,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -25.166092350103376,
+                "required": 0,
+                "flexible": 1,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.208839242350655,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "20": {
+            "open": 0,
+            "people": 0,
+            "output": {
+              "below": {
+                "gain": -19.841269841269842,
+                "required": 87.63492063492063,
+                "flexible": 0,
+                "meets": false
+              },
+              "lower": {
+                "gain": -20.325068870523417,
+                "required": 67.47107438016528,
+                "flexible": 0,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -25.20330806340455,
+                "required": 0,
+                "flexible": 0,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.208839242350655,
+                "required": 0,
+                "flexible": 0,
+                "meets": true
+              }
+            }
+          },
+          "fold": {
+            "open": 72,
+            "people": 179,
+            "output": {
+              "below": {
+                "gain": 3.1746031746031744,
+                "required": 87.63492063492063,
+                "flexible": 7,
+                "meets": false
+              },
+              "lower": {
+                "gain": -8.269972451790634,
+                "required": 67.47107438016528,
+                "flexible": 30,
+                "meets": false
+              },
+              "midLow": {
+                "gain": -21.636113025499654,
+                "required": 0,
+                "flexible": 120,
+                "meets": false
+              },
+              "midHigh": {
+                "gain": 6.596891694997572,
+                "required": 0,
+                "flexible": 21,
+                "meets": true
+              }
+            }
+          }
+        },
+        "free": {
+          "open": 1637,
+          "people": 4112,
+          "output": {
+            "below": {
+              "gain": 146.82539682539684,
+              "required": 87.63492063492063,
+              "flexible": 54,
+              "meets": true
+            },
+            "lower": {
+              "gain": 83.08539944903582,
+              "required": 67.47107438016528,
+              "flexible": 254,
+              "meets": true
+            },
+            "midLow": {
+              "gain": 7.206753962784287,
+              "required": 0,
+              "flexible": 1426,
+              "meets": true
+            },
+            "midHigh": {
+              "gain": 11.827586206896552,
+              "required": 0,
+              "flexible": 1574,
+              "meets": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E425](../../../research/experiments/E425-score-conflicts/RESULT.md) excluded a common repair based on three displayed forecasts,
+  switch status and the three-game median. Even with hindsight the
+  protected 800–999 gain was at most 58.35 versus 67.47 required.
+
 * [E424](../../../research/experiments/E424-lift-stages/RESULT.md) found 450 losses in 470 raises on unchanged rank
   at 1000–1399. Two-game corroboration left the same loss rate.
   Stage-wide mixtures cannot fix the group's raw error.
