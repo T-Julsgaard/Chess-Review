@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E437](../../../research/experiments/E437-chronology-signal/RESULT.md) tested actual order against 99 shuffled controls.
+  83 matched or beat the displayed result. Both the unordered and
+  chronological fits still lowered hundreds of already-low estimates.
+  No model advances.
+
 * [E436](../../../research/experiments/E436-game-consistency/RESULT.md) found repeated low estimates for 1,539 of 1,654
   timed further cuts. Protecting both references rules out monotone
   blends even with chronological scores at 800–999. No new searches.

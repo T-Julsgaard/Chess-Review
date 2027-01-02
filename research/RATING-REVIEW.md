@@ -286,6 +286,11 @@ timed further cuts. Cancelling cuts on two opposing game pairs left
 294 unsafe displays and worsened 800–999 by 18.40 points against the
 mean. Check whether game order actually predicts strength.
 
+[Chronology controls](experiments/E437-chronology-signal/RESULT.md) showed no incremental benefit from
+the sequence of three estimates. Real order helped 445 displays and
+hurt 476. The fitted model cost 31.58 and 21.28 points against timed
+rank in the two intermediate groups.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
