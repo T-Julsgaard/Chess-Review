@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E432](../../../research/experiments/E432-material-defense/RESULT.md) found enough defensive opportunities for 3,333
+  timed histories. Combined ordering 51.12% remained inconclusive.
+  The secondary material-only comparison needs a disjoint check.
+  No rating estimates changed.
+
 * [E431](../../../research/experiments/E431-stationary-targets/RESULT.md) used 10,983 existing games to test stationary pieces
   left open to a clean capture avoided by the engine's first move.
   Requiring that event capped timed 800–999 gains at 59.11 of 67.47.

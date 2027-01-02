@@ -256,6 +256,12 @@ matched result was inconclusive and coverage insufficient even
 with hindsight. Check successful defenses and exposure before
 considering another fit.
 
+[E432 counted opportunities and successful defenses](experiments/E432-material-defense/RESULT.md).
+The combined test ordered 1,518 matched pairs correctly 51.12%
+of the time with ties counting half. Its interval included chance.
+Material safety alone reached 53.10% and needs separate replication
+before considering another model.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
