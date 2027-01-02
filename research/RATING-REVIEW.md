@@ -555,6 +555,13 @@ of the two Peers regressions. The other remains uncertain. Automatic
 restoration still hurt both methods at 1400–1799. Check earlier
 decisions before judging whether a whole game deserved praise.
 
+[E488 checked the earlier moves](experiments/E488-before-collapse/RESULT.md).
+Both disputed Peers games had substantial but no confirmed
+severe drops. Rejecting restoration after any substantial original
+decline kept the 1400–1799 regression in each method and failed
+to recover either Peers comparison. Stop tuning on these cases.
+Evaluate uncertainty in actual strength separately.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

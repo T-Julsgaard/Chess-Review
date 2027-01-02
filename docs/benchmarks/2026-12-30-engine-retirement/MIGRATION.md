@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E488](../../../research/experiments/E488-before-collapse/RESULT.md) compared 11 affected games with 11 controls and
+  12 protected beginner games. The earlier-error condition still
+  worsened an intermediate comparison for each method. Neither
+  qualification is suitable for adoption.
+
 * [E487](../../../research/experiments/E487-before-mate/RESULT.md) confirmed longer forced mate predictions on
   both engines in 1,332/1,335 selected cases. Legal proofs covered
   every restored mate warning but the blanket exception still
