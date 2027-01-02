@@ -201,6 +201,11 @@ was 13 points, with zero of 57 harmed players repaired. A perfect
 reversal policy limited to the last switch still left 1,654 low
 displays below the three-game reference. Protect both stages.
 
+[E423 measured a learned upward adjustment at both stages](experiments/E423-joint-restoration/RESULT.md).
+The weighted timed fit reduced further cuts vs B to 528 while leaving
+196 vs R. At 1000–1399 it restored only 14 of 220 previously worse
+than R and created 450 new losses against R. Keep this rule out.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

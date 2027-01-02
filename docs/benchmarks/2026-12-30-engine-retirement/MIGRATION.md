@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E423](../../../research/experiments/E423-joint-restoration/RESULT.md) learned upward adjustments to the higher of two references.
+  Timed gains of 134 and 63 missed the second beginner criterion.
+  The loss at 1000–1399 versus rank alone was 13.38 points.
+
 * [E422](../../../research/experiments/E422-upward-repairs/RESULT.md) found 1,654 unavoidable further cuts versus the three-game
   mean when only reversing the last timed switch. Neither held risk
   ordering retained the beginner gains and intermediate rank means.
