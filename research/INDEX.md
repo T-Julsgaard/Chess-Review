@@ -401,6 +401,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E444 | [Judged flags at equal volume](experiments/E444-judged-volume/RESULT.md) | diagnostic | D025 June fit and calibration | E440 tied the common ranking at 800–999 on worse-game flags in all three June samples. No evidence of better ordering. |
 | E445 | [Contested loss ordering](experiments/E445-contested-order/RESULT.md) | diagnostic | D025 June fit and calibration | Contested loss selected 16/25, 20/32 and 11/20 useful flags at 800–999 vs 22, 27 and 16 for the original ranking. Reject. |
 | E446 | [Within-player percentile order](experiments/E446-within-player-order/RESULT.md) | diagnostic | D025 June fit and calibration | The blend changed 2/143, 6/155 and 2/155 complete 800–999 orders. About 40% of judged pairs lacked at least one score. |
+| E447 | [Missing tactical comparisons](experiments/E447-missing-comparisons/plan.md) | registered | D025 June fit and calibration | Measure which game is missing, distinct evidence failures and whether long games are affected in the June samples. |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
