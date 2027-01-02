@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E466](../../../research/experiments/E466-tactical-sensitivity/RESULT.md) found that a disputed tactical label can alter the
+  comparison choice more often than its order. Pooled Peers improved
+  overall on mate and material checks. Below-800 support remains sparse.
+
 * [E465](../../../research/experiments/E465-train-all-pairs/RESULT.md) changed the training objective to weight all comparisons
   equally within player. Pooled Peers gained 0.12 points versus E462
   without fixing the main subgroup failures. No release.

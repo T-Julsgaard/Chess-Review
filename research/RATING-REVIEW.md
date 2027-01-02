@@ -445,6 +445,12 @@ Against E462, pooled Peers gained six net points of agreement in
 below-800 and incomplete intermediate deficits remained. Account-free
 performance gained 0.09 percentage points over E462. Hold both fits.
 
+[E466](experiments/E466-tactical-sensitivity/RESULT.md) found gains over RMS on separate mate and material
+checks. Of 5177 selected comparisons, 3289 could lose the required
+gap after one hypothetical label change, but 394 could reverse.
+Mate and material rates disagreed on 86 of 248 common comparisons.
+Resolve that distinction before changing the benchmark.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
