@@ -685,6 +685,12 @@ cuts there from 63 to four. The hindsight assignment with permission
 to skip cuts preserves both beginner first-step gains. This still needs
 a prediction rule.
 
+[E503](experiments/E503-first-step-safety/RESULT.md) tested an individual rule that can skip a cut
+without any quotas. It hurt 30 of 86 selected players and gave up
+89% of the E499 first-step displayed gain at 800–999. Equal costs
+preserved the displayed beginner gains but hurt 201 players at
+1400–1799. Neither version qualifies.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

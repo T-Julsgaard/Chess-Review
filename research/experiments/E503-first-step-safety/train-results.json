@@ -1,0 +1,2528 @@
+{
+  "proof": [
+    {
+      "k": 0,
+      "plain": {
+        "summary": {
+          "n": 2987,
+          "safe": 1414,
+          "input": "edfda82a548a99d805f50f57e3bbafdfca2902ccbc2040c49ba50b95dae66eca",
+          "model": "5d3d3c4b1969090cdfaff56e53da3d3395a8e815362f4f60e92e632c9111226b"
+        }
+      },
+      "pace": {
+        "summary": {
+          "n": 2935,
+          "safe": 1378,
+          "input": "fac875c33b3e1d2414769cac1efd9c40e24279ec8c324c013c7062296bf4b5f1",
+          "model": "44c3d9c458718351a844c9141e58c08db9269864edf5e8cc49a5c6c370e69bdf"
+        },
+        "clock": {
+          "n": 2935,
+          "safe": 1378,
+          "input": "6b0059f3558c4268e7ca734ee7590f7778421b11fbb97516738df219432e0230",
+          "model": "91415a32856bd4c8f5cc95c51d90714e2a6fe49e375143425bc238a363bbfd17"
+        }
+      }
+    },
+    {
+      "k": 1,
+      "plain": {
+        "summary": {
+          "n": 2927,
+          "safe": 1372,
+          "input": "a146248c804641c9fff36403e6544be8b28fc7576f44128e7e6d28c7d858f4c3",
+          "model": "6fcaedf4e44c74dd439345ddeabc38bc8ad360018c2836b59f8dfff84bea37bc"
+        }
+      },
+      "pace": {
+        "summary": {
+          "n": 2891,
+          "safe": 1348,
+          "input": "41cee1e81e35974161b81755f219b7a3247891085786a5f104432550295afc02",
+          "model": "2f2dd798744095272b5ac9edda6dbae722fea806b638d3b6d1f6ef68fd5c50d5"
+        },
+        "clock": {
+          "n": 2891,
+          "safe": 1348,
+          "input": "41690e228232c35b306b722d5c75235f9b3335ae6b02f77d4651e09c967ab008",
+          "model": "eee1f9cb9cb12b9f956f360c0c82992eeccb59dd9b8f6a0f9395d9b3db2e4ca9"
+        }
+      }
+    },
+    {
+      "k": 2,
+      "plain": {
+        "summary": {
+          "n": 2940,
+          "safe": 1406,
+          "input": "3bafb5abbd1fd3200b38b5450309c1d6833671e6463d6eacfb5269f4d18ce309",
+          "model": "93d07538d1cf4c2cdf36ce96284b1ccd1f0922d1b7ab6131ddd95f3f1bc29f79"
+        }
+      },
+      "pace": {
+        "summary": {
+          "n": 2926,
+          "safe": 1401,
+          "input": "889ea28d6d2adf1c066268ecaf03f0aed6a12fb52394cfe35a17998604b0a868",
+          "model": "65ebfbfbb28f7c8fb563c7fd0ecc4dcd6474469b6b225bfebb37d41c2ecff582"
+        },
+        "clock": {
+          "n": 2926,
+          "safe": 1401,
+          "input": "05bcb6d4e8e8295c75833e9c7a4396d82110eb0fb79c710b1ff265d6aa385a5e",
+          "model": "ff25938315828aeeef2ab9393029bc283fe834b4f54088db9a4beffbd58fb448"
+        }
+      }
+    },
+    {
+      "k": 3,
+      "plain": {
+        "summary": {
+          "n": 2592,
+          "safe": 1232,
+          "input": "69eb5ec8d394c8645dcf8ab1cef7cabbb1ec2c9aaac7497695a13720b69e15c5",
+          "model": "bfba8031d39e9928695e7527925fdf1606facc2748c10d159bb96828f4d794e6"
+        }
+      },
+      "pace": {
+        "summary": {
+          "n": 2562,
+          "safe": 1211,
+          "input": "29307724c68c907cefd5c0d384f63d444718d02639e8acddf9e55d0092bce8f8",
+          "model": "e82c255b90e78a0086839b592c228002d19cd7dfa9a2e7becb5cdb56baadb211"
+        },
+        "clock": {
+          "n": 2562,
+          "safe": 1211,
+          "input": "71fc3f241b3618483f51a33e61ffdd901ec213f4db39a27d03cf7324ad35fbbe",
+          "model": "17bb2d0d4a2f5ab176e22a0fb7c28601f838d256e2798223acacb18b9d6ec03a"
+        }
+      }
+    },
+    {
+      "k": 4,
+      "plain": {
+        "summary": {
+          "n": 2683,
+          "safe": 1295,
+          "input": "6140c469af18ce794520fb8820da24c964836f043088eeb1e1ca2c1940b73cc0",
+          "model": "646f2b0a2b096cab56f6922a81a1e23ad903f7140f916dd26b929f7fce61bad1"
+        }
+      },
+      "pace": {
+        "summary": {
+          "n": 2646,
+          "safe": 1259,
+          "input": "6754eb40ecb7f6c23ca98d2422e564b469b3a9e9c3371d73d03e9ef3d22058b7",
+          "model": "a93a6a3e95a80859d4fa4fdb0d8409ed6393b30bd9593e952f7d0096bcc2cf1b"
+        },
+        "clock": {
+          "n": 2646,
+          "safe": 1259,
+          "input": "b1ba1525108b0547a69c5ee508673c29408b8465d4b08223413d8d6d8357ced6",
+          "model": "9c9689135b4f01c78d11e2970fb3531fd914ed5a28a1e4e377e313f63af46a53"
+        }
+      }
+    }
+  ],
+  "forecasts": "be68cdab1616d261d3bc30cb7a759ab3d84bd1949bec8965f588204484ad6d70",
+  "analysis": {
+    "plain": {
+      "counts": [
+        {
+          "fold": 0,
+          "clock": true,
+          "eligible": 579,
+          "n": 1
+        },
+        {
+          "fold": 0,
+          "clock": false,
+          "eligible": 5,
+          "n": 0
+        },
+        {
+          "fold": 1,
+          "clock": true,
+          "eligible": 610,
+          "n": 5
+        },
+        {
+          "fold": 1,
+          "clock": false,
+          "eligible": 6,
+          "n": 0
+        },
+        {
+          "fold": 2,
+          "clock": true,
+          "eligible": 597,
+          "n": 14
+        },
+        {
+          "fold": 2,
+          "clock": false,
+          "eligible": 4,
+          "n": 0
+        },
+        {
+          "fold": 3,
+          "clock": true,
+          "eligible": 911,
+          "n": 5
+        },
+        {
+          "fold": 3,
+          "clock": false,
+          "eligible": 8,
+          "n": 0
+        },
+        {
+          "fold": 4,
+          "clock": true,
+          "eligible": 840,
+          "n": 8
+        },
+        {
+          "fold": 4,
+          "clock": false,
+          "eligible": 6,
+          "n": 0
+        }
+      ],
+      "groups": {
+        "general": {
+          "n": 3566,
+          "safe": 1683,
+          "brier": 0.24380987015117334,
+          "policies": {
+            "original": {
+              "cuts": 1289,
+              "unsafe": 589,
+              "missed": 983,
+              "predicted": 0.5527943581901456,
+              "grid": {
+                "gain": 1.977005047672462,
+                "better": 715,
+                "worse": 571,
+                "further": 500,
+                "tie": 132,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 2.0241705534981325,
+                "better": 711,
+                "worse": 578,
+                "further": 497,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 33,
+              "unsafe": 12,
+              "missed": 1662,
+              "predicted": 0.6951457575011036,
+              "grid": {
+                "gain": 0.13965227145260797,
+                "better": 21,
+                "worse": 12,
+                "further": 9,
+                "tie": 4,
+                "dropped": 1.8373527762198543,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.1295945320602753,
+                "better": 21,
+                "worse": 12,
+                "further": 10,
+                "tie": 0,
+                "dropped": 1.8945760214378566,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 1334,
+              "unsafe": 601,
+              "missed": 950,
+              "predicted": 0.5565224939593278,
+              "grid": {
+                "gain": 2.3224901850813238,
+                "better": 750,
+                "worse": 580,
+                "further": 514,
+                "tie": 124,
+                "dropped": -0.18171620863712842,
+                "added": 0.16376892877173305
+              },
+              "raw": {
+                "gain": 2.3425783798615627,
+                "better": 744,
+                "worse": 590,
+                "further": 514,
+                "tie": 0,
+                "dropped": -0.16651498069123238,
+                "added": 0.15189284567219805
+              }
+            },
+            "summary": {
+              "cuts": 33,
+              "unsafe": 14,
+              "missed": 1664,
+              "predicted": 0.6931866412000566,
+              "grid": {
+                "gain": 0.08300616937745373,
+                "better": 19,
+                "worse": 14,
+                "further": 11,
+                "tie": 4,
+                "dropped": 1.8939988782950083,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.07925651716779722,
+                "better": 19,
+                "worse": 14,
+                "further": 12,
+                "tie": 0,
+                "dropped": 1.944914036330335,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -1.8373527762198543,
+                "lo": -2.661245092540662,
+                "hi": -1.0263600673022995
+              },
+              "raw": {
+                "mean": -1.8945760214378566,
+                "lo": -2.736339427168297,
+                "hi": -1.0452035177843106
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.056646102075154234,
+                "lo": 0.005608524957936063,
+                "hi": 0.11833987661245092
+              },
+              "raw": {
+                "mean": 0.050338014892478085,
+                "lo": -0.004310258109488905,
+                "hi": 0.11844316710366427
+              }
+            }
+          }
+        },
+        "below": {
+          "n": 61,
+          "safe": 61,
+          "brier": 0.1583146961572494,
+          "policies": {
+            "original": {
+              "cuts": 59,
+              "unsafe": 0,
+              "missed": 2,
+              "predicted": 0.6097661520716243,
+              "grid": {
+                "gain": 48.36065573770492,
+                "better": 59,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 50.347427729670926,
+                "better": 59,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 11,
+              "unsafe": 0,
+              "missed": 50,
+              "predicted": 0.6957592488224852,
+              "grid": {
+                "gain": 9.01639344262295,
+                "better": 11,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 39.34426229508197,
+                "added": 0
+              },
+              "raw": {
+                "gain": 9.583090791674003,
+                "better": 11,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 40.76433693799693,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 60,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": 0.6082955814151749,
+              "grid": {
+                "gain": 49.18032786885246,
+                "better": 60,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0.819672131147541
+              },
+              "raw": {
+                "gain": 51.110613493940875,
+                "better": 60,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0.7631857642699452
+              }
+            },
+            "summary": {
+              "cuts": 10,
+              "unsafe": 0,
+              "missed": 51,
+              "predicted": 0.69865267321137,
+              "grid": {
+                "gain": 8.19672131147541,
+                "better": 10,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 40.16393442622951,
+                "added": 0
+              },
+              "raw": {
+                "gain": 8.750175279761402,
+                "better": 10,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 41.59725244990954,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -39.34426229508197
+              },
+              "raw": {
+                "mean": -40.76433693799693
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.819672131147541
+              },
+              "raw": {
+                "mean": 0.8329155119126024
+              }
+            }
+          }
+        },
+        "lower": {
+          "n": 323,
+          "safe": 317,
+          "brier": 0.21133043110842278,
+          "policies": {
+            "original": {
+              "cuts": 265,
+              "unsafe": 6,
+              "missed": 58,
+              "predicted": 0.5698583047852475,
+              "grid": {
+                "gain": 39.39318885448916,
+                "better": 260,
+                "worse": 5,
+                "further": 2,
+                "tie": 4,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 39.97123331089099,
+                "better": 259,
+                "worse": 6,
+                "further": 2,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 9,
+              "unsafe": 3,
+              "missed": 311,
+              "predicted": 0.695243440146662,
+              "grid": {
+                "gain": 0.6811145510835913,
+                "better": 6,
+                "worse": 3,
+                "further": 1,
+                "tie": 3,
+                "dropped": 38.71207430340557,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.6777891181817118,
+                "better": 6,
+                "worse": 3,
+                "further": 1,
+                "tie": 0,
+                "dropped": 39.29344419270928,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 260,
+              "unsafe": 6,
+              "missed": 63,
+              "predicted": 0.5737362159935927,
+              "grid": {
+                "gain": 38.61919504643963,
+                "better": 255,
+                "worse": 5,
+                "further": 2,
+                "tie": 4,
+                "dropped": 3.0959752321981426,
+                "added": 2.321981424148607
+              },
+              "raw": {
+                "gain": 39.14289304497983,
+                "better": 254,
+                "worse": 6,
+                "further": 2,
+                "tie": 0,
+                "dropped": 3.2536245588122177,
+                "added": 2.4252842929010603
+              }
+            },
+            "summary": {
+              "cuts": 10,
+              "unsafe": 3,
+              "missed": 310,
+              "predicted": 0.6908531141414032,
+              "grid": {
+                "gain": 0.7368421052631579,
+                "better": 7,
+                "worse": 3,
+                "further": 1,
+                "tie": 3,
+                "dropped": 38.656346749226,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.7810840053659088,
+                "better": 7,
+                "worse": 3,
+                "further": 1,
+                "tie": 0,
+                "dropped": 39.190149305525075,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -38.71207430340557,
+                "lo": -40.9969040247678,
+                "hi": -36.31578947368421
+              },
+              "raw": {
+                "mean": -39.29344419270928,
+                "lo": -41.76887964064512,
+                "hi": -36.73864766373669
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": -0.05572755417956656,
+                "lo": -0.16718266253869968,
+                "hi": 0
+              },
+              "raw": {
+                "mean": -0.10329488718419702,
+                "lo": -0.3098846615525911,
+                "hi": 0
+              }
+            }
+          }
+        },
+        "midLow": {
+          "n": 1787,
+          "safe": 1189,
+          "brier": 0.27719253479707445,
+          "policies": {
+            "original": {
+              "cuts": 803,
+              "unsafe": 421,
+              "missed": 807,
+              "predicted": 0.5467130996850764,
+              "grid": {
+                "gain": -0.2932288752098489,
+                "better": 396,
+                "worse": 404,
+                "further": 336,
+                "tie": 128,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.2709962324844676,
+                "better": 393,
+                "worse": 410,
+                "further": 333,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 12,
+              "unsafe": 8,
+              "missed": 1185,
+              "predicted": 0.689833538366342,
+              "grid": {
+                "gain": -0.1242305540011192,
+                "better": 4,
+                "worse": 8,
+                "further": 7,
+                "tie": 1,
+                "dropped": -0.1689983212087297,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.16436212090223534,
+                "better": 4,
+                "worse": 8,
+                "further": 8,
+                "tie": 0,
+                "dropped": -0.10663411158223221,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 807,
+              "unsafe": 390,
+              "missed": 772,
+              "predicted": 0.5519711548688033,
+              "grid": {
+                "gain": 1.6329043088975936,
+                "better": 432,
+                "worse": 371,
+                "further": 308,
+                "tie": 119,
+                "dropped": 0.11303861219921657,
+                "added": 2.0391717963066593
+              },
+              "raw": {
+                "gain": 1.5626105311750684,
+                "better": 428,
+                "worse": 379,
+                "further": 308,
+                "tie": 0,
+                "dropped": 0.17285922460307793,
+                "added": 2.0064659882626104
+              }
+            },
+            "summary": {
+              "cuts": 12,
+              "unsafe": 10,
+              "missed": 1187,
+              "predicted": 0.6857363706084266,
+              "grid": {
+                "gain": -0.21936205931729155,
+                "better": 2,
+                "worse": 10,
+                "further": 9,
+                "tie": 1,
+                "dropped": -0.07386681589255736,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.2550514121391709,
+                "better": 2,
+                "worse": 10,
+                "further": 10,
+                "tie": 0,
+                "dropped": -0.01594482034529677,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 0.1689983212087297,
+                "lo": -1.2848349188584218,
+                "hi": 1.6004476776720762
+              },
+              "raw": {
+                "mean": 0.10663411158223221,
+                "lo": -1.3755968266617735,
+                "hi": 1.5710913269833173
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.09513150531617236,
+                "lo": 0.01119194180190263,
+                "hi": 0.20145495243424735
+              },
+              "raw": {
+                "mean": 0.0906892912369355,
+                "lo": 0.0012382280443594025,
+                "hi": 0.2073597903976741
+              }
+            }
+          }
+        },
+        "midHigh": {
+          "n": 1198,
+          "safe": 115,
+          "brier": 0.2216812715974755,
+          "policies": {
+            "original": {
+              "cuts": 160,
+              "unsafe": 160,
+              "missed": 115,
+              "predicted": 0.5336386924342803,
+              "grid": {
+                "gain": -6.67779632721202,
+                "better": 0,
+                "worse": 160,
+                "further": 160,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": -6.824952019891788,
+                "better": 0,
+                "worse": 160,
+                "further": 160,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 1,
+              "unsafe": 1,
+              "missed": 115,
+              "predicted": 0.7512648387730245,
+              "grid": {
+                "gain": -0.041736227045075125,
+                "better": 0,
+                "worse": 1,
+                "further": 1,
+                "tie": 0,
+                "dropped": -6.636060100166945,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.03977062778428284,
+                "better": 0,
+                "worse": 1,
+                "further": 1,
+                "tie": 0,
+                "dropped": -6.785181392107508,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 197,
+              "unsafe": 195,
+              "missed": 113,
+              "predicted": 0.5380179454732178,
+              "grid": {
+                "gain": -8.021702838063439,
+                "better": 3,
+                "worse": 194,
+                "further": 194,
+                "tie": 1,
+                "dropped": -1.5442404006677797,
+                "added": -2.8881469115191987
+              },
+              "raw": {
+                "gain": -8.098719171201175,
+                "better": 2,
+                "worse": 195,
+                "further": 194,
+                "tie": 0,
+                "dropped": -1.6307283706235236,
+                "added": -2.9044955219329123
+              }
+            },
+            "summary": {
+              "cuts": 1,
+              "unsafe": 1,
+              "missed": 115,
+              "predicted": 0.7512648387730245,
+              "grid": {
+                "gain": -0.041736227045075125,
+                "better": 0,
+                "worse": 1,
+                "further": 1,
+                "tie": 0,
+                "dropped": -6.636060100166945,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.03977062778428284,
+                "better": 0,
+                "worse": 1,
+                "further": 1,
+                "tie": 0,
+                "dropped": -6.785181392107508,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 6.636060100166945,
+                "lo": 5.717863105175292,
+                "hi": 7.637729549248748
+              },
+              "raw": {
+                "mean": 6.785181392107508,
+                "lo": 5.830183787753267,
+                "hi": 7.80253658257797
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              },
+              "raw": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              }
+            }
+          }
+        },
+        "upper": {
+          "n": 145,
+          "safe": 1,
+          "brier": 0.17384040528606326,
+          "policies": {
+            "original": {
+              "cuts": 2,
+              "unsafe": 2,
+              "missed": 1,
+              "predicted": 0.5852320650906513,
+              "grid": {
+                "gain": -0.6896551724137931,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.7113549646432195,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.6896551724137931,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.7113549646432195,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 10,
+              "unsafe": 10,
+              "missed": 1,
+              "predicted": 0.5301598661151056,
+              "grid": {
+                "gain": -3.4482758620689653,
+                "better": 0,
+                "worse": 10,
+                "further": 10,
+                "tie": 0,
+                "dropped": 0,
+                "added": -2.7586206896551726
+              },
+              "raw": {
+                "gain": -3.430253973678443,
+                "better": 0,
+                "worse": 10,
+                "further": 10,
+                "tie": 0,
+                "dropped": 0,
+                "added": -2.718899009035224
+              }
+            },
+            "summary": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.6896551724137931,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.7113549646432195,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 0.6896551724137931,
+                "lo": 0,
+                "hi": 1.7241379310344827
+              },
+              "raw": {
+                "mean": 0.7113549646432195,
+                "lo": 0,
+                "hi": 1.8053301030069335
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              },
+              "raw": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              }
+            }
+          }
+        },
+        "high": {
+          "n": 52,
+          "safe": 0,
+          "brier": 0.10355748890084117,
+          "policies": {
+            "original": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "summary": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            }
+          }
+        }
+      },
+      "pass": false
+    },
+    "pace": {
+      "counts": [
+        {
+          "fold": 0,
+          "clock": true,
+          "eligible": 573,
+          "n": 8
+        },
+        {
+          "fold": 0,
+          "clock": false,
+          "eligible": 5,
+          "n": 0
+        },
+        {
+          "fold": 1,
+          "clock": true,
+          "eligible": 598,
+          "n": 5
+        },
+        {
+          "fold": 1,
+          "clock": false,
+          "eligible": 6,
+          "n": 0
+        },
+        {
+          "fold": 2,
+          "clock": true,
+          "eligible": 578,
+          "n": 26
+        },
+        {
+          "fold": 2,
+          "clock": false,
+          "eligible": 4,
+          "n": 0
+        },
+        {
+          "fold": 3,
+          "clock": true,
+          "eligible": 902,
+          "n": 30
+        },
+        {
+          "fold": 3,
+          "clock": false,
+          "eligible": 8,
+          "n": 0
+        },
+        {
+          "fold": 4,
+          "clock": true,
+          "eligible": 839,
+          "n": 17
+        },
+        {
+          "fold": 4,
+          "clock": false,
+          "eligible": 6,
+          "n": 0
+        }
+      ],
+      "groups": {
+        "general": {
+          "n": 3519,
+          "safe": 1649,
+          "brier": 0.24015236085442898,
+          "policies": {
+            "original": {
+              "cuts": 1247,
+              "unsafe": 546,
+              "missed": 948,
+              "predicted": 0.5679554666933496,
+              "grid": {
+                "gain": 2.6422279056550155,
+                "better": 712,
+                "worse": 532,
+                "further": 466,
+                "tie": 128,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 2.7574931803851688,
+                "better": 719,
+                "worse": 528,
+                "further": 470,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 86,
+              "unsafe": 30,
+              "missed": 1593,
+              "predicted": 0.7039303326571397,
+              "grid": {
+                "gain": 0.4103438476840011,
+                "better": 56,
+                "worse": 30,
+                "further": 24,
+                "tie": 9,
+                "dropped": 2.2318840579710146,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.43393384873506063,
+                "better": 58,
+                "worse": 28,
+                "further": 25,
+                "tie": 0,
+                "dropped": 2.3235593316501086,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 1426,
+              "unsafe": 612,
+              "missed": 835,
+              "predicted": 0.5691502938764902,
+              "grid": {
+                "gain": 3.3373117362887186,
+                "better": 827,
+                "worse": 597,
+                "further": 529,
+                "tie": 138,
+                "dropped": -0.30292696788860474,
+                "added": 0.39215686274509803
+              },
+              "raw": {
+                "gain": 3.2199974333657906,
+                "better": 832,
+                "worse": 594,
+                "further": 534,
+                "tie": 0,
+                "dropped": -0.18987206604062717,
+                "added": 0.27263218693999874
+              }
+            },
+            "summary": {
+              "cuts": 86,
+              "unsafe": 33,
+              "missed": 1596,
+              "predicted": 0.685176730790844,
+              "grid": {
+                "gain": 0.32281898266553,
+                "better": 53,
+                "worse": 33,
+                "further": 25,
+                "tie": 11,
+                "dropped": 2.319408922989486,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.3067684504886304,
+                "better": 54,
+                "worse": 32,
+                "further": 27,
+                "tie": 0,
+                "dropped": 2.4507247298965367,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 86,
+              "unsafe": 29,
+              "missed": 1592,
+              "predicted": 0.7024881399890588,
+              "grid": {
+                "gain": 0.4387610116510372,
+                "better": 57,
+                "worse": 29,
+                "further": 23,
+                "tie": 9,
+                "dropped": 2.2034668940039785,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.46332785856136605,
+                "better": 59,
+                "worse": 27,
+                "further": 24,
+                "tie": 0,
+                "dropped": 2.294165321823803,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 86,
+              "unsafe": 32,
+              "missed": 1595,
+              "predicted": 0.6885267649301595,
+              "grid": {
+                "gain": 0.3523728331912475,
+                "better": 54,
+                "worse": 32,
+                "further": 24,
+                "tie": 11,
+                "dropped": 2.289855072463768,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.3442327836222611,
+                "better": 55,
+                "worse": 31,
+                "further": 26,
+                "tie": 0,
+                "dropped": 2.413260396762906,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -2.2318840579710146,
+                "lo": -3.0304063654447284,
+                "hi": -1.4191531685137824
+              },
+              "raw": {
+                "mean": -2.3235593316501086,
+                "lo": -3.1638912976797413,
+                "hi": -1.4903008348719888
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.08752486501847116,
+                "lo": -0.12446717817561807,
+                "hi": 0.2966751918158568
+              },
+              "raw": {
+                "mean": 0.12716539824643025,
+                "lo": -0.09457528515143859,
+                "hi": 0.3526649185080497
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": -0.02841716396703609,
+                "lo": -0.1278772378516624,
+                "hi": 0.07104290991759023
+              },
+              "raw": {
+                "mean": -0.029394009826305505,
+                "lo": -0.1396891148879738,
+                "hi": 0.07607036335752701
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": 0.057971014492753624,
+                "lo": -0.13526570048309178,
+                "hi": 0.2551861324239841
+              },
+              "raw": {
+                "mean": 0.0897010651127995,
+                "lo": -0.11201354118738023,
+                "hi": 0.29955008553557444
+              }
+            }
+          }
+        },
+        "below": {
+          "n": 58,
+          "safe": 58,
+          "brier": 0.14058603522212756,
+          "policies": {
+            "original": {
+              "cuts": 58,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": 0.6313850431254606,
+              "grid": {
+                "gain": 50,
+                "better": 58,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 52.86012993741351,
+                "better": 58,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 19,
+              "unsafe": 0,
+              "missed": 39,
+              "predicted": 0.7039197712146027,
+              "grid": {
+                "gain": 16.379310344827587,
+                "better": 19,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 33.62068965517241,
+                "added": 0
+              },
+              "raw": {
+                "gain": 16.69276410611885,
+                "better": 19,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 36.16736583129468,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 58,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": 0.6313850431254606,
+              "grid": {
+                "gain": 50,
+                "better": 58,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 52.86012993741351,
+                "better": 58,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "summary": {
+              "cuts": 17,
+              "unsafe": 0,
+              "missed": 41,
+              "predicted": 0.6954918323771647,
+              "grid": {
+                "gain": 14.655172413793103,
+                "better": 17,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 35.3448275862069,
+                "added": 0
+              },
+              "raw": {
+                "gain": 15.058813105996931,
+                "better": 17,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 37.80131683141659,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 19,
+              "unsafe": 0,
+              "missed": 39,
+              "predicted": 0.7039197712146027,
+              "grid": {
+                "gain": 16.379310344827587,
+                "better": 19,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 33.62068965517241,
+                "added": 0
+              },
+              "raw": {
+                "gain": 16.69276410611885,
+                "better": 19,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 36.16736583129468,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 17,
+              "unsafe": 0,
+              "missed": 41,
+              "predicted": 0.7001917568949311,
+              "grid": {
+                "gain": 14.655172413793103,
+                "better": 17,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 35.3448275862069,
+                "added": 0
+              },
+              "raw": {
+                "gain": 15.104744586111496,
+                "better": 17,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 37.75538535130204,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -33.62068965517241
+              },
+              "raw": {
+                "mean": -36.16736583129468
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 1.7241379310344827
+              },
+              "raw": {
+                "mean": 1.6339510001219184
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": 1.7241379310344827
+              },
+              "raw": {
+                "mean": 1.588019520007353
+              }
+            }
+          }
+        },
+        "lower": {
+          "n": 316,
+          "safe": 310,
+          "brier": 0.19277461822484263,
+          "policies": {
+            "original": {
+              "cuts": 266,
+              "unsafe": 6,
+              "missed": 50,
+              "predicted": 0.5969766784331921,
+              "grid": {
+                "gain": 40.392405063291136,
+                "better": 260,
+                "worse": 6,
+                "further": 2,
+                "tie": 5,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 40.97519904646891,
+                "better": 261,
+                "worse": 5,
+                "further": 3,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 37,
+              "unsafe": 5,
+              "missed": 278,
+              "predicted": 0.7064841068325045,
+              "grid": {
+                "gain": 4.537974683544304,
+                "better": 32,
+                "worse": 5,
+                "further": 2,
+                "tie": 4,
+                "dropped": 35.85443037974684,
+                "added": 0
+              },
+              "raw": {
+                "gain": 4.751670492548134,
+                "better": 33,
+                "worse": 4,
+                "further": 2,
+                "tie": 0,
+                "dropped": 36.223528553920765,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 267,
+              "unsafe": 6,
+              "missed": 49,
+              "predicted": 0.6000632701272958,
+              "grid": {
+                "gain": 40.550632911392405,
+                "better": 261,
+                "worse": 6,
+                "further": 2,
+                "tie": 5,
+                "dropped": 2.848101265822785,
+                "added": 3.0063291139240507
+              },
+              "raw": {
+                "gain": 40.95703152795559,
+                "better": 262,
+                "worse": 5,
+                "further": 3,
+                "tie": 0,
+                "dropped": 2.9743233913694143,
+                "added": 2.9561558728561224
+              }
+            },
+            "summary": {
+              "cuts": 38,
+              "unsafe": 6,
+              "missed": 278,
+              "predicted": 0.6884582699256916,
+              "grid": {
+                "gain": 4.341772151898734,
+                "better": 32,
+                "worse": 6,
+                "further": 2,
+                "tie": 5,
+                "dropped": 36.050632911392405,
+                "added": 0
+              },
+              "raw": {
+                "gain": 4.407180114425236,
+                "better": 33,
+                "worse": 5,
+                "further": 3,
+                "tie": 0,
+                "dropped": 36.56801893204365,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 38,
+              "unsafe": 5,
+              "missed": 277,
+              "predicted": 0.7040571420362056,
+              "grid": {
+                "gain": 4.69620253164557,
+                "better": 33,
+                "worse": 5,
+                "further": 2,
+                "tie": 4,
+                "dropped": 35.69620253164557,
+                "added": 0
+              },
+              "raw": {
+                "gain": 4.975980424157687,
+                "better": 34,
+                "worse": 4,
+                "further": 2,
+                "tie": 0,
+                "dropped": 35.999218622311204,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 38,
+              "unsafe": 6,
+              "missed": 278,
+              "predicted": 0.68703156037009,
+              "grid": {
+                "gain": 4.341772151898734,
+                "better": 32,
+                "worse": 6,
+                "further": 2,
+                "tie": 5,
+                "dropped": 36.050632911392405,
+                "added": 0
+              },
+              "raw": {
+                "gain": 4.378598474587729,
+                "better": 33,
+                "worse": 5,
+                "further": 3,
+                "tie": 0,
+                "dropped": 36.596600571881154,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -35.85443037974684,
+                "lo": -38.322784810126585,
+                "hi": -33.37341772151899
+              },
+              "raw": {
+                "mean": -36.223528553920765,
+                "lo": -38.88068328099653,
+                "hi": -33.532886874723985
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.1962025316455696,
+                "lo": -1.2151898734177216,
+                "hi": 1.620253164556962
+              },
+              "raw": {
+                "mean": 0.34449037812289784,
+                "lo": -1.0660781302221924,
+                "hi": 1.7846657194204187
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": -0.15822784810126583,
+                "lo": -0.9493670886075949,
+                "hi": 0.47468354430379744
+              },
+              "raw": {
+                "mean": -0.22430993160955237,
+                "lo": -1.0458528934929283,
+                "hi": 0.471165874307869
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": 0.1962025316455696,
+                "lo": -1.2974683544303798,
+                "hi": 1.7151898734177216
+              },
+              "raw": {
+                "mean": 0.373072017960405,
+                "lo": -1.1490237228661526,
+                "hi": 1.9182095953774427
+              }
+            }
+          }
+        },
+        "midLow": {
+          "n": 1750,
+          "safe": 1175,
+          "brier": 0.2826701804753459,
+          "policies": {
+            "original": {
+              "cuts": 785,
+              "unsafe": 402,
+              "missed": 792,
+              "predicted": 0.558942161607163,
+              "grid": {
+                "gain": 0.30514285714285716,
+                "better": 394,
+                "worse": 388,
+                "further": 326,
+                "tie": 123,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0.4671344313758171,
+                "better": 400,
+                "worse": 385,
+                "further": 329,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 29,
+              "unsafe": 24,
+              "missed": 1170,
+              "predicted": 0.6975920374140705,
+              "grid": {
+                "gain": -0.5085714285714286,
+                "better": 5,
+                "worse": 24,
+                "further": 21,
+                "tie": 5,
+                "dropped": 0.8137142857142857,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.5109459917849054,
+                "better": 6,
+                "worse": 23,
+                "further": 22,
+                "tie": 0,
+                "dropped": 0.9780804231607223,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 888,
+              "unsafe": 393,
+              "missed": 680,
+              "predicted": 0.561999266712739,
+              "grid": {
+                "gain": 3.768,
+                "better": 507,
+                "worse": 379,
+                "further": 317,
+                "tie": 124,
+                "dropped": -0.06628571428571428,
+                "added": 3.3965714285714284
+              },
+              "raw": {
+                "gain": 3.3927005926783416,
+                "better": 512,
+                "worse": 376,
+                "further": 321,
+                "tie": 0,
+                "dropped": 0.1867070615468292,
+                "added": 3.112273222849352
+              }
+            },
+            "summary": {
+              "cuts": 29,
+              "unsafe": 25,
+              "missed": 1171,
+              "predicted": 0.6734347206571873,
+              "grid": {
+                "gain": -0.5634285714285714,
+                "better": 4,
+                "worse": 25,
+                "further": 21,
+                "tie": 6,
+                "dropped": 0.8685714285714285,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.6242460252575821,
+                "better": 4,
+                "worse": 25,
+                "further": 22,
+                "tie": 0,
+                "dropped": 1.0913804566333993,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 26,
+              "unsafe": 21,
+              "missed": 1170,
+              "predicted": 0.7000885519484871,
+              "grid": {
+                "gain": -0.4228571428571429,
+                "better": 5,
+                "worse": 21,
+                "further": 18,
+                "tie": 5,
+                "dropped": 0.728,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.4316082310968841,
+                "better": 6,
+                "worse": 20,
+                "further": 19,
+                "tie": 0,
+                "dropped": 0.8987426624727002,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 29,
+              "unsafe": 24,
+              "missed": 1170,
+              "predicted": 0.6824836579775992,
+              "grid": {
+                "gain": -0.504,
+                "better": 5,
+                "worse": 24,
+                "further": 20,
+                "tie": 6,
+                "dropped": 0.8091428571428572,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.5452718763208656,
+                "better": 5,
+                "worse": 24,
+                "further": 21,
+                "tie": 0,
+                "dropped": 1.012406307696682,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": -0.8137142857142857,
+                "lo": -2.2457142857142856,
+                "hi": 0.6011428571428571
+              },
+              "raw": {
+                "mean": -0.9780804231607223,
+                "lo": -2.430117387825995,
+                "hi": 0.5227860912741744
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.054857142857142854,
+                "lo": -0.216,
+                "hi": 0.3222857142857143
+              },
+              "raw": {
+                "mean": 0.1133000334726768,
+                "lo": -0.19627910617614505,
+                "hi": 0.4127393414297503
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": -0.08571428571428572,
+                "lo": -0.22857142857142856,
+                "hi": 0.02857142857142857
+              },
+              "raw": {
+                "mean": -0.07933776068802126,
+                "lo": -0.22777771120800397,
+                "hi": 0.05277034146501397
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": -0.004571428571428572,
+                "lo": -0.23885714285714285,
+                "hi": 0.22171428571428572
+              },
+              "raw": {
+                "mean": 0.03432588453596015,
+                "lo": -0.22776224859003838,
+                "hi": 0.29134304922416465
+              }
+            }
+          }
+        },
+        "midHigh": {
+          "n": 1194,
+          "safe": 105,
+          "brier": 0.21260996558598483,
+          "policies": {
+            "original": {
+              "cuts": 136,
+              "unsafe": 136,
+              "missed": 105,
+              "predicted": 0.5359479016544754,
+              "grid": {
+                "gain": -5.695142378559464,
+                "better": 0,
+                "worse": 136,
+                "further": 136,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": -5.882283535723258,
+                "better": 0,
+                "worse": 136,
+                "further": 136,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 1,
+              "unsafe": 1,
+              "missed": 105,
+              "predicted": 0.7934519176258353,
+              "grid": {
+                "gain": -0.04187604690117253,
+                "better": 0,
+                "worse": 1,
+                "further": 1,
+                "tie": 0,
+                "dropped": -5.653266331658291,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.0406528429462655,
+                "better": 0,
+                "worse": 1,
+                "further": 1,
+                "tie": 0,
+                "dropped": -5.8416306927769925,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 202,
+              "unsafe": 202,
+              "missed": 105,
+              "predicted": 0.5437392698759034,
+              "grid": {
+                "gain": -8.386934673366834,
+                "better": 1,
+                "worse": 201,
+                "further": 199,
+                "tie": 9,
+                "dropped": -1.5494137353433837,
+                "added": -4.241206030150754
+              },
+              "raw": {
+                "gain": -8.45876087226055,
+                "better": 0,
+                "worse": 202,
+                "further": 199,
+                "tie": 0,
+                "dropped": -1.6204215659770964,
+                "added": -4.196898902514386
+              }
+            },
+            "summary": {
+              "cuts": 2,
+              "unsafe": 2,
+              "missed": 105,
+              "predicted": 0.7054082706830308,
+              "grid": {
+                "gain": -0.08375209380234507,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": -5.611390284757119,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.07883698059961282,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": -5.803446555123644,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 3,
+              "unsafe": 3,
+              "missed": 105,
+              "predicted": 0.6943435459817074,
+              "grid": {
+                "gain": -0.12562814070351758,
+                "better": 0,
+                "worse": 3,
+                "further": 3,
+                "tie": 0,
+                "dropped": -5.569514237855946,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.1296691737786664,
+                "better": 0,
+                "worse": 3,
+                "further": 3,
+                "tie": 0,
+                "dropped": -5.752614361944592,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 2,
+              "unsafe": 2,
+              "missed": 105,
+              "predicted": 0.7054082706830308,
+              "grid": {
+                "gain": -0.08375209380234507,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": -5.611390284757119,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.07883698059961282,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": -5.803446555123644,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 5.653266331658291,
+                "lo": 4.773869346733668,
+                "hi": 6.574539363484087
+              },
+              "raw": {
+                "mean": 5.8416306927769925,
+                "lo": 4.9336019012514605,
+                "hi": 6.809967300466968
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0.04187604690117253,
+                "lo": 0,
+                "hi": 0.12562814070351758
+              },
+              "raw": {
+                "mean": 0.03818413765334733,
+                "lo": 0,
+                "hi": 0.11455241296004198
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": 0.08375209380234507,
+                "lo": 0,
+                "hi": 0.20938023450586266
+              },
+              "raw": {
+                "mean": 0.08901633083240092,
+                "lo": 0,
+                "hi": 0.22270711710674468
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": 0.04187604690117253,
+                "lo": 0,
+                "hi": 0.12562814070351758
+              },
+              "raw": {
+                "mean": 0.03818413765334733,
+                "lo": 0,
+                "hi": 0.11455241296004198
+              }
+            }
+          }
+        },
+        "upper": {
+          "n": 148,
+          "safe": 1,
+          "brier": 0.15734311937909082,
+          "policies": {
+            "original": {
+              "cuts": 2,
+              "unsafe": 2,
+              "missed": 1,
+              "predicted": 0.5829132577350109,
+              "grid": {
+                "gain": -0.6756756756756757,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": -0.7058827468436915,
+                "better": 0,
+                "worse": 2,
+                "further": 2,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.6756756756756757,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.7058827468436915,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 11,
+              "unsafe": 11,
+              "missed": 1,
+              "predicted": 0.5345829169787826,
+              "grid": {
+                "gain": -3.7162162162162162,
+                "better": 0,
+                "worse": 11,
+                "further": 11,
+                "tie": 0,
+                "dropped": 0,
+                "added": -3.0405405405405403
+              },
+              "raw": {
+                "gain": -3.477054641200903,
+                "better": 0,
+                "worse": 11,
+                "further": 11,
+                "tie": 0,
+                "dropped": 0,
+                "added": -2.7711718943572112
+              }
+            },
+            "summary": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.6756756756756757,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.7058827468436915,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.6756756756756757,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.7058827468436915,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 1,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.6756756756756757,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": -0.7058827468436915,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 0.6756756756756757,
+                "lo": 0,
+                "hi": 1.6891891891891893
+              },
+              "raw": {
+                "mean": 0.7058827468436915,
+                "lo": 0,
+                "hi": 1.7840284995530953
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              },
+              "raw": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              },
+              "raw": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              },
+              "raw": {
+                "mean": 0,
+                "lo": 0,
+                "hi": 0
+              }
+            }
+          }
+        },
+        "high": {
+          "n": 53,
+          "safe": 0,
+          "brier": 0.07942437802213881,
+          "policies": {
+            "original": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "strict": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "equal": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "summary": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "clock": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            },
+            "simple": {
+              "cuts": 0,
+              "unsafe": 0,
+              "missed": 0,
+              "predicted": null,
+              "grid": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              },
+              "raw": {
+                "gain": 0,
+                "better": 0,
+                "worse": 0,
+                "further": 0,
+                "tie": 0,
+                "dropped": 0,
+                "added": 0
+              }
+            }
+          },
+          "paired": {
+            "original": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            },
+            "summary": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            },
+            "clock": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            },
+            "simple": {
+              "grid": {
+                "mean": 0
+              },
+              "raw": {
+                "mean": 0
+              }
+            }
+          }
+        }
+      },
+      "pass": false
+    }
+  }
+}

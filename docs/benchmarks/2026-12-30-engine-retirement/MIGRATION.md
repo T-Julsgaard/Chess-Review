@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E503](../../../research/experiments/E503-first-step-safety/RESULT.md) rejected the first-step safety model. Timed cuts
+  fell from 1,247 to 86, but 24 of those started low or equal.
+  Plain cuts fell from 1,289 to 33 with nine starting low or equal.
+  Same-volume comparisons did not rescue either branch.
+
 * [E502](../../../research/experiments/E502-rank-quotas/RESULT.md) rules out retaining the same count of first cuts
   per displayed rank and control. Even with the actual answers, 455
   of 1,247 would need skipping to protect each player on both scales.
