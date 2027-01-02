@@ -1,0 +1,3223 @@
+{
+  "policy": {
+    "fixed": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 10,
+          "restored": 0,
+          "clean": {
+            "n": 3,
+            "raw": 6,
+            "matched": 3,
+            "withdrawn": 3,
+            "restored": 0,
+            "supported": 2
+          },
+          "other": {
+            "n": 3,
+            "raw": 6,
+            "matched": 3,
+            "withdrawn": 3,
+            "restored": 0,
+            "supported": 1
+          },
+          "regret": 3,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 10,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 38,
+          "restored": 0,
+          "clean": {
+            "n": 3,
+            "raw": 29,
+            "matched": 3,
+            "withdrawn": 26,
+            "restored": 0,
+            "supported": 20
+          },
+          "other": {
+            "n": 22,
+            "raw": 53,
+            "matched": 22,
+            "withdrawn": 31,
+            "restored": 0,
+            "supported": 21
+          },
+          "regret": 31,
+          "vsFixed": 0,
+          "vsGlobal": -5,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 38,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 5,
+            "matched": 0,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 2,
+            "raw": 9,
+            "matched": 2,
+            "withdrawn": 7,
+            "restored": 0,
+            "supported": 4
+          },
+          "regret": 7,
+          "vsFixed": 0,
+          "vsGlobal": -2,
+          "vsMatched": 0
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 202,
+          "restored": 0,
+          "clean": {
+            "n": 30,
+            "raw": 36,
+            "matched": 29,
+            "withdrawn": 6,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 74,
+            "raw": 79,
+            "matched": 72,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "regret": 5,
+          "vsFixed": 0,
+          "vsGlobal": 1,
+          "vsMatched": 1
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 202,
+          "restored": 0,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 6,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 18,
+            "raw": 19,
+            "matched": 18,
+            "withdrawn": 1,
+            "restored": 0,
+            "supported": 1
+          },
+          "regret": 1,
+          "vsFixed": 0,
+          "vsGlobal": -1,
+          "vsMatched": -1
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 396,
+          "restored": 0,
+          "clean": {
+            "n": 51,
+            "raw": 86,
+            "matched": 50,
+            "withdrawn": 35,
+            "restored": 0,
+            "supported": 26
+          },
+          "other": {
+            "n": 144,
+            "raw": 183,
+            "matched": 142,
+            "withdrawn": 39,
+            "restored": 0,
+            "supported": 26
+          },
+          "regret": 39,
+          "vsFixed": 0,
+          "vsGlobal": -4,
+          "vsMatched": 1
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 396,
+          "restored": 0,
+          "clean": {
+            "n": 10,
+            "raw": 15,
+            "matched": 9,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 32,
+            "raw": 40,
+            "matched": 32,
+            "withdrawn": 8,
+            "restored": 0,
+            "supported": 5
+          },
+          "regret": 8,
+          "vsFixed": 0,
+          "vsGlobal": -3,
+          "vsMatched": -1
+        }
+      }
+    },
+    "primary": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 11,
+          "restored": 1,
+          "clean": {
+            "n": 3,
+            "raw": 6,
+            "matched": 3,
+            "withdrawn": 3,
+            "restored": 0,
+            "supported": 2
+          },
+          "other": {
+            "n": 3,
+            "raw": 6,
+            "matched": 4,
+            "withdrawn": 3,
+            "restored": 0,
+            "supported": 1
+          },
+          "regret": 3,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": -1
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 11,
+          "restored": 1,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 44,
+          "restored": 6,
+          "clean": {
+            "n": 5,
+            "raw": 29,
+            "matched": 5,
+            "withdrawn": 26,
+            "restored": 2,
+            "supported": 20
+          },
+          "other": {
+            "n": 23,
+            "raw": 53,
+            "matched": 24,
+            "withdrawn": 31,
+            "restored": 1,
+            "supported": 21
+          },
+          "regret": 32,
+          "vsFixed": -1,
+          "vsGlobal": -6,
+          "vsMatched": -1
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 44,
+          "restored": 6,
+          "clean": {
+            "n": 0,
+            "raw": 5,
+            "matched": 1,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 3,
+            "raw": 9,
+            "matched": 2,
+            "withdrawn": 7,
+            "restored": 1,
+            "supported": 4
+          },
+          "regret": 6,
+          "vsFixed": 1,
+          "vsGlobal": -1,
+          "vsMatched": 2
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 204,
+          "restored": 2,
+          "clean": {
+            "n": 30,
+            "raw": 36,
+            "matched": 30,
+            "withdrawn": 6,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 75,
+            "raw": 79,
+            "matched": 73,
+            "withdrawn": 5,
+            "restored": 1,
+            "supported": 4
+          },
+          "regret": 4,
+          "vsFixed": 1,
+          "vsGlobal": 2,
+          "vsMatched": 2
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 204,
+          "restored": 2,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 6,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 18,
+            "raw": 19,
+            "matched": 18,
+            "withdrawn": 1,
+            "restored": 0,
+            "supported": 1
+          },
+          "regret": 1,
+          "vsFixed": 0,
+          "vsGlobal": -1,
+          "vsMatched": -1
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 405,
+          "restored": 9,
+          "clean": {
+            "n": 53,
+            "raw": 86,
+            "matched": 53,
+            "withdrawn": 35,
+            "restored": 2,
+            "supported": 26
+          },
+          "other": {
+            "n": 146,
+            "raw": 183,
+            "matched": 146,
+            "withdrawn": 39,
+            "restored": 2,
+            "supported": 26
+          },
+          "regret": 39,
+          "vsFixed": 0,
+          "vsGlobal": -4,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 405,
+          "restored": 9,
+          "clean": {
+            "n": 10,
+            "raw": 15,
+            "matched": 10,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 33,
+            "raw": 40,
+            "matched": 32,
+            "withdrawn": 8,
+            "restored": 1,
+            "supported": 5
+          },
+          "regret": 7,
+          "vsFixed": 1,
+          "vsGlobal": -2,
+          "vsMatched": 1
+        }
+      }
+    },
+    "severe": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 21,
+          "restored": 11,
+          "clean": {
+            "n": 6,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 2
+          },
+          "other": {
+            "n": 6,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 1
+          },
+          "regret": 3,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 21,
+          "restored": 11,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 140,
+          "restored": 102,
+          "clean": {
+            "n": 29,
+            "raw": 29,
+            "matched": 29,
+            "withdrawn": 26,
+            "restored": 26,
+            "supported": 20
+          },
+          "other": {
+            "n": 53,
+            "raw": 53,
+            "matched": 53,
+            "withdrawn": 31,
+            "restored": 31,
+            "supported": 21
+          },
+          "regret": 26,
+          "vsFixed": 5,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 140,
+          "restored": 102,
+          "clean": {
+            "n": 5,
+            "raw": 5,
+            "matched": 5,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 9,
+            "raw": 9,
+            "matched": 9,
+            "withdrawn": 7,
+            "restored": 7,
+            "supported": 4
+          },
+          "regret": 5,
+          "vsFixed": 2,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 227,
+          "restored": 25,
+          "clean": {
+            "n": 36,
+            "raw": 36,
+            "matched": 36,
+            "withdrawn": 6,
+            "restored": 6,
+            "supported": 4
+          },
+          "other": {
+            "n": 79,
+            "raw": 79,
+            "matched": 79,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "regret": 6,
+          "vsFixed": -1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 227,
+          "restored": 25,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 7,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 19,
+            "raw": 19,
+            "matched": 19,
+            "withdrawn": 1,
+            "restored": 1,
+            "supported": 1
+          },
+          "regret": 0,
+          "vsFixed": 1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 534,
+          "restored": 138,
+          "clean": {
+            "n": 86,
+            "raw": 86,
+            "matched": 86,
+            "withdrawn": 35,
+            "restored": 35,
+            "supported": 26
+          },
+          "other": {
+            "n": 183,
+            "raw": 183,
+            "matched": 183,
+            "withdrawn": 39,
+            "restored": 39,
+            "supported": 26
+          },
+          "regret": 35,
+          "vsFixed": 4,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 534,
+          "restored": 138,
+          "clean": {
+            "n": 15,
+            "raw": 15,
+            "matched": 15,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 40,
+            "raw": 40,
+            "matched": 40,
+            "withdrawn": 8,
+            "restored": 8,
+            "supported": 5
+          },
+          "regret": 5,
+          "vsFixed": 3,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      }
+    },
+    "mate": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 11,
+          "restored": 1,
+          "clean": {
+            "n": 3,
+            "raw": 6,
+            "matched": 3,
+            "withdrawn": 3,
+            "restored": 0,
+            "supported": 2
+          },
+          "other": {
+            "n": 3,
+            "raw": 6,
+            "matched": 4,
+            "withdrawn": 3,
+            "restored": 0,
+            "supported": 1
+          },
+          "regret": 3,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": -1
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 11,
+          "restored": 1,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 48,
+          "restored": 10,
+          "clean": {
+            "n": 5,
+            "raw": 29,
+            "matched": 6,
+            "withdrawn": 26,
+            "restored": 2,
+            "supported": 20
+          },
+          "other": {
+            "n": 26,
+            "raw": 53,
+            "matched": 25,
+            "withdrawn": 31,
+            "restored": 4,
+            "supported": 21
+          },
+          "regret": 29,
+          "vsFixed": 2,
+          "vsGlobal": -3,
+          "vsMatched": 2
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 48,
+          "restored": 10,
+          "clean": {
+            "n": 0,
+            "raw": 5,
+            "matched": 2,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 2,
+            "raw": 9,
+            "matched": 2,
+            "withdrawn": 7,
+            "restored": 0,
+            "supported": 4
+          },
+          "regret": 7,
+          "vsFixed": 0,
+          "vsGlobal": -2,
+          "vsMatched": 2
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 204,
+          "restored": 2,
+          "clean": {
+            "n": 32,
+            "raw": 36,
+            "matched": 30,
+            "withdrawn": 6,
+            "restored": 2,
+            "supported": 4
+          },
+          "other": {
+            "n": 74,
+            "raw": 79,
+            "matched": 73,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "regret": 7,
+          "vsFixed": -2,
+          "vsGlobal": -1,
+          "vsMatched": -1
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 204,
+          "restored": 2,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 6,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 18,
+            "raw": 19,
+            "matched": 18,
+            "withdrawn": 1,
+            "restored": 0,
+            "supported": 1
+          },
+          "regret": 1,
+          "vsFixed": 0,
+          "vsGlobal": -1,
+          "vsMatched": -1
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 409,
+          "restored": 13,
+          "clean": {
+            "n": 55,
+            "raw": 86,
+            "matched": 54,
+            "withdrawn": 35,
+            "restored": 4,
+            "supported": 26
+          },
+          "other": {
+            "n": 148,
+            "raw": 183,
+            "matched": 147,
+            "withdrawn": 39,
+            "restored": 4,
+            "supported": 26
+          },
+          "regret": 39,
+          "vsFixed": 0,
+          "vsGlobal": -4,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 409,
+          "restored": 13,
+          "clean": {
+            "n": 10,
+            "raw": 15,
+            "matched": 11,
+            "withdrawn": 5,
+            "restored": 0,
+            "supported": 4
+          },
+          "other": {
+            "n": 32,
+            "raw": 40,
+            "matched": 32,
+            "withdrawn": 8,
+            "restored": 0,
+            "supported": 5
+          },
+          "regret": 8,
+          "vsFixed": 0,
+          "vsGlobal": -3,
+          "vsMatched": 1
+        }
+      }
+    },
+    "repeat": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 19,
+          "restored": 9,
+          "clean": {
+            "n": 5,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 2,
+            "supported": 2
+          },
+          "other": {
+            "n": 6,
+            "raw": 6,
+            "matched": 4,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 1
+          },
+          "regret": 2,
+          "vsFixed": 1,
+          "vsGlobal": 1,
+          "vsMatched": 3
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 19,
+          "restored": 9,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 120,
+          "restored": 82,
+          "clean": {
+            "n": 24,
+            "raw": 29,
+            "matched": 25,
+            "withdrawn": 26,
+            "restored": 21,
+            "supported": 20
+          },
+          "other": {
+            "n": 46,
+            "raw": 53,
+            "matched": 45,
+            "withdrawn": 31,
+            "restored": 24,
+            "supported": 21
+          },
+          "regret": 28,
+          "vsFixed": 3,
+          "vsGlobal": -2,
+          "vsMatched": 2
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 120,
+          "restored": 82,
+          "clean": {
+            "n": 4,
+            "raw": 5,
+            "matched": 5,
+            "withdrawn": 5,
+            "restored": 4,
+            "supported": 4
+          },
+          "other": {
+            "n": 9,
+            "raw": 9,
+            "matched": 7,
+            "withdrawn": 7,
+            "restored": 7,
+            "supported": 4
+          },
+          "regret": 4,
+          "vsFixed": 3,
+          "vsGlobal": 1,
+          "vsMatched": 3
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 223,
+          "restored": 21,
+          "clean": {
+            "n": 35,
+            "raw": 36,
+            "matched": 36,
+            "withdrawn": 6,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 78,
+            "raw": 79,
+            "matched": 79,
+            "withdrawn": 5,
+            "restored": 4,
+            "supported": 4
+          },
+          "regret": 6,
+          "vsFixed": -1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 223,
+          "restored": 21,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 7,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 19,
+            "raw": 19,
+            "matched": 19,
+            "withdrawn": 1,
+            "restored": 1,
+            "supported": 1
+          },
+          "regret": 0,
+          "vsFixed": 1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 508,
+          "restored": 112,
+          "clean": {
+            "n": 79,
+            "raw": 86,
+            "matched": 82,
+            "withdrawn": 35,
+            "restored": 28,
+            "supported": 26
+          },
+          "other": {
+            "n": 175,
+            "raw": 183,
+            "matched": 173,
+            "withdrawn": 39,
+            "restored": 31,
+            "supported": 26
+          },
+          "regret": 36,
+          "vsFixed": 3,
+          "vsGlobal": -1,
+          "vsMatched": 5
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 508,
+          "restored": 112,
+          "clean": {
+            "n": 14,
+            "raw": 15,
+            "matched": 15,
+            "withdrawn": 5,
+            "restored": 4,
+            "supported": 4
+          },
+          "other": {
+            "n": 40,
+            "raw": 40,
+            "matched": 38,
+            "withdrawn": 8,
+            "restored": 8,
+            "supported": 5
+          },
+          "regret": 4,
+          "vsFixed": 4,
+          "vsGlobal": 1,
+          "vsMatched": 3
+        }
+      }
+    },
+    "anyJoint": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 21,
+          "restored": 11,
+          "clean": {
+            "n": 6,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 2
+          },
+          "other": {
+            "n": 6,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 1
+          },
+          "regret": 3,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 21,
+          "restored": 11,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 140,
+          "restored": 102,
+          "clean": {
+            "n": 29,
+            "raw": 29,
+            "matched": 29,
+            "withdrawn": 26,
+            "restored": 26,
+            "supported": 20
+          },
+          "other": {
+            "n": 53,
+            "raw": 53,
+            "matched": 53,
+            "withdrawn": 31,
+            "restored": 31,
+            "supported": 21
+          },
+          "regret": 26,
+          "vsFixed": 5,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 140,
+          "restored": 102,
+          "clean": {
+            "n": 5,
+            "raw": 5,
+            "matched": 5,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 9,
+            "raw": 9,
+            "matched": 9,
+            "withdrawn": 7,
+            "restored": 7,
+            "supported": 4
+          },
+          "regret": 5,
+          "vsFixed": 2,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 227,
+          "restored": 25,
+          "clean": {
+            "n": 36,
+            "raw": 36,
+            "matched": 36,
+            "withdrawn": 6,
+            "restored": 6,
+            "supported": 4
+          },
+          "other": {
+            "n": 79,
+            "raw": 79,
+            "matched": 79,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "regret": 6,
+          "vsFixed": -1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 227,
+          "restored": 25,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 7,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 19,
+            "raw": 19,
+            "matched": 19,
+            "withdrawn": 1,
+            "restored": 1,
+            "supported": 1
+          },
+          "regret": 0,
+          "vsFixed": 1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 534,
+          "restored": 138,
+          "clean": {
+            "n": 86,
+            "raw": 86,
+            "matched": 86,
+            "withdrawn": 35,
+            "restored": 35,
+            "supported": 26
+          },
+          "other": {
+            "n": 183,
+            "raw": 183,
+            "matched": 183,
+            "withdrawn": 39,
+            "restored": 39,
+            "supported": 26
+          },
+          "regret": 35,
+          "vsFixed": 4,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 534,
+          "restored": 138,
+          "clean": {
+            "n": 15,
+            "raw": 15,
+            "matched": 15,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 40,
+            "raw": 40,
+            "matched": 40,
+            "withdrawn": 8,
+            "restored": 8,
+            "supported": 5
+          },
+          "regret": 5,
+          "vsFixed": 3,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      }
+    },
+    "global": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "volume": 21,
+          "restored": 11,
+          "clean": {
+            "n": 6,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 2
+          },
+          "other": {
+            "n": 6,
+            "raw": 6,
+            "matched": 6,
+            "withdrawn": 3,
+            "restored": 3,
+            "supported": 1
+          },
+          "regret": 3,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 6,
+          "volume": 21,
+          "restored": 11,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "volume": 140,
+          "restored": 102,
+          "clean": {
+            "n": 29,
+            "raw": 29,
+            "matched": 29,
+            "withdrawn": 26,
+            "restored": 26,
+            "supported": 20
+          },
+          "other": {
+            "n": 53,
+            "raw": 53,
+            "matched": 53,
+            "withdrawn": 31,
+            "restored": 31,
+            "supported": 21
+          },
+          "regret": 26,
+          "vsFixed": 5,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 40,
+          "volume": 140,
+          "restored": 102,
+          "clean": {
+            "n": 5,
+            "raw": 5,
+            "matched": 5,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 9,
+            "raw": 9,
+            "matched": 9,
+            "withdrawn": 7,
+            "restored": 7,
+            "supported": 4
+          },
+          "regret": 5,
+          "vsFixed": 2,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "volume": 227,
+          "restored": 25,
+          "clean": {
+            "n": 36,
+            "raw": 36,
+            "matched": 36,
+            "withdrawn": 6,
+            "restored": 6,
+            "supported": 4
+          },
+          "other": {
+            "n": 79,
+            "raw": 79,
+            "matched": 79,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "regret": 6,
+          "vsFixed": -1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 103,
+          "volume": 227,
+          "restored": 25,
+          "clean": {
+            "n": 7,
+            "raw": 7,
+            "matched": 7,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 19,
+            "raw": 19,
+            "matched": 19,
+            "withdrawn": 1,
+            "restored": 1,
+            "supported": 1
+          },
+          "regret": 0,
+          "vsFixed": 1,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 14,
+            "raw": 14,
+            "matched": 14,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 42,
+            "raw": 42,
+            "matched": 42,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 54,
+          "volume": 132,
+          "restored": 0,
+          "clean": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 10,
+            "raw": 10,
+            "matched": 10,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "upper": {
+        "all": {
+          "pairs": 100,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 1,
+            "raw": 1,
+            "matched": 1,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 3,
+            "raw": 3,
+            "matched": 3,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 18,
+          "volume": 14,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "high": {
+        "all": {
+          "pairs": 68,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 12,
+          "volume": 4,
+          "restored": 0,
+          "clean": {
+            "n": 0,
+            "raw": 0,
+            "matched": 0,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "other": {
+            "n": 2,
+            "raw": 2,
+            "matched": 2,
+            "withdrawn": 0,
+            "restored": 0,
+            "supported": 0
+          },
+          "regret": 0,
+          "vsFixed": 0,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      },
+      "under2000": {
+        "all": {
+          "pairs": 1178,
+          "volume": 534,
+          "restored": 138,
+          "clean": {
+            "n": 86,
+            "raw": 86,
+            "matched": 86,
+            "withdrawn": 35,
+            "restored": 35,
+            "supported": 26
+          },
+          "other": {
+            "n": 183,
+            "raw": 183,
+            "matched": 183,
+            "withdrawn": 39,
+            "restored": 39,
+            "supported": 26
+          },
+          "regret": 35,
+          "vsFixed": 4,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        },
+        "exceptional": {
+          "pairs": 221,
+          "volume": 534,
+          "restored": 138,
+          "clean": {
+            "n": 15,
+            "raw": 15,
+            "matched": 15,
+            "withdrawn": 5,
+            "restored": 5,
+            "supported": 4
+          },
+          "other": {
+            "n": 40,
+            "raw": 40,
+            "matched": 40,
+            "withdrawn": 8,
+            "restored": 8,
+            "supported": 5
+          },
+          "regret": 5,
+          "vsFixed": 3,
+          "vsGlobal": 0,
+          "vsMatched": 0
+        }
+      }
+    }
+  },
+  "metrics": {
+    "below": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 38,
+        "players": 38,
+        "weightedN": 0,
+        "weightedD": 38,
+        "effective": 38,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 6,
+        "players": 6,
+        "weightedN": 0,
+        "weightedD": 6,
+        "effective": 6,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 45,
+        "players": 45,
+        "weightedN": 0,
+        "weightedD": 45,
+        "effective": 45,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 3,
+        "d": 6,
+        "players": 6,
+        "weightedN": 3,
+        "weightedD": 6,
+        "effective": 6,
+        "rate": 0.5,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 2,
+        "d": 2,
+        "players": 2,
+        "weightedN": 2,
+        "weightedD": 2,
+        "effective": 2,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 81,
+        "d": 135,
+        "players": 45,
+        "weightedN": 81,
+        "weightedD": 135,
+        "effective": 45,
+        "rate": 0.6
+      },
+      "peer.low": {
+        "n": 11,
+        "d": 135,
+        "players": 45,
+        "weightedN": 11,
+        "weightedD": 135,
+        "effective": 45,
+        "rate": 0.08148148148148149
+      },
+      "peer.all.net": {
+        "n": 1,
+        "d": 38,
+        "players": 38,
+        "weightedN": 1,
+        "weightedD": 38,
+        "effective": 38,
+        "rate": 0.02631578947368421
+      }
+    },
+    "lower": {
+      "vs.legacy.all.net": {
+        "n": -3,
+        "d": 232,
+        "players": 232,
+        "weightedN": -3,
+        "weightedD": 232,
+        "effective": 232,
+        "rate": -0.01293103448275862,
+        "ci": [
+          -0.04185022026431718,
+          0.014767932489451477
+        ]
+      },
+      "vs.legacy.exceptional.net": {
+        "n": -0.5,
+        "d": 40,
+        "players": 40,
+        "weightedN": -0.5,
+        "weightedD": 40,
+        "effective": 40,
+        "rate": -0.0125,
+        "ci": [
+          -0.07894736842105263,
+          0.05263157894736842
+        ]
+      },
+      "vs.legacy.lowTwice": {
+        "n": -18,
+        "d": 322,
+        "players": 322,
+        "weightedN": -18,
+        "weightedD": 322,
+        "effective": 322,
+        "rate": -0.055900621118012424,
+        "ci": [
+          -0.08385093167701864,
+          -0.031055900621118012
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 23,
+        "d": 53,
+        "players": 53,
+        "weightedN": 23,
+        "weightedD": 53,
+        "effective": 53,
+        "rate": 0.4339622641509434,
+        "ci": [
+          0.3,
+          0.5686274509803921
+        ]
+      },
+      "kept.all.cleanerHigh": {
+        "n": 4,
+        "d": 4,
+        "players": 4,
+        "weightedN": 4,
+        "weightedD": 4,
+        "effective": 4,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 768,
+        "d": 966,
+        "players": 322,
+        "weightedN": 768,
+        "weightedD": 966,
+        "effective": 322,
+        "rate": 0.7950310559006211
+      },
+      "peer.low": {
+        "n": 44,
+        "d": 966,
+        "players": 322,
+        "weightedN": 44,
+        "weightedD": 966,
+        "effective": 322,
+        "rate": 0.045548654244306416
+      },
+      "peer.all.net": {
+        "n": 8,
+        "d": 232,
+        "players": 232,
+        "weightedN": 8,
+        "weightedD": 232,
+        "effective": 232,
+        "rate": 0.034482758620689655
+      }
+    },
+    "midLow": {
+      "vs.legacy.all.net": {
+        "n": 1,
+        "d": 459,
+        "players": 459,
+        "weightedN": 3.234666666666667,
+        "weightedD": 1484.7120000000002,
+        "effective": 458.99999999999665,
+        "rate": 0.0021786492374727667,
+        "ci": [
+          -0.003348214285714287,
+          0.008438818565400836
+        ]
+      },
+      "vs.legacy.exceptional.net": {
+        "n": -0.5,
+        "d": 103,
+        "players": 103,
+        "weightedN": -1.6173333333333333,
+        "weightedD": 333.1706666666669,
+        "effective": 103.00000000000043,
+        "rate": -0.004854368932038832,
+        "ci": [
+          -0.01595744680851063,
+          0
+        ]
+      },
+      "vs.legacy.lowTwice": {
+        "n": -6,
+        "d": 750,
+        "players": 750,
+        "weightedN": -19.407999999999998,
+        "weightedD": 2426.0000000000173,
+        "effective": 750.0000000000024,
+        "rate": -0.007999999999999943,
+        "ci": [
+          -0.014666666666666562,
+          -0.0026666666666666475
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 75,
+        "d": 79,
+        "players": 79,
+        "weightedN": 242.60000000000016,
+        "weightedD": 255.53866666666684,
+        "effective": 79.00000000000027,
+        "rate": 0.9493670886075949,
+        "ci": [
+          0.8969072164948454,
+          0.9886363636363636
+        ]
+      },
+      "kept.all.cleanerHigh": {
+        "n": 23,
+        "d": 23,
+        "players": 23,
+        "weightedN": 74.39733333333336,
+        "weightedD": 74.39733333333336,
+        "effective": 23.000000000000018,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 1952,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 6314.069333333315,
+        "weightedD": 7277.99999999994,
+        "effective": 749.9999999999901,
+        "rate": 0.8675555555555602
+      },
+      "peer.low": {
+        "n": 204,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 659.8719999999983,
+        "weightedD": 7277.99999999994,
+        "effective": 749.9999999999901,
+        "rate": 0.09066666666666717
+      },
+      "peer.all.net": {
+        "n": 30,
+        "d": 459,
+        "players": 459,
+        "weightedN": 97.04000000000006,
+        "weightedD": 1484.7120000000002,
+        "effective": 458.99999999999665,
+        "rate": 0.06535947712418304
+      }
+    },
+    "midHigh": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 349,
+        "players": 349,
+        "weightedN": 0,
+        "weightedD": 1487.2053333333404,
+        "effective": 349.0000000000019,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 54,
+        "players": 54,
+        "weightedN": 0,
+        "weightedD": 230.11200000000025,
+        "effective": 54.00000000000009,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 750,
+        "players": 750,
+        "weightedN": 0,
+        "weightedD": 3196.000000000021,
+        "effective": 750.0000000000155,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 42,
+        "d": 42,
+        "players": 42,
+        "weightedN": 178.97600000000017,
+        "weightedD": 178.97600000000017,
+        "effective": 42.00000000000006,
+        "rate": 1,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 20,
+        "d": 20,
+        "players": 20,
+        "weightedN": 85.22666666666669,
+        "weightedD": 85.22666666666669,
+        "effective": 20,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 2068,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 8812.437333333244,
+        "weightedD": 9587.999999999874,
+        "effective": 749.9999999999907,
+        "rate": 0.9191111111111139
+      },
+      "peer.low": {
+        "n": 132,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 562.4959999999993,
+        "weightedD": 9587.999999999874,
+        "effective": 749.9999999999907,
+        "rate": 0.05866666666666736
+      },
+      "peer.all.net": {
+        "n": 19,
+        "d": 349,
+        "players": 349,
+        "weightedN": 80.96533333333338,
+        "weightedD": 1487.2053333333404,
+        "effective": 349.0000000000019,
+        "rate": 0.05444126074498545
+      }
+    },
+    "upper": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 100,
+        "players": 100,
+        "weightedN": 0,
+        "weightedD": 446.8888888888895,
+        "effective": 100.00000000000011,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 18,
+        "players": 18,
+        "weightedN": 0,
+        "weightedD": 80.44,
+        "effective": 17.999999999999996,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 266,
+        "players": 266,
+        "weightedN": 0,
+        "weightedD": 1188.724444444438,
+        "effective": 265.99999999999676,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 3,
+        "d": 3,
+        "players": 3,
+        "weightedN": 13.406666666666666,
+        "weightedD": 13.406666666666666,
+        "effective": 3.0000000000000004,
+        "rate": 1,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 7,
+        "d": 7,
+        "players": 7,
+        "weightedN": 31.282222222222217,
+        "weightedD": 31.282222222222217,
+        "effective": 6.999999999999999,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 767,
+        "d": 798,
+        "players": 266,
+        "weightedN": 3427.6377777777893,
+        "weightedD": 3566.1733333333477,
+        "effective": 266.0000000000039,
+        "rate": 0.9611528822055131
+      },
+      "peer.low": {
+        "n": 14,
+        "d": 798,
+        "players": 266,
+        "weightedN": 62.564444444444455,
+        "weightedD": 3566.1733333333477,
+        "effective": 266.0000000000039,
+        "rate": 0.01754385964912274
+      },
+      "peer.all.net": {
+        "n": 2.5,
+        "d": 100,
+        "players": 100,
+        "weightedN": 11.17222222222222,
+        "weightedD": 446.8888888888895,
+        "effective": 100.00000000000011,
+        "rate": 0.024999999999999963
+      }
+    },
+    "high": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 68,
+        "players": 68,
+        "weightedN": 0,
+        "weightedD": 303.88444444444474,
+        "effective": 68.00000000000011,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 12,
+        "players": 12,
+        "weightedN": 0,
+        "weightedD": 53.62666666666667,
+        "effective": 12.000000000000005,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 184,
+        "players": 184,
+        "weightedN": 0,
+        "weightedD": 822.275555555553,
+        "effective": 183.9999999999993,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 2,
+        "d": 2,
+        "players": 2,
+        "weightedN": 8.937777777777777,
+        "weightedD": 8.937777777777777,
+        "effective": 2,
+        "rate": 1,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 9,
+        "d": 9,
+        "players": 9,
+        "weightedN": 40.22,
+        "weightedD": 40.22,
+        "effective": 9.000000000000002,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 538,
+        "d": 552,
+        "players": 184,
+        "weightedN": 2404.2622222222285,
+        "weightedD": 2466.826666666674,
+        "effective": 184.00000000000205,
+        "rate": 0.9746376811594198
+      },
+      "peer.low": {
+        "n": 4,
+        "d": 552,
+        "players": 184,
+        "weightedN": 17.875555555555554,
+        "weightedD": 2466.826666666674,
+        "effective": 184.00000000000205,
+        "rate": 0.0072463768115941804
+      },
+      "peer.all.net": {
+        "n": 4.5,
+        "d": 68,
+        "players": 68,
+        "weightedN": 20.11,
+        "weightedD": 303.88444444444474,
+        "effective": 68.00000000000011,
+        "rate": 0.06617647058823523
+      }
+    },
+    "under2000": {
+      "vs.legacy.all.net": {
+        "n": -2,
+        "d": 1178,
+        "players": 1178,
+        "weightedN": 0.23466666666666702,
+        "weightedD": 3688.8062222222356,
+        "effective": 1014.9300100051141,
+        "rate": 0.00006361588344027937,
+        "ci": [
+          -0.0030008977315623955,
+          0.003088193328720581
+        ]
+      },
+      "vs.legacy.exceptional.net": {
+        "n": -1,
+        "d": 221,
+        "players": 221,
+        "weightedN": -2.1173333333333333,
+        "weightedD": 689.7226666666683,
+        "effective": 193.0861193432001,
+        "rate": -0.0030698328990202755,
+        "ci": [
+          -0.009432779237853607,
+          0.002164672922731758
+        ]
+      },
+      "vs.legacy.lowTwice": {
+        "n": -24,
+        "d": 2133,
+        "players": 2133,
+        "weightedN": -37.408,
+        "weightedD": 7177.724444444207,
+        "effective": 1897.88946933563,
+        "rate": -0.005211679591427478,
+        "ci": [
+          -0.00789127012570497,
+          -0.0030079607656208368
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 146,
+        "d": 183,
+        "players": 183,
+        "weightedN": 460.9826666666659,
+        "weightedD": 506.9213333333326,
+        "effective": 150.4352503696417,
+        "rate": 0.909377128864176,
+        "ci": [
+          0.8735609419019692,
+          0.9395402789062873
+        ]
+      },
+      "kept.all.cleanerHigh": {
+        "n": 56,
+        "d": 56,
+        "players": 56,
+        "weightedN": 196.90622222222234,
+        "weightedD": 196.90622222222234,
+        "effective": 51.72183207104029,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 5636,
+        "d": 6399,
+        "players": 2133,
+        "weightedN": 19403.144444444064,
+        "weightedD": 21533.173333332794,
+        "effective": 1897.8894693356326,
+        "rate": 0.9010815147439741
+      },
+      "peer.low": {
+        "n": 405,
+        "d": 6399,
+        "players": 2133,
+        "weightedN": 1339.9324444444462,
+        "weightedD": 21533.173333332794,
+        "effective": 1897.8894693356326,
+        "rate": 0.062226427275828666
+      },
+      "peer.all.net": {
+        "n": 60.5,
+        "d": 1178,
+        "players": 1178,
+        "weightedN": 198.17755555555544,
+        "weightedD": 3688.8062222222356,
+        "effective": 1014.9300100051141,
+        "rate": 0.05372403526151286
+      }
+    }
+  },
+  "bounds": {
+    "first": {
+      "eligible": 41,
+      "safe": 1,
+      "minHarm": 3,
+      "bestNet": 3
+    },
+    "second": {
+      "eligible": 41,
+      "safe": 1,
+      "minHarm": 5,
+      "bestNet": 1
+    },
+    "third": {
+      "eligible": 41,
+      "safe": 0,
+      "minHarm": 9,
+      "bestNet": 1
+    },
+    "peak": {
+      "eligible": 57,
+      "safe": 2,
+      "minHarm": 2,
+      "bestNet": 11
+    },
+    "repeat": {
+      "eligible": 57,
+      "safe": 1,
+      "minHarm": 4,
+      "bestNet": 6
+    },
+    "contested": {
+      "eligible": 56,
+      "safe": 0,
+      "minHarm": 8,
+      "bestNet": 6
+    }
+  },
+  "checks": {
+    "below": {
+      "net": true,
+      "repeat": true,
+      "protection": true,
+      "volume": false
+    },
+    "lower": {
+      "net": false,
+      "repeat": true,
+      "protection": false,
+      "volume": false
+    },
+    "midLow": {
+      "net": true,
+      "repeat": true,
+      "protection": true,
+      "volume": true
+    },
+    "midHigh": {
+      "net": true,
+      "repeat": true,
+      "protection": true,
+      "volume": true
+    }
+  },
+  "retention": 0.909377128864176,
+  "pass": false
+}

@@ -305,6 +305,11 @@ net fell 0.98 percentage points. Reject the 400-point transition.
 below 2000 reached 90.10% but only 22 of 53 useful flags remained at
 800–999. No linear setting cleared every band.
 
+[Switching between two Peers rules](experiments/E441-severe-recovery/RESULT.md) reused one SF19 analysis.
+At 800–999 the switch restored one useful low and two cleaner lows.
+One severe loss anywhere restored every flag. Keep the two rules
+as research controls and reject the switch.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

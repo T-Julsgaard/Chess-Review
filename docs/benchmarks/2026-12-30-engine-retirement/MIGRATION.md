@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E441](../../../research/experiments/E441-severe-recovery/RESULT.md) compared two rules and a selector on the same engine
+  evidence. The selector recovered 1 useful low and 2 cleaner lows
+  at 800–999. All six single-severity measures missed the target
+  at zero cleaner cost. No new searches or production changes.
+
 * [E440](../../../research/experiments/E440-peer-widths/RESULT.md) recovered 28 useful intermediate flags in June.
   The fixed 1000–1100 rule passed the weighted point screen but
   cost five net low flags at 800–999. No production or July changes.
