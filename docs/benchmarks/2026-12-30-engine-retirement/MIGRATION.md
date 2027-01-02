@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E433](../../../research/experiments/E433-july-defense/RESULT.md) reproduced the secondary material comparison on
+  1,334 disjoint July pairs. Both registered ordering limits passed,
+  including the 455 opposite cases. This warrants a June development
+  test only. No new searches or rating changes.
+
 * [E432](../../../research/experiments/E432-material-defense/RESULT.md) found enough defensive opportunities for 3,333
   timed histories. Combined ordering 51.12% remained inconclusive.
   The secondary material-only comparison needs a disjoint check.

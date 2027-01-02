@@ -1,0 +1,899 @@
+{
+  "input": "8eb14d335a47417712135ed209db235905e4cb0de7e88420a70d7023ac731d9b",
+  "selected": 3242,
+  "scores": {
+    "plain": {
+      "totals": {
+        "tested": 255372,
+        "threats": 31258,
+        "afterCapture": 8817,
+        "effective": 23081,
+        "material": 25861,
+        "low": 24632,
+        "opportunities": 28430,
+        "games": 8288
+      },
+      "panels": {
+        "1": {
+          "full": {
+            "n": 1433,
+            "ties": 334,
+            "effective": {
+              "mean": 0.5038381018841591,
+              "lower": 0.48150732728541523,
+              "upper": 0.526168876482903
+            },
+            "material": {
+              "mean": 0.5247732030704815,
+              "lower": 0.5052337752965806,
+              "upper": 0.5439637124912771
+            },
+            "low": {
+              "mean": 0.4870900209351012,
+              "lower": 0.46510816468946264,
+              "upper": 0.5087229588276343
+            },
+            "opportunities": {
+              "mean": 0.5020935101186322,
+              "lower": 0.4790648988136776,
+              "upper": 0.5244242847173761
+            },
+            "difference": {
+              "mean": 0.01674808094905792,
+              "lower": -0.0013956734124214933,
+              "upper": 0.03454291695743196
+            }
+          },
+          "opposite": {
+            "n": 512,
+            "ties": 61,
+            "effective": {
+              "mean": 0.5107421875,
+              "lower": 0.4697265625,
+              "upper": 0.5517578125
+            },
+            "material": {
+              "mean": 0.552734375,
+              "lower": 0.5205078125,
+              "upper": 0.5859375
+            },
+            "low": {
+              "mean": 0.4853515625,
+              "lower": 0.4462890625,
+              "upper": 0.5244140625
+            },
+            "opportunities": {
+              "mean": 0.5126953125,
+              "lower": 0.4716796875,
+              "upper": 0.5546875
+            },
+            "difference": {
+              "mean": 0.025390625,
+              "lower": -0.0048828125,
+              "upper": 0.056640625
+            }
+          },
+          "coverage": {
+            "below": {
+              "players": 116,
+              "eligible": 112,
+              "supported": 112,
+              "count": 112,
+              "repeated": 106,
+              "switched": 84,
+              "further": 0,
+              "required": 93.81896551724137,
+              "maximum": 188.5
+            },
+            "lower": {
+              "players": 431,
+              "eligible": 383,
+              "supported": 383,
+              "count": 383,
+              "repeated": 373,
+              "switched": 211,
+              "further": 1,
+              "required": 67.77030162412993,
+              "maximum": 140.877030162413
+            },
+            "midLow": {
+              "players": 2559,
+              "eligible": 1671,
+              "supported": 1668,
+              "count": 1668,
+              "repeated": 1606,
+              "switched": 377,
+              "further": 162,
+              "required": 0,
+              "maximum": 46.37202032043767
+            },
+            "midHigh": {
+              "players": 3026,
+              "eligible": 871,
+              "supported": 869,
+              "count": 869,
+              "repeated": 833,
+              "switched": 58,
+              "further": 58,
+              "required": 0,
+              "maximum": 7.329147389292796
+            },
+            "upper": {
+              "players": 1039,
+              "eligible": 100,
+              "supported": 100,
+              "count": 100,
+              "repeated": 93,
+              "switched": 2,
+              "further": 2,
+              "required": 21.34456207892204,
+              "maximum": 4.138594802694899
+            },
+            "high": {
+              "players": 829,
+              "eligible": 21,
+              "supported": 21,
+              "count": 21,
+              "repeated": 20,
+              "switched": 0,
+              "further": 0,
+              "required": 46.24969843184559,
+              "maximum": 11.761158021712907
+            },
+            "general": {
+              "players": 8000,
+              "eligible": 3158,
+              "supported": 3153,
+              "count": 3153,
+              "repeated": 3031,
+              "switched": 732,
+              "further": 223,
+              "required": 1.6697500000000076,
+              "maximum": 29.68475
+            }
+          },
+          "reach": true,
+          "pursue": false,
+          "hash": "053c8600a21746a050a6326b1cd64b42a82ca1d4e0a6391ce97d26f9dd153d7d"
+        },
+        "3": {
+          "full": {
+            "n": 1350,
+            "ties": 298,
+            "effective": {
+              "mean": 0.5088888888888888,
+              "lower": 0.4848148148148148,
+              "upper": 0.532962962962963
+            },
+            "material": {
+              "mean": 0.5237037037037037,
+              "lower": 0.5033333333333333,
+              "upper": 0.5437037037037037
+            },
+            "low": {
+              "mean": 0.48592592592592593,
+              "lower": 0.4633333333333333,
+              "upper": 0.5088888888888888
+            },
+            "opportunities": {
+              "mean": 0.4988888888888889,
+              "lower": 0.4759259259259259,
+              "upper": 0.522962962962963
+            },
+            "difference": {
+              "mean": 0.022962962962962963,
+              "lower": 0.004074074074074074,
+              "upper": 0.04259259259259259
+            }
+          },
+          "opposite": {
+            "n": 466,
+            "ties": 50,
+            "effective": {
+              "mean": 0.5214592274678111,
+              "lower": 0.47854077253218885,
+              "upper": 0.5643776824034334
+            },
+            "material": {
+              "mean": 0.5439914163090128,
+              "lower": 0.5075107296137339,
+              "upper": 0.5804721030042919
+            },
+            "low": {
+              "mean": 0.48175965665236054,
+              "lower": 0.4409871244635193,
+              "upper": 0.5225321888412017
+            },
+            "opportunities": {
+              "mean": 0.5085836909871244,
+              "lower": 0.4645922746781116,
+              "upper": 0.5515021459227468
+            },
+            "difference": {
+              "mean": 0.03969957081545064,
+              "lower": 0.006437768240343348,
+              "upper": 0.0740343347639485
+            }
+          },
+          "coverage": {
+            "below": {
+              "players": 116,
+              "eligible": 112,
+              "supported": 105,
+              "count": 111,
+              "repeated": 106,
+              "switched": 81,
+              "further": 0,
+              "required": 93.81896551724137,
+              "maximum": 177.72413793103448
+            },
+            "lower": {
+              "players": 431,
+              "eligible": 383,
+              "supported": 366,
+              "count": 372,
+              "repeated": 373,
+              "switched": 207,
+              "further": 1,
+              "required": 67.77030162412993,
+              "maximum": 135.24825986078886
+            },
+            "midLow": {
+              "players": 2559,
+              "eligible": 1671,
+              "supported": 1591,
+              "count": 1623,
+              "repeated": 1606,
+              "switched": 360,
+              "further": 156,
+              "required": 0,
+              "maximum": 44.9409925752247
+            },
+            "midHigh": {
+              "players": 3026,
+              "eligible": 871,
+              "supported": 817,
+              "count": 840,
+              "repeated": 833,
+              "switched": 57,
+              "further": 57,
+              "required": 0,
+              "maximum": 7.304031725049571
+            },
+            "upper": {
+              "players": 1039,
+              "eligible": 100,
+              "supported": 92,
+              "count": 94,
+              "repeated": 93,
+              "switched": 1,
+              "further": 1,
+              "required": 21.34456207892204,
+              "maximum": 4.138594802694899
+            },
+            "high": {
+              "players": 829,
+              "eligible": 21,
+              "supported": 19,
+              "count": 19,
+              "repeated": 20,
+              "switched": 0,
+              "further": 0,
+              "required": 46.24969843184559,
+              "maximum": 11.761158021712907
+            },
+            "general": {
+              "players": 8000,
+              "eligible": 3158,
+              "supported": 2990,
+              "count": 3059,
+              "repeated": 3031,
+              "switched": 706,
+              "further": 215,
+              "required": 1.6697500000000076,
+              "maximum": 28.758
+            }
+          },
+          "reach": true,
+          "pursue": false,
+          "hash": "a93ca0121bf59fbadb60c8cf3cf18a0ce8e0b1c0677b11c893ccc6db49d25bbe"
+        },
+        "5": {
+          "full": {
+            "n": 1200,
+            "ties": 250,
+            "effective": {
+              "mean": 0.5166666666666667,
+              "lower": 0.49125,
+              "upper": 0.5420833333333334
+            },
+            "material": {
+              "mean": 0.5216666666666666,
+              "lower": 0.49875,
+              "upper": 0.54375
+            },
+            "low": {
+              "mean": 0.4891666666666667,
+              "lower": 0.46541666666666665,
+              "upper": 0.5141666666666667
+            },
+            "opportunities": {
+              "mean": 0.5041666666666667,
+              "lower": 0.4791666666666667,
+              "upper": 0.53
+            },
+            "difference": {
+              "mean": 0.0275,
+              "lower": 0.00625,
+              "upper": 0.04875
+            }
+          },
+          "opposite": {
+            "n": 406,
+            "ties": 38,
+            "effective": {
+              "mean": 0.5443349753694581,
+              "lower": 0.4975369458128079,
+              "upper": 0.5899014778325123
+            },
+            "material": {
+              "mean": 0.5480295566502463,
+              "lower": 0.5061576354679803,
+              "upper": 0.5874384236453202
+            },
+            "low": {
+              "mean": 0.48891625615763545,
+              "lower": 0.4421182266009852,
+              "upper": 0.5344827586206896
+            },
+            "opportunities": {
+              "mean": 0.5098522167487685,
+              "lower": 0.4630541871921182,
+              "upper": 0.5541871921182266
+            },
+            "difference": {
+              "mean": 0.05541871921182266,
+              "lower": 0.01600985221674877,
+              "upper": 0.09359605911330049
+            }
+          },
+          "coverage": {
+            "below": {
+              "players": 116,
+              "eligible": 112,
+              "supported": 94,
+              "count": 95,
+              "repeated": 106,
+              "switched": 75,
+              "further": 0,
+              "required": 93.81896551724137,
+              "maximum": 161.77586206896552
+            },
+            "lower": {
+              "players": 431,
+              "eligible": 383,
+              "supported": 331,
+              "count": 333,
+              "repeated": 373,
+              "switched": 190,
+              "further": 1,
+              "required": 67.77030162412993,
+              "maximum": 121.54060324825986
+            },
+            "midLow": {
+              "players": 2559,
+              "eligible": 1671,
+              "supported": 1432,
+              "count": 1447,
+              "repeated": 1606,
+              "switched": 327,
+              "further": 146,
+              "required": 0,
+              "maximum": 41.81867917155139
+            },
+            "midHigh": {
+              "players": 3026,
+              "eligible": 871,
+              "supported": 718,
+              "count": 731,
+              "repeated": 833,
+              "switched": 53,
+              "further": 53,
+              "required": 0,
+              "maximum": 7.122273628552545
+            },
+            "upper": {
+              "players": 1039,
+              "eligible": 100,
+              "supported": 80,
+              "count": 81,
+              "repeated": 93,
+              "switched": 0,
+              "further": 0,
+              "required": 21.34456207892204,
+              "maximum": 4.138594802694899
+            },
+            "high": {
+              "players": 829,
+              "eligible": 21,
+              "supported": 19,
+              "count": 19,
+              "repeated": 20,
+              "switched": 0,
+              "further": 0,
+              "required": 46.24969843184559,
+              "maximum": 11.761158021712907
+            },
+            "general": {
+              "players": 8000,
+              "eligible": 3158,
+              "supported": 2674,
+              "count": 2706,
+              "repeated": 3031,
+              "switched": 645,
+              "further": 200,
+              "required": 1.6697500000000076,
+              "maximum": 26.72075
+            }
+          },
+          "reach": true,
+          "pursue": false,
+          "hash": "13a8bde101cab38f47c9c35dcab05ce17444db4f2d7f0eeb63435547bf014bfb"
+        }
+      }
+    },
+    "pace": {
+      "totals": {
+        "tested": 252812,
+        "threats": 30938,
+        "afterCapture": 8734,
+        "effective": 22824,
+        "material": 25563,
+        "low": 24381,
+        "opportunities": 28128,
+        "games": 8191
+      },
+      "panels": {
+        "1": {
+          "full": {
+            "n": 1410,
+            "ties": 348,
+            "effective": {
+              "mean": 0.5141843971631206,
+              "lower": 0.49148936170212765,
+              "upper": 0.5379432624113475
+            },
+            "material": {
+              "mean": 0.5230496453900709,
+              "lower": 0.5039007092198582,
+              "upper": 0.5425531914893617
+            },
+            "low": {
+              "mean": 0.48865248226950353,
+              "lower": 0.4666666666666667,
+              "upper": 0.5106382978723404
+            },
+            "opportunities": {
+              "mean": 0.5134751773049645,
+              "lower": 0.4897163120567376,
+              "upper": 0.5361702127659574
+            },
+            "difference": {
+              "mean": 0.02553191489361702,
+              "lower": 0.007446808510638298,
+              "upper": 0.042907801418439716
+            }
+          },
+          "opposite": {
+            "n": 470,
+            "ties": 63,
+            "effective": {
+              "mean": 0.5563829787234043,
+              "lower": 0.5127659574468085,
+              "upper": 0.597872340425532
+            },
+            "material": {
+              "mean": 0.5585106382978723,
+              "lower": 0.5255319148936171,
+              "upper": 0.5914893617021276
+            },
+            "low": {
+              "mean": 0.502127659574468,
+              "lower": 0.4595744680851064,
+              "upper": 0.5425531914893617
+            },
+            "opportunities": {
+              "mean": 0.5053191489361702,
+              "lower": 0.46063829787234045,
+              "upper": 0.5478723404255319
+            },
+            "difference": {
+              "mean": 0.05425531914893617,
+              "lower": 0.02127659574468085,
+              "upper": 0.08723404255319149
+            }
+          },
+          "coverage": {
+            "below": {
+              "players": 116,
+              "eligible": 109,
+              "supported": 109,
+              "count": 109,
+              "repeated": 103,
+              "switched": 95,
+              "further": 0,
+              "required": 93.81896551724137,
+              "maximum": 189.36206896551724
+            },
+            "lower": {
+              "players": 431,
+              "eligible": 374,
+              "supported": 374,
+              "count": 374,
+              "repeated": 364,
+              "switched": 219,
+              "further": 1,
+              "required": 67.77030162412993,
+              "maximum": 141.90255220417635
+            },
+            "midLow": {
+              "players": 2559,
+              "eligible": 1646,
+              "supported": 1643,
+              "count": 1643,
+              "repeated": 1583,
+              "switched": 357,
+              "further": 160,
+              "required": 0,
+              "maximum": 48.944900351699886
+            },
+            "midHigh": {
+              "players": 3026,
+              "eligible": 868,
+              "supported": 865,
+              "count": 865,
+              "repeated": 829,
+              "switched": 51,
+              "further": 51,
+              "required": 0,
+              "maximum": 10.460674157303371
+            },
+            "upper": {
+              "players": 1039,
+              "eligible": 103,
+              "supported": 103,
+              "count": 103,
+              "repeated": 98,
+              "switched": 0,
+              "further": 0,
+              "required": 21.34456207892204,
+              "maximum": 8.537054860442733
+            },
+            "high": {
+              "players": 829,
+              "eligible": 23,
+              "supported": 23,
+              "count": 23,
+              "repeated": 22,
+              "switched": 0,
+              "further": 0,
+              "required": 46.24969843184559,
+              "maximum": 13.329312424607961
+            },
+            "general": {
+              "players": 8000,
+              "eligible": 3123,
+              "supported": 3117,
+              "count": 3117,
+              "repeated": 2999,
+              "switched": 722,
+              "further": 212,
+              "required": 1.6697500000000076,
+              "maximum": 32.49375
+            }
+          },
+          "reach": true,
+          "pursue": false,
+          "hash": "88c1b1c8622d63219dd4964af2c6aac4788939991743b40a127cd1a59207bce6"
+        },
+        "3": {
+          "full": {
+            "n": 1334,
+            "ties": 316,
+            "effective": {
+              "mean": 0.5157421289355323,
+              "lower": 0.49212893553223386,
+              "upper": 0.5393553223388305
+            },
+            "material": {
+              "mean": 0.5243628185907047,
+              "lower": 0.5041229385307346,
+              "upper": 0.5434782608695652
+            },
+            "low": {
+              "mean": 0.49400299850074963,
+              "lower": 0.4715142428785607,
+              "upper": 0.5168665667166417
+            },
+            "opportunities": {
+              "mean": 0.5146176911544228,
+              "lower": 0.4910044977511244,
+              "upper": 0.5374812593703149
+            },
+            "difference": {
+              "mean": 0.021739130434782608,
+              "lower": 0.004122938530734633,
+              "upper": 0.04010494752623688
+            }
+          },
+          "opposite": {
+            "n": 455,
+            "ties": 57,
+            "effective": {
+              "mean": 0.554945054945055,
+              "lower": 0.510989010989011,
+              "upper": 0.5978021978021978
+            },
+            "material": {
+              "mean": 0.5615384615384615,
+              "lower": 0.5252747252747253,
+              "upper": 0.5978021978021978
+            },
+            "low": {
+              "mean": 0.4989010989010989,
+              "lower": 0.45714285714285713,
+              "upper": 0.5395604395604395
+            },
+            "opportunities": {
+              "mean": 0.5076923076923077,
+              "lower": 0.46373626373626375,
+              "upper": 0.5527472527472528
+            },
+            "difference": {
+              "mean": 0.056043956043956046,
+              "lower": 0.02197802197802198,
+              "upper": 0.0912087912087912
+            }
+          },
+          "coverage": {
+            "below": {
+              "players": 116,
+              "eligible": 109,
+              "supported": 102,
+              "count": 108,
+              "repeated": 103,
+              "switched": 90,
+              "further": 0,
+              "required": 93.81896551724137,
+              "maximum": 179.44827586206895
+            },
+            "lower": {
+              "players": 431,
+              "eligible": 374,
+              "supported": 358,
+              "count": 364,
+              "repeated": 364,
+              "switched": 215,
+              "further": 1,
+              "required": 67.77030162412993,
+              "maximum": 136.50580046403712
+            },
+            "midLow": {
+              "players": 2559,
+              "eligible": 1646,
+              "supported": 1569,
+              "count": 1600,
+              "repeated": 1583,
+              "switched": 342,
+              "further": 154,
+              "required": 0,
+              "maximum": 47.54826103946854
+            },
+            "midHigh": {
+              "players": 3026,
+              "eligible": 868,
+              "supported": 811,
+              "count": 834,
+              "repeated": 829,
+              "switched": 51,
+              "further": 51,
+              "required": 0,
+              "maximum": 10.382022471910112
+            },
+            "upper": {
+              "players": 1039,
+              "eligible": 103,
+              "supported": 95,
+              "count": 97,
+              "repeated": 98,
+              "switched": 0,
+              "further": 0,
+              "required": 21.34456207892204,
+              "maximum": 8.537054860442733
+            },
+            "high": {
+              "players": 829,
+              "eligible": 23,
+              "supported": 21,
+              "count": 21,
+              "repeated": 22,
+              "switched": 0,
+              "further": 0,
+              "required": 46.24969843184559,
+              "maximum": 13.329312424607961
+            },
+            "general": {
+              "players": 8000,
+              "eligible": 3123,
+              "supported": 2956,
+              "count": 3024,
+              "repeated": 2999,
+              "switched": 698,
+              "further": 206,
+              "required": 1.6697500000000076,
+              "maximum": 31.58275
+            }
+          },
+          "reach": true,
+          "pursue": false,
+          "hash": "0a51fe449b941b39eea27c7cdfcfc93df53215bfb496ea4868a392534e593e45"
+        },
+        "5": {
+          "full": {
+            "n": 1180,
+            "ties": 265,
+            "effective": {
+              "mean": 0.525,
+              "lower": 0.49957627118644066,
+              "upper": 0.5508474576271186
+            },
+            "material": {
+              "mean": 0.5271186440677966,
+              "lower": 0.5059322033898305,
+              "upper": 0.5483050847457627
+            },
+            "low": {
+              "mean": 0.5046610169491526,
+              "lower": 0.4809322033898305,
+              "upper": 0.5288135593220339
+            },
+            "opportunities": {
+              "mean": 0.5038135593220339,
+              "lower": 0.47838983050847456,
+              "upper": 0.5283898305084745
+            },
+            "difference": {
+              "mean": 0.020338983050847456,
+              "lower": 0,
+              "upper": 0.04152542372881356
+            }
+          },
+          "opposite": {
+            "n": 393,
+            "ties": 40,
+            "effective": {
+              "mean": 0.5674300254452926,
+              "lower": 0.5216284987277354,
+              "upper": 0.6145038167938931
+            },
+            "material": {
+              "mean": 0.5725190839694656,
+              "lower": 0.5330788804071247,
+              "upper": 0.6119592875318066
+            },
+            "low": {
+              "mean": 0.4961832061068702,
+              "lower": 0.45038167938931295,
+              "upper": 0.5432569974554707
+            },
+            "opportunities": {
+              "mean": 0.5190839694656488,
+              "lower": 0.4732824427480916,
+              "upper": 0.5648854961832062
+            },
+            "difference": {
+              "mean": 0.07124681933842239,
+              "lower": 0.03307888040712468,
+              "upper": 0.10941475826972011
+            }
+          },
+          "coverage": {
+            "below": {
+              "players": 116,
+              "eligible": 109,
+              "supported": 91,
+              "count": 92,
+              "repeated": 103,
+              "switched": 80,
+              "further": 0,
+              "required": 93.81896551724137,
+              "maximum": 163.5
+            },
+            "lower": {
+              "players": 431,
+              "eligible": 374,
+              "supported": 325,
+              "count": 327,
+              "repeated": 364,
+              "switched": 198,
+              "further": 1,
+              "required": 67.77030162412993,
+              "maximum": 124.07424593967518
+            },
+            "midLow": {
+              "players": 2559,
+              "eligible": 1646,
+              "supported": 1413,
+              "count": 1427,
+              "repeated": 1583,
+              "switched": 310,
+              "further": 144,
+              "required": 0,
+              "maximum": 44.57288003126221
+            },
+            "midHigh": {
+              "players": 3026,
+              "eligible": 868,
+              "supported": 713,
+              "count": 725,
+              "repeated": 829,
+              "switched": 46,
+              "further": 46,
+              "required": 0,
+              "maximum": 10.207534699272967
+            },
+            "upper": {
+              "players": 1039,
+              "eligible": 103,
+              "supported": 79,
+              "count": 80,
+              "repeated": 98,
+              "switched": 0,
+              "further": 0,
+              "required": 21.34456207892204,
+              "maximum": 8.531280076997113
+            },
+            "high": {
+              "players": 829,
+              "eligible": 23,
+              "supported": 21,
+              "count": 21,
+              "repeated": 22,
+              "switched": 0,
+              "further": 0,
+              "required": 46.24969843184559,
+              "maximum": 13.329312424607961
+            },
+            "general": {
+              "players": 8000,
+              "eligible": 3123,
+              "supported": 2642,
+              "count": 2672,
+              "repeated": 2999,
+              "switched": 634,
+              "further": 191,
+              "required": 1.6697500000000076,
+              "maximum": 29.66325
+            }
+          },
+          "reach": true,
+          "pursue": false,
+          "hash": "a33abe35ba4fd19b65b175f069db327b5791ce305ba0b7df319bac3bd0320a29"
+        }
+      }
+    }
+  },
+  "counts": {
+    "full": [
+      344,
+      581,
+      409
+    ],
+    "opposite": [
+      116,
+      167,
+      172
+    ]
+  },
+  "replicated": true
+}

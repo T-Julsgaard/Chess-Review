@@ -262,6 +262,13 @@ of the time with ties counting half. Its interval included chance.
 Material safety alone reached 53.10% and needs separate replication
 before considering another model.
 
+[E433 replicated the material-only comparison on July players](experiments/E433-july-defense/RESULT.md).
+Material safety selected the better reduction in 52.44% of 1,334
+matched pairs and 56.15% of 455 opposite cases with ties counting
+half. Both exceeded chance, with a narrow margin overall. Check
+whether adding the rate improves individual June decisions before
+considering any change.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
