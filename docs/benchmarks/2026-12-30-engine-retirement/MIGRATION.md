@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E440](../../../research/experiments/E440-peer-widths/RESULT.md) recovered 28 useful intermediate flags in June.
+  The fixed 1000–1100 rule passed the weighted point screen but
+  cost five net low flags at 800–999. No production or July changes.
+
 * [E439](../../../research/experiments/E439-peer-transition/RESULT.md) kept 72.24% of useful low flags in June against 90%
   required. The equal-volume control matched the beginner counts.
   No July access and no production changes.

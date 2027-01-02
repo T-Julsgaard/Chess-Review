@@ -300,6 +300,11 @@ or tied ranks fell further. Reject this adjustment.
 lows but also 67 of 183 useful ones below 2000 in June. The 1000–1399
 net fell 0.98 percentage points. Reject the 400-point transition.
 
+[A shorter Peers transition](experiments/E440-peer-widths/RESULT.md) kept 74 of 79 useful lows at
+1000–1399 with the same beginner counts as E439. Weighted retention
+below 2000 reached 90.10% but only 22 of 53 useful flags remained at
+800–999. No linear setting cleared every band.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

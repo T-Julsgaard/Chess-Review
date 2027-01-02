@@ -1,0 +1,2848 @@
+{
+  "n": 80601,
+  "lows": 538,
+  "fixed": [
+    {
+      "start": 1000,
+      "end": 1000,
+      "width": 0,
+      "clean": [
+        3,
+        4,
+        36,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        23,
+        79,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        44,
+        225,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.934901141794519,
+      "local": 0,
+      "fixed": 8,
+      "peak": 428,
+      "boundary": 1000,
+      "changed": 428
+    },
+    {
+      "start": 1000,
+      "end": 1001,
+      "width": 1,
+      "clean": [
+        3,
+        4,
+        36,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        23,
+        79,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        44,
+        225,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.934901141794519,
+      "local": 0,
+      "fixed": 8,
+      "peak": 428,
+      "boundary": 1001,
+      "changed": 428
+    },
+    {
+      "start": 1000,
+      "end": 1025,
+      "width": 25,
+      "clean": [
+        3,
+        3,
+        36,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        22,
+        79,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        40,
+        222,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.9329284491216255,
+      "local": 0,
+      "fixed": 6,
+      "peak": 38,
+      "boundary": 1023,
+      "changed": 428
+    },
+    {
+      "start": 1000,
+      "end": 1050,
+      "width": 50,
+      "clean": [
+        3,
+        3,
+        35,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        22,
+        78,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        40,
+        218,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.9265474458890398,
+      "local": 1,
+      "fixed": 8,
+      "peak": 24,
+      "boundary": 1045,
+      "changed": 428
+    },
+    {
+      "start": 1000,
+      "end": 1100,
+      "width": 100,
+      "clean": [
+        3,
+        3,
+        30,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        22,
+        74,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        38,
+        202,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        1,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.9010234329586969,
+      "local": 1,
+      "fixed": 4,
+      "peak": 14,
+      "boundary": 1090,
+      "changed": 428
+    },
+    {
+      "start": 1000,
+      "end": 1200,
+      "width": 200,
+      "clean": [
+        3,
+        3,
+        25,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        22,
+        64,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        38,
+        172,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        -4,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.8372134006328398,
+      "local": 1,
+      "fixed": 2,
+      "peak": 11,
+      "boundary": 1138,
+      "changed": 428
+    },
+    {
+      "start": 1000,
+      "end": 1400,
+      "width": 400,
+      "clean": [
+        3,
+        3,
+        12,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        22,
+        46,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        38,
+        117,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -5,
+        -9,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.722355342446297,
+      "local": 1,
+      "fixed": 0,
+      "peak": 8,
+      "boundary": 1332,
+      "changed": 428
+    },
+    {
+      "start": 900,
+      "end": 1000,
+      "width": 100,
+      "clean": [
+        3,
+        12,
+        36,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        30,
+        79,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        73,
+        226,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.9487099905047726,
+      "local": 3,
+      "fixed": 10,
+      "peak": 14,
+      "boundary": 990,
+      "changed": 428
+    },
+    {
+      "start": 800,
+      "end": 1000,
+      "width": 200,
+      "clean": [
+        3,
+        14,
+        36,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        38,
+        79,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        93,
+        226,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.9644915318879195,
+      "local": 1,
+      "fixed": 7,
+      "peak": 11,
+      "boundary": 938,
+      "changed": 428
+    },
+    {
+      "start": 900,
+      "end": 1100,
+      "width": 200,
+      "clean": [
+        3,
+        9,
+        31,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        24,
+        77,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        55,
+        216,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -9,
+        3,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.9241118280022409,
+      "local": 2,
+      "fixed": 5,
+      "peak": 11,
+      "boundary": 1038,
+      "changed": 428
+    },
+    {
+      "start": 950,
+      "end": 1050,
+      "width": 100,
+      "clean": [
+        3,
+        6,
+        36,
+        14,
+        1,
+        0
+      ],
+      "other": [
+        3,
+        23,
+        79,
+        42,
+        3,
+        2
+      ],
+      "vol": [
+        10,
+        47,
+        225,
+        132,
+        14,
+        4
+      ],
+      "net": [
+        0,
+        -7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "retention": 0.934901141794519,
+      "local": 1,
+      "fixed": 8,
+      "peak": 14,
+      "boundary": 1040,
+      "changed": 428
+    }
+  ],
+  "reference": {
+    "below": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 38,
+        "players": 38,
+        "weightedN": 0,
+        "weightedD": 38,
+        "effective": 38,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 6,
+        "players": 6,
+        "weightedN": 0,
+        "weightedD": 6,
+        "effective": 6,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": -1,
+        "d": 45,
+        "players": 45,
+        "weightedN": -1,
+        "weightedD": 45,
+        "effective": 45,
+        "rate": -0.022222222222222223,
+        "ci": [
+          -0.06666666666666667,
+          0
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 3,
+        "d": 6,
+        "players": 6,
+        "weightedN": 3,
+        "weightedD": 6,
+        "effective": 6,
+        "rate": 0.5,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 2,
+        "d": 2,
+        "players": 2,
+        "weightedN": 2,
+        "weightedD": 2,
+        "effective": 2,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 81,
+        "d": 135,
+        "players": 45,
+        "weightedN": 81,
+        "weightedD": 135,
+        "effective": 45,
+        "rate": 0.6
+      },
+      "peer.low": {
+        "n": 10,
+        "d": 135,
+        "players": 45,
+        "weightedN": 10,
+        "weightedD": 135,
+        "effective": 45,
+        "rate": 0.07407407407407407
+      },
+      "peer.all.net": {
+        "n": 1,
+        "d": 38,
+        "players": 38,
+        "weightedN": 1,
+        "weightedD": 38,
+        "effective": 38,
+        "rate": 0.02631578947368421
+      }
+    },
+    "lower": {
+      "vs.legacy.all.net": {
+        "n": -2.5,
+        "d": 232,
+        "players": 232,
+        "weightedN": -2.5,
+        "weightedD": 232,
+        "effective": 232,
+        "rate": -0.010775862068965518,
+        "ci": [
+          -0.04054054054054054,
+          0.01694915254237288
+        ]
+      },
+      "vs.legacy.exceptional.net": {
+        "n": -1,
+        "d": 40,
+        "players": 40,
+        "weightedN": -1,
+        "weightedD": 40,
+        "effective": 40,
+        "rate": -0.025,
+        "ci": [
+          -0.09722222222222222,
+          0.04411764705882353
+        ]
+      },
+      "vs.legacy.lowTwice": {
+        "n": -19,
+        "d": 322,
+        "players": 322,
+        "weightedN": -19,
+        "weightedD": 322,
+        "effective": 322,
+        "rate": -0.059006211180124224,
+        "ci": [
+          -0.08695652173913043,
+          -0.034161490683229816
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 22,
+        "d": 53,
+        "players": 53,
+        "weightedN": 22,
+        "weightedD": 53,
+        "effective": 53,
+        "rate": 0.41509433962264153,
+        "ci": [
+          0.2830188679245283,
+          0.55
+        ]
+      },
+      "kept.all.cleanerHigh": {
+        "n": 4,
+        "d": 4,
+        "players": 4,
+        "weightedN": 4,
+        "weightedD": 4,
+        "effective": 4,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 768,
+        "d": 966,
+        "players": 322,
+        "weightedN": 768,
+        "weightedD": 966,
+        "effective": 322,
+        "rate": 0.7950310559006211
+      },
+      "peer.low": {
+        "n": 38,
+        "d": 966,
+        "players": 322,
+        "weightedN": 38,
+        "weightedD": 966,
+        "effective": 322,
+        "rate": 0.039337474120082816
+      },
+      "peer.all.net": {
+        "n": 8.5,
+        "d": 232,
+        "players": 232,
+        "weightedN": 8.5,
+        "weightedD": 232,
+        "effective": 232,
+        "rate": 0.036637931034482756
+      }
+    },
+    "midLow": {
+      "vs.legacy.all.net": {
+        "n": 0.5,
+        "d": 459,
+        "players": 459,
+        "weightedN": 1.6173333333333337,
+        "weightedD": 1484.7120000000002,
+        "effective": 458.99999999999665,
+        "rate": 0.0010893246187363835,
+        "ci": [
+          -0.005263157894736838,
+          0.00759219088937093
+        ]
+      },
+      "vs.legacy.exceptional.net": {
+        "n": -0.5,
+        "d": 103,
+        "players": 103,
+        "weightedN": -1.6173333333333333,
+        "weightedD": 333.1706666666669,
+        "effective": 103.00000000000043,
+        "rate": -0.004854368932038832,
+        "ci": [
+          -0.01595744680851063,
+          0
+        ]
+      },
+      "vs.legacy.lowTwice": {
+        "n": -6,
+        "d": 750,
+        "players": 750,
+        "weightedN": -19.407999999999998,
+        "weightedD": 2426.0000000000173,
+        "effective": 750.0000000000024,
+        "rate": -0.007999999999999943,
+        "ci": [
+          -0.014666666666666562,
+          -0.0026666666666666475
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 74,
+        "d": 79,
+        "players": 79,
+        "weightedN": 239.3653333333335,
+        "weightedD": 255.53866666666684,
+        "effective": 79.00000000000027,
+        "rate": 0.9367088607594937,
+        "ci": [
+          0.8777777777777779,
+          0.9866666666666667
+        ]
+      },
+      "kept.all.cleanerHigh": {
+        "n": 23,
+        "d": 23,
+        "players": 23,
+        "weightedN": 74.39733333333336,
+        "weightedD": 74.39733333333336,
+        "effective": 23.000000000000018,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 1952,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 6314.069333333315,
+        "weightedD": 7277.99999999994,
+        "effective": 749.9999999999901,
+        "rate": 0.8675555555555602
+      },
+      "peer.low": {
+        "n": 202,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 653.402666666665,
+        "weightedD": 7277.99999999994,
+        "effective": 749.9999999999901,
+        "rate": 0.08977777777777829
+      },
+      "peer.all.net": {
+        "n": 29.5,
+        "d": 459,
+        "players": 459,
+        "weightedN": 95.42266666666673,
+        "weightedD": 1484.7120000000002,
+        "effective": 458.99999999999665,
+        "rate": 0.06427015250544665
+      }
+    },
+    "midHigh": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 349,
+        "players": 349,
+        "weightedN": 0,
+        "weightedD": 1487.2053333333404,
+        "effective": 349.0000000000019,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 54,
+        "players": 54,
+        "weightedN": 0,
+        "weightedD": 230.11200000000025,
+        "effective": 54.00000000000009,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 750,
+        "players": 750,
+        "weightedN": 0,
+        "weightedD": 3196.000000000021,
+        "effective": 750.0000000000155,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 42,
+        "d": 42,
+        "players": 42,
+        "weightedN": 178.97600000000017,
+        "weightedD": 178.97600000000017,
+        "effective": 42.00000000000006,
+        "rate": 1,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 20,
+        "d": 20,
+        "players": 20,
+        "weightedN": 85.22666666666669,
+        "weightedD": 85.22666666666669,
+        "effective": 20,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 2068,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 8812.437333333244,
+        "weightedD": 9587.999999999874,
+        "effective": 749.9999999999907,
+        "rate": 0.9191111111111139
+      },
+      "peer.low": {
+        "n": 132,
+        "d": 2250,
+        "players": 750,
+        "weightedN": 562.4959999999993,
+        "weightedD": 9587.999999999874,
+        "effective": 749.9999999999907,
+        "rate": 0.05866666666666736
+      },
+      "peer.all.net": {
+        "n": 19,
+        "d": 349,
+        "players": 349,
+        "weightedN": 80.96533333333338,
+        "weightedD": 1487.2053333333404,
+        "effective": 349.0000000000019,
+        "rate": 0.05444126074498545
+      }
+    },
+    "upper": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 100,
+        "players": 100,
+        "weightedN": 0,
+        "weightedD": 446.8888888888895,
+        "effective": 100.00000000000011,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 18,
+        "players": 18,
+        "weightedN": 0,
+        "weightedD": 80.44,
+        "effective": 17.999999999999996,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 266,
+        "players": 266,
+        "weightedN": 0,
+        "weightedD": 1188.724444444438,
+        "effective": 265.99999999999676,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 3,
+        "d": 3,
+        "players": 3,
+        "weightedN": 13.406666666666666,
+        "weightedD": 13.406666666666666,
+        "effective": 3.0000000000000004,
+        "rate": 1,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 7,
+        "d": 7,
+        "players": 7,
+        "weightedN": 31.282222222222217,
+        "weightedD": 31.282222222222217,
+        "effective": 6.999999999999999,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 767,
+        "d": 798,
+        "players": 266,
+        "weightedN": 3427.6377777777893,
+        "weightedD": 3566.1733333333477,
+        "effective": 266.0000000000039,
+        "rate": 0.9611528822055131
+      },
+      "peer.low": {
+        "n": 14,
+        "d": 798,
+        "players": 266,
+        "weightedN": 62.564444444444455,
+        "weightedD": 3566.1733333333477,
+        "effective": 266.0000000000039,
+        "rate": 0.01754385964912274
+      },
+      "peer.all.net": {
+        "n": 2.5,
+        "d": 100,
+        "players": 100,
+        "weightedN": 11.17222222222222,
+        "weightedD": 446.8888888888895,
+        "effective": 100.00000000000011,
+        "rate": 0.024999999999999963
+      }
+    },
+    "high": {
+      "vs.legacy.all.net": {
+        "n": 0,
+        "d": 68,
+        "players": 68,
+        "weightedN": 0,
+        "weightedD": 303.88444444444474,
+        "effective": 68.00000000000011,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.exceptional.net": {
+        "n": 0,
+        "d": 12,
+        "players": 12,
+        "weightedN": 0,
+        "weightedD": 53.62666666666667,
+        "effective": 12.000000000000005,
+        "rate": 0,
+        "ci": null
+      },
+      "vs.legacy.lowTwice": {
+        "n": 0,
+        "d": 184,
+        "players": 184,
+        "weightedN": 0,
+        "weightedD": 822.275555555553,
+        "effective": 183.9999999999993,
+        "rate": 0,
+        "ci": null
+      },
+      "kept.all.otherLow": {
+        "n": 2,
+        "d": 2,
+        "players": 2,
+        "weightedN": 8.937777777777777,
+        "weightedD": 8.937777777777777,
+        "effective": 2,
+        "rate": 1,
+        "ci": null
+      },
+      "kept.all.cleanerHigh": {
+        "n": 9,
+        "d": 9,
+        "players": 9,
+        "weightedN": 40.22,
+        "weightedD": 40.22,
+        "effective": 9.000000000000002,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 538,
+        "d": 552,
+        "players": 184,
+        "weightedN": 2404.2622222222285,
+        "weightedD": 2466.826666666674,
+        "effective": 184.00000000000205,
+        "rate": 0.9746376811594198
+      },
+      "peer.low": {
+        "n": 4,
+        "d": 552,
+        "players": 184,
+        "weightedN": 17.875555555555554,
+        "weightedD": 2466.826666666674,
+        "effective": 184.00000000000205,
+        "rate": 0.0072463768115941804
+      },
+      "peer.all.net": {
+        "n": 4.5,
+        "d": 68,
+        "players": 68,
+        "weightedN": 20.11,
+        "weightedD": 303.88444444444474,
+        "effective": 68.00000000000011,
+        "rate": 0.06617647058823523
+      }
+    },
+    "under2000": {
+      "vs.legacy.all.net": {
+        "n": -2,
+        "d": 1178,
+        "players": 1178,
+        "weightedN": -0.8826666666666663,
+        "weightedD": 3688.8062222222356,
+        "effective": 1014.9300100051141,
+        "rate": -0.00023928247066741398,
+        "ci": [
+          -0.003411941315217372,
+          0.002917171793373606
+        ]
+      },
+      "vs.legacy.exceptional.net": {
+        "n": -1.5,
+        "d": 221,
+        "players": 221,
+        "weightedN": -2.617333333333333,
+        "weightedD": 689.7226666666683,
+        "effective": 193.0861193432001,
+        "rate": -0.0037947619526302262,
+        "ci": [
+          -0.010338487041517564,
+          0.0014942532194912007
+        ]
+      },
+      "vs.legacy.lowTwice": {
+        "n": -26,
+        "d": 2133,
+        "players": 2133,
+        "weightedN": -39.408,
+        "weightedD": 7177.724444444207,
+        "effective": 1897.88946933563,
+        "rate": -0.005490319432714233,
+        "ci": [
+          -0.008184908607153341,
+          -0.003286071993651374
+        ]
+      },
+      "kept.all.otherLow": {
+        "n": 144,
+        "d": 183,
+        "players": 183,
+        "weightedN": 456.7479999999993,
+        "weightedD": 506.9213333333326,
+        "effective": 150.4352503696417,
+        "rate": 0.901023432958697,
+        "ci": [
+          0.8622069149851467,
+          0.9332852404789346
+        ]
+      },
+      "kept.all.cleanerHigh": {
+        "n": 56,
+        "d": 56,
+        "players": 56,
+        "weightedN": 196.90622222222234,
+        "weightedD": 196.90622222222234,
+        "effective": 51.72183207104029,
+        "rate": 1,
+        "ci": null
+      },
+      "peer.supported": {
+        "n": 5636,
+        "d": 6399,
+        "players": 2133,
+        "weightedN": 19403.144444444064,
+        "weightedD": 21533.173333332794,
+        "effective": 1897.8894693356326,
+        "rate": 0.9010815147439741
+      },
+      "peer.low": {
+        "n": 396,
+        "d": 6399,
+        "players": 2133,
+        "weightedN": 1326.4631111111128,
+        "weightedD": 21533.173333332794,
+        "effective": 1897.8894693356326,
+        "rate": 0.061600911792122265
+      },
+      "peer.all.net": {
+        "n": 60.5,
+        "d": 1178,
+        "players": 1178,
+        "weightedN": 197.0602222222221,
+        "weightedD": 3688.8062222222356,
+        "effective": 1014.9300100051141,
+        "rate": 0.05342113690740517
+      }
+    }
+  },
+  "bounds": {
+    "all": {
+      "beginner": {
+        "count": 11011,
+        "bestRetention": {
+          "start": 990,
+          "end": 1022,
+          "width": 32,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            24,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            42,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9368738344674123,
+          "local": 2,
+          "fixed": 6,
+          "peak": 31,
+          "boundary": 1020,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 971,
+          "end": 1225,
+          "width": 254,
+          "clean": [
+            3,
+            3,
+            24,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            64,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            171,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            -3,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8391860933057332,
+          "local": 2,
+          "fixed": 4,
+          "peak": 8,
+          "boundary": 1025,
+          "changed": 428
+        },
+        "widest": {
+          "start": 971,
+          "end": 1400,
+          "width": 429,
+          "clean": [
+            3,
+            3,
+            14,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            49,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            125,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            -8,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.7434710448169475,
+          "local": 1,
+          "fixed": 2,
+          "peak": 8,
+          "boundary": 1327,
+          "changed": 428
+        }
+      },
+      "intermediate": {
+        "count": 49039,
+        "bestRetention": {
+          "start": 800,
+          "end": 1000,
+          "width": 200,
+          "clean": [
+            3,
+            14,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            38,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            93,
+            226,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9644915318879195,
+          "local": 1,
+          "fixed": 7,
+          "peak": 11,
+          "boundary": 938,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 800,
+          "end": 1054,
+          "width": 254,
+          "clean": [
+            3,
+            12,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            30,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            79,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9487099905047724,
+          "local": 1,
+          "fixed": 11,
+          "peak": 8,
+          "boundary": 854,
+          "changed": 428
+        },
+        "widest": {
+          "start": 800,
+          "end": 1290,
+          "width": 490,
+          "clean": [
+            3,
+            7,
+            25,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            26,
+            68,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            54,
+            178,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8706281842547562,
+          "local": 4,
+          "fixed": 5,
+          "peak": 8,
+          "boundary": 1207,
+          "changed": 428
+        }
+      },
+      "balance": {
+        "count": 3652,
+        "bestRetention": {
+          "start": 990,
+          "end": 1022,
+          "width": 32,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            24,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            42,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9368738344674123,
+          "local": 2,
+          "fixed": 6,
+          "peak": 31,
+          "boundary": 1020,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 971,
+          "end": 1166,
+          "width": 195,
+          "clean": [
+            3,
+            3,
+            26,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            70,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            188,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8774721127012476,
+          "local": 1,
+          "fixed": 6,
+          "peak": 9,
+          "boundary": 1106,
+          "changed": 428
+        },
+        "widest": {
+          "start": 971,
+          "end": 1196,
+          "width": 225,
+          "clean": [
+            3,
+            3,
+            25,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            68,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            181,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8647101062360761,
+          "local": 4,
+          "fixed": 5,
+          "peak": 11,
+          "boundary": 1019,
+          "changed": 428
+        }
+      },
+      "eligible": {
+        "count": 1797,
+        "bestRetention": {
+          "start": 990,
+          "end": 1022,
+          "width": 32,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            24,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            42,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9368738344674123,
+          "local": 2,
+          "fixed": 6,
+          "peak": 31,
+          "boundary": 1020,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 971,
+          "end": 1113,
+          "width": 142,
+          "clean": [
+            3,
+            3,
+            30,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            74,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            203,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9029961256315904,
+          "local": 1,
+          "fixed": 3,
+          "peak": 11,
+          "boundary": 1069,
+          "changed": 428
+        },
+        "widest": {
+          "start": 971,
+          "end": 1115,
+          "width": 144,
+          "clean": [
+            3,
+            3,
+            30,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            74,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            203,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9029961256315904,
+          "local": 3,
+          "fixed": 4,
+          "peak": 12,
+          "boundary": 1091,
+          "changed": 428
+        }
+      },
+      "stronger": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      }
+    },
+    "anchored": {
+      "beginner": {
+        "count": 393,
+        "bestRetention": {
+          "start": 1000,
+          "end": 1008,
+          "width": 8,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            41,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.934901141794519,
+          "local": 1,
+          "fixed": 5,
+          "peak": 103,
+          "boundary": 1008,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 1000,
+          "end": 1254,
+          "width": 254,
+          "clean": [
+            3,
+            3,
+            23,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            62,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            158,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8244513941676683,
+          "local": 1,
+          "fixed": 4,
+          "peak": 8,
+          "boundary": 1054,
+          "changed": 428
+        },
+        "widest": {
+          "start": 1000,
+          "end": 1400,
+          "width": 400,
+          "clean": [
+            3,
+            3,
+            12,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            46,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            117,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            -9,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.722355342446297,
+          "local": 1,
+          "fixed": 0,
+          "peak": 8,
+          "boundary": 1332,
+          "changed": 428
+        }
+      },
+      "intermediate": {
+        "count": 95,
+        "bestRetention": {
+          "start": 1000,
+          "end": 1000,
+          "width": 0,
+          "clean": [
+            3,
+            4,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            44,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.934901141794519,
+          "local": 0,
+          "fixed": 8,
+          "peak": 428,
+          "boundary": 1000,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 1000,
+          "end": 1147,
+          "width": 147,
+          "clean": [
+            3,
+            3,
+            26,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            69,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            187,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8691184167957685,
+          "local": 0,
+          "fixed": 6,
+          "peak": 10,
+          "boundary": 1122,
+          "changed": 428
+        },
+        "widest": {
+          "start": 1000,
+          "end": 1173,
+          "width": 173,
+          "clean": [
+            3,
+            3,
+            25,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            68,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            181,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8627374135631828,
+          "local": 1,
+          "fixed": 7,
+          "peak": 11,
+          "boundary": 1037,
+          "changed": 428
+        }
+      },
+      "balance": {
+        "count": 87,
+        "bestRetention": {
+          "start": 1000,
+          "end": 1008,
+          "width": 8,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            41,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.934901141794519,
+          "local": 1,
+          "fixed": 5,
+          "peak": 103,
+          "boundary": 1008,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 1000,
+          "end": 1147,
+          "width": 147,
+          "clean": [
+            3,
+            3,
+            26,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            69,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            187,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8691184167957685,
+          "local": 0,
+          "fixed": 6,
+          "peak": 10,
+          "boundary": 1122,
+          "changed": 428
+        },
+        "widest": {
+          "start": 1000,
+          "end": 1173,
+          "width": 173,
+          "clean": [
+            3,
+            3,
+            25,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            68,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            181,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8627374135631828,
+          "local": 1,
+          "fixed": 7,
+          "peak": 11,
+          "boundary": 1037,
+          "changed": 428
+        }
+      },
+      "eligible": {
+        "count": 53,
+        "bestRetention": {
+          "start": 1000,
+          "end": 1008,
+          "width": 8,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            41,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.934901141794519,
+          "local": 1,
+          "fixed": 5,
+          "peak": 103,
+          "boundary": 1008,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 1000,
+          "end": 1106,
+          "width": 106,
+          "clean": [
+            3,
+            3,
+            30,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            74,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            201,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9010234329586969,
+          "local": 2,
+          "fixed": 3,
+          "peak": 12,
+          "boundary": 1099,
+          "changed": 428
+        },
+        "widest": {
+          "start": 1000,
+          "end": 1107,
+          "width": 107,
+          "clean": [
+            3,
+            3,
+            30,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            22,
+            74,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            38,
+            201,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9010234329586969,
+          "local": 2,
+          "fixed": 3,
+          "peak": 13,
+          "boundary": 1074,
+          "changed": 428
+        }
+      },
+      "stronger": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      }
+    },
+    "inside": {
+      "beginner": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      },
+      "intermediate": {
+        "count": 201,
+        "bestRetention": {
+          "start": 800,
+          "end": 1000,
+          "width": 200,
+          "clean": [
+            3,
+            14,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            38,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            93,
+            226,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9644915318879195,
+          "local": 1,
+          "fixed": 7,
+          "peak": 11,
+          "boundary": 938,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 805,
+          "end": 1000,
+          "width": 195,
+          "clean": [
+            3,
+            14,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            37,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            91,
+            226,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9625188392150261,
+          "local": 1,
+          "fixed": 7,
+          "peak": 9,
+          "boundary": 940,
+          "changed": 428
+        },
+        "widest": {
+          "start": 800,
+          "end": 1000,
+          "width": 200,
+          "clean": [
+            3,
+            14,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            38,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            93,
+            226,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9644915318879195,
+          "local": 1,
+          "fixed": 7,
+          "peak": 11,
+          "boundary": 938,
+          "changed": 428
+        }
+      },
+      "balance": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      },
+      "eligible": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      },
+      "stronger": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      }
+    },
+    "short": {
+      "beginner": {
+        "count": 10576,
+        "bestRetention": {
+          "start": 990,
+          "end": 1022,
+          "width": 32,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            24,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            42,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9368738344674123,
+          "local": 2,
+          "fixed": 6,
+          "peak": 31,
+          "boundary": 1020,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 971,
+          "end": 1225,
+          "width": 254,
+          "clean": [
+            3,
+            3,
+            24,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            64,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            171,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            -3,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8391860933057332,
+          "local": 2,
+          "fixed": 4,
+          "peak": 8,
+          "boundary": 1025,
+          "changed": 428
+        },
+        "widest": {
+          "start": 971,
+          "end": 1371,
+          "width": 400,
+          "clean": [
+            3,
+            3,
+            15,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            53,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            134,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            -5,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.7689950577472903,
+          "local": 2,
+          "fixed": 1,
+          "peak": 8,
+          "boundary": 1303,
+          "changed": 428
+        }
+      },
+      "intermediate": {
+        "count": 45682,
+        "bestRetention": {
+          "start": 800,
+          "end": 1000,
+          "width": 200,
+          "clean": [
+            3,
+            14,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            38,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            93,
+            226,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9644915318879195,
+          "local": 1,
+          "fixed": 7,
+          "peak": 11,
+          "boundary": 938,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 800,
+          "end": 1054,
+          "width": 254,
+          "clean": [
+            3,
+            12,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            30,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            79,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9487099905047724,
+          "local": 1,
+          "fixed": 11,
+          "peak": 8,
+          "boundary": 854,
+          "changed": 428
+        },
+        "widest": {
+          "start": 800,
+          "end": 1200,
+          "width": 400,
+          "clean": [
+            3,
+            9,
+            29,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            28,
+            73,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            59,
+            203,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -5,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9064785857634716,
+          "local": 1,
+          "fixed": 3,
+          "peak": 8,
+          "boundary": 1132,
+          "changed": 428
+        }
+      },
+      "balance": {
+        "count": 3652,
+        "bestRetention": {
+          "start": 990,
+          "end": 1022,
+          "width": 32,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            24,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            42,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9368738344674123,
+          "local": 2,
+          "fixed": 6,
+          "peak": 31,
+          "boundary": 1020,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 971,
+          "end": 1166,
+          "width": 195,
+          "clean": [
+            3,
+            3,
+            26,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            70,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            188,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8774721127012476,
+          "local": 1,
+          "fixed": 6,
+          "peak": 9,
+          "boundary": 1106,
+          "changed": 428
+        },
+        "widest": {
+          "start": 971,
+          "end": 1196,
+          "width": 225,
+          "clean": [
+            3,
+            3,
+            25,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            68,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            181,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.8647101062360761,
+          "local": 4,
+          "fixed": 5,
+          "peak": 11,
+          "boundary": 1019,
+          "changed": 428
+        }
+      },
+      "eligible": {
+        "count": 1797,
+        "bestRetention": {
+          "start": 990,
+          "end": 1022,
+          "width": 32,
+          "clean": [
+            3,
+            3,
+            36,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            24,
+            79,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            42,
+            225,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9368738344674123,
+          "local": 2,
+          "fixed": 6,
+          "peak": 31,
+          "boundary": 1020,
+          "changed": 428
+        },
+        "smallestPeak": {
+          "start": 971,
+          "end": 1113,
+          "width": 142,
+          "clean": [
+            3,
+            3,
+            30,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            74,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            203,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9029961256315904,
+          "local": 1,
+          "fixed": 3,
+          "peak": 11,
+          "boundary": 1069,
+          "changed": 428
+        },
+        "widest": {
+          "start": 971,
+          "end": 1115,
+          "width": 144,
+          "clean": [
+            3,
+            3,
+            30,
+            14,
+            1,
+            0
+          ],
+          "other": [
+            3,
+            23,
+            74,
+            42,
+            3,
+            2
+          ],
+          "vol": [
+            10,
+            39,
+            203,
+            132,
+            14,
+            4
+          ],
+          "net": [
+            0,
+            -4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "retention": 0.9029961256315904,
+          "local": 3,
+          "fixed": 4,
+          "peak": 12,
+          "boundary": 1091,
+          "changed": 428
+        }
+      },
+      "stronger": {
+        "count": 0,
+        "bestRetention": null,
+        "smallestPeak": null,
+        "widest": null
+      }
+    }
+  },
+  "primary": {
+    "beginner": true,
+    "intermediate": true,
+    "balance": true,
+    "eligible": true,
+    "stronger": false
+  }
+}
