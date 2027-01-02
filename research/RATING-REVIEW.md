@@ -175,6 +175,13 @@ in the first four groups. All June mean targets passed for the timed
 model. Relative to E414, 139 of 493 already-low displays at 1000–1399
 fell further. No version passed the safety checks.
 
+[E419 replicated the average gains on 8,000 separate July players](experiments/E419-july-switch/RESULT.md).
+The frozen timed adjustment saved 163 and 78 points below 1000 and
+8 and 7 points in the middle versus the three-game baseline. Relative
+to rank alone, it cost 9 and 3 points in the middle. It lowered 160
+of 459 already-low estimates at 1000–1399 and all 51 changes at
+1400–1799 increased error. Keep it research-only.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

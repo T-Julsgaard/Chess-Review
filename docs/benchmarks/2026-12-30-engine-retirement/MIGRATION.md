@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E419](../../../research/experiments/E419-july-switch/RESULT.md) reproduced the average gains on 8,000 separate July
+  histories. Both weighted variants still worsened intermediate error
+  versus rank alone. The timed one pushed 212 already-low or equal
+  displays lower relative to rank. No model or engine change approved.
+
 * [A learned history decision](../../../research/experiments/E418-switch-benefit/RESULT.md) passed June mean targets on
   both scales. Relative to the E414 rank score it lowered 200
   already-low displays and lost 6 and 2 points in the middle.
