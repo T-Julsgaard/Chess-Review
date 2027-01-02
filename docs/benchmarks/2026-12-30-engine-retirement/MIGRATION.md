@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E481](../../../research/experiments/E481-cost-of-material/RESULT.md) located material losses for flagged and unflagged games. Over half the affected Peers flags had only top choices or retained wins at those moments. Engine agreement cannot prove sacrifices or predicted mates.
+
 * [E480](../../../research/experiments/E480-search-warnings/RESULT.md) reproduced 4,530 immediate-mate offers on the same decisions. No beginner flag was lost under the narrow warning. The broader veto failed and other safety concerns remain.
 
 * [E479](../../../research/experiments/E479-supported-switch/RESULT.md) retained the earlier beginner gain using one saved analysis. A new avoidable mate and new material losses blocked the supported switches. Check search warnings separately from actual replies.

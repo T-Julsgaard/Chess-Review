@@ -520,6 +520,8 @@ mixed. Direct failed both samples.
 
 [E480](experiments/E480-search-warnings/RESULT.md) reproduced all 4,530 legal avoidable immediate mates from saved SF19 scores. The narrow check kept all 12 cleaner Peers flags at 800–999. The broader WDL rule lost four and mainly fired away from the realized losses. Audit the remaining events before any change.
 
+[E481](experiments/E481-cost-of-material/RESULT.md) found only top moves or retained wins on every realized loss in 35 of 66 affected Peers games. Four had a substantial joint decline. One of the 12 targeted cleaner games had a loss and retained a winning position. Independent proof is still needed for the predicted mates.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

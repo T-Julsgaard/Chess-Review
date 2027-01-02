@@ -1,0 +1,7504 @@
+{
+  "cells": {
+    "cal-below": {
+      "sample": "cal",
+      "band": "below",
+      "all": {
+        "n": 135,
+        "decisions": 3733,
+        "games": 70,
+        "events": 121,
+        "rate": 32.413608357889096,
+        "tally": {
+          "protected": 7,
+          "lost": 11,
+          "severe": 33,
+          "substantial": 2,
+          "other": 17
+        },
+        "counts": {
+          "top": 4,
+          "winning": 11,
+          "lost": 38,
+          "severe": 38,
+          "substantial": 2,
+          "other": 28
+        },
+        "multiple": 34,
+        "mixed": 30,
+        "onlyTop": 1,
+        "anyTop": 4,
+        "anySevere": 35,
+        "forced": 8,
+        "unresolved": {
+          "games": 20,
+          "events": 27,
+          "budget": 1,
+          "mate": 8,
+          "winning": 13,
+          "other": 6
+        }
+      },
+      "old": {
+        "n": 2,
+        "decisions": 34,
+        "games": 0,
+        "events": 0,
+        "rate": 0,
+        "tally": {
+          "protected": 0,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 0
+        },
+        "counts": {
+          "top": 0,
+          "winning": 0,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 0
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 0,
+        "anyTop": 0,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 0,
+          "events": 0,
+          "budget": 0,
+          "mate": 0,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 1,
+            "decisions": 14,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 10,
+            "decisions": 241,
+            "games": 1,
+            "events": 1,
+            "rate": 4.149377593360996,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 4.149377593360996,
+            "delta": -4.149377593360996,
+            "missing": 1727,
+            "ci": [
+              -10.60070671378092,
+              0
+            ]
+          },
+          "subset": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 1,
+            "decisions": 14,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 1,
+            "decisions": 14,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 2,
+            "decisions": 40,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 9,
+            "decisions": 215,
+            "games": 1,
+            "events": 1,
+            "rate": 4.651162790697675,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 4.651162790697675,
+            "delta": -4.651162790697675,
+            "missing": 663,
+            "ci": [
+              -11.363636363636363,
+              0
+            ]
+          },
+          "subset": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 2,
+            "decisions": 40,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 2,
+            "decisions": 40,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "cal-lower": {
+      "sample": "cal",
+      "band": "lower",
+      "all": {
+        "n": 966,
+        "decisions": 28486,
+        "games": 403,
+        "events": 562,
+        "rate": 19.728989679140632,
+        "tally": {
+          "protected": 32,
+          "lost": 50,
+          "severe": 176,
+          "substantial": 19,
+          "other": 126
+        },
+        "counts": {
+          "top": 24,
+          "winning": 27,
+          "lost": 136,
+          "severe": 184,
+          "substantial": 21,
+          "other": 170
+        },
+        "multiple": 121,
+        "mixed": 91,
+        "onlyTop": 13,
+        "anyTop": 24,
+        "anySevere": 194,
+        "forced": 35,
+        "unresolved": {
+          "games": 59,
+          "events": 84,
+          "budget": 2,
+          "mate": 24,
+          "winning": 39,
+          "other": 21
+        }
+      },
+      "old": {
+        "n": 25,
+        "decisions": 607,
+        "games": 3,
+        "events": 3,
+        "rate": 4.942339373970346,
+        "tally": {
+          "protected": 3,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 0
+        },
+        "counts": {
+          "top": 0,
+          "winning": 3,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 0
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 0,
+        "anyTop": 0,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 1,
+          "events": 1,
+          "budget": 0,
+          "mate": 1,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 11,
+            "decisions": 218,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 151,
+            "decisions": 3612,
+            "games": 21,
+            "events": 22,
+            "rate": 6.0908084163898115,
+            "tally": {
+              "protected": 5,
+              "lost": 4,
+              "severe": 0,
+              "substantial": 3,
+              "other": 9
+            },
+            "counts": {
+              "top": 1,
+              "winning": 4,
+              "lost": 4,
+              "severe": 0,
+              "substantial": 3,
+              "other": 10
+            },
+            "multiple": 1,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 2,
+            "forced": 1,
+            "unresolved": {
+              "games": 2,
+              "events": 4,
+              "budget": 0,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 6.0908084163898115,
+            "delta": -6.0908084163898115,
+            "missing": 0,
+            "ci": [
+              -8.594399778209038,
+              -3.7418147801683816
+            ]
+          },
+          "subset": {
+            "n": 4,
+            "decisions": 100,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 2,
+            "decisions": 63,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 9,
+            "decisions": 155,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 3,
+            "decisions": 59,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 1,
+            "decisions": 28,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 28,
+            "decisions": 589,
+            "games": 3,
+            "events": 3,
+            "rate": 5.093378607809847,
+            "tally": {
+              "protected": 2,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 2,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 134,
+            "decisions": 3241,
+            "games": 18,
+            "events": 19,
+            "rate": 5.862388151804998,
+            "tally": {
+              "protected": 3,
+              "lost": 3,
+              "severe": 0,
+              "substantial": 3,
+              "other": 9
+            },
+            "counts": {
+              "top": 1,
+              "winning": 2,
+              "lost": 3,
+              "severe": 0,
+              "substantial": 3,
+              "other": 10
+            },
+            "multiple": 1,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 2,
+            "forced": 1,
+            "unresolved": {
+              "games": 1,
+              "events": 3,
+              "budget": 0,
+              "mate": 3,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 5.093378607809847,
+            "unflagged": 5.862388151804998,
+            "delta": -0.7690095439951508,
+            "missing": 0,
+            "ci": [
+              -6.309148264984227,
+              5.709995040872806
+            ]
+          },
+          "subset": {
+            "n": 15,
+            "decisions": 327,
+            "games": 1,
+            "events": 1,
+            "rate": 3.058103975535168,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 5,
+            "decisions": 127,
+            "games": 1,
+            "events": 1,
+            "rate": 7.874015748031496,
+            "tally": {
+              "protected": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 23,
+            "decisions": 462,
+            "games": 2,
+            "events": 2,
+            "rate": 4.329004329004329,
+            "tally": {
+              "protected": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 2,
+            "decisions": 44,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 10,
+            "decisions": 213,
+            "games": 2,
+            "events": 2,
+            "rate": 9.389671361502348,
+            "tally": {
+              "protected": 1,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 1,
+            "decisions": 32,
+            "games": 1,
+            "events": 1,
+            "rate": 31.25,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 4,
+            "decisions": 100,
+            "games": 1,
+            "events": 1,
+            "rate": 10,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "cal-midHigh": {
+      "sample": "cal",
+      "band": "midHigh",
+      "all": {
+        "n": 2250,
+        "decisions": 74574,
+        "games": 594,
+        "events": 713,
+        "rate": 9.56097299326843,
+        "tally": {
+          "protected": 94,
+          "lost": 80,
+          "severe": 200,
+          "substantial": 39,
+          "other": 181
+        },
+        "counts": {
+          "top": 96,
+          "winning": 34,
+          "lost": 126,
+          "severe": 206,
+          "substantial": 45,
+          "other": 206
+        },
+        "multiple": 106,
+        "mixed": 84,
+        "onlyTop": 65,
+        "anyTop": 96,
+        "anySevere": 237,
+        "forced": 43,
+        "unresolved": {
+          "games": 63,
+          "events": 74,
+          "budget": 2,
+          "mate": 18,
+          "winning": 30,
+          "other": 26
+        }
+      },
+      "old": {
+        "n": 111,
+        "decisions": 3034,
+        "games": 9,
+        "events": 9,
+        "rate": 2.966381015161503,
+        "tally": {
+          "protected": 8,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "counts": {
+          "top": 3,
+          "winning": 5,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 3,
+        "anyTop": 3,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 0,
+          "events": 0,
+          "budget": 0,
+          "mate": 0,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 90,
+            "decisions": 2472,
+            "games": 3,
+            "events": 3,
+            "rate": 1.2135922330097086,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 516,
+            "decisions": 15545,
+            "games": 89,
+            "events": 100,
+            "rate": 6.43293663557414,
+            "tally": {
+              "protected": 19,
+              "lost": 14,
+              "severe": 0,
+              "substantial": 14,
+              "other": 42
+            },
+            "counts": {
+              "top": 18,
+              "winning": 4,
+              "lost": 21,
+              "severe": 0,
+              "substantial": 14,
+              "other": 43
+            },
+            "multiple": 9,
+            "mixed": 5,
+            "onlyTop": 15,
+            "anyTop": 18,
+            "anySevere": 13,
+            "forced": 6,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 1.2135922330097086,
+            "unflagged": 6.432936635574135,
+            "delta": -5.219344402564427,
+            "missing": 0,
+            "ci": [
+              -7.047557745715917,
+              -3.319262928528168
+            ]
+          },
+          "subset": {
+            "n": 49,
+            "decisions": 1588,
+            "games": 2,
+            "events": 2,
+            "rate": 1.2594458438287153,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 34,
+            "decisions": 1212,
+            "games": 2,
+            "events": 2,
+            "rate": 1.6501650165016502,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 56,
+            "decisions": 1260,
+            "games": 1,
+            "events": 1,
+            "rate": 0.7936507936507936,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 6,
+            "decisions": 213,
+            "games": 1,
+            "events": 1,
+            "rate": 4.694835680751174,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 26,
+            "decisions": 709,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 2,
+            "decisions": 28,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 17,
+            "decisions": 518,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 102,
+            "decisions": 2753,
+            "games": 3,
+            "events": 3,
+            "rate": 1.0897203051216855,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 504,
+            "decisions": 15264,
+            "games": 89,
+            "events": 100,
+            "rate": 6.551362683438155,
+            "tally": {
+              "protected": 19,
+              "lost": 14,
+              "severe": 0,
+              "substantial": 14,
+              "other": 42
+            },
+            "counts": {
+              "top": 18,
+              "winning": 4,
+              "lost": 21,
+              "severe": 0,
+              "substantial": 14,
+              "other": 43
+            },
+            "multiple": 9,
+            "mixed": 5,
+            "onlyTop": 15,
+            "anyTop": 18,
+            "anySevere": 13,
+            "forced": 6,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 1.0897203051216857,
+            "unflagged": 6.5513626834381515,
+            "delta": -5.461642378316466,
+            "missing": 0,
+            "ci": [
+              -7.213842814536943,
+              -3.662140078361732
+            ]
+          },
+          "subset": {
+            "n": 54,
+            "decisions": 1714,
+            "games": 2,
+            "events": 2,
+            "rate": 1.1668611435239207,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 38,
+            "decisions": 1338,
+            "games": 2,
+            "events": 2,
+            "rate": 1.4947683109118086,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 64,
+            "decisions": 1415,
+            "games": 1,
+            "events": 1,
+            "rate": 0.7067137809187279,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 5,
+            "decisions": 213,
+            "games": 1,
+            "events": 1,
+            "rate": 4.694835680751174,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 29,
+            "decisions": 791,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 3,
+            "decisions": 55,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 19,
+            "decisions": 567,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "cal-midLow": {
+      "sample": "cal",
+      "band": "midLow",
+      "all": {
+        "n": 2250,
+        "decisions": 68283,
+        "games": 767,
+        "events": 1012,
+        "rate": 14.820672788248904,
+        "tally": {
+          "protected": 93,
+          "lost": 97,
+          "severe": 299,
+          "substantial": 43,
+          "other": 235
+        },
+        "counts": {
+          "top": 78,
+          "winning": 52,
+          "lost": 229,
+          "severe": 309,
+          "substantial": 45,
+          "other": 299
+        },
+        "multiple": 202,
+        "mixed": 157,
+        "onlyTop": 45,
+        "anyTop": 76,
+        "anySevere": 340,
+        "forced": 41,
+        "unresolved": {
+          "games": 102,
+          "events": 129,
+          "budget": 2,
+          "mate": 41,
+          "winning": 54,
+          "other": 34
+        }
+      },
+      "old": {
+        "n": 80,
+        "decisions": 2101,
+        "games": 3,
+        "events": 3,
+        "rate": 1.4278914802475011,
+        "tally": {
+          "protected": 2,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "counts": {
+          "top": 0,
+          "winning": 2,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 0,
+        "anyTop": 0,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 0,
+          "events": 0,
+          "budget": 0,
+          "mate": 0,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 39,
+            "decisions": 817,
+            "games": 2,
+            "events": 2,
+            "rate": 2.4479804161566707,
+            "tally": {
+              "protected": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 2,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 2,
+            "anyTop": 2,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 444,
+            "decisions": 11874,
+            "games": 71,
+            "events": 86,
+            "rate": 7.242715176014823,
+            "tally": {
+              "protected": 14,
+              "lost": 11,
+              "severe": 0,
+              "substantial": 10,
+              "other": 36
+            },
+            "counts": {
+              "top": 8,
+              "winning": 10,
+              "lost": 21,
+              "severe": 0,
+              "substantial": 10,
+              "other": 37
+            },
+            "multiple": 14,
+            "mixed": 12,
+            "onlyTop": 5,
+            "anyTop": 8,
+            "anySevere": 10,
+            "forced": 0,
+            "unresolved": {
+              "games": 4,
+              "events": 5,
+              "budget": 0,
+              "mate": 5,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 2.4479804161566716,
+            "unflagged": 7.242715176014832,
+            "delta": -4.7947347598581604,
+            "missing": 0,
+            "ci": [
+              -8.08901658685487,
+              -0.5229175136841064
+            ]
+          },
+          "subset": {
+            "n": 16,
+            "decisions": 423,
+            "games": 1,
+            "events": 1,
+            "rate": 2.3640661938534278,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 8,
+            "decisions": 231,
+            "games": 1,
+            "events": 1,
+            "rate": 4.329004329004329,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 31,
+            "decisions": 586,
+            "games": 1,
+            "events": 1,
+            "rate": 1.7064846416382253,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 3,
+            "decisions": 106,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 12,
+            "decisions": 212,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 1,
+            "decisions": 11,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 3,
+            "decisions": 70,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 80,
+            "decisions": 1904,
+            "games": 5,
+            "events": 5,
+            "rate": 2.6260504201680672,
+            "tally": {
+              "protected": 3,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 2,
+              "winning": 1,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 2,
+            "anyTop": 2,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 3,
+              "events": 4,
+              "budget": 0,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 403,
+            "decisions": 10787,
+            "games": 68,
+            "events": 83,
+            "rate": 7.694447019560582,
+            "tally": {
+              "protected": 13,
+              "lost": 10,
+              "severe": 0,
+              "substantial": 10,
+              "other": 35
+            },
+            "counts": {
+              "top": 8,
+              "winning": 9,
+              "lost": 20,
+              "severe": 0,
+              "substantial": 10,
+              "other": 36
+            },
+            "multiple": 14,
+            "mixed": 12,
+            "onlyTop": 5,
+            "anyTop": 8,
+            "anySevere": 10,
+            "forced": 0,
+            "unresolved": {
+              "games": 2,
+              "events": 2,
+              "budget": 0,
+              "mate": 2,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 2.6260504201680663,
+            "unflagged": 7.69444701956059,
+            "delta": -5.068396599392523,
+            "missing": 0,
+            "ci": [
+              -7.9039739014645,
+              -2.0789507765613333
+            ]
+          },
+          "subset": {
+            "n": 49,
+            "decisions": 1369,
+            "games": 3,
+            "events": 3,
+            "rate": 2.191380569758948,
+            "tally": {
+              "protected": 2,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 1,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 2,
+              "events": 3,
+              "budget": 0,
+              "mate": 3,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 20,
+            "decisions": 648,
+            "games": 1,
+            "events": 1,
+            "rate": 1.5432098765432098,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 60,
+            "decisions": 1256,
+            "games": 4,
+            "events": 4,
+            "rate": 3.1847133757961785,
+            "tally": {
+              "protected": 2,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 1,
+              "winning": 1,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 3,
+              "events": 4,
+              "budget": 0,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 8,
+            "decisions": 327,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 25,
+            "decisions": 492,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 2,
+            "decisions": 36,
+            "games": 1,
+            "events": 1,
+            "rate": 27.77777777777778,
+            "tally": {
+              "protected": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 12,
+            "decisions": 289,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "general-below": {
+      "sample": "general",
+      "band": "below",
+      "all": {
+        "n": 189,
+        "decisions": 5384,
+        "games": 98,
+        "events": 164,
+        "rate": 30.460624071322435,
+        "tally": {
+          "protected": 9,
+          "lost": 11,
+          "severe": 43,
+          "substantial": 4,
+          "other": 31
+        },
+        "counts": {
+          "top": 1,
+          "winning": 13,
+          "lost": 50,
+          "severe": 47,
+          "substantial": 5,
+          "other": 48
+        },
+        "multiple": 40,
+        "mixed": 29,
+        "onlyTop": 1,
+        "anyTop": 1,
+        "anySevere": 49,
+        "forced": 8,
+        "unresolved": {
+          "games": 14,
+          "events": 15,
+          "budget": 0,
+          "mate": 3,
+          "winning": 3,
+          "other": 9
+        }
+      },
+      "old": {
+        "n": 4,
+        "decisions": 86,
+        "games": 0,
+        "events": 0,
+        "rate": 0,
+        "tally": {
+          "protected": 0,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 0
+        },
+        "counts": {
+          "top": 0,
+          "winning": 0,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 0
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 0,
+        "anyTop": 0,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 0,
+          "events": 0,
+          "budget": 0,
+          "mate": 0,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 2,
+            "decisions": 35,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 23,
+            "decisions": 464,
+            "games": 5,
+            "events": 6,
+            "rate": 12.931034482758621,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 2,
+              "other": 3
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 2,
+              "other": 4
+            },
+            "multiple": 1,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 2,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 12.931034482758621,
+            "delta": -12.931034482758621,
+            "missing": 640,
+            "ci": [
+              -25.77319587628866,
+              -1.9801980198019802
+            ]
+          },
+          "subset": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 2,
+            "decisions": 35,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 4,
+            "decisions": 88,
+            "games": 1,
+            "events": 1,
+            "rate": 11.363636363636363,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 21,
+            "decisions": 411,
+            "games": 4,
+            "events": 5,
+            "rate": 12.165450121654501,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 2,
+              "other": 2
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 2,
+              "other": 3
+            },
+            "multiple": 1,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 2,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 11.363636363636363,
+            "unflagged": 12.165450121654501,
+            "delta": -0.8018137580181381,
+            "missing": 72,
+            "ci": [
+              -20.27027027027027,
+              13.386123680241328
+            ]
+          },
+          "subset": {
+            "n": 1,
+            "decisions": 14,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 4,
+            "decisions": 88,
+            "games": 1,
+            "events": 1,
+            "rate": 11.363636363636363,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 1,
+            "decisions": 14,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 1,
+            "decisions": 14,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "general-lower": {
+      "sample": "general",
+      "band": "lower",
+      "all": {
+        "n": 1074,
+        "decisions": 30695,
+        "games": 447,
+        "events": 628,
+        "rate": 20.45935820166151,
+        "tally": {
+          "protected": 47,
+          "lost": 60,
+          "severe": 173,
+          "substantial": 24,
+          "other": 143
+        },
+        "counts": {
+          "top": 36,
+          "winning": 42,
+          "lost": 156,
+          "severe": 180,
+          "substantial": 25,
+          "other": 189
+        },
+        "multiple": 141,
+        "mixed": 115,
+        "onlyTop": 18,
+        "anyTop": 36,
+        "anySevere": 200,
+        "forced": 57,
+        "unresolved": {
+          "games": 79,
+          "events": 102,
+          "budget": 4,
+          "mate": 23,
+          "winning": 44,
+          "other": 35
+        }
+      },
+      "old": {
+        "n": 29,
+        "decisions": 684,
+        "games": 5,
+        "events": 6,
+        "rate": 8.771929824561404,
+        "tally": {
+          "protected": 2,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 3
+        },
+        "counts": {
+          "top": 0,
+          "winning": 3,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 3
+        },
+        "multiple": 1,
+        "mixed": 0,
+        "onlyTop": 0,
+        "anyTop": 0,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 1,
+          "events": 1,
+          "budget": 0,
+          "mate": 1,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 15,
+            "decisions": 299,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 151,
+            "decisions": 3851,
+            "games": 23,
+            "events": 24,
+            "rate": 6.232147494157362,
+            "tally": {
+              "protected": 4,
+              "lost": 7,
+              "severe": 0,
+              "substantial": 4,
+              "other": 8
+            },
+            "counts": {
+              "top": 2,
+              "winning": 3,
+              "lost": 8,
+              "severe": 0,
+              "substantial": 4,
+              "other": 7
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 1,
+            "anyTop": 2,
+            "anySevere": 4,
+            "forced": 1,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 6.232147494157362,
+            "delta": -6.232147494157362,
+            "missing": 0,
+            "ci": [
+              -8.702329152802662,
+              -3.8813418353202107
+            ]
+          },
+          "subset": {
+            "n": 8,
+            "decisions": 199,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 1,
+            "decisions": 32,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 14,
+            "decisions": 267,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 4,
+            "decisions": 97,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 4,
+            "decisions": 97,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 37,
+            "decisions": 943,
+            "games": 1,
+            "events": 1,
+            "rate": 1.0604453870625663,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 129,
+            "decisions": 3207,
+            "games": 22,
+            "events": 23,
+            "rate": 7.171811661989398,
+            "tally": {
+              "protected": 3,
+              "lost": 7,
+              "severe": 0,
+              "substantial": 4,
+              "other": 8
+            },
+            "counts": {
+              "top": 1,
+              "winning": 3,
+              "lost": 8,
+              "severe": 0,
+              "substantial": 4,
+              "other": 7
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 0,
+            "anyTop": 1,
+            "anySevere": 4,
+            "forced": 1,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 1.0604453870625663,
+            "unflagged": 7.171811661989398,
+            "delta": -6.111366274926832,
+            "missing": 0,
+            "ci": [
+              -9.431092181320352,
+              -2.6812460731711503
+            ]
+          },
+          "subset": {
+            "n": 24,
+            "decisions": 726,
+            "games": 1,
+            "events": 1,
+            "rate": 1.3774104683195592,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 8,
+            "decisions": 270,
+            "games": 1,
+            "events": 1,
+            "rate": 3.7037037037037037,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 29,
+            "decisions": 673,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 3,
+            "decisions": 107,
+            "games": 1,
+            "events": 1,
+            "rate": 9.345794392523365,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 12,
+            "decisions": 286,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 8,
+            "decisions": 214,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "general-midHigh": {
+      "sample": "general",
+      "band": "midHigh",
+      "all": {
+        "n": 12477,
+        "decisions": 407658,
+        "games": 3254,
+        "events": 3879,
+        "rate": 9.515329025801039,
+        "tally": {
+          "protected": 471,
+          "lost": 380,
+          "severe": 1154,
+          "substantial": 150,
+          "other": 1099
+        },
+        "counts": {
+          "top": 443,
+          "winning": 161,
+          "lost": 668,
+          "severe": 1180,
+          "substantial": 164,
+          "other": 1263
+        },
+        "multiple": 536,
+        "mixed": 421,
+        "onlyTop": 336,
+        "anyTop": 425,
+        "anySevere": 1298,
+        "forced": 215,
+        "unresolved": {
+          "games": 404,
+          "events": 486,
+          "budget": 11,
+          "mate": 123,
+          "winning": 198,
+          "other": 165
+        }
+      },
+      "old": {
+        "n": 583,
+        "decisions": 14901,
+        "games": 39,
+        "events": 43,
+        "rate": 2.8857123682974297,
+        "tally": {
+          "protected": 27,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 12
+        },
+        "counts": {
+          "top": 18,
+          "winning": 12,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 13
+        },
+        "multiple": 4,
+        "mixed": 2,
+        "onlyTop": 15,
+        "anyTop": 17,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 6,
+          "events": 7,
+          "budget": 0,
+          "mate": 7,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 482,
+            "decisions": 13202,
+            "games": 19,
+            "events": 20,
+            "rate": 1.5149219815179518,
+            "tally": {
+              "protected": 7,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 12
+            },
+            "counts": {
+              "top": 7,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 12
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 6,
+            "anyTop": 7,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 5,
+              "events": 6,
+              "budget": 0,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 3014,
+            "decisions": 90089,
+            "games": 459,
+            "events": 505,
+            "rate": 5.605567827370711,
+            "tally": {
+              "protected": 79,
+              "lost": 69,
+              "severe": 0,
+              "substantial": 57,
+              "other": 254
+            },
+            "counts": {
+              "top": 69,
+              "winning": 19,
+              "lost": 92,
+              "severe": 0,
+              "substantial": 57,
+              "other": 268
+            },
+            "multiple": 45,
+            "mixed": 26,
+            "onlyTop": 60,
+            "anyTop": 66,
+            "anySevere": 55,
+            "forced": 23,
+            "unresolved": {
+              "games": 9,
+              "events": 10,
+              "budget": 1,
+              "mate": 10,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 1.5149219815179518,
+            "unflagged": 5.605567827370711,
+            "delta": -4.09064584585276,
+            "missing": 0,
+            "ci": [
+              -4.9118208167123525,
+              -3.238786289230983
+            ]
+          },
+          "subset": {
+            "n": 291,
+            "decisions": 9254,
+            "games": 11,
+            "events": 11,
+            "rate": 1.1886751674951372,
+            "tally": {
+              "protected": 4,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 7
+            },
+            "counts": {
+              "top": 3,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 7
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 3,
+            "anyTop": 3,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 5,
+              "events": 6,
+              "budget": 0,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 189,
+            "decisions": 6423,
+            "games": 9,
+            "events": 10,
+            "rate": 1.5569048731122528,
+            "tally": {
+              "protected": 3,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 6
+            },
+            "counts": {
+              "top": 3,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 6
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 2,
+            "anyTop": 3,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 293,
+            "decisions": 6779,
+            "games": 10,
+            "events": 10,
+            "rate": 1.475143826523086,
+            "tally": {
+              "protected": 4,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 6
+            },
+            "counts": {
+              "top": 4,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 6
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 4,
+            "anyTop": 4,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 5,
+              "events": 6,
+              "budget": 0,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 44,
+            "decisions": 1632,
+            "games": 3,
+            "events": 3,
+            "rate": 1.838235294117647,
+            "tally": {
+              "protected": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 1,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 113,
+            "decisions": 2942,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 27,
+            "decisions": 529,
+            "games": 3,
+            "events": 3,
+            "rate": 5.671077504725898,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 73,
+            "decisions": 2209,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 547,
+            "decisions": 14873,
+            "games": 27,
+            "events": 28,
+            "rate": 1.8826060646809655,
+            "tally": {
+              "protected": 12,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 14
+            },
+            "counts": {
+              "top": 10,
+              "winning": 3,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 14
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 9,
+            "anyTop": 10,
+            "anySevere": 1,
+            "forced": 0,
+            "unresolved": {
+              "games": 6,
+              "events": 7,
+              "budget": 0,
+              "mate": 7,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 2949,
+            "decisions": 88418,
+            "games": 451,
+            "events": 497,
+            "rate": 5.621027392612364,
+            "tally": {
+              "protected": 74,
+              "lost": 69,
+              "severe": 0,
+              "substantial": 56,
+              "other": 252
+            },
+            "counts": {
+              "top": 66,
+              "winning": 17,
+              "lost": 92,
+              "severe": 0,
+              "substantial": 56,
+              "other": 266
+            },
+            "multiple": 45,
+            "mixed": 26,
+            "onlyTop": 57,
+            "anyTop": 63,
+            "anySevere": 54,
+            "forced": 23,
+            "unresolved": {
+              "games": 8,
+              "events": 9,
+              "budget": 1,
+              "mate": 9,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 1.8826060646809655,
+            "unflagged": 5.621027392612364,
+            "delta": -3.7384213279313983,
+            "missing": 0,
+            "ci": [
+              -4.56885525448937,
+              -2.856344511724449
+            ]
+          },
+          "subset": {
+            "n": 335,
+            "decisions": 10457,
+            "games": 19,
+            "events": 19,
+            "rate": 1.8169647126326862,
+            "tally": {
+              "protected": 9,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 9
+            },
+            "counts": {
+              "top": 6,
+              "winning": 3,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 9
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 6,
+            "anyTop": 6,
+            "anySevere": 1,
+            "forced": 0,
+            "unresolved": {
+              "games": 6,
+              "events": 7,
+              "budget": 0,
+              "mate": 7,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 222,
+            "decisions": 7426,
+            "games": 12,
+            "events": 13,
+            "rate": 1.7506059789927282,
+            "tally": {
+              "protected": 5,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 6
+            },
+            "counts": {
+              "top": 4,
+              "winning": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 6
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 3,
+            "anyTop": 4,
+            "anySevere": 1,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 325,
+            "decisions": 7447,
+            "games": 15,
+            "events": 15,
+            "rate": 2.014233919699208,
+            "tally": {
+              "protected": 7,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 8
+            },
+            "counts": {
+              "top": 6,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 8
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 6,
+            "anyTop": 6,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 6,
+              "events": 7,
+              "budget": 0,
+              "mate": 7,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 61,
+            "decisions": 2158,
+            "games": 3,
+            "events": 3,
+            "rate": 1.3901760889712698,
+            "tally": {
+              "protected": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 1,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 133,
+            "decisions": 3532,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 31,
+            "decisions": 609,
+            "games": 6,
+            "events": 6,
+            "rate": 9.852216748768473,
+            "tally": {
+              "protected": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "counts": {
+              "top": 2,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 2,
+            "anyTop": 2,
+            "anySevere": 1,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 85,
+            "decisions": 2545,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "general-midLow": {
+      "sample": "general",
+      "band": "midLow",
+      "all": {
+        "n": 8709,
+        "decisions": 269427,
+        "games": 2872,
+        "events": 3656,
+        "rate": 13.569538316501315,
+        "tally": {
+          "protected": 349,
+          "lost": 364,
+          "severe": 1135,
+          "substantial": 138,
+          "other": 886
+        },
+        "counts": {
+          "top": 329,
+          "winning": 201,
+          "lost": 734,
+          "severe": 1179,
+          "substantial": 158,
+          "other": 1055
+        },
+        "multiple": 645,
+        "mixed": 508,
+        "onlyTop": 194,
+        "anyTop": 321,
+        "anySevere": 1276,
+        "forced": 208,
+        "unresolved": {
+          "games": 361,
+          "events": 451,
+          "budget": 14,
+          "mate": 114,
+          "winning": 187,
+          "other": 150
+        }
+      },
+      "old": {
+        "n": 356,
+        "decisions": 8944,
+        "games": 31,
+        "events": 38,
+        "rate": 4.24865831842576,
+        "tally": {
+          "protected": 20,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 11
+        },
+        "counts": {
+          "top": 8,
+          "winning": 19,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 11
+        },
+        "multiple": 3,
+        "mixed": 2,
+        "onlyTop": 6,
+        "anyTop": 8,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 4,
+          "events": 4,
+          "budget": 1,
+          "mate": 4,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 228,
+            "decisions": 5591,
+            "games": 11,
+            "events": 11,
+            "rate": 1.9674476837774995,
+            "tally": {
+              "protected": 7,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "counts": {
+              "top": 7,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 7,
+            "anyTop": 7,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 4,
+              "events": 4,
+              "budget": 1,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 1716,
+            "decisions": 46438,
+            "games": 278,
+            "events": 320,
+            "rate": 6.890908307851329,
+            "tally": {
+              "protected": 52,
+              "lost": 59,
+              "severe": 0,
+              "substantial": 34,
+              "other": 133
+            },
+            "counts": {
+              "top": 40,
+              "winning": 23,
+              "lost": 80,
+              "severe": 0,
+              "substantial": 34,
+              "other": 143
+            },
+            "multiple": 37,
+            "mixed": 26,
+            "onlyTop": 31,
+            "anyTop": 39,
+            "anySevere": 31,
+            "forced": 18,
+            "unresolved": {
+              "games": 9,
+              "events": 9,
+              "budget": 0,
+              "mate": 9,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 1.9674476837774995,
+            "unflagged": 6.890908307851329,
+            "delta": -4.9234606240738295,
+            "missing": 0,
+            "ci": [
+              -6.262928980539554,
+              -3.527993363909325
+            ]
+          },
+          "subset": {
+            "n": 118,
+            "decisions": 3619,
+            "games": 7,
+            "events": 7,
+            "rate": 1.9342359767891684,
+            "tally": {
+              "protected": 5,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "counts": {
+              "top": 5,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 2
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 5,
+            "anyTop": 5,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 2,
+              "events": 2,
+              "budget": 0,
+              "mate": 2,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 58,
+            "decisions": 1822,
+            "games": 2,
+            "events": 2,
+            "rate": 1.0976948408342482,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 170,
+            "decisions": 3769,
+            "games": 9,
+            "events": 9,
+            "rate": 2.3879013000795966,
+            "tally": {
+              "protected": 6,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 2
+            },
+            "counts": {
+              "top": 6,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 1,
+              "other": 2
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 6,
+            "anyTop": 6,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 4,
+              "events": 4,
+              "budget": 1,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 17,
+            "decisions": 517,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 60,
+            "decisions": 1273,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 14,
+            "decisions": 303,
+            "games": 2,
+            "events": 2,
+            "rate": 6.600660066006601,
+            "tally": {
+              "protected": 2,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 2,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 2,
+            "anyTop": 2,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 30,
+            "decisions": 793,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 357,
+            "decisions": 9037,
+            "games": 26,
+            "events": 26,
+            "rate": 2.8770609715613586,
+            "tally": {
+              "protected": 16,
+              "lost": 2,
+              "severe": 0,
+              "substantial": 3,
+              "other": 5
+            },
+            "counts": {
+              "top": 14,
+              "winning": 2,
+              "lost": 2,
+              "severe": 0,
+              "substantial": 3,
+              "other": 5
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 14,
+            "anyTop": 14,
+            "anySevere": 2,
+            "forced": 1,
+            "unresolved": {
+              "games": 6,
+              "events": 6,
+              "budget": 1,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 1587,
+            "decisions": 42992,
+            "games": 263,
+            "events": 305,
+            "rate": 7.094343133606253,
+            "tally": {
+              "protected": 43,
+              "lost": 57,
+              "severe": 0,
+              "substantial": 32,
+              "other": 131
+            },
+            "counts": {
+              "top": 33,
+              "winning": 21,
+              "lost": 78,
+              "severe": 0,
+              "substantial": 32,
+              "other": 141
+            },
+            "multiple": 37,
+            "mixed": 26,
+            "onlyTop": 24,
+            "anyTop": 32,
+            "anySevere": 29,
+            "forced": 17,
+            "unresolved": {
+              "games": 7,
+              "events": 7,
+              "budget": 0,
+              "mate": 7,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 2.8770609715613586,
+            "unflagged": 7.094343133606253,
+            "delta": -4.217282162044894,
+            "missing": 0,
+            "ci": [
+              -5.484741612223756,
+              -2.864204750154337
+            ]
+          },
+          "subset": {
+            "n": 210,
+            "decisions": 6270,
+            "games": 18,
+            "events": 18,
+            "rate": 2.8708133971291865,
+            "tally": {
+              "protected": 11,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 2,
+              "other": 4
+            },
+            "counts": {
+              "top": 9,
+              "winning": 2,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 2,
+              "other": 4
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 9,
+            "anyTop": 9,
+            "anySevere": 2,
+            "forced": 1,
+            "unresolved": {
+              "games": 4,
+              "events": 4,
+              "budget": 0,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 97,
+            "decisions": 2903,
+            "games": 5,
+            "events": 5,
+            "rate": 1.722356183258698,
+            "tally": {
+              "protected": 4,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 4,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 4,
+            "anyTop": 4,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 260,
+            "decisions": 6134,
+            "games": 21,
+            "events": 21,
+            "rate": 3.4235409194652755,
+            "tally": {
+              "protected": 12,
+              "lost": 2,
+              "severe": 0,
+              "substantial": 3,
+              "other": 4
+            },
+            "counts": {
+              "top": 10,
+              "winning": 2,
+              "lost": 2,
+              "severe": 0,
+              "substantial": 3,
+              "other": 4
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 10,
+            "anyTop": 10,
+            "anySevere": 2,
+            "forced": 1,
+            "unresolved": {
+              "games": 6,
+              "events": 6,
+              "budget": 1,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 25,
+            "decisions": 696,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 97,
+            "decisions": 2144,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 24,
+            "decisions": 533,
+            "games": 6,
+            "events": 6,
+            "rate": 11.25703564727955,
+            "tally": {
+              "protected": 5,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 4,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 4,
+            "anyTop": 4,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 57,
+            "decisions": 1490,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "supplement-below": {
+      "sample": "supplement",
+      "band": "below",
+      "all": {
+        "n": 228,
+        "decisions": 6291,
+        "games": 116,
+        "events": 179,
+        "rate": 28.453346049912575,
+        "tally": {
+          "protected": 13,
+          "lost": 16,
+          "severe": 55,
+          "substantial": 4,
+          "other": 28
+        },
+        "counts": {
+          "top": 7,
+          "winning": 17,
+          "lost": 45,
+          "severe": 60,
+          "substantial": 6,
+          "other": 44
+        },
+        "multiple": 46,
+        "mixed": 33,
+        "onlyTop": 1,
+        "anyTop": 7,
+        "anySevere": 59,
+        "forced": 14,
+        "unresolved": {
+          "games": 19,
+          "events": 32,
+          "budget": 0,
+          "mate": 9,
+          "winning": 12,
+          "other": 11
+        }
+      },
+      "old": {
+        "n": 7,
+        "decisions": 196,
+        "games": 2,
+        "events": 2,
+        "rate": 10.204081632653061,
+        "tally": {
+          "protected": 1,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "counts": {
+          "top": 0,
+          "winning": 1,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 0,
+        "anyTop": 0,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 0,
+          "events": 0,
+          "budget": 0,
+          "mate": 0,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 1,
+            "decisions": 28,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 21,
+            "decisions": 407,
+            "games": 5,
+            "events": 6,
+            "rate": 14.742014742014742,
+            "tally": {
+              "protected": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 0,
+            "anyTop": 1,
+            "anySevere": 1,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 14.742014742014742,
+            "delta": -14.742014742014742,
+            "missing": 1790,
+            "ci": [
+              -25.69593147751606,
+              -3.7037037037037037
+            ]
+          },
+          "subset": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 1,
+            "decisions": 28,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 1,
+            "decisions": 28,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 2,
+            "decisions": 50,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 20,
+            "decisions": 385,
+            "games": 5,
+            "events": 6,
+            "rate": 15.584415584415584,
+            "tally": {
+              "protected": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 1,
+              "severe": 0,
+              "substantial": 1,
+              "other": 3
+            },
+            "multiple": 1,
+            "mixed": 1,
+            "onlyTop": 0,
+            "anyTop": 1,
+            "anySevere": 1,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 0,
+            "unflagged": 15.584415584415584,
+            "delta": -15.584415584415584,
+            "missing": 654,
+            "ci": [
+              -26.31578947368421,
+              -3.7313432835820897
+            ]
+          },
+          "subset": {
+            "n": 1,
+            "decisions": 22,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 2,
+            "decisions": 50,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 1,
+            "decisions": 28,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    },
+    "supplement-lower": {
+      "sample": "supplement",
+      "band": "lower",
+      "all": {
+        "n": 1107,
+        "decisions": 32228,
+        "games": 467,
+        "events": 689,
+        "rate": 21.378925158247487,
+        "tally": {
+          "protected": 62,
+          "lost": 63,
+          "severe": 197,
+          "substantial": 18,
+          "other": 127
+        },
+        "counts": {
+          "top": 44,
+          "winning": 52,
+          "lost": 186,
+          "severe": 218,
+          "substantial": 20,
+          "other": 169
+        },
+        "multiple": 164,
+        "mixed": 120,
+        "onlyTop": 25,
+        "anyTop": 43,
+        "anySevere": 215,
+        "forced": 50,
+        "unresolved": {
+          "games": 73,
+          "events": 98,
+          "budget": 3,
+          "mate": 32,
+          "winning": 39,
+          "other": 27
+        }
+      },
+      "old": {
+        "n": 39,
+        "decisions": 883,
+        "games": 5,
+        "events": 5,
+        "rate": 5.662514156285391,
+        "tally": {
+          "protected": 4,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "counts": {
+          "top": 1,
+          "winning": 3,
+          "lost": 0,
+          "severe": 0,
+          "substantial": 0,
+          "other": 1
+        },
+        "multiple": 0,
+        "mixed": 0,
+        "onlyTop": 1,
+        "anyTop": 1,
+        "anySevere": 0,
+        "forced": 0,
+        "unresolved": {
+          "games": 0,
+          "events": 0,
+          "budget": 0,
+          "mate": 0,
+          "winning": 0,
+          "other": 0
+        }
+      },
+      "methods": {
+        "moves": {
+          "flagged": {
+            "n": 16,
+            "decisions": 344,
+            "games": 1,
+            "events": 1,
+            "rate": 2.9069767441860463,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 4,
+              "budget": 0,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 183,
+            "decisions": 4523,
+            "games": 37,
+            "events": 44,
+            "rate": 9.728056599602034,
+            "tally": {
+              "protected": 11,
+              "lost": 5,
+              "severe": 0,
+              "substantial": 4,
+              "other": 17
+            },
+            "counts": {
+              "top": 5,
+              "winning": 8,
+              "lost": 10,
+              "severe": 0,
+              "substantial": 4,
+              "other": 17
+            },
+            "multiple": 5,
+            "mixed": 3,
+            "onlyTop": 3,
+            "anyTop": 4,
+            "anySevere": 4,
+            "forced": 4,
+            "unresolved": {
+              "games": 2,
+              "events": 2,
+              "budget": 0,
+              "mate": 2,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 2.9069767441860463,
+            "unflagged": 9.728056599602034,
+            "delta": -6.821079855415988,
+            "missing": 0,
+            "ci": [
+              -12.258796821793416,
+              -0.11748452576500945
+            ]
+          },
+          "subset": {
+            "n": 7,
+            "decisions": 168,
+            "games": 1,
+            "events": 1,
+            "rate": 5.9523809523809526,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 1,
+            "decisions": 26,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 15,
+            "decisions": 318,
+            "games": 1,
+            "events": 1,
+            "rate": 3.1446540880503147,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 4,
+              "budget": 0,
+              "mate": 4,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 0,
+            "decisions": 0,
+            "games": 0,
+            "events": 0,
+            "rate": null,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 8,
+            "decisions": 152,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 1,
+            "decisions": 22,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 5,
+            "decisions": 92,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        },
+        "peers": {
+          "flagged": {
+            "n": 49,
+            "decisions": 1218,
+            "games": 5,
+            "events": 5,
+            "rate": 4.105090311986864,
+            "tally": {
+              "protected": 4,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 3,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 3,
+            "anyTop": 3,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 3,
+              "events": 6,
+              "budget": 0,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "unflagged": {
+            "n": 150,
+            "decisions": 3649,
+            "games": 33,
+            "events": 40,
+            "rate": 10.961907371882708,
+            "tally": {
+              "protected": 8,
+              "lost": 5,
+              "severe": 0,
+              "substantial": 4,
+              "other": 16
+            },
+            "counts": {
+              "top": 3,
+              "winning": 7,
+              "lost": 10,
+              "severe": 0,
+              "substantial": 4,
+              "other": 16
+            },
+            "multiple": 5,
+            "mixed": 3,
+            "onlyTop": 1,
+            "anyTop": 2,
+            "anySevere": 4,
+            "forced": 4,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "compare": {
+            "flagged": 4.105090311986864,
+            "unflagged": 10.961907371882708,
+            "delta": -6.856817059895844,
+            "missing": 0,
+            "ci": [
+              -11.925436406454072,
+              -1.6329700846503368
+            ]
+          },
+          "subset": {
+            "n": 31,
+            "decisions": 870,
+            "games": 4,
+            "events": 4,
+            "rate": 4.597701149425287,
+            "tally": {
+              "protected": 3,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 2,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 2,
+            "anyTop": 2,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 2,
+              "events": 2,
+              "budget": 0,
+              "mate": 2,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "routed": {
+            "n": 7,
+            "decisions": 223,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "fallback": {
+            "n": 42,
+            "decisions": 995,
+            "games": 5,
+            "events": 5,
+            "rate": 5.025125628140704,
+            "tally": {
+              "protected": 4,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "counts": {
+              "top": 3,
+              "winning": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 1
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 3,
+            "anyTop": 3,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 3,
+              "events": 6,
+              "budget": 0,
+              "mate": 6,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "gained": {
+            "n": 5,
+            "decisions": 177,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleaner": {
+            "n": 20,
+            "decisions": 476,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "worse": {
+            "n": 3,
+            "decisions": 51,
+            "games": 1,
+            "events": 1,
+            "rate": 19.607843137254903,
+            "tally": {
+              "protected": 1,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 1,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 1,
+            "anyTop": 1,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 0,
+              "events": 0,
+              "budget": 0,
+              "mate": 0,
+              "winning": 0,
+              "other": 0
+            }
+          },
+          "cleanerExtra": {
+            "n": 14,
+            "decisions": 353,
+            "games": 0,
+            "events": 0,
+            "rate": 0,
+            "tally": {
+              "protected": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "counts": {
+              "top": 0,
+              "winning": 0,
+              "lost": 0,
+              "severe": 0,
+              "substantial": 0,
+              "other": 0
+            },
+            "multiple": 0,
+            "mixed": 0,
+            "onlyTop": 0,
+            "anyTop": 0,
+            "anySevere": 0,
+            "forced": 0,
+            "unresolved": {
+              "games": 1,
+              "events": 1,
+              "budget": 0,
+              "mate": 1,
+              "winning": 0,
+              "other": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
