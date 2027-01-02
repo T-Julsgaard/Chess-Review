@@ -37,7 +37,14 @@ test('protecting every flag does not excuse a new wrong-direction high',()=>{
   const result=report(data);
   assert.equal(result.conflict.n,1);assert.equal(result.missed.n,1);
   assert.equal(result.after.n,2);assert.equal(result.low.n,1);
+  assert.equal(result.low.right,1);assert.equal(result.low.wrong,0);
+  assert.equal(result.low.bothRight,1);assert.equal(result.low.bothWrong,0);
+  assert.equal(result.low.adverse,1);assert.equal(result.conflict.wrong,1);
   assert.equal(result.added.wrong,1);assert.equal(result.pass,false);
+  const improved={...decide(.01,.05),...labels([game(2,20),game(2,20),game(0,20)]),weight:0};
+  const low=report([improved]);
+  assert.equal(low.lowJoint.wrong,1);assert.equal(low.low.bothWrong,1);
+  assert.equal(low.lowJoint.clean,1);assert.equal(low.low.right,0);
   data[2].final=1;
   assert.throws(()=>report(data));
 });

@@ -56,8 +56,13 @@ export function report(rows){
   const matched=tally(v=>v.weight);
   const overlap=sum(rows,v=>v.added?v.weight:0);
   const expected=each(['expectedRight','expectedWrong'],k=>sum(rows,v=>v.added?v[k]:0));
-  const low=tally(v=>v.initial===-1),lowAfter=tally(v=>v.final===-1);
-  const lowJoint=tally(v=>v.candidate===-1);
+  // Agreement for a low flag means deterioration. Absolute third-game
+  // outcomes such as realized losses keep their original definitions.
+  const lows=key=>{
+    const v=tally(row=>row[key]===-1);
+    return {...v,right:v.wrong,wrong:v.right,bothRight:v.bothWrong,bothWrong:v.bothRight};
+  };
+  const low=lows('initial'),lowAfter=lows('final'),lowJoint=lows('candidate');
   assert(rows.every(v=>v.initial===0||v.final===v.initial));
   assert.deepEqual(low,lowAfter);
   for(const k of ['n',...fields]){

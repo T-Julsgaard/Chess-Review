@@ -43,7 +43,7 @@ async function run(){
   const records=await fingerprints([...['','-replay','-results'].map(s=>source+'/train'+s+'.json'),...paths.flatMap(d=>['','-replay','-results'].map(s=>d+'/train'+s+'.json')),
     ...['','-replay','-results'].map(s=>folder+'/features'+s+'.json')]);
   const code={...base.code,...await fingerprints(
-    ['study.mjs','plan.md','replay.ps1','highs.mjs','study.test.mjs'].map(k=>self+'/'+k))};
+    ['study.mjs','plan.md','AMENDMENT.md','replay.ps1','highs.mjs','study.test.mjs'].map(k=>self+'/'+k))};
   await locked(records,revision);await locked(code,revision);
   phase='verify caches';
   const a=await readFile(root+'/held/main.json.gz'),b=await readFile(root+'/held/replay.json.gz');
