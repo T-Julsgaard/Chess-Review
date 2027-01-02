@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E474](../../../research/experiments/E474-alternative-mates/RESULT.md) verified 1298 short alternative mating strategies across 2977 missed opportunities. No verified alternative also met the large-drop screen. Independent of engine evaluations, with a shared rules library.
+
 * [E473](../../../research/experiments/E473-mate-consequences/RESULT.md) legally replayed 38,286 games. All 2750 general misses and 5011 offers matched the engine's immediate mate scores. First misses often left another apparent win, while 991 material-clean games ended in avoidable mate.
 
 * [E472](../../../research/experiments/E472-additional-highs/RESULT.md) preserved all original high and low markers, but 138 additions included 26 games with realized loss and 15 with a mate error. No basis to present them as exceptional performances.

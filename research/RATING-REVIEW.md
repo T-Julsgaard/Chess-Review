@@ -499,6 +499,11 @@ taking an avoidable mate. In 14 additional highs with missed mates,
 all first alternatives still looked winning. Retain the distinction
 between a missed finish and a lost win.
 
+[Legal proofs after missed mates](experiments/E474-alternative-mates/RESULT.md)
+confirmed a forced finish in six of 14 first misses among the
+additional high flags. The remaining eight had no short proof.
+Treat missed finishes separately from throwing away a win.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
