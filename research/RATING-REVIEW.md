@@ -727,6 +727,13 @@ displayed points per eligible player against rank, but both intermediate
 bands lost ground. With equal numbers of cuts the new model made 31
 unsafe changes versus 30 for E503. Keep it out of the comparison.
 
+**Paused after [E510](experiments/E510-check-evasions/RESULT.md).**
+Only 21 of 316 eligible timed histories at 800–999 showed a costly
+exposed reply to check. Requiring that mistake would cap the displayed
+gain at 28.41 points against 67.47 needed. All 34 flagged at 1400–1799
+were already low or equal on display. Do not apply this reduction.
+No new study is running. The P014 opt-in comparison stays unchanged.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

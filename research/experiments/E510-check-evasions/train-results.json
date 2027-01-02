@@ -1,0 +1,568 @@
+{
+  "input": "141e33d6ce6f55e351a918cc6b822f0ece35c35a28d0247d37da18abf8902d71",
+  "selected": 3661,
+  "analysis": {
+    "pace": {
+      "groups": {
+        "general": {
+          "n": 3519,
+          "safe": 1649,
+          "summary": {
+            "opportunities": {
+              "players": 2828,
+              "safe": 1349,
+              "low": 1323
+            },
+            "exposed": {
+              "players": 581,
+              "safe": 310,
+              "low": 246
+            },
+            "costly": {
+              "players": 137,
+              "safe": 78,
+              "low": 56
+            }
+          },
+          "events": {
+            "n": 312102,
+            "errors": 31158,
+            "checks": 20559,
+            "opportunities": 7665,
+            "danger": 3079.341880341874,
+            "exposed": 706,
+            "costly": 149
+          }
+        },
+        "below": {
+          "n": 58,
+          "safe": 58,
+          "summary": {
+            "opportunities": {
+              "players": 52,
+              "safe": 52,
+              "low": 0
+            },
+            "exposed": {
+              "players": 20,
+              "safe": 20,
+              "low": 0
+            },
+            "costly": {
+              "players": 5,
+              "safe": 5,
+              "low": 0
+            }
+          },
+          "events": {
+            "n": 5045,
+            "errors": 601,
+            "checks": 439,
+            "opportunities": 171,
+            "danger": 70.71904761904763,
+            "exposed": 31,
+            "costly": 6
+          }
+        },
+        "lower": {
+          "n": 316,
+          "safe": 310,
+          "summary": {
+            "opportunities": {
+              "players": 277,
+              "safe": 272,
+              "low": 2
+            },
+            "exposed": {
+              "players": 95,
+              "safe": 93,
+              "low": 2
+            },
+            "costly": {
+              "players": 21,
+              "safe": 21,
+              "low": 0
+            }
+          },
+          "events": {
+            "n": 26901,
+            "errors": 3013,
+            "checks": 2234,
+            "opportunities": 814,
+            "danger": 336.510245310245,
+            "exposed": 139,
+            "costly": 23
+          }
+        },
+        "midLow": {
+          "n": 1750,
+          "safe": 1175,
+          "summary": {
+            "opportunities": {
+              "players": 1414,
+              "safe": 947,
+              "low": 353
+            },
+            "exposed": {
+              "players": 308,
+              "safe": 192,
+              "low": 95
+            },
+            "costly": {
+              "players": 76,
+              "safe": 52,
+              "low": 21
+            }
+          },
+          "events": {
+            "n": 155198,
+            "errors": 16087,
+            "checks": 10514,
+            "opportunities": 3934,
+            "danger": 1584.2117216117224,
+            "exposed": 353,
+            "costly": 80
+          }
+        },
+        "midHigh": {
+          "n": 1194,
+          "safe": 105,
+          "summary": {
+            "opportunities": {
+              "players": 927,
+              "safe": 77,
+              "low": 811
+            },
+            "exposed": {
+              "players": 146,
+              "safe": 5,
+              "low": 137
+            },
+            "costly": {
+              "players": 34,
+              "safe": 0,
+              "low": 34
+            }
+          },
+          "events": {
+            "n": 107480,
+            "errors": 10005,
+            "checks": 6458,
+            "opportunities": 2393,
+            "danger": 943.611183261184,
+            "exposed": 171,
+            "costly": 39
+          }
+        },
+        "upper": {
+          "n": 148,
+          "safe": 1,
+          "summary": {
+            "opportunities": {
+              "players": 114,
+              "safe": 1,
+              "low": 113
+            },
+            "exposed": {
+              "players": 9,
+              "safe": 0,
+              "low": 9
+            },
+            "costly": {
+              "players": 1,
+              "safe": 0,
+              "low": 1
+            }
+          },
+          "events": {
+            "n": 12574,
+            "errors": 1151,
+            "checks": 688,
+            "opportunities": 244,
+            "danger": 100.34246031746034,
+            "exposed": 9,
+            "costly": 1
+          }
+        },
+        "high": {
+          "n": 53,
+          "safe": 0,
+          "summary": {
+            "opportunities": {
+              "players": 44,
+              "safe": 0,
+              "low": 44
+            },
+            "exposed": {
+              "players": 3,
+              "safe": 0,
+              "low": 3
+            },
+            "costly": {
+              "players": 0,
+              "safe": 0,
+              "low": 0
+            }
+          },
+          "events": {
+            "n": 4904,
+            "errors": 301,
+            "checks": 226,
+            "opportunities": 109,
+            "danger": 43.94722222222224,
+            "exposed": 3,
+            "costly": 0
+          }
+        }
+      },
+      "ceilings": {
+        "below": {
+          "n": 63,
+          "grid": {
+            "start": 26.19047619047619,
+            "required": 87.63492063492063,
+            "costly": 40.476190476190474,
+            "opportunities": 167.46031746031747,
+            "unrestricted": 180.15873015873018
+          },
+          "raw": {
+            "start": 25.865649892896638,
+            "required": 90.05324278361516,
+            "costly": 40.71984291563909,
+            "opportunities": 170.08554104410163,
+            "unrestricted": 184.31924196651485
+          }
+        },
+        "lower": {
+          "n": 363,
+          "grid": {
+            "start": 18.628099173553718,
+            "required": 67.47107438016529,
+            "costly": 28.413223140495866,
+            "opportunities": 138.2479338842975,
+            "unrestricted": 153.60330578512398
+          },
+          "raw": {
+            "start": 20.131534046903038,
+            "required": 68.73427146854381,
+            "costly": 29.608660835137037,
+            "opportunities": 138.77727523186914,
+            "unrestricted": 154.52425322817578
+          }
+        }
+      },
+      "possible": {
+        "costly": false,
+        "opportunities": true,
+        "unrestricted": true
+      },
+      "paired": {
+        "positive": 137,
+        "negative": 2691,
+        "edges": 3330,
+        "n": 122,
+        "proof": "1460080bdaae008b468f77fd95b20114489f15270af3ffa618496d1d9decefb0",
+        "discordant": 57,
+        "beginners": 13,
+        "correct": 26,
+        "cue": {
+          "mean": 0.45614035087719296,
+          "lo": 0.3333333333333333,
+          "hi": 0.5789473684210527
+        },
+        "base": {
+          "mean": 0.5614035087719298,
+          "lo": 0.43859649122807015,
+          "hi": 0.6842105263157895
+        },
+        "gain": {
+          "mean": -0.10526315789473684,
+          "lo": -0.2807017543859649,
+          "hi": 0.08771929824561403
+        },
+        "pass": false
+      }
+    },
+    "plain": {
+      "groups": {
+        "general": {
+          "n": 3566,
+          "safe": 1683,
+          "summary": {
+            "opportunities": {
+              "players": 2869,
+              "safe": 1371,
+              "low": 1339
+            },
+            "exposed": {
+              "players": 585,
+              "safe": 306,
+              "low": 245
+            },
+            "costly": {
+              "players": 140,
+              "safe": 77,
+              "low": 56
+            }
+          },
+          "events": {
+            "n": 315423,
+            "errors": 31532,
+            "checks": 20787,
+            "opportunities": 7734,
+            "danger": 3105.8057692307616,
+            "exposed": 709,
+            "costly": 152
+          }
+        },
+        "below": {
+          "n": 61,
+          "safe": 61,
+          "summary": {
+            "opportunities": {
+              "players": 54,
+              "safe": 54,
+              "low": 0
+            },
+            "exposed": {
+              "players": 20,
+              "safe": 20,
+              "low": 0
+            },
+            "costly": {
+              "players": 5,
+              "safe": 5,
+              "low": 0
+            }
+          },
+          "events": {
+            "n": 5222,
+            "errors": 619,
+            "checks": 450,
+            "opportunities": 175,
+            "danger": 71.4452380952381,
+            "exposed": 31,
+            "costly": 6
+          }
+        },
+        "lower": {
+          "n": 323,
+          "safe": 317,
+          "summary": {
+            "opportunities": {
+              "players": 283,
+              "safe": 278,
+              "low": 1
+            },
+            "exposed": {
+              "players": 95,
+              "safe": 92,
+              "low": 1
+            },
+            "costly": {
+              "players": 21,
+              "safe": 20,
+              "low": 0
+            }
+          },
+          "events": {
+            "n": 27531,
+            "errors": 3082,
+            "checks": 2278,
+            "opportunities": 824,
+            "danger": 340.2796897546894,
+            "exposed": 139,
+            "costly": 23
+          }
+        },
+        "midLow": {
+          "n": 1787,
+          "safe": 1189,
+          "summary": {
+            "opportunities": {
+              "players": 1433,
+              "safe": 951,
+              "low": 367
+            },
+            "exposed": {
+              "players": 309,
+              "safe": 189,
+              "low": 92
+            },
+            "costly": {
+              "players": 78,
+              "safe": 51,
+              "low": 21
+            }
+          },
+          "events": {
+            "n": 158227,
+            "errors": 16475,
+            "checks": 10665,
+            "opportunities": 3974,
+            "danger": 1601.0402930402931,
+            "exposed": 353,
+            "costly": 82
+          }
+        },
+        "midHigh": {
+          "n": 1198,
+          "safe": 115,
+          "summary": {
+            "opportunities": {
+              "players": 944,
+              "safe": 87,
+              "low": 817
+            },
+            "exposed": {
+              "players": 149,
+              "safe": 5,
+              "low": 140
+            },
+            "costly": {
+              "players": 35,
+              "safe": 1,
+              "low": 34
+            }
+          },
+          "events": {
+            "n": 107489,
+            "errors": 9981,
+            "checks": 6481,
+            "opportunities": 2412,
+            "danger": 950.5691197691206,
+            "exposed": 174,
+            "costly": 40
+          }
+        },
+        "upper": {
+          "n": 145,
+          "safe": 1,
+          "summary": {
+            "opportunities": {
+              "players": 112,
+              "safe": 1,
+              "low": 111
+            },
+            "exposed": {
+              "players": 9,
+              "safe": 0,
+              "low": 9
+            },
+            "costly": {
+              "players": 1,
+              "safe": 0,
+              "low": 1
+            }
+          },
+          "events": {
+            "n": 12300,
+            "errors": 1101,
+            "checks": 689,
+            "opportunities": 248,
+            "danger": 102.08293650793652,
+            "exposed": 9,
+            "costly": 1
+          }
+        },
+        "high": {
+          "n": 52,
+          "safe": 0,
+          "summary": {
+            "opportunities": {
+              "players": 43,
+              "safe": 0,
+              "low": 43
+            },
+            "exposed": {
+              "players": 3,
+              "safe": 0,
+              "low": 3
+            },
+            "costly": {
+              "players": 0,
+              "safe": 0,
+              "low": 0
+            }
+          },
+          "events": {
+            "n": 4654,
+            "errors": 274,
+            "checks": 224,
+            "opportunities": 101,
+            "danger": 40.38849206349207,
+            "exposed": 3,
+            "costly": 0
+          }
+        }
+      },
+      "ceilings": {
+        "below": {
+          "n": 63,
+          "grid": {
+            "start": 18.253968253968253,
+            "required": 87.63492063492063,
+            "costly": 31.746031746031747,
+            "opportunities": 160.31746031746033,
+            "unrestricted": 177.77777777777777
+          },
+          "raw": {
+            "start": 20.47460299082738,
+            "required": 90.05324278361516,
+            "costly": 33.83727591703618,
+            "opportunities": 165.6847215088404,
+            "unrestricted": 182.844286915827
+          }
+        },
+        "lower": {
+          "n": 363,
+          "grid": {
+            "start": 9.977961432506888,
+            "required": 67.47107438016529,
+            "costly": 18.705234159779614,
+            "opportunities": 134.18732782369148,
+            "unrestricted": 151.33333333333331
+          },
+          "raw": {
+            "start": 11.456015543677342,
+            "required": 68.73427146854381,
+            "costly": 20.181877800128703,
+            "opportunities": 135.74711955490545,
+            "unrestricted": 152.81493391614458
+          }
+        }
+      },
+      "possible": {
+        "costly": false,
+        "opportunities": true,
+        "unrestricted": true
+      },
+      "paired": {
+        "positive": 140,
+        "negative": 2729,
+        "edges": 4634,
+        "n": 130,
+        "proof": "dc3c4cbf36cee17a69b43e6ec05c7b25b3e0182b8c36befe6137289c36c0ad55",
+        "discordant": 61,
+        "beginners": 13,
+        "correct": 31,
+        "cue": {
+          "mean": 0.5081967213114754,
+          "lo": 0.39344262295081966,
+          "hi": 0.639344262295082
+        },
+        "base": {
+          "mean": 0.5409836065573771,
+          "lo": 0.4262295081967213,
+          "hi": 0.6557377049180327
+        },
+        "gain": {
+          "mean": -0.03278688524590164,
+          "lo": -0.21311475409836064,
+          "hi": 0.14754098360655737
+        },
+        "pass": false
+      }
+    }
+  }
+}

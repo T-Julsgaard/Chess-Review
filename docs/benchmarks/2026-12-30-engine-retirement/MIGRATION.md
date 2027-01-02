@@ -17,6 +17,11 @@ one at a time. No default, engine binary or saved format changes.
 
 ## Three-game strength after P014 · 2027-01-02
 
+* [E510](../../../research/experiments/E510-check-evasions/RESULT.md)
+  ruled out requiring a costly check escape. At 800–999 even ideal
+  selection reached 28.41 of 67.47 displayed points needed. Research
+  paused here at the owner's request. No scoring or engine changes.
+
 * [E509](../../../research/experiments/E509-opening-consistency/RESULT.md)
   rejected repeated opening choices for first-step safety. At the same
   volume, unsafe timed cuts increased from 30 to 31. P014 is unchanged.
