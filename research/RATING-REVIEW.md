@@ -345,6 +345,8 @@ another scoring-rule switch.
 
 [Four-way agreement on ties](experiments/E457-tie-consensus/RESULT.md) preserved all strict rankings but resolved only four general 800–999 comparisons. On tied current Peers displays matching the account it got seven right and six wrong. Keep these scores separate.
 
+[Perfect play and the Peers cutoff](experiments/E458-perfect-response/RESULT.md). With complete evidence the current SF19 fallback lowered the median display from 3650 to 3000 when only the header changed from 3021 to 3022. June alone returns 3700 at 3200, outside the sampled starting ratings. Neither that extrapolation nor a 100th percentile establishes strength.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E458](../../../research/experiments/E458-perfect-response/RESULT.md) confirms an SF19 method switch at 3022 for complete perfect-play evidence. All 19 severe alternatives fell under both performance formulas. The high-end comparison lacks local validation and near controls are sparse.
+
 * [E457](../../../research/experiments/E457-tie-consensus/RESULT.md) found only 84 unanimous resolutions of 465 RMS ties, with 21 errors. Agreement among scores sharing a search does not independently validate a performance claim.
 
 * [E456](../../../research/experiments/E456-relative-performance/RESULT.md) tests signed differences against identical underlying Peers formulas. The small average change masks intermediate losses. Preserve separate definitions for estimates and relative performance.
