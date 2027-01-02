@@ -1,0 +1,360 @@
+{
+  "samples": {
+    "cal": {
+      "below": {
+        "volume": 10,
+        "outside": 4,
+        "all": {
+          "size": 45,
+          "players": 11,
+          "keptPlayers": 5,
+          "original": 12,
+          "originalOther": 6,
+          "n": 6,
+          "fixed": 3,
+          "control": 3,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 4978,
+          "ci": null
+        },
+        "exceptional": {
+          "size": 45,
+          "players": 1,
+          "keptPlayers": 1,
+          "original": 1,
+          "originalOther": 0,
+          "n": 1,
+          "fixed": 0,
+          "control": 0,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 3209,
+          "ci": null
+        }
+      },
+      "lower": {
+        "volume": 38,
+        "outside": 13,
+        "all": {
+          "size": 322,
+          "players": 74,
+          "keptPlayers": 25,
+          "original": 82,
+          "originalOther": 53,
+          "n": 25,
+          "fixed": 22,
+          "control": 22,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 5000,
+          "ci": null
+        },
+        "exceptional": {
+          "size": 322,
+          "players": 12,
+          "keptPlayers": 2,
+          "original": 14,
+          "originalOther": 9,
+          "n": 2,
+          "fixed": 2,
+          "control": 2,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 4309,
+          "ci": null
+        }
+      },
+      "midLow": {
+        "volume": 202,
+        "outside": 98,
+        "all": {
+          "size": 750,
+          "players": 106,
+          "keptPlayers": 97,
+          "original": 115,
+          "originalOther": 79,
+          "n": 104,
+          "fixed": 74,
+          "control": 74,
+          "swaps": 6,
+          "delta": 0,
+          "valid": 5000,
+          "ci": [
+            -0.03,
+            0.03488372093023256
+          ]
+        },
+        "exceptional": {
+          "size": 750,
+          "players": 25,
+          "keptPlayers": 24,
+          "original": 26,
+          "originalOther": 19,
+          "n": 25,
+          "fixed": 18,
+          "control": 19,
+          "swaps": 1,
+          "delta": -0.04,
+          "valid": 5000,
+          "ci": null
+        }
+      },
+      "midHigh": {
+        "volume": 132,
+        "outside": 76,
+        "all": {
+          "size": 750,
+          "players": 54,
+          "keptPlayers": 54,
+          "original": 56,
+          "originalOther": 42,
+          "n": 56,
+          "fixed": 42,
+          "control": 42,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 5000,
+          "ci": null
+        },
+        "exceptional": {
+          "size": 750,
+          "players": 11,
+          "keptPlayers": 11,
+          "original": 12,
+          "originalOther": 10,
+          "n": 12,
+          "fixed": 10,
+          "control": 10,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 5000,
+          "ci": null
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "volume": 20,
+        "outside": 9,
+        "all": {
+          "size": 63,
+          "players": 18,
+          "keptPlayers": 11,
+          "original": 18,
+          "originalOther": 7,
+          "n": 11,
+          "fixed": 6,
+          "control": 6,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 5000,
+          "ci": null
+        },
+        "exceptional": {
+          "size": 63,
+          "players": 1,
+          "keptPlayers": 0,
+          "original": 1,
+          "originalOther": 0,
+          "n": 0,
+          "fixed": 0,
+          "control": 0,
+          "swaps": 0,
+          "delta": null,
+          "valid": 0,
+          "ci": null
+        }
+      },
+      "lower": {
+        "volume": 55,
+        "outside": 23,
+        "all": {
+          "size": 358,
+          "players": 79,
+          "keptPlayers": 32,
+          "original": 85,
+          "originalOther": 56,
+          "n": 32,
+          "fixed": 27,
+          "control": 27,
+          "swaps": 1,
+          "delta": 0,
+          "valid": 5000,
+          "ci": [
+            0,
+            0.04
+          ]
+        },
+        "exceptional": {
+          "size": 358,
+          "players": 17,
+          "keptPlayers": 8,
+          "original": 19,
+          "originalOther": 14,
+          "n": 8,
+          "fixed": 8,
+          "control": 8,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 4995,
+          "ci": null
+        }
+      },
+      "midLow": {
+        "volume": 749,
+        "outside": 378,
+        "all": {
+          "size": 2903,
+          "players": 384,
+          "keptPlayers": 353,
+          "original": 407,
+          "originalOther": 295,
+          "n": 371,
+          "fixed": 273,
+          "control": 272,
+          "swaps": 32,
+          "delta": 0.0026954177897574125,
+          "valid": 5000,
+          "ci": [
+            -0.01881720430107527,
+            0.021406727828746176
+          ]
+        },
+        "exceptional": {
+          "size": 2903,
+          "players": 81,
+          "keptPlayers": 78,
+          "original": 88,
+          "originalOther": 62,
+          "n": 84,
+          "fixed": 61,
+          "control": 60,
+          "swaps": 4,
+          "delta": 0.011904761904761904,
+          "valid": 5000,
+          "ci": [
+            -0.020618556701030927,
+            0.04597701149425287
+          ]
+        }
+      },
+      "midHigh": {
+        "volume": 607,
+        "outside": 348,
+        "all": {
+          "size": 4159,
+          "players": 250,
+          "keptPlayers": 250,
+          "original": 259,
+          "originalOther": 194,
+          "n": 259,
+          "fixed": 194,
+          "control": 194,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 5000,
+          "ci": null
+        },
+        "exceptional": {
+          "size": 4159,
+          "players": 56,
+          "keptPlayers": 56,
+          "original": 56,
+          "originalOther": 44,
+          "n": 56,
+          "fixed": 44,
+          "control": 44,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 5000,
+          "ci": null
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "volume": 18,
+        "outside": 8,
+        "all": {
+          "size": 76,
+          "players": 24,
+          "keptPlayers": 10,
+          "original": 26,
+          "originalOther": 14,
+          "n": 10,
+          "fixed": 5,
+          "control": 6,
+          "swaps": 1,
+          "delta": -0.1,
+          "valid": 5000,
+          "ci": null
+        },
+        "exceptional": {
+          "size": 76,
+          "players": 4,
+          "keptPlayers": 1,
+          "original": 4,
+          "originalOther": 1,
+          "n": 1,
+          "fixed": 1,
+          "control": 1,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 3152,
+          "ci": null
+        }
+      },
+      "lower": {
+        "volume": 42,
+        "outside": 22,
+        "all": {
+          "size": 369,
+          "players": 63,
+          "keptPlayers": 20,
+          "original": 68,
+          "originalOther": 42,
+          "n": 20,
+          "fixed": 16,
+          "control": 16,
+          "swaps": 2,
+          "delta": 0,
+          "valid": 5000,
+          "ci": [
+            0,
+            0.05
+          ]
+        },
+        "exceptional": {
+          "size": 369,
+          "players": 18,
+          "keptPlayers": 5,
+          "original": 18,
+          "originalOther": 14,
+          "n": 5,
+          "fixed": 5,
+          "control": 5,
+          "swaps": 0,
+          "delta": 0,
+          "valid": 4977,
+          "ci": null
+        }
+      }
+    }
+  },
+  "checks": {
+    "cal": {
+      "supported": true,
+      "positive": false,
+      "precise": false,
+      "intermediate": true
+    },
+    "general": {
+      "supported": true,
+      "positive": false,
+      "precise": false,
+      "intermediate": true
+    }
+  },
+  "advance": false
+}

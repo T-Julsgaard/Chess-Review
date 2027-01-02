@@ -317,6 +317,8 @@ another scoring-rule switch.
 
 [Larger June comparison](experiments/E443-peer-crossfit/RESULT.md) reproduced the five-flag shortfall at 800–999 on 255 pairs. E440 removed 24 cleaner and 29 useful lows there, then 14 cleaner and 22 useful at 1000–1399. Overall retention below 2000 was 91.16%. Both net intervals span zero. Withhold the switch.
 
+[Matching feedback within judged games](experiments/E444-judged-volume/RESULT.md) showed identical worse-game counts at 800–999 for E440 and a stricter original ranking. Calibration had 22/25, general fit 27/32 and additional beginners 16/20 for both. Keep the two samples and supplement separate.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Equal judged volumes](../../../research/experiments/E444-judged-volume/RESULT.md) removed the one-flag apparent gain at 800–999. Changing peer thresholds mainly changes how many flags appear. Require evidence of improved ordering before adding a switch.
+
 * [Five-fold peer comparison](../../../research/experiments/E443-peer-crossfit/RESULT.md) verified 31,335 June games without new engine work. Useful lows fell by more than cleaner lows at both 800–999 and 1000–1399. The additional beginner sample also missed the target at 800–999. No migration decision.
 
 * [E442](../../../research/experiments/E442-loss-patterns/RESULT.md) found only 19 disjoint matched comparisons at 800–999.
