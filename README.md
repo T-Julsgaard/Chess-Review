@@ -62,9 +62,9 @@ You can leave a game and return to it during the same Learn session. Choose
 Stockfish limits its own strength for ratings of 1320 and up. The weaker coaches
 pick from a shallow search and slip more often. Ratings are approximate.
 
-For **Chess.com bot games**, open the finished game with its move list and result
+For **Chess.com bot and Coach games**, open the finished game with its move list and result
 visible and choose **Analyze with Chess Review**. The extension replays the moves
-locally from the standard starting position. A pasted bot URL alone cannot supply
+locally from the standard starting position. A pasted game URL alone cannot supply
 the moves. For custom starting positions, paste the exported PGN instead.
 
 Opening Chess Review without a game lets you search by Chess.com or Lichess username in the Insights panel.

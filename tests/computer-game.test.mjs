@@ -84,6 +84,47 @@ test('finished bot game uses the same validated local moves for button preview a
   assert.equal(fetch.mock.callCount(),0);
 });
 
+// Chess.com plays Coach games with the bot controller and score sheet, but on
+// /play/coach, then /game/coach/<id> with a matching review link.
+test('a finished Coach game is read from the page like a bot game, under its own key',async t=>{
+  const route = '/game/coach/12345678', coachKey = 'chesscom:coach:12345678', p = page(t,route);
+  p.doc.querySelector('.game-review-buttons-component a').href = '/analysis' + route + '/review';
+  assert.equal(p.context().key,coachKey);
+  assert.equal(previewGameKey(p.w.location.href),coachKey);
+  const service = createButtonPreviewService({api:chrome, loadGame:loadGameFromTab,
+    runPreview:async () => ({version:1,estimated:true,accuracy:{w:45,b:95}})});
+  assert.equal((await service.get(1,coachKey)).ok,true);
+  await analyzeActiveTab();
+  const job = p.job(), game = new Chess();
+  game.loadPgn(job.pgn,{strict:true});
+  assert.deepEqual(game.history(),['f3','e5','g4','Qh4#']);
+  assert.equal(game.getHeaders().Event,'Play vs Coach');
+  assert.equal(game.getHeaders().Link,'https://www.chess.com' + route);
+  assert.equal(job.meta.gameId,'coach:12345678');
+  await rememberAnalyzedGame(job,chrome.storage.local);
+  assert.equal(p.store['playerHistory:v1'],undefined);
+  // The same number on a bot game is a different game.
+  await assert.rejects(analyzeChesscomUrl('https://www.chess.com' + path),{code:'COMPUTER_GAME'});
+  await analyzeChesscomUrl('https://www.chess.com' + route);
+  assert.equal(p.opened.length,2);
+  p.doc.querySelector('.game-review-buttons-component a').href = '/analysis' + path + '/review';
+  assert.equal(p.context().transition,true);
+  await assert.rejects(analyzeActiveTab(),{code:'COMPUTER_GAME'});
+  assert.equal(fetch.mock.callCount(),0);
+});
+
+test('a Coach game without an ID yet is read from /play/coach, and only once finished',async t=>{
+  const p = page(t,'/play/coach');
+  p.doc.querySelector('.game-review-buttons-component a').removeAttribute('href');
+  await analyzeActiveTab();
+  assert.equal(p.job().meta.gameId,'');
+  assert.match(p.job().pgn,/\[Event "Play vs Coach"\]/);
+  p.doc.querySelector('.game-result').remove();
+  await assert.rejects(analyzeActiveTab(),{code:'COMPUTER_GAME'});
+  assert.equal(p.opened.length,1);
+  assert.equal(fetch.mock.callCount(),0);
+});
+
 test('a guest rematch without an ID ignores the stale tab URL and needs no reload',async t=>{
   const p = page(t);
   p.w.history.replaceState({}, '', '/play/computer');

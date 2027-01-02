@@ -19,6 +19,10 @@ function parseGameId(path) {
   return m ? { type: (m[1] || "live").toLowerCase(), id: m[2] } : null;
 }
 
+// Bot and Coach games are missing from the public archives and share the same page,
+// so both are read from their score sheet. Keep in sync with lib/computer-game.js.
+const isComputerGame = type => type === "computer" || type === "coach";
+
 // Read explicit URL hints first, then the live board's orientation (also present on
 // game links with ?username= but no ?flip=). Null means the board isn't available yet.
 function detectFlip() {
@@ -371,10 +375,10 @@ function reviewPreviewContext(btn) {
   // During a rematch the native review link and the tab can switch games in
   // either order. Never use a link to select a game or carry over a score.
   const linked = parseGameId(reviewTargets.get(btn)?.pathname);
-  if (linked && parsed && (linked.id !== parsed.id || (linked.type === 'computer') !== (parsed.type === 'computer'))) {
+  if (linked && parsed && (linked.id !== parsed.id || linked.type !== parsed.type && (isComputerGame(linked.type) || isComputerGame(parsed.type)))) {
     return {key:null,transition:true};
   }
-  const prefix = parsed?.type === 'computer' ? 'chesscom:computer:' : 'chesscom:';
+  const prefix = isComputerGame(parsed?.type) ? `chesscom:${parsed.type}:` : 'chesscom:';
   return {key:parsed ? prefix + parsed.id : null,flip:detectFlip()};
 }
 
@@ -656,7 +660,7 @@ function injectSidebarReviewButton(section) {
   tryInject();
 })();
 
-// A game against a bot can finish before Chess.com assigns it a numeric ID.
+// A game against a bot or the Coach can finish before Chess.com assigns it a numeric ID.
 // Only inspect the main line of a completed score sheet, never a variation,
 // suggested line, clock or an unrelated board elsewhere on the page.
 function computerScoreSheet(parsed) {
@@ -669,7 +673,7 @@ function computerScoreSheet(parsed) {
   if (!/^(1-0|0-1|1\/2-1\/2)$/.test(result)) return null;
   for (const link of document.querySelectorAll(".game-over-modal-shell-buttons a[href], .game-review-buttons-component a[href]")) {
     const target = parseGameId(link.pathname);
-    if (target && (target.type !== "computer" || parsed && target.id !== parsed.id)) return null;
+    if (target && (!isComputerGame(target.type) || parsed && (target.id !== parsed.id || target.type !== parsed.type))) return null;
   }
   const nodes = list.querySelectorAll(".main-line-ply, .main-line-row > .node");
   if (!nodes.length || nodes.length > 1024) return null;
@@ -697,12 +701,13 @@ function computerScoreSheet(parsed) {
 browserAPI.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.type === "getGameInfo") {
     const parsed = parseGameId(location.pathname);
-    const computer = parsed?.type === "computer" || /^\/(?:game|play)\/computer\/?$/i.test(location.pathname);
+    const computer = isComputerGame(parsed?.type) ? parsed.type
+      : location.pathname.match(/^\/(?:game|play)\/(computer|coach)\/?$/i)?.[1].toLowerCase();
     sendResponse({
       ok: true,
       url: location.href,
       gameId: parsed?.id || null,
-      gameType: computer ? "computer" : parsed?.type || null,
+      gameType: computer || parsed?.type || null,
       ...(computer ? {computerGame:computerScoreSheet(parsed)} : {}),
       postGame: postGameButtons.has(document.querySelector(".chess-analyzer-free-review")),
       justFinished: !!parsed && parsed.id === lastFinishedId,

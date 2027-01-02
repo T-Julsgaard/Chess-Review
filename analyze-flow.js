@@ -8,7 +8,7 @@ import {createImportRequest, checkImport, importDelay, waitImport} from "./lib/i
 import {archivePlayers} from "./lib/player-history.js";
 import {cleanPerspective} from "./lib/identity.js";
 import {fetchDirectGame, lookupDiagnosticsEnabled} from "./lib/direct-game.js";
-import {computerGame, computerGameError} from "./lib/computer-game.js";
+import {computerGame, computerGameError, isComputerGame} from "./lib/computer-game.js";
 import {previewGameKey} from "./lib/button-preview.js";
 import {setCachedGame} from "./gamecache.js";
 import {assertReviewableVariant, chesscomVariantsPage, unsupportedVariantMessage} from "./lib/variant.js";
@@ -226,13 +226,15 @@ async function loadTabGamePayload(tab, username, signal, {retryCurrent = false, 
   // tab URL, and a guest game may never get an ID. Do not reload either one.
   const pageUrl = info.url || tab.url;
   const pageGame = parseGameId(pageUrl?.split(/[?#]/, 1)[0]);
-  if (pageGame?.type === "computer" || info.gameType === "computer" ||
-      /^https:\/\/(?:www\.)?chess\.com\/(?:game|play)\/computer\/?(?:[?#]|$)/i.test(pageUrl)) {
+  const computerType = [pageGame?.type, info.gameType,
+    pageUrl?.match(/^https:\/\/(?:www\.)?chess\.com\/(?:game|play)\/(computer|coach)\/?(?:[?#]|$)/i)?.[1].toLowerCase()]
+    .find(isComputerGame);
+  if (computerType) {
     const id = pageGame?.id;
-    if ((pageGame && pageGame.type !== "computer") || (info.gameId && info.gameId !== id) ||
-        (previewKey && (!id || previewKey !== "chesscom:computer:" + id))) throw computerGameError();
-    const payload = chessTabPayload(computerGame(info, id), {...tab, url:pageUrl}, info);
-    if (id) payload.meta.gameId = "computer:" + id;
+    if ((pageGame && pageGame.type !== computerType) || (info.gameId && info.gameId !== id) ||
+        (previewKey && (!id || previewKey !== `chesscom:${computerType}:${id}`))) throw computerGameError();
+    const payload = chessTabPayload(computerGame(info, id, computerType), {...tab, url:pageUrl}, info);
+    if (id) payload.meta.gameId = computerType + ":" + id;
     return payload;
   }
 
@@ -346,16 +348,16 @@ function chessTabPayload(game, tab, info) {
   return { pgn: game.pgn, meta, source: "active-tab" };
 }
 
-/** Pasted computer links need the matching page. Other links use the public archive. */
+/** Pasted bot and Coach links need the matching page. Other links use the public archive. */
 export async function analyzeChesscomUrl(url, {signal} = {}) {
   const request = createImportRequest(signal);
   try {
     signal = request.signal;
     const parsed = parseGameId(url);
     if (!parsed) throw new Error("Couldn't read a game ID from the URL.");
-    if (parsed.type === "computer") {
+    if (isComputerGame(parsed.type)) {
       const tab = await waitImport(getActiveTab(), signal);
-      const previewKey = "chesscom:computer:" + parsed.id;
+      const previewKey = `chesscom:${parsed.type}:${parsed.id}`;
       if (previewGameKey(tab?.url) !== previewKey) throw computerGameError();
       const payload = await loadGameFromTab(tab.id, {signal, previewKey});
       payload.meta.flip = parseFlip(url) ?? payload.meta.flip;
