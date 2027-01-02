@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E459](../../../research/experiments/E459-peer-centering/RESULT.md) found zero local references within 200 at 3200.
+  Centering improved mean beginner percentiles, missed coverage below
+  800 and worsened intermediate comparisons. Reject both changes.
+
 * [E458](../../../research/experiments/E458-perfect-response/RESULT.md) confirms an SF19 method switch at 3022 for complete perfect-play evidence. All 19 severe alternatives fell under both performance formulas. The high-end comparison lacks local validation and near controls are sparse.
 
 * [E457](../../../research/experiments/E457-tie-consensus/RESULT.md) found only 84 unanimous resolutions of 465 RMS ties, with 21 errors. Agreement among scores sharing a search does not independently validate a performance claim.

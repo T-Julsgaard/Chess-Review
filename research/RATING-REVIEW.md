@@ -347,6 +347,12 @@ another scoring-rule switch.
 
 [Perfect play and the Peers cutoff](experiments/E458-perfect-response/RESULT.md). With complete evidence the current SF19 fallback lowered the median display from 3650 to 3000 when only the header changed from 3021 to 3022. June alone returns 3700 at 3200, outside the sampled starting ratings. Neither that extrapolation nor a 100th percentile establishes strength.
 
+[E459](experiments/E459-peer-centering/RESULT.md) found no peer within 200 of 3200 in either reference.
+At 600 the original comparison averages 857 in current SF19 and 906
+in June. Centering helped beginner calibration but fell back on
+41/324 general games below 800. Learned ordering at 1000–1399 lost
+0.68 points in general fit. Keep the original weights for testing.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

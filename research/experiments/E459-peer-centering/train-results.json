@@ -1,0 +1,1993 @@
+{
+  "diagnostics": {
+    "400": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 0,
+        "above": 1498,
+        "mean": 805.7946247662023,
+        "drift": 405.79462476620233,
+        "local": 1,
+        "weight": 0.0269603921420747,
+        "sides": 132.68016765321713,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 0,
+          "above": 29995,
+          "mean": 756.6238417931137,
+          "drift": 356.6238417931137,
+          "local": 29,
+          "weight": 0.2180888069257912,
+          "sides": 373.05365606282186,
+          "players": 128.0746984057262,
+          "supported": true
+        },
+        "reason": "outside",
+        "center": null,
+        "centered": null
+      }
+    },
+    "600": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 0,
+        "above": 1497,
+        "mean": 856.9611114985125,
+        "drift": 256.96111149851254,
+        "local": 50,
+        "weight": 0.31777857023217454,
+        "sides": 251.001882245565,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 28,
+          "above": 29971,
+          "mean": 906.3726023358688,
+          "drift": 306.3726023358688,
+          "local": 188,
+          "weight": 0.23318067451339872,
+          "sides": 1701.4467920958502,
+          "players": 576.8849096289275,
+          "supported": true
+        },
+        "reason": null,
+        "center": 224.12580830277875,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 28,
+          "above": 29971,
+          "mean": 599.9999999934765,
+          "drift": -6.523464435304049e-9,
+          "local": 188,
+          "weight": 0.8349375400554216,
+          "sides": 76.78700574220956,
+          "players": 26.937674192442422,
+          "supported": true
+        }
+      }
+    },
+    "800": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 49,
+        "above": 1448,
+        "mean": 920.9618102225106,
+        "drift": 120.96181022251062,
+        "local": 285,
+        "weight": 0.802769601444775,
+        "sides": 392.12076068274376,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 186,
+          "above": 29812,
+          "mean": 1025.921329237528,
+          "drift": 225.92132923752797,
+          "local": 1249,
+          "weight": 0.4314816913969304,
+          "sides": 4460.868313352177,
+          "players": 1500.1138672828617,
+          "supported": true
+        },
+        "reason": null,
+        "center": 451.4146297471598,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 186,
+          "above": 29812,
+          "mean": 799.9999999995191,
+          "drift": -4.808953235624358e-10,
+          "local": 1249,
+          "weight": 0.7387408776474504,
+          "sides": 595.771025065405,
+          "players": 203.72031655610323,
+          "supported": true
+        }
+      }
+    },
+    "900": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 140,
+        "above": 1358,
+        "mean": 963.4583876039774,
+        "drift": 63.45838760397737,
+        "local": 357,
+        "weight": 0.84585674366486,
+        "sides": 460.06358902721183,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 530,
+          "above": 29460,
+          "mean": 1084.892039806941,
+          "drift": 184.89203980694106,
+          "local": 2607,
+          "weight": 0.545152642049382,
+          "sides": 6508.674430648147,
+          "players": 2183.5761901545984,
+          "supported": true
+        },
+        "reason": null,
+        "center": 590.0814862921834,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 530,
+          "above": 29460,
+          "mean": 899.9999999916342,
+          "drift": -8.365759640582837e-9,
+          "local": 2607,
+          "weight": 0.8106984142147784,
+          "sides": 1606.3665842157575,
+          "players": 544.9278568989552,
+          "supported": true
+        }
+      }
+    },
+    "1000": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 285,
+        "above": 1213,
+        "mean": 1019.2088808242013,
+        "drift": 19.208880824201287,
+        "local": 380,
+        "weight": 0.8016328558813874,
+        "sides": 525.4390348565878,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 1268,
+          "above": 28723,
+          "mean": 1146.1639199663641,
+          "drift": 146.16391996636412,
+          "local": 4510,
+          "weight": 0.6357542400093869,
+          "sides": 8929.038238648565,
+          "players": 2990.9133614996585,
+          "supported": true
+        },
+        "reason": null,
+        "center": 755.5430462001823,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 1268,
+          "above": 28723,
+          "mean": 999.9999999968398,
+          "drift": -3.1601530281477608e-9,
+          "local": 4510,
+          "weight": 0.8184919772001786,
+          "sides": 3693.6947027101155,
+          "players": 1243.8779766424366,
+          "supported": true
+        }
+      }
+    },
+    "1200": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 428,
+        "above": 1069,
+        "mean": 1186.1069630320997,
+        "drift": -13.893036967900343,
+        "local": 309,
+        "weight": 0.6382351459922824,
+        "sides": 590.9378912422758,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 4674,
+          "above": 25304,
+          "mean": 1280.3780678852675,
+          "drift": 80.37806788526746,
+          "local": 8744,
+          "weight": 0.7180696262241754,
+          "sides": 14325.809100784834,
+          "players": 4789.649888149344,
+          "supported": true
+        },
+        "reason": null,
+        "center": 1083.415258396417,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 4674,
+          "above": 25304,
+          "mean": 1199.9999999950662,
+          "drift": -4.9337813834426925e-9,
+          "local": 8744,
+          "weight": 0.7825975460033889,
+          "sides": 11144.13445135862,
+          "players": 3729.390981345643,
+          "supported": true
+        }
+      }
+    },
+    "1500": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 658,
+        "above": 837,
+        "mean": 1507.5515094273967,
+        "drift": 7.551509427396695,
+        "local": 315,
+        "weight": 0.6682051002270412,
+        "sides": 573.713282182366,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 13061,
+          "above": 16846,
+          "mean": 1509.6939803687164,
+          "drift": 9.693980368716439,
+          "local": 12296,
+          "weight": 0.7323183116094532,
+          "sides": 19433.58573418841,
+          "players": 6497.476883414329,
+          "supported": true
+        },
+        "reason": null,
+        "center": 1487.7670540940017,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 13061,
+          "above": 16846,
+          "mean": 1500.000000007923,
+          "drift": 7.923063094494864e-9,
+          "local": 12296,
+          "weight": 0.7329837080857591,
+          "sides": 19373.38572948216,
+          "players": 6477.363456919311,
+          "supported": true
+        }
+      }
+    },
+    "1800": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 896,
+        "above": 599,
+        "mean": 1803.8205068167301,
+        "drift": 3.8205068167301306,
+        "local": 345,
+        "weight": 0.710558726785997,
+        "sides": 578.6298038241684,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 22391,
+          "above": 7580,
+          "mean": 1747.3934267140335,
+          "drift": -52.60657328596653,
+          "local": 10359,
+          "weight": 0.7196212774543379,
+          "sides": 16822.592216401143,
+          "players": 5619.3993365956385,
+          "supported": true
+        },
+        "reason": null,
+        "center": 1868.244112865068,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 22391,
+          "above": 7580,
+          "mean": 1799.9999999972379,
+          "drift": -2.762135409284383e-9,
+          "local": 10359,
+          "weight": 0.7448224734460863,
+          "sides": 15285.905556157282,
+          "players": 5106.292167012978,
+          "supported": true
+        }
+      }
+    },
+    "1950": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1045,
+        "above": 453,
+        "mean": 1945.5485837610556,
+        "drift": -4.451416238944375,
+        "local": 327,
+        "weight": 0.6630646432063966,
+        "sides": 604.0696683938589,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 25897,
+          "above": 4086,
+          "mean": 1861.5111950215385,
+          "drift": -88.48880497846153,
+          "local": 7849,
+          "weight": 0.7052668265872569,
+          "sides": 13228.581340635452,
+          "players": 4419.360819587394,
+          "supported": true
+        },
+        "reason": null,
+        "center": 2072.2260175971314,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 25897,
+          "above": 4086,
+          "mean": 1949.999999999846,
+          "drift": -1.539319782750681e-10,
+          "local": 7849,
+          "weight": 0.7695150895109677,
+          "sides": 10007.276528363613,
+          "players": 3343.7939203871783,
+          "supported": true
+        }
+      }
+    },
+    "2200": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1222,
+        "above": 274,
+        "mean": 2169.9740712963953,
+        "drift": -30.025928703604677,
+        "local": 359,
+        "weight": 0.78496335381157,
+        "sides": 514.8400315621907,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 29149,
+          "above": 845,
+          "mean": 2037.825774398729,
+          "drift": -162.17422560127102,
+          "local": 3034,
+          "weight": 0.5844870077786265,
+          "sides": 6852.100808081282,
+          "players": 2289.9137200909295,
+          "supported": true
+        },
+        "reason": null,
+        "center": 2462.7472338965163,
+        "centered": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 29149,
+          "above": 845,
+          "mean": 2200.000000002426,
+          "drift": 2.426077116979286e-9,
+          "local": 3034,
+          "weight": 0.8031362571988366,
+          "sides": 2343.473252827597,
+          "players": 783.3788715401549,
+          "supported": true
+        }
+      }
+    },
+    "2500": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1466,
+        "above": 32,
+        "mean": 2335.953785727923,
+        "drift": -164.04621427207712,
+        "local": 144,
+        "weight": 0.5839377417025179,
+        "sides": 309.26116541781215,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 30000,
+          "above": 0,
+          "mean": 2220.2579747203986,
+          "drift": -279.7420252796014,
+          "local": 320,
+          "weight": 0.30274368305604404,
+          "sides": 1957.4340369241913,
+          "players": 654.5469190464039,
+          "supported": true
+        },
+        "reason": "outside",
+        "center": null,
+        "centered": null
+      }
+    },
+    "3021": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1498,
+        "above": 0,
+        "mean": 2675.4433199724135,
+        "drift": -345.5566800275865,
+        "local": 1,
+        "weight": 0.1320322453842643,
+        "sides": 20.028989874942457,
+        "players": null,
+        "supported": true
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 30000,
+          "above": 0,
+          "mean": 2399.06341564118,
+          "drift": -621.9365843588198,
+          "local": 0,
+          "weight": 0,
+          "sides": 236.19732843519415,
+          "players": 80.01754815365842,
+          "supported": true
+        },
+        "reason": "outside",
+        "center": null,
+        "centered": null
+      }
+    },
+    "3022": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1498,
+        "above": 0,
+        "mean": 2676.0480471763995,
+        "drift": -345.95195282360055,
+        "local": 1,
+        "weight": 0.13280110148280178,
+        "sides": 19.91028132458016,
+        "players": null,
+        "supported": false
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 30000,
+          "above": 0,
+          "mean": 2399.2362866730277,
+          "drift": -622.7637133269723,
+          "local": 0,
+          "weight": 0,
+          "sides": 235.57278711788993,
+          "players": 79.80802079518519,
+          "supported": true
+        },
+        "reason": "outside",
+        "center": null,
+        "centered": null
+      }
+    },
+    "3200": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1498,
+        "above": 0,
+        "mean": 2764.386968152751,
+        "drift": -435.6130318472492,
+        "local": 0,
+        "weight": 0,
+        "sides": 7.5553444567784025,
+        "players": null,
+        "supported": false
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 30000,
+          "above": 0,
+          "mean": 2423.6264080391625,
+          "drift": -776.3735919608375,
+          "local": 0,
+          "weight": 0,
+          "sides": 157.38495592147206,
+          "players": 53.548013392085316,
+          "supported": true
+        },
+        "reason": "outside",
+        "center": null,
+        "centered": null
+      }
+    },
+    "4000": {
+      "current": {
+        "min": 600,
+        "max": 2908,
+        "n": 1498,
+        "below": 1498,
+        "above": 0,
+        "mean": 2895.9064686701863,
+        "drift": -1104.0935313298137,
+        "local": 0,
+        "weight": 0,
+        "sides": 1.2060776571252785,
+        "players": null,
+        "supported": false
+      },
+      "june": {
+        "original": {
+          "min": 400,
+          "max": 2497,
+          "n": 30000,
+          "below": 30000,
+          "above": 0,
+          "mean": 2463.155570305427,
+          "drift": -1536.8444296945731,
+          "local": 0,
+          "weight": 0,
+          "sides": 59.316202424569276,
+          "players": 20.56083743259679,
+          "supported": true
+        },
+        "reason": "outside",
+        "center": null,
+        "centered": null
+      }
+    }
+  },
+  "samples": {
+    "cal": {
+      "below": {
+        "n": 135,
+        "kept": 122,
+        "coverage": 0.9037037037037037,
+        "reasons": {
+          "outside": 0,
+          "sparse": 13,
+          "distant": 0
+        },
+        "originalDrift": 265.5176502430754,
+        "originalWeight": 0.3323997152418268,
+        "adjustedDrift": 31.442674638553676,
+        "adjustedWeight": 0.6811628631809304,
+        "rms": {
+          "base": {
+            "mean": 0.4089335789884916,
+            "bias": 0.09106642101150841,
+            "error": 0.10246913580246912,
+            "same": 7
+          },
+          "adjusted": {
+            "mean": 0.4759867985904245,
+            "bias": 0.024013201409575524,
+            "error": 0.04897119341563785,
+            "same": 4
+          },
+          "up": 94,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 42.96296296296296,
+          "all": {
+            "n": 38,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 24,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 6,
+            "delta": -0.08333333333333333,
+            "ci": null,
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.41877620950719613,
+            "bias": 0.08122379049280387,
+            "error": 0.0851851851851852,
+            "same": 4
+          },
+          "adjusted": {
+            "mean": 0.4779771043258579,
+            "bias": 0.022022895674142118,
+            "error": 0.04567901234567901,
+            "same": 6
+          },
+          "up": 89,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 38.148148148148145,
+          "all": {
+            "n": 38,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 24,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 6,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 966,
+        "kept": 966,
+        "coverage": 1,
+        "reasons": {
+          "outside": 0,
+          "sparse": 0,
+          "distant": 0
+        },
+        "originalDrift": 175.01132208566037,
+        "originalWeight": 0.5637564357698954,
+        "adjustedDrift": 4.050504325782518e-10,
+        "adjustedWeight": 0.8060046587938008,
+        "rms": {
+          "base": {
+            "mean": 0.4432415809226994,
+            "bias": 0.056758419077300615,
+            "error": 0.06257188865884519,
+            "same": 71
+          },
+          "adjusted": {
+            "mean": 0.4970635909442984,
+            "bias": 0.002936409055701583,
+            "error": 0.014492753623188415,
+            "same": 78
+          },
+          "up": 625,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 33.2815734989648,
+          "all": {
+            "n": 232,
+            "delta": -0.0021551724137931034,
+            "ci": [
+              -0.021551724137931036,
+              0.017241379310344827
+            ],
+            "gain": 3,
+            "loss": 7,
+            "toTie": 7,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 89,
+            "delta": -0.011235955056179775,
+            "ci": [
+              -0.0449438202247191,
+              0.02247191011235955
+            ],
+            "gain": 2,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 40,
+            "delta": -0.025,
+            "ci": [
+              -0.0625,
+              0
+            ],
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.449035974203878,
+            "bias": 0.050964025796122026,
+            "error": 0.05452035886818495,
+            "same": 71
+          },
+          "adjusted": {
+            "mean": 0.5019733157637052,
+            "bias": 0.0019733157637051857,
+            "error": 0.015896020243846336,
+            "same": 79
+          },
+          "up": 631,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 33.95445134575569,
+          "all": {
+            "n": 232,
+            "delta": 0.017241379310344827,
+            "ci": [
+              0,
+              0.034482758620689655
+            ],
+            "gain": 9,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 89,
+            "delta": 0.016853932584269662,
+            "ci": [
+              -0.011235955056179775,
+              0.0449438202247191
+            ],
+            "gain": 4,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 40,
+            "delta": 0.0375,
+            "ci": [
+              0,
+              0.0875
+            ],
+            "gain": 3,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "midLow": {
+        "n": 2250,
+        "kept": 2250,
+        "coverage": 1,
+        "reasons": {
+          "outside": 0,
+          "sparse": 0,
+          "distant": 0
+        },
+        "originalDrift": 76.63598004674519,
+        "originalWeight": 0.7121921558861503,
+        "adjustedDrift": -3.299320370489214e-10,
+        "adjustedWeight": 0.7764676663925424,
+        "rms": {
+          "base": {
+            "mean": 0.4690355372143515,
+            "bias": 0.030964462785648517,
+            "error": 0.03367901234567901,
+            "same": 155
+          },
+          "adjusted": {
+            "mean": 0.4902792408293586,
+            "bias": 0.009720759170641413,
+            "error": 0.012493827160493826,
+            "same": 141
+          },
+          "up": 597,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 13.266666666666667,
+          "all": {
+            "n": 459,
+            "delta": -0.0032679738562091504,
+            "ci": [
+              -0.011982570806100218,
+              0.0054466230936819175
+            ],
+            "gain": 3,
+            "loss": 4,
+            "toTie": 4,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 134,
+            "delta": -0.011194029850746268,
+            "ci": [
+              -0.029850746268656716,
+              0.0037313432835820895
+            ],
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 103,
+            "delta": 0.009708737864077669,
+            "ci": [
+              -0.014563106796116505,
+              0.03398058252427184
+            ],
+            "gain": 2,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.4702072588019263,
+            "bias": 0.02979274119807368,
+            "error": 0.03269135802469135,
+            "same": 133
+          },
+          "adjusted": {
+            "mean": 0.4899086431159671,
+            "bias": 0.010091356884032898,
+            "error": 0.010962962962962966,
+            "same": 158
+          },
+          "up": 565,
+          "down": 0,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 12.555555555555555,
+          "all": {
+            "n": 459,
+            "delta": -0.008714596949891068,
+            "ci": [
+              -0.018518518518518517,
+              0
+            ],
+            "gain": 4,
+            "loss": 9,
+            "toTie": 9,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 134,
+            "delta": -0.014925373134328358,
+            "ci": [
+              -0.029850746268656716,
+              -0.0037313432835820895
+            ],
+            "gain": 0,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 103,
+            "delta": -0.009708737864077669,
+            "ci": [
+              -0.03398058252427184,
+              0.014563106796116505
+            ],
+            "gain": 1,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "midHigh": {
+        "n": 2250,
+        "kept": 2249,
+        "coverage": 0.9995555555555555,
+        "reasons": {
+          "outside": 0,
+          "sparse": 1,
+          "distant": 0
+        },
+        "originalDrift": -9.873544102329006,
+        "originalWeight": 0.732953953874469,
+        "adjustedDrift": 0.15645310348713484,
+        "adjustedWeight": 0.739789616602915,
+        "rms": {
+          "base": {
+            "mean": 0.4947387061796077,
+            "bias": 0.00526129382039231,
+            "error": 0.007111111111111099,
+            "same": 178
+          },
+          "adjusted": {
+            "mean": 0.4915639176742633,
+            "bias": 0.008436082325736727,
+            "error": 0.010567901234567906,
+            "same": 173
+          },
+          "up": 43,
+          "down": 110,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": -1.488888888888889,
+          "all": {
+            "n": 349,
+            "delta": 0.0014326647564469914,
+            "ci": [
+              -0.0028653295128939827,
+              0.0071633237822349575
+            ],
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 64,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 54,
+            "delta": 0.018518518518518517,
+            "ci": [
+              0,
+              0.046296296296296294
+            ],
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.4924160007922907,
+            "bias": 0.007583999207709302,
+            "error": 0.00849382716049382,
+            "same": 162
+          },
+          "adjusted": {
+            "mean": 0.4895910182077693,
+            "bias": 0.01040898179223071,
+            "error": 0.011604938271604937,
+            "same": 160
+          },
+          "up": 34,
+          "down": 124,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": -2,
+          "all": {
+            "n": 349,
+            "delta": -0.004297994269340974,
+            "ci": [
+              -0.01002865329512894,
+              0
+            ],
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 64,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 54,
+            "delta": -0.009259259259259259,
+            "ci": [
+              -0.027777777777777776,
+              0
+            ],
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "n": 189,
+        "kept": 161,
+        "coverage": 0.8518518518518519,
+        "reasons": {
+          "outside": 5,
+          "sparse": 23,
+          "distant": 0
+        },
+        "originalDrift": 261.47774189478054,
+        "originalWeight": 0.3491779029440871,
+        "adjustedDrift": 50.665791972861165,
+        "adjustedWeight": 0.6866081221952266,
+        "rms": {
+          "base": {
+            "mean": 0.41033667619751174,
+            "bias": 0.08966332380248826,
+            "error": 0.09611992945326278,
+            "same": 11
+          },
+          "adjusted": {
+            "mean": 0.4728747632860212,
+            "bias": 0.027125236713978818,
+            "error": 0.030864197530864185,
+            "same": 15
+          },
+          "up": 130,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 40.74074074074074,
+          "all": {
+            "n": 48,
+            "delta": 0.010416666666666666,
+            "ci": [
+              -0.020833333333333332,
+              0.041666666666666664
+            ],
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 27,
+            "delta": 0.018518518518518517,
+            "ci": null,
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 4,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.42061888025431726,
+            "bias": 0.07938111974568274,
+            "error": 0.08847736625514402,
+            "same": 13
+          },
+          "adjusted": {
+            "mean": 0.4839750372675371,
+            "bias": 0.0160249627324629,
+            "error": 0.019106407995296865,
+            "same": 13
+          },
+          "up": 124,
+          "down": 2,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 41.53439153439153,
+          "all": {
+            "n": 48,
+            "delta": 0.020833333333333332,
+            "ci": [
+              0,
+              0.052083333333333336
+            ],
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 27,
+            "delta": 0.037037037037037035,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 4,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 1074,
+        "kept": 1074,
+        "coverage": 1,
+        "reasons": {
+          "outside": 0,
+          "sparse": 0,
+          "distant": 0
+        },
+        "originalDrift": 175.12520150348314,
+        "originalWeight": 0.5643325835823678,
+        "adjustedDrift": -5.293011466739049e-11,
+        "adjustedWeight": 0.8074857656200821,
+        "rms": {
+          "base": {
+            "mean": 0.4491731125599337,
+            "bias": 0.050826887440066304,
+            "error": 0.05534864473411959,
+            "same": 62
+          },
+          "adjusted": {
+            "mean": 0.5010305421281886,
+            "bias": 0.0010305421281886495,
+            "error": 0.005979722739499286,
+            "same": 76
+          },
+          "up": 666,
+          "down": 4,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 31.890130353817504,
+          "all": {
+            "n": 255,
+            "delta": 0.00784313725490196,
+            "ci": [
+              -0.0058823529411764705,
+              0.021568627450980392
+            ],
+            "gain": 5,
+            "loss": 4,
+            "toTie": 4,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 100,
+            "delta": 0.02,
+            "ci": [
+              0.005,
+              0.04
+            ],
+            "gain": 2,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 46,
+            "delta": -0.010869565217391304,
+            "ci": [
+              -0.03260869565217391,
+              0
+            ],
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.44596919556638265,
+            "bias": 0.05403080443361735,
+            "error": 0.05793503000206911,
+            "same": 70
+          },
+          "adjusted": {
+            "mean": 0.4975669464820896,
+            "bias": 0.0024330535179103996,
+            "error": 0.0056279743430581435,
+            "same": 85
+          },
+          "up": 688,
+          "down": 3,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 32.960893854748605,
+          "all": {
+            "n": 255,
+            "delta": 0.00784313725490196,
+            "ci": [
+              -0.0058823529411764705,
+              0.021568627450980392
+            ],
+            "gain": 5,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 100,
+            "delta": 0.005,
+            "ci": [
+              -0.02,
+              0.03
+            ],
+            "gain": 2,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 46,
+            "delta": 0.021739130434782608,
+            "ci": [
+              0,
+              0.05434782608695652
+            ],
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "midLow": {
+        "n": 8709,
+        "kept": 8709,
+        "coverage": 1,
+        "reasons": {
+          "outside": 0,
+          "sparse": 0,
+          "distant": 0
+        },
+        "originalDrift": 74.57416520287539,
+        "originalWeight": 0.7142865150975899,
+        "adjustedDrift": -4.119695615634953e-13,
+        "adjustedWeight": 0.7750956224234192,
+        "rms": {
+          "base": {
+            "mean": 0.4841296678575313,
+            "bias": 0.01587033214246869,
+            "error": 0.017612686748063933,
+            "same": 652
+          },
+          "adjusted": {
+            "mean": 0.5047035847474246,
+            "bias": 0.004703584747424605,
+            "error": 0.005007591125400289,
+            "same": 653
+          },
+          "up": 2213,
+          "down": 3,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 12.699506257894132,
+          "all": {
+            "n": 1759,
+            "delta": 0.003979533826037522,
+            "ci": [
+              -0.0017055144968732233,
+              0.009664582148948267
+            ],
+            "gain": 39,
+            "loss": 26,
+            "toTie": 26,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 472,
+            "delta": -0.001059322033898305,
+            "ci": [
+              -0.013771186440677966,
+              0.01059322033898305
+            ],
+            "gain": 9,
+            "loss": 11,
+            "toTie": 11,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 359,
+            "delta": 0.004178272980501393,
+            "ci": [
+              -0.009749303621169917,
+              0.018105849582172703
+            ],
+            "gain": 11,
+            "loss": 4,
+            "toTie": 4,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.4864779922624612,
+            "bias": 0.01352200773753881,
+            "error": 0.014882433242750162,
+            "same": 606
+          },
+          "adjusted": {
+            "mean": 0.5055102383463543,
+            "bias": 0.005510238346354335,
+            "error": 0.006257894132506606,
+            "same": 620
+          },
+          "up": 2059,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 11.821104604432197,
+          "all": {
+            "n": 1759,
+            "delta": -0.006822057987492893,
+            "ci": [
+              -0.012507106310403639,
+              -0.0014212620807276862
+            ],
+            "gain": 22,
+            "loss": 30,
+            "toTie": 30,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 472,
+            "delta": -0.00211864406779661,
+            "ci": [
+              -0.013771186440677966,
+              0.009533898305084746
+            ],
+            "gain": 11,
+            "loss": 7,
+            "toTie": 7,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 359,
+            "delta": -0.026462395543175487,
+            "ci": [
+              -0.0403899721448468,
+              -0.013927576601671309
+            ],
+            "gain": 1,
+            "loss": 13,
+            "toTie": 13,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "midHigh": {
+        "n": 12477,
+        "kept": 12477,
+        "coverage": 1,
+        "reasons": {
+          "outside": 0,
+          "sparse": 0,
+          "distant": 0
+        },
+        "originalDrift": -9.709842514117602,
+        "originalWeight": 0.7335549550421487,
+        "adjustedDrift": -8.505983229532313e-11,
+        "adjustedWeight": 0.7393414503988861,
+        "rms": {
+          "base": {
+            "mean": 0.49866454608915317,
+            "bias": 0.0013354539108468289,
+            "error": 0.004314605540861853,
+            "same": 939
+          },
+          "adjusted": {
+            "mean": 0.4956347064806954,
+            "bias": 0.004365293519304592,
+            "error": 0.005689579938197407,
+            "same": 948
+          },
+          "up": 229,
+          "down": 664,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": -1.7432075018033182,
+          "all": {
+            "n": 2037,
+            "delta": 0.0031909671084928816,
+            "ci": [
+              0,
+              0.006381934216985763
+            ],
+            "gain": 12,
+            "loss": 10,
+            "toTie": 10,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 388,
+            "delta": 0.002577319587628866,
+            "ci": [
+              -0.005154639175257732,
+              0.010309278350515464
+            ],
+            "gain": 1,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 357,
+            "delta": 0.004201680672268907,
+            "ci": [
+              -0.004201680672268907,
+              0.012605042016806723
+            ],
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.498912236786643,
+            "bias": 0.001087763213357018,
+            "error": 0.0030678670976819634,
+            "same": 900
+          },
+          "adjusted": {
+            "mean": 0.49617245780924485,
+            "bias": 0.003827542190755151,
+            "error": 0.004389409847452648,
+            "same": 899
+          },
+          "up": 225,
+          "down": 595,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": -1.4787208463572974,
+          "all": {
+            "n": 2037,
+            "delta": 0.0019636720667648502,
+            "ci": [
+              -0.0009818360333824251,
+              0.004909180166912126
+            ],
+            "gain": 12,
+            "loss": 6,
+            "toTie": 6,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 388,
+            "delta": 0.005154639175257732,
+            "ci": [
+              -0.001288659793814433,
+              0.01288659793814433
+            ],
+            "gain": 4,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 357,
+            "delta": -0.004201680672268907,
+            "ci": [
+              -0.011204481792717087,
+              0.0028011204481792717
+            ],
+            "gain": 0,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "n": 228,
+        "kept": 204,
+        "coverage": 0.8947368421052632,
+        "reasons": {
+          "outside": 0,
+          "sparse": 24,
+          "distant": 0
+        },
+        "originalDrift": 262.52042955268956,
+        "originalWeight": 0.3407846992697639,
+        "adjustedDrift": 34.78478510356198,
+        "adjustedWeight": 0.6828819396386517,
+        "rms": {
+          "base": {
+            "mean": 0.3922542434025611,
+            "bias": 0.1077457565974389,
+            "error": 0.11306042884990251,
+            "same": 11
+          },
+          "adjusted": {
+            "mean": 0.46346747279861245,
+            "bias": 0.036532527201387555,
+            "error": 0.04337231968810915,
+            "same": 6
+          },
+          "up": 166,
+          "down": 0,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 44.078947368421055,
+          "all": {
+            "n": 61,
+            "delta": -0.01639344262295082,
+            "ci": [
+              -0.05737704918032787,
+              0.01639344262295082
+            ],
+            "gain": 0,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 32,
+            "delta": -0.046875,
+            "ci": null,
+            "gain": 0,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 8,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.40768888604842907,
+            "bias": 0.09231111395157093,
+            "error": 0.09746588693957114,
+            "same": 8
+          },
+          "adjusted": {
+            "mean": 0.47445198602546246,
+            "bias": 0.025548013974537542,
+            "error": 0.025828460038986353,
+            "same": 15
+          },
+          "up": 155,
+          "down": 0,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 40.13157894736842,
+          "all": {
+            "n": 61,
+            "delta": 0.01639344262295082,
+            "ci": [
+              -0.040983606557377046,
+              0.06557377049180328
+            ],
+            "gain": 2,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 32,
+            "delta": 0.015625,
+            "ci": null,
+            "gain": 1,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 8,
+            "delta": -0.0625,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 1107,
+        "kept": 1107,
+        "coverage": 1,
+        "reasons": {
+          "outside": 0,
+          "sparse": 0,
+          "distant": 0
+        },
+        "originalDrift": 173.6295915565402,
+        "originalWeight": 0.5674556011051177,
+        "adjustedDrift": 2.513827540187267e-10,
+        "adjustedWeight": 0.8082806868813113,
+        "rms": {
+          "base": {
+            "mean": 0.4543830156609151,
+            "bias": 0.0456169843390849,
+            "error": 0.050737729599518215,
+            "same": 88
+          },
+          "adjusted": {
+            "mean": 0.5054515043299562,
+            "bias": 0.005451504329956225,
+            "error": 0.006152765231356026,
+            "same": 69
+          },
+          "up": 704,
+          "down": 4,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 32.38482384823848,
+          "all": {
+            "n": 260,
+            "delta": -0.0019230769230769232,
+            "ci": [
+              -0.013461538461538462,
+              0.009615384615384616
+            ],
+            "gain": 2,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 105,
+            "delta": -0.009523809523809525,
+            "ci": [
+              -0.02857142857142857,
+              0.009523809523809525
+            ],
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 57,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        },
+        "candidate": {
+          "base": {
+            "mean": 0.45253391192637243,
+            "bias": 0.047466088073627566,
+            "error": 0.051038843721770526,
+            "same": 82
+          },
+          "adjusted": {
+            "mean": 0.5043155596388366,
+            "bias": 0.004315559638836564,
+            "error": 0.009946803171735422,
+            "same": 87
+          },
+          "up": 686,
+          "down": 1,
+          "largeUp": 0,
+          "largeDown": 0,
+          "mean": 32.113821138211385,
+          "all": {
+            "n": 260,
+            "delta": -0.0019230769230769232,
+            "ci": [
+              -0.015384615384615385,
+              0.013461538461538462
+            ],
+            "gain": 3,
+            "loss": 4,
+            "toTie": 4,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "incomplete": {
+            "n": 105,
+            "delta": -0.009523809523809525,
+            "ci": [
+              -0.0380952380952381,
+              0.01904761904761905
+            ],
+            "gain": 0,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          },
+          "exceptional": {
+            "n": 57,
+            "delta": 0.02631578947368421,
+            "ci": [
+              -0.008771929824561403,
+              0.06140350877192982
+            ],
+            "gain": 2,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0
+          }
+        }
+      }
+    }
+  },
+  "screen": {
+    "rms": {
+      "cal": {
+        "beginners": true,
+        "middle": false,
+        "ordering": false,
+        "coverage": false
+      },
+      "general": {
+        "beginners": true,
+        "middle": false,
+        "ordering": false,
+        "coverage": false
+      }
+    },
+    "candidate": {
+      "cal": {
+        "beginners": true,
+        "middle": false,
+        "ordering": false,
+        "coverage": false
+      },
+      "general": {
+        "beginners": true,
+        "middle": false,
+        "ordering": false,
+        "coverage": false
+      }
+    }
+  }
+}
