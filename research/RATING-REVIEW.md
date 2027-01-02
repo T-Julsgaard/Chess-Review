@@ -526,6 +526,14 @@ mixed. Direct failed both samples.
 
 [E483](experiments/E483-deeper-material/RESULT.md) confirmed five of 72 material events at 500k nodes on both builds. All five occurred at 1000–1799. The one material event among the 12 targeted beginner flags still looked winning on both engines. The new severe case needs a reply comparison.
 
+[E484 tested exposure and score together](experiments/E484-material-warning/RESULT.md)
+using only the original analysis at the move. Across 5,118 main
+pairs it retained all 12 target Peers flags and improved three
+intermediate pairs in Peers and one in Moves only. No pair worsened
+relative to the post-mate additions. The one deeper severe error
+missed by both and unchanged exceptional wrong-way flags block
+adoption. Check unpunished exposures before judging precision.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

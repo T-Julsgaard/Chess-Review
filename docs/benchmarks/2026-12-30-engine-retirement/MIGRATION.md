@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E484](../../../research/experiments/E484-material-warning/RESULT.md) combined a legal exposure and two existing score
+  drops at one move. Seven additional Peers flags and three Moves
+  only flags were withheld, all in intermediate fit games. Both
+  missed the same severe drop. No new searches or release changes.
+
 * [E483](../../../research/experiments/E483-deeper-material/RESULT.md) found the same five substantial drops on both builds at 500k nodes in a selected 72-event sample. Two of four original cost cases favored the actual capture over every noncapture by at least 0.10. No general engine equivalence claim.
 
 * [E482](../../../research/experiments/E482-longer-mates/RESULT.md) verified 22 of 25 alternatives with complete legal defenses, including all seven beginner cases. Three positions require more evidence.
