@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E496 timing evidence](../../../research/experiments/E496-clock-contrast/RESULT.md) reversed 330 partial reductions,
+  improving 160 and hurting 169. Perfect choices on these cases
+  alone still missed both intermediate targets. Close this veto.
+
 * [E495 costly recaptures](../../../research/experiments/E495-costly-recaptures/RESULT.md) failed both matched
   comparisons. The two models shared 387 of 810 histories, all
   using existing SF19 evaluations. No new searches or model.

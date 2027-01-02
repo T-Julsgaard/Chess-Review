@@ -612,6 +612,14 @@ either model. Timed ordering was 47.09% and plain 48.66% with
 ties credited halfway. Neither cleared support or accuracy
 requirements. Test signed clock evidence before further fitting.
 
+[E496 tested clock evidence](experiments/E496-clock-contrast/RESULT.md).
+The positive difference identified 18 of 36 harmful reductions.
+Even perfect choices restricted to these 573 cases left losses
+of 0.48 and 0.89 points in the intermediate bands. The remaining
+197 further reductions from low rank comprise 178 older switches
+and 19 new full reductions. Include earlier differences between
+the average and rank in the next step model.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
