@@ -102,7 +102,7 @@ test('engine line explanations follow the branch through mate and an alternative
   assert.match(find('.ip-text').textContent, /checkmate/i);
   a.call('navPrev');
   await evaluated();
-  find('.dopamine-line + .dopamine-line').click();
+  find('.engine-explanation-detail .ip-move-link').click();
   await evaluated();
   assert.equal(S.variation, v);
   assert.equal(S.idx, 1);

@@ -3621,8 +3621,8 @@ function applyUserMove(from, to, animate = true, promotion = null) {
   renderEvalBar(); renderPlayers(); renderControls(); renderReview(); renderEngineCurrent();
   requestLiveEval();
 }
-// Open a candidate at its first move; navigation through the rest stays manual.
-function playLine(pv) {
+// Engine candidates open at the first move. A mention can point farther into the line.
+function playLine(pv, plies = 1) {
   const ucis = (pv || "").split(/\s+/).filter(Boolean);
   if (!ucis.length) return;
   stopLineWalk();
@@ -3653,8 +3653,7 @@ function playLine(pv) {
     if (!mv) break;
     v.positions.push({ fen: c.fen(), san: mv.san, from: mv.from, to: mv.to, color: mv.color, promotion: mv.promotion || "", captured: mv.captured || "", eval: null, best: null });
   }
-  // Show the candidate move and leave the remaining continuation for manual navigation.
-  v.idx = Math.min(startIdx + 1, v.positions.length - 1);
+  v.idx = Math.min(startIdx + plies, v.positions.length - 1);
   S.selectedSq = null;
   playSanSound(v.positions[v.idx].san);
   paintBoard();
@@ -4282,16 +4281,17 @@ function typeWrite(node, text) {
   step();
 }
 let _explanationWriting = null;
-function explanationMoveLink(move, onMove, ...content) {
-  return el('span', {class: 'ip-move-link',
-    onpointerenter: e => { if (e.pointerType !== 'touch') onMove(move, e.currentTarget); },
+function explanationMoveLink(move, actions, ...content) {
+  return el('button', {type: 'button', class: 'ip-move-link',
+    onclick: e => { if (e.currentTarget.isConnected) actions.open(move); },
+    onpointerenter: e => { if (e.pointerType !== 'touch') actions.preview(move, e.currentTarget); },
     onpointerleave: e => explanationPreview.release(e.currentTarget),
     onpointercancel: () => explanationPreview.cancel()}, ...content);
 }
 // Lay out the complete sentence first, then type each character in reading order.
 // Keeping the glyphs in normal text flow prevents wrapping and alignment
 // from moving while a sentence is written. No caret, sound or recurring timer.
-function writeExplanation(node, text, {key, fresh = false, offset = 0, length = text.length, parts = [{text}], onMove}) {
+function writeExplanation(node, text, {key, fresh = false, offset = 0, length = text.length, parts = [{text}], moveActions}) {
   const now = performance.now();
   if (fresh) _explanationWriting = {key, started: now};
   const elapsed = _explanationWriting?.key === key ? now - _explanationWriting.started : Infinity;
@@ -4306,7 +4306,7 @@ function writeExplanation(node, text, {key, fresh = false, offset = 0, length = 
     const content = animate ? glyphs.map(glyph => el('span', {
       class: 'ip-written-char', style: {'--ink-delay': (index++ * step - elapsed) + 'ms'},
     }, glyph)) : [document.createTextNode(part.text)];
-    return part.move ? [explanationMoveLink(part.move, onMove, ...content)] : content;
+    return part.move ? [explanationMoveLink(part.move, moveActions, ...content)] : content;
   }));
 }
 const _moveExplanationFits = new WeakMap();
@@ -4991,14 +4991,28 @@ function renderMoveComment(variation = null) {
   const cfg = cls && QUALITY[cls];
   const explanation = engineReplies ? playedMoveExplanation(ply, variation) : null;
   const isCurrent = () => !S.practice && activePos() === position && engineExplanationsEnabled();
+  const canExplore = () => isCurrent() && !(S.analyzing && !variation) && !S.autoTimer
+    && !S.reorganize && !learningWorkspace && !profileOwnsBoard();
+  const explore = (start, pv, plies) => {
+    if (!canExplore()) return;
+    explanationPreview.cancel();
+    // Branch before the played move for alternatives, keeping any earlier variation.
+    if (variation) variation.idx = start;
+    else if (start !== ply) go(start, {animate: false, sound: false});
+    playLine(pv, plies);
+  };
   const showMove = (move, owner) => {
-    if (!isCurrent() || (S.analyzing && !variation) || S.autoTimer || S.reorganize || learningWorkspace || profileOwnsBoard()) return;
+    if (!canExplore()) return;
     explanationPreview.show({board: UI.boardWrap.querySelector('.board'), squares: sqByName, makePiece,
       makeBadge: () => gradeBadge(move.category,
         move.origin === 'played' ? grade : moveGrade(move.category, 0), 'sq-badge'),
       currentFen: position.fen, baseFen: positions[ply + move.plyOffset]?.fen,
       played: position, uci: move.uci, owner, onMove: playSanSound, hold: true, duration: animDuration(),
       motion: S.settings.moveAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
+  };
+  const moveActions = {
+    preview: showMove,
+    open: move => explore(ply + move.plyOffset, move.line, move.uci.split(' ').length),
   };
   const assessment = el('div', {class: 'ip-assessment'},
     categoryText(cfg && COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`));
@@ -5035,17 +5049,17 @@ function renderMoveComment(variation = null) {
     const parts = [...explanation.summaryParts];
     if (dopamine && cls !== "brilliant") {
       const length = _ipText.length + (explanation.detail ? explanation.detail.length + 1 : 0);
-      writeExplanation(txt, _ipText, {key: sig, fresh, length, parts, onMove: showMove});
+      writeExplanation(txt, _ipText, {key: sig, fresh, length, parts, moveActions});
       if (explanation.detail) {
         const detail = el("p", { class: "engine-explanation-detail" });
         writeExplanation(detail, explanation.detail, {key: sig, offset: _ipText.length + 1, length,
-          parts: explanation.detailParts, onMove: showMove});
+          parts: explanation.detailParts, moveActions});
         body.append(detail);
         _moveExplanationFits.set(txt, () => fitDopamineDetail(txt, detail));
       }
     } else {
       if (explanation.detail) parts.push({text: ' '}, ...explanation.detailParts);
-      writeFittedExplanation(txt, _ipText, {key: sig, fresh, parts, shorter: explanation.shorter, onMove: showMove});
+      writeFittedExplanation(txt, _ipText, {key: sig, fresh, parts, shorter: explanation.shorter, moveActions});
     }
   } else if (fresh && !dopamine) typeWrite(txt, _ipText);
   else { clearTimeout(_typeT); coachTalk(false); txt.textContent = _ipText; }
@@ -5062,14 +5076,6 @@ function renderMoveComment(variation = null) {
   }
   if (dopamine && explanation) {
     if (explanation.evaluation) body.append(el("span", { class: "dopamine-evaluation" }, "Evaluation · " + explanation.evaluation + " · White’s perspective"));
-    const explore = (start, pv) => {
-      if (!isCurrent()) return;
-      // playLine keeps the prefix through the selected position, then replaces
-      // the continuation. Avoid starting a live search for the intermediate step.
-      if (variation) variation.idx = start;
-      else gotoMainline(start);
-      playLine(pv);
-    };
     const lines = el("div", { class: "dopamine-lines" });
     if (explanation.reply) lines.append(el("button", { type: "button", class: "dopamine-line",
       onclick: () => explore(ply, explanation.reply.uci) },
@@ -9637,7 +9643,7 @@ function mainlineNavigationLimit() {
   }
   return 0;
 }
-function go(to, { animate = true } = {}) {
+function go(to, { animate = true, sound = true } = {}) {
   _pendingBrilliantPly = null;
   _categoryJump = null;
   _cancelPromotion?.();
@@ -9650,7 +9656,10 @@ function go(to, { animate = true } = {}) {
   // stepping BACK = the move being UNDONE (the one that left `prev`). Keying both on idx made
   // stepping back onto a quiet move play the capture sound of whatever move had created that
   // position (e.g. back off g5 onto fxe5 buzzed a capture though only a pawn slid back).
-  if (S.idx !== prev) { S.userArrows = []; S.userMarks = []; S.selectedSq = null; playMoveSound(S.idx > prev ? S.idx : prev); }
+  if (S.idx !== prev) {
+    S.userArrows = []; S.userMarks = []; S.selectedSq = null;
+    if (sound) playMoveSound(S.idx > prev ? S.idx : prev);
+  }
   paintBoard();
   // Smooth animation on single-step navigation (forward OR backward) — but snap instead of sliding
   // when the user is scrubbing fast, so the board keeps up with the keys instead of lagging behind.
@@ -9726,7 +9735,7 @@ function toggleAuto() {
 }
 document.addEventListener("keydown", (e) => {
   if (languageMenuKey(e)) return;
-  if (e.key === "Tab" && e.target?.closest?.(".ip-close-game,.review-entry-button")) return;
+  if (e.key === "Tab" && e.target?.closest?.(".insight-panel,.review-entry-button")) return;
   if (learningWorkspace?.closing && e.target?.closest?.('.section-btn')
       && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
     e.preventDefault();

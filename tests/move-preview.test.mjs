@@ -128,6 +128,28 @@ test('later mentions play their legal prefix once and reverse it on leave', t =>
   f.tick(660); assert.equal(f.board.querySelector('.move-preview'), null);
 });
 
+test('rapid re-entry reverses only the interrupted step and cancels pending returns', t => {
+  const f = fixture(t), played = [];
+  const hover = () => f.show('e2e4 d7d5 e4d5', {hold: true, onMove: san => played.push(san)});
+  hover(); f.tick(640);
+  const layer = f.board.querySelector('.move-preview');
+  for (let i = 0; i < 5; i++) {
+    f.preview.release(f.owner); f.tick(30);
+    assert.equal(f.pieceAt('d5'), 'bP');
+    hover(); f.tick(30);
+    assert.equal(f.board.querySelector('.move-preview'), layer);
+    assert.equal(f.pieceAt('d5'), 'wP');
+    assert.equal(f.pending.size, 0);
+    assert.equal(f.animations.filter(a => !a.cancelled).length, 1);
+  }
+  f.tick(1000);
+  assert.deepEqual(played.slice(0, 3), ['e4', 'd5', 'exd5']);
+  assert.ok(played.slice(3).every(san => san === 'exd5'));
+  f.preview.release(f.owner); f.tick(660);
+  assert.equal(layer.isConnected, false);
+  assert.equal(f.pending.size, 0);
+});
+
 test('move cues follow each visible step and stop when a preview is cancelled', t => {
   const f = fixture(t), played = [], onMove = san => played.push(san);
   f.show('e2e4 d7d5 e4d5', {hold: true, onMove});

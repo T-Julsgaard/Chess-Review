@@ -303,7 +303,7 @@ test('Normal keeps a complete tactical explanation with a working preview on a n
   assert.ok(a.dom.window.document.querySelector('.move-preview'));
 });
 
-test('explanation moves preview only on hover with their category badge; assessment headings retain plain SAN',async t=>{
+test('explanation moves preview on hover with their category badge; assessment headings retain plain SAN',async t=>{
   const a=review(t),S=a.state;
   await a.call('setCoachEngineReplies',true);
   const before=JSON.stringify([S.evals,S.bests,S.classif,S.moveGrades]);
@@ -314,8 +314,7 @@ test('explanation moves preview only on hover with their category badge; assessm
   const previewPiece=square=>a.dom.window.document.querySelector('.move-preview')?.children[
     [...a.run('UI.boardWrap').querySelector('.board').children].indexOf(a.run('sqByName')[square])
   ]?.querySelector('.piece-img')?.dataset.piece;
-  assert.equal(links[0].tagName,'SPAN');
-  links[0].click();assert.equal(previewPiece('h4'),undefined);
+  assert.equal(links[0].tagName,'BUTTON');
   links[0].dispatchEvent(new a.dom.window.Event('pointerenter'));
   assert.equal(previewPiece('h4'),'bQ');
   const badge=()=>a.dom.window.document.querySelector('.move-preview .sq-badge');
@@ -323,8 +322,6 @@ test('explanation moves preview only on hover with their category badge; assessm
   assert.equal(badge().querySelector('.grade-numeral').textContent,'9.0');
   assert.equal(badge().getAttribute('aria-label'),'Best, score 9');
   assert.equal(badge().parentElement.querySelector('.piece-img').dataset.piece,'bQ');
-  const layer=a.dom.window.document.querySelector('.move-preview');
-  links[0].click();assert.equal(a.dom.window.document.querySelector('.move-preview'),layer);
   assert.equal(S.idx,3);assert.equal(S.analysisMode,false);assert.equal(S.variation,null);
   // Hovering the alternative first undoes the played move, then previews it.
   links[1].dispatchEvent(new a.dom.window.Event('pointerenter'));
@@ -345,6 +342,48 @@ test('explanation moves preview only on hover with their category badge; assessm
   }
 });
 
+test('opening a reply or alternative commits the preview and keeps the remaining line navigable',async t=>{
+  const a=review(t),S=a.state,doc=a.dom.window.document;
+  await a.call('setCoachEngineReplies',true);
+  const saved=JSON.stringify([S.positions,S.evals,S.bests,S.classif,S.moveGrades]);
+  const searches=[];
+  a.replace('requestLiveEval',()=>searches.push(a.call('activePos').san));
+  const link=i=>doc.querySelectorAll('.ip-text .ip-move-link')[i];
+  const reply=link(0);
+  reply.dispatchEvent(new a.dom.window.Event('pointerenter'));
+  reply.click();
+  assert.equal(doc.querySelector('.move-preview'),null);
+  assert.equal(S.analysisMode,true);
+  assert.equal(S.variation.branchIdx,3);
+  assert.equal(a.call('activePos').san,'Qh4#');
+  a.call('navPrev');
+  assert.equal(S.analysisMode,false);
+  link(1).click();
+  assert.equal(S.idx,2);
+  assert.equal(S.variation.branchIdx,2);
+  assert.equal(a.call('activePos').san,'g3');
+  assert.deepEqual(searches,['Qh4#','g3']);
+  a.call('navNext');
+  assert.equal(a.call('activePos').san,'d5');
+  assert.equal(JSON.stringify([S.positions,S.evals,S.bests,S.classif,S.moveGrades]),saved);
+});
+
+test('a later mention opens on the named move, with both its setup and continuation',t=>{
+  const a=app(t),S=loadGame(a,'[SetUp "1"]\n[FEN "4bk2/5pp1/q7/1N6/8/8/5PP1/4R1K1 w - - 0 1"]\n\n1. Rxe8+ *');
+  S.settings.coachEngineReplies=true;
+  S.bests[0]={bestmove:'e1e8',score:{cp:438},playedScore:{cp:438},pv:'e1e8'};
+  S.bests[1]={bestmove:'f8e8',score:{cp:-438},pv:'f8e8 b5c7 e8d7 c7a6'};
+  a.call('computeDerived');S.idx=1;
+  a.call('buildUI');a.call('renderAll');
+  a.replace('requestLiveEval',()=>{});
+  const link=a.dom.window.document.querySelector('.ip-move-link');
+  assert.equal(link.textContent,'Nc7+');
+  link.click();
+  assert.equal(S.variation.idx,2);
+  assert.equal(a.call('activePos').san,'Nc7+');
+  assert.deepEqual(Array.from(S.variation.positions.slice(1),p=>p.san),['Kxe8','Nc7+','Kd7','Nxa6']);
+});
+
 test('explanation hovers use move sounds and respect the sound setting',async t=>{
   const a=review(t),S=a.state,played=[];
   await a.call('setCoachEngineReplies',true);
@@ -352,7 +391,6 @@ test('explanation hovers use move sounds and respect the sound setting',async t=
   const links=[...a.dom.window.document.querySelectorAll('.ip-text .ip-move-link')];
   const hover=link=>link.dispatchEvent(new a.dom.window.Event('pointerenter'));
   S.settings.sound=true;
-  links[0].click();assert.deepEqual(played,[]);
   hover(links[0]);assert.deepEqual(played,['check']);
   hover(links[1]);assert.deepEqual(played,['check','move']);
   S.settings.sound=false;
@@ -403,5 +441,7 @@ test('move previews clean up on navigation, board input, Escape and window blur'
   const link=doc.querySelector('.ip-move-link'),touch=new a.dom.window.Event('pointerenter');
   Object.defineProperty(touch,'pointerType',{value:'touch'});
   link.dispatchEvent(touch);assert.equal(shown(),false);
+  a.replace('requestLiveEval',()=>{});
   link.click();assert.equal(shown(),false);
+  assert.equal(a.call('activePos').san,'Qh4#');
 });

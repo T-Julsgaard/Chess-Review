@@ -181,8 +181,6 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   const beforePreview=await reviewState();
   for(const [label,square,piece] of [['Queen h4','h4','bQ'],['Pawn g3','g3','wP']]) {
     await run("import('./analysis.js').then(m=>m.go(3))");
-    await run(`([...document.querySelectorAll('.insight-panel .ip-move-link')].find(n=>n.textContent===${JSON.stringify(label)})).click()`);
-    assert.equal(await run("!!document.querySelector('.move-preview')"),false,'Clicking does not start a preview');
     await run(`([...document.querySelectorAll('.insight-panel .ip-move-link')].find(n=>n.textContent===${JSON.stringify(label)})).dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}))`);
     assert.equal(await run(`previewPiece('${square}')`),piece);
     assert.equal(await run("document.querySelector('.move-preview .sq-badge').dataset.badgeCategory"),'best');
@@ -192,8 +190,7 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
     await run(`([...document.querySelectorAll('.insight-panel .ip-move-link')].find(n=>n.textContent===${JSON.stringify(label)})).dispatchEvent(new PointerEvent('pointerleave'))`);
     assert.equal(await run("!!document.querySelector('.move-preview')"),false);
   }
-  // Real pointer input: hover holds and leaving reverses. Clicking does not
-  // restart or shorten the hover preview. No review/engine state changes.
+  // Real pointer input: hover holds, leaving reverses, clicking opens the line.
   await call('Emulation.setDeviceMetricsOverride',{width:1366,height:768,deviceScaleFactor:1,mobile:false},review.sessionId);
   await call('Emulation.setEmulatedMedia',{features:[]},review.sessionId);
   await run("import('./analysis.js').then(m=>{m.S.settings.moveAnim=true;m.go(3);})");
@@ -215,24 +212,61 @@ export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   assert.equal(aligned,true,'Preview layer must cover the board at the current panel scale');
   await sleep(1300);assert.equal(await run("previewPiece('h4')"),'bQ');
   await shot('move-preview-hover');
-  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0},review.sessionId);
-  await sleep(260);assert.equal(await run("!!document.querySelector('.move-preview')"),false);
-  await call('Input.dispatchMouseEvent',{type:'mouseMoved',...point},review.sessionId);
-  await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point},review.sessionId);
-  await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point},review.sessionId);
-  await sleep(240);assert.equal(await run("previewPiece('h4')"),'bQ');
-  await sleep(1100);assert.equal(await run("previewPiece('h4')"),'bQ');
+  // Interrupt a queen slide in both directions. Each reversal should start
+  // where the queen actually is, even in a scaled board.
+  const jumps=await run(`(()=>{
+    const link=document.querySelector('.ip-move-link'), jumps=[];
+    for(let i=0;i<8;i++){
+      const layer=document.querySelector('.move-preview');
+      const animation=layer.getAnimations({subtree:true})[0];
+      if(animation){
+        animation.pause();
+        animation.currentTime=animation.effect.getTiming().duration*.2;
+      }
+      const queen=()=>document.querySelector('.move-preview [data-piece="bQ"]').getBoundingClientRect();
+      const before=queen();
+      link.dispatchEvent(new PointerEvent(i%2?'pointerenter':'pointerleave',{pointerType:'mouse'}));
+      const after=queen();
+      jumps.push(Math.hypot(before.x-after.x,before.y-after.y));
+    }
+    return jumps;
+  })()`);
+  assert.ok(jumps.every(distance=>distance<1),`Queen jumped between frames: ${jumps}`);
   await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0},review.sessionId);
   await sleep(260);assert.equal(await run("!!document.querySelector('.move-preview')"),false);
   assert.equal(await reviewState(),beforePreview);
-  assert.equal(await run("document.querySelector('.ip-move-link').tagName"),'SPAN');
-  assert.equal(await run("document.querySelector('.ip-move-link').tabIndex"),-1);
+  assert.equal(await run("document.querySelector('.ip-move-link').tagName"),'BUTTON');
+  assert.equal(await run("document.querySelector('.ip-move-link').tabIndex"),0);
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',...point},review.sessionId);
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point},review.sessionId);
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point},review.sessionId);
+  const analysisMove=()=>run("import('./analysis.js').then(({S})=>[S.analysisMode,S.variation?.branchIdx,S.variation?.positions[S.variation.idx].san])");
+  assert.deepEqual(await analysisMove(),[true,3,'Qh4#']);
+  assert.equal(await run("!!document.querySelector('.move-preview')"),false);
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0},review.sessionId);
+  await sleep(900);
+  assert.equal(await run("document.querySelectorAll('.board [data-piece=\"bQ\"]').length"),1);
+  assert.equal(await run("!!document.querySelector('.board > .sq:nth-child(40) [data-piece=\"bQ\"]')"),true);
+  await shot('move-link-analysis');
+  await run("import('./analysis.js').then(m=>m.exitAnalysis())");
+  assert.equal(await reviewState(),beforePreview);
   await call('Input.dispatchMouseEvent',{type:'mouseMoved',...point},review.sessionId);
   await sleep(240);assert.equal(await run("previewPiece('h4')"),'bQ');
   await run("import('./analysis.js').then(m=>m.go(2))");
   await sleep(1300);
   assert.equal(await run("!!document.querySelector('.move-preview')"),false);
   assert.equal(await run("import('./analysis.js').then(m=>m.S.idx)"),2);
+  // Give the full explanation room for both moves before tabbing to the alternative.
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0},review.sessionId);
+  await call('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false},review.sessionId);
+  await sleep(200);
+  await run("import('./analysis.js').then(m=>m.go(3))");
+  await run("document.querySelector('.ip-move-link').focus()");
+  for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9},review.sessionId);
+  assert.equal(await run("document.activeElement.textContent"),'Pawn g3');
+  for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',text:'\r',windowsVirtualKeyCode:13},review.sessionId);
+  assert.deepEqual(await analysisMove(),[true,2,'g3']);
+  await run("import('./analysis.js').then(m=>m.exitAnalysis(3))");
   await auditWrapping({run,call,review,sleep,shot,waitFor,out});
   await fs.writeFile(path.join(out,'engine-explanations.json'),JSON.stringify(results,null,2));
   console.log(JSON.stringify({out,cases:results.length,keyboard:'passed',moveLinks:'passed'}));
