@@ -55,10 +55,12 @@ test('unreached and unscored phases stay neutral instead of appearing as bad pla
   a.call('renderStats');
   const empty = doc.querySelector('[data-phase="endgame"] .phase-report-cell');
   assert.equal(empty.dataset.phaseCategory, ''); assert.ok(empty.classList.contains('unavailable'));
+  assert.equal(empty.matches('button'), false);
   assert.equal(empty.querySelector('.phase-report-score').textContent, '—');
   assert.equal(empty.querySelector('.phase-category-mark'), null);
   assert.match(empty.getAttribute('aria-label'), /not scored/);
   a.state.analyzing = true; a.call('renderStats');
+  assert.equal(doc.querySelector('.phase-report button'), null);
   assert.equal(doc.querySelectorAll('[data-phase-category="blunder"]').length, 0);
   assert.ok([...doc.querySelectorAll('.phase-report-score')].every(n => n.querySelector('.ld-bounce')));
 });

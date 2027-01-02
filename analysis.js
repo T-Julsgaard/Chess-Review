@@ -5822,7 +5822,9 @@ function renderPhaseReport(sides, busy, compact = false) {
     const cells = sides.map(side => {
       const stats = S.gameStats?.[side]?.phases[phase], value = stats?.accuracy;
       const band = pending ? null : phasePerformance(value), label = band ? categoryName(band.category) : pending ? 'Analyzing' : 'Not scored';
-      return el('div', {class: 'phase-report-cell' + (band ? '' : ' unavailable'), 'data-phase-category': band?.category || '',
+      const firstPly = band && stats.firstPly;
+      return el(firstPly ? 'button' : 'div', {class: 'phase-report-cell' + (band ? '' : ' unavailable'), 'data-phase-category': band?.category || '',
+        ...(firstPly ? {type: 'button', 'aria-description': 'First move', onclick: () => gotoMainline(firstPly)} : {}),
         style: {'--phase-color': band ? QUALITY[band.category].color : 'var(--ink-3)'},
         'aria-label': S.players[side].name + ', ' + name + ': ' + (pending ? 'analyzing' : value == null ? 'not scored' : value.toFixed(1) + ' accuracy, ' + label + ', ' + stats.decisions + ' scored decisions')},
         el('strong', {class: 'phase-report-score'}, pending ? accuracyPendingValue() : value == null ? '—' : value.toFixed(1)));

@@ -55,6 +55,7 @@
   border: 1px solid color-mix(in srgb,var(--phase-color) 23%,var(--line-soft));
   border-radius: 8px; padding: 6px 3px; color: var(--phase-color);
   background: color-mix(in srgb,var(--phase-color) 7%,var(--panel)); }
+button.phase-report-cell:hover { background: color-mix(in srgb,var(--phase-color) 17%,var(--panel)); }
 .phase-report-score { font: 750 20px/1.1 var(--font-mono); letter-spacing: -.8px; }
 .phase-report-cell.unavailable { border-color: var(--line-soft); background: var(--panel-2); color: var(--ink-3); }
 /* Phase report 2 uses one column grid from the player names to the ratings. */

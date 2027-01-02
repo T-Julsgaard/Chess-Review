@@ -26,6 +26,11 @@ Overall accuracy and estimated Elo retain the existing calibrated scoring and
 rating modes. Phase accuracy is computed locally from the same scored decisions,
 without new searches, permissions, requests or changes to saved analysis.
 
+Select a phase score with the mouse, Enter or Space to revisit that player's
+first move in the phase, including a forced first move. The selected player is
+on the left and the opponent is on the right, even when the board is flipped.
+Pending scores and dashes are inactive.
+
 Phase report replaces the dials with large overall scores, three compact rows of
 paired phase cards, and estimated ratings below the phases. Each card shows only
 the exact phase accuracy, colored with the corresponding move-category palette.

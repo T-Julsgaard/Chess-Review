@@ -34,6 +34,8 @@ test('a custom black-to-move FEN can begin in the endgame without fabricating ea
   assert.ok(phases.every(phase => phase === 'endgame'));
   const stats = gameStatistics(f.positions, f.bests, f.calibrated);
   assert.equal(stats.w.phases.opening.moves, 0);
+  assert.equal(stats.w.phases.opening.firstPly, null);
+  assert.equal(stats.b.phases.endgame.firstPly, 1);
   assert.equal(stats.w.phases.opening.accuracy, null);
 });
 
@@ -69,6 +71,7 @@ test('forced decisions and mate scores do not pollute centipawn units or top-mov
   assert.equal(stats.w.averageCpLoss, 0); assert.equal(stats.w.cpMoves, 1);
   assert.equal(stats.w.topMatch, 50);
   assert.equal(stats.w.phases.endgame.accuracy, 50);
+  assert.equal(stats.w.phases.endgame.firstPly, 3, 'a forced first move still starts the phase');
   f.calibrated.w.moves.forEach(move => { move.eligible = false; });
   const forced = gameStatistics(f.positions, f.bests, f.calibrated);
   assert.equal(forced.w.phases.opening.accuracy, null);
