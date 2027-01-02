@@ -29,7 +29,7 @@ import { brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, 
 import { reviewButtonSummary } from "./lib/button-preview.js";
 import { renderBrilliantImage, canvasPng } from "./lib/brilliant-image.js";
 import { phasePerformance } from "./lib/phase-performance.js";
-import { analyseCalibratedPosition } from "./lib/calibrated-search.js";
+import { analyseCalibratedPosition, verifySf19Offer } from "./lib/calibrated-search.js";
 import { loadLearningWorkspace, presentationFor } from "./lib/learning-loader.js";
 import { mountLearningAnnouncement } from "./lib/learning-announcement.js";
 import { panelScale, panelGroupBounds, scalePanelGroup, movePanelGroup } from "./lib/panel-layout.js";
@@ -831,7 +831,7 @@ function playWrongSound() {
 const S = {
   pgn: "", headers: {}, meta: {}, blank: false,
   positions: [], clocks: [], evals: [], bests: [],
-  classif: [], accMove: [], moveGrades: [], searchPreviews: [], _sacCache: [], _offers: [], _forcedCache: [], brilliantChecks: [],
+  classif: [], accMove: [], moveGrades: [], searchPreviews: [], _sacCache: [], _offers: [], _forcedCache: [], brilliantChecks: [], offerChecks: [],
   players: { w: {}, b: {} }, meSide: "w",
   // Both accuracy aliases use the active engine's scorer, independent of annotations.
   acc: { w: null, b: null }, accElo: { w: null, b: null }, counts: { w: {}, b: {} },
@@ -1162,17 +1162,24 @@ function exchangeGain(chess, square, budget) {
 }
 // An attacked piece is voluntary only if some legal move could avoid its material loss. This
 // includes moving it, removing the attacker, adding a defender, or an equal-value exchange.
-function couldBeSaved(chess, square, color, budget = { nodes: 0, maxNodes: 128 }) {
+function couldBeSaved(chess, square, color, budget = { nodes: 0, maxNodes: 128 }, forked = null) {
   const piece = chess.get(square);
   if (!piece || piece.color !== color) return false;
   const legal = chess.moves({ verbose: true });
-  if (!chess.attackers(square, _opp(color)).length && legal.some(m => m.from !== square)) return true;
   for (const m of legal.sort((a, b) => Number(a.from !== square) - Number(b.from !== square))) {
-    const after = new Chess(m.after), to = m.from === square ? m.to : square;
-    if (after.get(to)?.color !== color) continue;
-    const gain = exchangeGain(after, to, budget);
-    if (gain == null) return false;
-    if (gain <= (SAC_VAL[m.captured] || 0)) return true;
+    // Even an initially safe piece may be exposed by every legal check evasion.
+    // Saving one arm of a fork by losing the other isn't a way out of the fork.
+    const after = new Chess(m.after);
+    const targets = [square];
+    if (forked) targets.push(forked);
+    if (m.promotion) targets.push(m.from);
+    if (targets.every(from => {
+      const to = from === m.from ? m.to : from === m.rookFrom ? m.rookTo : from;
+      if (after.get(to)?.color !== color) return false;
+      const gain = exchangeGain(after, to, budget);
+      return gain != null && gain <= captureMaterial(m);
+    })) return true;
+    if (budget.nodes > budget.maxNodes) return false;
   }
   return false;
 }
@@ -1184,7 +1191,7 @@ function captureMaterial(move) {
 // moves, not permission to pass while checked. At the horizon, finish each local exchange rather
 // than crediting a hanging queen/rook at face value. Mate/stalemate has no material reward here:
 // the independent engine evidence still decides whether a lasting investment is sound.
-function shortCaptureGain(chess, plies, budget) {
+function shortCaptureGain(chess, plies, budget, alpha = -Infinity, beta = Infinity) {
   const memo = budget.captureMemo || (budget.captureMemo = new Map());
   const key = chess.fen().split(" ").slice(0, 4).join(" ") + ":" + plies;
   if (memo.has(key)) return memo.get(key);
@@ -1193,23 +1200,31 @@ function shortCaptureGain(chess, plies, budget) {
   if (!legal.length) { memo.set(key, 0); return 0; }
   const mustEvade = plies > 0 && chess.isCheck();
   const candidates = legal.filter(m => m.captured || m.promotion || mustEvade);
+  // The caller only needs to know whether a refund covers the investment.
+  // Search high-value captures first and stop as soon as the answer is proven.
   let best = legal.length > candidates.length ? 0 : -Infinity;
+  if (best >= beta) return best;
+  candidates.sort((a, b) => captureMaterial(b) - captureMaterial(a));
   for (const m of candidates) {
-    const after = new Chess(m.after);
-    const reply = plies > 0 ? shortCaptureGain(after, plies - 1, budget) : exchangeGain(after, m.to, budget);
+    const after = new Chess(m.after), value = captureMaterial(m);
+    const reply = plies > 0 ? shortCaptureGain(after, plies - 1, budget, value - beta, value - Math.max(alpha, best))
+      : exchangeGain(after, m.to, budget);
     if (reply == null) return null;
-    best = Math.max(best, captureMaterial(m) - reply);
+    best = Math.max(best, value - reply);
+    if (best >= beta) return best;
   }
-  memo.set(key, best);
+  // Never reuse a cutoff bound as an exact gain in a different window.
+  if (best > alpha) memo.set(key, best);
   return best;
 }
 function hasLastingOffer(chess, square, credit, budget, offer) {
   const replies = chess.moves({ verbose: true });
   for (const m of replies.filter(m => m.to === square && m.captured)) {
     const accepted = new Chess(m.after);
-    const recovery = shortCaptureGain(accepted, 3, budget);
+    const cost = captureMaterial(m) - credit;
+    const recovery = shortCaptureGain(accepted, 3, budget, cost - 1, cost);
     if (recovery == null) return false;
-    const refunded = captureMaterial(m) - credit <= recovery;
+    const refunded = cost <= recovery;
     // A material-only search can prefer taking the queen to delivering mate.
     // Only override it for a forced acceptance and a non-capturing mate in one.
     // The classifier separately requires the original root to confirm mate in two.
@@ -1235,6 +1250,8 @@ function isSacrifice(move, offer) {
   let priorThreats = null;
   const targets = after.board().flat().filter(p => p && p.color === move.color
     && ["n", "b", "r", "q"].includes(p.type) && after.attackers(p.square, _opp(move.color)).length);
+  // Prefer the piece deliberately moved into danger over incidental offers.
+  targets.sort((a, b) => Number(b.square === move.to) - Number(a.square === move.to));
   for (const piece of targets) {
     const square = piece.square;
     const same = before.get(square)?.color === piece.color && before.get(square)?.type === piece.type;
@@ -1244,6 +1261,7 @@ function isSacrifice(move, offer) {
     const gain = exchangeGain(after, square, budget);
     if (gain == null) return false;
     if (gain <= captured) continue;
+    let forked = null;
     if (same) {
       // A quiet move does not sacrifice an unrelated piece that was already hanging. Compare
       // legal capture consequences, since removing a pin/defender can create a genuine offer.
@@ -1266,51 +1284,89 @@ function isSacrifice(move, offer) {
         const earlierGain = exchangeGain(earlier, square, budget);
         if (earlierGain == null) return false;
         if (previousGain <= earlierGain) continue;
+        if (["n", "b", "r", "q"].includes(before.get(move.from)?.type)) {
+          const attackers = before.attackers(square, _opp(move.color));
+          if (before.attackers(move.from, _opp(move.color)).some(from => attackers.includes(from))) forked = move.from;
+        }
       }
     }
-    if (couldBeSaved(before, source, move.color, budget)
+    if (couldBeSaved(before, source, move.color, budget, forked)
       && hasLastingOffer(after, square, captured, recoveryBudget, offer)) return true;
   }
   return false;
 }
 // Independent annotation policy, deliberately not coefficients fitted to recorded ratings.
-const BRILLIANT_POLICY = { minAfterPawns: -0.5, clearlyWinningPawns: CLEAR_WIN_CP / 100 };
-function brilliantEligible(i, mover, std, wpDrop, state) {
-  if (std[i] !== "excellent" || !Number.isFinite(wpDrop?.[i])) return false;
+const BRILLIANT_POLICY = { minAfterCp: -50, recheckMinCp: -150, recheckMaxLoss: 5 };
+function offerSearchKey(state, i) {
+  const p = state.positions[i];
+  return JSON.stringify(["sf19lite-200k-v1", state.positions[i - 1].fen, searchHistory(state.positions, i - 1),
+    p.from + p.to + (p.promotion || "")]);
+}
+function exactOfferLine(line, move) {
+  return line?.bound === "exact" && line.multipv === 1 && Number.isInteger(line.depth) && line.depth > 0
+    && typeof line.pv === "string" && line.pv.split(" ")[0] === move
+    && (line.score?.mate != null ? Number.isInteger(line.score.mate) && line.score.mate !== 0 : Number.isFinite(line.score?.cp));
+}
+function validOfferSearch(search, state, i) {
+  if (!search || search.key !== offerSearchKey(state, i)) return false;
+  const p = state.positions[i], played = p.from + p.to + (p.promotion || "");
+  if (!exactOfferLine(search.best, search.bestmove) || !exactOfferLine(search.played, played)) return false;
+  if (search.bestmove === played) return search.best.score.cp === search.played.score.cp
+    && search.best.score.mate === search.played.score.mate;
+  return new Chess(state.positions[i - 1].fen).moves({verbose:true}).some(m => m.lan === search.bestmove);
+}
+function brilliantEligible(i, std, wpDrop, state) {
+  if (!Number.isFinite(wpDrop?.[i])) return false;
   const original = state.bests[i - 1];
+  const {paired, best, played:actual} = state.annotationEvidence[i];
+  const p = state.positions[i], played = p.from + p.to + (p.promotion || "");
+  const deep = paired && original.calibration?.build === "sf19lite" && original.calibration.nodes === 20000;
+  const strong = (a, b, grade) => grade === "excellent"
+    && (b.mate != null ? b.mate > 0 : b.cp >= BRILLIANT_POLICY.minAfterCp)
+    && (!(a.mate > 0) || b.mate > 0 && b.mate <= a.mate);
+  const decisive = score => score.mate > 0 || score.cp >= CLEAR_WIN_CP;
+  const passes = strong(best, actual, std[i]);
+  // The wider window only selects work. A near miss must pass the normal
+  // gates on a fresh pair from the same root before it can earn the badge.
+  if (!passes && !(deep && wpDrop[i] < BRILLIANT_POLICY.recheckMaxLoss
+    && (actual.mate > 0 || actual.cp >= BRILLIANT_POLICY.recheckMinCp))) return false;
+  if (passes && decisive(best) && original?.bestmove !== played) return false;
   const root = annotationRoot(i - 1, state, true), topLine = root?.lines?.[0];
-  const afterLine = state.bests[i]?.lines?.[0];
-  const paired = state.annotationEvidence[i]?.paired;
-  if ([original?.lines?.[0], topLine, paired ? null : afterLine].some(l => l?.bound && l.bound !== "exact")) return false;
-  const after = decisionPawns(i, "played", mover, state), before = decisionPawns(i, "best", mover, state);
-  const mateAfter = decisionMate(i, "played", mover, state), mateBefore = decisionMate(i, "best", mover, state);
-  if (!Number.isFinite(after) || !Number.isFinite(before)
-    || (mateAfter != null ? mateAfter <= 0 : after < BRILLIANT_POLICY.minAfterPawns)) return false;
-  // A sound offer in an undecided position does not depend on a preceding opponent error.
-  const decisive = mateBefore > 0 || before >= BRILLIANT_POLICY.clearlyWinningPawns;
-  if (!decisive) return _sacAt(i, state) && !state._offers[i]?.mateOnly;
-  // Root MultiPV scores are already from the mover's perspective, unlike state.evals. The
-  // highest-ranked other move tests whether a clearly winning alternative is available.
-  // A non-top move already has a winning alternative in the original scoring search.
-  const p = state.positions[i], played = (p.from || "") + (p.to || "") + (p.promotion || "");
-  const topMove = (topLine?.pv || "").split(" ")[0];
-  if (original?.bestmove !== played || !_sacAt(i, state)) return false;
-  if (state._offers[i]?.mateOnly && !(paired && mateBefore === 2 && mateAfter === 2)) return false;
-  if (topMove !== played || topMove !== root?.bestmove || topLine?.multipv !== 1 || topLine.bound !== "exact"
-    || !Number.isInteger(topLine.depth) || topLine.depth <= 0) return false;
-  if (paired && root === original && root.lines.length === 1) {
-    state.brilliantChecks.push(i - 1);
+  const first = original?.lines?.[0];
+  if ([first, topLine, paired ? null : state.bests[i]?.lines?.[0]].some(l => l?.bound && l.bound !== "exact")) return false;
+  if (!_sacAt(i, state)) return false;
+  const offer = state._offers[i];
+  if (offer?.mateOnly && !(paired && best.mate === 2 && actual.mate === 2)) return false;
+  let confirmed = best;
+  if (deep) {
+    if (!exactOfferLine(first, original.bestmove)) return false;
+    const search = original.offerSearch;
+    if (!validOfferSearch(search, state, i)) {
+      state.offerChecks.push(i - 1);
+      return false;
+    }
+    confirmed = search.best.score;
+    const result = search.played.score;
+    const loss = 100 * (expectedPoints(confirmed, SF19_OUTCOME) - expectedPoints(result, SF19_OUTCOME));
+    if (!strong(confirmed, result, getStandardRating(loss))) return false;
+    if (offer?.mateOnly && !(confirmed.mate === 2 && result.mate === 2)) return false;
+    if (decisive(confirmed) && search.bestmove !== played) return false;
+  }
+  if (!decisive(confirmed)) return true;
+  // A decisive offer still needs an independent, same-depth runner-up.
+  if (paired && root === original && root.lines?.length === 1) {
+    if (deep || exactOfferLine(first, played)) state.brilliantChecks.push(i - 1);
     return false;
   }
+  if (root?.bestmove !== played || !exactOfferLine(topLine, played)) return false;
   if (root !== original) {
     // A verification search can disagree with the scoring pass. Require the
     // same winning move and mate evidence, without replacing the paired score.
     const score = topLine.score;
-    if (topLine.depth < reviewDepth() || !score) return false;
-    if (mateBefore > 0) {
-      if (score.mate !== mateBefore) return false;
-    } else if (score.mate != null ? !Number.isInteger(score.mate) || score.mate <= 0
-      : !Number.isFinite(score.cp) || score.cp / 100 < BRILLIANT_POLICY.clearlyWinningPawns) return false;
+    if (topLine.depth < reviewDepth()) return false;
+    if (confirmed.mate > 0) {
+      if (score.mate !== confirmed.mate) return false;
+    } else if (!decisive(score)) return false;
   }
   const line = root.lines[1], other = (line?.pv || "").split(" ")[0];
   if (line?.multipv !== 2 || line.bound !== "exact" || line.depth !== topLine.depth || !other || other === played) return false;
@@ -1319,7 +1375,7 @@ function brilliantEligible(i, mover, std, wpDrop, state) {
   const alternative = line.score;
   if (!alternative) return false;
   if (alternative.mate != null) return Number.isInteger(alternative.mate) && alternative.mate < 0;
-  return Number.isFinite(alternative.cp) && alternative.cp / 100 < BRILLIANT_POLICY.clearlyWinningPawns;
+  return Number.isFinite(alternative.cp) && alternative.cp < CLEAR_WIN_CP;
 }
 // Annotation searches never replace the original best/played pair used by numerical scoring.
 function annotationRoot(index, state = S, brilliant = false) {
@@ -1388,7 +1444,7 @@ function classifyMove(i, mover, isTop, book, std, loss, wpDrop, state = S) {
   const beforeMate = decisionMate(i, "best", mover, state), afterMate = decisionMate(i, "played", mover, state);
   const soundMate = !(beforeMate > 0) || (afterMate > 0 && keepMating(i));
   // Legal exchange searches are needed only after the cheap scoring conditions pass.
-  if (soundMate && brilliantEligible(i, mover, std, wpDrop, state)) return "brilliant";
+  if (soundMate && brilliantEligible(i, std, wpDrop, state)) return "brilliant";
 
   // Great — an only-good move that capitalises on the opponent's mistake/blunder.
   if (!previousMiss && wasNotMateRel(0) && notMateRel && std[i] === "excellent"
@@ -1490,7 +1546,7 @@ function _sacAt(i, state = S) {
   let v = false;
   const offer = {};
   if (p) v = isSacrifice({ before: state.positions[i - 1].fen, after: p.fen,
-    prior: state.positions[i - 2]?.fen, color: p.color, captured: p.captured, from: p.from, promotion: p.promotion }, offer);
+    prior: state.positions[i - 2]?.fen, color: p.color, captured: p.captured, from: p.from, to: p.to, promotion: p.promotion }, offer);
   (state._offers ??= [])[i] = v ? offer : null;
   state._sacCache[i] = v;
   return v;
@@ -1548,6 +1604,7 @@ function classifyLine(state) {
   state.moveGrades = new Array(N + 1).fill(null);
   state.annotationEvidence = new Array(N + 1).fill(null);
   state.brilliantChecks = [];
+  state.offerChecks = [];
   if (!state._sacCache || state._sacCache.length !== N + 1) {
     state._sacCache = new Array(N + 1).fill(undefined);
     state._forcedCache = new Array(N + 1).fill(undefined);
@@ -4884,7 +4941,8 @@ function playedMoveExplanation(ply, variation = null) {
   return explainMove({
     beforeFen: before.fen, afterFen: after.fen, category: variation ? after.classif : S.classif[ply],
     brilliantOffer: variation ? after._offer : S._offers[ply],
-    playedScore: variation ? null : S.annotationEvidence?.[ply]?.played,
+    playedScore: variation ? null : S.classif[ply] === "brilliant" && S.bests[ply - 1]?.offerSearch
+      ? S.bests[ply - 1].offerSearch.played.score : S.annotationEvidence?.[ply]?.played,
     earlierFens: earlier.map(position => position.fen), earlierScores,
     viewerSide: S.playerKnown === true ? S.meSide : null,
     beforeScore: variation ? before.eval : S.evals[ply - 1], afterScore: variation ? after.eval : S.evals[ply],
@@ -5251,6 +5309,27 @@ function updateQualityDistribution(root, sides) {
     }
   });
 }
+// A zero looks final while Stockfish is still checking the player's offers.
+// Keep any confirmed count usable and expose pending work to screen readers.
+function showPendingOffers(buttons = UI.stats?.querySelectorAll('[data-offer-side]')) {
+  for (const button of buttons || []) {
+    const side = button.dataset.offerSide;
+    const pending = panelWarmJob && !panelWarmJob.finished && !S.analyzing
+      && [...S.offerChecks, ...S.brilliantChecks].some(i => S.positions[i + 1]?.color === side);
+    const count = S.counts[side].brilliant || 0;
+    button.textContent = pending && !count ? '…' : count;
+    button.classList.toggle('zero', !pending && !count);
+    if (pending) {
+      button.setAttribute('aria-busy', 'true');
+      button.title = categoryName('brilliant') + ' · ' + i18n.workspace('Analyzing…');
+      if (!count) button.setAttribute('aria-label', S.players[side].name + ': ' + button.title);
+    } else {
+      button.removeAttribute('aria-busy');
+      button.removeAttribute('title');
+      if (!count) button.setAttribute('aria-label', S.players[side].name + ': 0 ' + categoryName('brilliant') + ' moves. Cycle through moves.');
+    }
+  }
+}
 function qualityRow(k, sides, rows) {
   // Only numeric counters participate in live updates. At one line the entire
   // Great row is a single action, including the two unavailable counts.
@@ -5269,6 +5348,10 @@ function qualityRow(k, sides, rows) {
       onclick: event => { if (event.detail) event.currentTarget.blur(); jumpToCategory(side, k); }}, count);
   });
   rows[k] = counts;
+  if (k === 'brilliant') {
+    counts.forEach((button, i) => button.dataset.offerSide = sides[i]);
+    showPendingOffers(counts);
+  }
   return el('div', {class: 'qbreak-row', style: {'--quality-color': QUALITY[k].color}},
     counts[0], categoryLabel(k), counts[1]);
 }
@@ -6529,20 +6612,59 @@ function rememberAnnotationSearch(i, key, count, result) {
     || (line.score?.mate != null ? !Number.isInteger(line.score.mate) || line.score.mate === 0 : !Number.isFinite(line.score?.cp)))
     || new Set(lines.map(line => line.pv.split(' ')[0])).size !== lines.length) return false;
   root.annotationSearch = {key, count, result: {...result, lines}};
+  refreshAnnotations(i);
+  return true;
+}
+function refreshAnnotations(i) {
   const criticalBefore = JSON.stringify(['w', 'b'].map(side => S.gameStats?.[side]?.critical));
-  if (['best', 'excellent', 'great', 'brilliant'].includes(S.classif[i + 1])) {
+  if (S.offerChecks.includes(i) || S.brilliantChecks.includes(i)
+    || ['best', 'excellent', 'great', 'brilliant'].includes(S.classif[i + 1])) {
     const before = JSON.stringify({classif: S.classif, grades: S.moveGrades});
     computeDerived();
+    showPendingOffers();
     if (before !== JSON.stringify({classif: S.classif, grades: S.moveGrades})) {
       if (S.analysisMode) classifyVariationMoves();
       paintBoard(); renderBestArrow(); renderReview(); renderStats(); renderGraph(); renderMoves();
       saveToLibrary();
-      return true;
+      return;
     }
   } else refreshGameStatistics();
   // The Advanced page's only-move figure waits for every decision's second line.
   if (criticalBefore !== JSON.stringify(['w', 'b'].map(side => S.gameStats?.[side]?.critical))) renderStats();
-  return true;
+}
+// Run cold SF19 pairs first. They can add decisive roots to the two-line
+// queue below. Keep the worker private and yield to navigation between pairs.
+async function checkOffers(job, positions) {
+  if (!S.offerChecks.length) return;
+  const interrupted = () => job.cancelled || job.interrupted || S.positions !== positions || S.analyzing;
+  for (const i of [...S.offerChecks]) {
+    const root = S.bests[i], key = offerSearchKey(S, i + 1), p = positions[i + 1];
+    do {
+      job.interrupted = false;
+      while (backgroundAnalysisBusy()) if (!await waitForBackgroundAnalysis(job, 500)) return;
+      if (interrupted()) return;
+      if (!job.engine) job.engine = await createEngine({Threads:1, Hash:32, 'Skill Level':20,
+        UCI_ShowWDL:true, UCI_LimitStrength:false}, 'sf19lite');
+      if (interrupted() || job.engine.buildKey !== 'sf19lite') return;
+      if (backgroundAnalysisBusy()) { job.interrupted = true; continue; }
+      const started = Date.now();
+      job.pending = verifySf19Offer(job.engine, {fen:positions[i].fen, history:searchHistory(positions, i),
+        played:p.from + p.to + (p.promotion || ''), interrupted});
+      const result = await job.pending.catch(() => null);
+      job.pending = null;
+      if (job.cancelled || S.positions !== positions || S.analyzing || S.bests[i] !== root) return;
+      if (!job.interrupted && result) {
+        const search = {...result, key};
+        if (validOfferSearch(search, S, i + 1)) {
+          root.offerSearch = search;
+          job.dirty = true;
+          refreshAnnotations(i);
+        }
+      }
+      if (!await waitForBackgroundAnalysis(job, Math.max(250, (Date.now() - started) * 3))) return;
+    } while (job.interrupted);
+  }
+  if (!job.cancelled) await job.engine.setOptions({Hash:16, 'Skill Level':S.settings.engineSkill, UCI_ShowWDL:false});
 }
 function stopPanelPrecalculation() {
   if (!panelWarmJob) return;
@@ -6551,21 +6673,26 @@ function stopPanelPrecalculation() {
   panelWarmJob.resume?.(false);
   panelWarmJob.engine?.terminate();
   panelWarmJob = null;
+  showPendingOffers();
 }
 function schedulePanelPrecalculation() {
   const panelCount = Math.max(enginePanelLineCount(), S.settings.classifyLines || 1);
   const targeted = panelCount === 1 && !S._panelNeedsLive;
-  if (S.blank || S.analyzing || S.analysisError || (targeted && !S.brilliantChecks.length)) return;
+  if (S.blank || S.analyzing || S.analysisError || (targeted && !S.brilliantChecks.length && !S.offerChecks.length)) return;
   const context = JSON.stringify([S.batchGen, S.pgn, panelContextKey(0), panelCount, S.settings.classifyLines]);
-  if (panelWarmJob?.context === context) return;
+  const retry = panelWarmJob?.finished && (S.offerChecks.length || S.brilliantChecks.length);
+  if (panelWarmJob?.context === context && !retry) return;
   stopPanelPrecalculation();
   const job = {context, cancelled: false, engine: null, idx: null, pending: null, interrupted: false, dirty: false};
   panelWarmJob = job;
+  showPendingOffers();
   const positions = S.positions;
   // Let the foreground request claim the visible position first. Statistics never await this job.
   job.timer = setTimeout(() => { job.promise = (async () => {
     try {
       if (!await waitForBackgroundAnalysis(job, 500)) return;
+      await checkOffers(job, positions);
+      if (job.cancelled || S.positions !== positions || S.analyzing) return;
       // Prioritize rare decisive offers. A one-line review normally visits only
       // those roots, without filling the panel cache or enabling Great.
       const order = new Set(S.brilliantChecks);
@@ -6622,6 +6749,8 @@ function schedulePanelPrecalculation() {
     } catch { /* Foreground navigation can retry an interrupted or failed background search. */ }
     finally {
       job.engine?.terminate(); job.engine = null; job.idx = null; job.pending = null;
+      job.finished = true;
+      if (panelWarmJob === job) showPendingOffers();
       if (job.dirty && !job.cancelled && S.positions === positions) saveToLibrary();
     }
   })(); }, 0);
@@ -9009,6 +9138,19 @@ function openScreenSizePreview() {
     if(previous==null)window.sessionStorage.removeItem(key);else window.sessionStorage.setItem(key,previous);
   }
 }
+// A restored review can lose an old award on board evidence alone, without
+// scheduling a search or a normal save. Repair only that game's summaries.
+function syncRestoredBrilliants() {
+  if (S.offerChecks.length || S.brilliantChecks.length || screenPreview) return;
+  const saved = S.library.find(rec => rec.id === currentGameId() && rec.pgn === S.pgn);
+  if (!saved) return;
+  const brilliants = brilliantMoves(S.positions, S.classif);
+  if (JSON.stringify(saved.brilliants) === JSON.stringify(brilliants)) return;
+  const buttonSummary = reviewButtonSummary(S);
+  return updateLibrary(library => library.map(rec =>
+    rec.id === saved.id && rec.pgn === saved.pgn && rec.savedAt === saved.savedAt
+      ? {...rec, brilliants, buttonSummary} : rec));
+}
 function saveToLibrary() {
   try {
     if (!S.pgn || S.total === 0 || S.analyzing || S.analysisError
@@ -9047,6 +9189,20 @@ function saveToLibrary() {
     return persistReviewSnapshot(snapshot);
   } catch (e) { console.warn("library save failed", e); }
 }
+// The import queue replaces the entire game after a short pause. Give pending
+// offers a chance to finish first, without waiting for unrelated panel lines.
+// A hidden tab, a stopped worker or user navigation must not stall the queue.
+async function saveImportedReview(saved) {
+  const positions = S.positions, job = panelWarmJob;
+  if (!job || !libraryImport?.running() || !(S.offerChecks.length || S.brilliantChecks.length)) return saved;
+  for (let tick = 0; tick < 50; tick++) {
+    if (job.cancelled || S.positions !== positions || document.hidden || !libraryImport?.running()) break;
+    if (!S.offerChecks.length && !S.brilliantChecks.length) return saveToLibrary();
+    if (job.finished) break;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  return saved;
+}
 // The library import drives the normal review: it opens each game and waits for it to be saved.
 let libraryImport = null;
 const libraryImportHooks = {
@@ -9056,7 +9212,7 @@ const libraryImportHooks = {
   openGame: payload => applyGame(payload),
   progress: () => ({pgn: S.pgn, completed: S.completed, total: S.total, analyzing: S.analyzing,
     error: S.analysisError, complete: !S.blank && !S.analysisError && completeAnalysis(S, S.total + 1)}),
-  save: () => Promise.resolve(saveToLibrary()).then(Boolean),
+  save: () => saveImportedReview(saveToLibrary()).then(Boolean),
   savedId: () => currentGameId(),
   current: () => S.blank || !S.pgn ? null : {pgn: S.pgn, meta: {...S.meta}},
   openSaved: id => { const rec = S.library.find(game => game.id === id); return rec ? openLibraryGame(rec) : null; },
@@ -9805,9 +9961,9 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   renderStats();
   if (!S.analysisMode) renderEngineCurrent();
   const saved = saveToLibrary();   // the game is fully analyzed → keep it in the user's library
-  libraryImport?.analysisDone({pgn: runPgn, positions: runPositions, ms: performance.now() - runStarted,
-    workers: engines.length, settings: scoringSettings, saved});
   schedulePanelPrecalculation();
+  libraryImport?.analysisDone({pgn: runPgn, positions: runPositions, ms: performance.now() - runStarted,
+    workers: engines.length, settings: scoringSettings, saved:saveImportedReview(saved)});
 }
 
 /* ---------------- Render everything ---------------- */
@@ -9966,6 +10122,7 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   requestAnimationFrame(alignPlayers);
   rememberReviewJob();
   if (!restored) startAnalysis();
+  else syncRestoredBrilliants();
   if(wasBlank)initTabZoom();
 }
 

@@ -93,8 +93,10 @@ are explicit annotation rules, not fitted human-label probabilities. Brilliant,
 Book and other labels never change accuracy or rating inputs. See
 [Brilliant move rules](BRILLIANT_MOVES.md) for detailed cases and limitations.
 
-Completed annotations use one original-root best/played pair throughout loss,
-mate and advantage decisions. SF19 category loss uses its own public outcome curve;
+Ordinary annotations use one original-root best/played pair throughout loss,
+mate and advantage decisions. SF19 separately rechecks selected Brilliant
+candidates at 200,000 nodes per search. This second pair affects only the
+award and its explanation. SF19 category loss uses its own public outcome curve;
 SF18 uses its fitted curve. If the final best move differs from the retained exact
 PV, a cold restricted search obtains its score at the same budget.
 

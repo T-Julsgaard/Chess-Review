@@ -20,7 +20,7 @@ import {trimLibrary} from '../../lib/library-capacity.js';
 import {reviewButtonSummary} from '../../lib/button-preview.js';
 import {brilliantMoves, needsBrilliants, brilliantEntries, moveLabel, pgnDate, imageFileName} from '../../lib/brilliant-moves.js';
 import {phasePerformance} from '../../lib/phase-performance.js';
-import {analyseCalibratedPosition} from '../../lib/calibrated-search.js';
+import {analyseCalibratedPosition, verifySf19Offer} from '../../lib/calibrated-search.js';
 import {LearningWorkspace} from '../../lib/learning/workspace.js';
 import {mountLearningAnnouncement} from '../../lib/learning-announcement.js';
 import {presentationFor} from '../../lib/learning/presentations.js';
@@ -95,7 +95,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     criticalReply, CLEAR_WIN_CP, createRatingEstimates, ratingButton,
     CATEGORY_LABEL_FONT, categoryLabelPng,
     expectedPoints, SF19_OUTCOME, calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan, gameStatistics, GAME_PHASES, PANEL_DESIGNS, panelDesign, normalizePanelDesigns, createOverviewReveal, createAccuracyNavigation, phasePerformance, analyseCalibratedPosition,
-    Engine: class { constructor() { throw Error('Unexpected real engine'); } },
+    verifySf19Offer, Engine: class { constructor() { throw Error('Unexpected real engine'); } },
     fetch: async () => { throw Error('Unexpected network access'); },
     requestAnimationFrame: () => 0, cancelAnimationFrame() {},
     setTimeout(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; },

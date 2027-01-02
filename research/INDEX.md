@@ -160,6 +160,7 @@ records. Update a row and the active experiment's resume state when work stops.
 
 | ID | Question / record | State | Outcome / evidence | Next action |
 | --- | --- | --- | --- | --- |
+| P015 | [SF19 Brilliant checks](promotions/P015-sf19-brilliant.md) | implemented locally | Recheck promising offers and close misses, verify voluntary choices and prune material searches. Seven composed Chrome reviews and restores | Measure final award quality against independent reviewers |
 | P014 | [Follow engine](promotions/P014-follow-engine.md) | implemented locally | Opt-in SF18 baseline and SF19 single-game E335 Peers or E315 Moves only, shared accuracy formula | Compare locally. Hold default and release |
 | P013 | [Developer rating comparison](promotions/P013-developer-rating-comparison.md) | implemented locally | Compare Current, E307 Preview and experimental E284 on the same review. No default change | Owner review. Hold release of numerical changes |
 | P012 | [Unsupported rating comparisons](promotions/P012-rating-fallback.md) | implemented locally | Per-player Moves only fallback and method disclosure. Preserves supported comparisons and both fitted models | Validate single-game estimates separately by player pool, rating band and game length before making stronger claims |

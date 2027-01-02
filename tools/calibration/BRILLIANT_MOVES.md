@@ -58,10 +58,12 @@ A material heuristic cannot establish human difficulty or aesthetic merit.
    introduced opponent threat. A checking offer can qualify when accepting it is
    a legal check evasion. Repeated checking rook offers remain eligible, including
    defensive sacrifices that draw by stalemate if accepted.
-3. **A real choice.** A safe piece can be left in place by another legal move,
-   or has a legal move that avoids its local material loss.
-   For an attacked piece, a legal alternative must avoid its local material loss,
-   by moving it, defending it, removing the attacker or exchanging it fairly.
+3. **A real choice.** At least one legal alternative must avoid the local
+   material loss, even if the piece was safe before a forced check evasion.
+   Credit captures and promotion gains and check the promoted piece for
+   immediate exchange loss too. When moving a piece and ignoring a fresh
+   attack on another by the same attacker, require a way to save both.
+   Otherwise simply choosing which piece to lose in a fork can earn an award.
    A forced sole legal move remains Best. Pure pawn offers do not qualify.
 4. **Quality and soundness.** The move must be in the current Excellent
    expected-points-loss bucket, with existing evaluations available. Its resulting
@@ -74,28 +76,47 @@ A material heuristic cannot establish human difficulty or aesthetic merit.
    retain a winning mate. A high root score alone cannot establish that the
    sacrifice was unnecessary. It may be the only winning move.
 
-The default one-line review initially keeps the ordinary category. After the
-scoring pass, the existing idle worker checks two lines only at qualifying
-decisive roots missing an alternative. The move must match the paired top
-choice and pass the board and quality checks. Reviews already requesting more
-lines use the same background pass. Verification uses the original history,
-review depth and a single worker with a 16 MiB hash. Interrupted attempts yield
-to interaction. Closing a review before completion can leave a provisional Best.
-Only compatible saved annotation results are reused. The extra search must
+### Background verification
+
+The default SF19 Lite review first shows the ordinary category. For paired
+20,000-node decisions, the idle worker rechecks qualifying offers, including
+close misses with less than five percentage points lost and a resulting
+score of at least −1.50 pawns. Those wider limits only select work. Book
+moves, sole replies, delayed known mates and clearly winning alternatives
+already identified for a strong move stay excluded.
+
+The recheck uses SF19 Lite at full skill, one thread, 32 MiB hash, cold
+starts and the original history. It searches 200,000 nodes for the best
+move and the same budget restricted to the played move if different.
+This second pair must pass the usual Excellent and −0.50 gates. The
+forced-mate refund exception requires both pairs to show mate in two.
+The numerical analysis, other categories and panel lines retain their
+original inputs. A verified offer stores its two exact lines under
+`offerSearch` on the original root, keyed by protocol, position, history
+and played move. Both positive and negative checks can be reused.
+
+If the confirmed root is decisive, the move must be its top choice. The
+worker checks a missing runner-up at review depth with 16 MiB hash, as
+it does for decisive SF18 candidates. Reviews requesting more lines use
+the same background pass. The extra search must
 confirm the same top move and mate distance, or still show a clear win for a
 centipawn root. A conflicting or incomplete result keeps the ordinary category.
 The targeted check does not enable Great, change panel preferences or replace
-the original best/played scores. Existing games are checked on review, without
-a bulk reanalysis of the library.
+the original best/played scores. The Quality counter shows an ellipsis
+while the first possible award for that side is pending. Checks pause for
+interaction. A visible bulk import allows up to five extra seconds per
+affected game. If the review closes early, the ordinary category can remain
+until the game reopens. Reopening also refreshes outdated library entries
+without a bulk reanalysis.
 
 Root alternatives must have exact scores at the same reported depth as the top
 line, with the expected MultiPV rank and a top PV matching the final best move.
 Missing metadata, incomplete iterations and upper/lower bounds do not certify the
 already-winning exception. Explicitly bounded root lines also withhold Brilliant.
 For provisional annotations, bounded after-position lines withhold it too.
-Completed reviews use their exact original-root best/played pair for soundness
-and mate transitions; an independent after-position search does not replace that
-evidence. The UCI client retains bound metadata and obtains a restricted exact
+Completed reviews compare best and played scores at the same root.
+An independent after-position search cannot replace that evidence.
+The UCI client retains bound metadata and obtains a restricted exact
 observation if its final best move differs from the retained exact PV.
 
 An unpaired annotation that uses a matching root line also checks that specific
@@ -122,8 +143,9 @@ evaluation-dependent eligibility is recomputed as analysis results arrive.
 Local offer attribution and avoidability use same-square exchanges with a shared
 128-position cap per candidate move. The subsequent cross-square recovery check
 has a separate shared 512-position cap, including its horizon exchange work.
-Completed results are reused within each budget; incomplete or exhausted results
-are never cached. Recovery memo keys also include the remaining horizon. Position
+The recovery search uses alpha-beta pruning with an integer window around
+the amount needed for full repayment. Only exact completed gains can be
+reused. Recovery memo keys also include the remaining horizon. Position
 keys retain board, turn, castling and en-passant state; move counters do not affect
 this local material calculation. Exhaustion withholds the label.
 
@@ -147,9 +169,9 @@ continuation.
 
 Existing shallow or unstable evaluations can misjudge soundness. Multiple scored
 root alternatives help with already-winning positions, but do not measure human
-difficulty or prove that a move is unique. The extra search costs engine time
-only for candidates in a default review. No deeper search is scheduled to
-settle disagreements.
+difficulty or prove that a move is unique. SF19 can still miss sound moves
+outside the recheck window or change its mind at a larger budget. No player
+rating or game result can excuse a failed check.
 
 Insights use the identified offer, including an unmoved piece. A forced
 acceptance followed by a legal fork in the saved reply can explain the idea.
@@ -185,7 +207,14 @@ first move. Both bundled engines were checked. No rating is required.
 | `r4r1k/p2n2np/5b1N/3Q4/1q6/8/P1P5/1RK5 w - - 0 1` | Qg8+ | Brilliant | Rxg8 Nf7# despite the availability of Rxb4 |
 | `4bk2/5pp1/q7/1N6/8/8/5PP1/4R1K1 w - - 0 1` | Rxe8+ | Brilliant | Kxe8 Nc7+ forks the king and queen |
 
-Run `node --test tests/brilliant-verification.test.mjs tests/brilliant.test.mjs tests/background-annotations.test.mjs`
+Additional SF19 Lite checks at the same settings, with 500-rated players:
+
+| FEN | Moves | Expected | Reason |
+| --- | --- | --- | --- |
+| `rnb2r1k/pp1n2pp/2p4N/1p1Qp3/q1P1PpB1/2P2P2/PP1B2P1/1K1R2N1 w - - 0 1` | 1. Qg8+ | Brilliant | Rxg8 Nf7# despite many unrelated possible captures |
+| `6nk/3p4/8/8/2N1N3/8/8/1K6 b - - 0 1` | 1... d5 2. Ncd2 | Best on Ncd2 | The pawn forks both knights and one must fall |
+
+Run `node --test tests/brilliant-sf19.test.mjs tests/brilliant-verification.test.mjs tests/brilliant.test.mjs tests/background-annotations.test.mjs`
 for the controlled classifier, persistence, legal continuations and worker checks.
 
 The reported bishop offer can be reproduced from this position. The continuation
