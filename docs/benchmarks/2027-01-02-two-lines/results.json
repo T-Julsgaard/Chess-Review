@@ -1,0 +1,770 @@
+{
+  "controls": {
+    "engine": "Stockfish 19 (identity verified at UCI startup)",
+    "network": "nn-61e7af4bb97d.nnue",
+    "loaderSha256": "d3344124ab067fb0b90ee77873bb8e9fbf5fc01bc525fe714b0f942581e889e6",
+    "wasmSha256": "57ac2d72312aba346760e3f173f687a8c211208e97a87268436f7f0e10bb5387",
+    "runtime": "29a0c881",
+    "plan": "33378ddbe0dccdb4da3b17ffce298fcd7b1ab42f",
+    "node": "v26.13.0",
+    "cpu": "Intel(R) Core(TM) i7-14700K",
+    "nodeCollector": "b00a9d3e0f9e68d8ab392a30d543d44ce8e3cc16338d0c8b9d95bc2142fdb649",
+    "depthCollector": "10449097b4d5775b6f41c90e68a14939cf47735113133f6293af60ee8e40732d"
+  },
+  "nodes": {
+    "games": 100,
+    "plies": 7091,
+    "gates": 194,
+    "searched": 1120,
+    "fullGames": 15,
+    "fullPlies": 937,
+    "playedRoots": 937,
+    "fullRoots": 948,
+    "referenceMs": 779739.7372,
+    "scoreMs": 121708.0919,
+    "fingerprint": "3c5120f28484cdc781dda8d90a49e432aace1143d2b66c93a45774efa10b7230",
+    "seconds": 376.872127,
+    "evidence": "9d455a36a56fa19746766e2227c6eac9bd31d767cf8c91dfc61dd4bd4c65bfcb",
+    "policies": [
+      {
+        "nodes": 20000,
+        "protect": false,
+        "all": {
+          "kept": 114,
+          "lost": 1,
+          "added": 2,
+          "changed": 3,
+          "affected": 3,
+          "recall": 0.991304,
+          "precision": 0.982759,
+          "recall95": [
+            0.971631,
+            1
+          ],
+          "precision95": [
+            0.955357,
+            1
+          ]
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 36,
+          "lost": 79,
+          "added": 2,
+          "changed": 81,
+          "affected": 58,
+          "recall": 0.313043,
+          "precision": 0.947368,
+          "recall95": [
+            0.231481,
+            0.398438
+          ],
+          "precision95": [
+            0.862069,
+            1
+          ]
+        },
+        "valid": 356,
+        "strict": 8,
+        "mixed": 258,
+        "rawSaving": 0.94489,
+        "strictSaving": -0.054852,
+        "retries": 592,
+        "gated": 22,
+        "depthMedian": 13,
+        "paired": 941,
+        "first": 813,
+        "second": 747,
+        "pair": 727,
+        "criticalLost": 3,
+        "criticalAdded": 3,
+        "secondSaving": 0.287068,
+        "totalSaving": 0.24831,
+        "medianSaving": 0.217036,
+        "medianFourWorkerSaving": 0.188285,
+        "faster": 15
+      },
+      {
+        "nodes": 20000,
+        "protect": true,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 36,
+          "lost": 79,
+          "added": 2,
+          "changed": 81,
+          "affected": 58,
+          "recall": 0.313043,
+          "precision": 0.947368,
+          "recall95": [
+            0.231481,
+            0.398438
+          ],
+          "precision95": [
+            0.862069,
+            1
+          ]
+        },
+        "valid": 356,
+        "strict": 8,
+        "mixed": 258,
+        "rawSaving": 0.94489,
+        "strictSaving": -0.054852,
+        "retries": 578,
+        "gated": 22,
+        "depthMedian": 13,
+        "paired": 941,
+        "first": 813,
+        "second": 749,
+        "pair": 729,
+        "criticalLost": 3,
+        "criticalAdded": 3,
+        "secondSaving": 0.280259,
+        "totalSaving": 0.24242,
+        "medianSaving": 0.212253,
+        "medianFourWorkerSaving": 0.177447,
+        "faster": 15
+      },
+      {
+        "nodes": 40000,
+        "protect": false,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 1,
+          "changed": 1,
+          "affected": 1,
+          "recall": 1,
+          "precision": 0.991379,
+          "recall95": null,
+          "precision95": [
+            0.971429,
+            1
+          ]
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 34,
+          "lost": 81,
+          "added": 1,
+          "changed": 82,
+          "affected": 55,
+          "recall": 0.295652,
+          "precision": 0.971429,
+          "recall95": [
+            0.214286,
+            0.381443
+          ],
+          "precision95": [
+            0.90625,
+            1
+          ]
+        },
+        "valid": 324,
+        "strict": 14,
+        "mixed": 327,
+        "rawSaving": 0.89401,
+        "strictSaving": -0.10517,
+        "retries": 624,
+        "gated": 22,
+        "depthMedian": 14,
+        "paired": 941,
+        "first": 828,
+        "second": 759,
+        "pair": 751,
+        "criticalLost": 3,
+        "criticalAdded": 2,
+        "secondSaving": 0.177391,
+        "totalSaving": 0.153441,
+        "medianSaving": 0.131471,
+        "medianFourWorkerSaving": 0.106365,
+        "faster": 14
+      },
+      {
+        "nodes": 40000,
+        "protect": true,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 34,
+          "lost": 81,
+          "added": 1,
+          "changed": 82,
+          "affected": 55,
+          "recall": 0.295652,
+          "precision": 0.971429,
+          "recall95": [
+            0.214286,
+            0.381443
+          ],
+          "precision95": [
+            0.90625,
+            1
+          ]
+        },
+        "valid": 324,
+        "strict": 14,
+        "mixed": 327,
+        "rawSaving": 0.89401,
+        "strictSaving": -0.10517,
+        "retries": 608,
+        "gated": 22,
+        "depthMedian": 14,
+        "paired": 941,
+        "first": 828,
+        "second": 760,
+        "pair": 752,
+        "criticalLost": 3,
+        "criticalAdded": 2,
+        "secondSaving": 0.172288,
+        "totalSaving": 0.149027,
+        "medianSaving": 0.115396,
+        "medianFourWorkerSaving": 0.106365,
+        "faster": 14
+      },
+      {
+        "nodes": 80000,
+        "protect": false,
+        "all": {
+          "kept": 114,
+          "lost": 1,
+          "added": 3,
+          "changed": 4,
+          "affected": 4,
+          "recall": 0.991304,
+          "precision": 0.974359,
+          "recall95": [
+            0.971831,
+            1
+          ],
+          "precision95": [
+            0.941748,
+            1
+          ]
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 42,
+          "lost": 73,
+          "added": 3,
+          "changed": 76,
+          "affected": 52,
+          "recall": 0.365217,
+          "precision": 0.933333,
+          "recall95": [
+            0.282828,
+            0.45283
+          ],
+          "precision95": [
+            0.853659,
+            1
+          ]
+        },
+        "valid": 336,
+        "strict": 49,
+        "mixed": 305,
+        "rawSaving": 0.797028,
+        "strictSaving": -0.186816,
+        "retries": 612,
+        "gated": 22,
+        "depthMedian": 15,
+        "paired": 941,
+        "first": 845,
+        "second": 787,
+        "pair": 777,
+        "criticalLost": 4,
+        "criticalAdded": 3,
+        "secondSaving": 0.107478,
+        "totalSaving": 0.092967,
+        "medianSaving": 0.031376,
+        "medianFourWorkerSaving": 0.066647,
+        "faster": 8
+      },
+      {
+        "nodes": 80000,
+        "protect": true,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 42,
+          "lost": 73,
+          "added": 3,
+          "changed": 76,
+          "affected": 52,
+          "recall": 0.365217,
+          "precision": 0.933333,
+          "recall95": [
+            0.282828,
+            0.45283
+          ],
+          "precision95": [
+            0.853659,
+            1
+          ]
+        },
+        "valid": 336,
+        "strict": 49,
+        "mixed": 305,
+        "rawSaving": 0.797028,
+        "strictSaving": -0.186816,
+        "retries": 603,
+        "gated": 22,
+        "depthMedian": 15,
+        "paired": 941,
+        "first": 846,
+        "second": 789,
+        "pair": 779,
+        "criticalLost": 4,
+        "criticalAdded": 3,
+        "secondSaving": 0.101851,
+        "totalSaving": 0.0881,
+        "medianSaving": 0.028956,
+        "medianFourWorkerSaving": 0.008625,
+        "faster": 8
+      },
+      {
+        "nodes": "ladder",
+        "protect": true,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "retries": 378,
+        "gated": 22,
+        "depthMedian": 13,
+        "paired": 941,
+        "first": 757,
+        "second": 650,
+        "pair": 626,
+        "criticalLost": 7,
+        "criticalAdded": 7,
+        "secondSaving": 0.285734,
+        "totalSaving": 0.247155,
+        "medianSaving": 0.188839,
+        "medianFourWorkerSaving": 0.140682,
+        "faster": 14
+      }
+    ]
+  },
+  "depths": {
+    "games": 100,
+    "plies": 7091,
+    "gates": 194,
+    "searched": 1120,
+    "fullGames": 15,
+    "fullPlies": 937,
+    "playedRoots": 937,
+    "fullRoots": 948,
+    "referenceMs": 1020068.8432,
+    "fingerprint": "3c5120f28484cdc781dda8d90a49e432aace1143d2b66c93a45774efa10b7230",
+    "repeatDifferences": 0,
+    "fullWallMs": {
+      "12": 36610.0879,
+      "14": 66951.6093,
+      "16": 274870.5966
+    },
+    "wallSaving": {
+      "12": [
+        0.89694,
+        0.847845,
+        0.823855,
+        0.906923,
+        0.805911,
+        0.904419,
+        0.874575,
+        0.905995,
+        0.922559,
+        0.82438,
+        0.948929,
+        0.650082,
+        0.964492,
+        0.766764,
+        0.84253
+      ],
+      "14": [
+        0.708155,
+        0.569008,
+        0.49829,
+        0.648957,
+        0.560145,
+        0.602703,
+        0.472292,
+        0.699982,
+        0.610331,
+        0.608421,
+        0.819724,
+        0.896242,
+        0.924233,
+        0.484409,
+        0.603434
+      ]
+    },
+    "evidence": "ffa5ef619b9a5a0b58a6d01c340534d185c6e6f601c23d0cfd0329c07e11e6a0",
+    "policies": [
+      {
+        "depth": 12,
+        "protect": false,
+        "all": {
+          "kept": 112,
+          "lost": 3,
+          "added": 8,
+          "changed": 11,
+          "affected": 11,
+          "recall": 0.973913,
+          "precision": 0.933333,
+          "recall95": [
+            0.941667,
+            1
+          ],
+          "precision95": [
+            0.885496,
+            0.974138
+          ]
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 1,
+          "changed": 1,
+          "affected": 1,
+          "recall": 1,
+          "precision": 0.9375,
+          "recall95": null,
+          "precision95": [
+            0.823529,
+            1
+          ]
+        },
+        "withoutRetry": {
+          "kept": 112,
+          "lost": 3,
+          "added": 8,
+          "changed": 11,
+          "affected": 11,
+          "recall": 0.973913,
+          "precision": 0.933333,
+          "recall95": [
+            0.941667,
+            1
+          ],
+          "precision95": [
+            0.885496,
+            0.974138
+          ]
+        },
+        "valid": 948,
+        "strict": 0,
+        "mixed": 0,
+        "rawSaving": 0.862279,
+        "strictSaving": -0.137721,
+        "retries": 0,
+        "gated": 22,
+        "depthMedian": 12,
+        "paired": 941,
+        "first": 655,
+        "second": 484,
+        "pair": 456,
+        "criticalLost": 20,
+        "criticalAdded": 25,
+        "secondSaving": 0.862279,
+        "medianSaving": 0.872288,
+        "faster": 15
+      },
+      {
+        "depth": 12,
+        "protect": true,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 112,
+          "lost": 3,
+          "added": 8,
+          "changed": 11,
+          "affected": 11,
+          "recall": 0.973913,
+          "precision": 0.933333,
+          "recall95": [
+            0.941667,
+            1
+          ],
+          "precision95": [
+            0.885496,
+            0.974138
+          ]
+        },
+        "valid": 948,
+        "strict": 0,
+        "mixed": 0,
+        "rawSaving": 0.862279,
+        "strictSaving": -0.137721,
+        "retries": 0,
+        "gated": 22,
+        "depthMedian": 12,
+        "paired": 941,
+        "first": 658,
+        "second": 491,
+        "pair": 463,
+        "criticalLost": 20,
+        "criticalAdded": 24,
+        "secondSaving": 0.844987,
+        "medianSaving": 0.820744,
+        "faster": 15
+      },
+      {
+        "depth": 14,
+        "protect": false,
+        "all": {
+          "kept": 114,
+          "lost": 1,
+          "added": 7,
+          "changed": 8,
+          "affected": 8,
+          "recall": 0.991304,
+          "precision": 0.942149,
+          "recall95": [
+            0.972727,
+            1
+          ],
+          "precision95": [
+            0.897727,
+            0.977612
+          ]
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 114,
+          "lost": 1,
+          "added": 7,
+          "changed": 8,
+          "affected": 8,
+          "recall": 0.991304,
+          "precision": 0.942149,
+          "recall95": [
+            0.972727,
+            1
+          ],
+          "precision95": [
+            0.897727,
+            0.977612
+          ]
+        },
+        "valid": 948,
+        "strict": 0,
+        "mixed": 0,
+        "rawSaving": 0.754334,
+        "strictSaving": -0.245666,
+        "retries": 0,
+        "gated": 22,
+        "depthMedian": 14,
+        "paired": 941,
+        "first": 728,
+        "second": 596,
+        "pair": 577,
+        "criticalLost": 13,
+        "criticalAdded": 15,
+        "secondSaving": 0.754334,
+        "medianSaving": 0.609997,
+        "faster": 15
+      },
+      {
+        "depth": 14,
+        "protect": true,
+        "all": {
+          "kept": 115,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "full": {
+          "kept": 15,
+          "lost": 0,
+          "added": 0,
+          "changed": 0,
+          "affected": 0,
+          "recall": 1,
+          "precision": 1,
+          "recall95": null,
+          "precision95": null
+        },
+        "withoutRetry": {
+          "kept": 114,
+          "lost": 1,
+          "added": 7,
+          "changed": 8,
+          "affected": 8,
+          "recall": 0.991304,
+          "precision": 0.942149,
+          "recall95": [
+            0.972727,
+            1
+          ],
+          "precision95": [
+            0.897727,
+            0.977612
+          ]
+        },
+        "valid": 948,
+        "strict": 0,
+        "mixed": 0,
+        "rawSaving": 0.754334,
+        "strictSaving": -0.245666,
+        "retries": 0,
+        "gated": 22,
+        "depthMedian": 14,
+        "paired": 941,
+        "first": 731,
+        "second": 603,
+        "pair": 584,
+        "criticalLost": 13,
+        "criticalAdded": 15,
+        "secondSaving": 0.738891,
+        "medianSaving": 0.581638,
+        "faster": 15
+      }
+    ]
+  }
+}
