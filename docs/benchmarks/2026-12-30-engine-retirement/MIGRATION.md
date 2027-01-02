@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E430](../../../research/experiments/E430-vote-limits/RESULT.md) all four timed decisions preserved the same 160
+  further cuts. Even allowing any decision per sixteen-vote pattern
+  with hindsight missed both beginner targets under the single
+  protection against further cuts. No new training or engine work.
+
 * [E429](../../../research/experiments/E429-switch-examples/RESULT.md) isolated the switch training effect. At fixed mix
   the timed model helped 98 players and hurt 116 vs E418. It saved
   5.52 points at 800–999 but cost 1.51 at 1000–1399. No switch variant

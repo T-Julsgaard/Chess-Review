@@ -242,6 +242,13 @@ but introduced 38. Both models made the same 160 other harmful cuts.
 Hold the change and check how much of this conflict survives agreement
 across training designs before fitting more models.
 
+[E430 ruled out agreement alone](experiments/E430-vote-limits/RESULT.md).
+All four timed models agreed on the same 160 further cuts. Even
+using sixteen binary recommendations with hindsight could save at
+most 43.28 of the 67.47 points required at 800–999 under the sole
+constraint of no further cuts from timed rank. Stop varying votes.
+Check additional board evidence before training another model.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
