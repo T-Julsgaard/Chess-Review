@@ -38,11 +38,13 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
       assert.equal(item.height,original.height);
       assert.ok(Math.abs(item.x-original.x)<=12 && Math.abs(item.width-original.width)<=12,'Only the scrollbar gutter can shift the columns');
     }
-    const fit = await run("(()=>{const b=document.querySelector('.acc-page'),p=document.querySelector('.accuracy-panel');return {width:innerWidth,height:innerHeight,body:b.clientHeight,content:b.scrollHeight,overflow:b.scrollWidth-b.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,rows:p.querySelectorAll('.advanced-row').length,infos:p.querySelectorAll('.advanced-info').length,hover:p.querySelectorAll('[title]').length,meters:p.querySelectorAll('.advanced-meter').length,font:getComputedStyle(p.querySelector('.acc-stat-value')).fontSize,panel:p.getBoundingClientRect().toJSON()}})()");
-    assert.equal(fit.rows,17); assert.equal(fit.infos,17); assert.equal(fit.hover,0); assert.equal(fit.meters,0);
+    const fit = await run("(()=>{const b=document.querySelector('.acc-page'),p=document.querySelector('.accuracy-panel');return {width:innerWidth,height:innerHeight,body:b.clientHeight,content:b.scrollHeight,overflow:b.scrollWidth-b.clientWidth,pageOverflow:document.documentElement.scrollWidth-innerWidth,rows:p.querySelectorAll('.advanced-row').length,infos:p.querySelectorAll('.advanced-info').length,hover:p.querySelectorAll('[title]').length,meters:p.querySelectorAll('.advanced-meter').length,font:getComputedStyle(p.querySelector('[data-metric=loss] .acc-stat-value')).fontSize,panel:p.getBoundingClientRect().toJSON()}})()");
+    assert.equal(fit.rows,18); assert.equal(fit.infos,18); assert.equal(fit.hover,0); assert.equal(fit.meters,0);
     assert.ok(fit.overflow<=1&&fit.pageOverflow<=1,JSON.stringify(fit));
     assert.ok(fit.content>fit.body+500,'Advanced is generously spaced and scrollable');
     assert.equal(fit.font,'29px');
+    assert.equal(await run("document.querySelector('.advanced-row').dataset.metric"),'strength');
+    assert.equal(await run("[...document.querySelectorAll('[data-metric=strength] .advanced-value')].every(cell=>cell.scrollWidth<=cell.clientWidth+1)"), true, 'Strength values fit their columns');
     const alignment = await run("(()=>{const rows=[...document.querySelectorAll('.advanced-row')];return {rows:rows.map(row=>{const r=row.getBoundingClientRect(),i=row.querySelector('.advanced-info').getBoundingClientRect(),label=row.querySelector('.advanced-label').getBoundingClientRect(),text=row.querySelector('.advanced-label>span').getBoundingClientRect();return {inset:r.right-i.right,top:i.top-label.top,titleOffset:(text.left+text.right-r.left-r.right)/2}}),headings:[...document.querySelectorAll('.advanced-group-label')].map(n=>getComputedStyle(n).textAlign)}})()");
     assert.ok(alignment.rows.every(r=>Math.abs(r.inset-alignment.rows[0].inset)<.1&&Math.abs(r.top)<.1&&Math.abs(r.titleOffset)<.1),'Info icons share a fixed top-right position and titles stay centered: '+JSON.stringify(alignment));
     assert.ok(alignment.headings.every(value=>value==='center'));
@@ -102,7 +104,7 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   await run("document.documentElement.dataset.theme='dark'");
   // Both Modern overview variants share this Advanced report.
   await run("import('./analysis.js').then(m=>{m.S.settings.accuracyDesign='phases-modern-v2';m.renderStats()})");
-  assert.equal(await run("document.querySelectorAll('.advanced-row').length"),17);
+  assert.equal(await run("document.querySelectorAll('.advanced-row').length"),18);
   await call('Page.reload',{},review.sessionId);
   await waitFor(review,"document.querySelector('.accuracy-phase-modern')&&import('./analysis.js').then(m=>!m.S.analyzing)",'Saved review');
   await waitFor(review,"!document.querySelector('#startup')&&!document.querySelector('[data-revealing]')",'Saved reveal');
@@ -111,5 +113,5 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   assert.equal(await run("document.querySelector('[data-metric=clock] .advanced-detail')===null"),true);
   assert.equal(await run("document.querySelectorAll('.advanced-explainer:not([hidden])').length"),0);
   await fs.writeFile(path.join(out,'modern-advanced.json'),JSON.stringify(evidence,null,2));
-  console.log('Modern Advanced passed eight viewports, anchored names, seventeen scrollable stats, click-only explanations, real wheel/keyboard input and cached reload. Screenshots: '+out);
+  console.log('Modern Advanced passed eight viewports, anchored names, eighteen scrollable stats, click-only explanations, real wheel/keyboard input and cached reload. Screenshots: '+out);
 }

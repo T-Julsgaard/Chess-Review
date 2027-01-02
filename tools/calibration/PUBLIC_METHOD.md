@@ -133,8 +133,10 @@ A high move-quality score alone cannot calibrate those claims.
 
 ## Two rating definitions
 
-Choose Performance or Strength in Accuracy. The selection persists across
-games and builds. Ratings use the build recorded on the review positions,
+Accuracy shows Performance as Estimated rating. The previous mode preference
+resets to Performance on upgrade. Advanced shows Strength under Decision
+quality using a separate calculation that leaves the overview unchanged.
+Ratings use the build recorded on the review positions,
 including after engine fallback. The extension requires at least ten
 nonforced decisions per player for a displayed estimate. Missing ratings
 and sparse peers fall back to Strength where supported. The game review

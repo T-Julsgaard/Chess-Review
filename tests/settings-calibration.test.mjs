@@ -26,14 +26,15 @@ test('both builds switch from ordinary Engine settings without a comparison view
   assert.equal(a.searches(),2);
 });
 
-test('upgrade preserves explicit builds and mode, removes stale developer views, and reset selects Lite', async t => {
+test('upgrade preserves explicit builds, resets the former rating mode, removes stale developer views, and reset selects Lite', async t => {
   for (const [build, expected] of [['nnue','nnue'],['sf19lite','sf19lite'],['sf19','sf19lite'],[undefined,'sf19lite']]) {
     const a=app(t,{url:'https://extension.test/analysis.html?workspace=blank'});
     a.replace('resetSettingsForRelease',async()=>{});
     a.store.settings={enginePath:build, devRatingView:'model', ratingMode:'moves'};
     await a.start();
     assert.equal(a.state.settings.enginePath, expected);
-    assert.equal(a.state.settings.ratingMode,'moves');
+    assert.equal(a.state.settings.ratingMode,'context');
+    assert.equal(a.store.settings.ratingMode,'context');
     assert.ok(!Object.hasOwn(a.store.settings,'devRatingView'));
   }
   const a=settings(t);

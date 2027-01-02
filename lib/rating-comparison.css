@@ -3,7 +3,7 @@
   padding:0 2px;cursor:pointer;line-height:inherit;font-family:inherit;font-weight:700;
   letter-spacing:normal;white-space:nowrap;justify-self:center;max-width:100%;
 }
-.stage .accuracy-panel .rating-result .match-count.rating-status { font-size: 12px; white-space: normal; }
+.stage .accuracy-panel .match-count.rating-status { font-size: 12px; white-space: normal; }
 .match-count:disabled { cursor:progress; border-bottom-color:transparent; }
 .match-count:focus-visible,.match-close:focus-visible{outline:2px solid #b9f299;outline-offset:3px}
 .match-review{

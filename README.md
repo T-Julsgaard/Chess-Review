@@ -97,9 +97,9 @@ buttons on Chess.com and Lichess.
 Badge numbers describe move categories; they are separate from position evaluation
 and game accuracy.
 
-Choose **Performance** or **Strength** in the Accuracy overview. The selection
-applies to both players and is remembered across reviews. Click an estimate for
-details. Switching this selection leaves the accuracy scores unchanged.
+**Accuracy → Estimated rating** shows each player's performance. In the
+tabbed layouts, open **Advanced → Decision quality → Strength** for the
+independent estimate. Click either number for details.
 
 - **Performance** compares this game with games by similarly rated players.
   When the recorded rating is missing or there are too few peers, the review
@@ -115,8 +115,8 @@ details. Switching this selection leaves the accuracy scores unchanged.
 Estimates require ten nonforced decisions and are rounded to the nearest 50.
 Changing the engine under **Settings → Engine** reanalyzes the open game and
 uses the corresponding rating models. Existing engine choices are retained.
-Stockfish 19 Lite reuses its analysis for both modes. Stockfish 18 NNUE
-may need extra searches the first time you select Strength. See
+Stockfish 19 Lite reuses its analysis for both estimates. Stockfish 18 NNUE
+may need extra searches the first time you open Advanced. See
 [how the engine, scoring models and display interact](tools/calibration/PUBLIC_METHOD.md#following-a-rating-through-the-extension).
 
 ## Scoring and reproducibility

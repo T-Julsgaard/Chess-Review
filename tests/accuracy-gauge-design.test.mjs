@@ -45,7 +45,7 @@ test('Modern users on the former Default move to the new Default once; Custom ch
   };
   let a = await start({uiSetup: 'modern', uiSetupBase: 'modern', accuracyDesign: 'phases-band', modernAccuracyVersion: 1, ratingMode: 'moves'});
   assert.equal(a.store.settings.accuracyDesign, 'phases-modern');
-  assert.equal(a.store.settings.ratingMode, 'moves');
+  assert.equal(a.store.settings.ratingMode, 'context');
   assert.equal(a.store.settings.modernAccuracyVersion, 2);
   // Choosing Default v2 afterwards sticks across restarts.
   a = await start({...a.store.settings, accuracyDesign: 'phases-band', uiSetup: 'custom'});

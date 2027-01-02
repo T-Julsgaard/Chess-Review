@@ -195,8 +195,6 @@ const settingsText = (text, context) => i18n.text(text, context);
 const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 // Explanations for the accuracy and elo numbers (shown as a tooltip like the categories).
 const ACCURACY_INFO = "Both engines use the published public-data move-quality model, calibrated with SF18 at depth 16, hash 16 MB and maximum strength. SF19 Lite applies the same model to its fixed-node evaluations. Custom settings still produce accuracy estimates, with less validation. Forced moves are excluded and opening moves are included. Annotations do not alter accuracy. Scores are estimates, not official platform scores.";
-const CONTEXT_INFO = "Compared with similarly rated players";
-const MOVES_INFO = "Estimated without account ratings";
 // Explanations for the engine settings (shown on hover, same tooltip as the accuracy panel).
 const ENGINE_INFO = {
   classifyLines: "How many candidate moves the engine analyzes and shows in the panel. You can remove displayed lines in the panel. Results appear after the first analysis line. Additional lines run in the background to check move categories, including Great. Background work uses one worker, pauses between positions and yields while you interact. Accuracy and rating scores stay unchanged.",
@@ -446,7 +444,7 @@ const ENGINE_FALLBACK_ORDER = ["sf19lite", "nnue"];
 
 function migrateEngineSettings(settings) {
   delete settings.devRatingView;
-  if (settings.ratingMode !== "moves") settings.ratingMode = "context";
+  settings.ratingMode = "context"; // Retire the shared Accuracy switch. Strength now lives in Advanced.
   if (settings.enginePath === "sf19") settings.enginePath = "sf19lite";
   if (!Object.hasOwn(ENGINE_BUILDS, settings.enginePath)) settings.enginePath = DEFAULT_SETTINGS.enginePath;
   for (const key of ['engineLines', 'classifyLines']) {
@@ -1519,12 +1517,14 @@ function estimateElo(acc, rating, side = null) {
 
 const ratingEstimates = createRatingEstimates(() => {
   // A different review may be open when the bundled models finish loading.
-  if (!UI.stats || S.analyzing || S.accuracyPage) return;
-  if (!refreshOverviewRating()) renderStats();
+  if (!UI.stats || S.analyzing) return;
+  if (refreshOverviewRating()) return;
+  if (S.accuracyPage === 2) refreshAdvancedStrength();
+  else if (!S.accuracyPage) renderStats();
 });
 
 // Show the method actually used for each player, including mixed-mode games.
-function ratingValue(side, busy, {original = false, category} = {}) {
+function ratingValue(side, busy, {original = false, category, review = S} = {}) {
   const props = {class: original ? 'est-rating' : 'acc-elo'};
   const tag = original ? 'span' : 'strong';
   if (category) {
@@ -1533,7 +1533,7 @@ function ratingValue(side, busy, {original = false, category} = {}) {
   }
   if (busy) return el(tag, props, accuracyPendingValue());
   if (!S.blank && S.calibrated && CALIB && S.bests[0]?.calibration) {
-    const detail = ratingEstimates.detail(S, CALIB, side);
+    const detail = ratingEstimates.detail(review, CALIB, side);
     const button = ratingButton(document, detail, {original, category, color:side, onRetry:ratingEstimates.retry});
     if (category) button.style.color = QUALITY[category].color;
     return button;
@@ -5429,6 +5429,7 @@ function renderModernAdvanced(sides, busy) {
       detail: ratio?.total ? ratio.found + ' of ' + ratio.total + ' ' + noun + (ratio.plies?.length ? ' · revisit ↗' : '') : ratio ? 'No ' + noun : missing});
   });
   group('Decision quality', [
+    row('strength', 'Strength', 'Estimates Lichess blitz strength from this game without using either player’s rating. One game can give a misleading estimate. Select a value for details.', strengthCells(sides, busy)),
     row('loss', 'Average centipawn loss', 'How much your moves gave away on average compared with the engine’s best move. Lower is better. 100 centipawns is roughly one pawn. Forced moves and mate scores are left out.', stats.map((stat, i) =>
       cell(i, decimal(stat?.averageCpLoss), {detail: stat?.cpMoves ? stat.cpMoves + ' decisions' : 'No scored decisions'}))),
     row('match', 'Engine top-move match', 'How often you chose the engine’s first-choice move. A different move can still be very good, so a lower match rate does not automatically mean poor play. Forced replies are left out.', stats.map((stat, i) => cell(i, percent(stat?.topMatch)))),
@@ -5490,6 +5491,7 @@ function updateRatingProgress(done, total) {
 }
 function renderStats() {
   const design = panelDesign('accuracy', S.settings);
+  if (S.accuracyPage !== 2 || !MODERN_ACCURACY_DESIGNS.includes(design)) cancelAdvancedStrength();
   const phaseReport2 = design === 'phases2';
   const phaseModern = MODERN_ACCURACY_DESIGNS.includes(design);
   const phaseReport = design === 'phases' || phaseReport2 || phaseModern;
@@ -5751,109 +5753,102 @@ function renderPhaseOverview(sides, busy, modern = false) {
       el('div', {class: 'phase-rating-values'}, ...sides.map(side => ratingValue(side, busy)))));
 }
 
-// All supported overviews share one preference. Keep the two buttons mounted so
-// switching estimates doesn't restart the accuracy reveal or lose focus.
-let strengthRequest = null;
 function overviewRating(sides, busy) {
-  const choices = [['context', 'Performance', CONTEXT_INFO], ['moves', 'Strength', MOVES_INFO]];
-  const group = el('div', {class:'rating-switch', role:'group', 'aria-label':'Estimated rating'},
-    ...choices.map(([mode, label, description]) => el('button', {
-      type:'button', 'data-rating-mode':mode, title:description, disabled:busy,
-      onclick:() => selectOverviewRating(mode),
-      onkeydown:event => {
-        const index = {ArrowLeft:0, ArrowRight:1, Home:0, End:1}[event.key];
-        if (index == null) return;
-        event.preventDefault();
-        event.stopPropagation();
-        const button = group.children[index];
-        button.focus();
-        button.click();
-      },
-    }, label)));
-  const footer = el('div', {class:'phase-rating'}, group,
-    el('div', {class:'rating-result', 'aria-live':'polite', 'aria-atomic':'true'}));
+  const footer = el('div', {class:'phase-rating rating-result', 'aria-live':'polite'});
   updateOverviewRating(footer, sides, busy);
   return footer;
 }
 
 function refreshOverviewRating() {
-  const footer = UI.stats?.querySelector('.rating-switch')?.parentElement;
+  const footer = UI.stats?.querySelector('.accuracy-panel > :not(.acc-turn-leaf) .phase-rating.rating-result');
   if (!footer || S.analyzing) return false;
   updateOverviewRating(footer, [S.meSide, S.meSide === 'w' ? 'b' : 'w'], false);
+  scheduleAccuracyFit();
   return true;
 }
 
 function updateOverviewRating(footer, sides, busy) {
-  const job = strengthRequest && strengthRequest.positions === S.positions && strengthRequest.batch === S.batchGen ? strengthRequest : null;
-  const loading = job && !job.failed;
-  const moves = loading || S.settings.ratingMode === 'moves';
-  for (const button of footer.querySelectorAll('[data-rating-mode]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.ratingMode === (moves ? 'moves' : 'context')));
-  }
-  const result = footer.querySelector('.rating-result');
-  if (loading) {
-    result.replaceChildren(el('span', {class:'rating-caption'}, 'Calculating strength with Stockfish 18…'),
-      el('progress', {class:'rating-progress', 'aria-label':'Calculating strength', max:job.total, value:job.done}));
-    return;
-  }
   const design = panelDesign('accuracy', S.settings);
   const values = sides.map(side => ratingValue(side, busy, {
     original:design === 'original',
     category:design === 'phases-band' && !busy ? phasePerformance(S.acc[side])?.category : undefined,
   }));
-  const fallback = moves ? [] : values.filter(node => node.dataset.ratingMethod === 'moves' && !node.classList.contains('rating-status'));
-  let caption = moves ? MOVES_INFO : CONTEXT_INFO;
-  if (fallback.length === 2) caption = 'No peer comparison · Showing strength';
-  else if (fallback.length) caption = sides[values.indexOf(fallback[0])] === 'w' ? 'White shows strength · No peers' : 'Black shows strength · No peers';
-  if (job?.failed) caption = 'Calculation failed · Select Strength to retry';
-  result.replaceChildren(el('span', {class:'rating-caption', title:caption}, caption),
+  const fallback = values.filter(node => node.dataset.ratingMethod === 'moves' && !node.classList.contains('rating-status'));
+  const caption = !fallback.length ? 'Estimated rating' : fallback.length === 2 ? 'No peer comparison · Showing strength' :
+    sides[values.indexOf(fallback[0])] === 'w' ? 'White shows strength · No peers' : 'Black shows strength · No peers';
+  footer.replaceChildren(el('span', {class:'acc-elo-label rating-caption'}, caption),
     el('div', {class:'phase-rating-values'}, ...values));
 }
 
-async function selectOverviewRating(mode) {
-  if (S.analyzing) return;
-  if (strengthRequest) {
-    if (mode === 'moves' && !strengthRequest.failed && strengthRequest.positions === S.positions && strengthRequest.batch === S.batchGen) return;
-    strengthRequest = null;
-    ratingEstimates.cancelStrength();
-    refreshOverviewRating();
-  }
-  if (S.settings.ratingMode === mode) return;
-  hideQTip();
+// Strength is a separate view of the same review. Never change the overview's
+// scoring mode, accuracy, saved settings or analysis key to display it.
+let strengthRequest = null;
+function cancelAdvancedStrength() {
+  if (!strengthRequest) return;
+  strengthRequest = null;
+  ratingEstimates.cancelStrength();
+}
+
+function refreshAdvancedStrength() {
+  const pair = UI.stats?.querySelector('#accuracy-page [data-metric="strength"] .advanced-pair');
+  if (!pair || S.analyzing) return;
+  pair.replaceChildren(...strengthCells([S.meSide, S.meSide === 'w' ? 'b' : 'w'], false));
+}
+
+function strengthCells(sides, busy) {
+  const wrap = node => el('div', {class:'advanced-value'}, node);
+  if (busy) return sides.map(() => wrap(accuracyPendingValue()));
   const {positions, bests, batchGen:batch} = S;
-  const complete = !S.blank && !S.analysisError && S.calibrated && scoringEvidenceComplete(bests, S.total, CALIB);
-  if (complete && mode === 'moves' && bests[0]?.calibration?.build === 'nnue'
-      && !ratingEvidenceComplete(positions, bests, S.players, mode, CALIB)) {
-    const plan = ratingSearchPlan(positions, S.players, mode, CALIB, 'nnue');
-    const colors = ['w','b'].filter(c => plan[c] && S.calibrated[c].ratingMoves.length !== S.calibrated[c].moves.length);
-    const job = strengthRequest = {positions, batch, done:0, total:1};
-    refreshOverviewRating();
-    const evidence = await ratingEstimates.strengthEvidence(S, CALIB, colors, () => new Engine(ENGINE_BUILDS.nnue),
-      (done, total) => {
-        if (strengthRequest !== job) return;
-        Object.assign(job, {done, total});
-        updateRatingProgress(done, total);
-      });
-    if (job !== strengthRequest || batch !== S.batchGen || positions !== S.positions || bests !== S.bests || S.analyzing) return;
-    if (!evidence || !ratingEvidenceComplete(positions, evidence, S.players, mode, CALIB)) {
-      job.failed = true;
-      refreshOverviewRating();
-      return;
+  if (S.blank || S.analysisError || !S.calibrated || !CALIB || !scoringEvidenceComplete(bests, S.total, CALIB)) {
+    return sides.map(() => wrap('—'));
+  }
+  if (bests[0]?.calibration?.build === 'nnue' && !ratingEvidenceComplete(positions, bests, S.players, 'moves', CALIB)) {
+    if (!strengthRequest) {
+      const job = strengthRequest = {positions, bests, batch, done:0, total:1};
+      Promise.resolve().then(() => collectAdvancedStrength(job));
     }
+    const job = strengthRequest;
+    if (job.failed) return [el('button', {type:'button', class:'strength-retry', onclick:() => {
+      cancelAdvancedStrength();
+      refreshAdvancedStrength();
+    }}, 'Retry')];
+    return [el('div', {class:'strength-progress'},
+      el('span', {}, 'Calculating strength with Stockfish 18…'),
+      el('progress', {class:'rating-progress', 'aria-label':'Calculating strength', max:job.total, value:job.done}))];
+  }
+  const review = {...S, settings:{...S.settings, ratingMode:'moves'},
+    calibrated:calibratedReview(positions, bests, CALIB, S.players, 'moves')};
+  return sides.map(side => {
+    const value = ratingValue(side, false, {review});
+    value.classList.remove('acc-elo');
+    value.classList.add('acc-stat-value');
+    return wrap(value);
+  });
+}
+
+async function collectAdvancedStrength(job) {
+  const {positions, bests, batch} = job;
+  const current = () => job === strengthRequest && batch === S.batchGen && positions === S.positions &&
+    bests === S.bests && !S.analyzing && S.accuracyPage === 2;
+  if (!current()) return;
+  const plan = ratingSearchPlan(positions, S.players, 'moves', CALIB, 'nnue');
+  const colors = ['w','b'].filter(c => plan[c] && S.calibrated[c].ratingMoves.length !== S.calibrated[c].moves.length);
+  const evidence = await ratingEstimates.strengthEvidence(S, CALIB, colors, () => new Engine(ENGINE_BUILDS.nnue),
+    (done, total) => {
+      if (!current()) return;
+      Object.assign(job, {done, total});
+      updateRatingProgress(done, total);
+    });
+  if (!current()) return;
+  if (!evidence || !ratingEvidenceComplete(positions, evidence, S.players, 'moves', CALIB)) {
+    job.failed = true;
+  } else {
     strengthRequest = null;
     // Keep any lines added in the background while collecting these scores.
     S.bests = bests.map((root, i) => evidence[i]?.ratingEvidence ? {...root, ratingEvidence:evidence[i].ratingEvidence} : root);
+    saveToLibrary();
   }
-  const sameAnalysis = S.analyzedSettingsKey === analysisSettingsKey();
-  S.settings.ratingMode = mode;
-  if (sameAnalysis) S.analyzedSettingsKey = analysisSettingsKey();
-  if (complete) S.calibrated = calibratedReview(positions, S.bests, CALIB, S.players, mode);
-  writeSettings({ratingMode:mode});
-  refreshOverviewRating();
-  // Only a newly completed SF18 search adds evidence worth saving. Toggling
-  // the same scores shouldn't reorder an old game in the library.
-  if (complete && S.bests !== bests) saveToLibrary();
-  if (UI.settings && !UI.settings.hidden) renderSettings();
+  refreshAdvancedStrength();
 }
 
 function renderOriginalStats() {
@@ -8263,11 +8258,7 @@ function calibrationWarning(title, message, remainLabel, recommended = false) {
 }
 // `warn: false` skips the calibration warnings, for a depth the user picked where it is labeled.
 async function setEngineSetting(key, value, {warn = true} = {}) {
-  if (strengthRequest && key === 'ratingMode') {
-    strengthRequest = null;
-    ratingEstimates.cancelStrength();
-    refreshOverviewRating();
-  }
+  if (key === 'ratingMode') cancelAdvancedStrength();
   if (key === 'engineLines' || key === 'classifyLines') value = normalizeEngineLineCount(value);
   const patch = {[key]: value};
   // Selecting analysis lines also selects the candidates shown in the evaluation panel.

@@ -114,10 +114,10 @@ test('SF19 shows a lower-confidence Performance only with enough weighted decisi
   assert.match(doc.querySelector('.match-review').textContent, /Lower confidence.*decisive mistake.*final 4 decisions/i);
   assert.equal(doc.querySelector('.match-estimate').textContent, expected.slice(0,-1));
   doc.querySelector('.match-close').click();
-  await a.call('selectOverviewRating','moves');
+  a.call('setAccuracyPage', 2);
   await waitForRatings(doc);
-  assert.match(buttons()[1].textContent, /^≈ [0-9]+$/);
-  await a.call('selectOverviewRating','context');
+  assert.match(doc.querySelectorAll('[data-metric=strength] .match-count')[1].textContent, /^≈ [0-9]+$/);
+  a.call('setAccuracyPage', 0);
   assert.equal(buttons()[1].textContent, expected);
   // A separate zero-weight decision earlier in the game cannot pad the count.
   setBlack(3);
@@ -128,40 +128,32 @@ test('SF19 shows a lower-confidence Performance only with enough weighted decisi
   assert.equal(fixed.length, searches);
 });
 
-test('Default switches both estimates in place and remembers the Engine preference', async t => {
+test('Estimated rating uses peers, Advanced uses Strength and neither changes the saved review', async t => {
   const {a, S, fixed} = await analyse(t, 'sf19lite', pgn(1250, 1700));
   const doc = a.dom.window.document;
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
-  const choose = mode => doc.querySelector('[data-rating-mode="' + mode + '"]');
-  const ratings = () => [...doc.querySelectorAll('.phase-rating-values .acc-elo')].map(n => [n.dataset.ratingMethod, n.textContent]);
+  const ratings = () => [...doc.querySelectorAll('#accuracy-page [data-rating-method]')].map(n => [n.dataset.ratingMethod, n.textContent]);
   const initial = ratings(), count = fixed.length;
   const peers = estimatePeers(S, await loadPeerModel());
   assert.deepEqual(initial, ['w','b'].map(c => ['context', '≈ ' + Math.round(peers[c].value / 50) * 50]));
-  const keep = [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen];
-  const upper = [...doc.querySelectorAll('.acc-players,.phase-summary,.phase-report')];
-  const html = upper.map(n => n.outerHTML);
-  assert.equal(choose('context').getAttribute('aria-pressed'), 'true');
-  choose('moves').focus();
-  choose('moves').click();
-  await settle();
-  assert.equal(a.store.settings.ratingMode, 'moves');
-  assert.equal(doc.activeElement, choose('moves'));
-  assert.equal(choose('moves').getAttribute('aria-pressed'), 'true');
+  const keep = [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen, S.calibrated, a.call('analysisSettingsKey')];
+  assert.equal(doc.querySelector('.rating-switch'), null);
+  assert.equal(doc.querySelector('.acc-elo-label').textContent, 'Estimated rating');
+  a.call('setAccuracyPage', 2);
+  const info = doc.querySelector('[data-metric=strength] .advanced-info');
+  info.click();
   await waitForRatings(doc);
+  assert.equal(info.getAttribute('aria-expanded'), 'true');
+  assert.equal(doc.querySelector('#advanced-info-strength').hidden, false);
   const predicted = estimateDirect(S, await loadDirectModel(), calibration);
   assert.deepEqual(ratings(), ['w','b'].map(c => ['moves', '≈ ' + Math.round(predicted[c].value / 50) * 50]));
   assert.notDeepEqual(ratings(), initial);
-  assert.ok(upper.every((node, i) => node.isConnected && node.outerHTML === html[i]));
-  [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen].forEach((value,i) => assert.equal(value,keep[i]));
   a.call('setAccuracyPage', 1);
   a.call('setAccuracyPage', 0);
-  assert.equal(choose('moves').getAttribute('aria-pressed'), 'true');
-  choose('moves').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key:'ArrowLeft', bubbles:true}));
-  await settle();
-  assert.equal(doc.activeElement, choose('context'));
-  assert.equal(a.store.settings.ratingMode, 'context');
+  assert.equal(S.settings.ratingMode, 'context');
   assert.deepEqual(ratings(), initial);
   assert.equal(fixed.length, count);
+  [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen, S.calibrated, a.call('analysisSettingsKey')].forEach((value,i) => assert.equal(value,keep[i]));
 });
 
 test('Default identifies mixed and missing peers without changing the saved selection', async t => {
@@ -176,21 +168,23 @@ test('Default identifies mixed and missing peers without changing the saved sele
   assert.equal(S.settings.ratingMode, 'context');
   S.analyzing = true;
   a.call('renderStats');
-  assert.equal(doc.querySelectorAll('.rating-switch button:disabled').length, 2);
+  assert.equal(doc.querySelectorAll('.rating-result .match-count').length, 0);
 });
 
 test('Default requests only missing SF18 scores once, handles failure and cancels stale work', async t => {
   const {a, S} = await analyse(t, 'nnue', pgn(400, 1500));
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
-  const doc = a.dom.window.document, phases = doc.querySelector('.phase-report');
+  const doc = a.dom.window.document, initial = doc.querySelector('.rating-result').textContent;
   let saved, saves = 0;
   a.replace('saveToLibrary', () => {
     saves++;
     saved = {pgn:S.pgn, settingsKey:a.call('analysisSettingsKey'), engineBuild:'nnue', bests:S.bests, evals:S.evals};
   });
-  const select = mode => a.call('selectOverviewRating', mode);
-  await select('moves'); // The test harness rejects unexpected engine creation.
-  assert.match(doc.querySelector('.rating-caption').textContent, /retry/);
+  const open = () => a.call('setAccuracyPage', 2);
+  const close = () => a.call('setAccuracyPage', 0);
+  open(); // The test harness rejects unexpected engine creation.
+  await settle();
+  assert.ok(doc.querySelector('.strength-retry'));
   assert.equal(S.settings.ratingMode, 'context');
   const gate = deferred(), searched = [];
   a.replace('Engine', class {
@@ -204,21 +198,26 @@ test('Default requests only missing SF18 scores once, handles failure and cancel
       });
     }
   });
-  const pending = select('moves');
+  doc.querySelector('.strength-retry').click();
+  await settle();
   assert.equal(doc.querySelector('.rating-progress').max, 10);
-  await select('context');
+  close();
   gate.resolve();
-  await pending;
+  await settle();
+  assert.equal(saves, 0);
   assert.equal(S.settings.ratingMode, 'context');
   searched.length = 0;
-  await select('moves');
-  assert.equal(S.settings.ratingMode, 'moves');
-  assert.equal(S.calibrated.b.ratingMethod, 'moves');
-  assert.equal(phases, doc.querySelector('.phase-report'));
+  open();
+  for(let i=0;i<100 && !saves;i++) await settle();
+  assert.equal(S.settings.ratingMode, 'context');
+  assert.equal(S.calibrated.b.ratingMethod, 'context');
+  assert.equal(doc.querySelectorAll('[data-metric=strength] [data-rating-method=moves]').length, 2);
   assert.deepEqual(searched, [1,3,5,7,9,11,13,15,17,19]);
-  await select('context');
+  close();
+  assert.equal(doc.querySelector('.rating-result').textContent, initial);
   assert.equal(a.call('canRestoreAnalysis', saved), true);
-  await select('moves');
+  open();
+  await settle();
   assert.equal(searched.length, 10);
   assert.equal(saves, 1);
 });

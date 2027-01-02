@@ -159,35 +159,37 @@ try {
     doc.querySelector('[aria-label="Settings"]').click();
     [...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-name')].find(button=>button.textContent==='Engine').click();
     if([...doc.querySelectorAll('.set-sect-head')].some(n=>n.textContent.includes('Estimated rating')))throw Error('Obsolete mode selector');
-    const labels=[...doc.querySelectorAll('.rating-switch button')].map(button=>button.textContent);
-    if(JSON.stringify(labels)!==JSON.stringify(['Performance','Strength']))throw Error('Rating options missing for '+key);
+    if(doc.querySelector('.rating-switch')||doc.querySelector('.rating-result .acc-elo-label')?.textContent!=='Estimated rating')
+      throw Error('Expected a single Estimated rating section for '+key);
     if(JSON.stringify([...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-name')].map(tab=>tab.textContent))!==JSON.stringify(['Visual','Engine','Review & Coach','Sound','Developer tools']))throw Error('Settings tabs changed');
     if(doc.querySelector('#conceptsMount'))throw Error('Retired concept panel present');
-    // Check both the DOM and the actual analysis batch.
     const batch=frame.contentWindow.__smokeRatingBatch();
-    const top=doc.querySelector('.phase-summary');
-    for(const mode of ['moves','context']) {
-      doc.querySelector('[data-rating-mode="'+mode+'"]').click();
+    let initial;
+    for(const mode of ['context','moves','context']) {
+      const advanced=mode==='moves';
+      doc.querySelector(advanced?'#accuracy-tab-2':'#accuracy-tab-0').click();
+      const page=doc.querySelector('#accuracy-page');
+      if(advanced){
+        const row=page.querySelector('.advanced-row');
+        if(row?.dataset.metric!=='strength')throw Error('Missing Strength row');
+        row.querySelector('.advanced-info').click();
+        if(row.querySelector('.advanced-explainer').hidden)throw Error('Missing Strength explanation');
+      }
       let values;
       for(let i=0;i<350;i++) {
         await wait(100);
-        values=[...doc.querySelectorAll('.rating-result [data-rating-method]')];
+        values=[...doc.querySelectorAll('#accuracy-page [data-rating-method]')];
         if(values.length===2&&values.every(n=>n.dataset.ratingMethod===mode&&n.textContent.startsWith('≈ ')))break;
       }
-      // The footer renders immediately. Storage commits asynchronously under a lock.
-      let stored=(await browserAPI.storage.local.get('settings')).settings;
-      for(let i=0;i<30&&stored.ratingMode!==mode;i++){
-        await wait(100);
-        stored=(await browserAPI.storage.local.get('settings')).settings;
-      }
-      if(stored.ratingMode!==mode||doc.querySelector('.rating-switch [aria-pressed=true]')?.dataset.ratingMode!==mode)
-        throw Error('Rating mode did not persist for '+key+' '+JSON.stringify({mode,stored:stored.ratingMode,footer:doc.querySelector('.rating-result')?.textContent}));
       const currentBatch=frame.contentWindow.__smokeRatingBatch();
-      if(values.length!==2||!values.every(n=>n.dataset.ratingMethod===mode&&n.textContent.startsWith('≈ '))||!top.isConnected||batch!==currentBatch)
-        throw Error('Rating switch or analysis reuse failed for '+key+' '+JSON.stringify({mode,batch,currentBatch,topConnected:top.isConnected,ratings:values.map(n=>[n.dataset.ratingMethod,n.textContent,n.getAttribute('aria-description')])}));
-      await report({step:'real-rating-mode',key,mode,ratings:values.map(n=>n.textContent)});
+      const ratings=values.map(n=>n.textContent);
+      if(values.length!==2||!values.every(n=>n.dataset.ratingMethod===mode&&n.textContent.startsWith('≈ '))||batch!==currentBatch)
+        throw Error('Rating view or analysis reuse failed for '+key+' '+JSON.stringify({mode,batch,currentBatch,ratings}));
+      if(!advanced&&initial&&JSON.stringify(initial)!==JSON.stringify(ratings))throw Error('Strength changed Estimated rating');
+      initial??=ratings;
+      await report({step:'real-rating-mode',key,mode,ratings});
     }
-    await report({step:'rating-controls',key,labels,persistedModes:['moves','context']});
+    await report({step:'rating-controls',key,overview:'Estimated rating',advanced:'Strength'});
     if(key==='nnue') {
       // Reproduce a slow early search deterministically in the isolated copy.
       // The real engine run above supplies results; no production exports change.
