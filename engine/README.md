@@ -21,12 +21,20 @@ Both bundled engines are Lite builds. A review uses one build throughout. The de
 SF18 search uses depth 16 and Hash 16. SF19 Lite uses 20,000 nodes and Hash 32
 for scoring, even if the depth setting for alternatives or live analysis changes.
 
-With two lines (default) or three, the same review workers search alternatives at
-the selected depth with MultiPV and Hash 16. The review finishes after those
-checks so Great moves are available at first save. Numerical scores still come
-from the calibrated single-line search. Saved reviews can reuse valid lines
-and fill missing ones. One line skips the full alternatives pass. Separate
-sacrifice checks for Brilliant can continue after the review finishes.
+The default interactive SF19 two-line review opens and saves after scoring.
+The Great classifier identifies positions that need a runner-up. One private
+worker checks these positions at the selected depth with the game history,
+a cold search and Hash 16. Sacrifice verification follows. The Engine panel
+requests the visible position independently and reuses completed variations.
+Opening a saved game validates its cached lines and resumes missing checks.
+Advanced can request all remaining variations with progress and cancellation.
+See the [scheduling comparison](../docs/benchmarks/2027-01-02-review-priority/README.md)
+for the earlier prototype, which waited for Great before opening the review.
+
+With SF18, three lines or a running bulk import, a multi-line batch still
+prepares all alternatives before completion. One line skips Great checks.
+Separate Brilliant verification may continue after scoring in any mode.
+Numerical results always use the calibrated single-line search.
 
 Both builds use the same published accuracy formula, fitted on SF18 centipawn
 and mate scores. Move labels still use separate outcome curves. **Performance**

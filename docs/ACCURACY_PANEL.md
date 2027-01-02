@@ -62,13 +62,17 @@ analysis they show a neutral pending state. Custom category names apply when the
 overview renders. Accessible card labels include player, phase, exact percentage,
 category and the number of scored decisions.
 
-Engine settings default to one analysis line. The review uses that line for
-scoring and skips the background search for alternatives. Selecting two or three
-lines enables Great detection and the Only moves found statistic. One background worker
-with a 16 MB hash searches at the selected depth with the full game history.
-The worker rests for at least three times each search duration, yields on keyboard,
-pointer and scroll input, and pauses while hidden or while foreground analysis or
-practice is active. Only completed, exact alternatives at a common depth can
+The default two-line Stockfish 19 Lite review opens after the scoring pass.
+A dot on Quality and an ellipsis in an unconfirmed Great count indicate
+outstanding checks. Select the retry arrow if a check fails. The visible
+position gets priority over the private worker, which checks potential
+Great moves and then sacrifices. The worker yields to foreground analysis
+and pauses in hidden tabs and during practice. Opening a partial review
+resumes missing checks. Ordinary variations load when visited.
+
+One line disables Great detection. Three lines, multi-line SF18 reviews
+and multi-line bulk imports prepare all alternatives before completion.
+Only completed, exact alternatives at a common depth can
 certify Great. New categories update Quality counts, move labels and board badges,
 and are saved with the review. Accuracy and estimated rating retain their original
 single-line scoring evidence. Changing the analysis-line count does not repeat
@@ -218,7 +222,9 @@ Quality page and the five-decision window hardly varied between games.
   versus a second easy win from counting as a unique chance. A missing
   or invalid pair anywhere in a player's eligible decisions leaves their
   statistic unavailable. A private Brilliant check doesn't fill that gap.
-  Neither measure changes the engine searches, accuracy model or rating.
+  In the default interactive review, choose **Calculate** to check all
+  remaining positions for both players. **Cancel** retains completed work.
+  Neither measure changes the accuracy model or rating.
 
 To try the turning point link, use Stockfish 19 Lite with one analysis line
 and review `1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Ba6 bxa6 *`.

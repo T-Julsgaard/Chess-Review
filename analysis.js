@@ -197,7 +197,7 @@ const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 const ACCURACY_INFO = "Both engines use the published public-data move-quality model, calibrated with SF18 at depth 16, hash 16 MB and maximum strength. SF19 Lite applies the same model to its fixed-node evaluations. Custom settings still produce accuracy estimates, with less validation. Forced moves are excluded and opening moves are included. Annotations do not alter accuracy. Scores are estimates, not official platform scores.";
 // Explanations for the engine settings (shown on hover, same tooltip as the accuracy panel).
 const ENGINE_INFO = {
-  classifyLines: "With two or three lines, Stockfish checks alternatives for Great moves before the review finishes. More lines take longer. Accuracy and rating scores stay unchanged.",
+  classifyLines: "Two or three lines enable Great moves. With two lines, Stockfish 19 Lite checks them in the background. Accuracy and rating scores stay unchanged.",
   engineDepth:   "How many plies (half-moves) deep Stockfish searches each position. Higher depth gives more accurate evaluations and fewer false mistakes, but takes longer.",
   engineWorkers: "Number of Stockfish instances analysing positions in parallel. The default uses available CPU cores, up to four workers. Your selection is respected; if a worker fails to start, the review continues with the workers that did start. Search depth and scoring settings stay the same.",
   fastAnalysis:  "Trades quality for speed: the classification pass uses fewer engine lines. ~1.3×/1.6× faster, but evals shift slightly and clean games can pick up a few false inaccuracies.",
@@ -830,7 +830,7 @@ function playWrongSound() {
 const S = {
   pgn: "", headers: {}, meta: {}, blank: false,
   positions: [], clocks: [], evals: [], bests: [],
-  classif: [], accMove: [], moveGrades: [], searchPreviews: [], _sacCache: [], _offers: [], _forcedCache: [], brilliantChecks: [], offerChecks: [],
+  classif: [], accMove: [], moveGrades: [], searchPreviews: [], _sacCache: [], _offers: [], _forcedCache: [], brilliantChecks: [], offerChecks: [], greatChecks: [],
   players: { w: {}, b: {} }, meSide: "w",
   // Both accuracy aliases use the active engine's scorer, independent of annotations.
   acc: { w: null, b: null }, accElo: { w: null, b: null }, counts: { w: {}, b: {} },
@@ -1387,6 +1387,11 @@ function annotationRoot(index, state = S, brilliant = false) {
 // unknown; retain the ordinary category without scheduling more engine searches.
 function onlyGoodReply(i, state) {
   const root = annotationRoot(i - 1, state), move = state.positions[i];
+  // This is the classifier's actual Great gate. Recompute pending roots from
+  // the evidence on every pass, including after restoring a partial review.
+  if (state.settings.classifyLines === 2 && root === state.bests[i - 1] && root?.lines?.length === 1) {
+    state.greatChecks.push(i - 1);
+  }
   // Mating lines have separate classifications. A streamed after-position
   // with only a bound cannot establish that the played reply was good.
   if (!Number.isFinite(root?.lines?.[0]?.score?.cp) || root.lines[0].score.mate != null) return false;
@@ -1602,6 +1607,7 @@ function classifyLine(state) {
   state.accMove = new Array(N + 1).fill(null);
   state.moveGrades = new Array(N + 1).fill(null);
   state.annotationEvidence = new Array(N + 1).fill(null);
+  state.greatChecks = [];
   state.brilliantChecks = [];
   state.offerChecks = [];
   if (!state._sacCache || state._sacCache.length !== N + 1) {
@@ -4815,9 +4821,15 @@ function startCoachIdle() {
   };
   tick();
 }
+// The standard interactive SF19 review releases the board after scoring.
+// Imports need a complete record before the queue replaces the current game.
+function progressiveReview(build = S.activeEngineBuild) {
+  return build === 'sf19lite' && S.settings.enginePath === build && S.settings.classifyLines === 2
+    && !libraryImport?.running();
+}
 function reviewCompleted() {
   const done = S.completed ?? S.progress;
-  if (!S.analyzing || S.settings.classifyLines < 2) return done;
+  if (!S.analyzing || S.settings.classifyLines < 2 || progressiveReview(S.activeEngineBuild || S.settings.enginePath)) return done;
   // Each pass contributes half of the progress bar. Board navigation and the
   // move counter in the library still follow the actual scored positions.
   const fraction = S.lineWork ? S.lineWork.done / S.lineWork.total : 0;
@@ -4825,7 +4837,7 @@ function reviewCompleted() {
 }
 function analysisProgressText() {
   // Show actual search counts across both passes, including the initial position.
-  if (S.settings.classifyLines > 1) {
+  if (S.settings.classifyLines > 1 && !progressiveReview(S.activeEngineBuild || S.settings.enginePath)) {
     const positions = S.total + 1;
     const scored = S.completed + (S.bests[0] ? 1 : 0);
     const remaining = S.lineWork ? S.lineWork.total - S.lineWork.done : positions;
@@ -5350,6 +5362,36 @@ function showPendingOffers(buttons = UI.stats?.querySelectorAll('[data-offer-sid
     }
   }
 }
+function showGreatChecks(buttons = UI.stats?.querySelectorAll('[data-great-side]')) {
+  const pending = !S.analyzing && !S.analysisError && progressiveReview() && S.greatChecks.length;
+  const failed = pending && panelWarmJob?.priority && panelWarmJob.finished;
+  const label = i18n.workspace(failed ? 'Retry' : 'Checking Great moves…');
+  const tab = UI.stats?.querySelector('#accuracy-tab-1');
+  if (tab) {
+    tab.classList.toggle('checking-great', !!pending);
+    if (pending) tab.title = label;
+    else tab.removeAttribute('title');
+  }
+  for (const button of buttons || []) {
+    const side = button.dataset.greatSide;
+    const checking = pending && S.greatChecks.some(i => S.positions[i + 1]?.color === side);
+    const count = S.counts[side].great || 0;
+    const retry = !!(checking && failed);
+    button.toggleAttribute('data-retry-great', retry);
+    button.textContent = retry ? '↻' : checking && !count ? '…' : count;
+    button.disabled = !count && !retry;
+    button.classList.toggle('zero', !count && !checking);
+    if (checking) {
+      button.title = label;
+      button.setAttribute('aria-label', S.players[side].name + ' · ' + (count ? count + ' · ' : '') + label);
+    } else {
+      button.removeAttribute('title');
+      button.setAttribute('aria-label', S.players[side].name + ': ' + count + ' ' + categoryName('great') + ' moves. Cycle through moves.');
+    }
+    if (checking && !retry) button.setAttribute('aria-busy', 'true');
+    else button.removeAttribute('aria-busy');
+  }
+}
 function qualityRow(k, sides, rows) {
   // Only numeric counters participate in live updates. At one line the entire
   // Great row is a single action, including the two unavailable counts.
@@ -5365,12 +5407,20 @@ function qualityRow(k, sides, rows) {
     const sideClass = i === 0 ? 'ct left' : 'ct';
     return el('button', {type: 'button', class: sideClass + (count ? '' : ' zero'),
       disabled: !count, 'aria-label': S.players[side].name + ': ' + count + ' ' + categoryName(k) + ' moves. Cycle through moves.',
-      onclick: event => { if (event.detail) event.currentTarget.blur(); jumpToCategory(side, k); }}, count);
+      onclick: event => {
+        if (event.detail) event.currentTarget.blur();
+        if (event.currentTarget.hasAttribute('data-retry-great')) {
+          stopPanelPrecalculation(); schedulePanelPrecalculation();
+        } else jumpToCategory(side, k);
+      }}, count);
   });
   rows[k] = counts;
   if (k === 'brilliant') {
     counts.forEach((button, i) => button.dataset.offerSide = sides[i]);
     showPendingOffers(counts);
+  } else if (k === 'great') {
+    counts.forEach((button, i) => button.dataset.greatSide = sides[i]);
+    showGreatChecks(counts);
   }
   return el('div', {class: 'qbreak-row', style: {'--quality-color': QUALITY[k].color}},
     counts[0], categoryLabel(k), counts[1]);
@@ -5457,6 +5507,30 @@ function toggleStarredStat(id) {
   row?.querySelector('.advanced-star')?.focus({preventScroll: true});
   row?.scrollIntoView?.({block: 'nearest'});
 }
+function updateFullReviewControl(button = UI.stats?.querySelector('.advanced-calculate')) {
+  if (!button) return;
+  const job = panelWarmJob;
+  const fill = job?.fill;
+  const action = fill && !job.finished ? 'Cancel' : fill && fill.done < fill.indices.length ? 'Retry' : 'Calculate';
+  button.textContent = i18n.workspace(action) + (action === 'Cancel' ? ' · ' + fill.done + '/' + fill.indices.length : '');
+}
+function toggleFullReview() {
+  if (S.analyzing || S.analysisError || !progressiveReview()) return;
+  const job = panelWarmJob;
+  if (job?.fill && !job.finished) {
+    stopPanelPrecalculation();
+    refreshGameStatistics();
+    if (job.dirty) saveToLibrary();
+    schedulePanelPrecalculation();
+    renderEngineCurrent();
+  } else {
+    const indices = missingReviewLines(2);
+    if (!indices.length) return;
+    schedulePanelPrecalculation({indices, done:0});
+  }
+  renderStats();
+  UI.stats.querySelector('.advanced-calculate')?.focus({preventScroll:true});
+}
 function renderModernAdvanced(sides, busy) {
   const stats = sides.map(side => S.gameStats?.[side]);
   const decimal = value => value == null ? null : value.toFixed(1);
@@ -5495,6 +5569,14 @@ function renderModernAdvanced(sides, busy) {
     const on = starred.includes(id);
     const star = el('button', {class: 'advanced-star' + (on ? ' on' : ''), type: 'button', 'aria-pressed': String(on),
       'aria-label': (on ? 'Unstar ' : 'Star ') + label, onclick: () => toggleStarredStat(id)}, on ? '★' : '☆');
+    if (id === 'only-moves' && !busy && !S.analysisError && progressiveReview()
+      && (panelWarmJob?.fill && !panelWarmJob.finished || stats.some(stat => stat && !stat.critical) && missingReviewLines(2).length)) {
+      const button = el('button', {class:'advanced-calculate', type:'button', onclick:toggleFullReview,
+        'aria-describedby':description.id});
+      updateFullReviewControl(button);
+      description.append(' ', i18n.workspace('This checks all remaining positions for both players. You can cancel and resume later.'));
+      cells = [button];
+    }
     const section = el('section', {class: 'advanced-row' + (on ? ' starred' : ''), 'data-metric': id, 'aria-label': label},
       el('div', {class: 'advanced-label'}, star, el('span', {}, label), info),
       el('div', {class: 'advanced-pair'}, ...cells), description);
@@ -5691,6 +5773,7 @@ function renderStats() {
   statsRefs = busy ? {design, page, rows} : null;
   if (UI.canvas.classList.contains('full-hd-reference')) applyLayout();
   accuracyNavigation?.sync(page);
+  showGreatChecks();
   scheduleAccuracyFit();
   // Saved reviews open with their full results. Live reviews have already shown
   // their phases, so finishing must not count those scores up from zero again.
@@ -6600,7 +6683,7 @@ let backgroundActivityBound = false, backgroundInteractionAt = 0;
 function pauseBackgroundAnalysis() {
   backgroundInteractionAt = Date.now();
   const job = panelWarmJob;
-  if (job?.pending) {
+  if (job?.pending && !(job.priority && job.idx === S.idx && !document.hidden)) {
     job.interrupted = true;
     job.engine?.cancelPending(); job.engine?.stop();
   }
@@ -6636,7 +6719,7 @@ function validCandidateLines(i, count, result) {
 }
 function rememberAnnotationSearch(i, key, count, result, refresh = true) {
   const root = S.bests[i];
-  if ((S.settings.classifyLines <= 1 && !S.brilliantChecks.includes(i)) || !root || i > S.total || (refresh && i === S.total)
+  if ((S.settings.classifyLines <= 1 && !S.brilliantChecks.includes(i)) || !root || i > S.total || (refresh && i === S.total && !progressiveReview())
     || key !== panelContextKey(i) || count < 2) return false;
   // At reduced skill the UCI bestmove can be a deliberately weaker choice
   // outside MultiPV. Rank alternatives by the exact first PV, retaining the
@@ -6651,21 +6734,28 @@ function rememberAnnotationSearch(i, key, count, result, refresh = true) {
   const lines = validCandidateLines(i, count, result);
   if (!lines) return false;
   root.annotationSearch = {key, count, result: {...result, lines}};
-  if (refresh && i < S.total) refreshAnnotations(i);
+  if (refresh && i < S.total) {
+    // Exploring an ordinary variation should not rewrite or reorder the library.
+    // Keep it in memory and include it with the next review checkpoint.
+    const checkpoint = progressiveReview() && S.greatChecks.includes(i);
+    const saved = refreshAnnotations(i);
+    if (checkpoint && !saved) saveToLibrary();
+  }
   return true;
 }
 function refreshAnnotations(i) {
   const criticalBefore = JSON.stringify(['w', 'b'].map(side => S.gameStats?.[side]?.critical));
-  if (S.offerChecks.includes(i) || S.brilliantChecks.includes(i)
+  if (S.greatChecks?.includes(i) || S.offerChecks.includes(i) || S.brilliantChecks.includes(i)
     || ['best', 'excellent', 'great', 'brilliant'].includes(S.classif[i + 1])) {
     const before = JSON.stringify({classif: S.classif, grades: S.moveGrades});
     computeDerived();
     showPendingOffers();
+    showGreatChecks();
     if (before !== JSON.stringify({classif: S.classif, grades: S.moveGrades})) {
       if (S.analysisMode) classifyVariationMoves();
       paintBoard(); renderBestArrow(); renderReview(); renderStats(); renderGraph(); renderMoves();
       saveToLibrary();
-      return;
+      return true;
     }
   } else refreshGameStatistics();
   // The Advanced page's only-move figure waits for every decision's second line.
@@ -6705,6 +6795,68 @@ async function checkOffers(job, positions) {
   }
   if (!job.cancelled) await job.engine.setOptions({Hash:16, 'Skill Level':S.settings.engineSkill, UCI_ShowWDL:false});
 }
+// Great candidates run first on one private worker. Foreground navigation
+// owns the visible position. Only an explicit Advanced request fills the rest.
+async function runPriorityChecks(job, positions) {
+  const active = () => !job.cancelled && S.positions === positions && !S.analyzing
+    && progressiveReview() && job.generation === S.batchGen;
+  async function search(i, fill) {
+    const key = panelContextKey(i);
+    while (active() && (!fill || job.fill)) {
+      const extra = S.bests[i]?.annotationSearch;
+      if (extra?.key === key && extra.count >= 2) return;
+      if (backgroundAnalysisBusy()) {
+        if (!await waitForBackgroundAnalysis(job, 250)) return;
+        continue;
+      }
+      if (!job.engine) {
+        job.engine = await createEngine({Threads:1, Hash:16, 'Skill Level':S.settings.engineSkill, UCI_ShowWDL:false}, 'sf19lite');
+        if (job.engine.buildKey !== 'sf19lite') throw Error('Review engine changed');
+        continue;
+      }
+      if (panelContextKey(i) !== key) return;
+      job.idx = i;
+      job.interrupted = false;
+      job.pending = job.engine.analyse(positions[i].fen, reviewDepth(), 2, searchHistory(positions, i), null, {cold:true});
+      let result;
+      try { result = await job.pending; }
+      catch (error) { if (!job.interrupted) throw error; }
+      finally { job.idx = null; job.pending = null; }
+      if (!active() || panelContextKey(i) !== key) return;
+      if (job.interrupted) continue;
+      if (!rememberAnnotationSearch(i, key, 2, result, false)) throw Error('Incomplete review lines');
+      rememberPanelLines(i, key, 2, result.lines);
+      // A category change already checkpoints all previous results.
+      const saved = !fill && refreshAnnotations(i);
+      job.dirty = !saved;
+      if (S.idx === i && !S.analysisMode) renderEngineCurrent();
+      return;
+    }
+  }
+  for (const i of [...S.greatChecks]) {
+    if (!active()) return;
+    await search(i, false);
+  }
+  if (!active()) return;
+  if (S.offerChecks.length) {
+    // Offer verification has a separate hash size and search protocol.
+    job.engine?.terminate(); job.engine = null;
+    await checkOffers(job, positions);
+  }
+  if (!active()) return;
+  for (const i of [...S.brilliantChecks]) {
+    if (!active()) return;
+    await search(i, false);
+  }
+  if (!active() || !job.fill) return;
+  for (const i of job.fill.indices) {
+    if (!active()) return;
+    await search(i, true);
+    if (!active()) return;
+    job.fill.done++;
+    updateFullReviewControl();
+  }
+}
 function stopPanelPrecalculation() {
   if (!panelWarmJob) return;
   panelWarmJob.cancelled = true;
@@ -6713,22 +6865,30 @@ function stopPanelPrecalculation() {
   panelWarmJob.engine?.terminate();
   panelWarmJob = null;
   showPendingOffers();
+  showGreatChecks();
 }
-function schedulePanelPrecalculation() {
+function schedulePanelPrecalculation(fill = null) {
   const panelCount = Math.max(enginePanelLineCount(), S.settings.classifyLines || 1);
+  const priority = progressiveReview();
   const targeted = panelCount === 1 && !S._panelNeedsLive;
   if (S.blank || S.analyzing || S.analysisError || (targeted && !S.brilliantChecks.length && !S.offerChecks.length)) return;
   const context = JSON.stringify([S.batchGen, S.pgn, panelContextKey(0), panelCount, S.settings.classifyLines]);
-  const retry = panelWarmJob?.finished && (S.offerChecks.length || S.brilliantChecks.length);
+  if (priority && !fill && !S.greatChecks.length && !S.offerChecks.length && !S.brilliantChecks.length) return;
+  const retry = fill || panelWarmJob?.finished && !priority && (S.offerChecks.length || S.brilliantChecks.length);
   if (panelWarmJob?.context === context && !retry) return;
   stopPanelPrecalculation();
-  const job = {context, cancelled: false, engine: null, idx: null, pending: null, interrupted: false, dirty: false};
+  const job = {context, priority, fill, generation:S.batchGen, cancelled: false, engine: null, idx: null, pending: null, interrupted: false, dirty: false};
   panelWarmJob = job;
   showPendingOffers();
+  showGreatChecks();
   const positions = S.positions;
   // Let the foreground request claim the visible position first. Statistics never await this job.
   job.timer = setTimeout(() => { job.promise = (async () => {
     try {
+      if (priority) {
+        await runPriorityChecks(job, positions);
+        return;
+      }
       if (!await waitForBackgroundAnalysis(job, 500)) return;
       await checkOffers(job, positions);
       if (job.cancelled || S.positions !== positions || S.analyzing) return;
@@ -6789,7 +6949,14 @@ function schedulePanelPrecalculation() {
     finally {
       job.engine?.terminate(); job.engine = null; job.idx = null; job.pending = null;
       job.finished = true;
-      if (panelWarmJob === job) showPendingOffers();
+      if (panelWarmJob === job) {
+        showPendingOffers();
+        showGreatChecks();
+        if (job.fill) {
+          refreshGameStatistics();
+          renderStats();
+        }
+      }
       if (job.dirty && !job.cancelled && S.positions === positions) saveToLibrary();
     }
   })(); }, 0);
@@ -6813,7 +6980,9 @@ async function requestPanelLines() {
   if (stored.lines.length >= want && !S._panelNeedsLive) return;
   if (cachedPanelLines()?.count >= want) return; // includes forced positions with fewer legal moves
   if (S._panelRequest?.key === key) return S._panelRequest.promise;
-  if (panelWarmJob?.idx === i && panelWarmJob.pending) return panelWarmJob.pending;
+  if (panelWarmJob?.idx === i && panelWarmJob.pending && !panelWarmJob.interrupted) {
+    return panelWarmJob.pending.catch(() => null);
+  }
   const fen = S.positions[i].fen;
   if (terminalScore(fen)) return;
   const token = ++S.panelToken;
@@ -6826,10 +6995,13 @@ async function requestPanelLines() {
     const eng = await ensureLiveEngine();
     if (token !== S.panelToken || S.analysisMode || panelContextKey() !== key) return;
     eng.cancelPending(); eng.stop();
-    const res = await eng.analyse(fen, reviewDepth(), want, searchHistory(S.positions, i));
+    const priority = progressiveReview();
+    const res = await eng.analyse(fen, reviewDepth(), want, searchHistory(S.positions, i), null, {cold:priority});
     if (token !== S.panelToken || S.idx !== i || S.analysisMode || panelContextKey() !== key) return;
+    const strict = priority && want === 2;
+    if (strict && !rememberAnnotationSearch(i, key, want, res)) return;
     S._panelCache = rememberPanelLines(i, key, want, res.lines);
-    rememberAnnotationSearch(i, key, want, res);
+    if (!strict) rememberAnnotationSearch(i, key, want, res);
     // Clear before rendering so a failed/uncacheable result cannot leave stale ownership.
     if (S._panelRequest === entry) S._panelRequest = null;
     renderEngine(res.lines);
@@ -9873,7 +10045,7 @@ function missingReviewLines(count) {
 
 async function completeReviewLines(engines, gen, selectedBuild) {
   const active = () => gen === S.batchGen && S.analyzing && selectedBuild === S.settings.enginePath;
-  while (active() && S.settings.classifyLines > 1) {
+  while (active() && S.settings.classifyLines > 1 && !progressiveReview()) {
     const count = S.settings.classifyLines, depth = reviewDepth(), context = panelContextKey(0);
     const current = () => active() && count === S.settings.classifyLines && context === panelContextKey(0);
     const indices = missingReviewLines(count);
@@ -10029,7 +10201,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   const runPgn = S.pgn, runPositions = S.bests.filter(best => !best).length, runStarted = performance.now();
   try {
     await Promise.all(engines.map((e) => worker(e)));
-    await completeReviewLines(engines, gen, scoringSettings.enginePath);
+    if (!progressiveReview(build)) await completeReviewLines(engines, gen, scoringSettings.enginePath);
     // A build switch schedules a fresh pool after a short debounce. Never save
     // the old pool's scores or candidates under the newly selected engine.
     if (scoringSettings.enginePath !== S.settings.enginePath) return;
@@ -10208,7 +10380,9 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
     S.analyzedMultipv = saved.multipv || null;
     S.activeEngineBuild = saved.engineBuild || S.settings.enginePath;
     S.analyzedSettingsKey = analysisSettingsKey();
-    S.analyzing = missingReviewLines(S.settings.classifyLines).length > 0;
+    // Validate and hydrate any saved variations even for a progressive review.
+    const missing = missingReviewLines(S.settings.classifyLines);
+    S.analyzing = missing.length > 0 && !progressiveReview();
     S.progress = S.total;
     S.completed = S.total;
   }
@@ -10222,7 +10396,10 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   rememberReviewJob();
   if (!restored) startAnalysis();
   else if (S.analyzing) startAnalysis({preserveCompleted:true});
-  else syncRestoredBrilliants();
+  else {
+    if (progressiveReview()) schedulePanelPrecalculation();
+    syncRestoredBrilliants();
+  }
   if(wasBlank)initTabZoom();
 }
 

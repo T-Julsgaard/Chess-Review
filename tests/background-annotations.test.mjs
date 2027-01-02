@@ -48,7 +48,7 @@ test('selecting one line skips the background pass', t => {
   const doc = a.dom.window.document;
   assert.equal(doc.querySelector('[data-setting="classifyLines"].on').dataset.value, '1');
   assert.doesNotMatch(doc.querySelector('#settings').textContent, /Results appear after the first/);
-  assert.match(a.run('ENGINE_INFO.classifyLines'), /before the review finishes/);
+  assert.match(a.run('ENGINE_INFO.classifyLines'), /checks them in the background/);
   assert.doesNotMatch(doc.querySelector('#settings').textContent, /require 1 analysis line/);
   for (const count of [1, 2, 3]) {
     const legacy = {enginePath: 'nnue', classifyLines: count};
@@ -366,4 +366,145 @@ test('a reduced skill choice outside the ranked lines leaves scoring and full-st
   assert.equal(S.bests[2].annotationSearch.result.bestmove, 'g1f3');
   assert.equal(numbers(S), before);
   assert.ok(!a.call('missingReviewLines', 2).includes(2));
+});
+
+function progressive(t) {
+  const a = review(t, {enginePath:'sf19lite', classifyLines:2, engineLines:2, engineWorkers:1, accuracyDesign:'phases-modern'});
+  const S = a.state;
+  S.activeEngineBuild = 'sf19lite';
+  S.bests.forEach((root, i) => {
+    root.calibration = {build:'sf19lite', version:a.context.__publicCalibration.version, nodes:20000};
+    root.lines = result(a, i, 1).lines;
+  });
+  fastBackground(a);
+  a.call('computeDerived');
+  S.analyzedSettingsKey = a.call('analysisSettingsKey');
+  a.replace('analyseCalibratedPosition', () => { throw Error('Must retain existing scores'); });
+  a.replace('saveToLibrary', () => {});
+  a.originalRequest = a.run('requestPanelLines');
+  a.replace('requestPanelLines', () => {});
+  return a;
+}
+function privateWorker(a, respond) {
+  a.replace('createEngine', async () => ({...fakeEngine((_fen, depth, count, history, _, config) =>
+    respond(history.moves.length, depth, count, config)), buildKey:'sf19lite'}));
+}
+
+test('interactive SF19 releases scores before checking Great, with no automatic full pass', async t => {
+  const a = progressive(t), S = a.state, before = numbers(S), gate = deferred(), calls = [], saves = [];
+  privateWorker(a, (i, depth, count, config) => {
+    calls.push([i, depth, count, config.cold]); return gate.promise;
+  });
+  a.replace('saveToLibrary', () => saves.push(S.classif[3]));
+  await a.call('startAnalysis', {preserveCompleted:true});
+  await begin(a);
+  assert.equal(S.analyzing, false);
+  assert.deepEqual(saves, ['best']);
+  assert.deepEqual(calls, [[2, S.settings.engineDepth, 2, true]]);
+  const doc = a.dom.window.document;
+  assert.equal(doc.querySelector('[data-great-side=w]').textContent, '…');
+  assert.equal(doc.querySelector('[data-great-side=b]').textContent, '0');
+  assert.equal(doc.querySelector('#accuracy-tab-1').title, 'Checking Great moves…');
+  gate.resolve(result(a, 2)); await a.run('panelWarmJob.promise');
+  assert.equal(doc.querySelector('[data-great-side=w]').textContent, '1');
+  assert.equal(doc.querySelector('#accuracy-tab-1').title, '');
+  assert.equal(saves.at(-1), 'great');
+  assert.equal(numbers(S), before);
+  assert.equal(calls.length, 1);
+});
+
+test('SF19 partial saves reopen without re-running scores or unrelated lines', async t => {
+  const a = progressive(t), S = a.state, searches = [];
+  privateWorker(a, i => { searches.push(i); return result(a, i); });
+  const reopen = async () => {
+    const saved = {pgn:S.pgn, settingsKey:a.call('analysisSettingsKey'), engineBuild:'sf19lite',
+      bests:structuredClone(S.bests), evals:structuredClone(S.evals)};
+    await a.call('applyGame', {pgn:saved.pgn, meta:{gameId:'progressive'}, analysis:saved});
+    assert.equal(S.restoredAnalysis, true);
+    assert.equal(S.analyzing, false);
+    await begin(a); await a.run('panelWarmJob?.promise');
+  };
+  await reopen(); await reopen();
+  assert.equal(S.classif[3], 'great');
+  assert.deepEqual(searches, [2]);
+  assert.equal(a.call('cachedPanelLines', 2).count, 2);
+  assert.equal(a.call('missingReviewLines', 2).length, 3);
+});
+
+test('an incomplete candidate offers retry and never certifies a zero or a Great', async t => {
+  const a = progressive(t), S = a.state;
+  privateWorker(a, i => result(a, i, 1));
+  a.call('schedulePanelPrecalculation'); await begin(a); await a.run('panelWarmJob.promise');
+  const retry = a.dom.window.document.querySelector('[data-retry-great]');
+  assert.equal(retry.title, 'Retry');
+  assert.equal(S.classif[3], 'best');
+  assert.equal(S.bests[2].annotationSearch, undefined);
+  privateWorker(a, i => result(a, i));
+  retry.click(); await begin(a); await a.run('panelWarmJob.promise');
+  assert.equal(S.classif[3], 'great');
+  assert.equal(a.dom.window.document.querySelector('[data-retry-great]'), null);
+});
+
+test('Advanced fills only on request, supports cancel and resumes missing positions', async t => {
+  const a = progressive(t), S = a.state, searches = [], before = numbers(S), gate = deferred();
+  privateWorker(a, i => { searches.push(i); return i === 1 ? gate.promise : result(a, i); });
+  a.call('schedulePanelPrecalculation'); await begin(a); await a.run('panelWarmJob.promise');
+  a.call('setAccuracyPage', 2);
+  const control = () => a.dom.window.document.querySelector('.advanced-calculate');
+  assert.equal(control().textContent, 'Calculate');
+  assert.deepEqual(searches, [2]);
+  control().click(); await begin(a);
+  const running = a.run('panelWarmJob.promise');
+  assert.match(control().textContent, /Cancel.*1\/3/);
+  control().click(); gate.resolve(result(a, 1)); await running;
+  assert.ok(!S.bests[1].annotationSearch);
+  assert.ok(!S.gameStats.w.critical || !S.gameStats.b.critical);
+  control().click(); await begin(a); await a.run('panelWarmJob.promise');
+  assert.deepEqual(searches, [2,0,1,1,3]);
+  assert.equal(control(), null);
+  assert.equal(S.gameStats.w.critical.found, 1);
+  assert.equal(S.gameStats.b.critical.total, 0);
+  assert.equal(numbers(S), before);
+});
+
+test('leaving two lines while a Great is pending rejects obsolete work', async t => {
+  const a = progressive(t), S = a.state, gate = deferred();
+  privateWorker(a, () => gate.promise);
+  a.call('schedulePanelPrecalculation'); await begin(a);
+  const pending = a.run('panelWarmJob.promise');
+  await a.call('setEngineSetting', 'classifyLines', 1);
+  gate.resolve(result(a, 2)); await pending;
+  assert.equal(S.classif[3], 'best');
+  assert.equal(S.bests[2].annotationSearch, undefined);
+  assert.equal(a.dom.window.document.querySelector('.checking-great'), null);
+});
+
+test('SF19 navigation caches exact cold lines and avoids updating the library for each position', async t => {
+  const a = progressive(t), S = a.state, calls = [], saves = [];
+  a.replace('schedulePanelPrecalculation', () => {});
+  a.replace('saveToLibrary', () => saves.push(S.classif[3]));
+  a.replace('ensureLiveEngine', async () => fakeEngine(async (_fen, _depth, n, history, _, config) => {
+    const i = history.moves.length;
+    calls.push([i, n, config.cold]);
+    return result(a, i);
+  }));
+  for (const i of [1, 0, 1, 2, 0]) {
+    S.idx = i;
+    await a.originalRequest();
+    assert.equal(a.call('cachedPanelLines').count, 2);
+  }
+  assert.deepEqual(calls, [[1,2,true],[0,2,true],[2,2,true]]);
+  assert.deepEqual(saves, ['great']);
+});
+
+test('bulk imports and three-line SF19 batches finish the full candidate pass', async t => {
+  for (const count of [2,3]) {
+    const a = progressive(t), S = a.state, calls = [];
+    if (count === 2) a.run('libraryImport = {running:()=>true, follow:()=>null, analysisDone:()=>{}}');
+    S.settings.engineLines = S.settings.classifyLines = count;
+    privateWorker(a, (i, depth, lines) => { calls.push(i); return result(a, i, lines); });
+    await a.call('startAnalysis', {preserveCompleted:true});
+    assert.deepEqual(calls, [0,1,2,3]);
+    assert.equal(S.classif[3], 'great');
+  }
 });
