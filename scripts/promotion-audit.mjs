@@ -2,8 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 
-export async function auditLearning({review,call,evaluate,sleep,out}) {
+export async function auditLearning({review,call,evaluate,waitFor,sleep,out}) {
   const run=expression=>evaluate(review,expression);
+  await waitFor(review,"!document.querySelector('#startup')",'Visible review');
   const check=async(color,label,flipped)=>{
     const state=await run(`(async()=>{
       const picker=document.querySelector('.promotion-picker'),buttons=[...picker.querySelectorAll('.promotion-options button')];
@@ -30,6 +31,12 @@ export async function auditLearning({review,call,evaluate,sleep,out}) {
       // The focused and hovered option must keep a light background too.
       await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowDown',code:'ArrowDown'},review.sessionId);
       await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowDown',code:'ArrowDown'},review.sessionId);
+      assert.ok(await run(`(()=>{
+        const button=document.querySelector('.promotion-options button:focus-visible');
+        if(!button)return false;
+        const css=getComputedStyle(button);
+        return css.outlineStyle!=='none'&&css.outlineColor===css.color&&css.borderColor==='rgba(0, 0, 0, 0)';
+      })()`),label+' visible neutral keyboard focus');
       assert.ok(await run("(()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.activeElement).backgroundColor;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data].slice(0,3).every(n=>n>140)})()"),label);
     }
     const shot=await call('Page.captureScreenshot',{format:'png'},review.sessionId);
@@ -47,10 +54,13 @@ export async function auditLearning({review,call,evaluate,sleep,out}) {
         m.S.variation={branchIdx:m.S.idx,idx:0,positions:[{...m.S.positions[m.S.idx],fen:'${fen}'}]};
         m.paintBoard();m.applyUserMove('${from}','${to}',false);
       })`);
-      // Move focus away to inspect the resting option, then check keyboard focus separately.
-      await run("document.querySelector('.promotion-cancel').focus()");
-      await check(color,'review-'+label,flipped);
+      assert.ok(await run("document.querySelector('.promotion-options button').matches(':focus:not(:focus-visible)')"),
+        label+' initial queen focus without a ring');
       const point=await run("(()=>{const r=document.querySelector('[aria-label=\"Promote to knight\"]').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()");
+      await call('Input.dispatchMouseEvent',{type:'mouseMoved',...point},review.sessionId);
+      await check(color,'review-'+label,flipped);
+      assert.equal(await run("getComputedStyle(document.querySelector('.promotion-options button:hover')).borderColor"),
+        'rgba(0, 0, 0, 0)',label+' transparent border on hover');
       await call('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1},review.sessionId);
       await call('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1},review.sessionId);
       assert.equal(await run("import('./analysis.js').then(m=>m.S.variation.positions[1].promotion)"),'n');

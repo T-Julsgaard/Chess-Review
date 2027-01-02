@@ -3432,7 +3432,9 @@ function requestPromotion(from, to, animate) {
     }
   }
   _cancelPromotion = close;
-  document.addEventListener("keydown",key,true);card.querySelector("button").focus({preventScroll:true});
+  document.addEventListener("keydown",key,true);
+  // Pointer moves can inherit visible focus from the arrow keys used to step through the game.
+  card.querySelector("button").focus({preventScroll:true,focusVisible:false});
 }
 function initBoardInput() {
   const wrap = UI.boardWrap;

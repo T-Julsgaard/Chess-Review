@@ -3080,11 +3080,11 @@ button.qbreak-row:focus-visible { outline: 2px solid var(--accent); outline-offs
   --ink:#252629; --ink-2:#50534b;
 }
 .promotion-picker button { border:1px solid var(--line); border-radius:6px; padding:7px 10px; color:var(--ink); background:var(--panel-2); font:inherit; cursor:pointer; }
-.promotion-picker button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.promotion-picker button:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
 .promotion-picker h3 { margin:0 0 10px; font-size:12px; font-weight:600; text-align:center; color:var(--ink-2); }
 .promotion-options { display:flex; flex-direction:column; gap:4px; }
 .promotion-options button { display:grid; place-items:center; width:72px; height:72px; padding:6px; border-color:transparent; background:var(--panel-2); }
-.promotion-options button:hover, .promotion-options button:focus-visible { background:color-mix(in srgb,var(--accent) 22%,var(--panel-2)); border-color:var(--accent); }
+.promotion-options button:hover, .promotion-options button:focus-visible { background:color-mix(in srgb,currentColor 12%,var(--panel-2)); }
 .promotion-options .piece-img { width:56px; height:56px; object-fit:contain; pointer-events:none; animation:none; }
 .promotion-picker .promotion-cancel { width:100%; margin-top:10px; font-size:12px; }
 @media (max-height:480px) { .promotion-options button { width:56px; height:56px; } .promotion-options .piece-img { width:44px; height:44px; } }
