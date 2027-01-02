@@ -710,6 +710,12 @@ ordering saved 12.50 more displayed points than matching counts among
 known safe people. This warrants a test with training-only references,
 not a release.
 
+[E507](experiments/E507-held-ordering/RESULT.md) used separate reference labels and a shared
+outer model. Safety prediction worsened in all five folds. At 247
+timed cuts the votes hurt 100 versus 85 with E503, including all
+33 cuts at 1400–1799. Only 98 of 316 eligible players at 800–999
+received a vote. Reject the rule.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

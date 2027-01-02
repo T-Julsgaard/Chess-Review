@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E507](../../../research/experiments/E507-held-ordering/RESULT.md) found no benefit from adding training reference
+  votes to safety predictions in any outer fold. No comparison table
+  or model change belongs in production.
+
 * [E506](../../../research/experiments/E506-group-sparsity/RESULT.md) found a favorable ordering at 800–999, but every
   timed shuffle still met the goals when granted the correct labels.
   The apparent E505 pass cannot establish predictive ability.
