@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E477](../../../research/experiments/E477-high-eligibility/RESULT.md) separated the severity veto from percentile thresholds. Neither full vote reached the seven safe eligible cleaner 800–999 fit games. Relaxing the rule recovered some games but failed safety. No engine switch.
+
 * [E476](../../../research/experiments/E476-single-game-consensus/RESULT.md) added a second formula without new searches. The extra flags favored cleaner games mainly among intermediates. Neither combination passed the beginner and mistake checks.
 
 * [E475](../../../research/experiments/E475-king-safety/RESULT.md) held the four displays fixed. Symmetric king-safety checks retained a +5.58-point overall Peers gain. Direct did not pass. Smaller calibration cells still limit the beginner claim.

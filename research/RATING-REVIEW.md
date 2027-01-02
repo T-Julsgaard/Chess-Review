@@ -512,6 +512,8 @@ mixed. Direct failed both samples.
 
 [E476](experiments/E476-single-game-consensus/RESULT.md) reused one analysis for two more votes. Only 74 of 2,364 games below 1000 qualified for any addition. Neither version showed a reliable benefit at 800–999, and both added a high to a game ending in avoidable mate. Check the exclusions first.
 
+[E477](experiments/E477-high-eligibility/RESULT.md) found that requiring agreement on severe losses let the Peers RMS control recover four cleaner calibration and eight cleaner fit games at 800–999 with zero worse-side additions in that band. Seven worse exceptional intermediate games and four offers of mate block promotion.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
