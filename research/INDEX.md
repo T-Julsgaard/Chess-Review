@@ -375,6 +375,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E418 | [Learning when the history forecast helps](experiments/E418-switch-benefit/RESULT.md) | diagnostic | D025 June fit | Timed model passes all June mean targets, but relative to E414 loses 6 and 2 in the middle and further lowers 200 displays |
 | E419 | [July transfer of learned history decisions](experiments/E419-july-switch/RESULT.md) | reproduced | D025 June fit, D026 July | Timed gains vs B 162.64 / 77.53 / 7.84 / 6.83, costs vs rank 9.20 / 2.56 in middle. 160 of 459 already low at 1000–1399 fell again |
 | E420 | [Limits of selective history corrections](experiments/E420-switch-limits/RESULT.md) | rejected | D025 June fit | Even gradual weighting can save at most 44.94 of 68.73 raw points needed at 800–999 while preserving rank at 1400–1799 |
+| E421 | [Predict further reductions of low estimates](experiments/E421-underestimate-risk/plan.md) | registered | D025 June fit | Compare score-only and full risk penalties and audit both orderings against June constraints |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
