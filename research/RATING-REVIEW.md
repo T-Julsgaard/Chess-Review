@@ -158,6 +158,11 @@ of the baseline and both E414 scores miss both beginner targets.
 Adding the earlier history forecast provides enough range, with
 selection still unresolved.
 
+[Requiring agreement on direction](experiments/E416-four-forecasts/RESULT.md)
+regained 119 and 80 points in the two beginner bands, at a cost of
+15 points at 1400–1799. It still lowered 811 already-low or tied
+displays. The four-score monotone blend also fails the safety bound.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

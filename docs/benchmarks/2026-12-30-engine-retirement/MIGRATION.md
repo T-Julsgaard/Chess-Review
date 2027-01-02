@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Forecast agreement](../../../research/experiments/E416-four-forecasts/RESULT.md) cleared the beginner targets but
+  increased upper intermediate error by 15 points and lowered 811
+  already-low or tied displays. Reject the rule.
+
 * [Directional costs](../../../research/experiments/E415-direction-costs/RESULT.md) show that a one-step cap still lowers
   1,654 already-low or tied scores. Even ideal blending of B and the
   two E414 forecasts cannot reach the beginner requirements.
