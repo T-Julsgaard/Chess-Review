@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E438](../../../research/experiments/E438-opening-evidence/RESULT.md) tested 30,000 games and found no supported own moves
+  after ply eight. The opponent control outperformed the focal
+  adjustment below 2000. Keep both out of rating estimates.
+
 * [E437](../../../research/experiments/E437-chronology-signal/RESULT.md) tested actual order against 99 shuffled controls.
   83 matched or beat the displayed result. Both the unordered and
   chronological fits still lowered hundreds of already-low estimates.

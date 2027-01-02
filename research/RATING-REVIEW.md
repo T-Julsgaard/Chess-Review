@@ -291,6 +291,11 @@ the sequence of three estimates. Real order helped 445 displays and
 hurt 476. The fitted model cost 31.58 and 21.28 points against timed
 rank in the two intermediate groups.
 
+[Opening choices](experiments/E438-opening-evidence/RESULT.md) gave 9,939 players enough evidence to score
+but covered only 1.50 choices per game. Timed raw error below 2000
+improved by 0.03 points. Display error worsened by 0.14 and 443 low
+or tied ranks fell further. Reject this adjustment.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
