@@ -274,6 +274,13 @@ Among 10,000 general June histories it helped 42 players and hurt
 38. It avoided 14 cuts of low or equal estimates and added 11. The
 average gain was indistinguishable from zero. Do not advance it.
 
+[E435 bounded how many rating changes must be reversed](experiments/E435-veto-budget/RESULT.md).
+At 800–999 undoing the wrong five helpful corrections could miss
+a target. At 1000–1799 at least 149 reversals are required to
+preserve both raw and displayed means in each band. Including
+individual protection raises that minimum to 226. E434 disagreement
+finds 38. Stop working on that veto.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

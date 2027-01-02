@@ -1,0 +1,2018 @@
+{
+  "plain": {
+    "below": {
+      "n": 63,
+      "base": {
+        "grid": 1150,
+        "raw": 1289.8999884221248
+      },
+      "required": {
+        "grid": 87.63492063492063,
+        "raw": 90.0532427836151
+      },
+      "need": {
+        "grid": 4371,
+        "raw": 4383.454306945627
+      },
+      "switched": 52,
+      "positive": {
+        "grid": 8742,
+        "raw": 8892.587897914731
+      },
+      "wins": {
+        "grid": 52,
+        "raw": 52
+      },
+      "forbidden": 0,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 0
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 0
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 18,
+          "raw": 18
+        },
+        "joint": 18,
+        "answer": {
+          "cost": 18,
+          "achieved": {
+            "grid": 4400,
+            "raw": 4492.560707232245
+          },
+          "chosen": 18,
+          "witness": "59bda3d98227959b774721d86592aad43502afa01534e86265fccb39f2f540df"
+        }
+      },
+      "protected": {
+        "forced": 0,
+        "individual": {
+          "grid": 18,
+          "raw": 18
+        },
+        "joint": 18,
+        "answer": {
+          "cost": 18,
+          "achieved": {
+            "grid": 4400,
+            "raw": 4492.560707232245
+          },
+          "chosen": 18,
+          "witness": "59bda3d98227959b774721d86592aad43502afa01534e86265fccb39f2f540df"
+        }
+      },
+      "necessary": {
+        "grid": 0.5,
+        "raw": 0.4929334809244366
+      },
+      "guaranteed": 17,
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 157.015873015873,
+              "R": 138.76190476190476,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 52
+            },
+            "raw": {
+              "B": 161.62679184661675,
+              "R": 141.15218885578938,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 52
+            }
+          }
+        },
+        "exposure": {
+          "veto": 0,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 157.015873015873,
+              "R": 138.76190476190476,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 52
+            },
+            "raw": {
+              "B": 161.62679184661675,
+              "R": 141.15218885578938,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 52
+            }
+          }
+        },
+        "material": {
+          "veto": 1,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 150.66666666666666,
+              "R": 132.4126984126984,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9542438801189659,
+              "wins": 51
+            },
+            "raw": {
+              "B": 155.41773043134032,
+              "R": 134.94312744051294,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9560115824939843,
+              "wins": 51
+            }
+          }
+        },
+        "both": {
+          "veto": 1,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 150.66666666666666,
+              "R": 132.4126984126984,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9542438801189659,
+              "wins": 51
+            },
+            "raw": {
+              "B": 155.41773043134032,
+              "R": 134.94312744051294,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9560115824939843,
+              "wins": 51
+            }
+          }
+        },
+        "revert": {
+          "veto": 52,
+          "forbidden": 0,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 18.253968253968253,
+              "R": 0,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 20.47460299082738,
+              "R": 0,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 363,
+      "base": {
+        "grid": 3622,
+        "raw": 4158.533642354875
+      },
+      "required": {
+        "grid": 67.47107438016528,
+        "raw": 68.73427146854364
+      },
+      "need": {
+        "grid": 20869.999999999996,
+        "raw": 20792.006900726465
+      },
+      "switched": 172,
+      "positive": {
+        "grid": 21164,
+        "raw": 21291.01636841928
+      },
+      "wins": {
+        "grid": 151,
+        "raw": 153
+      },
+      "forbidden": 4,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 0
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 2
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 141,
+          "raw": 137
+        },
+        "joint": 141,
+        "answer": {
+          "cost": 141,
+          "achieved": {
+            "grid": 20896,
+            "raw": 20958.695104748003
+          },
+          "chosen": 141,
+          "witness": "c503baee395a5d7e30a6d770b75c0f3aa89d8bb77a694d606afdeb033aab7b7e"
+        }
+      },
+      "protected": {
+        "forced": 4,
+        "individual": {
+          "grid": 141,
+          "raw": 137
+        },
+        "joint": 141,
+        "answer": {
+          "cost": 141,
+          "achieved": {
+            "grid": 20896,
+            "raw": 20958.695104748003
+          },
+          "chosen": 141,
+          "witness": "c503baee395a5d7e30a6d770b75c0f3aa89d8bb77a694d606afdeb033aab7b7e"
+        }
+      },
+      "necessary": {
+        "grid": 0.9861084861084859,
+        "raw": 0.9765624402772527
+      },
+      "guaranteed": null,
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 4,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 64.69972451790633,
+              "R": 54.72176308539945,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 3,
+              "positive": 1,
+              "wins": 151
+            },
+            "raw": {
+              "B": 66.45910541854674,
+              "R": 55.003089874869396,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 2,
+              "tie": 0,
+              "positive": 1,
+              "wins": 153
+            }
+          }
+        },
+        "exposure": {
+          "veto": 6,
+          "forbidden": 4,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 61.88980716253444,
+              "R": 51.91184573002755,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 3,
+              "positive": 0.9518049518049518,
+              "wins": 145
+            },
+            "raw": {
+              "B": 63.60874629232788,
+              "R": 52.152730748650534,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 2,
+              "tie": 0,
+              "positive": 0.9514029605297671,
+              "wins": 147
+            }
+          }
+        },
+        "material": {
+          "veto": 7,
+          "forbidden": 4,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 61.31129476584022,
+              "R": 51.333333333333336,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 3,
+              "positive": 0.9418824418824419,
+              "wins": 144
+            },
+            "raw": {
+              "B": 63.04435937292872,
+              "R": 51.58834382925137,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 2,
+              "tie": 0,
+              "positive": 0.9417804771218928,
+              "wins": 146
+            }
+          }
+        },
+        "both": {
+          "veto": 8,
+          "forbidden": 4,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 60.89807162534435,
+              "R": 50.92011019283746,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 3,
+              "positive": 0.9347949347949348,
+              "wins": 143
+            },
+            "raw": {
+              "B": 62.60390226175409,
+              "R": 51.14788671807674,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 2,
+              "tie": 0,
+              "positive": 0.9342709280900507,
+              "wins": 145
+            }
+          }
+        },
+        "revert": {
+          "veto": 172,
+          "forbidden": 0,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 9.977961432506888,
+              "R": 0,
+              "furtherB": 0,
+              "tieB": 1,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 11.456015543677342,
+              "R": 0,
+              "furtherB": 1,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "midLow": {
+      "n": 2902,
+      "base": {
+        "grid": 25098,
+        "raw": 24666.803940199956
+      },
+      "required": {
+        "grid": 0,
+        "raw": 0
+      },
+      "need": {
+        "grid": 0,
+        "raw": 0
+      },
+      "switched": 369,
+      "positive": {
+        "grid": 12138,
+        "raw": 11919.471166692621
+      },
+      "wins": {
+        "grid": 133,
+        "raw": 130
+      },
+      "forbidden": 181,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 6
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 3
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 104,
+          "raw": 109
+        },
+        "joint": 109,
+        "answer": {
+          "cost": 109,
+          "achieved": {
+            "grid": 22988,
+            "raw": 23154.67408626407
+          },
+          "chosen": 109,
+          "witness": "a1115eb8f6151b0dedeac74bb7ca67fc3c2751217a58d122fa9730f38d5298c3"
+        }
+      },
+      "protected": {
+        "forced": 181,
+        "individual": {
+          "grid": 181,
+          "raw": 181
+        },
+        "joint": 181,
+        "answer": {
+          "cost": 0,
+          "achieved": {
+            "grid": 0,
+            "raw": 0
+          },
+          "chosen": 0,
+          "witness": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 181,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 1.007580978635424,
+              "R": -7.640937284631288,
+              "furtherB": 189,
+              "tieB": 112,
+              "further": 146,
+              "tie": 60,
+              "positive": 1,
+              "wins": 133
+            },
+            "raw": {
+              "B": 0.5244639208218318,
+              "R": -7.975468518943832,
+              "furtherB": 237,
+              "tieB": 0,
+              "further": 146,
+              "tie": 0,
+              "positive": 1,
+              "wins": 130
+            }
+          }
+        },
+        "exposure": {
+          "veto": 13,
+          "forbidden": 171,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 1.4989662301860787,
+              "R": -7.149552033080634,
+              "furtherB": 185,
+              "tieB": 112,
+              "further": 139,
+              "tie": 56,
+              "positive": 0.9741308288021091,
+              "wins": 130
+            },
+            "raw": {
+              "B": 1.0217041657690311,
+              "R": -7.478228273996633,
+              "furtherB": 233,
+              "tieB": 0,
+              "further": 139,
+              "tie": 0,
+              "positive": 0.9754026277415866,
+              "wins": 127
+            }
+          }
+        },
+        "material": {
+          "veto": 19,
+          "forbidden": 170,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 1.4589937973811165,
+              "R": -7.189524465885596,
+              "furtherB": 185,
+              "tieB": 112,
+              "further": 139,
+              "tie": 55,
+              "positive": 0.9451309935739002,
+              "wins": 125
+            },
+            "raw": {
+              "B": 0.9598100502633035,
+              "R": -7.54012238950236,
+              "furtherB": 233,
+              "tieB": 0,
+              "further": 139,
+              "tie": 0,
+              "positive": 0.9431384923830649,
+              "wins": 122
+            }
+          }
+        },
+        "both": {
+          "veto": 21,
+          "forbidden": 168,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 1.6140592694693314,
+              "R": -7.034458993797381,
+              "furtherB": 184,
+              "tieB": 112,
+              "further": 137,
+              "tie": 55,
+              "positive": 0.9451309935739002,
+              "wins": 125
+            },
+            "raw": {
+              "B": 1.1276242093659603,
+              "R": -7.372308230399703,
+              "furtherB": 232,
+              "tieB": 0,
+              "further": 137,
+              "tie": 0,
+              "positive": 0.9431384923830649,
+              "wins": 122
+            }
+          }
+        },
+        "revert": {
+          "veto": 369,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 8.648518263266713,
+              "R": 0,
+              "furtherB": 101,
+              "tieB": 72,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 8.499932439765663,
+              "R": 0,
+              "furtherB": 159,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "n": 4118,
+      "base": {
+        "grid": 30736,
+        "raw": 30369.788112855862
+      },
+      "required": {
+        "grid": 0,
+        "raw": 0
+      },
+      "need": {
+        "grid": 0,
+        "raw": 0
+      },
+      "switched": 73,
+      "positive": {
+        "grid": 0,
+        "raw": 0
+      },
+      "wins": {
+        "grid": 0,
+        "raw": 0
+      },
+      "forbidden": 72,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 0
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 0
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 73,
+          "raw": 73
+        },
+        "joint": 73,
+        "answer": {
+          "cost": 73,
+          "achieved": {
+            "grid": 12050,
+            "raw": 12291.898078244743
+          },
+          "chosen": 73,
+          "witness": "3692e54123737acef872cbd97d4bdf8c2a806153e40955a6c20de27df03a3a0f"
+        }
+      },
+      "protected": {
+        "forced": 72,
+        "individual": {
+          "grid": 73,
+          "raw": 73
+        },
+        "joint": 73,
+        "answer": {
+          "cost": 1,
+          "achieved": {
+            "grid": 150,
+            "raw": 186.2173112454343
+          },
+          "chosen": 1,
+          "witness": "a636ef1ebe79d84134c4317d54a9d6fe4380b5a4e25f21d538551b8461e7e4d3"
+        }
+      },
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 72,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 4.537639630888781,
+              "R": -2.9261777561923266,
+              "furtherB": 855,
+              "tieB": 229,
+              "further": 72,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 4.389968439682156,
+              "R": -2.9849193973396657,
+              "furtherB": 1246,
+              "tieB": 0,
+              "further": 72,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "exposure": {
+          "veto": 11,
+          "forbidden": 61,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 4.950461389023798,
+              "R": -2.5133559980573095,
+              "furtherB": 847,
+              "tieB": 229,
+              "further": 61,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 4.822347055460542,
+              "R": -2.55254078156128,
+              "furtherB": 1240,
+              "tieB": 0,
+              "further": 61,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "material": {
+          "veto": 12,
+          "forbidden": 60,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 4.9626032054395335,
+              "R": -2.5012141816415734,
+              "furtherB": 847,
+              "tieB": 229,
+              "further": 60,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 4.835940424701315,
+              "R": -2.538947412320507,
+              "furtherB": 1241,
+              "tieB": 0,
+              "further": 60,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "both": {
+          "veto": 13,
+          "forbidden": 59,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 5.023312287518213,
+              "R": -2.4405050995628947,
+              "furtherB": 846,
+              "tieB": 229,
+              "further": 59,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 4.898077071997419,
+              "R": -2.4768107650244024,
+              "furtherB": 1240,
+              "tieB": 0,
+              "further": 59,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "revert": {
+          "veto": 73,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 7.463817387081107,
+              "R": 0,
+              "furtherB": 810,
+              "tieB": 229,
+              "further": 0,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 7.374887837021822,
+              "R": 0,
+              "furtherB": 1212,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "n": 10000,
+      "base": {
+        "grid": 82360,
+        "raw": 82104.19294161844
+      },
+      "required": {
+        "grid": 0,
+        "raw": 0
+      },
+      "need": {
+        "grid": 0,
+        "raw": 0
+      },
+      "switched": 670,
+      "positive": {
+        "grid": 42044,
+        "raw": 42103.07543302664
+      },
+      "wins": {
+        "grid": 336,
+        "raw": 335
+      },
+      "forbidden": 261,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 6
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 5
+        }
+      },
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 261,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 7.6092,
+              "R": -0.6268,
+              "furtherB": 1812,
+              "tieB": 377,
+              "further": 224,
+              "tie": 64,
+              "positive": 1,
+              "wins": 336
+            },
+            "raw": {
+              "B": 7.492045051969691,
+              "R": -0.7183742421921534,
+              "furtherB": 2636,
+              "tieB": 0,
+              "further": 224,
+              "tie": 0,
+              "positive": 1,
+              "wins": 335
+            }
+          }
+        },
+        "exposure": {
+          "veto": 30,
+          "forbidden": 240,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 7.8198,
+              "R": -0.4162,
+              "furtherB": 1800,
+              "tieB": 377,
+              "further": 206,
+              "tie": 60,
+              "positive": 0.9682713347921226,
+              "wins": 327
+            },
+            "raw": {
+              "B": 7.710929648749162,
+              "R": -0.49948964541268215,
+              "furtherB": 2626,
+              "tieB": 0,
+              "further": 206,
+              "tie": 0,
+              "positive": 0.9684614955422849,
+              "wins": 326
+            }
+          }
+        },
+        "material": {
+          "veto": 39,
+          "forbidden": 238,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 7.7522,
+              "R": -0.4838,
+              "furtherB": 1800,
+              "tieB": 377,
+              "further": 205,
+              "tie": 59,
+              "positive": 0.9453905432404148,
+              "wins": 320
+            },
+            "raw": {
+              "B": 7.638961393792319,
+              "R": -0.5714579003695257,
+              "furtherB": 2627,
+              "tieB": 0,
+              "further": 205,
+              "tie": 0,
+              "positive": 0.9451706850268313,
+              "wins": 319
+            }
+          }
+        },
+        "both": {
+          "veto": 43,
+          "forbidden": 235,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 7.8072,
+              "R": -0.4288,
+              "furtherB": 1798,
+              "tieB": 377,
+              "further": 202,
+              "tie": 59,
+              "positive": 0.9418228522500238,
+              "wins": 319
+            },
+            "raw": {
+              "B": 7.6972603409848075,
+              "R": -0.5131589531770373,
+              "furtherB": 2625,
+              "tieB": 0,
+              "further": 202,
+              "tie": 0,
+              "positive": 0.9413731968454576,
+              "wins": 318
+            }
+          }
+        },
+        "revert": {
+          "veto": 670,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 8.236,
+              "R": 0,
+              "furtherB": 1672,
+              "tieB": 336,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 8.210419294161845,
+              "R": 0,
+              "furtherB": 2518,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "pace": {
+    "below": {
+      "n": 63,
+      "base": {
+        "grid": 1650,
+        "raw": 1629.535943252488
+      },
+      "required": {
+        "grid": 87.63492063492063,
+        "raw": 90.0532427836151
+      },
+      "need": {
+        "grid": 3871,
+        "raw": 4043.818352115263
+      },
+      "switched": 47,
+      "positive": {
+        "grid": 7592,
+        "raw": 7837.500093851056
+      },
+      "wins": {
+        "grid": 47,
+        "raw": 47
+      },
+      "forbidden": 0,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 0
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 0
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 17,
+          "raw": 17
+        },
+        "joint": 17,
+        "answer": {
+          "cost": 17,
+          "achieved": {
+            "grid": 4050,
+            "raw": 4092.818145183654
+          },
+          "chosen": 17,
+          "witness": "42ce379b79675cfb4e85dceff03b0bea48fc478efe8f7ada0d6fca31e25c3388"
+        }
+      },
+      "protected": {
+        "forced": 0,
+        "individual": {
+          "grid": 17,
+          "raw": 17
+        },
+        "joint": 17,
+        "answer": {
+          "cost": 17,
+          "achieved": {
+            "grid": 4050,
+            "raw": 4092.818145183654
+          },
+          "chosen": 17,
+          "witness": "42ce379b79675cfb4e85dceff03b0bea48fc478efe8f7ada0d6fca31e25c3388"
+        }
+      },
+      "necessary": {
+        "grid": 0.5098788198103267,
+        "raw": 0.5159576783020211
+      },
+      "guaranteed": 15,
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 146.6984126984127,
+              "R": 120.5079365079365,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 47
+            },
+            "raw": {
+              "B": 150.27041328735785,
+              "R": 124.4047633944612,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 47
+            }
+          }
+        },
+        "exposure": {
+          "veto": 0,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 146.6984126984127,
+              "R": 120.5079365079365,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 47
+            },
+            "raw": {
+              "B": 150.27041328735785,
+              "R": 124.4047633944612,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 1,
+              "wins": 47
+            }
+          }
+        },
+        "material": {
+          "veto": 1,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 140.34920634920636,
+              "R": 114.15873015873017,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9473129610115911,
+              "wins": 46
+            },
+            "raw": {
+              "B": 144.06135187208145,
+              "R": 118.19570197918479,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9500898418528494,
+              "wins": 46
+            }
+          }
+        },
+        "both": {
+          "veto": 1,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 140.34920634920636,
+              "R": 114.15873015873017,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9473129610115911,
+              "wins": 46
+            },
+            "raw": {
+              "B": 144.06135187208145,
+              "R": 118.19570197918479,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0.9500898418528494,
+              "wins": 46
+            }
+          }
+        },
+        "revert": {
+          "veto": 47,
+          "forbidden": 0,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 26.19047619047619,
+              "R": 0,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 25.865649892896638,
+              "R": 0,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "lower": {
+      "n": 363,
+      "base": {
+        "grid": 6762,
+        "raw": 7307.746859025802
+      },
+      "required": {
+        "grid": 67.47107438016528,
+        "raw": 68.73427146854364
+      },
+      "need": {
+        "grid": 17729.999999999996,
+        "raw": 17642.793684055538
+      },
+      "switched": 178,
+      "positive": {
+        "grid": 20680,
+        "raw": 20528.989954141718
+      },
+      "wins": {
+        "grid": 158,
+        "raw": 160
+      },
+      "forbidden": 6,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 1
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 3
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 110,
+          "raw": 108
+        },
+        "joint": 110,
+        "answer": {
+          "cost": 110,
+          "achieved": {
+            "grid": 17774,
+            "raw": 17667.589100091584
+          },
+          "chosen": 110,
+          "witness": "83d2e51a353bbf30d9b2144e6702a338ef490481086edd9a10d599bfe8d75935"
+        }
+      },
+      "protected": {
+        "forced": 6,
+        "individual": {
+          "grid": 110,
+          "raw": 108
+        },
+        "joint": 110,
+        "answer": {
+          "cost": 110,
+          "achieved": {
+            "grid": 17774,
+            "raw": 17667.589100091584
+          },
+          "chosen": 110,
+          "witness": "83d2e51a353bbf30d9b2144e6702a338ef490481086edd9a10d599bfe8d75935"
+        }
+      },
+      "necessary": {
+        "grid": 0.8573500967117986,
+        "raw": 0.8594087543257874
+      },
+      "guaranteed": 4,
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 6,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 71.23415977961433,
+              "R": 52.60606060606061,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 5,
+              "positive": 1,
+              "wins": 158
+            },
+            "raw": {
+              "B": 72.55222001299654,
+              "R": 52.4206859660935,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 3,
+              "tie": 0,
+              "positive": 1,
+              "wins": 160
+            }
+          }
+        },
+        "exposure": {
+          "veto": 6,
+          "forbidden": 6,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 69.33884297520662,
+              "R": 50.710743801652896,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 5,
+              "positive": 0.9667311411992263,
+              "wins": 152
+            },
+            "raw": {
+              "B": 70.70859736077026,
+              "R": 50.577063313867214,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 3,
+              "tie": 0,
+              "positive": 0.9674004895392756,
+              "wins": 154
+            }
+          }
+        },
+        "material": {
+          "veto": 8,
+          "forbidden": 6,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 68.43526170798899,
+              "R": 49.807162534435264,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 5,
+              "positive": 0.9508704061895551,
+              "wins": 150
+            },
+            "raw": {
+              "B": 69.74662506387534,
+              "R": 49.61509101697231,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 3,
+              "tie": 0,
+              "positive": 0.950390595503919,
+              "wins": 152
+            }
+          }
+        },
+        "both": {
+          "veto": 9,
+          "forbidden": 6,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 68.02203856749311,
+              "R": 49.39393939393939,
+              "furtherB": 4,
+              "tieB": 2,
+              "further": 2,
+              "tie": 5,
+              "positive": 0.9436170212765957,
+              "wins": 149
+            },
+            "raw": {
+              "B": 69.37248469780087,
+              "R": 49.24095065089784,
+              "furtherB": 5,
+              "tieB": 0,
+              "further": 3,
+              "tie": 0,
+              "positive": 0.9437749289178656,
+              "wins": 151
+            }
+          }
+        },
+        "revert": {
+          "veto": 178,
+          "forbidden": 0,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 18.628099173553718,
+              "R": 0,
+              "furtherB": 0,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 20.131534046903038,
+              "R": 0,
+              "furtherB": 1,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "midLow": {
+      "n": 2902,
+      "base": {
+        "grid": 34256,
+        "raw": 34278.8980769304
+      },
+      "required": {
+        "grid": 0,
+        "raw": 0
+      },
+      "need": {
+        "grid": 0,
+        "raw": 0
+      },
+      "switched": 352,
+      "positive": {
+        "grid": 11640,
+        "raw": 11367.301871771117
+      },
+      "wins": {
+        "grid": 131,
+        "raw": 129
+      },
+      "forbidden": 169,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 4
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 2
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 89,
+          "raw": 92
+        },
+        "joint": 92,
+        "answer": {
+          "cost": 92,
+          "achieved": {
+            "grid": 18942,
+            "raw": 18979.90480633291
+          },
+          "chosen": 92,
+          "witness": "56815dc5af77a3b265a7fb7975bf2089e44b405ae74bf05880f51cdca9ffc819"
+        }
+      },
+      "protected": {
+        "forced": 169,
+        "individual": {
+          "grid": 169,
+          "raw": 169
+        },
+        "joint": 169,
+        "answer": {
+          "cost": 0,
+          "achieved": {
+            "grid": 0,
+            "raw": 0
+          },
+          "chosen": 0,
+          "witness": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 169,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 5.451412818745693,
+              "R": -6.352860096485182,
+              "furtherB": 167,
+              "tieB": 112,
+              "further": 139,
+              "tie": 55,
+              "positive": 1,
+              "wins": 131
+            },
+            "raw": {
+              "B": 5.2761290732290265,
+              "R": -6.536034288911016,
+              "furtherB": 208,
+              "tieB": 0,
+              "further": 140,
+              "tie": 0,
+              "positive": 1,
+              "wins": 129
+            }
+          }
+        },
+        "exposure": {
+          "veto": 15,
+          "forbidden": 162,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 5.818745692625775,
+              "R": -5.9855272226051,
+              "furtherB": 163,
+              "tieB": 111,
+              "further": 133,
+              "tie": 54,
+              "positive": 0.9884879725085911,
+              "wins": 126
+            },
+            "raw": {
+              "B": 5.627033120221263,
+              "R": -6.18513024191878,
+              "furtherB": 205,
+              "tieB": 0,
+              "further": 134,
+              "tie": 0,
+              "positive": 0.9847579225626961,
+              "wins": 124
+            }
+          }
+        },
+        "material": {
+          "veto": 24,
+          "forbidden": 159,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 5.718125430737422,
+              "R": -6.086147484493453,
+              "furtherB": 161,
+              "tieB": 111,
+              "further": 131,
+              "tie": 53,
+              "positive": 0.9209621993127147,
+              "wins": 121
+            },
+            "raw": {
+              "B": 5.544945396125835,
+              "R": -6.267217966014208,
+              "furtherB": 203,
+              "tieB": 0,
+              "further": 131,
+              "tie": 0,
+              "positive": 0.9225698537199444,
+              "wins": 119
+            }
+          }
+        },
+        "both": {
+          "veto": 30,
+          "forbidden": 156,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 5.892487939352171,
+              "R": -5.911784975878704,
+              "furtherB": 160,
+              "tieB": 110,
+              "further": 128,
+              "tie": 53,
+              "positive": 0.9170103092783505,
+              "wins": 119
+            },
+            "raw": {
+              "B": 5.702626836200381,
+              "R": -6.109536525939661,
+              "furtherB": 202,
+              "tieB": 0,
+              "further": 128,
+              "tie": 0,
+              "positive": 0.9153010128047125,
+              "wins": 117
+            }
+          }
+        },
+        "revert": {
+          "veto": 352,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 11.804272915230875,
+              "R": 0,
+              "furtherB": 90,
+              "tieB": 76,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 11.812163362140042,
+              "R": 0,
+              "furtherB": 152,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "n": 4118,
+      "base": {
+        "grid": 42808,
+        "raw": 41827.72461756023
+      },
+      "required": {
+        "grid": 0,
+        "raw": 0
+      },
+      "need": {
+        "grid": 0,
+        "raw": 0
+      },
+      "switched": 57,
+      "positive": {
+        "grid": 0,
+        "raw": 0
+      },
+      "wins": {
+        "grid": 0,
+        "raw": 0
+      },
+      "forbidden": 56,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 0
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 0
+        }
+      },
+      "means": {
+        "forced": 0,
+        "individual": {
+          "grid": 57,
+          "raw": 57
+        },
+        "joint": 57,
+        "answer": {
+          "cost": 57,
+          "achieved": {
+            "grid": 8286,
+            "raw": 8558.475442046794
+          },
+          "chosen": 57,
+          "witness": "ed12b37d3326b25802efa688b2eefbcea03a8b2018fc186aa385b2ce57472b0b"
+        }
+      },
+      "protected": {
+        "forced": 56,
+        "individual": {
+          "grid": 57,
+          "raw": 57
+        },
+        "joint": 57,
+        "answer": {
+          "cost": 1,
+          "achieved": {
+            "grid": 36,
+            "raw": 54.89270870863925
+          },
+          "chosen": 1,
+          "witness": "0a87002c0b39a6657440b1a0e53e7e1389b19ef943eeb232d5959ac902682f1c"
+        }
+      },
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 56,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 8.383195726080622,
+              "R": -2.0121418164157356,
+              "furtherB": 836,
+              "tieB": 237,
+              "further": 56,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 8.078982315569071,
+              "R": -2.0783087523183084,
+              "furtherB": 1173,
+              "tieB": 0,
+              "further": 55,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "exposure": {
+          "veto": 6,
+          "forbidden": 51,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 8.537639630888782,
+              "R": -1.8576979116075765,
+              "furtherB": 830,
+              "tieB": 236,
+              "further": 51,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 8.241070161461387,
+              "R": -1.916220906425992,
+              "furtherB": 1169,
+              "tieB": 0,
+              "further": 50,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "material": {
+          "veto": 7,
+          "forbidden": 50,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 8.586206896551724,
+              "R": -1.8091306459446332,
+              "furtherB": 830,
+              "tieB": 236,
+              "further": 50,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 8.279111444836673,
+              "R": -1.8781796230507066,
+              "furtherB": 1170,
+              "tieB": 0,
+              "further": 49,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "both": {
+          "veto": 8,
+          "forbidden": 49,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 8.610490529383195,
+              "R": -1.7848470131131617,
+              "furtherB": 829,
+              "tieB": 236,
+              "further": 49,
+              "tie": 1,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 8.305328819489478,
+              "R": -1.8519622483979017,
+              "furtherB": 1169,
+              "tieB": 0,
+              "further": 48,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        },
+        "revert": {
+          "veto": 57,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 10.395337542496357,
+              "R": 0,
+              "furtherB": 802,
+              "tieB": 236,
+              "further": 0,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            },
+            "raw": {
+              "B": 10.157291067887378,
+              "R": 0,
+              "furtherB": 1150,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": null,
+              "wins": 0
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "n": 10000,
+      "base": {
+        "grid": 110080,
+        "raw": 108344.28385283973
+      },
+      "required": {
+        "grid": 0,
+        "raw": 0
+      },
+      "need": {
+        "grid": 0,
+        "raw": 0
+      },
+      "switched": 637,
+      "positive": {
+        "grid": 39912,
+        "raw": 39733.79191976389
+      },
+      "wins": {
+        "grid": 336,
+        "raw": 336
+      },
+      "forbidden": 234,
+      "opposite": {
+        "grid": {
+          "tie": 0,
+          "worse": 5
+        },
+        "raw": {
+          "tie": 0,
+          "worse": 5
+        }
+      },
+      "controls": {
+        "original": {
+          "veto": 0,
+          "forbidden": 234,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 10.9746,
+              "R": -0.0334,
+              "furtherB": 1771,
+              "tieB": 387,
+              "further": 200,
+              "tie": 61,
+              "positive": 1,
+              "wins": 336
+            },
+            "raw": {
+              "B": 10.738676041352935,
+              "R": -0.09575234393103765,
+              "furtherB": 2526,
+              "tieB": 0,
+              "further": 201,
+              "tie": 0,
+              "positive": 1,
+              "wins": 336
+            }
+          }
+        },
+        "exposure": {
+          "veto": 27,
+          "forbidden": 222,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 11.076,
+              "R": 0.068,
+              "furtherB": 1761,
+              "tieB": 385,
+              "further": 189,
+              "tie": 60,
+              "positive": 0.9794046903187011,
+              "wins": 325
+            },
+            "raw": {
+              "B": 10.840332668452723,
+              "R": 0.005904283168749805,
+              "furtherB": 2519,
+              "tieB": 0,
+              "further": 190,
+              "tie": 0,
+              "positive": 0.978796478326504,
+              "wins": 325
+            }
+          }
+        },
+        "material": {
+          "veto": 40,
+          "forbidden": 218,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 10.994,
+              "R": -0.014,
+              "furtherB": 1759,
+              "tieB": 385,
+              "further": 186,
+              "tie": 59,
+              "positive": 0.9414712367207857,
+              "wins": 317
+            },
+            "raw": {
+              "B": 10.758139530120648,
+              "R": -0.0762888551633254,
+              "furtherB": 2518,
+              "tieB": 0,
+              "further": 186,
+              "tie": 0,
+              "positive": 0.9423721328420391,
+              "wins": 317
+            }
+          }
+        },
+        "both": {
+          "veto": 48,
+          "forbidden": 214,
+          "targets": false,
+          "metrics": {
+            "grid": {
+              "B": 11.0396,
+              "R": 0.0316,
+              "furtherB": 1757,
+              "tieB": 384,
+              "further": 182,
+              "tie": 59,
+              "positive": 0.9365604329524955,
+              "wins": 314
+            },
+            "raw": {
+              "B": 10.8011137036238,
+              "R": -0.03331468166017258,
+              "furtherB": 2516,
+              "tieB": 0,
+              "further": 182,
+              "tie": 0,
+              "positive": 0.9368745437302958,
+              "wins": 314
+            }
+          }
+        },
+        "revert": {
+          "veto": 637,
+          "forbidden": 0,
+          "targets": true,
+          "metrics": {
+            "grid": {
+              "B": 11.008,
+              "R": 0,
+              "furtherB": 1654,
+              "tieB": 348,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            },
+            "raw": {
+              "B": 10.834428385283973,
+              "R": 0,
+              "furtherB": 2443,
+              "tieB": 0,
+              "further": 0,
+              "tie": 0,
+              "positive": 0,
+              "wins": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

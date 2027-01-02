@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E435](../../../research/experiments/E435-veto-budget/RESULT.md) measured 226 required intermediate reversals
+  in the timed model with individual protection. Only 38 were
+  flagged by E434 disagreement. Reverting every switch still
+  leaves 1,654 further cuts against the three-game mean.
+
 * [E434](../../../research/experiments/E434-defense-switch/RESULT.md) added response and exposure to the June switch.
   The 0.02-point gain interval included zero, and 197 further cuts
   remained against rank. Keep the change out of production.
