@@ -331,6 +331,8 @@ another scoring-rule switch.
 
 [Separating severity tests](experiments/E450-severity-crossings/RESULT.md) showed that a shared centipawn curve accounts for most observed crossings. In 261/267 SF19-only cases, SF18's WDL already passed. Assess the extra cases a WDL rule would select before interpreting its agreement as an improvement.
 
+[Keep both checks for early feedback](experiments/E451-wdl-switch/RESULT.md). Using WDL alone added 1,170 candidate moves, only five with immediate legal corroboration. Both deeper builds retained a joint .20 loss on 152. Earlier choices also lost 68 corroborated moves. No rating adjustment follows.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

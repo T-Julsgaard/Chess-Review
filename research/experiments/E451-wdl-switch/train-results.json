@@ -1,0 +1,1669 @@
+{
+  "games": 3295,
+  "newSearchCases": 1559,
+  "samples": {
+    "cal": {
+      "below": {
+        "total": 54,
+        "untouched": 12,
+        "old": {
+          "n": 29,
+          "hits": 7,
+          "clean": 7,
+          "other": 13,
+          "cleanHits": 1,
+          "otherHits": 4,
+          "exceptional": 2,
+          "long": 17,
+          "wdl": 27,
+          "joint": 19,
+          "material": 28,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 22
+        },
+        "current": {
+          "n": 42,
+          "hits": 6,
+          "clean": 9,
+          "other": 14,
+          "cleanHits": 1,
+          "otherHits": 3,
+          "exceptional": 2,
+          "long": 26,
+          "wdl": 37,
+          "joint": 15,
+          "material": 25,
+          "small": 3,
+          "top": 0,
+          "unconfirmedMaterial": 20
+        },
+        "fallback": {
+          "n": 42,
+          "hits": 7,
+          "clean": 9,
+          "other": 14,
+          "cleanHits": 1,
+          "otherHits": 4,
+          "exceptional": 2,
+          "long": 26,
+          "wdl": 38,
+          "joint": 19,
+          "material": 30,
+          "small": 2,
+          "top": 0,
+          "unconfirmedMaterial": 24
+        },
+        "same": {
+          "n": 22,
+          "hits": 6,
+          "clean": 7,
+          "other": 11,
+          "cleanHits": 1,
+          "otherHits": 3,
+          "exceptional": 2,
+          "long": 13,
+          "wdl": 21,
+          "joint": 15,
+          "material": 21,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 16
+        },
+        "added": {
+          "n": 13,
+          "hits": 0,
+          "clean": 2,
+          "other": 1,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 0,
+          "long": 9,
+          "wdl": 11,
+          "joint": 0,
+          "material": 2,
+          "small": 2,
+          "top": 0,
+          "unconfirmedMaterial": 2
+        },
+        "earlier": {
+          "n": 7,
+          "hits": 0,
+          "clean": 0,
+          "other": 2,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 0,
+          "long": 4,
+          "wdl": 5,
+          "joint": 0,
+          "material": 2,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 2
+        },
+        "displaced": {
+          "n": 7,
+          "hits": 1,
+          "clean": 0,
+          "other": 2,
+          "cleanHits": 0,
+          "otherHits": 1,
+          "exceptional": 0,
+          "long": 4,
+          "wdl": 6,
+          "joint": 4,
+          "material": 7,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 6
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 1
+          },
+          "material": {
+            "gain": 0,
+            "loss": 5
+          },
+          "wdl": {
+            "gain": 0,
+            "loss": 1
+          }
+        },
+        "matched": {
+          "players": 35,
+          "contributors": 10,
+          "n": 10,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 13,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        },
+        "earlierLimits": {
+          "players": 7,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      },
+      "lower": {
+        "total": 198,
+        "untouched": 33,
+        "old": {
+          "n": 94,
+          "hits": 22,
+          "clean": 13,
+          "other": 39,
+          "cleanHits": 1,
+          "otherHits": 14,
+          "exceptional": 13,
+          "long": 47,
+          "wdl": 90,
+          "joint": 77,
+          "material": 90,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 69
+        },
+        "current": {
+          "n": 165,
+          "hits": 15,
+          "clean": 30,
+          "other": 61,
+          "cleanHits": 1,
+          "otherHits": 10,
+          "exceptional": 18,
+          "long": 79,
+          "wdl": 129,
+          "joint": 52,
+          "material": 75,
+          "small": 31,
+          "top": 0,
+          "unconfirmedMaterial": 62
+        },
+        "fallback": {
+          "n": 165,
+          "hits": 24,
+          "clean": 30,
+          "other": 61,
+          "cleanHits": 1,
+          "otherHits": 16,
+          "exceptional": 18,
+          "long": 79,
+          "wdl": 136,
+          "joint": 77,
+          "material": 104,
+          "small": 23,
+          "top": 0,
+          "unconfirmedMaterial": 83
+        },
+        "same": {
+          "n": 62,
+          "hits": 13,
+          "clean": 11,
+          "other": 27,
+          "cleanHits": 1,
+          "otherHits": 8,
+          "exceptional": 10,
+          "long": 32,
+          "wdl": 59,
+          "joint": 52,
+          "material": 59,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 46
+        },
+        "added": {
+          "n": 71,
+          "hits": 2,
+          "clean": 17,
+          "other": 22,
+          "cleanHits": 0,
+          "otherHits": 2,
+          "exceptional": 5,
+          "long": 32,
+          "wdl": 46,
+          "joint": 0,
+          "material": 14,
+          "small": 22,
+          "top": 0,
+          "unconfirmedMaterial": 14
+        },
+        "earlier": {
+          "n": 32,
+          "hits": 0,
+          "clean": 2,
+          "other": 12,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 3,
+          "long": 15,
+          "wdl": 24,
+          "joint": 0,
+          "material": 2,
+          "small": 9,
+          "top": 0,
+          "unconfirmedMaterial": 2
+        },
+        "displaced": {
+          "n": 32,
+          "hits": 9,
+          "clean": 2,
+          "other": 12,
+          "cleanHits": 0,
+          "otherHits": 6,
+          "exceptional": 3,
+          "long": 15,
+          "wdl": 31,
+          "joint": 25,
+          "material": 31,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 23
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 9
+          },
+          "material": {
+            "gain": 0,
+            "loss": 29
+          },
+          "wdl": {
+            "gain": 1,
+            "loss": 8
+          }
+        },
+        "matched": {
+          "players": 157,
+          "contributors": 58,
+          "n": 61,
+          "hits": 2,
+          "expected": 0.25,
+          "gain": 0.028688524590163935,
+          "ci": [
+            -0.008064516129032258,
+            0.08064516129032258
+          ]
+        },
+        "extraLimits": {
+          "players": 66,
+          "wdl": [
+            0.5362318840579711,
+            0.7567567567567568
+          ],
+          "material": [
+            0.1125,
+            0.2898550724637681
+          ],
+          "hitChange": [
+            0,
+            0.07142857142857142
+          ],
+          "sizeChange": [
+            0.1125,
+            0.2898550724637681
+          ]
+        },
+        "earlierLimits": {
+          "players": 32,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      },
+      "midLow": {
+        "total": 298,
+        "untouched": 73,
+        "old": {
+          "n": 129,
+          "hits": 33,
+          "clean": 14,
+          "other": 59,
+          "cleanHits": 1,
+          "otherHits": 22,
+          "exceptional": 21,
+          "long": 68,
+          "wdl": 127,
+          "joint": 108,
+          "material": 124,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 92
+        },
+        "current": {
+          "n": 225,
+          "hits": 21,
+          "clean": 32,
+          "other": 86,
+          "cleanHits": 1,
+          "otherHits": 13,
+          "exceptional": 29,
+          "long": 118,
+          "wdl": 164,
+          "joint": 74,
+          "material": 103,
+          "small": 51,
+          "top": 0,
+          "unconfirmedMaterial": 82
+        },
+        "fallback": {
+          "n": 225,
+          "hits": 33,
+          "clean": 32,
+          "other": 86,
+          "cleanHits": 1,
+          "otherHits": 22,
+          "exceptional": 29,
+          "long": 118,
+          "wdl": 178,
+          "joint": 110,
+          "material": 136,
+          "small": 40,
+          "top": 0,
+          "unconfirmedMaterial": 104
+        },
+        "same": {
+          "n": 88,
+          "hits": 21,
+          "clean": 8,
+          "other": 41,
+          "cleanHits": 1,
+          "otherHits": 13,
+          "exceptional": 14,
+          "long": 48,
+          "wdl": 88,
+          "joint": 72,
+          "material": 86,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 65
+        },
+        "added": {
+          "n": 96,
+          "hits": 0,
+          "clean": 18,
+          "other": 27,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 8,
+          "long": 50,
+          "wdl": 51,
+          "joint": 2,
+          "material": 12,
+          "small": 40,
+          "top": 0,
+          "unconfirmedMaterial": 12
+        },
+        "earlier": {
+          "n": 41,
+          "hits": 0,
+          "clean": 6,
+          "other": 18,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 7,
+          "long": 20,
+          "wdl": 25,
+          "joint": 0,
+          "material": 5,
+          "small": 11,
+          "top": 0,
+          "unconfirmedMaterial": 5
+        },
+        "displaced": {
+          "n": 41,
+          "hits": 12,
+          "clean": 6,
+          "other": 18,
+          "cleanHits": 0,
+          "otherHits": 9,
+          "exceptional": 7,
+          "long": 20,
+          "wdl": 39,
+          "joint": 36,
+          "material": 38,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 27
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 12
+          },
+          "material": {
+            "gain": 1,
+            "loss": 34
+          },
+          "wdl": {
+            "gain": 2,
+            "loss": 16
+          }
+        },
+        "matched": {
+          "players": 249,
+          "contributors": 71,
+          "n": 79,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 87,
+          "wdl": [
+            0.43157894736842106,
+            0.6326530612244898
+          ],
+          "material": [
+            0.06315789473684211,
+            0.1956521739130435
+          ],
+          "hitChange": null,
+          "sizeChange": [
+            0.06315789473684211,
+            0.1956521739130435
+          ]
+        },
+        "earlierLimits": {
+          "players": 39,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      },
+      "midHigh": {
+        "total": 182,
+        "untouched": 51,
+        "old": {
+          "n": 61,
+          "hits": 9,
+          "clean": 7,
+          "other": 12,
+          "cleanHits": 0,
+          "otherHits": 5,
+          "exceptional": 3,
+          "long": 37,
+          "wdl": 56,
+          "joint": 41,
+          "material": 58,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 49
+        },
+        "current": {
+          "n": 131,
+          "hits": 8,
+          "clean": 21,
+          "other": 29,
+          "cleanHits": 0,
+          "otherHits": 4,
+          "exceptional": 6,
+          "long": 80,
+          "wdl": 93,
+          "joint": 30,
+          "material": 47,
+          "small": 43,
+          "top": 0,
+          "unconfirmedMaterial": 39
+        },
+        "fallback": {
+          "n": 131,
+          "hits": 9,
+          "clean": 21,
+          "other": 29,
+          "cleanHits": 0,
+          "otherHits": 5,
+          "exceptional": 6,
+          "long": 80,
+          "wdl": 101,
+          "joint": 41,
+          "material": 64,
+          "small": 33,
+          "top": 0,
+          "unconfirmedMaterial": 55
+        },
+        "same": {
+          "n": 42,
+          "hits": 8,
+          "clean": 2,
+          "other": 9,
+          "cleanHits": 0,
+          "otherHits": 4,
+          "exceptional": 3,
+          "long": 30,
+          "wdl": 40,
+          "joint": 30,
+          "material": 40,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 32
+        },
+        "added": {
+          "n": 70,
+          "hits": 0,
+          "clean": 14,
+          "other": 17,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 3,
+          "long": 43,
+          "wdl": 45,
+          "joint": 0,
+          "material": 6,
+          "small": 32,
+          "top": 0,
+          "unconfirmedMaterial": 6
+        },
+        "earlier": {
+          "n": 19,
+          "hits": 0,
+          "clean": 5,
+          "other": 3,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 0,
+          "long": 7,
+          "wdl": 8,
+          "joint": 0,
+          "material": 1,
+          "small": 10,
+          "top": 0,
+          "unconfirmedMaterial": 1
+        },
+        "displaced": {
+          "n": 19,
+          "hits": 1,
+          "clean": 5,
+          "other": 3,
+          "cleanHits": 0,
+          "otherHits": 1,
+          "exceptional": 0,
+          "long": 7,
+          "wdl": 16,
+          "joint": 11,
+          "material": 18,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 17
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 1
+          },
+          "material": {
+            "gain": 0,
+            "loss": 17
+          },
+          "wdl": {
+            "gain": 3,
+            "loss": 11
+          }
+        },
+        "matched": {
+          "players": 165,
+          "contributors": 57,
+          "n": 59,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 68,
+          "wdl": [
+            0.5211267605633803,
+            0.7605633802816901
+          ],
+          "material": [
+            0.028169014084507043,
+            0.15714285714285714
+          ],
+          "hitChange": null,
+          "sizeChange": [
+            0.028169014084507043,
+            0.15714285714285714
+          ]
+        },
+        "earlierLimits": {
+          "players": 19,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "total": 51,
+        "untouched": 13,
+        "old": {
+          "n": 25,
+          "hits": 7,
+          "clean": 4,
+          "other": 10,
+          "cleanHits": 1,
+          "otherHits": 3,
+          "exceptional": 2,
+          "long": 14,
+          "wdl": 25,
+          "joint": 20,
+          "material": 25,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 18
+        },
+        "current": {
+          "n": 38,
+          "hits": 6,
+          "clean": 7,
+          "other": 15,
+          "cleanHits": 1,
+          "otherHits": 2,
+          "exceptional": 3,
+          "long": 21,
+          "wdl": 29,
+          "joint": 16,
+          "material": 23,
+          "small": 6,
+          "top": 0,
+          "unconfirmedMaterial": 17
+        },
+        "fallback": {
+          "n": 38,
+          "hits": 7,
+          "clean": 7,
+          "other": 15,
+          "cleanHits": 1,
+          "otherHits": 3,
+          "exceptional": 3,
+          "long": 21,
+          "wdl": 32,
+          "joint": 20,
+          "material": 28,
+          "small": 4,
+          "top": 0,
+          "unconfirmedMaterial": 21
+        },
+        "same": {
+          "n": 17,
+          "hits": 6,
+          "clean": 3,
+          "other": 6,
+          "cleanHits": 1,
+          "otherHits": 2,
+          "exceptional": 1,
+          "long": 9,
+          "wdl": 17,
+          "joint": 16,
+          "material": 17,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 11
+        },
+        "added": {
+          "n": 13,
+          "hits": 0,
+          "clean": 3,
+          "other": 5,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 1,
+          "long": 7,
+          "wdl": 7,
+          "joint": 0,
+          "material": 3,
+          "small": 4,
+          "top": 0,
+          "unconfirmedMaterial": 3
+        },
+        "earlier": {
+          "n": 8,
+          "hits": 0,
+          "clean": 1,
+          "other": 4,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 1,
+          "long": 5,
+          "wdl": 5,
+          "joint": 0,
+          "material": 3,
+          "small": 2,
+          "top": 0,
+          "unconfirmedMaterial": 3
+        },
+        "displaced": {
+          "n": 8,
+          "hits": 1,
+          "clean": 1,
+          "other": 4,
+          "cleanHits": 0,
+          "otherHits": 1,
+          "exceptional": 1,
+          "long": 5,
+          "wdl": 8,
+          "joint": 4,
+          "material": 8,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 7
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 1
+          },
+          "material": {
+            "gain": 0,
+            "loss": 5
+          },
+          "wdl": {
+            "gain": 0,
+            "loss": 3
+          }
+        },
+        "matched": {
+          "players": 38,
+          "contributors": 11,
+          "n": 11,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 12,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        },
+        "earlierLimits": {
+          "players": 7,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      },
+      "lower": {
+        "total": 200,
+        "untouched": 48,
+        "old": {
+          "n": 89,
+          "hits": 15,
+          "clean": 12,
+          "other": 37,
+          "cleanHits": 0,
+          "otherHits": 9,
+          "exceptional": 6,
+          "long": 50,
+          "wdl": 84,
+          "joint": 59,
+          "material": 87,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 72
+        },
+        "current": {
+          "n": 152,
+          "hits": 7,
+          "clean": 28,
+          "other": 59,
+          "cleanHits": 0,
+          "otherHits": 4,
+          "exceptional": 11,
+          "long": 80,
+          "wdl": 116,
+          "joint": 34,
+          "material": 59,
+          "small": 21,
+          "top": 0,
+          "unconfirmedMaterial": 52
+        },
+        "fallback": {
+          "n": 152,
+          "hits": 15,
+          "clean": 28,
+          "other": 59,
+          "cleanHits": 0,
+          "otherHits": 9,
+          "exceptional": 11,
+          "long": 80,
+          "wdl": 125,
+          "joint": 59,
+          "material": 93,
+          "small": 14,
+          "top": 0,
+          "unconfirmedMaterial": 78
+        },
+        "same": {
+          "n": 50,
+          "hits": 7,
+          "clean": 5,
+          "other": 18,
+          "cleanHits": 0,
+          "otherHits": 4,
+          "exceptional": 4,
+          "long": 29,
+          "wdl": 48,
+          "joint": 34,
+          "material": 49,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 42
+        },
+        "added": {
+          "n": 63,
+          "hits": 0,
+          "clean": 16,
+          "other": 22,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 5,
+          "long": 30,
+          "wdl": 41,
+          "joint": 0,
+          "material": 6,
+          "small": 14,
+          "top": 0,
+          "unconfirmedMaterial": 6
+        },
+        "earlier": {
+          "n": 39,
+          "hits": 0,
+          "clean": 7,
+          "other": 19,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 2,
+          "long": 21,
+          "wdl": 27,
+          "joint": 0,
+          "material": 4,
+          "small": 7,
+          "top": 0,
+          "unconfirmedMaterial": 4
+        },
+        "displaced": {
+          "n": 39,
+          "hits": 8,
+          "clean": 7,
+          "other": 19,
+          "cleanHits": 0,
+          "otherHits": 5,
+          "exceptional": 2,
+          "long": 21,
+          "wdl": 36,
+          "joint": 25,
+          "material": 38,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 30
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 8
+          },
+          "material": {
+            "gain": 0,
+            "loss": 34
+          },
+          "wdl": {
+            "gain": 3,
+            "loss": 12
+          }
+        },
+        "matched": {
+          "players": 161,
+          "contributors": 57,
+          "n": 59,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 60,
+          "wdl": [
+            0.5245901639344263,
+            0.7704918032786885
+          ],
+          "material": [
+            0.031746031746031744,
+            0.1746031746031746
+          ],
+          "hitChange": null,
+          "sizeChange": [
+            0.031746031746031744,
+            0.1746031746031746
+          ]
+        },
+        "earlierLimits": {
+          "players": 36,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      },
+      "midLow": {
+        "total": 1073,
+        "untouched": 277,
+        "old": {
+          "n": 411,
+          "hits": 88,
+          "clean": 59,
+          "other": 160,
+          "cleanHits": 3,
+          "otherHits": 50,
+          "exceptional": 47,
+          "long": 240,
+          "wdl": 394,
+          "joint": 290,
+          "material": 401,
+          "small": 2,
+          "top": 0,
+          "unconfirmedMaterial": 314
+        },
+        "current": {
+          "n": 796,
+          "hits": 69,
+          "clean": 123,
+          "other": 273,
+          "cleanHits": 2,
+          "otherHits": 40,
+          "exceptional": 82,
+          "long": 465,
+          "wdl": 612,
+          "joint": 221,
+          "material": 361,
+          "small": 157,
+          "top": 2,
+          "unconfirmedMaterial": 293
+        },
+        "fallback": {
+          "n": 796,
+          "hits": 88,
+          "clean": 123,
+          "other": 273,
+          "cleanHits": 3,
+          "otherHits": 50,
+          "exceptional": 82,
+          "long": 465,
+          "wdl": 653,
+          "joint": 293,
+          "material": 455,
+          "small": 116,
+          "top": 2,
+          "unconfirmedMaterial": 368
+        },
+        "same": {
+          "n": 296,
+          "hits": 69,
+          "clean": 42,
+          "other": 116,
+          "cleanHits": 2,
+          "otherHits": 40,
+          "exceptional": 38,
+          "long": 177,
+          "wdl": 286,
+          "joint": 216,
+          "material": 290,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 222
+        },
+        "added": {
+          "n": 385,
+          "hits": 0,
+          "clean": 64,
+          "other": 113,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 35,
+          "long": 225,
+          "wdl": 259,
+          "joint": 3,
+          "material": 54,
+          "small": 114,
+          "top": 2,
+          "unconfirmedMaterial": 54
+        },
+        "earlier": {
+          "n": 115,
+          "hits": 0,
+          "clean": 17,
+          "other": 44,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 9,
+          "long": 63,
+          "wdl": 67,
+          "joint": 2,
+          "material": 17,
+          "small": 43,
+          "top": 0,
+          "unconfirmedMaterial": 17
+        },
+        "displaced": {
+          "n": 115,
+          "hits": 19,
+          "clean": 17,
+          "other": 44,
+          "cleanHits": 1,
+          "otherHits": 10,
+          "exceptional": 9,
+          "long": 63,
+          "wdl": 108,
+          "joint": 74,
+          "material": 111,
+          "small": 2,
+          "top": 0,
+          "unconfirmedMaterial": 92
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 19
+          },
+          "material": {
+            "gain": 0,
+            "loss": 94
+          },
+          "wdl": {
+            "gain": 4,
+            "loss": 45
+          }
+        },
+        "matched": {
+          "players": 916,
+          "contributors": 316,
+          "n": 338,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 359,
+          "wdl": [
+            0.6265984654731458,
+            0.7191601049868767
+          ],
+          "material": [
+            0.10714285714285714,
+            0.17539267015706805
+          ],
+          "hitChange": null,
+          "sizeChange": [
+            0.10714285714285714,
+            0.17539267015706805
+          ]
+        },
+        "earlierLimits": {
+          "players": 111,
+          "wdl": [
+            0.49122807017543857,
+            0.6754385964912281
+          ],
+          "material": [
+            0.08695652173913043,
+            0.21551724137931033
+          ],
+          "hitChange": [
+            -0.23333333333333334,
+            -0.09821428571428571
+          ],
+          "sizeChange": [
+            -0.8859649122807017,
+            -0.7433628318584071
+          ]
+        }
+      },
+      "midHigh": {
+        "total": 949,
+        "untouched": 237,
+        "old": {
+          "n": 335,
+          "hits": 54,
+          "clean": 43,
+          "other": 114,
+          "cleanHits": 1,
+          "otherHits": 30,
+          "exceptional": 29,
+          "long": 192,
+          "wdl": 323,
+          "joint": 234,
+          "material": 328,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 274
+        },
+        "current": {
+          "n": 712,
+          "hits": 49,
+          "clean": 108,
+          "other": 206,
+          "cleanHits": 1,
+          "otherHits": 27,
+          "exceptional": 54,
+          "long": 415,
+          "wdl": 540,
+          "joint": 187,
+          "material": 313,
+          "small": 164,
+          "top": 1,
+          "unconfirmedMaterial": 266
+        },
+        "fallback": {
+          "n": 712,
+          "hits": 56,
+          "clean": 108,
+          "other": 206,
+          "cleanHits": 1,
+          "otherHits": 31,
+          "exceptional": 54,
+          "long": 415,
+          "wdl": 566,
+          "joint": 236,
+          "material": 376,
+          "small": 135,
+          "top": 0,
+          "unconfirmedMaterial": 322
+        },
+        "same": {
+          "n": 256,
+          "hits": 47,
+          "clean": 31,
+          "other": 85,
+          "cleanHits": 1,
+          "otherHits": 26,
+          "exceptional": 22,
+          "long": 158,
+          "wdl": 251,
+          "joint": 185,
+          "material": 254,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 207
+        },
+        "added": {
+          "n": 377,
+          "hits": 2,
+          "clean": 65,
+          "other": 92,
+          "cleanHits": 0,
+          "otherHits": 1,
+          "exceptional": 25,
+          "long": 223,
+          "wdl": 243,
+          "joint": 2,
+          "material": 48,
+          "small": 134,
+          "top": 0,
+          "unconfirmedMaterial": 48
+        },
+        "earlier": {
+          "n": 79,
+          "hits": 0,
+          "clean": 12,
+          "other": 29,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 7,
+          "long": 34,
+          "wdl": 46,
+          "joint": 0,
+          "material": 11,
+          "small": 30,
+          "top": 1,
+          "unconfirmedMaterial": 11
+        },
+        "displaced": {
+          "n": 79,
+          "hits": 7,
+          "clean": 12,
+          "other": 29,
+          "cleanHits": 0,
+          "otherHits": 4,
+          "exceptional": 7,
+          "long": 34,
+          "wdl": 72,
+          "joint": 49,
+          "material": 74,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 67
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 7
+          },
+          "material": {
+            "gain": 0,
+            "loss": 63
+          },
+          "wdl": {
+            "gain": 5,
+            "loss": 31
+          }
+        },
+        "matched": {
+          "players": 847,
+          "contributors": 314,
+          "n": 327,
+          "hits": 2,
+          "expected": 0.125,
+          "gain": 0.005733944954128441,
+          "ci": [
+            -0.0007598784194528875,
+            0.01567524115755627
+          ]
+        },
+        "extraLimits": {
+          "players": 355,
+          "wdl": [
+            0.5952380952380952,
+            0.693717277486911
+          ],
+          "material": [
+            0.09408602150537634,
+            0.16172506738544473
+          ],
+          "hitChange": [
+            0,
+            0.013368983957219251
+          ],
+          "sizeChange": [
+            0.09408602150537634,
+            0.16172506738544473
+          ]
+        },
+        "earlierLimits": {
+          "players": 79,
+          "wdl": [
+            0.46835443037974683,
+            0.6835443037974683
+          ],
+          "material": [
+            0.06329113924050633,
+            0.21518987341772153
+          ],
+          "hitChange": [
+            -0.1518987341772152,
+            -0.02531645569620253
+          ],
+          "sizeChange": [
+            -0.8860759493670886,
+            -0.7088607594936709
+          ]
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "total": 71,
+        "untouched": 16,
+        "old": {
+          "n": 33,
+          "hits": 7,
+          "clean": 6,
+          "other": 12,
+          "cleanHits": 2,
+          "otherHits": 2,
+          "exceptional": 0,
+          "long": 19,
+          "wdl": 32,
+          "joint": 28,
+          "material": 32,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 25
+        },
+        "current": {
+          "n": 55,
+          "hits": 5,
+          "clean": 12,
+          "other": 20,
+          "cleanHits": 1,
+          "otherHits": 1,
+          "exceptional": 3,
+          "long": 33,
+          "wdl": 45,
+          "joint": 20,
+          "material": 27,
+          "small": 7,
+          "top": 0,
+          "unconfirmedMaterial": 22
+        },
+        "fallback": {
+          "n": 55,
+          "hits": 7,
+          "clean": 12,
+          "other": 20,
+          "cleanHits": 2,
+          "otherHits": 2,
+          "exceptional": 3,
+          "long": 33,
+          "wdl": 49,
+          "joint": 28,
+          "material": 36,
+          "small": 4,
+          "top": 0,
+          "unconfirmedMaterial": 29
+        },
+        "same": {
+          "n": 22,
+          "hits": 5,
+          "clean": 3,
+          "other": 9,
+          "cleanHits": 1,
+          "otherHits": 1,
+          "exceptional": 0,
+          "long": 12,
+          "wdl": 22,
+          "joint": 20,
+          "material": 22,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 17
+        },
+        "added": {
+          "n": 22,
+          "hits": 0,
+          "clean": 6,
+          "other": 8,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 3,
+          "long": 14,
+          "wdl": 17,
+          "joint": 0,
+          "material": 4,
+          "small": 4,
+          "top": 0,
+          "unconfirmedMaterial": 4
+        },
+        "earlier": {
+          "n": 11,
+          "hits": 0,
+          "clean": 3,
+          "other": 3,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 0,
+          "long": 7,
+          "wdl": 6,
+          "joint": 0,
+          "material": 1,
+          "small": 3,
+          "top": 0,
+          "unconfirmedMaterial": 1
+        },
+        "displaced": {
+          "n": 11,
+          "hits": 2,
+          "clean": 3,
+          "other": 3,
+          "cleanHits": 1,
+          "otherHits": 1,
+          "exceptional": 0,
+          "long": 7,
+          "wdl": 10,
+          "joint": 8,
+          "material": 10,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 8
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 2
+          },
+          "material": {
+            "gain": 0,
+            "loss": 9
+          },
+          "wdl": {
+            "gain": 1,
+            "loss": 5
+          }
+        },
+        "matched": {
+          "players": 51,
+          "contributors": 17,
+          "n": 18,
+          "hits": 0,
+          "expected": 0,
+          "gain": 0,
+          "ci": null
+        },
+        "extraLimits": {
+          "players": 19,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        },
+        "earlierLimits": {
+          "players": 11,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      },
+      "lower": {
+        "total": 219,
+        "untouched": 47,
+        "old": {
+          "n": 112,
+          "hits": 29,
+          "clean": 14,
+          "other": 53,
+          "cleanHits": 2,
+          "otherHits": 17,
+          "exceptional": 14,
+          "long": 65,
+          "wdl": 109,
+          "joint": 84,
+          "material": 110,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 81
+        },
+        "current": {
+          "n": 172,
+          "hits": 22,
+          "clean": 32,
+          "other": 67,
+          "cleanHits": 2,
+          "otherHits": 10,
+          "exceptional": 17,
+          "long": 101,
+          "wdl": 135,
+          "joint": 57,
+          "material": 80,
+          "small": 24,
+          "top": 0,
+          "unconfirmedMaterial": 59
+        },
+        "fallback": {
+          "n": 172,
+          "hits": 30,
+          "clean": 32,
+          "other": 67,
+          "cleanHits": 3,
+          "otherHits": 17,
+          "exceptional": 17,
+          "long": 101,
+          "wdl": 147,
+          "joint": 84,
+          "material": 113,
+          "small": 16,
+          "top": 0,
+          "unconfirmedMaterial": 84
+        },
+        "same": {
+          "n": 74,
+          "hits": 21,
+          "clean": 7,
+          "other": 30,
+          "cleanHits": 1,
+          "otherHits": 10,
+          "exceptional": 6,
+          "long": 49,
+          "wdl": 73,
+          "joint": 57,
+          "material": 72,
+          "small": 1,
+          "top": 0,
+          "unconfirmedMaterial": 51
+        },
+        "added": {
+          "n": 60,
+          "hits": 1,
+          "clean": 18,
+          "other": 14,
+          "cleanHits": 1,
+          "otherHits": 0,
+          "exceptional": 3,
+          "long": 36,
+          "wdl": 38,
+          "joint": 0,
+          "material": 3,
+          "small": 15,
+          "top": 0,
+          "unconfirmedMaterial": 3
+        },
+        "earlier": {
+          "n": 38,
+          "hits": 0,
+          "clean": 7,
+          "other": 23,
+          "cleanHits": 0,
+          "otherHits": 0,
+          "exceptional": 8,
+          "long": 16,
+          "wdl": 24,
+          "joint": 0,
+          "material": 5,
+          "small": 8,
+          "top": 0,
+          "unconfirmedMaterial": 5
+        },
+        "displaced": {
+          "n": 38,
+          "hits": 8,
+          "clean": 7,
+          "other": 23,
+          "cleanHits": 1,
+          "otherHits": 7,
+          "exceptional": 8,
+          "long": 16,
+          "wdl": 36,
+          "joint": 27,
+          "material": 38,
+          "small": 0,
+          "top": 0,
+          "unconfirmedMaterial": 30
+        },
+        "changes": {
+          "confirmed": {
+            "gain": 0,
+            "loss": 8
+          },
+          "material": {
+            "gain": 0,
+            "loss": 33
+          },
+          "wdl": {
+            "gain": 1,
+            "loss": 13
+          }
+        },
+        "matched": {
+          "players": 171,
+          "contributors": 49,
+          "n": 53,
+          "hits": 1,
+          "expected": 0,
+          "gain": 0.018867924528301886,
+          "ci": [
+            0,
+            0.06521739130434782
+          ]
+        },
+        "extraLimits": {
+          "players": 56,
+          "wdl": [
+            0.5084745762711864,
+            0.75
+          ],
+          "material": [
+            0,
+            0.11290322580645161
+          ],
+          "hitChange": [
+            0,
+            0.05172413793103448
+          ],
+          "sizeChange": [
+            0,
+            0.11290322580645161
+          ]
+        },
+        "earlierLimits": {
+          "players": 37,
+          "wdl": null,
+          "material": null,
+          "hitChange": null,
+          "sizeChange": null
+        }
+      }
+    }
+  },
+  "checks": {
+    "cal": {
+      "support": true,
+      "matched": false,
+      "wdl": false,
+      "size": false,
+      "contrast": true,
+      "protection": false,
+      "displacement": false
+    },
+    "general": {
+      "support": true,
+      "matched": false,
+      "wdl": false,
+      "size": false,
+      "contrast": true,
+      "protection": false,
+      "displacement": false
+    }
+  },
+  "fallback": false,
+  "replace": false
+}
