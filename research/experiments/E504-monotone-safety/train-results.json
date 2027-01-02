@@ -1,0 +1,971 @@
+{
+  "forecasts": "be68cdab1616d261d3bc30cb7a759ab3d84bd1949bec8965f588204484ad6d70",
+  "analysis": {
+    "plain": {
+      "targets": [
+        2950,
+        3071.1930915099265,
+        12724,
+        12910.70835941779,
+        0,
+        0,
+        0,
+        0
+      ],
+      "limits": {
+        "safety": {
+          "n": 0,
+          "groups": {
+            "below": {
+              "n": 61,
+              "safe": 61,
+              "open": 0,
+              "blockedByIntermediate": 61,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 428,
+                  "raw": 565
+                },
+                "intermediate": {
+                  "grid": 417,
+                  "raw": 551
+                }
+              }
+            },
+            "lower": {
+              "n": 323,
+              "safe": 317,
+              "open": 0,
+              "blockedByIntermediate": 317,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 633,
+                  "raw": 633
+                },
+                "intermediate": {
+                  "grid": 617,
+                  "raw": 617
+                }
+              }
+            },
+            "midLow": {
+              "n": 1787,
+              "safe": 1189,
+              "open": 0,
+              "blockedByIntermediate": 1189,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1198,
+              "safe": 115,
+              "open": 0,
+              "blockedByIntermediate": 115,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 633,
+          "atLeastIntermediate": 617
+        },
+        "benefit": {
+          "n": 0,
+          "groups": {
+            "below": {
+              "n": 61,
+              "safe": 61,
+              "open": 0,
+              "blockedByIntermediate": 61,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 499,
+                  "raw": 509
+                },
+                "intermediate": {
+                  "grid": 487,
+                  "raw": 495
+                }
+              }
+            },
+            "lower": {
+              "n": 323,
+              "safe": 317,
+              "open": 0,
+              "blockedByIntermediate": 317,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 594,
+                  "raw": 571
+                },
+                "intermediate": {
+                  "grid": 579,
+                  "raw": 556
+                }
+              }
+            },
+            "midLow": {
+              "n": 1787,
+              "safe": 1189,
+              "open": 0,
+              "blockedByIntermediate": 1189,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1198,
+              "safe": 115,
+              "open": 0,
+              "blockedByIntermediate": 115,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 594,
+          "atLeastIntermediate": 579
+        },
+        "pair": {
+          "n": 0,
+          "groups": {
+            "below": {
+              "n": 61,
+              "safe": 61,
+              "open": 0,
+              "blockedByIntermediate": 61,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 423,
+                  "raw": 498
+                },
+                "intermediate": {
+                  "grid": 412,
+                  "raw": 485
+                }
+              }
+            },
+            "lower": {
+              "n": 323,
+              "safe": 317,
+              "open": 0,
+              "blockedByIntermediate": 317,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 566,
+                  "raw": 560
+                },
+                "intermediate": {
+                  "grid": 551,
+                  "raw": 545
+                }
+              }
+            },
+            "midLow": {
+              "n": 1787,
+              "safe": 1189,
+              "open": 0,
+              "blockedByIntermediate": 1189,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1198,
+              "safe": 115,
+              "open": 0,
+              "blockedByIntermediate": 115,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 566,
+          "atLeastIntermediate": 551
+        },
+        "all": {
+          "n": 5,
+          "groups": {
+            "below": {
+              "n": 61,
+              "safe": 61,
+              "open": 4,
+              "blockedByIntermediate": 57,
+              "gains": {
+                "grid": 200,
+                "raw": 219.10502613476558
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 283,
+                  "raw": 283
+                },
+                "intermediate": {
+                  "grid": 275,
+                  "raw": 275
+                }
+              }
+            },
+            "lower": {
+              "n": 323,
+              "safe": 317,
+              "open": 1,
+              "blockedByIntermediate": 316,
+              "gains": {
+                "grid": 50,
+                "raw": 46.92045261225576
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 386,
+                  "raw": 379
+                },
+                "intermediate": {
+                  "grid": 374,
+                  "raw": 368
+                }
+              }
+            },
+            "midLow": {
+              "n": 1787,
+              "safe": 1189,
+              "open": 0,
+              "blockedByIntermediate": 1189,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1198,
+              "safe": 115,
+              "open": 0,
+              "blockedByIntermediate": 115,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 386,
+          "atLeastIntermediate": 374
+        },
+        "cell": {
+          "n": 216,
+          "groups": {
+            "below": {
+              "n": 61,
+              "safe": 61,
+              "open": 25,
+              "blockedByIntermediate": 32,
+              "gains": {
+                "grid": 1250,
+                "raw": 1301.5324936455359
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 9,
+                  "raw": 9
+                },
+                "intermediate": {
+                  "grid": 9,
+                  "raw": 9
+                }
+              }
+            },
+            "lower": {
+              "n": 323,
+              "safe": 317,
+              "open": 65,
+              "blockedByIntermediate": 242,
+              "gains": {
+                "grid": 3182,
+                "raw": 3322.2782692428755
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 13,
+                  "raw": 13
+                },
+                "intermediate": {
+                  "grid": 13,
+                  "raw": 13
+                }
+              }
+            },
+            "midLow": {
+              "n": 1787,
+              "safe": 1189,
+              "open": 107,
+              "blockedByIntermediate": 1073,
+              "gains": {
+                "grid": 5144,
+                "raw": 4987.323937414925
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1198,
+              "safe": 115,
+              "open": 19,
+              "blockedByIntermediate": 84,
+              "gains": {
+                "grid": 802,
+                "raw": 569.1078623439639
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 13,
+          "atLeastIntermediate": 13
+        }
+      },
+      "scan": {
+        "all": {
+          "pairs": 12723489,
+          "beginner": 4685075,
+          "joint": 0,
+          "protected": 0,
+          "maxSafe": 0,
+          "minUnsafe": 609,
+          "minJointUnsafe": null
+        },
+        "safety": {
+          "pairs": 3567,
+          "beginner": 2141,
+          "joint": 0,
+          "protected": 0,
+          "maxSafe": 0,
+          "minUnsafe": 648,
+          "minJointUnsafe": null
+        },
+        "benefit": {
+          "pairs": 3567,
+          "beginner": 2193,
+          "joint": 0,
+          "protected": 0,
+          "maxSafe": 0,
+          "minUnsafe": 615,
+          "minJointUnsafe": null
+        }
+      }
+    },
+    "pace": {
+      "targets": [
+        2900,
+        3065.8875363699835,
+        12764,
+        12948.162898684175,
+        0,
+        0,
+        0,
+        0
+      ],
+      "limits": {
+        "safety": {
+          "n": 2,
+          "groups": {
+            "below": {
+              "n": 58,
+              "safe": 58,
+              "open": 1,
+              "blockedByIntermediate": 57,
+              "gains": {
+                "grid": 50,
+                "raw": 58.52068578766955
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 612,
+                  "raw": 612
+                },
+                "intermediate": {
+                  "grid": 595,
+                  "raw": 595
+                }
+              }
+            },
+            "lower": {
+              "n": 316,
+              "safe": 310,
+              "open": 1,
+              "blockedByIntermediate": 309,
+              "gains": {
+                "grid": 50,
+                "raw": 42.11281588912868
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 602,
+                  "raw": 612
+                },
+                "intermediate": {
+                  "grid": 586,
+                  "raw": 595
+                }
+              }
+            },
+            "midLow": {
+              "n": 1750,
+              "safe": 1175,
+              "open": 0,
+              "blockedByIntermediate": 1175,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1194,
+              "safe": 105,
+              "open": 0,
+              "blockedByIntermediate": 105,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 612,
+          "atLeastIntermediate": 595
+        },
+        "benefit": {
+          "n": 1,
+          "groups": {
+            "below": {
+              "n": 58,
+              "safe": 58,
+              "open": 1,
+              "blockedByIntermediate": 57,
+              "gains": {
+                "grid": 50,
+                "raw": 58.52068578766955
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 692,
+                  "raw": 692
+                },
+                "intermediate": {
+                  "grid": 669,
+                  "raw": 669
+                }
+              }
+            },
+            "lower": {
+              "n": 316,
+              "safe": 310,
+              "open": 0,
+              "blockedByIntermediate": 310,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 571,
+                  "raw": 571
+                },
+                "intermediate": {
+                  "grid": 554,
+                  "raw": 554
+                }
+              }
+            },
+            "midLow": {
+              "n": 1750,
+              "safe": 1175,
+              "open": 0,
+              "blockedByIntermediate": 1175,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1194,
+              "safe": 105,
+              "open": 0,
+              "blockedByIntermediate": 105,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 692,
+          "atLeastIntermediate": 669
+        },
+        "pair": {
+          "n": 2,
+          "groups": {
+            "below": {
+              "n": 58,
+              "safe": 58,
+              "open": 1,
+              "blockedByIntermediate": 57,
+              "gains": {
+                "grid": 50,
+                "raw": 58.52068578766955
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 597,
+                  "raw": 597
+                },
+                "intermediate": {
+                  "grid": 580,
+                  "raw": 580
+                }
+              }
+            },
+            "lower": {
+              "n": 316,
+              "safe": 310,
+              "open": 1,
+              "blockedByIntermediate": 309,
+              "gains": {
+                "grid": 50,
+                "raw": 42.11281588912868
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 536,
+                  "raw": 550
+                },
+                "intermediate": {
+                  "grid": 520,
+                  "raw": 534
+                }
+              }
+            },
+            "midLow": {
+              "n": 1750,
+              "safe": 1175,
+              "open": 0,
+              "blockedByIntermediate": 1175,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1194,
+              "safe": 105,
+              "open": 0,
+              "blockedByIntermediate": 105,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 597,
+          "atLeastIntermediate": 580
+        },
+        "all": {
+          "n": 5,
+          "groups": {
+            "below": {
+              "n": 58,
+              "safe": 58,
+              "open": 3,
+              "blockedByIntermediate": 55,
+              "gains": {
+                "grid": 150,
+                "raw": 176.35836075691873
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 192,
+                  "raw": 192
+                },
+                "intermediate": {
+                  "grid": 185,
+                  "raw": 185
+                }
+              }
+            },
+            "lower": {
+              "n": 316,
+              "safe": 310,
+              "open": 2,
+              "blockedByIntermediate": 308,
+              "gains": {
+                "grid": 100,
+                "raw": 91.41648913305664
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 266,
+                  "raw": 266
+                },
+                "intermediate": {
+                  "grid": 258,
+                  "raw": 258
+                }
+              }
+            },
+            "midLow": {
+              "n": 1750,
+              "safe": 1175,
+              "open": 0,
+              "blockedByIntermediate": 1175,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1194,
+              "safe": 105,
+              "open": 0,
+              "blockedByIntermediate": 105,
+              "gains": {
+                "grid": 0,
+                "raw": 0
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 266,
+          "atLeastIntermediate": 258
+        },
+        "cell": {
+          "n": 314,
+          "groups": {
+            "below": {
+              "n": 58,
+              "safe": 58,
+              "open": 27,
+              "blockedByIntermediate": 30,
+              "gains": {
+                "grid": 1350,
+                "raw": 1471.4911388438359
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 11,
+                  "raw": 11
+                },
+                "intermediate": {
+                  "grid": 11,
+                  "raw": 11
+                }
+              }
+            },
+            "lower": {
+              "n": 316,
+              "safe": 310,
+              "open": 89,
+              "blockedByIntermediate": 217,
+              "gains": {
+                "grid": 4436,
+                "raw": 4516.986238902349
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 9,
+                  "raw": 9
+                },
+                "intermediate": {
+                  "grid": 8,
+                  "raw": 8
+                }
+              }
+            },
+            "midLow": {
+              "n": 1750,
+              "safe": 1175,
+              "open": 177,
+              "blockedByIntermediate": 991,
+              "gains": {
+                "grid": 8702,
+                "raw": 8532.940743389687
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            },
+            "midHigh": {
+              "n": 1194,
+              "safe": 105,
+              "open": 21,
+              "blockedByIntermediate": 75,
+              "gains": {
+                "grid": 902,
+                "raw": 701.981276745734
+              },
+              "bounds": {
+                "blocked": {
+                  "grid": 0,
+                  "raw": 0
+                },
+                "intermediate": {
+                  "grid": 0,
+                  "raw": 0
+                }
+              }
+            }
+          },
+          "pass": false,
+          "atLeast": 11,
+          "atLeastIntermediate": 11
+        }
+      },
+      "scan": {
+        "all": {
+          "pairs": 12390400,
+          "beginner": 4049160,
+          "joint": 0,
+          "protected": 0,
+          "maxSafe": 2,
+          "minUnsafe": 613,
+          "minJointUnsafe": null
+        },
+        "safety": {
+          "pairs": 3520,
+          "beginner": 2059,
+          "joint": 0,
+          "protected": 0,
+          "maxSafe": 2,
+          "minUnsafe": 632,
+          "minJointUnsafe": null
+        },
+        "benefit": {
+          "pairs": 3520,
+          "beginner": 1967,
+          "joint": 0,
+          "protected": 0,
+          "maxSafe": 1,
+          "minUnsafe": 692,
+          "minJointUnsafe": null
+        }
+      }
+    }
+  }
+}

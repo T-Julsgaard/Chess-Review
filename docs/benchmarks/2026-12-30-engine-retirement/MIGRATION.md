@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E504](../../../research/experiments/E504-monotone-safety/RESULT.md) ruled out combining the two first-step scores by
+  cutoff alone. No pair preserved the four band means on both
+  scales. Check the full beginner targets separately.
+
 * [E503](../../../research/experiments/E503-first-step-safety/RESULT.md) rejected the first-step safety model. Timed cuts
   fell from 1,247 to 86, but 24 of those started low or equal.
   Plain cuts fell from 1,289 to 33 with nine starting low or equal.

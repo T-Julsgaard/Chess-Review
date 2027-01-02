@@ -691,6 +691,12 @@ without any quotas. It hurt 30 of 86 selected players and gave up
 preserved the displayed beginner gains but hurt 201 players at
 1400–1799. Neither version qualifies.
 
+[E504](experiments/E504-monotone-safety/RESULT.md) ruled out all 25,113,889 pairs of safety and
+benefit thresholds for retaining both first-step beginner gains
+and both intermediate means. Even using every score separately
+by rank and control, the best protected gain at 800–999 was 14.04
+against 40.39 required for this first-step comparison.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
