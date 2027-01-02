@@ -195,6 +195,12 @@ suppressing switches. The gain at 800–999 fell from 71 to 42 versus
 67 required. The extra features worsened risk prediction. Keep this
 penalty out of the extension.
 
+[E422 isolated who benefits from raising estimates](experiments/E422-upward-repairs/RESULT.md).
+At 1400–1799 the ideal improvement from raising only other players
+was 13 points, with zero of 57 harmed players repaired. A perfect
+reversal policy limited to the last switch still left 1,654 low
+displays below the three-game reference. Protect both stages.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

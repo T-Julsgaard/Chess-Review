@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E422](../../../research/experiments/E422-upward-repairs/RESULT.md) found 1,654 unavoidable further cuts versus the three-game
+  mean when only reversing the last timed switch. Neither held risk
+  ordering retained the beginner gains and intermediate rank means.
+
 * [E421](../../../research/experiments/E421-underestimate-risk/RESULT.md) reduced further cuts from 200 to 77 relative to rank,
   but missed the 800–999 gain by 25 points. Full risk prediction lost
   to the score-only control on timed opportunities. No production change.
