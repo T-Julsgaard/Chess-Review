@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Frozen three-game rank estimates](../../../research/experiments/E414-single-player-rank/RESULT.md) reduced average July
+  error by 12.77 versus the E315 average. Both intermediate groups
+  improved, but 1,177 already-low or tied displays fell further.
+  Keep the ordering result separate from the failed safety decision.
+
 * [Ranking at fixed scale](../../../research/experiments/E413-rank-pace/RESULT.md) improved all four pair comparisons
   against both controls. The cohort swap still lowered 1,490 estimates
   starting at or below the recorded rating. Test a training-only

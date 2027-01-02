@@ -143,6 +143,14 @@ were about 20 points in both beginner bands and 11 and 9 in the
 middle. This comparison needs other players at scoring time and
 further lowered 1,490 displays. Retain the ordering signal only.
 
+[One player at a time](experiments/E414-single-player-rank/RESULT.md)
+confirmed the rank improvement on 8,000 separate July players.
+Display error fell from 189.75 to 180.38 without clock readings
+and 176.98 with them. Both intermediate groups improved on average.
+Beginner gains of 28 and 16 missed targets of 94 and 68. Errors grew
+by at least 100 for 635 people. The baseline is the research average
+over three games. Keep both models out of production.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
