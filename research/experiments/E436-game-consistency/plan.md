@@ -76,3 +76,10 @@ Two independent frozen exports run tests and recreate the original
 admission, records and aggregate results. One logical CPU, 6 GiB JS
 heap, 900 s and under 4 MiB of JSON per analysis. Compare hashes and
 normalized run records. Stop on mismatch. Keep per-history data local.
+
+### Runner amendment · 2027-01-02
+
+The first export at `363abc59` stopped before opening the E415 cache.
+The code fingerprint list still named stages.mjs from E424. Correct
+the name to limits.mjs, require a check of the named files and repeat
+both exports. No change to endpoints, algorithms or population.

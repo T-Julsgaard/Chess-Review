@@ -15,7 +15,7 @@ async function run(){
   const start=Date.now(),[stage,revision,...extra]=process.argv.slice(2);
   assert.equal(availableParallelism(),1);
   assert(['main','replay'].includes(stage)&&!extra.length);
-  const own=['study.mjs','plan.md','stages.mjs','study.test.mjs','replay.ps1'].map(f=>self+'/'+f);
+  const own=['study.mjs','plan.md','limits.mjs','study.test.mjs','replay.ps1'].map(f=>self+'/'+f);
   own.push('research/experiments/E416-four-forecasts/admit.mjs');
   const {rows,prior,data,code,records,receipt,source}=await admit(revision,own,process.env.E436_CACHE);
   phase='three direct estimates';
