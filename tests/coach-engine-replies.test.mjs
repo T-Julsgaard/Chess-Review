@@ -399,6 +399,30 @@ test('explanation hovers use move sounds and respect the sound setting',async t=
   hover(links[0]);assert.deepEqual(played,['check','move']);
 });
 
+test('opening a hovered explanation does not repeat its sound or mute later moves',async t=>{
+  const a=review(t),S=a.state,played=[];
+  await a.call('setCoachEngineReplies',true);
+  S.settings.sound=true;
+  a.replace('playEvent',event=>played.push(event));
+  a.replace('requestLiveEval',()=>{});
+  const link=i=>a.dom.window.document.querySelectorAll('.ip-text .ip-move-link')[i];
+  for (const [i,cue] of [[0,'check'],[1,'move']]) {
+    const move=link(i);
+    played.length=0;
+    move.dispatchEvent(new a.dom.window.Event('pointerenter'));
+    assert.deepEqual(played,[cue]);
+    move.click();
+    assert.equal(S.analysisMode,true);
+    assert.deepEqual(played,[cue]);
+    a.call('exitAnalysis',3);
+  }
+  played.length=0;
+  link(1).click();
+  assert.deepEqual(played,['move'],'activation without hover still sounds once');
+  a.call('navNext');
+  assert.deepEqual(played,['move','move']);
+});
+
 test('explanation hover badges follow selected symbols, fonts and appearances',async t=>{
   const a=review(t),doc=a.dom.window.document;
   await a.call('setCoachEngineReplies',true);

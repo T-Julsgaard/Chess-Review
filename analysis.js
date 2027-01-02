@@ -3622,7 +3622,7 @@ function applyUserMove(from, to, animate = true, promotion = null) {
   requestLiveEval();
 }
 // Engine candidates open at the first move. A mention can point farther into the line.
-function playLine(pv, plies = 1) {
+function playLine(pv, {plies = 1, sound = true} = {}) {
   const ucis = (pv || "").split(/\s+/).filter(Boolean);
   if (!ucis.length) return;
   stopLineWalk();
@@ -3655,7 +3655,7 @@ function playLine(pv, plies = 1) {
   }
   v.idx = Math.min(startIdx + plies, v.positions.length - 1);
   S.selectedSq = null;
-  playSanSound(v.positions[v.idx].san);
+  if (sound) playSanSound(v.positions[v.idx].san);
   paintBoard();
   renderEvalBar(); renderPlayers(); renderControls(); renderReview(); renderEngineCurrent();
   requestLiveEval();
@@ -4283,7 +4283,7 @@ function typeWrite(node, text) {
 let _explanationWriting = null;
 function explanationMoveLink(move, actions, ...content) {
   return el('button', {type: 'button', class: 'ip-move-link',
-    onclick: e => { if (e.currentTarget.isConnected) actions.open(move); },
+    onclick: e => { if (e.currentTarget.isConnected) actions.open(move, e.currentTarget); },
     onpointerenter: e => { if (e.pointerType !== 'touch') actions.preview(move, e.currentTarget); },
     onpointerleave: e => explanationPreview.release(e.currentTarget),
     onpointercancel: () => explanationPreview.cancel()}, ...content);
@@ -4993,13 +4993,13 @@ function renderMoveComment(variation = null) {
   const isCurrent = () => !S.practice && activePos() === position && engineExplanationsEnabled();
   const canExplore = () => isCurrent() && !(S.analyzing && !variation) && !S.autoTimer
     && !S.reorganize && !learningWorkspace && !profileOwnsBoard();
-  const explore = (start, pv, plies) => {
+  const explore = (start, pv, options) => {
     if (!canExplore()) return;
     explanationPreview.cancel();
     // Branch before the played move for alternatives, keeping any earlier variation.
     if (variation) variation.idx = start;
     else if (start !== ply) go(start, {animate: false, sound: false});
-    playLine(pv, plies);
+    playLine(pv, options);
   };
   const showMove = (move, owner) => {
     if (!canExplore()) return;
@@ -5012,7 +5012,10 @@ function renderMoveComment(variation = null) {
   };
   const moveActions = {
     preview: showMove,
-    open: move => explore(ply + move.plyOffset, move.line, move.uci.split(' ').length),
+    open: (move, owner) => explore(ply + move.plyOffset, move.line, {
+      plies: move.uci.split(' ').length,
+      sound: !explanationPreview.isHeldBy(owner),
+    }),
   };
   const assessment = el('div', {class: 'ip-assessment'},
     categoryText(cfg && COMMENT_PHRASE[cls] ? COMMENT_PHRASE[cls](san) : `${san}.`));
