@@ -1,0 +1,858 @@
+{
+  "analysis": {
+    "pace": {
+      "switch": {
+        "counts": {
+          "singleton": 194,
+          "constant": 383,
+          "variable": 271
+        },
+        "table": {
+          "below": {
+            "n": 63,
+            "movable": 40,
+            "changed": 13,
+            "movableChanged": 12,
+            "fixedGain": -200,
+            "observed": {
+              "gain": -24.603174603174605,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 6,
+              "severe": 2
+            },
+            "expected": {
+              "gain": -40.954423345695645,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 9.249313105195457,
+              "severe": 2
+            },
+            "extra": 16.35124874252104,
+            "range": [
+              -53.96825396825397,
+              -27.77777777777778
+            ],
+            "tail": 0.008198360327934412,
+            "supported": false,
+            "signal": false
+          },
+          "lower": {
+            "n": 363,
+            "movable": 202,
+            "changed": 81,
+            "movableChanged": 72,
+            "fixedGain": -824,
+            "observed": {
+              "gain": -19.90082644628099,
+              "further": 4,
+              "cost": 450,
+              "helpRemoved": 38,
+              "severe": 25
+            },
+            "expected": {
+              "gain": -24.92184497208049,
+              "further": 4,
+              "cost": 450,
+              "helpRemoved": 46.98067158102276,
+              "severe": 25.5
+            },
+            "extra": 5.021018525799498,
+            "range": [
+              -28.650137741046834,
+              -21.15702479338843
+            ],
+            "tail": 0.0065986802639472104,
+            "supported": false,
+            "signal": false
+          },
+          "midLow": {
+            "n": 2902,
+            "movable": 1348,
+            "changed": 523,
+            "movableChanged": 504,
+            "fixedGain": 440,
+            "observed": {
+              "gain": -1.540317022742936,
+              "further": 108,
+              "cost": 13100,
+              "helpRemoved": 185,
+              "severe": 347
+            },
+            "expected": {
+              "gain": -2.7923809273510476,
+              "further": 118.78178073846836,
+              "cost": 15055.361977089526,
+              "helpRemoved": 207.80779951369124,
+              "severe": 356.0896670924525
+            },
+            "extra": 1.2520639046081117,
+            "range": [
+              -3.545830461750517,
+              -2.037904893177119
+            ],
+            "tail": 0.0011997600479904018,
+            "supported": true,
+            "signal": true
+          },
+          "midHigh": {
+            "n": 4118,
+            "movable": 1530,
+            "changed": 543,
+            "movableChanged": 528,
+            "fixedGain": 652,
+            "observed": {
+              "gain": 3.466731423020884,
+              "further": 631,
+              "cost": 43300,
+              "helpRemoved": 86,
+              "severe": 244
+            },
+            "expected": {
+              "gain": 2.7364748080420194,
+              "further": 656.7699375693156,
+              "cost": 45560.64345218425,
+              "helpRemoved": 97.74090767333934,
+              "severe": 255.56709342331584
+            },
+            "extra": 0.7302566149788645,
+            "range": [
+              2.314230208839242,
+              3.1573579407479357
+            ],
+            "tail": 0.0005998800239952009,
+            "supported": true,
+            "signal": true
+          },
+          "upper": {
+            "n": 1496,
+            "movable": 489,
+            "changed": 173,
+            "movableChanged": 167,
+            "fixedGain": 300,
+            "observed": {
+              "gain": 5.294117647058823,
+              "further": 360,
+              "cost": 24250,
+              "helpRemoved": 7,
+              "severe": 101
+            },
+            "expected": {
+              "gain": 5.006633199363833,
+              "further": 375.6370926405703,
+              "cost": 24829.536818469045,
+              "helpRemoved": 5.314874551971324,
+              "severe": 98.49276615610984
+            },
+            "extra": 0.2874844476949905,
+            "range": [
+              4.4532085561497325,
+              5.56951871657754
+            ],
+            "tail": 0.16196760647870426,
+            "supported": true,
+            "signal": false
+          },
+          "high": {
+            "n": 1058,
+            "movable": 281,
+            "changed": 93,
+            "movableChanged": 87,
+            "fixedGain": 300,
+            "observed": {
+              "gain": 4.395085066162571,
+              "further": 245,
+              "cost": 14900,
+              "helpRemoved": 0,
+              "severe": 45
+            },
+            "expected": {
+              "gain": 4.319368100831034,
+              "further": 241.23445877660095,
+              "cost": 14980.108549321081,
+              "helpRemoved": 0,
+              "severe": 51.409378876484325
+            },
+            "extra": 0.07571696533153727,
+            "range": [
+              3.780718336483932,
+              4.8676748582230625
+            ],
+            "tail": 0.42811437712457506,
+            "supported": false,
+            "signal": false
+          },
+          "general": {
+            "n": 10000,
+            "movable": 3890,
+            "changed": 1426,
+            "movableChanged": 1370,
+            "fixedGain": 668,
+            "observed": {
+              "gain": 1.3602,
+              "further": 1348,
+              "cost": 96000,
+              "helpRemoved": 322,
+              "severe": 764
+            },
+            "expected": {
+              "gain": 0.3598370129628044,
+              "further": 1396.4232697246803,
+              "cost": 100875.65079705323,
+              "helpRemoved": 367.09356642523255,
+              "severe": 789.0589055483638
+            },
+            "extra": 1.0003629870371957,
+            "range": [
+              -0.0042,
+              0.7286
+            ],
+            "tail": 0.0001999600079984003,
+            "supported": true,
+            "signal": true
+          }
+        }
+      },
+      "rank": {
+        "counts": {
+          "singleton": 178,
+          "constant": 389,
+          "variable": 219
+        },
+        "table": {
+          "below": {
+            "n": 63,
+            "movable": 26,
+            "changed": 16,
+            "movableChanged": 13,
+            "fixedGain": -150,
+            "observed": {
+              "gain": -12.698412698412698,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 7,
+              "severe": 6
+            },
+            "expected": {
+              "gain": -12.252583117244768,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 5.084848484848478,
+              "severe": 6
+            },
+            "extra": -0.4458295811679296,
+            "range": [
+              -15.873015873015873,
+              -8.73015873015873
+            ],
+            "tail": 0.6646670665866826,
+            "supported": false,
+            "signal": false
+          },
+          "lower": {
+            "n": 363,
+            "movable": 142,
+            "changed": 63,
+            "movableChanged": 51,
+            "fixedGain": -600,
+            "observed": {
+              "gain": -8.677685950413224,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 27,
+              "severe": 37
+            },
+            "expected": {
+              "gain": -9.921565974778405,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 29.75546226057178,
+              "severe": 37
+            },
+            "extra": 1.2438800243651809,
+            "range": [
+              -11.294765840220386,
+              -8.539944903581267
+            ],
+            "tail": 0.04979004199160168,
+            "supported": false,
+            "signal": false
+          },
+          "midLow": {
+            "n": 2902,
+            "movable": 1201,
+            "changed": 446,
+            "movableChanged": 422,
+            "fixedGain": 104,
+            "observed": {
+              "gain": -4.778773259820813,
+              "further": 60,
+              "cost": 4100,
+              "helpRemoved": 178,
+              "severe": 280
+            },
+            "expected": {
+              "gain": -5.313977458683117,
+              "further": 64.10676577701079,
+              "cost": 4260.081046093292,
+              "helpRemoved": 202.96532825336087,
+              "severe": 280.1662837162843
+            },
+            "extra": 0.5352041988623037,
+            "range": [
+              -5.769124741557547,
+              -4.863542384562371
+            ],
+            "tail": 0.009798040391921616,
+            "supported": true,
+            "signal": true
+          },
+          "midHigh": {
+            "n": 4118,
+            "movable": 1504,
+            "changed": 523,
+            "movableChanged": 508,
+            "fixedGain": 452,
+            "observed": {
+              "gain": 2.7260806216610005,
+              "further": 610,
+              "cost": 39450,
+              "helpRemoved": 86,
+              "severe": 223
+            },
+            "expected": {
+              "gain": 2.1327924306062416,
+              "further": 634.0514942505038,
+              "cost": 41134.23657573833,
+              "helpRemoved": 97.45492131991276,
+              "severe": 231.66483344557665
+            },
+            "extra": 0.5932881910547589,
+            "range": [
+              1.7537639630888782,
+              2.524040796503157
+            ],
+            "tail": 0.001799640071985603,
+            "supported": true,
+            "signal": true
+          },
+          "upper": {
+            "n": 1496,
+            "movable": 487,
+            "changed": 172,
+            "movableChanged": 166,
+            "fixedGain": 300,
+            "observed": {
+              "gain": 5.260695187165775,
+              "further": 358,
+              "cost": 24000,
+              "helpRemoved": 7,
+              "severe": 100
+            },
+            "expected": {
+              "gain": 4.951457082828639,
+              "further": 374.1167577838273,
+              "cost": 24612.080288805482,
+              "helpRemoved": 5.314874551971324,
+              "severe": 97.13765463011266
+            },
+            "extra": 0.30923810433713683,
+            "range": [
+              4.399732620320855,
+              5.5133689839572195
+            ],
+            "tail": 0.1321735652869426,
+            "supported": true,
+            "signal": false
+          },
+          "high": {
+            "n": 1058,
+            "movable": 281,
+            "changed": 93,
+            "movableChanged": 87,
+            "fixedGain": 300,
+            "observed": {
+              "gain": 4.395085066162571,
+              "further": 245,
+              "cost": 14900,
+              "helpRemoved": 0,
+              "severe": 45
+            },
+            "expected": {
+              "gain": 4.3190329307657445,
+              "further": 241.24155097518238,
+              "cost": 14980.463159250168,
+              "helpRemoved": 0,
+              "severe": 51.409378876484325
+            },
+            "extra": 0.07605213539682687,
+            "range": [
+              3.780718336483932,
+              4.8676748582230625
+            ],
+            "tail": 0.4117176564687063,
+            "supported": false,
+            "signal": false
+          },
+          "general": {
+            "n": 10000,
+            "movable": 3641,
+            "changed": 1313,
+            "movableChanged": 1247,
+            "fixedGain": 406,
+            "observed": {
+              "gain": 0.5928,
+              "further": 1273,
+              "cost": 82450,
+              "helpRemoved": 305,
+              "severe": 691
+            },
+            "expected": {
+              "gain": 0.09651520955686752,
+              "further": 1313.5165687862932,
+              "cost": 84986.86106986996,
+              "helpRemoved": 340.57543487067517,
+              "severe": 703.3781506684509
+            },
+            "extra": 0.49628479044313245,
+            "range": [
+              -0.1572,
+              0.349
+            ],
+            "tail": 0.0001999600079984003,
+            "supported": true,
+            "signal": true
+          }
+        }
+      }
+    },
+    "plain": {
+      "switch": {
+        "counts": {
+          "singleton": 187,
+          "constant": 351,
+          "variable": 260
+        },
+        "table": {
+          "below": {
+            "n": 63,
+            "movable": 52,
+            "changed": 22,
+            "movableChanged": 20,
+            "fixedGain": -400,
+            "observed": {
+              "gain": -52.38095238095238,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 16,
+              "severe": 0
+            },
+            "expected": {
+              "gain": -64.61772102003195,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 18.255992781728065,
+              "severe": 0
+            },
+            "extra": 12.236768639079571,
+            "range": [
+              -79.36507936507937,
+              -50.79365079365079
+            ],
+            "tail": 0.052389522095580884,
+            "supported": false,
+            "signal": false
+          },
+          "lower": {
+            "n": 363,
+            "movable": 221,
+            "changed": 107,
+            "movableChanged": 102,
+            "fixedGain": -650,
+            "observed": {
+              "gain": -26.958677685950413,
+              "further": 4,
+              "cost": 450,
+              "helpRemoved": 62,
+              "severe": 27
+            },
+            "expected": {
+              "gain": -28.987879233286346,
+              "further": 3.8,
+              "cost": 420,
+              "helpRemoved": 64.76873236314697,
+              "severe": 26.674999999999997
+            },
+            "extra": 2.0292015473359335,
+            "range": [
+              -32.98622589531681,
+              -25.079889807162534
+            ],
+            "tail": 0.16236752649470107,
+            "supported": true,
+            "signal": false
+          },
+          "midLow": {
+            "n": 2902,
+            "movable": 1327,
+            "changed": 579,
+            "movableChanged": 546,
+            "fixedGain": 382,
+            "observed": {
+              "gain": -1.0103376981392143,
+              "further": 113,
+              "cost": 13100,
+              "helpRemoved": 217,
+              "severe": 316
+            },
+            "expected": {
+              "gain": -1.563350656264485,
+              "further": 119.08506485344796,
+              "cost": 14864.979861255026,
+              "helpRemoved": 238.6285186392361,
+              "severe": 315.7511878300579
+            },
+            "extra": 0.5530129581252707,
+            "range": [
+              -2.3583735354927637,
+              -0.7643004824259132
+            ],
+            "tail": 0.08838232353529295,
+            "supported": true,
+            "signal": false
+          },
+          "midHigh": {
+            "n": 4118,
+            "movable": 1503,
+            "changed": 580,
+            "movableChanged": 567,
+            "fixedGain": 1522,
+            "observed": {
+              "gain": 4.139873725109276,
+              "further": 631,
+              "cost": 42350,
+              "helpRemoved": 110,
+              "severe": 215
+            },
+            "expected": {
+              "gain": 3.6805427557120756,
+              "further": 646.6589992474192,
+              "cost": 44422.25230188359,
+              "helpRemoved": 107.89920010907166,
+              "severe": 224.47652298059052
+            },
+            "extra": 0.45933096939720075,
+            "range": [
+              3.2287518212724624,
+              4.123360854783876
+            ],
+            "tail": 0.021395720855828835,
+            "supported": true,
+            "signal": true
+          },
+          "upper": {
+            "n": 1496,
+            "movable": 483,
+            "changed": 168,
+            "movableChanged": 158,
+            "fixedGain": 400,
+            "observed": {
+              "gain": 5.491978609625669,
+              "further": 355,
+              "cost": 22600,
+              "helpRemoved": 3,
+              "severe": 83
+            },
+            "expected": {
+              "gain": 5.4489580763091086,
+              "further": 362.35213180374546,
+              "cost": 22638.427840406635,
+              "helpRemoved": 4.8080562210997,
+              "severe": 78.93834869476878
+            },
+            "extra": 0.04302053331656008,
+            "range": [
+              4.870320855614973,
+              6.021390374331551
+            ],
+            "tail": 0.4351129774045191,
+            "supported": true,
+            "signal": false
+          },
+          "high": {
+            "n": 1058,
+            "movable": 283,
+            "changed": 106,
+            "movableChanged": 103,
+            "fixedGain": 150,
+            "observed": {
+              "gain": 5.00945179584121,
+              "further": 228,
+              "cost": 13800,
+              "helpRemoved": 0,
+              "severe": 43
+            },
+            "expected": {
+              "gain": 4.412722500239098,
+              "further": 236.51313567468253,
+              "cost": 14431.339594746563,
+              "helpRemoved": 0,
+              "severe": 46.94698955360013
+            },
+            "extra": 0.5967292956021124,
+            "range": [
+              3.8752362948960304,
+              4.96219281663516
+            ],
+            "tail": 0.020395920815836834,
+            "supported": true,
+            "signal": true
+          },
+          "general": {
+            "n": 10000,
+            "movable": 3869,
+            "changed": 1562,
+            "movableChanged": 1496,
+            "fixedGain": 1404,
+            "observed": {
+              "gain": 1.4546,
+              "further": 1331,
+              "cost": 92300,
+              "helpRemoved": 408,
+              "severe": 684
+            },
+            "expected": {
+              "gain": 0.8846416565009247,
+              "further": 1368.4093315790428,
+              "cost": 96776.99959830783,
+              "helpRemoved": 434.36050011428955,
+              "severe": 692.7880490590104
+            },
+            "extra": 0.5699583434990751,
+            "range": [
+              0.4836,
+              1.2754
+            ],
+            "tail": 0.0011997600479904018,
+            "supported": true,
+            "signal": true
+          }
+        }
+      },
+      "rank": {
+        "counts": {
+          "singleton": 173,
+          "constant": 370,
+          "variable": 197
+        },
+        "table": {
+          "below": {
+            "n": 63,
+            "movable": 23,
+            "changed": 16,
+            "movableChanged": 11,
+            "fixedGain": -250,
+            "observed": {
+              "gain": -13.492063492063492,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 8,
+              "severe": 6
+            },
+            "expected": {
+              "gain": -13.006441707117627,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 6.798830836682494,
+              "severe": 6
+            },
+            "extra": -0.48562178494586483,
+            "range": [
+              -16.666666666666668,
+              -9.523809523809524
+            ],
+            "tail": 0.7036592681463707,
+            "supported": false,
+            "signal": false
+          },
+          "lower": {
+            "n": 363,
+            "movable": 135,
+            "changed": 71,
+            "movableChanged": 62,
+            "fixedGain": -450,
+            "observed": {
+              "gain": -9.515151515151516,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 41,
+              "severe": 36
+            },
+            "expected": {
+              "gain": -10.20472337056131,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 40.730076219059264,
+              "severe": 36
+            },
+            "extra": 0.6895718554097936,
+            "range": [
+              -11.581267217630854,
+              -8.81542699724518
+            ],
+            "tail": 0.1879624075184963,
+            "supported": false,
+            "signal": false
+          },
+          "midLow": {
+            "n": 2902,
+            "movable": 1138,
+            "changed": 468,
+            "movableChanged": 434,
+            "fixedGain": 54,
+            "observed": {
+              "gain": -4.8407994486560995,
+              "further": 66,
+              "cost": 4150,
+              "helpRemoved": 204,
+              "severe": 255
+            },
+            "expected": {
+              "gain": -5.190339354543191,
+              "further": 61.97666682625027,
+              "cost": 3943.8333413125333,
+              "helpRemoved": 222.16369812124475,
+              "severe": 254.6499999999996
+            },
+            "extra": 0.3495399058870916,
+            "range": [
+              -5.631977946243969,
+              -4.753962784286699
+            ],
+            "tail": 0.0631873625274945,
+            "supported": true,
+            "signal": false
+          },
+          "midHigh": {
+            "n": 4118,
+            "movable": 1465,
+            "changed": 546,
+            "movableChanged": 535,
+            "fixedGain": 322,
+            "observed": {
+              "gain": 2.4035939776590576,
+              "further": 611,
+              "cost": 39050,
+              "helpRemoved": 110,
+              "severe": 195
+            },
+            "expected": {
+              "gain": 2.2475943408339005,
+              "further": 621.3517067126952,
+              "cost": 39902.66920355847,
+              "helpRemoved": 107.70333198297757,
+              "severe": 199.61834402504547
+            },
+            "extra": 0.15599963682515705,
+            "range": [
+              1.8610976202039826,
+              2.623118018455561
+            ],
+            "tail": 0.20995800839832032,
+            "supported": true,
+            "signal": false
+          },
+          "upper": {
+            "n": 1496,
+            "movable": 480,
+            "changed": 165,
+            "movableChanged": 155,
+            "fixedGain": 400,
+            "observed": {
+              "gain": 5.258021390374331,
+              "further": 354,
+              "cost": 22400,
+              "helpRemoved": 3,
+              "severe": 82
+            },
+            "expected": {
+              "gain": 5.266655410360384,
+              "further": 360.5054515519651,
+              "cost": 22361.152628665874,
+              "helpRemoved": 4.8080562210997,
+              "severe": 76.88729799108643
+            },
+            "extra": -0.008634019986052621,
+            "range": [
+              4.6911764705882355,
+              5.830213903743315
+            ],
+            "tail": 0.5082983403319337,
+            "supported": true,
+            "signal": false
+          },
+          "high": {
+            "n": 1058,
+            "movable": 283,
+            "changed": 106,
+            "movableChanged": 103,
+            "fixedGain": 150,
+            "observed": {
+              "gain": 5.00945179584121,
+              "further": 228,
+              "cost": 13800,
+              "helpRemoved": 0,
+              "severe": 43
+            },
+            "expected": {
+              "gain": 4.408579506592573,
+              "further": 236.57573876360155,
+              "cost": 14435.72288202459,
+              "helpRemoved": 0,
+              "severe": 46.97205221024174
+            },
+            "extra": 0.6008722892486373,
+            "range": [
+              3.8752362948960304,
+              4.96219281663516
+            ],
+            "tail": 0.021595680863827234,
+            "supported": true,
+            "signal": true
+          },
+          "general": {
+            "n": 10000,
+            "movable": 3524,
+            "changed": 1372,
+            "movableChanged": 1300,
+            "fixedGain": 226,
+            "observed": {
+              "gain": 0.4712,
+              "further": 1259,
+              "cost": 79400,
+              "helpRemoved": 366,
+              "severe": 617
+            },
+            "expected": {
+              "gain": 0.22127018894811853,
+              "further": 1280.4095638543747,
+              "cost": 80643.37805558143,
+              "helpRemoved": 382.2039933810614,
+              "severe": 620.1276942263678
+            },
+            "extra": 0.24992981105188147,
+            "range": [
+              -0.036,
+              0.477
+            ],
+            "tail": 0.028194361127774445,
+            "supported": true,
+            "signal": false
+          }
+        }
+      }
+    }
+  },
+  "draws": 5000,
+  "primary": true
+}

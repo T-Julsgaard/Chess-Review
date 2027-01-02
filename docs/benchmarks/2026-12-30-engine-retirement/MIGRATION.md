@@ -6,6 +6,12 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E491 compared who received each adjustment](../../../research/experiments/E491-matched-forecasts/RESULT.md) across
+  10,000 June histories. The timed switch gained 1.36 points
+  versus 0.36 expected after matching both displays, fold and
+  clock support. The rule still hurt beginners and 1000–1399.
+  No rating or engine change.
+
 * [E490](../../../research/experiments/E490-supported-reductions/RESULT.md) tested rank and the complete three-game estimate.
   The latter improved 1.36 points overall and regressed below
   1400. Refit agreement did not identify unsafe cuts within

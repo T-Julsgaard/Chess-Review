@@ -575,6 +575,15 @@ to 51.33 against a 67.47 target. The overall mean improvement
 did not carry across bands. Test how much of that gain survives
 random reassignment of the same changes to comparable players.
 
+[Matching both displayed forecasts](experiments/E491-matched-forecasts/RESULT.md)
+left a one-point advantage for the timed rule over random assignment
+of the same changes. Its 1,348 cuts from already-low estimates cost
+96,000 points versus 100,876 expected. At 1000–1399 the 1.25-point
+advantage over shuffling still left a 1.54-point loss against the
+original switch. Both beginner bands had fewer than 100 movable
+changes. Check how much of the advantage comes from unrounded
+forecasts before investing in more fits.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
