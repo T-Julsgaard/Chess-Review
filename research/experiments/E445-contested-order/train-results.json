@@ -1,0 +1,2176 @@
+{
+  "samples": {
+    "cal": {
+      "below": {
+        "all": {
+          "original": 12,
+          "originalOther": 6,
+          "valid": 12,
+          "players": 11,
+          "keptPlayers": 5,
+          "check": {
+            "base": {
+              "den": 36,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.3611111111111111
+            },
+            "blend": {
+              "den": 36,
+              "same": 1,
+              "improved": 2,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.4166666666666667
+            },
+            "all": {
+              "den": 36,
+              "same": 1,
+              "improved": 12,
+              "worse": 4,
+              "tieChange": 0,
+              "auc": 0.5833333333333334
+            },
+            "contested": {
+              "den": 36,
+              "same": 1,
+              "improved": 8,
+              "worse": 8,
+              "tieChange": 0,
+              "auc": 0.3611111111111111
+            }
+          },
+          "full": {
+            "base": {
+              "den": 36,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.3611111111111111
+            },
+            "blend": {
+              "den": 36,
+              "same": 1,
+              "improved": 2,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.4166666666666667
+            }
+          },
+          "flags": 6,
+          "eligible": 6,
+          "fixed": 3,
+          "metrics": {
+            "base": {
+              "selected": 3,
+              "swaps": 0,
+              "auc": 0.3611111111111111
+            },
+            "blend": {
+              "selected": 3,
+              "swaps": 0,
+              "auc": 0.4166666666666667
+            },
+            "all": {
+              "selected": 3,
+              "swaps": 3,
+              "auc": 0.5833333333333334
+            },
+            "contested": {
+              "selected": 2,
+              "swaps": 2,
+              "auc": 0.3611111111111111
+            }
+          },
+          "changes": {
+            "gain": -0.16666666666666666,
+            "vsFixed": -0.16666666666666666,
+            "filter": -0.16666666666666666,
+            "rank": 0,
+            "vsAllRank": -0.22222222222222227,
+            "blendRank": 0.05555555555555558
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": -2
+        },
+        "exceptional": {
+          "original": 1,
+          "originalOther": 0,
+          "valid": 1,
+          "players": 1,
+          "keptPlayers": 1,
+          "check": {
+            "base": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "blend": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "all": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "contested": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            }
+          },
+          "full": {
+            "base": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "blend": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            }
+          },
+          "flags": 1,
+          "eligible": 1,
+          "fixed": 0,
+          "metrics": {
+            "base": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            },
+            "blend": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            },
+            "all": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            },
+            "contested": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0,
+            "filter": 0,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 0
+        }
+      },
+      "lower": {
+        "all": {
+          "original": 82,
+          "originalOther": 53,
+          "valid": 81,
+          "players": 74,
+          "keptPlayers": 25,
+          "check": {
+            "base": {
+              "den": 1484,
+              "same": 7,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6455525606469003
+            },
+            "blend": {
+              "den": 1484,
+              "same": 7,
+              "improved": 54,
+              "worse": 16,
+              "tieChange": 4,
+              "auc": 0.6725067385444744
+            },
+            "all": {
+              "den": 1484,
+              "same": 7,
+              "improved": 200,
+              "worse": 270,
+              "tieChange": 4,
+              "auc": 0.5977088948787062
+            },
+            "contested": {
+              "den": 1484,
+              "same": 7,
+              "improved": 153,
+              "worse": 420,
+              "tieChange": 4,
+              "auc": 0.465633423180593
+            }
+          },
+          "full": {
+            "base": {
+              "den": 1537,
+              "same": 8,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6389069616135329
+            },
+            "blend": {
+              "den": 1537,
+              "same": 8,
+              "improved": 54,
+              "worse": 16,
+              "tieChange": 4,
+              "auc": 0.6649316851008458
+            }
+          },
+          "flags": 25,
+          "eligible": 25,
+          "fixed": 22,
+          "metrics": {
+            "base": {
+              "selected": 22,
+              "swaps": 0,
+              "auc": 0.6455525606469003
+            },
+            "blend": {
+              "selected": 22,
+              "swaps": 0,
+              "auc": 0.6725067385444744
+            },
+            "all": {
+              "selected": 19,
+              "swaps": 8,
+              "auc": 0.5977088948787062
+            },
+            "contested": {
+              "selected": 16,
+              "swaps": 14,
+              "auc": 0.465633423180593
+            }
+          },
+          "changes": {
+            "gain": -0.24,
+            "vsFixed": -0.24,
+            "filter": -0.12,
+            "rank": -0.17991913746630728,
+            "vsAllRank": -0.13207547169811318,
+            "blendRank": 0.02695417789757415
+          },
+          "intervals": {
+            "gain": [
+              -0.42857142857142855,
+              0
+            ],
+            "vsFixed": [
+              -0.42857142857142855,
+              0
+            ],
+            "filter": [
+              -0.3448275862068966,
+              0.15384615384615385
+            ],
+            "rank": [
+              -0.32858243451463787,
+              -0.026666666666666672
+            ],
+            "vsAllRank": [
+              -0.3091168091168091,
+              0.046783625730994094
+            ],
+            "blendRank": [
+              -0.002111189303307559,
+              0.06281887755102034
+            ]
+          },
+          "balance": -17
+        },
+        "exceptional": {
+          "original": 14,
+          "originalOther": 9,
+          "valid": 13,
+          "players": 12,
+          "keptPlayers": 2,
+          "check": {
+            "base": {
+              "den": 36,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5555555555555556
+            },
+            "blend": {
+              "den": 36,
+              "same": 1,
+              "improved": 2,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6111111111111112
+            },
+            "all": {
+              "den": 36,
+              "same": 1,
+              "improved": 2,
+              "worse": 8,
+              "tieChange": 0,
+              "auc": 0.3888888888888889
+            },
+            "contested": {
+              "den": 36,
+              "same": 1,
+              "improved": 8,
+              "worse": 6,
+              "tieChange": 0,
+              "auc": 0.6111111111111112
+            }
+          },
+          "full": {
+            "base": {
+              "den": 45,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.4888888888888889
+            },
+            "blend": {
+              "den": 45,
+              "same": 2,
+              "improved": 2,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5333333333333333
+            }
+          },
+          "flags": 2,
+          "eligible": 2,
+          "fixed": 2,
+          "metrics": {
+            "base": {
+              "selected": 2,
+              "swaps": 0,
+              "auc": 0.5555555555555556
+            },
+            "blend": {
+              "selected": 2,
+              "swaps": 0,
+              "auc": 0.6111111111111112
+            },
+            "all": {
+              "selected": 1,
+              "swaps": 2,
+              "auc": 0.3888888888888889
+            },
+            "contested": {
+              "selected": 2,
+              "swaps": 1,
+              "auc": 0.6111111111111112
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0,
+            "filter": 0.5,
+            "rank": 0.05555555555555558,
+            "vsAllRank": 0.22222222222222227,
+            "blendRank": 0.05555555555555558
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": -2
+        }
+      },
+      "midLow": {
+        "all": {
+          "original": 115,
+          "originalOther": 79,
+          "valid": 115,
+          "players": 106,
+          "keptPlayers": 97,
+          "check": {
+            "base": {
+              "den": 2844,
+              "same": 9,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5826300984528833
+            },
+            "blend": {
+              "den": 2844,
+              "same": 9,
+              "improved": 241,
+              "worse": 172,
+              "tieChange": 3,
+              "auc": 0.6074191279887482
+            },
+            "all": {
+              "den": 2844,
+              "same": 9,
+              "improved": 567,
+              "worse": 507,
+              "tieChange": 8,
+              "auc": 0.6033755274261603
+            },
+            "contested": {
+              "den": 2844,
+              "same": 9,
+              "improved": 460,
+              "worse": 660,
+              "tieChange": 8,
+              "auc": 0.5126582278481012
+            }
+          },
+          "full": {
+            "base": {
+              "den": 2844,
+              "same": 9,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5826300984528833
+            },
+            "blend": {
+              "den": 2844,
+              "same": 9,
+              "improved": 241,
+              "worse": 172,
+              "tieChange": 3,
+              "auc": 0.6074191279887482
+            }
+          },
+          "flags": 104,
+          "eligible": 104,
+          "fixed": 74,
+          "metrics": {
+            "base": {
+              "selected": 74,
+              "swaps": 6,
+              "auc": 0.5826300984528833
+            },
+            "blend": {
+              "selected": 74,
+              "swaps": 0,
+              "auc": 0.6074191279887482
+            },
+            "all": {
+              "selected": 74,
+              "swaps": 11,
+              "auc": 0.6033755274261603
+            },
+            "contested": {
+              "selected": 72,
+              "swaps": 11,
+              "auc": 0.5126582278481012
+            }
+          },
+          "changes": {
+            "gain": -0.019230769230769232,
+            "vsFixed": -0.019230769230769232,
+            "filter": -0.019230769230769232,
+            "rank": -0.06997187060478205,
+            "vsAllRank": -0.09071729957805907,
+            "blendRank": 0.024789029535864926
+          },
+          "intervals": {
+            "gain": [
+              -0.06666666666666667,
+              0.018867924528301886
+            ],
+            "vsFixed": [
+              -0.0707070707070707,
+              0.017857142857142856
+            ],
+            "filter": [
+              -0.06666666666666667,
+              0.02040816326530612
+            ],
+            "rank": [
+              -0.2093829864914203,
+              0.0771575984990619
+            ],
+            "vsAllRank": [
+              -0.25181278839815424,
+              0.0770404271548436
+            ],
+            "blendRank": [
+              -0.03730542136339232,
+              0.09081196581196582
+            ]
+          },
+          "balance": -3
+        },
+        "exceptional": {
+          "original": 26,
+          "originalOther": 19,
+          "valid": 26,
+          "players": 25,
+          "keptPlayers": 24,
+          "check": {
+            "base": {
+              "den": 133,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6541353383458647
+            },
+            "blend": {
+              "den": 133,
+              "same": 1,
+              "improved": 19,
+              "worse": 8,
+              "tieChange": 0,
+              "auc": 0.7368421052631579
+            },
+            "all": {
+              "den": 133,
+              "same": 1,
+              "improved": 20,
+              "worse": 40,
+              "tieChange": 0,
+              "auc": 0.5037593984962406
+            },
+            "contested": {
+              "den": 133,
+              "same": 1,
+              "improved": 10,
+              "worse": 35,
+              "tieChange": 0,
+              "auc": 0.46616541353383456
+            }
+          },
+          "full": {
+            "base": {
+              "den": 133,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6541353383458647
+            },
+            "blend": {
+              "den": 133,
+              "same": 1,
+              "improved": 19,
+              "worse": 8,
+              "tieChange": 0,
+              "auc": 0.7368421052631579
+            }
+          },
+          "flags": 25,
+          "eligible": 25,
+          "fixed": 18,
+          "metrics": {
+            "base": {
+              "selected": 19,
+              "swaps": 1,
+              "auc": 0.6541353383458647
+            },
+            "blend": {
+              "selected": 18,
+              "swaps": 0,
+              "auc": 0.7368421052631579
+            },
+            "all": {
+              "selected": 18,
+              "swaps": 1,
+              "auc": 0.5037593984962406
+            },
+            "contested": {
+              "selected": 18,
+              "swaps": 1,
+              "auc": 0.46616541353383456
+            }
+          },
+          "changes": {
+            "gain": -0.04,
+            "vsFixed": 0,
+            "filter": 0,
+            "rank": -0.18796992481203012,
+            "vsAllRank": -0.03759398496240607,
+            "blendRank": 0.08270676691729317
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": -1
+        }
+      },
+      "midHigh": {
+        "all": {
+          "original": 56,
+          "originalOther": 42,
+          "valid": 56,
+          "players": 54,
+          "keptPlayers": 54,
+          "check": {
+            "base": {
+              "den": 588,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5093537414965986
+            },
+            "blend": {
+              "den": 588,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5093537414965986
+            },
+            "all": {
+              "den": 588,
+              "same": 2,
+              "improved": 96,
+              "worse": 92,
+              "tieChange": 1,
+              "auc": 0.5170068027210885
+            },
+            "contested": {
+              "den": 588,
+              "same": 2,
+              "improved": 112,
+              "worse": 134,
+              "tieChange": 1,
+              "auc": 0.4710884353741497
+            }
+          },
+          "full": {
+            "base": {
+              "den": 588,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5093537414965986
+            },
+            "blend": {
+              "den": 588,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5093537414965986
+            }
+          },
+          "flags": 56,
+          "eligible": 56,
+          "fixed": 42,
+          "metrics": {
+            "base": {
+              "selected": 42,
+              "swaps": 0,
+              "auc": 0.5093537414965986
+            },
+            "blend": {
+              "selected": 42,
+              "swaps": 0,
+              "auc": 0.5093537414965986
+            },
+            "all": {
+              "selected": 42,
+              "swaps": 0,
+              "auc": 0.5170068027210885
+            },
+            "contested": {
+              "selected": 42,
+              "swaps": 0,
+              "auc": 0.4710884353741497
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0,
+            "filter": 0,
+            "rank": -0.03826530612244894,
+            "vsAllRank": -0.04591836734693877,
+            "blendRank": 0
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": [
+              -0.26126126126126126,
+              0.19444444444444442
+            ],
+            "vsAllRank": [
+              -0.2916666666666667,
+              0.19951923076923073
+            ],
+            "blendRank": null
+          },
+          "balance": 0
+        },
+        "exceptional": {
+          "original": 12,
+          "originalOther": 10,
+          "valid": 12,
+          "players": 11,
+          "keptPlayers": 11,
+          "check": {
+            "base": {
+              "den": 20,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.1
+            },
+            "blend": {
+              "den": 20,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.1
+            },
+            "all": {
+              "den": 20,
+              "same": 1,
+              "improved": 9,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.55
+            },
+            "contested": {
+              "den": 20,
+              "same": 1,
+              "improved": 10,
+              "worse": 1,
+              "tieChange": 0,
+              "auc": 0.55
+            }
+          },
+          "full": {
+            "base": {
+              "den": 20,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.1
+            },
+            "blend": {
+              "den": 20,
+              "same": 1,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.1
+            }
+          },
+          "flags": 12,
+          "eligible": 12,
+          "fixed": 10,
+          "metrics": {
+            "base": {
+              "selected": 10,
+              "swaps": 0,
+              "auc": 0.1
+            },
+            "blend": {
+              "selected": 10,
+              "swaps": 0,
+              "auc": 0.1
+            },
+            "all": {
+              "selected": 10,
+              "swaps": 0,
+              "auc": 0.55
+            },
+            "contested": {
+              "selected": 10,
+              "swaps": 0,
+              "auc": 0.55
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0,
+            "filter": 0,
+            "rank": 0.45000000000000007,
+            "vsAllRank": 0,
+            "blendRank": 0
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 0
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "all": {
+          "original": 18,
+          "originalOther": 7,
+          "valid": 18,
+          "players": 18,
+          "keptPlayers": 11,
+          "check": {
+            "base": {
+              "den": 77,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.7402597402597403
+            },
+            "blend": {
+              "den": 77,
+              "same": 0,
+              "improved": 0,
+              "worse": 3,
+              "tieChange": 0,
+              "auc": 0.7012987012987013
+            },
+            "all": {
+              "den": 77,
+              "same": 0,
+              "improved": 7,
+              "worse": 16,
+              "tieChange": 0,
+              "auc": 0.6233766233766234
+            },
+            "contested": {
+              "den": 77,
+              "same": 0,
+              "improved": 7,
+              "worse": 22,
+              "tieChange": 0,
+              "auc": 0.5454545454545454
+            }
+          },
+          "full": {
+            "base": {
+              "den": 77,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.7402597402597403
+            },
+            "blend": {
+              "den": 77,
+              "same": 0,
+              "improved": 0,
+              "worse": 3,
+              "tieChange": 0,
+              "auc": 0.7012987012987013
+            }
+          },
+          "flags": 11,
+          "eligible": 11,
+          "fixed": 6,
+          "metrics": {
+            "base": {
+              "selected": 6,
+              "swaps": 0,
+              "auc": 0.7402597402597403
+            },
+            "blend": {
+              "selected": 6,
+              "swaps": 0,
+              "auc": 0.7012987012987013
+            },
+            "all": {
+              "selected": 6,
+              "swaps": 2,
+              "auc": 0.6233766233766234
+            },
+            "contested": {
+              "selected": 4,
+              "swaps": 3,
+              "auc": 0.5454545454545454
+            }
+          },
+          "changes": {
+            "gain": -0.18181818181818182,
+            "vsFixed": -0.18181818181818182,
+            "filter": -0.18181818181818182,
+            "rank": -0.19480519480519487,
+            "vsAllRank": -0.07792207792207795,
+            "blendRank": -0.038961038961038974
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 1
+        },
+        "exceptional": {
+          "original": 1,
+          "originalOther": 0,
+          "valid": 1,
+          "players": 1,
+          "keptPlayers": 0,
+          "check": {
+            "base": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "blend": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "all": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "contested": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            }
+          },
+          "full": {
+            "base": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            },
+            "blend": {
+              "den": 0,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": null
+            }
+          },
+          "flags": 0,
+          "eligible": 0,
+          "fixed": 0,
+          "metrics": {
+            "base": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            },
+            "blend": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            },
+            "all": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            },
+            "contested": {
+              "selected": 0,
+              "swaps": 0,
+              "auc": null
+            }
+          },
+          "changes": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 1
+        }
+      },
+      "lower": {
+        "all": {
+          "original": 85,
+          "originalOther": 56,
+          "valid": 85,
+          "players": 79,
+          "keptPlayers": 32,
+          "check": {
+            "base": {
+              "den": 1624,
+              "same": 6,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6567118226600985
+            },
+            "blend": {
+              "den": 1624,
+              "same": 6,
+              "improved": 69,
+              "worse": 33,
+              "tieChange": 11,
+              "auc": 0.6798029556650246
+            },
+            "all": {
+              "den": 1624,
+              "same": 6,
+              "improved": 233,
+              "worse": 376,
+              "tieChange": 9,
+              "auc": 0.5695812807881774
+            },
+            "contested": {
+              "den": 1624,
+              "same": 6,
+              "improved": 171,
+              "worse": 535,
+              "tieChange": 9,
+              "auc": 0.4316502463054187
+            }
+          },
+          "full": {
+            "base": {
+              "den": 1624,
+              "same": 6,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6567118226600985
+            },
+            "blend": {
+              "den": 1624,
+              "same": 6,
+              "improved": 69,
+              "worse": 33,
+              "tieChange": 11,
+              "auc": 0.6798029556650246
+            }
+          },
+          "flags": 32,
+          "eligible": 32,
+          "fixed": 27,
+          "metrics": {
+            "base": {
+              "selected": 27,
+              "swaps": 1,
+              "auc": 0.6567118226600985
+            },
+            "blend": {
+              "selected": 27,
+              "swaps": 0,
+              "auc": 0.6798029556650246
+            },
+            "all": {
+              "selected": 23,
+              "swaps": 14,
+              "auc": 0.5695812807881774
+            },
+            "contested": {
+              "selected": 20,
+              "swaps": 17,
+              "auc": 0.4316502463054187
+            }
+          },
+          "changes": {
+            "gain": -0.21875,
+            "vsFixed": -0.21875,
+            "filter": -0.09375,
+            "rank": -0.22506157635467983,
+            "vsAllRank": -0.13793103448275867,
+            "blendRank": 0.023091133004926045
+          },
+          "intervals": {
+            "gain": [
+              -0.4,
+              -0.05357142857142857
+            ],
+            "vsFixed": [
+              -0.40625,
+              -0.058823529411764705
+            ],
+            "filter": [
+              -0.36,
+              0.0967741935483871
+            ],
+            "rank": [
+              -0.3824615384615384,
+              -0.06831119544592024
+            ],
+            "vsAllRank": [
+              -0.31636363636363635,
+              0.042042042042042094
+            ],
+            "blendRank": [
+              -0.012083333333333335,
+              0.056412337662337664
+            ]
+          },
+          "balance": -19
+        },
+        "exceptional": {
+          "original": 19,
+          "originalOther": 14,
+          "valid": 19,
+          "players": 17,
+          "keptPlayers": 8,
+          "check": {
+            "base": {
+              "den": 70,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6285714285714286
+            },
+            "blend": {
+              "den": 70,
+              "same": 2,
+              "improved": 1,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6428571428571429
+            },
+            "all": {
+              "den": 70,
+              "same": 2,
+              "improved": 7,
+              "worse": 9,
+              "tieChange": 0,
+              "auc": 0.6
+            },
+            "contested": {
+              "den": 70,
+              "same": 2,
+              "improved": 12,
+              "worse": 24,
+              "tieChange": 0,
+              "auc": 0.45714285714285713
+            }
+          },
+          "full": {
+            "base": {
+              "den": 70,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6285714285714286
+            },
+            "blend": {
+              "den": 70,
+              "same": 2,
+              "improved": 1,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6428571428571429
+            }
+          },
+          "flags": 8,
+          "eligible": 8,
+          "fixed": 8,
+          "metrics": {
+            "base": {
+              "selected": 8,
+              "swaps": 0,
+              "auc": 0.6285714285714286
+            },
+            "blend": {
+              "selected": 8,
+              "swaps": 0,
+              "auc": 0.6428571428571429
+            },
+            "all": {
+              "selected": 7,
+              "swaps": 2,
+              "auc": 0.6
+            },
+            "contested": {
+              "selected": 6,
+              "swaps": 6,
+              "auc": 0.45714285714285713
+            }
+          },
+          "changes": {
+            "gain": -0.25,
+            "vsFixed": -0.25,
+            "filter": -0.125,
+            "rank": -0.17142857142857143,
+            "vsAllRank": -0.14285714285714285,
+            "blendRank": 0.014285714285714346
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": -5
+        }
+      },
+      "midLow": {
+        "all": {
+          "original": 407,
+          "originalOther": 295,
+          "valid": 404,
+          "players": 382,
+          "keptPlayers": 351,
+          "check": {
+            "base": {
+              "den": 32704,
+              "same": 22,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5657259050880626
+            },
+            "blend": {
+              "den": 32704,
+              "same": 22,
+              "improved": 1809,
+              "worse": 1718,
+              "tieChange": 49,
+              "auc": 0.5683708414872799
+            },
+            "all": {
+              "den": 32704,
+              "same": 22,
+              "improved": 5102,
+              "worse": 5589,
+              "tieChange": 103,
+              "auc": 0.5508500489236791
+            },
+            "contested": {
+              "den": 32704,
+              "same": 22,
+              "improved": 5881,
+              "worse": 8764,
+              "tieChange": 103,
+              "auc": 0.47740337573385516
+            }
+          },
+          "full": {
+            "base": {
+              "den": 33040,
+              "same": 23,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5669188861985472
+            },
+            "blend": {
+              "den": 33040,
+              "same": 23,
+              "improved": 1819,
+              "worse": 1765,
+              "tieChange": 50,
+              "auc": 0.5684322033898305
+            }
+          },
+          "flags": 371,
+          "eligible": 368,
+          "fixed": 273,
+          "metrics": {
+            "base": {
+              "selected": 272,
+              "swaps": 32,
+              "auc": 0.5657259050880626
+            },
+            "blend": {
+              "selected": 273,
+              "swaps": 0,
+              "auc": 0.5683708414872799
+            },
+            "all": {
+              "selected": 275,
+              "swaps": 34,
+              "auc": 0.5508500489236791
+            },
+            "contested": {
+              "selected": 265,
+              "swaps": 31,
+              "auc": 0.47740337573385516
+            }
+          },
+          "changes": {
+            "gain": -0.018867924528301886,
+            "vsFixed": -0.0215633423180593,
+            "filter": -0.026954177897574125,
+            "rank": -0.08832252935420748,
+            "vsAllRank": -0.0734466731898239,
+            "blendRank": 0.002644936399217257
+          },
+          "intervals": {
+            "gain": [
+              -0.040300546448087435,
+              0.002544529262086514
+            ],
+            "vsFixed": [
+              -0.041666666666666664,
+              0
+            ],
+            "filter": [
+              -0.04735376044568245,
+              -0.002631578947368421
+            ],
+            "rank": [
+              -0.16528066528066526,
+              -0.008563378498163854
+            ],
+            "vsAllRank": [
+              -0.16120100083402833,
+              0.01815753018009103
+            ],
+            "blendRank": [
+              -0.025926917016025897,
+              0.0314439946018894
+            ]
+          },
+          "balance": -24
+        },
+        "exceptional": {
+          "original": 88,
+          "originalOther": 62,
+          "valid": 88,
+          "players": 81,
+          "keptPlayers": 78,
+          "check": {
+            "base": {
+              "den": 1612,
+              "same": 7,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6352357320099256
+            },
+            "blend": {
+              "den": 1612,
+              "same": 7,
+              "improved": 68,
+              "worse": 54,
+              "tieChange": 2,
+              "auc": 0.6439205955334988
+            },
+            "all": {
+              "den": 1612,
+              "same": 7,
+              "improved": 148,
+              "worse": 296,
+              "tieChange": 2,
+              "auc": 0.543424317617866
+            },
+            "contested": {
+              "den": 1612,
+              "same": 7,
+              "improved": 295,
+              "worse": 390,
+              "tieChange": 2,
+              "auc": 0.575682382133995
+            }
+          },
+          "full": {
+            "base": {
+              "den": 1612,
+              "same": 7,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6352357320099256
+            },
+            "blend": {
+              "den": 1612,
+              "same": 7,
+              "improved": 68,
+              "worse": 54,
+              "tieChange": 2,
+              "auc": 0.6439205955334988
+            }
+          },
+          "flags": 84,
+          "eligible": 84,
+          "fixed": 61,
+          "metrics": {
+            "base": {
+              "selected": 60,
+              "swaps": 4,
+              "auc": 0.6352357320099256
+            },
+            "blend": {
+              "selected": 61,
+              "swaps": 0,
+              "auc": 0.6439205955334988
+            },
+            "all": {
+              "selected": 60,
+              "swaps": 3,
+              "auc": 0.543424317617866
+            },
+            "contested": {
+              "selected": 58,
+              "swaps": 4,
+              "auc": 0.575682382133995
+            }
+          },
+          "changes": {
+            "gain": -0.023809523809523808,
+            "vsFixed": -0.03571428571428571,
+            "filter": -0.023809523809523808,
+            "rank": -0.05955334987593053,
+            "vsAllRank": 0.032258064516129004,
+            "blendRank": 0.008684863523573227
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": -4
+        }
+      },
+      "midHigh": {
+        "all": {
+          "original": 259,
+          "originalOther": 194,
+          "valid": 259,
+          "players": 250,
+          "keptPlayers": 250,
+          "check": {
+            "base": {
+              "den": 12610,
+              "same": 9,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5398493259318001
+            },
+            "blend": {
+              "den": 12610,
+              "same": 9,
+              "improved": 0,
+              "worse": 28,
+              "tieChange": 0,
+              "auc": 0.5376288659793814
+            },
+            "all": {
+              "den": 12610,
+              "same": 9,
+              "improved": 1877,
+              "worse": 2392,
+              "tieChange": 25,
+              "auc": 0.498731165741475
+            },
+            "contested": {
+              "den": 12610,
+              "same": 9,
+              "improved": 2511,
+              "worse": 2531,
+              "tieChange": 25,
+              "auc": 0.5384615384615384
+            }
+          },
+          "full": {
+            "base": {
+              "den": 12610,
+              "same": 9,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5398493259318001
+            },
+            "blend": {
+              "den": 12610,
+              "same": 9,
+              "improved": 0,
+              "worse": 28,
+              "tieChange": 0,
+              "auc": 0.5376288659793814
+            }
+          },
+          "flags": 259,
+          "eligible": 259,
+          "fixed": 194,
+          "metrics": {
+            "base": {
+              "selected": 194,
+              "swaps": 0,
+              "auc": 0.5398493259318001
+            },
+            "blend": {
+              "selected": 194,
+              "swaps": 0,
+              "auc": 0.5376288659793814
+            },
+            "all": {
+              "selected": 194,
+              "swaps": 0,
+              "auc": 0.498731165741475
+            },
+            "contested": {
+              "selected": 194,
+              "swaps": 0,
+              "auc": 0.5384615384615384
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0,
+            "filter": 0,
+            "rank": -0.0013877874702616921,
+            "vsAllRank": 0.03973037272006341,
+            "blendRank": -0.0022204599524187074
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": [
+              -0.09252202905453683,
+              0.08903881392637014
+            ],
+            "vsAllRank": [
+              -0.06373480243161089,
+              0.14583333333333331
+            ],
+            "blendRank": [
+              -0.007999353587588853,
+              0
+            ]
+          },
+          "balance": 0
+        },
+        "exceptional": {
+          "original": 56,
+          "originalOther": 44,
+          "valid": 56,
+          "players": 56,
+          "keptPlayers": 56,
+          "check": {
+            "base": {
+              "den": 528,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5132575757575758
+            },
+            "blend": {
+              "den": 528,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5132575757575758
+            },
+            "all": {
+              "den": 528,
+              "same": 0,
+              "improved": 89,
+              "worse": 79,
+              "tieChange": 2,
+              "auc": 0.5321969696969697
+            },
+            "contested": {
+              "den": 528,
+              "same": 0,
+              "improved": 149,
+              "worse": 92,
+              "tieChange": 2,
+              "auc": 0.6212121212121212
+            }
+          },
+          "full": {
+            "base": {
+              "den": 528,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5132575757575758
+            },
+            "blend": {
+              "den": 528,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5132575757575758
+            }
+          },
+          "flags": 56,
+          "eligible": 56,
+          "fixed": 44,
+          "metrics": {
+            "base": {
+              "selected": 44,
+              "swaps": 0,
+              "auc": 0.5132575757575758
+            },
+            "blend": {
+              "selected": 44,
+              "swaps": 0,
+              "auc": 0.5132575757575758
+            },
+            "all": {
+              "selected": 44,
+              "swaps": 0,
+              "auc": 0.5321969696969697
+            },
+            "contested": {
+              "selected": 44,
+              "swaps": 0,
+              "auc": 0.6212121212121212
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0,
+            "filter": 0,
+            "rank": 0.10795454545454541,
+            "vsAllRank": 0.08901515151515149,
+            "blendRank": 0
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 0
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "all": {
+          "original": 26,
+          "originalOther": 14,
+          "valid": 26,
+          "players": 24,
+          "keptPlayers": 10,
+          "check": {
+            "base": {
+              "den": 168,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6160714285714286
+            },
+            "blend": {
+              "den": 168,
+              "same": 2,
+              "improved": 2,
+              "worse": 3,
+              "tieChange": 1,
+              "auc": 0.6071428571428571
+            },
+            "all": {
+              "den": 168,
+              "same": 2,
+              "improved": 19,
+              "worse": 17,
+              "tieChange": 1,
+              "auc": 0.625
+            },
+            "contested": {
+              "den": 168,
+              "same": 2,
+              "improved": 32,
+              "worse": 36,
+              "tieChange": 1,
+              "auc": 0.5892857142857143
+            }
+          },
+          "full": {
+            "base": {
+              "den": 168,
+              "same": 2,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6160714285714286
+            },
+            "blend": {
+              "den": 168,
+              "same": 2,
+              "improved": 2,
+              "worse": 3,
+              "tieChange": 1,
+              "auc": 0.6071428571428571
+            }
+          },
+          "flags": 10,
+          "eligible": 10,
+          "fixed": 5,
+          "metrics": {
+            "base": {
+              "selected": 6,
+              "swaps": 1,
+              "auc": 0.6160714285714286
+            },
+            "blend": {
+              "selected": 5,
+              "swaps": 0,
+              "auc": 0.6071428571428571
+            },
+            "all": {
+              "selected": 6,
+              "swaps": 3,
+              "auc": 0.625
+            },
+            "contested": {
+              "selected": 6,
+              "swaps": 4,
+              "auc": 0.5892857142857143
+            }
+          },
+          "changes": {
+            "gain": 0,
+            "vsFixed": 0.1,
+            "filter": 0,
+            "rank": -0.0267857142857143,
+            "vsAllRank": -0.0357142857142857,
+            "blendRank": -0.008928571428571508
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 0
+        },
+        "exceptional": {
+          "original": 4,
+          "originalOther": 1,
+          "valid": 4,
+          "players": 4,
+          "keptPlayers": 1,
+          "check": {
+            "base": {
+              "den": 3,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 1
+            },
+            "blend": {
+              "den": 3,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 1
+            },
+            "all": {
+              "den": 3,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 1
+            },
+            "contested": {
+              "den": 3,
+              "same": 0,
+              "improved": 0,
+              "worse": 3,
+              "tieChange": 0,
+              "auc": 0
+            }
+          },
+          "full": {
+            "base": {
+              "den": 3,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 1
+            },
+            "blend": {
+              "den": 3,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 1
+            }
+          },
+          "flags": 1,
+          "eligible": 1,
+          "fixed": 1,
+          "metrics": {
+            "base": {
+              "selected": 1,
+              "swaps": 0,
+              "auc": 1
+            },
+            "blend": {
+              "selected": 1,
+              "swaps": 0,
+              "auc": 1
+            },
+            "all": {
+              "selected": 1,
+              "swaps": 0,
+              "auc": 1
+            },
+            "contested": {
+              "selected": 0,
+              "swaps": 1,
+              "auc": 0
+            }
+          },
+          "changes": {
+            "gain": -1,
+            "vsFixed": -1,
+            "filter": -1,
+            "rank": -1,
+            "vsAllRank": -1,
+            "blendRank": 0
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": 1
+        }
+      },
+      "lower": {
+        "all": {
+          "original": 68,
+          "originalOther": 42,
+          "valid": 68,
+          "players": 63,
+          "keptPlayers": 20,
+          "check": {
+            "base": {
+              "den": 1092,
+              "same": 5,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6488095238095238
+            },
+            "blend": {
+              "den": 1092,
+              "same": 5,
+              "improved": 40,
+              "worse": 17,
+              "tieChange": 7,
+              "auc": 0.6694139194139194
+            },
+            "all": {
+              "den": 1092,
+              "same": 5,
+              "improved": 125,
+              "worse": 237,
+              "tieChange": 7,
+              "auc": 0.5476190476190477
+            },
+            "contested": {
+              "den": 1092,
+              "same": 5,
+              "improved": 146,
+              "worse": 280,
+              "tieChange": 7,
+              "auc": 0.5265567765567766
+            }
+          },
+          "full": {
+            "base": {
+              "den": 1092,
+              "same": 5,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.6488095238095238
+            },
+            "blend": {
+              "den": 1092,
+              "same": 5,
+              "improved": 40,
+              "worse": 17,
+              "tieChange": 7,
+              "auc": 0.6694139194139194
+            }
+          },
+          "flags": 20,
+          "eligible": 20,
+          "fixed": 16,
+          "metrics": {
+            "base": {
+              "selected": 16,
+              "swaps": 2,
+              "auc": 0.6488095238095238
+            },
+            "blend": {
+              "selected": 16,
+              "swaps": 0,
+              "auc": 0.6694139194139194
+            },
+            "all": {
+              "selected": 14,
+              "swaps": 8,
+              "auc": 0.5476190476190477
+            },
+            "contested": {
+              "selected": 11,
+              "swaps": 11,
+              "auc": 0.5265567765567766
+            }
+          },
+          "changes": {
+            "gain": -0.25,
+            "vsFixed": -0.25,
+            "filter": -0.15,
+            "rank": -0.12225274725274726,
+            "vsAllRank": -0.0210622710622711,
+            "blendRank": 0.02060439560439553
+          },
+          "intervals": {
+            "gain": [
+              -0.5333333333333333,
+              0.04
+            ],
+            "vsFixed": [
+              -0.5333333333333333,
+              0.04
+            ],
+            "filter": [
+              -0.4375,
+              0.15384615384615385
+            ],
+            "rank": [
+              -0.2872960372960373,
+              0.05265306122448987
+            ],
+            "vsAllRank": [
+              -0.20661157024793386,
+              0.17192982456140354
+            ],
+            "blendRank": [
+              -0.010869565217391353,
+              0.05214285714285716
+            ]
+          },
+          "balance": -14
+        },
+        "exceptional": {
+          "original": 18,
+          "originalOther": 14,
+          "valid": 18,
+          "players": 18,
+          "keptPlayers": 5,
+          "check": {
+            "base": {
+              "den": 56,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5446428571428571
+            },
+            "blend": {
+              "den": 56,
+              "same": 0,
+              "improved": 5,
+              "worse": 1,
+              "tieChange": 1,
+              "auc": 0.6071428571428571
+            },
+            "all": {
+              "den": 56,
+              "same": 0,
+              "improved": 7,
+              "worse": 14,
+              "tieChange": 1,
+              "auc": 0.4107142857142857
+            },
+            "contested": {
+              "den": 56,
+              "same": 0,
+              "improved": 7,
+              "worse": 12,
+              "tieChange": 1,
+              "auc": 0.4642857142857143
+            }
+          },
+          "full": {
+            "base": {
+              "den": 56,
+              "same": 0,
+              "improved": 0,
+              "worse": 0,
+              "tieChange": 0,
+              "auc": 0.5446428571428571
+            },
+            "blend": {
+              "den": 56,
+              "same": 0,
+              "improved": 5,
+              "worse": 1,
+              "tieChange": 1,
+              "auc": 0.6071428571428571
+            }
+          },
+          "flags": 5,
+          "eligible": 5,
+          "fixed": 5,
+          "metrics": {
+            "base": {
+              "selected": 5,
+              "swaps": 0,
+              "auc": 0.5446428571428571
+            },
+            "blend": {
+              "selected": 5,
+              "swaps": 0,
+              "auc": 0.6071428571428571
+            },
+            "all": {
+              "selected": 4,
+              "swaps": 2,
+              "auc": 0.4107142857142857
+            },
+            "contested": {
+              "selected": 3,
+              "swaps": 2,
+              "auc": 0.4642857142857143
+            }
+          },
+          "changes": {
+            "gain": -0.4,
+            "vsFixed": -0.4,
+            "filter": -0.2,
+            "rank": -0.0803571428571428,
+            "vsAllRank": 0.0535714285714286,
+            "blendRank": 0.0625
+          },
+          "intervals": {
+            "gain": null,
+            "vsFixed": null,
+            "filter": null,
+            "rank": null,
+            "vsAllRank": null,
+            "blendRank": null
+          },
+          "balance": -9
+        }
+      }
+    }
+  },
+  "checks": {
+    "cal": {
+      "support": true,
+      "positive": false,
+      "precise": false,
+      "rank": false,
+      "contested": false,
+      "intermediate": false,
+      "balance": false
+    },
+    "general": {
+      "support": true,
+      "positive": false,
+      "precise": false,
+      "rank": false,
+      "contested": false,
+      "intermediate": false,
+      "balance": false
+    }
+  },
+  "advance": false
+}

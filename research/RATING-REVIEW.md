@@ -319,6 +319,8 @@ another scoring-rule switch.
 
 [Matching feedback within judged games](experiments/E444-judged-volume/RESULT.md) showed identical worse-game counts at 800–999 for E440 and a stricter original ranking. Calibration had 22/25, general fit 27/32 and additional beginners 16/20 for both. Keep the two samples and supplement separate.
 
+[Mean loss in contested positions](experiments/E445-contested-order/RESULT.md) lost useful feedback in all three 800–999 groups. The rating blend improved overall ordering among lows by 2–3 points but the limits span zero. Check same-player ordering before tuning any threshold.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
