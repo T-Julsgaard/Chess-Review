@@ -378,6 +378,12 @@ at 800–999 across 100% of calibration and 85.87% of fit offsets.
 On 64 incomplete 1400–1799 calibration pairs it declined throughout.
 Preserve the current grid and check pair selection next.
 
+[E464](experiments/E464-player-pairs/RESULT.md) expanded 5177 comparisons to 9473 with equal weight
+per player. Pooled Peers kept an overall 1.59-point gain over RMS.
+At 800–999 the gain weakened on other pairs from the same players.
+The incomplete 1400–1799 calibration loss flipped to a gain but
+1000–1399 flipped to a loss. Keep the original screen.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

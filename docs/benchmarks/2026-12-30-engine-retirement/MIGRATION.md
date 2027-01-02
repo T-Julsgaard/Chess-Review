@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E464](../../../research/experiments/E464-player-pairs/RESULT.md) found positive overall changes on the other qualifying
+  pairs of the same players. Intermediate protections still failed.
+  These comparisons share games and cannot independently confirm a model.
+
 * [E463](../../../research/experiments/E463-grid-sensitivity/RESULT.md) ruled out a rounding-only solution on June data.
   Of 161 strict wins lost with pooled Peers, 76 already had the
   wrong raw order. No shared grid offset passed both samples.
