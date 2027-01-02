@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E506](../../../research/experiments/E506-group-sparsity/RESULT.md) found a favorable ordering at 800–999, but every
+  timed shuffle still met the goals when granted the correct labels.
+  The apparent E505 pass cannot establish predictive ability.
+
 * [E505](../../../research/experiments/E505-depth-capacity/RESULT.md) found that access to every correction depth alone
   cannot solve the beginner problem. A flexible hindsight assignment
   preserved R but inherited existing violations and added nine from B.

@@ -704,6 +704,12 @@ allowed a protected assignment against R with the answers available.
 It still added nine timed violations against B. Check sparsity before
 training.
 
+[E506](experiments/E506-group-sparsity/RESULT.md) found that all 5,000 timed shuffles passed the
+beginner targets with access to the answers. At 800–999 the observed
+ordering saved 12.50 more displayed points than matching counts among
+known safe people. This warrants a test with training-only references,
+not a release.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
