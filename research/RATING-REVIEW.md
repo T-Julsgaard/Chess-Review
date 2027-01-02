@@ -343,6 +343,8 @@ another scoring-rule switch.
 
 [Relative performance](experiments/E456-relative-performance/RESULT.md) gained only 0.37 points of agreement with the learned curve. In about a quarter of games, subtracting rounded numbers gives a different result from rounding their difference. Neither signed display passes.
 
+[Four-way agreement on ties](experiments/E457-tie-consensus/RESULT.md) preserved all strict rankings but resolved only four general 800–999 comparisons. On tied current Peers displays matching the account it got seven right and six wrong. Keep these scores separate.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E457](../../../research/experiments/E457-tie-consensus/RESULT.md) found only 84 unanimous resolutions of 465 RMS ties, with 21 errors. Agreement among scores sharing a search does not independently validate a performance claim.
+
 * [E456](../../../research/experiments/E456-relative-performance/RESULT.md) tests signed differences against identical underlying Peers formulas. The small average change masks intermediate losses. Preserve separate definitions for estimates and relative performance.
 
 * [E455](../../../research/experiments/E455-move-leverage/RESULT.md) separates pregame anchor movement, display rounding and the worst decision. Neither below-800 sample justifies capping that move. Keep testing relative performance separately.
