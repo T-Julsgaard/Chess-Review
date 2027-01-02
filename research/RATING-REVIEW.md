@@ -562,6 +562,12 @@ decline kept the 1400–1799 regression in each method and failed
 to recover either Peers comparison. Stop tuning on these cases.
 Evaluate uncertainty in actual strength separately.
 
+[E489 removed each training fold in turn](experiments/E489-training-stability/RESULT.md).
+A stable predicted benefit still led to 52 further cuts from
+already low timed rank estimates. The stricter filter missed both
+beginner targets and left all 1,654 such cuts inherited from the
+earlier rank step. Keep strength separate from single-game praise.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

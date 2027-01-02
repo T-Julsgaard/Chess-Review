@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E489](../../../research/experiments/E489-training-stability/RESULT.md) refitted the three-game rank and switch using
+  the saved analysis only. Training sensitivity did not reliably
+  identify harmful reductions and missed beginner requirements.
+  Measure the underlying rank adjustment separately.
+
 * [E488](../../../research/experiments/E488-before-collapse/RESULT.md) compared 11 affected games with 11 controls and
   12 protected beginner games. The earlier-error condition still
   worsened an intermediate comparison for each method. Neither
