@@ -514,6 +514,8 @@ mixed. Direct failed both samples.
 
 [E477](experiments/E477-high-eligibility/RESULT.md) found that requiring agreement on severe losses let the Peers RMS control recover four cleaner calibration and eight cleaner fit games at 800–999 with zero worse-side additions in that band. Seven worse exceptional intermediate games and four offers of mate block promotion.
 
+[E478](experiments/E478-sustained-play/RESULT.md) found a small advantage for the weaker half on comparable games. Requiring two supported halves lost 21 of 23 original cleaner beginner Peers flags before scoring. Test preserving the whole-game score on short or one-sided games.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E478](../../../research/experiments/E478-sustained-play/RESULT.md) used saved searches only. Requiring support in both chronological halves lost most useful beginner flags, even though the split helped Peers at equal volume. No production change.
+
 * [E477](../../../research/experiments/E477-high-eligibility/RESULT.md) separated the severity veto from percentile thresholds. Neither full vote reached the seven safe eligible cleaner 800–999 fit games. Relaxing the rule recovered some games but failed safety. No engine switch.
 
 * [E476](../../../research/experiments/E476-single-game-consensus/RESULT.md) added a second formula without new searches. The extra flags favored cleaner games mainly among intermediates. Neither combination passed the beginner and mistake checks.
