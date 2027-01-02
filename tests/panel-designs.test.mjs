@@ -21,7 +21,7 @@ test('Visual > Tabs offers compact dropdowns for Accuracy and Move list designs'
   const labels = [...section().querySelectorAll('.set-lbl')].map(node => node.textContent);
   assert.ok(labels.includes('Accuracy overview'));
   assert.ok(!labels.includes('Accuracy move quality'), 'Move quality has a single design and no setting');
-  assert.deepEqual([...section().querySelectorAll('.lib-dd-opt[data-setting="accuracyDesign"]')].map(node => node.textContent), ['Default', 'Default v2', 'Original']);
+  assert.deepEqual([...section().querySelectorAll('.lib-dd-opt[data-setting="accuracyDesign"]')].map(node => node.textContent), ['Default', 'Default v2', 'Original', 'Black & white columns', 'Black & white rows', 'Black & white bars']);
   assert.deepEqual([...section().querySelectorAll('.lib-dd-opt[data-setting="accuracyAdvancedDesign"]')].map(node => node.textContent), []);
   assert.deepEqual([...section().querySelectorAll('.lib-dd-opt[data-setting="movesDesign"]')].map(node => node.textContent), ['Default', 'Original', 'Edge-to-edge', 'Large text']);
   const option = section().querySelector('[data-setting="accuracyDesign"][data-value="original"]');
@@ -44,9 +44,9 @@ test('Tabs dropdowns support keyboard navigation, selection and outside dismissa
   doc.activeElement.dispatchEvent(new win.KeyboardEvent('keydown', {key: 'Home', bubbles: true}));
   assert.equal(doc.activeElement.textContent, 'Default');
   doc.activeElement.dispatchEvent(new win.KeyboardEvent('keydown', {key: 'End', bubbles: true}));
-  assert.equal(doc.activeElement.textContent, 'Original');
+  assert.equal(doc.activeElement.textContent, 'Black & white bars');
   doc.activeElement.click(); await settle(); await a.run('_settingsWriteQueue');
-  assert.equal(a.store.settings.accuracyDesign, 'original');
+  assert.equal(a.store.settings.accuracyDesign, 'sides-bars');
   assert.equal(doc.activeElement, trigger());
   assert.equal(trigger().getAttribute('aria-expanded'), 'false');
   trigger().click();

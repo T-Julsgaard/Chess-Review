@@ -35,7 +35,7 @@ visual preferences.
 | Engine | Original, Focus, Minimal | Original (Minimal in Modern setup) |
 | Evaluation bar | Original, Balance | Balance |
 | Evaluation | Original, Timeline, Default (Move bars v3), Colored bars (Move bars v4) | Default (Move bars v3) |
-| Accuracy overview | Original, Page tabs, Dials, Reveal, Phase report, Phase report 2, Phase report Modern, Phase report Modern v2 | Phase report |
+| Accuracy overview | Original, Page tabs, Dials, Reveal, Phase report, Phase report 2, Phase report Modern, Phase report Modern v2, Black & white columns, Black & white rows, Black & white bars | Phase report |
 | Accuracy move quality | Original, Distribution | Distribution |
 | Accuracy advanced | Original | Original |
 | Move list | Original, Full height, Zoomed in, Zoom +20% | Full height |
@@ -134,6 +134,17 @@ are static and use the active theme's colors. The Modern setup still selects the
 original Modern report. Run
 `node scripts/learning-browser.mjs --working-tree --phase-modern --phase-modern-v2`
 to check v2 at eight viewport sizes, both themes and after reloading saved settings.
+
+**Black & white columns**, **rows** and **bars** are three trial Accuracy overviews
+that give each player's results the colour of their pieces. Default is unchanged.
+Columns splits the panel into a white and a black half. Rows seats the reviewed
+player at the bottom and the opponent at the top, as at the board. Bars grows
+white and black bars from the middle of a grey track; the grey keeps both inks
+readable past the end of a short bar. Columns and rows show each phase's
+performance colour as a small meter; bars uses no performance colours. Names keep
+their piece colour on Quality and Advanced. The markup is in
+`lib/accuracy-sides.js`, the arrangements in `lib/accuracy-sides.css`. Container
+queries tighten each layout on short panels before the page is zoomed.
 
 All paged designs share Accuracy, Quality and Advanced tabs with a liquid selection
 animation and a short page transition. Player names stay stationary while the

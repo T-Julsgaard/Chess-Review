@@ -21,6 +21,7 @@ import { gameStatistics, GAME_PHASES, criticalReply, CLEAR_WIN_CP } from "./lib/
 import { PANEL_DESIGNS, panelDesign, normalizePanelDesigns } from "./lib/panel-designs.js";
 import { UI_SETUPS, MODERN_LAYOUT } from "./lib/ui-setups.js";
 import { createOverviewReveal } from "./lib/overview-reveal.js";
+import { SIDES_DESIGNS, renderSidesOverview, sidesFill, sidesOrder } from "./lib/accuracy-sides.js";
 import { createAccuracyNavigation } from "./lib/accuracy-navigation.js";
 import { createReviewArchive } from "./lib/review-archive.js";
 import { createLibraryImport } from "./lib/library-import.js";
@@ -5504,8 +5505,8 @@ function renderAccuracyPhases(sides, busy, bars = true) {
 function updateAccuracyPhases(sides, busy, design) {
   const current = UI.stats.querySelector('.acc-phases,.phase-report');
   if (!current) return;
-  const next = design.startsWith('phases')
-    ? renderPhaseReport(sides, busy, design === 'phases2') : renderAccuracyPhases(sides, busy, design !== 'pages');
+  const next = SIDES_DESIGNS.includes(design) ? renderSidesPhases(design, sidesOrder(design, sides), busy)
+    : design.startsWith('phases') ? renderPhaseReport(sides, busy, design === 'phases2') : renderAccuracyPhases(sides, busy, design !== 'pages');
   statsRefs.phaseKeys ||= {};
   for (const phase of GAME_PHASES) {
     const key = accuracyPhasePending(phase, busy) ? 'pending' : JSON.stringify(sides.map(side => S.gameStats?.[side]?.phases[phase]));
@@ -5693,7 +5694,7 @@ function renderModernAdvanced(sides, busy) {
 // Default stacks the labels above each pair of scores when space allows.
 // Default v2 uses compact rows, smaller decimals and performance colours.
 // Both share the same Quality and Advanced pages.
-const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band'];
+const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band', ...SIDES_DESIGNS];
 const SPLIT_SCORE_DESIGNS = ['phases-gauge', 'phases-band'];
 function updateRatingProgress(done, total) {
   for (const bar of UI.stats.querySelectorAll(".rating-progress")) {
@@ -5761,6 +5762,10 @@ function renderStats() {
   let content;
   if (page === 0 && phaseReport2) {
     content = renderPhaseOverview2(sides, busy);
+  } else if (page === 0 && SIDES_DESIGNS.includes(design)) {
+    content = renderSidesOverview(design, {el, sides, busy, accuracy: S.acc, name: accuracyPlayerName,
+      loader: () => loaderNode('acc-val'), piece: code => _url('pieces-img/cburnett/' + code + '.svg'),
+      phases: order => renderSidesPhases(design, order, busy), rating: () => overviewRating(sides, busy)});
   } else if (page === 0 && phaseReport) {
     content = renderPhaseOverview(sides, busy, phaseModern);
   } else if (page === 0) {
@@ -5793,11 +5798,15 @@ function renderStats() {
   }
   if (livePhases) content.querySelector('.acc-phases,.phase-report')?.replaceWith(livePhases);
   const fitPage = phaseModern && page < 2;
+  const sidesDesign = SIDES_DESIGNS.includes(design);
+  // Columns and rows name each player on their own colour.
+  const header = page === 0 && ['sides-columns', 'sides-rows'].includes(design) ? [] : [players];
   const compactOverview = design === 'phases-band' || design === 'phases-compact';
-  UI.stats.replaceChildren(el('div', {class: 'panel accuracy-panel accuracy-dials accuracy-book' + (reveal ? ' accuracy-reveal' : '') + (phaseReport ? ' accuracy-phase-report' : '') + (phaseReport2 && page === 0 ? ' accuracy-phase-report-2' : '') + (phaseModern ? ' accuracy-phase-modern' : '') + (design === 'phases-modern-v2' ? ' accuracy-phase-modern-v2' : '') + (compactOverview ? ' accuracy-phase-compact' : '') + (SPLIT_SCORE_DESIGNS.includes(design) ? ' accuracy-phase-gauge' : '') + (design === 'phases-band' ? ' accuracy-phase-band' : ''), 'data-design': design, 'aria-label': 'Accuracy'},
+  UI.stats.replaceChildren(el('div', {class: 'panel accuracy-panel accuracy-dials accuracy-book' + (reveal ? ' accuracy-reveal' : '') + (phaseReport ? ' accuracy-phase-report' : '') + (phaseReport2 && page === 0 ? ' accuracy-phase-report-2' : '') + (phaseModern ? ' accuracy-phase-modern' : '') + (design === 'phases-modern-v2' ? ' accuracy-phase-modern-v2' : '') + (compactOverview ? ' accuracy-phase-compact' : '') + (SPLIT_SCORE_DESIGNS.includes(design) ? ' accuracy-phase-gauge' : '') + (design === 'phases-band' ? ' accuracy-phase-band' : '') + (sidesDesign ? ' accuracy-sides accuracy-' + design : ''), 'data-design': design,
+    'data-first': sidesDesign ? (page === 0 ? sidesOrder(design, sides) : sides)[0] : null, 'aria-label': 'Accuracy'},
     accuracyPager(),
     el('div', {class: 'panel-body acc-page' + (fitPage ? ' acc-fit-page' : '') + (page === 0 ? ' acc-page-overview' : phaseModern ? page === 1 ? ' acc-page-quality' : ' acc-page-advanced' : ''), id: 'accuracy-page', role: 'tabpanel', tabindex: 0,
-      'aria-labelledby': 'accuracy-tab-' + page}, ...(fitPage ? [el('div', {class: 'acc-fit-content'}, players, content)] : [players, content]))));
+      'aria-labelledby': 'accuracy-tab-' + page}, ...(fitPage ? [el('div', {class: 'acc-fit-content'}, ...header, content)] : [players, content]))));
   statsRefs = busy ? {design, page, rows} : null;
   if (UI.canvas.classList.contains('full-hd-reference')) applyLayout();
   accuracyNavigation?.sync(page);
@@ -5935,6 +5944,16 @@ function renderPhaseOverview2(sides, busy) {
       ...sides.map(side => ratingValue(side, busy))));
 }
 
+// Each score gets a bar: a meter under the number, or the track it sits on.
+function renderSidesPhases(design, sides, busy) {
+  const report = renderPhaseReport(sides, busy);
+  for (const row of report.children) [...row.querySelectorAll('.phase-report-cell')].forEach((cell, i) => {
+    const fill = sidesFill(el, row.dataset.pending === 'true' ? null : S.gameStats?.[sides[i]]?.phases[row.dataset.phase]?.accuracy);
+    if (design === 'sides-bars') cell.prepend(fill);
+    else cell.append(el('span', {class: 'sides-meter', 'aria-hidden': 'true'}, fill));
+  });
+  return report;
+}
 function renderPhaseReport(sides, busy, compact = false) {
   return el('div', {class: 'phase-report' + (compact ? ' phase2-report' : ''), 'aria-label': 'Accuracy by game phase'}, ...GAME_PHASES.map((phase, index) => {
     const pending = accuracyPhasePending(phase, busy);
@@ -5992,6 +6011,11 @@ function updateOverviewRating(footer, sides, busy) {
   const fallback = values.filter(node => node.dataset.ratingMethod === 'moves' && !node.classList.contains('rating-status'));
   const caption = !fallback.length ? 'Estimated rating' : fallback.length === 2 ? 'No peer comparison · Showing strength' :
     sides[values.indexOf(fallback[0])] === 'w' ? 'White shows strength · No peers' : 'Black shows strength · No peers';
+  if (design === 'sides-rows') {
+    footer.replaceChildren(el('div', {class:'phase-rating-values'}, ...sidesOrder(design, values).map(value =>
+      el('div', {class:'sides-rating-line'}, el('span', {class:'acc-elo-label'}, fallback.includes(value) ? 'Strength' : 'Estimated rating'), value))));
+    return;
+  }
   footer.replaceChildren(el('span', {class:'acc-elo-label rating-caption'}, caption),
     el('div', {class:'phase-rating-values'}, ...values));
 }

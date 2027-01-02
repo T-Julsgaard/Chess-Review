@@ -13,6 +13,7 @@ import {gameStatistics,GAME_PHASES,criticalReply,CLEAR_WIN_CP} from '../../lib/g
 import {PANEL_DESIGNS,panelDesign,normalizePanelDesigns} from '../../lib/panel-designs.js';
 import {UI_SETUPS,MODERN_LAYOUT} from '../../lib/ui-setups.js';
 import {createOverviewReveal} from '../../lib/overview-reveal.js';
+import {SIDES_DESIGNS,renderSidesOverview,sidesFill,sidesOrder} from '../../lib/accuracy-sides.js';
 import {createAccuracyNavigation} from '../../lib/accuracy-navigation.js';
 import {createReviewArchive} from '../../lib/review-archive.js';
 import {createLibraryImport} from '../../lib/library-import.js';
@@ -94,7 +95,7 @@ export function app(t, {hardware,languages=['en-US'],savedLanguage='en',settings
     moveAnimationDuration, MOVE_ANIMATION_EASING,
     criticalReply, CLEAR_WIN_CP, createRatingEstimates, ratingButton,
     CATEGORY_LABEL_FONT, categoryLabelPng,
-    expectedPoints, SF19_OUTCOME, calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan, gameStatistics, GAME_PHASES, PANEL_DESIGNS, panelDesign, normalizePanelDesigns, createOverviewReveal, createAccuracyNavigation, phasePerformance, analyseCalibratedPosition,
+    expectedPoints, SF19_OUTCOME, calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan, gameStatistics, GAME_PHASES, PANEL_DESIGNS, panelDesign, normalizePanelDesigns, createOverviewReveal, SIDES_DESIGNS, renderSidesOverview, sidesFill, sidesOrder, createAccuracyNavigation, phasePerformance, analyseCalibratedPosition,
     verifySf19Offer, Engine: class { constructor() { throw Error('Unexpected real engine'); } },
     fetch: async () => { throw Error('Unexpected network access'); },
     requestAnimationFrame: () => 0, cancelAnimationFrame() {},

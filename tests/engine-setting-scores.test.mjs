@@ -119,7 +119,7 @@ test('custom SF18 estimates still reject stale models, invalid scores and setup-
   }
 });
 
-for (const design of ['original', 'pages', 'dials', 'phases', 'phases2', 'phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band']) {
+for (const design of ['original', 'pages', 'dials', 'phases', 'phases2', 'phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band', 'sides-columns', 'sides-rows', 'sides-bars']) {
   test(`${design}: a custom-settings analysis renders scores and restores them from the library`, async t => {
     // Keep the contextual inputs when the library reconstructs the players from the PGN.
     const a = app(t), S = loadGame(a, '[WhiteElo "1500"]\n[BlackElo "1500"]\n\n' + pgn);

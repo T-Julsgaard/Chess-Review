@@ -11,10 +11,11 @@ function review(t) {
   return a;
 }
 
-test('Accuracy overview offers Default, Default v2 (band colours) and Original; Default is the default', async t => {
+test('Accuracy overview offers Default, Default v2 (band colours), Original and three black and white designs; Default is the default', async t => {
   const accuracy = PANEL_DESIGNS.find(design => design.panel === 'accuracy');
   assert.deepEqual(accuracy.versions.map(version => [version.id, version.label]),
-    [['phases-modern', 'Default'], ['phases-band', 'Default v2'], ['original', 'Original']]);
+    [['phases-modern', 'Default'], ['phases-band', 'Default v2'], ['original', 'Original'],
+      ['sides-columns', 'Black & white columns'], ['sides-rows', 'Black & white rows'], ['sides-bars', 'Black & white bars']]);
   assert.equal(accuracy.default, 'phases-modern');
   assert.equal(panelDesign('accuracy', {}), 'phases-modern');
   // Retired versions still render but migrate to Default on load.

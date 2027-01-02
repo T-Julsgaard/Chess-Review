@@ -7,7 +7,7 @@ import {app, branch, loadGame} from './helpers/app.mjs';
 const game = '1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 ' +
   '9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. a3 a6';
 
-for (const [design, meSide] of [['phases-modern', 'w'], ['phases-band', 'b']]) {
+for (const [design, meSide] of [['phases-modern', 'w'], ['phases-band', 'b'], ['sides-columns', 'b'], ['sides-bars', 'w']]) {
   test(`${design} phase scores revisit each player's first mainline move with ${meSide} on the left`, t => {
     const a = app(t), S = loadGame(a, game);
     S.settings.accuracyDesign = design;

@@ -1,0 +1,165 @@
+/* Black and white Accuracy overviews. data-first names the colour of the first
+   item in every pair, so one rule gives each result its player's colours. */
+.accuracy-sides {
+  --white: #f4f1e7; --white-ink: #1a1915; --white-soft: #6a6659; --white-line: #cfcaba;
+  --black: #100f0d; --black-ink: #f6f3ea; --black-soft: #a8a395; --black-line: #48443a;
+  --edge: #8a867a;
+}
+.accuracy-sides[data-first="w"] { --a: var(--white); --a-ink: var(--white-ink); --a-soft: var(--white-soft); --a-line: var(--white-line);
+  --b: var(--black); --b-ink: var(--black-ink); --b-soft: var(--black-soft); --b-line: var(--black-line); }
+.accuracy-sides[data-first="b"] { --a: var(--black); --a-ink: var(--black-ink); --a-soft: var(--black-soft); --a-line: var(--black-line);
+  --b: var(--white); --b-ink: var(--white-ink); --b-soft: var(--white-soft); --b-line: var(--white-line); }
+.accuracy-sides :is(.acc-player,.sides-score-cell,.phase-report-cell,.acc-elo,.sides-rating-line):first-child,
+.accuracy-sides .sides-seat:first-child { --side: var(--a); --side-ink: var(--a-ink); --side-soft: var(--a-soft); --side-line: var(--a-line); }
+.accuracy-sides :is(.acc-player,.sides-score-cell,.phase-report-cell,.acc-elo,.sides-rating-line):last-child,
+.accuracy-sides .sides-seat:last-child { --side: var(--b); --side-ink: var(--b-ink); --side-soft: var(--b-soft); --side-line: var(--b-line); }
+.accuracy-sides .sides-rating-line > .acc-elo:last-child { --side-ink: inherit; }
+
+/* Names wear their colour on all three pages. */
+.stage .accuracy-sides .acc-page .acc-players { gap: 6px; }
+.stage .accuracy-sides .acc-page .acc-players .acc-player { border-color: var(--side-line); background: var(--side); }
+.stage .accuracy-sides .acc-page .acc-players .acc-name { color: var(--side-ink); }
+
+/* Shared pieces of the three overviews. */
+.stage .accuracy-sides .acc-page-overview { container: sides / size; padding: 12px 10px 10px; }
+.sides-overview { display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; }
+.stage .accuracy-sides .sides-overview .acc-name { max-width: 100%; font-size: 15px; font-weight: 750; line-height: 1.2; color: var(--side-ink); }
+.stage .accuracy-sides .acc-val { position: static; transform: none; font: 800 34px/1 var(--font-mono); letter-spacing: -.06em; color: var(--side-ink); }
+.stage .accuracy-sides .acc-val.ld { color: var(--side-ink) !important; }
+.sides-label, .accuracy-sides .rating-caption { font-size: 11px; line-height: 1.2; color: var(--ink-2); text-align: center; }
+.sides-king { display: block; width: 44px; height: 44px; }
+/* A light rim keeps the black king's outline on its black ground. */
+.accuracy-sides[data-first="b"] :is(.sides-score-cell,.sides-seat):first-child .sides-king,
+.accuracy-sides[data-first="w"] :is(.sides-score-cell,.sides-seat):last-child .sides-king {
+  filter: drop-shadow(0 0 .7px #f6f3ea) drop-shadow(0 0 .7px #f6f3ea); }
+.stage .accuracy-sides .phase-report-cell { position: relative; border: 0; border-radius: 0; padding: 0; background: none; color: var(--side-ink); }
+.stage .accuracy-sides .phase-report-score { font-size: 19px; line-height: 1.1; }
+.stage .accuracy-sides .phase-report-cell.unavailable .phase-report-score { color: var(--side-soft); }
+.stage .accuracy-sides .phase-report-name { font-size: 11px; line-height: 1.25; color: var(--ink-2); }
+.accuracy-sides .phase-report-name::before, .accuracy-sides .phase-report-name::after { content: none; }
+.stage .accuracy-sides .phase-rating { margin: 0; padding: 0; border: 0; gap: 0; }
+.stage .accuracy-sides .acc-elo { font-size: 18px; color: var(--side-ink); }
+/* The score's length under its number, in the move-quality colours. */
+.sides-meter { display: block; width: 46px; height: 4px; margin: 4px auto 0; border-radius: 2px; overflow: hidden; background: var(--side-line); }
+.sides-fill { display: block; height: 100%; border-radius: inherit; background: var(--phase-color); }
+
+/* Columns: one panel, half white and half black. Labels bridge the seam. */
+.accuracy-sides-columns .sides-overview { justify-content: space-between; gap: 8px; padding: 12px 0 14px; border: 1px solid var(--edge); border-radius: 12px;
+  background: linear-gradient(90deg,var(--a) 50%,var(--b) 50%) border-box; }
+.accuracy-sides-columns .sides-score { position: relative; }
+.accuracy-sides-columns .sides-score-values { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.accuracy-sides-columns .sides-score-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0 8px; }
+.accuracy-sides-columns .sides-score-cell > * { max-width: 100%; }
+.accuracy-sides-columns .sides-king { margin: 8px 0 28px; }
+.accuracy-sides-columns .sides-score > .sides-label { position: absolute; z-index: 1; bottom: 42px; left: 50%; transform: translateX(-50%); }
+.accuracy-sides-columns :is(.sides-label,.phase-report-name,.rating-caption) { box-sizing: border-box; max-width: calc(100% - 16px);
+  padding: 2px 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.stage .accuracy-sides-columns .phase-report { flex: 1 0 auto; justify-content: space-evenly; gap: 6px; max-height: 190px; margin-block: auto; }
+.stage .accuracy-sides-columns .phase-report-row { display: grid; grid-template: 'a name b' / minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 0; }
+.accuracy-sides-columns .phase-report-cells { display: contents; }
+.stage .accuracy-sides-columns .phase-report-name { grid-area: name; width: 78px; max-width: none; padding-inline: 2px; }
+.accuracy-sides-columns .phase-report-cell:first-child { grid-area: a; }
+.accuracy-sides-columns .phase-report-cell:last-child { grid-area: b; }
+.stage .accuracy-sides-columns .phase-rating { align-items: center; gap: 8px; }
+.accuracy-sides-columns .phase-rating-values { align-self: stretch; gap: 0; }
+
+/* Rows: two slabs facing each other, the reviewed player at the bottom. */
+.accuracy-sides-rows .sides-overview { display: grid; grid-template: 'top' auto 'rate-a' auto 'phases' 1fr 'rate-b' auto 'bottom' auto / minmax(0,1fr);
+  border: 1px solid var(--edge); border-radius: 12px; background: linear-gradient(var(--a) 50%,var(--b) 50%) border-box; }
+.accuracy-sides-rows .sides-seat { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px; height: 62px; padding: 0 12px 0 10px; }
+.accuracy-sides-rows .sides-seat:first-child { grid-area: top; }
+.accuracy-sides-rows .sides-seat:last-child { grid-area: bottom; }
+.accuracy-sides-rows .sides-king { width: 36px; height: 36px; }
+.accuracy-sides-rows .sides-seat-score { display: grid; justify-items: end; gap: 4px; }
+.stage .accuracy-sides-rows .sides-overview .acc-val { font-size: 31px; }
+.accuracy-sides-rows .sides-label { font-size: 10px; line-height: 1; color: var(--side-soft); }
+.accuracy-sides-rows .phase-rating, .accuracy-sides-rows .phase-rating-values { display: contents; }
+.accuracy-sides-rows .sides-rating-line { grid-area: rate-a; display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 26px; padding: 0 12px; color: var(--side-ink); }
+.accuracy-sides-rows .sides-rating-line:last-child { grid-area: rate-b; }
+.accuracy-sides-rows .sides-rating-line .acc-elo-label { font-size: 11px; color: var(--side-soft); }
+.stage .accuracy-sides-rows .sides-rating-line .acc-elo { font-size: 15px; color: inherit; }
+.stage .accuracy-sides-rows .phase-report { grid-area: phases; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; }
+.stage .accuracy-sides-rows .phase-report-row { display: grid; grid-template-rows: minmax(0,1fr) auto minmax(0,1fr); gap: 0; }
+.accuracy-sides-rows .phase-report-cells { display: contents; }
+.stage .accuracy-sides-rows .phase-report-name { order: 1; margin-inline: -1px; padding: 7px 0; background: var(--panel); }
+.stage .accuracy-sides-rows .phase-report-cell { min-height: 36px; align-content: center; }
+.accuracy-sides-rows .phase-report-cell:last-child { order: 2; }
+.stage .accuracy-sides-rows .phase-report-score { font-size: 21px; }
+
+/* Bars: both grow from the middle of a grey track, like the evaluation bar laid
+   on its side. Black and white ink are equally readable on the grey, so a number
+   longer than its bar stays clear. */
+.accuracy-sides-bars { --track: #77746c; }
+.accuracy-sides-bars .sides-overview { gap: 8px; padding-top: 4px; }
+.accuracy-sides-bars .sides-score, .stage .accuracy-sides-bars .phase-report-row { display: flex; flex-direction: column; gap: 5px; }
+.accuracy-sides-bars .sides-score { flex: 1.6 0 auto; max-height: 100px; }
+.stage .accuracy-sides-bars .phase-report { flex: 4 0 auto; gap: 8px; max-height: 230px; }
+.stage .accuracy-sides-bars .phase-report-row { flex: 1 0 auto; }
+.accuracy-sides-bars :is(.sides-score-values,.phase-report-cells) { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0;
+  border-radius: 8px; overflow: hidden; background: var(--track); box-shadow: 0 0 0 1px var(--line); }
+.accuracy-sides-bars .sides-score-values { min-height: 44px; }
+.accuracy-sides-bars .phase-report-cells { min-height: 27px; }
+.stage .accuracy-sides-bars :is(.sides-score-cell,.phase-report-cell) { position: relative; display: flex; align-items: center; padding: 0 9px; }
+.stage .accuracy-sides-bars :is(.sides-score-cell,.phase-report-cell):first-child { justify-content: flex-end; }
+.stage .accuracy-sides-bars :is(.acc-val,.phase-report-score) { position: relative; inset: auto; }
+.accuracy-sides-bars .sides-fill { position: absolute; top: 0; bottom: 0; left: 0; height: auto; border-radius: 0; background: var(--side); }
+.accuracy-sides-bars :first-child > .sides-fill { left: auto; right: 0; }
+.stage .accuracy-sides-bars .phase-report-cell.unavailable .phase-report-score { color: var(--side-ink); }
+.stage .accuracy-sides-bars .phase-rating { gap: 5px; margin-top: auto; }
+.accuracy-sides-bars .phase-rating-values { gap: 6px; }
+.stage .accuracy-sides-bars .phase-rating-values .acc-elo { justify-self: stretch; padding: 6px 4px; text-align: center; border: 1px solid var(--side-line); border-radius: 8px; background: var(--side); }
+
+/* Short panels (laptops, scaled displays): drop the king, then tighten, so the
+   numbers keep their size instead of the whole page being zoomed. */
+@container sides (max-height: 330px) {
+  .accuracy-sides-columns .sides-king { display: none; }
+  .accuracy-sides-columns .sides-score-cell { gap: 26px; }
+  .accuracy-sides-rows .sides-seat { height: 48px; }
+  .accuracy-sides-rows .sides-king { width: 28px; height: 28px; }
+  .stage .accuracy-sides-rows .sides-overview .acc-val { font-size: 26px; }
+  .accuracy-sides-rows .sides-rating-line { height: 20px; }
+  .stage .accuracy-sides-rows .phase-report-name { padding: 3px 0; }
+  .stage .accuracy-sides-rows .phase-report-score { font-size: 18px; }
+}
+@container sides (max-height: 330px) {
+  /* Bars put each label beside its track, one line per result. */
+  .stage .accuracy-sides-bars .acc-page-overview .acc-players, .accuracy-sides-bars .phase-rating-values { margin-left: 74px; }
+  .stage .accuracy-sides-bars .acc-page-overview .acc-player { padding-block: 2px; }
+  .stage .accuracy-sides-bars .acc-page-overview .acc-name { font-size: 13px; }
+  .accuracy-sides-bars .sides-overview { gap: 4px; padding-top: 0; }
+  .accuracy-sides-bars .sides-score, .stage .accuracy-sides-bars .phase-report-row { display: grid; grid-template-columns: 74px minmax(0,1fr); align-items: stretch; gap: 0; }
+  .accuracy-sides-bars .sides-label, .stage .accuracy-sides-bars .phase-report-name { align-self: center; justify-content: flex-start; text-align: left; }
+  .stage .accuracy-sides-bars .phase-report { gap: 4px; }
+  .accuracy-sides-bars .sides-score-values { min-height: 30px; }
+  .accuracy-sides-bars .phase-report-cells { min-height: 20px; }
+  .stage .accuracy-sides-bars .acc-page-overview .acc-val { font-size: 22px; }
+  .stage .accuracy-sides-bars .phase-report-score { font-size: 15px; }
+  .stage .accuracy-sides-bars :is(.sides-score-cell,.phase-report-cell) { padding: 0 6px; }
+  .stage .accuracy-sides-bars .phase-rating { gap: 2px; }
+  .stage .accuracy-sides-bars .phase-rating-values .acc-elo { padding: 1px 2px; font-size: 15px; }
+}
+@container sides (max-height: 275px) {
+  .stage .accuracy-sides .acc-val { font-size: 27px; }
+  .accuracy-sides-columns .sides-overview { gap: 3px; padding: 6px 0; }
+  .accuracy-sides-columns .sides-score-cell { gap: 4px; }
+  .accuracy-sides-columns .sides-score > .sides-label { bottom: 4px; }
+  .stage .accuracy-sides-columns .phase-report { gap: 2px; }
+  .accuracy-sides-columns .sides-meter { margin-top: 1px; height: 3px; }
+  .stage .accuracy-sides-columns .phase-rating { gap: 2px; }
+  .accuracy-sides-rows .sides-seat { height: 42px; }
+  .accuracy-sides-rows .sides-king { width: 24px; height: 24px; }
+  .stage .accuracy-sides-rows .sides-overview .acc-val { font-size: 22px; }
+  .accuracy-sides-rows .sides-seat-score { gap: 1px; }
+  .stage .accuracy-sides-rows .phase-report-cell { min-height: 26px; }
+  .accuracy-sides-rows .sides-meter { margin-top: 1px; height: 3px; }
+}
+@container sides (max-height: 200px) {
+  .accuracy-sides-rows .sides-seat { height: 35px; }
+  .accuracy-sides-rows .sides-rating-line { height: 18px; }
+  .stage .accuracy-sides-rows .phase-report-name { padding: 1px 0; }
+  .stage .accuracy-sides-rows .phase-report-cell { min-height: 23px; }
+  .stage .accuracy-sides-rows .phase-report-score { font-size: 16px; }
+  .accuracy-sides-columns .sides-overview { padding: 3px 0; }
+  .stage .accuracy-sides-columns .phase-report-score { font-size: 16px; }
+  .stage .accuracy-sides-columns .phase-report-name { padding-block: 0; }
+}
