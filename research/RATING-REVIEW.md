@@ -590,6 +590,14 @@ the timed switch. In 649 pairs with both estimates within 12.5
 points, E490 saved 3.33 points per player [−0.24, 6.72]. Close the
 refit approach and test decisions at individual display boundaries.
 
+[E493 predicted each 50-point reduction separately](experiments/E493-step-benefit/RESULT.md).
+The timed and plain forecasts both cleared the beginner mean targets.
+The timed forecast improved on the original switch by 8.71 points
+at 800–999 and 1.53 at 1000–1399, yet still lost 4.82 and 2.17
+relative to rank in the intermediate groups. It cut 434 already-low
+rank estimates versus 200 previously. Separate the 605 newly reduced
+players from the original switches before considering another fit.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

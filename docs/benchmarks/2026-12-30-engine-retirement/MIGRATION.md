@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E493 step decisions](../../../research/experiments/E493-step-benefit/RESULT.md) retained the beginner gains
+  on both scales with and without timing. Timed error fell 0.74
+  versus the switch. Further cuts from already-low rank estimates
+  more than doubled from 200 to 434. No production changes.
+
 * [E492 raw ordering controls](../../../research/experiments/E492-raw-order/RESULT.md) recovered about half
   of E491's advantage in the timed switch. All four close-pair
   intervals included zero. No additional refits justified.
