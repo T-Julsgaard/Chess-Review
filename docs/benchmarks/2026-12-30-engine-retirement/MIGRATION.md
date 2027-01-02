@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E465](../../../research/experiments/E465-train-all-pairs/RESULT.md) changed the training objective to weight all comparisons
+  equally within player. Pooled Peers gained 0.12 points versus E462
+  without fixing the main subgroup failures. No release.
+
 * [E464](../../../research/experiments/E464-player-pairs/RESULT.md) found positive overall changes on the other qualifying
   pairs of the same players. Intermediate protections still failed.
   These comparisons share games and cannot independently confirm a model.

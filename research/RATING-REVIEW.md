@@ -1,12 +1,67 @@
 # Rating research · Readiness checklist
 
-2027-01-01. **Ready for design review. No numerical replacement
+2027-01-02. **Ready for design review. No numerical replacement
 cleared the release checks.** The owner authorized an opt-in comparison
 in Developer tools. Default scoring stays unchanged. No invitations
 or external sharing.
 
 [Game counts](RATING-COVERAGE.md) · This sprint added 121,995 distinct
 games with engine evidence through D026. Repeated searches count once.
+
+## Which comparison should guide the decision?
+
+**The Developer tools comparison still uses E284 for Model test.**
+Preview keeps the current scores. Neither view runs the later SF19
+research below. These benchmarks use historical Lichess blitz games.
+One game's performance and an estimate of account strength answer
+different questions.
+
+**Peers measures a single game.** On [separate July players](experiments/E335-peer-confirmation/RESULT.md),
+the RMS formula ranked the tactically cleaner game higher more
+often than the existing SF19 formula. It gives larger mistakes more
+weight. Each player contributed one qualifying pair. Ties count
+half. The legal tactical check is a proxy for quality. It cannot
+certify a particular Elo or replace independent human judgment.
+
+| Player rating | Pairs | Existing SF19 | RMS Peers |
+|---|---:|---:|---:|
+| Below 800 | 98 | 65.31% | 69.90% |
+| 800–999 | 292 | 55.65% | 68.84% |
+| 1000–1399 | 1554 | 57.79% | 65.09% |
+| 1400–1799 | 1477 | 58.53% | 65.74% |
+| All below 2000 | 3859 | 58.06% | 65.55% |
+| Exceptional contrasts below 2000 | 649 | 59.94% | 69.41% |
+
+The last row overlaps the others. These numbers compare two SF19
+scoring formulas. They cannot establish the effect of replacing
+Stockfish 18. Near the upper extreme, [no game within 200 points
+of 3200](experiments/E459-peer-centering/RESULT.md) was available
+in either comparison pool. An exact rating there lacks a local basis.
+
+**Moves only estimates strength.** In [the July history test](experiments/E414-single-player-rank/RESULT.md)
+with 8000 players, the timed rank model reduced mean absolute error
+from 189.75 to 176.98 rating points against the exact blitz rating
+before game three. The baseline averages three research predictions
+from E315. Both use three games. An [extra beginner adjustment](experiments/E419-july-switch/RESULT.md)
+reduced error by another 135.05 points below 800 and 61.09 at
+800–999. It increased error by 9.20 at 1000–1399 and 2.56 at
+1400–1799. All 51 switches in the latter group made estimates worse.
+Keep that adjustment out of the extension.
+
+**What the new June work can tell us.** The account-free percentile
+is a single-game performance indicator. It has no Elo interpretation.
+The [two-formula study](experiments/E460-combined-scores/RESULT.md)
+reuses saved analysis for both scores. [Combining ranks first](experiments/E462-pooled-ranks/RESULT.md)
+kept most of the average benefit with fewer rounded account matches.
+[All qualifying comparisons](experiments/E464-player-pairs/RESULT.md)
+showed how the measured gains change when we include less contrasting
+games. Do not combine these development results with the July evidence
+or infer extension speed from a research replay. [Training on every
+qualifying pair](experiments/E465-train-all-pairs/RESULT.md) improved
+Peers by another 0.12 percentage points on the original June comparisons.
+It left the main subgroup failures unresolved.
+
+## Evidence behind the current decision
 
 **Did the estimate stay stuck?** In [the three-game audit](experiments/E387-account-matches/RESULT.md),
 24 of 7,201 players below 2000 would see the same SF19 Peers
@@ -383,6 +438,12 @@ per player. Pooled Peers kept an overall 1.59-point gain over RMS.
 At 800–999 the gain weakened on other pairs from the same players.
 The incomplete 1400–1799 calibration loss flipped to a gain but
 1000–1399 flipped to a loss. Keep the original screen.
+
+[E465](experiments/E465-train-all-pairs/RESULT.md) trained on 7477 comparisons from 4099 players.
+Against E462, pooled Peers gained six net points of agreement in
+5177 comparisons. The 800–999 gain versus RMS held but the original
+below-800 and incomplete intermediate deficits remained. Account-free
+performance gained 0.09 percentage points over E462. Hold both fits.
 
 **What the next decision depends on.**
 
