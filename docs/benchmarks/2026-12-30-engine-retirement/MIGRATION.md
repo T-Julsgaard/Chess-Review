@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E483](../../../research/experiments/E483-deeper-material/RESULT.md) found the same five substantial drops on both builds at 500k nodes in a selected 72-event sample. Two of four original cost cases favored the actual capture over every noncapture by at least 0.10. No general engine equivalence claim.
+
 * [E482](../../../research/experiments/E482-longer-mates/RESULT.md) verified 22 of 25 alternatives with complete legal defenses, including all seven beginner cases. Three positions require more evidence.
 
 * [E481](../../../research/experiments/E481-cost-of-material/RESULT.md) located material losses for flagged and unflagged games. Over half the affected Peers flags had only top choices or retained wins at those moments. Engine agreement cannot prove sacrifices or predicted mates.

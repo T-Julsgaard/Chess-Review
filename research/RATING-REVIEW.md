@@ -524,6 +524,8 @@ mixed. Direct failed both samples.
 
 [E482](experiments/E482-longer-mates/RESULT.md) proved every outstanding missed finish still forced a win in 18 of 20 selected games, including all beginner cases. Three positions in two games at 1000–1399 remain unresolved. No rating change.
 
+[E483](experiments/E483-deeper-material/RESULT.md) confirmed five of 72 material events at 500k nodes on both builds. All five occurred at 1000–1799. The one material event among the 12 targeted beginner flags still looked winning on both engines. The new severe case needs a reply comparison.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
