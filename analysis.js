@@ -5476,11 +5476,9 @@ function renderModernAdvanced(sides, busy) {
   ]);
   return mount();
 }
-// Modern overviews share their Quality and Advanced pages. "Default" (phases-band)
-// sets each overall score as a large whole number with a smaller decimal and
-// colours it, its ring and the rating by performance band. It shares the retired
-// phases-compact layout. "Default v2" (phases-modern) keeps labels above the
-// scores when there is room.
+// Default stacks the labels above each pair of scores when space allows.
+// Default v2 uses compact rows, smaller decimals and performance colours.
+// Both share the same Quality and Advanced pages.
 const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-compact', 'phases-gauge', 'phases-band'];
 const SPLIT_SCORE_DESIGNS = ['phases-gauge', 'phases-band'];
 function updateRatingProgress(done, total) {
@@ -5618,7 +5616,7 @@ function scheduleAccuracyFit() {
     content.style.removeProperty('--acc-dial');
     content.style.removeProperty('--acc-room');
     const phaseOverview = page.classList.contains('acc-page-overview') && content.querySelector('.phase-overview');
-    // Keep Default's labels between the scores, growing the rows before
+    // Keep Default v2's labels between the scores, growing the rows before
     // distributing any remaining space between sections.
     const alwaysCompact = phaseOverview && page.closest('.accuracy-phase-compact');
     if (alwaysCompact) {
@@ -8224,7 +8222,7 @@ async function applyUiSetup(value) {
     return;
   }
   cancelPanelGesture?.();
-  const patch = {uiSetup:value, uiSetupBase:value, ...setup.designs, evalView:'both', ...(value === 'modern' ? {modernEngineVersion:1,modernMovesVersion:1,modernGraphVersion:2,modernQualityVersion:1,modernAccuracyVersion:1} : {})};
+  const patch = {uiSetup:value, uiSetupBase:value, ...setup.designs, evalView:'both', ...(value === 'modern' ? {modernEngineVersion:1,modernMovesVersion:1,modernGraphVersion:2,modernQualityVersion:1,modernAccuracyVersion:2} : {})};
   Object.assign(S.settings, patch);
   S.originalAccuracyExpanded = false; S.qbreakExpanded = false; S.accuracyPage = 0;
   statsRefs = null; hideQTip(); overviewReveal.stop();
@@ -10135,10 +10133,10 @@ async function showReadyWorkspace() {
       if (S.settings.accuracyQualityDesign === 'original') S.settings.accuracyQualityDesign = 'distribution';
       S.settings.modernQualityVersion = 1;
     }
-    // The band-coloured overview (phases-band) replaced phases-modern, now "Default v2", as Modern's default.
-    if (S.settings.uiSetup === 'modern' && !S.settings.modernAccuracyVersion) {
-      if (S.settings.accuracyDesign === 'phases-modern') S.settings.accuracyDesign = UI_SETUPS.modern.designs.accuracyDesign;
-      S.settings.modernAccuracyVersion = 1;
+    // Restore the stacked overview once for Modern. Keep Custom layouts and later selections.
+    if (S.settings.uiSetup === 'modern' && (S.settings.modernAccuracyVersion || 0) < 2) {
+      if (S.settings.accuracyDesign === 'phases-band') S.settings.accuracyDesign = UI_SETUPS.modern.designs.accuracyDesign;
+      S.settings.modernAccuracyVersion = 2;
     }
     migrateEngineSettings(S.settings);
     delete S.settings.wrongSound; // older selectable mistake cues were removed

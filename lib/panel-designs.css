@@ -294,7 +294,7 @@
 /* Fitted Accuracy pages never scroll (scheduleAccuracyFit). A sub-pixel remainder
    at fractional display scaling (125%, 150%) must not draw a scroll bar either. */
 .stage .mod .accuracy-panel .acc-fit-page { overflow-y: hidden; }
-/* Default at all sizes, and other modern designs on short panels. Each row
+/* Default v2 at all sizes, and other modern designs on short panels. Each row
    uses the same three columns (score, label, score) so the dials sit over
    their scores. scheduleAccuracyFit sizes the dials to the height left over. */
 .stage .accuracy-phase-modern .acc-compact { --phase-name-w: 72px; --phase-cols: minmax(0,1fr) var(--phase-name-w) minmax(0,1fr); }
@@ -347,7 +347,7 @@
 .stage .accuracy-phase-modern .acc-compact-tight .phase-report-score { font-size: 16px; }
 .stage .accuracy-phase-modern .acc-compact-tight .phase-rating { padding-top: 3px; }
 .stage .accuracy-phase-modern .acc-compact-tight .phase-rating-values .acc-elo { font-size: 16px; }
-/* Default keeps its names the size they are on Quality and Advanced, and
+/* Default v2 keeps its names the size they are on Quality and Advanced, and
    grows the tightened rows back towards the compact size as room allows. */
 .stage .accuracy-phase-compact .acc-compact-tight .acc-player { padding-block: 5px; }
 .stage .accuracy-phase-compact .acc-compact-tight .phase-overview { gap: calc(3px + 3px * var(--acc-room, 0)); }
@@ -364,12 +364,7 @@
   mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent); }
 .stage .mod .accuracy-panel .acc-fit-page.acc-fit-scroll::-webkit-scrollbar { display: none; }
 
-/* Accuracy overview · Default v2. Keep the two player columns aligned and
-   reserve the same space for every estimate, including the comparison views. */
-.stage [data-design="phases-modern"] .acc-fit-content:not(.acc-compact) .acc-dial { max-width: 108px; }
-.stage [data-design="phases-modern"] .acc-fit-content:not(.acc-compact) .acc-val { font-size: clamp(28px,13cqw,38px); }
-.stage [data-design="phases-modern"] .acc-compact:not(.acc-compact-tight) .acc-dial { container-type:inline-size; }
-.stage [data-design="phases-modern"] .acc-compact:not(.acc-compact-tight) .acc-val { font-size: 33cqw; }
+/* Keep the rating controls below the phase rows in both views. */
 .rating-switch {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px;
   padding: 3px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line-soft);
@@ -390,6 +385,12 @@
 .rating-result > .rating-progress { justify-self: center; width: 75%; height: 8px; accent-color: var(--accent); }
 .rating-result .phase-rating-values { gap: 10px; }
 .rating-result .match-count { justify-self: center; }
+/* Keep the selector within the space previously used for the rating and
+   method so the extra controls don't force the desktop rows into compact mode. */
+.stage [data-design="phases-modern"] .phase-rating { padding-top: 6px; gap: 3px; }
+.stage [data-design="phases-modern"] .rating-switch button { padding-block: 4px; }
+.stage [data-design="phases-modern"] .rating-result { grid-template-rows: 15px 25px; gap: 0; }
+.stage [data-design="phases-modern"] .rating-result .acc-elo { font-size: 17px; }
 .accuracy-original .phase-rating { margin-block: 8px; padding-top: 6px; gap: 4px; }
 .accuracy-original .phase-rating-values .est-rating { margin: 0; color: var(--ink-2); }
 .accuracy-original .phase-rating-values .est-rating:first-child { color: var(--accent); }

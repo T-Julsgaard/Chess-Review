@@ -25,9 +25,12 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
           return {body:body.clientHeight,content:body.scrollHeight,horizontal:body.scrollWidth-body.clientWidth,
             zoom:Number(content.style.zoom),overflowY:getComputedStyle(body).overflowY,scrollbar:body.offsetWidth-body.clientWidth,
             dials:content.querySelectorAll('.acc-dial').length,phases:content.querySelectorAll('.phase-report-row').length,
-            centered:[...content.querySelectorAll('.phase-report-row')].every(row=>{
+            compact:content.classList.contains('acc-compact'),
+            labelsAligned:[...content.querySelectorAll('.phase-report-row')].every(row=>{
               const label=row.querySelector('.phase-report-name').getBoundingClientRect();
               const [left,right]=[...row.querySelectorAll('.phase-report-cell')].map(n=>n.getBoundingClientRect());
+              if(!content.classList.contains('acc-compact'))return label.bottom<=Math.min(left.top,right.top)
+                && Math.abs(label.left+label.width/2-(left.left+right.right)/2)<1;
               return left.right<=label.left && label.right<=right.left &&
                 Math.abs(label.top+label.height/2-left.top-left.height/2)<1;
             }),
@@ -56,7 +59,8 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
         assert.equal(fit.boxes,boxes,'Keep the surrounding panels and page dimensions unchanged');
         if(page===0){
           assert.equal(fit.dials,2);assert.equal(fit.phases,3);
-          assert.ok(fit.centered,`Phase labels between scores at ${width}x${height}`);
+          assert.ok(fit.labelsAligned,`Phase labels aligned at ${width}x${height}`);
+          if(width===1920&&height===1080)assert.equal(fit.compact,false,'Keep labels above the scores on desktop');
           if(!busy){
             const clip=await run("document.querySelector('.accuracy-panel').getBoundingClientRect().toJSON()");
             const panel=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{...clip,scale:1}},review.sessionId);
@@ -71,5 +75,5 @@ export async function auditLearning({review, call, evaluate, waitFor, sleep, out
   }
   await run("import('./analysis.js').then(m=>{m.S.analyzing=false;m.renderStats()})");
   assert.equal(await snapshot(),original,'Preserve the saved layout and review');
-  console.log('Accuracy labels stay between scores and Quality stays readable with unchanged panel geometry. Evidence: '+out);
+  console.log('Accuracy labels fit above the scores or between them in compact mode. Evidence: '+out);
 }

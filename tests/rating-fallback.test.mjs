@@ -72,7 +72,7 @@ async function analyse(t, build, game, top = true) {
   return {a, S, fixed, saved};
 }
 
-test('Default v2 switches both estimates in place and remembers the Engine preference', async t => {
+test('Default switches both estimates in place and remembers the Engine preference', async t => {
   const {a, S, fixed} = await analyse(t, 'sf19lite', pgn(1250, 1700));
   const doc = a.dom.window.document;
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
@@ -108,7 +108,7 @@ test('Default v2 switches both estimates in place and remembers the Engine prefe
   assert.equal(fixed.length, count);
 });
 
-test('Default v2 identifies mixed and missing peers without changing the saved selection', async t => {
+test('Default identifies mixed and missing peers without changing the saved selection', async t => {
   const {a, S} = await analyse(t, 'sf19lite', pgn(3200, 1500));
   S.meSide = 'b';
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
@@ -123,7 +123,7 @@ test('Default v2 identifies mixed and missing peers without changing the saved s
   assert.equal(doc.querySelectorAll('.rating-switch button:disabled').length, 2);
 });
 
-test('Default v2 requests only missing SF18 scores once, handles failure and cancels stale work', async t => {
+test('Default requests only missing SF18 scores once, handles failure and cancels stale work', async t => {
   const {a, S} = await analyse(t, 'nnue', pgn(400, 1500));
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
   const doc = a.dom.window.document, phases = doc.querySelector('.phase-report');
