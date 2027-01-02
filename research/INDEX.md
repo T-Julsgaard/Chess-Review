@@ -373,6 +373,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E416 | [Combining four individual forecasts](experiments/E416-four-forecasts/RESULT.md) | rejected | D025 June fit | Agreement gains 119 and 80 for beginners, costs 15 at 1400–1799. Even bounded monotone blends need at least 11 further cuts |
 | E417 | [History changes limited to beginner forecasts](experiments/E417-beginner-routing/RESULT.md) | rejected | D025 June fit | Timed hybrid saves 94, 35, 5 and 10 in the first four bands. It misses the second beginner requirement and adds 17 further cuts |
 | E418 | [Learning when the history forecast helps](experiments/E418-switch-benefit/RESULT.md) | diagnostic | D025 June fit | Timed model passes all June mean targets, but relative to E414 loses 6 and 2 in the middle and further lowers 200 displays |
+| E419 | [July transfer of learned history decisions](experiments/E419-july-switch/plan.md) | registered | D025 June fit | Replicate the June gains on separate players while measuring harm relative to both controls |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
