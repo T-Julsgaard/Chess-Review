@@ -549,6 +549,12 @@ Peers regressions also remained visible on error rate, mean and
 worst loss. Check the starting positions of the mate warnings
 before changing any scoring rule.
 
+[E487 tested the position before the mate offer](experiments/E487-before-mate/RESULT.md).
+All restored offers were legally lost beforehand, including one
+of the two Peers regressions. The other remains uncertain. Automatic
+restoration still hurt both methods at 1400–1799. Check earlier
+decisions before judging whether a whole game deserved praise.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

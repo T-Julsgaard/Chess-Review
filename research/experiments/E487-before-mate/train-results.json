@@ -1,0 +1,4978 @@
+{
+  "total": {
+    "all": {
+      "events": 4530,
+      "games": 3901,
+      "taken": 2981,
+      "delayed": 1335,
+      "low": 2914,
+      "deep": 1341,
+      "both": 1333,
+      "one": 3,
+      "neither": 5,
+      "longer": 1333,
+      "immediate": 1341,
+      "deepLow": 1336,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 5,
+      "attempted": 12,
+      "verified": 6,
+      "limited": 6,
+      "branches": 148,
+      "trials": 6650425,
+      "depth": {
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "delayed": {
+      "events": 1335,
+      "games": 1140,
+      "taken": 749,
+      "delayed": 1335,
+      "low": 1335,
+      "deep": 1335,
+      "both": 1332,
+      "one": 3,
+      "neither": 0,
+      "longer": 1332,
+      "immediate": 1335,
+      "deepLow": 1335,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 6,
+      "verified": 6,
+      "limited": 0,
+      "branches": 148,
+      "trials": 202098,
+      "depth": {
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "other": {
+      "events": 3195,
+      "games": 2907,
+      "taken": 2232,
+      "delayed": 0,
+      "low": 1579,
+      "deep": 6,
+      "both": 1,
+      "one": 0,
+      "neither": 5,
+      "longer": 1,
+      "immediate": 6,
+      "deepLow": 1,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 5,
+      "attempted": 6,
+      "verified": 0,
+      "limited": 6,
+      "branches": 0,
+      "trials": 6448327,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "old": {
+      "events": 1,
+      "games": 1,
+      "taken": 1,
+      "delayed": 1,
+      "low": 1,
+      "deep": 1,
+      "both": 1,
+      "one": 0,
+      "neither": 0,
+      "longer": 1,
+      "immediate": 1,
+      "deepLow": 1,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 1,
+      "verified": 1,
+      "limited": 0,
+      "branches": 37,
+      "trials": 169503,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0
+      }
+    },
+    "high": {
+      "events": 12,
+      "games": 11,
+      "taken": 10,
+      "delayed": 6,
+      "low": 8,
+      "deep": 12,
+      "both": 7,
+      "one": 0,
+      "neither": 5,
+      "longer": 7,
+      "immediate": 12,
+      "deepLow": 7,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 5,
+      "attempted": 12,
+      "verified": 6,
+      "limited": 6,
+      "branches": 148,
+      "trials": 6650425,
+      "depth": {
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "regression": {
+      "events": 2,
+      "games": 2,
+      "taken": 2,
+      "delayed": 1,
+      "low": 1,
+      "deep": 2,
+      "both": 1,
+      "one": 0,
+      "neither": 1,
+      "longer": 1,
+      "immediate": 2,
+      "deepLow": 1,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 1,
+      "attempted": 2,
+      "verified": 1,
+      "limited": 1,
+      "branches": 11,
+      "trials": 1116537,
+      "depth": {
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "methods": {
+      "peers": {
+        "affected": {
+          "events": 9,
+          "games": 9,
+          "taken": 8,
+          "delayed": 5,
+          "low": 7,
+          "deep": 9,
+          "both": 6,
+          "one": 0,
+          "neither": 3,
+          "longer": 6,
+          "immediate": 9,
+          "deepLow": 6,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 3,
+          "attempted": 9,
+          "verified": 5,
+          "limited": 4,
+          "branches": 111,
+          "trials": 4341077,
+          "depth": {
+            "2": 2,
+            "3": 2,
+            "4": 0,
+            "5": 1
+          }
+        },
+        "restored": {
+          "events": 5,
+          "games": 5,
+          "taken": 5,
+          "delayed": 5,
+          "low": 5,
+          "deep": 5,
+          "both": 5,
+          "one": 0,
+          "neither": 0,
+          "longer": 5,
+          "immediate": 5,
+          "deepLow": 5,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 5,
+          "verified": 5,
+          "limited": 0,
+          "branches": 111,
+          "trials": 32595,
+          "depth": {
+            "2": 2,
+            "3": 2,
+            "4": 0,
+            "5": 1
+          }
+        }
+      },
+      "moves": {
+        "affected": {
+          "events": 7,
+          "games": 6,
+          "taken": 6,
+          "delayed": 3,
+          "low": 4,
+          "deep": 7,
+          "both": 3,
+          "one": 0,
+          "neither": 4,
+          "longer": 3,
+          "immediate": 7,
+          "deepLow": 3,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 4,
+          "attempted": 7,
+          "verified": 3,
+          "limited": 4,
+          "branches": 26,
+          "trials": 4314418,
+          "depth": {
+            "2": 2,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "restored": {
+          "events": 3,
+          "games": 3,
+          "taken": 3,
+          "delayed": 3,
+          "low": 3,
+          "deep": 3,
+          "both": 3,
+          "one": 0,
+          "neither": 0,
+          "longer": 3,
+          "immediate": 3,
+          "deepLow": 3,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 3,
+          "verified": 3,
+          "limited": 0,
+          "branches": 26,
+          "trials": 3950,
+          "depth": {
+            "2": 2,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        }
+      }
+    }
+  },
+  "main": {
+    "all": {
+      "events": 4236,
+      "games": 3657,
+      "taken": 2799,
+      "delayed": 1236,
+      "low": 2700,
+      "deep": 1242,
+      "both": 1235,
+      "one": 2,
+      "neither": 5,
+      "longer": 1235,
+      "immediate": 1242,
+      "deepLow": 1237,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 5,
+      "attempted": 12,
+      "verified": 6,
+      "limited": 6,
+      "branches": 148,
+      "trials": 6650425,
+      "depth": {
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "delayed": {
+      "events": 1236,
+      "games": 1052,
+      "taken": 692,
+      "delayed": 1236,
+      "low": 1236,
+      "deep": 1236,
+      "both": 1234,
+      "one": 2,
+      "neither": 0,
+      "longer": 1234,
+      "immediate": 1236,
+      "deepLow": 1236,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 6,
+      "verified": 6,
+      "limited": 0,
+      "branches": 148,
+      "trials": 202098,
+      "depth": {
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "other": {
+      "events": 3000,
+      "games": 2736,
+      "taken": 2107,
+      "delayed": 0,
+      "low": 1464,
+      "deep": 6,
+      "both": 1,
+      "one": 0,
+      "neither": 5,
+      "longer": 1,
+      "immediate": 6,
+      "deepLow": 1,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 5,
+      "attempted": 6,
+      "verified": 0,
+      "limited": 6,
+      "branches": 0,
+      "trials": 6448327,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "old": {
+      "events": 1,
+      "games": 1,
+      "taken": 1,
+      "delayed": 1,
+      "low": 1,
+      "deep": 1,
+      "both": 1,
+      "one": 0,
+      "neither": 0,
+      "longer": 1,
+      "immediate": 1,
+      "deepLow": 1,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 1,
+      "verified": 1,
+      "limited": 0,
+      "branches": 37,
+      "trials": 169503,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 0
+      }
+    },
+    "high": {
+      "events": 12,
+      "games": 11,
+      "taken": 10,
+      "delayed": 6,
+      "low": 8,
+      "deep": 12,
+      "both": 7,
+      "one": 0,
+      "neither": 5,
+      "longer": 7,
+      "immediate": 12,
+      "deepLow": 7,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 5,
+      "attempted": 12,
+      "verified": 6,
+      "limited": 6,
+      "branches": 148,
+      "trials": 6650425,
+      "depth": {
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      }
+    },
+    "regression": {
+      "events": 2,
+      "games": 2,
+      "taken": 2,
+      "delayed": 1,
+      "low": 1,
+      "deep": 2,
+      "both": 1,
+      "one": 0,
+      "neither": 1,
+      "longer": 1,
+      "immediate": 2,
+      "deepLow": 1,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 1,
+      "attempted": 2,
+      "verified": 1,
+      "limited": 1,
+      "branches": 11,
+      "trials": 1116537,
+      "depth": {
+        "2": 0,
+        "3": 1,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "methods": {
+      "peers": {
+        "affected": {
+          "events": 9,
+          "games": 9,
+          "taken": 8,
+          "delayed": 5,
+          "low": 7,
+          "deep": 9,
+          "both": 6,
+          "one": 0,
+          "neither": 3,
+          "longer": 6,
+          "immediate": 9,
+          "deepLow": 6,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 3,
+          "attempted": 9,
+          "verified": 5,
+          "limited": 4,
+          "branches": 111,
+          "trials": 4341077,
+          "depth": {
+            "2": 2,
+            "3": 2,
+            "4": 0,
+            "5": 1
+          }
+        },
+        "restored": {
+          "events": 5,
+          "games": 5,
+          "taken": 5,
+          "delayed": 5,
+          "low": 5,
+          "deep": 5,
+          "both": 5,
+          "one": 0,
+          "neither": 0,
+          "longer": 5,
+          "immediate": 5,
+          "deepLow": 5,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 5,
+          "verified": 5,
+          "limited": 0,
+          "branches": 111,
+          "trials": 32595,
+          "depth": {
+            "2": 2,
+            "3": 2,
+            "4": 0,
+            "5": 1
+          }
+        }
+      },
+      "moves": {
+        "affected": {
+          "events": 7,
+          "games": 6,
+          "taken": 6,
+          "delayed": 3,
+          "low": 4,
+          "deep": 7,
+          "both": 3,
+          "one": 0,
+          "neither": 4,
+          "longer": 3,
+          "immediate": 7,
+          "deepLow": 3,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 4,
+          "attempted": 7,
+          "verified": 3,
+          "limited": 4,
+          "branches": 26,
+          "trials": 4314418,
+          "depth": {
+            "2": 2,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "restored": {
+          "events": 3,
+          "games": 3,
+          "taken": 3,
+          "delayed": 3,
+          "low": 3,
+          "deep": 3,
+          "both": 3,
+          "one": 0,
+          "neither": 0,
+          "longer": 3,
+          "immediate": 3,
+          "deepLow": 3,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 3,
+          "verified": 3,
+          "limited": 0,
+          "branches": 26,
+          "trials": 3950,
+          "depth": {
+            "2": 2,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          }
+        }
+      }
+    }
+  },
+  "supplement": {
+    "all": {
+      "events": 294,
+      "games": 244,
+      "taken": 182,
+      "delayed": 99,
+      "low": 214,
+      "deep": 99,
+      "both": 98,
+      "one": 1,
+      "neither": 0,
+      "longer": 98,
+      "immediate": 99,
+      "deepLow": 99,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 0,
+      "verified": 0,
+      "limited": 0,
+      "branches": 0,
+      "trials": 0,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "delayed": {
+      "events": 99,
+      "games": 88,
+      "taken": 57,
+      "delayed": 99,
+      "low": 99,
+      "deep": 99,
+      "both": 98,
+      "one": 1,
+      "neither": 0,
+      "longer": 98,
+      "immediate": 99,
+      "deepLow": 99,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 0,
+      "verified": 0,
+      "limited": 0,
+      "branches": 0,
+      "trials": 0,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "other": {
+      "events": 195,
+      "games": 171,
+      "taken": 125,
+      "delayed": 0,
+      "low": 115,
+      "deep": 0,
+      "both": 0,
+      "one": 0,
+      "neither": 0,
+      "longer": 0,
+      "immediate": 0,
+      "deepLow": 0,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 0,
+      "verified": 0,
+      "limited": 0,
+      "branches": 0,
+      "trials": 0,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "old": {
+      "events": 0,
+      "games": 0,
+      "taken": 0,
+      "delayed": 0,
+      "low": 0,
+      "deep": 0,
+      "both": 0,
+      "one": 0,
+      "neither": 0,
+      "longer": 0,
+      "immediate": 0,
+      "deepLow": 0,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 0,
+      "verified": 0,
+      "limited": 0,
+      "branches": 0,
+      "trials": 0,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "high": {
+      "events": 0,
+      "games": 0,
+      "taken": 0,
+      "delayed": 0,
+      "low": 0,
+      "deep": 0,
+      "both": 0,
+      "one": 0,
+      "neither": 0,
+      "longer": 0,
+      "immediate": 0,
+      "deepLow": 0,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 0,
+      "verified": 0,
+      "limited": 0,
+      "branches": 0,
+      "trials": 0,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "regression": {
+      "events": 0,
+      "games": 0,
+      "taken": 0,
+      "delayed": 0,
+      "low": 0,
+      "deep": 0,
+      "both": 0,
+      "one": 0,
+      "neither": 0,
+      "longer": 0,
+      "immediate": 0,
+      "deepLow": 0,
+      "viable": 0,
+      "large": 0,
+      "split": 0,
+      "unclear": 0,
+      "attempted": 0,
+      "verified": 0,
+      "limited": 0,
+      "branches": 0,
+      "trials": 0,
+      "depth": {
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "methods": {
+      "peers": {
+        "affected": {
+          "events": 0,
+          "games": 0,
+          "taken": 0,
+          "delayed": 0,
+          "low": 0,
+          "deep": 0,
+          "both": 0,
+          "one": 0,
+          "neither": 0,
+          "longer": 0,
+          "immediate": 0,
+          "deepLow": 0,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 0,
+          "verified": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0,
+          "depth": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "restored": {
+          "events": 0,
+          "games": 0,
+          "taken": 0,
+          "delayed": 0,
+          "low": 0,
+          "deep": 0,
+          "both": 0,
+          "one": 0,
+          "neither": 0,
+          "longer": 0,
+          "immediate": 0,
+          "deepLow": 0,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 0,
+          "verified": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0,
+          "depth": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        }
+      },
+      "moves": {
+        "affected": {
+          "events": 0,
+          "games": 0,
+          "taken": 0,
+          "delayed": 0,
+          "low": 0,
+          "deep": 0,
+          "both": 0,
+          "one": 0,
+          "neither": 0,
+          "longer": 0,
+          "immediate": 0,
+          "deepLow": 0,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 0,
+          "verified": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0,
+          "depth": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        },
+        "restored": {
+          "events": 0,
+          "games": 0,
+          "taken": 0,
+          "delayed": 0,
+          "low": 0,
+          "deep": 0,
+          "both": 0,
+          "one": 0,
+          "neither": 0,
+          "longer": 0,
+          "immediate": 0,
+          "deepLow": 0,
+          "viable": 0,
+          "large": 0,
+          "split": 0,
+          "unclear": 0,
+          "attempted": 0,
+          "verified": 0,
+          "limited": 0,
+          "branches": 0,
+          "trials": 0,
+          "depth": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          }
+        }
+      }
+    }
+  },
+  "bands": {
+    "below": {
+      "all": {
+        "events": 97,
+        "games": 72,
+        "taken": 43,
+        "delayed": 36,
+        "low": 78,
+        "deep": 36,
+        "both": 36,
+        "one": 0,
+        "neither": 0,
+        "longer": 36,
+        "immediate": 36,
+        "deepLow": 36,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "delayed": {
+        "events": 36,
+        "games": 29,
+        "taken": 9,
+        "delayed": 36,
+        "low": 36,
+        "deep": 36,
+        "both": 36,
+        "one": 0,
+        "neither": 0,
+        "longer": 36,
+        "immediate": 36,
+        "deepLow": 36,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "other": {
+        "events": 61,
+        "games": 52,
+        "taken": 34,
+        "delayed": 0,
+        "low": 42,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "old": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "high": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "regression": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "methods": {
+        "peers": {
+          "affected": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          }
+        },
+        "moves": {
+          "affected": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          }
+        }
+      }
+    },
+    "lower": {
+      "all": {
+        "events": 461,
+        "games": 372,
+        "taken": 274,
+        "delayed": 159,
+        "low": 319,
+        "deep": 159,
+        "both": 159,
+        "one": 0,
+        "neither": 0,
+        "longer": 159,
+        "immediate": 159,
+        "deepLow": 159,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "delayed": {
+        "events": 159,
+        "games": 116,
+        "taken": 67,
+        "delayed": 159,
+        "low": 159,
+        "deep": 159,
+        "both": 159,
+        "one": 0,
+        "neither": 0,
+        "longer": 159,
+        "immediate": 159,
+        "deepLow": 159,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "other": {
+        "events": 302,
+        "games": 273,
+        "taken": 207,
+        "delayed": 0,
+        "low": 160,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "old": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "high": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "regression": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "methods": {
+        "peers": {
+          "affected": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          }
+        },
+        "moves": {
+          "affected": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          }
+        }
+      }
+    },
+    "midLow": {
+      "all": {
+        "events": 1827,
+        "games": 1540,
+        "taken": 1172,
+        "delayed": 563,
+        "low": 1219,
+        "deep": 565,
+        "both": 562,
+        "one": 2,
+        "neither": 1,
+        "longer": 562,
+        "immediate": 565,
+        "deepLow": 564,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 1,
+        "attempted": 4,
+        "verified": 2,
+        "limited": 2,
+        "branches": 85,
+        "trials": 2166504,
+        "depth": {
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        }
+      },
+      "delayed": {
+        "events": 563,
+        "games": 470,
+        "taken": 316,
+        "delayed": 563,
+        "low": 563,
+        "deep": 563,
+        "both": 561,
+        "one": 2,
+        "neither": 0,
+        "longer": 561,
+        "immediate": 563,
+        "deepLow": 563,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 2,
+        "verified": 2,
+        "limited": 0,
+        "branches": 85,
+        "trials": 28645,
+        "depth": {
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        }
+      },
+      "other": {
+        "events": 1264,
+        "games": 1130,
+        "taken": 856,
+        "delayed": 0,
+        "low": 656,
+        "deep": 2,
+        "both": 1,
+        "one": 0,
+        "neither": 1,
+        "longer": 1,
+        "immediate": 2,
+        "deepLow": 1,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 1,
+        "attempted": 2,
+        "verified": 0,
+        "limited": 2,
+        "branches": 0,
+        "trials": 2137859,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "old": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "high": {
+        "events": 4,
+        "games": 4,
+        "taken": 3,
+        "delayed": 2,
+        "low": 3,
+        "deep": 4,
+        "both": 3,
+        "one": 0,
+        "neither": 1,
+        "longer": 3,
+        "immediate": 4,
+        "deepLow": 3,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 1,
+        "attempted": 4,
+        "verified": 2,
+        "limited": 2,
+        "branches": 85,
+        "trials": 2166504,
+        "depth": {
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        }
+      },
+      "regression": {
+        "events": 2,
+        "games": 2,
+        "taken": 2,
+        "delayed": 1,
+        "low": 1,
+        "deep": 2,
+        "both": 1,
+        "one": 0,
+        "neither": 1,
+        "longer": 1,
+        "immediate": 2,
+        "deepLow": 1,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 1,
+        "attempted": 2,
+        "verified": 1,
+        "limited": 1,
+        "branches": 11,
+        "trials": 1116537,
+        "depth": {
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "methods": {
+        "peers": {
+          "affected": {
+            "events": 4,
+            "games": 4,
+            "taken": 3,
+            "delayed": 2,
+            "low": 3,
+            "deep": 4,
+            "both": 3,
+            "one": 0,
+            "neither": 1,
+            "longer": 3,
+            "immediate": 4,
+            "deepLow": 3,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 1,
+            "attempted": 4,
+            "verified": 2,
+            "limited": 2,
+            "branches": 85,
+            "trials": 2166504,
+            "depth": {
+              "2": 0,
+              "3": 1,
+              "4": 0,
+              "5": 1
+            }
+          },
+          "restored": {
+            "events": 2,
+            "games": 2,
+            "taken": 2,
+            "delayed": 2,
+            "low": 2,
+            "deep": 2,
+            "both": 2,
+            "one": 0,
+            "neither": 0,
+            "longer": 2,
+            "immediate": 2,
+            "deepLow": 2,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 2,
+            "verified": 2,
+            "limited": 0,
+            "branches": 85,
+            "trials": 28645,
+            "depth": {
+              "2": 0,
+              "3": 1,
+              "4": 0,
+              "5": 1
+            }
+          }
+        },
+        "moves": {
+          "affected": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 0,
+            "games": 0,
+            "taken": 0,
+            "delayed": 0,
+            "low": 0,
+            "deep": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "longer": 0,
+            "immediate": 0,
+            "deepLow": 0,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 0,
+            "verified": 0,
+            "limited": 0,
+            "branches": 0,
+            "trials": 0,
+            "depth": {
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            }
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "all": {
+        "events": 1851,
+        "games": 1673,
+        "taken": 1310,
+        "delayed": 478,
+        "low": 1084,
+        "deep": 482,
+        "both": 478,
+        "one": 0,
+        "neither": 4,
+        "longer": 478,
+        "immediate": 482,
+        "deepLow": 478,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 4,
+        "attempted": 8,
+        "verified": 4,
+        "limited": 4,
+        "branches": 63,
+        "trials": 4483921,
+        "depth": {
+          "2": 2,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        }
+      },
+      "delayed": {
+        "events": 478,
+        "games": 437,
+        "taken": 300,
+        "delayed": 478,
+        "low": 478,
+        "deep": 478,
+        "both": 478,
+        "one": 0,
+        "neither": 0,
+        "longer": 478,
+        "immediate": 478,
+        "deepLow": 478,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 4,
+        "verified": 4,
+        "limited": 0,
+        "branches": 63,
+        "trials": 173453,
+        "depth": {
+          "2": 2,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        }
+      },
+      "other": {
+        "events": 1373,
+        "games": 1281,
+        "taken": 1010,
+        "delayed": 0,
+        "low": 606,
+        "deep": 4,
+        "both": 0,
+        "one": 0,
+        "neither": 4,
+        "longer": 0,
+        "immediate": 4,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 4,
+        "attempted": 4,
+        "verified": 0,
+        "limited": 4,
+        "branches": 0,
+        "trials": 4310468,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "old": {
+        "events": 1,
+        "games": 1,
+        "taken": 1,
+        "delayed": 1,
+        "low": 1,
+        "deep": 1,
+        "both": 1,
+        "one": 0,
+        "neither": 0,
+        "longer": 1,
+        "immediate": 1,
+        "deepLow": 1,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 1,
+        "verified": 1,
+        "limited": 0,
+        "branches": 37,
+        "trials": 169503,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 0
+        }
+      },
+      "high": {
+        "events": 8,
+        "games": 7,
+        "taken": 7,
+        "delayed": 4,
+        "low": 5,
+        "deep": 8,
+        "both": 4,
+        "one": 0,
+        "neither": 4,
+        "longer": 4,
+        "immediate": 8,
+        "deepLow": 4,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 4,
+        "attempted": 8,
+        "verified": 4,
+        "limited": 4,
+        "branches": 63,
+        "trials": 4483921,
+        "depth": {
+          "2": 2,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        }
+      },
+      "regression": {
+        "events": 0,
+        "games": 0,
+        "taken": 0,
+        "delayed": 0,
+        "low": 0,
+        "deep": 0,
+        "both": 0,
+        "one": 0,
+        "neither": 0,
+        "longer": 0,
+        "immediate": 0,
+        "deepLow": 0,
+        "viable": 0,
+        "large": 0,
+        "split": 0,
+        "unclear": 0,
+        "attempted": 0,
+        "verified": 0,
+        "limited": 0,
+        "branches": 0,
+        "trials": 0,
+        "depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "methods": {
+        "peers": {
+          "affected": {
+            "events": 5,
+            "games": 5,
+            "taken": 5,
+            "delayed": 3,
+            "low": 4,
+            "deep": 5,
+            "both": 3,
+            "one": 0,
+            "neither": 2,
+            "longer": 3,
+            "immediate": 5,
+            "deepLow": 3,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 2,
+            "attempted": 5,
+            "verified": 3,
+            "limited": 2,
+            "branches": 26,
+            "trials": 2174573,
+            "depth": {
+              "2": 2,
+              "3": 1,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 3,
+            "games": 3,
+            "taken": 3,
+            "delayed": 3,
+            "low": 3,
+            "deep": 3,
+            "both": 3,
+            "one": 0,
+            "neither": 0,
+            "longer": 3,
+            "immediate": 3,
+            "deepLow": 3,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 3,
+            "verified": 3,
+            "limited": 0,
+            "branches": 26,
+            "trials": 3950,
+            "depth": {
+              "2": 2,
+              "3": 1,
+              "4": 0,
+              "5": 0
+            }
+          }
+        },
+        "moves": {
+          "affected": {
+            "events": 7,
+            "games": 6,
+            "taken": 6,
+            "delayed": 3,
+            "low": 4,
+            "deep": 7,
+            "both": 3,
+            "one": 0,
+            "neither": 4,
+            "longer": 3,
+            "immediate": 7,
+            "deepLow": 3,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 4,
+            "attempted": 7,
+            "verified": 3,
+            "limited": 4,
+            "branches": 26,
+            "trials": 4314418,
+            "depth": {
+              "2": 2,
+              "3": 1,
+              "4": 0,
+              "5": 0
+            }
+          },
+          "restored": {
+            "events": 3,
+            "games": 3,
+            "taken": 3,
+            "delayed": 3,
+            "low": 3,
+            "deep": 3,
+            "both": 3,
+            "one": 0,
+            "neither": 0,
+            "longer": 3,
+            "immediate": 3,
+            "deepLow": 3,
+            "viable": 0,
+            "large": 0,
+            "split": 0,
+            "unclear": 0,
+            "attempted": 3,
+            "verified": 3,
+            "limited": 0,
+            "branches": 26,
+            "trials": 3950,
+            "depth": {
+              "2": 2,
+              "3": 1,
+              "4": 0,
+              "5": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "cells": {
+    "cal-below": {
+      "sample": "cal",
+      "band": "below",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 2,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 1
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 2,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.05263157894736842,
+              "halfCreditChange": 0.02631578947368421,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.14285714285714285,
+              "halfCreditChange": 0.07142857142857142,
+              "effective": 7
+            }
+          },
+          "total": {
+            "games": {
+              "n": 4,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 1
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.10526315789473684,
+              "halfCreditChange": 0.05263157894736842,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.14285714285714285,
+              "halfCreditChange": 0.07142857142857142,
+              "effective": 7
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 7
+            }
+          },
+          "split": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 7
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 1,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.02631578947368421,
+              "halfCreditChange": 0.013157894736842105,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 7
+            }
+          },
+          "total": {
+            "games": {
+              "n": 3,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.07894736842105263,
+              "halfCreditChange": 0.039473684210526314,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 7
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 7
+            }
+          },
+          "split": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            },
+            "exceptional": {
+              "n": 7,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 7
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "cal-lower": {
+      "sample": "cal",
+      "band": "lower",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 28,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 1,
+              "realized": 3,
+              "adverse": 4,
+              "clean": 10
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 10,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.03896103896103896,
+              "halfCreditChange": 0.01948051948051948,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 1,
+              "worse": 1,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "total": {
+            "games": {
+              "n": 53,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 2,
+              "proved": 1,
+              "realized": 6,
+              "adverse": 19,
+              "clean": 12
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 14,
+              "worse": 7,
+              "both": 3,
+              "delta": 0.030303030303030304,
+              "halfCreditChange": 0.015151515151515152,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 1,
+              "worse": 1,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "split": {
+            "games": {
+              "n": 15,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 1,
+              "realized": 1,
+              "adverse": 2,
+              "clean": 5
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.017316017316017316,
+              "halfCreditChange": 0.008658008658008658,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 11,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 1,
+              "realized": 0,
+              "adverse": 1,
+              "clean": 3
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.012987012987012988,
+              "halfCreditChange": 0.006493506493506494,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "total": {
+            "games": {
+              "n": 36,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 1,
+              "realized": 3,
+              "adverse": 16,
+              "clean": 5
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 7,
+              "worse": 6,
+              "both": 3,
+              "delta": 0.004329004329004329,
+              "halfCreditChange": 0.0021645021645021645,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "split": {
+            "games": {
+              "n": 4,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 1,
+              "realized": 0,
+              "adverse": 1,
+              "clean": 1
+            },
+            "all": {
+              "n": 231,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.004329004329004329,
+              "halfCreditChange": 0.0021645021645021645,
+              "effective": 231
+            },
+            "exceptional": {
+              "n": 38,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 38
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "cal-midHigh": {
+      "sample": "cal",
+      "band": "midHigh",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 102,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 3,
+              "realized": 3,
+              "adverse": 12,
+              "clean": 55
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 29,
+              "worse": 3,
+              "both": 0,
+              "delta": 0.07449856733524324,
+              "halfCreditChange": 0.03724928366762162,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 6,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.11320754716981118,
+              "halfCreditChange": 0.05660377358490559,
+              "effective": 53.000000000000085
+            }
+          },
+          "total": {
+            "games": {
+              "n": 213,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 10,
+              "realized": 12,
+              "adverse": 50,
+              "clean": 95
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 49,
+              "worse": 13,
+              "both": 1,
+              "delta": 0.10315186246418298,
+              "halfCreditChange": 0.05157593123209149,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 9,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.15094339622641492,
+              "halfCreditChange": 0.07547169811320746,
+              "effective": 53.000000000000085
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 53.000000000000085
+            }
+          },
+          "split": {
+            "games": {
+              "n": 54,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 3,
+              "realized": 2,
+              "adverse": 5,
+              "clean": 36
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 19,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.054441260744985426,
+              "halfCreditChange": 0.027220630372492713,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.07547169811320746,
+              "halfCreditChange": 0.03773584905660373,
+              "effective": 53.000000000000085
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 90,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 4,
+              "realized": 3,
+              "adverse": 11,
+              "clean": 48
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 26,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.0687679083094553,
+              "halfCreditChange": 0.03438395415472765,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 6,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.11320754716981118,
+              "halfCreditChange": 0.05660377358490559,
+              "effective": 53.000000000000085
+            }
+          },
+          "total": {
+            "games": {
+              "n": 201,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 11,
+              "realized": 12,
+              "adverse": 49,
+              "clean": 88
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 46,
+              "worse": 12,
+              "both": 1,
+              "delta": 0.09742120343839503,
+              "halfCreditChange": 0.04871060171919751,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 9,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.15094339622641492,
+              "halfCreditChange": 0.07547169811320746,
+              "effective": 53.000000000000085
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 53.000000000000085
+            }
+          },
+          "split": {
+            "games": {
+              "n": 49,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 4,
+              "realized": 2,
+              "adverse": 5,
+              "clean": 32
+            },
+            "all": {
+              "n": 349,
+              "cleaner": 17,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.04871060171919748,
+              "halfCreditChange": 0.02435530085959874,
+              "effective": 349.0000000000019
+            },
+            "exceptional": {
+              "n": 53,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.07547169811320746,
+              "halfCreditChange": 0.03773584905660373,
+              "effective": 53.000000000000085
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "cal-midLow": {
+      "sample": "cal",
+      "band": "midLow",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 80,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 3,
+              "proved": 0,
+              "realized": 5,
+              "adverse": 15,
+              "clean": 30
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 25,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.05032822757111599,
+              "halfCreditChange": 0.025164113785557995,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.03999999999999997,
+              "halfCreditChange": 0.019999999999999987,
+              "effective": 100.0000000000004
+            }
+          },
+          "total": {
+            "games": {
+              "n": 160,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 3,
+              "proved": 2,
+              "realized": 8,
+              "adverse": 36,
+              "clean": 66
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 48,
+              "worse": 9,
+              "both": 2,
+              "delta": 0.08533916849015322,
+              "halfCreditChange": 0.04266958424507661,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 11,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.08999999999999993,
+              "halfCreditChange": 0.044999999999999964,
+              "effective": 100.0000000000004
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 100.0000000000004
+            }
+          },
+          "split": {
+            "games": {
+              "n": 49,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 2,
+              "proved": 0,
+              "realized": 3,
+              "adverse": 10,
+              "clean": 24
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 12,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.024070021881838072,
+              "halfCreditChange": 0.012035010940919036,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.029999999999999985,
+              "halfCreditChange": 0.014999999999999993,
+              "effective": 100.0000000000004
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 39,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 0,
+              "realized": 2,
+              "adverse": 8,
+              "clean": 11
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 12,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.024070021881838072,
+              "halfCreditChange": 0.012035010940919036,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.009999999999999993,
+              "halfCreditChange": 0.004999999999999997,
+              "effective": 100.0000000000004
+            }
+          },
+          "total": {
+            "games": {
+              "n": 119,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 2,
+              "realized": 5,
+              "adverse": 29,
+              "clean": 47
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 35,
+              "worse": 8,
+              "both": 2,
+              "delta": 0.0590809628008753,
+              "halfCreditChange": 0.02954048140043765,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 8,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.059999999999999956,
+              "halfCreditChange": 0.029999999999999978,
+              "effective": 100.0000000000004
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 100.0000000000004
+            }
+          },
+          "split": {
+            "games": {
+              "n": 16,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 1,
+              "adverse": 4,
+              "clean": 7
+            },
+            "all": {
+              "n": 457,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.006564551422319475,
+              "halfCreditChange": 0.0032822757111597373,
+              "effective": 456.99999999999653
+            },
+            "exceptional": {
+              "n": 100,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 100.0000000000004
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "general-below": {
+      "sample": "general",
+      "band": "below",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 4,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 1,
+              "adverse": 2,
+              "clean": 0
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.020833333333333332,
+              "halfCreditChange": 0.010416666666666666,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "total": {
+            "games": {
+              "n": 8,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 1,
+              "adverse": 4,
+              "clean": 1
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 2,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.020833333333333332,
+              "halfCreditChange": 0.010416666666666666,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "split": {
+            "games": {
+              "n": 1,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.020833333333333332,
+              "halfCreditChange": 0.010416666666666666,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 2,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 1,
+              "clean": 0
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "total": {
+            "games": {
+              "n": 6,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 3,
+              "clean": 1
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 1,
+              "worse": 1,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "split": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 48,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 48
+            },
+            "exceptional": {
+              "n": 4,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 4
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "general-lower": {
+      "sample": "general",
+      "band": "lower",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 37,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 1,
+              "realized": 1,
+              "adverse": 8,
+              "clean": 16
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 12,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.04780876494023904,
+              "halfCreditChange": 0.02390438247011952,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.06666666666666667,
+              "halfCreditChange": 0.03333333333333333,
+              "effective": 45
+            }
+          },
+          "total": {
+            "games": {
+              "n": 66,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 5,
+              "realized": 6,
+              "adverse": 17,
+              "clean": 21
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 25,
+              "worse": 3,
+              "both": 0,
+              "delta": 0.08764940239043825,
+              "halfCreditChange": 0.043824701195219126,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.08888888888888889,
+              "halfCreditChange": 0.044444444444444446,
+              "effective": 45
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 45
+            }
+          },
+          "split": {
+            "games": {
+              "n": 24,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 1,
+              "realized": 1,
+              "adverse": 7,
+              "clean": 12
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 8,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.03187250996015936,
+              "halfCreditChange": 0.01593625498007968,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.06666666666666667,
+              "halfCreditChange": 0.03333333333333333,
+              "effective": 45
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 15,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 2,
+              "clean": 5
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.01593625498007968,
+              "halfCreditChange": 0.00796812749003984,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.06666666666666667,
+              "halfCreditChange": 0.03333333333333333,
+              "effective": 45
+            }
+          },
+          "total": {
+            "games": {
+              "n": 44,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 4,
+              "realized": 5,
+              "adverse": 11,
+              "clean": 10
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 17,
+              "worse": 3,
+              "both": 0,
+              "delta": 0.055776892430278883,
+              "halfCreditChange": 0.027888446215139442,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.08888888888888889,
+              "halfCreditChange": 0.044444444444444446,
+              "effective": 45
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 45
+            }
+          },
+          "split": {
+            "games": {
+              "n": 8,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 1,
+              "clean": 5
+            },
+            "all": {
+              "n": 251,
+              "cleaner": 4,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.01593625498007968,
+              "halfCreditChange": 0.00796812749003984,
+              "effective": 251
+            },
+            "exceptional": {
+              "n": 45,
+              "cleaner": 3,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.06666666666666667,
+              "halfCreditChange": 0.03333333333333333,
+              "effective": 45
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "general-midHigh": {
+      "sample": "general",
+      "band": "midHigh",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 548,
+              "offer": 3,
+              "taken": 3,
+              "unknown": 6,
+              "proved": 7,
+              "realized": 26,
+              "adverse": 115,
+              "clean": 273
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 133,
+              "worse": 31,
+              "both": 4,
+              "delta": 0.05082212257100149,
+              "halfCreditChange": 0.025411061285500747,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 31,
+              "worse": 6,
+              "both": 2,
+              "delta": 0.07042253521126761,
+              "halfCreditChange": 0.035211267605633804,
+              "effective": 355
+            }
+          },
+          "total": {
+            "games": {
+              "n": 1131,
+              "offer": 4,
+              "taken": 4,
+              "unknown": 12,
+              "proved": 14,
+              "realized": 65,
+              "adverse": 305,
+              "clean": 490
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 253,
+              "worse": 97,
+              "both": 18,
+              "delta": 0.07772795216741404,
+              "halfCreditChange": 0.03886397608370702,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 49,
+              "worse": 12,
+              "both": 2,
+              "delta": 0.10422535211267606,
+              "halfCreditChange": 0.05211267605633803,
+              "effective": 355
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 3,
+              "offer": 3,
+              "taken": 3,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 1,
+              "adverse": 2,
+              "clean": 0
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 0,
+              "worse": 1,
+              "both": 0,
+              "delta": -0.0004982561036372695,
+              "halfCreditChange": -0.00024912805181863477,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 355
+            }
+          },
+          "split": {
+            "games": {
+              "n": 334,
+              "offer": 1,
+              "taken": 1,
+              "unknown": 6,
+              "proved": 6,
+              "realized": 17,
+              "adverse": 81,
+              "clean": 192
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 85,
+              "worse": 17,
+              "both": 0,
+              "delta": 0.03388141504733433,
+              "halfCreditChange": 0.016940707523667164,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 26,
+              "worse": 4,
+              "both": 0,
+              "delta": 0.061971830985915494,
+              "halfCreditChange": 0.030985915492957747,
+              "effective": 355
+            }
+          },
+          "original": {
+            "net": 0.0004982561036372695,
+            "ci": [
+              0,
+              0.0014947683109118087
+            ],
+            "improved": 1,
+            "worsened": 0
+          },
+          "previous": {
+            "net": -0.0004982561036372695,
+            "ci": [
+              -0.0014947683109118087,
+              0
+            ],
+            "improved": 0,
+            "worsened": 1
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 484,
+              "offer": 3,
+              "taken": 3,
+              "unknown": 5,
+              "proved": 6,
+              "realized": 19,
+              "adverse": 99,
+              "clean": 239
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 113,
+              "worse": 28,
+              "both": 4,
+              "delta": 0.04235176880916791,
+              "halfCreditChange": 0.021175884404583956,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 25,
+              "worse": 5,
+              "both": 2,
+              "delta": 0.056338028169014086,
+              "halfCreditChange": 0.028169014084507043,
+              "effective": 355
+            }
+          },
+          "total": {
+            "games": {
+              "n": 1067,
+              "offer": 4,
+              "taken": 4,
+              "unknown": 11,
+              "proved": 13,
+              "realized": 58,
+              "adverse": 289,
+              "clean": 456
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 233,
+              "worse": 94,
+              "both": 16,
+              "delta": 0.06925759840558046,
+              "halfCreditChange": 0.03462879920279023,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 43,
+              "worse": 11,
+              "both": 2,
+              "delta": 0.09014084507042254,
+              "halfCreditChange": 0.04507042253521127,
+              "effective": 355
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 3,
+              "offer": 3,
+              "taken": 3,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 1,
+              "adverse": 2,
+              "clean": 0
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 0,
+              "worse": 1,
+              "both": 0,
+              "delta": -0.0004982561036372695,
+              "halfCreditChange": -0.00024912805181863477,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 355
+            }
+          },
+          "split": {
+            "games": {
+              "n": 291,
+              "offer": 1,
+              "taken": 1,
+              "unknown": 5,
+              "proved": 5,
+              "realized": 10,
+              "adverse": 68,
+              "clean": 168
+            },
+            "all": {
+              "n": 2007,
+              "cleaner": 73,
+              "worse": 15,
+              "both": 0,
+              "delta": 0.028898854010961636,
+              "halfCreditChange": 0.014449427005480818,
+              "effective": 2007
+            },
+            "exceptional": {
+              "n": 355,
+              "cleaner": 22,
+              "worse": 3,
+              "both": 0,
+              "delta": 0.05352112676056338,
+              "halfCreditChange": 0.02676056338028169,
+              "effective": 355
+            }
+          },
+          "original": {
+            "net": 0.0004982561036372695,
+            "ci": [
+              0,
+              0.0014947683109118087
+            ],
+            "improved": 1,
+            "worsened": 0
+          },
+          "previous": {
+            "net": -0.0004982561036372695,
+            "ci": [
+              -0.0014947683109118087,
+              0
+            ],
+            "improved": 0,
+            "worsened": 1
+          }
+        }
+      }
+    },
+    "general-midLow": {
+      "sample": "general",
+      "band": "midLow",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 354,
+              "offer": 2,
+              "taken": 2,
+              "unknown": 6,
+              "proved": 7,
+              "realized": 23,
+              "adverse": 92,
+              "clean": 156
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 98,
+              "worse": 22,
+              "both": 1,
+              "delta": 0.04375359815774323,
+              "halfCreditChange": 0.021876799078871616,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 21,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.053824362606232294,
+              "halfCreditChange": 0.026912181303116147,
+              "effective": 353
+            }
+          },
+          "total": {
+            "games": {
+              "n": 710,
+              "offer": 2,
+              "taken": 2,
+              "unknown": 10,
+              "proved": 19,
+              "realized": 54,
+              "adverse": 226,
+              "clean": 277
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 186,
+              "worse": 65,
+              "both": 12,
+              "delta": 0.06966033390903857,
+              "halfCreditChange": 0.034830166954519286,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 39,
+              "worse": 6,
+              "both": 0,
+              "delta": 0.09348441926345609,
+              "halfCreditChange": 0.046742209631728045,
+              "effective": 353
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 2,
+              "offer": 2,
+              "taken": 2,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 1,
+              "adverse": 1,
+              "clean": 0
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.0005757052389176742,
+              "halfCreditChange": 0.0002878526194588371,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 353
+            }
+          },
+          "split": {
+            "games": {
+              "n": 208,
+              "offer": 2,
+              "taken": 2,
+              "unknown": 4,
+              "proved": 5,
+              "realized": 16,
+              "adverse": 58,
+              "clean": 114
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 58,
+              "worse": 15,
+              "both": 0,
+              "delta": 0.02475532527345999,
+              "halfCreditChange": 0.012377662636729994,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 16,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.039660056657223795,
+              "halfCreditChange": 0.019830028328611898,
+              "effective": 353
+            }
+          },
+          "original": {
+            "net": 0.0011514104778353484,
+            "ci": [
+              -0.0011514104778353484,
+              0.0034542314335060447
+            ],
+            "improved": 3,
+            "worsened": 1
+          },
+          "previous": {
+            "net": 0.0005757052389176742,
+            "ci": [
+              0,
+              0.0017271157167530224
+            ],
+            "improved": 1,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 226,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 4,
+              "proved": 6,
+              "realized": 10,
+              "adverse": 61,
+              "clean": 85
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 60,
+              "worse": 13,
+              "both": 0,
+              "delta": 0.027058146229130685,
+              "halfCreditChange": 0.013529073114565342,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 13,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.031161473087818695,
+              "halfCreditChange": 0.015580736543909348,
+              "effective": 353
+            }
+          },
+          "total": {
+            "games": {
+              "n": 582,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 8,
+              "proved": 18,
+              "realized": 41,
+              "adverse": 195,
+              "clean": 206
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 148,
+              "worse": 56,
+              "both": 9,
+              "delta": 0.05296488198042602,
+              "halfCreditChange": 0.02648244099021301,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 31,
+              "worse": 6,
+              "both": 0,
+              "delta": 0.0708215297450425,
+              "halfCreditChange": 0.03541076487252125,
+              "effective": 353
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 353
+            }
+          },
+          "split": {
+            "games": {
+              "n": 117,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 2,
+              "proved": 4,
+              "realized": 7,
+              "adverse": 35,
+              "clean": 61
+            },
+            "all": {
+              "n": 1737,
+              "cleaner": 30,
+              "worse": 8,
+              "both": 0,
+              "delta": 0.012665515256188831,
+              "halfCreditChange": 0.0063327576280944155,
+              "effective": 1737
+            },
+            "exceptional": {
+              "n": 353,
+              "cleaner": 9,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.019830028328611898,
+              "halfCreditChange": 0.009915014164305949,
+              "effective": 353
+            }
+          },
+          "original": {
+            "net": 0.0005757052389176742,
+            "ci": [
+              0,
+              0.0017271157167530224
+            ],
+            "improved": 1,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "supplement-below": {
+      "sample": "supplement",
+      "band": "below",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 2,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 2
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.016129032258064516,
+              "halfCreditChange": 0.008064516129032258,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "total": {
+            "games": {
+              "n": 9,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 2,
+              "adverse": 4,
+              "clean": 5
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 2,
+              "worse": 3,
+              "both": 1,
+              "delta": -0.016129032258064516,
+              "halfCreditChange": -0.008064516129032258,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "split": {
+            "games": {
+              "n": 1,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 1
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 1,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 1
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 1,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.016129032258064516,
+              "halfCreditChange": 0.008064516129032258,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "total": {
+            "games": {
+              "n": 8,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 2,
+              "adverse": 4,
+              "clean": 4
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 2,
+              "worse": 3,
+              "both": 1,
+              "delta": -0.016129032258064516,
+              "halfCreditChange": -0.008064516129032258,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "split": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 62,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 62
+            },
+            "exceptional": {
+              "n": 8,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 8
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    },
+    "supplement-lower": {
+      "sample": "supplement",
+      "band": "lower",
+      "methods": {
+        "peers": {
+          "added": {
+            "games": {
+              "n": 49,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 3,
+              "proved": 3,
+              "realized": 5,
+              "adverse": 11,
+              "clean": 17
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 20,
+              "worse": 3,
+              "both": 0,
+              "delta": 0.06692913385826772,
+              "halfCreditChange": 0.03346456692913386,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 5,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.07142857142857142,
+              "halfCreditChange": 0.03571428571428571,
+              "effective": 56
+            }
+          },
+          "total": {
+            "games": {
+              "n": 88,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 3,
+              "proved": 5,
+              "realized": 10,
+              "adverse": 26,
+              "clean": 29
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 31,
+              "worse": 9,
+              "both": 0,
+              "delta": 0.08661417322834646,
+              "halfCreditChange": 0.04330708661417323,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 6,
+              "worse": 2,
+              "both": 0,
+              "delta": 0.07142857142857142,
+              "halfCreditChange": 0.03571428571428571,
+              "effective": 56
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 56
+            }
+          },
+          "split": {
+            "games": {
+              "n": 31,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 2,
+              "proved": 2,
+              "realized": 4,
+              "adverse": 8,
+              "clean": 12
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 14,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.051181102362204724,
+              "halfCreditChange": 0.025590551181102362,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 2,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.03571428571428571,
+              "halfCreditChange": 0.017857142857142856,
+              "effective": 56
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        },
+        "moves": {
+          "added": {
+            "games": {
+              "n": 16,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 2,
+              "realized": 1,
+              "adverse": 2,
+              "clean": 4
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 8,
+              "worse": 1,
+              "both": 0,
+              "delta": 0.027559055118110236,
+              "halfCreditChange": 0.013779527559055118,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 1,
+              "worse": 1,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 56
+            }
+          },
+          "total": {
+            "games": {
+              "n": 55,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 1,
+              "proved": 4,
+              "realized": 6,
+              "adverse": 17,
+              "clean": 16
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 19,
+              "worse": 7,
+              "both": 0,
+              "delta": 0.047244094488188976,
+              "halfCreditChange": 0.023622047244094488,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 2,
+              "worse": 2,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 56
+            }
+          },
+          "restored": {
+            "games": {
+              "n": 0,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 0,
+              "realized": 0,
+              "adverse": 0,
+              "clean": 0
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 56
+            }
+          },
+          "split": {
+            "games": {
+              "n": 7,
+              "offer": 0,
+              "taken": 0,
+              "unknown": 0,
+              "proved": 1,
+              "realized": 1,
+              "adverse": 1,
+              "clean": 3
+            },
+            "all": {
+              "n": 254,
+              "cleaner": 5,
+              "worse": 0,
+              "both": 0,
+              "delta": 0.01968503937007874,
+              "halfCreditChange": 0.00984251968503937,
+              "effective": 254
+            },
+            "exceptional": {
+              "n": 56,
+              "cleaner": 0,
+              "worse": 0,
+              "both": 0,
+              "delta": 0,
+              "halfCreditChange": 0,
+              "effective": 56
+            }
+          },
+          "original": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          },
+          "previous": {
+            "net": 0,
+            "ci": [
+              0,
+              0
+            ],
+            "improved": 0,
+            "worsened": 0
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "peers": {
+      "target": 12,
+      "preserve": true,
+      "gains": true,
+      "retain": false,
+      "stable": false,
+      "recover": false,
+      "proven": true,
+      "noOffer": false,
+      "direction": false,
+      "qualified": false
+    },
+    "moves": {
+      "target": 5,
+      "preserve": true,
+      "gains": false,
+      "retain": false,
+      "stable": false,
+      "recover": true,
+      "proven": true,
+      "noOffer": false,
+      "direction": false,
+      "qualified": false
+    }
+  }
+}

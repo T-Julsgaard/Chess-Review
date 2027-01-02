@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E487](../../../research/experiments/E487-before-mate/RESULT.md) confirmed longer forced mate predictions on
+  both engines in 1,332/1,335 selected cases. Legal proofs covered
+  every restored mate warning but the blanket exception still
+  worsened an intermediate pair for both methods. No adoption.
+
 * [E486](../../../research/experiments/E486-whole-pair-audit/RESULT.md) replayed both builds across 2,184 decisions in
   82 games. The material proxy conflicted with deeper game loss
   on five of seven disputed Peers single highs and four of five
