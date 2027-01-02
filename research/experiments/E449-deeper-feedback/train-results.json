@@ -1,0 +1,2012 @@
+{
+  "n": 1318,
+  "samples": {
+    "cal": {
+      "below": {
+        "total": {
+          "n": 29,
+          "players": 21,
+          "severe": 19,
+          "material": 28,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6551724137931034,
+          "ci": null,
+          "sf19": {
+            "severe": 28,
+            "material": 28,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 19,
+            "material": 29,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 9,
+          "sf18Only": 0
+        },
+        "confirmed": {
+          "n": 7,
+          "players": 6,
+          "severe": 5,
+          "material": 6,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7142857142857143,
+          "ci": null,
+          "sf19": {
+            "severe": 6,
+            "material": 6,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 5,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 0
+        },
+        "unconfirmed": {
+          "n": 22,
+          "players": 16,
+          "severe": 14,
+          "material": 22,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6363636363636364,
+          "ci": null,
+          "sf19": {
+            "severe": 22,
+            "material": 22,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 14,
+            "material": 22,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 8,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 17,
+          "players": 13,
+          "severe": 9,
+          "material": 16,
+          "small": 0,
+          "top": 0,
+          "rate": 0.5294117647058824,
+          "ci": null,
+          "sf19": {
+            "severe": 16,
+            "material": 16,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 9,
+            "material": 17,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 7,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 23,
+          "players": 18,
+          "severe": 14,
+          "material": 22,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6086956521739131,
+          "ci": null,
+          "sf19": {
+            "severe": 22,
+            "material": 22,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 14,
+            "material": 23,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 8,
+          "sf18Only": 0
+        },
+        "clean": {
+          "n": 7,
+          "players": 7,
+          "severe": 5,
+          "material": 7,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7142857142857143,
+          "ci": null,
+          "sf19": {
+            "severe": 7,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 5,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 13,
+          "players": 13,
+          "severe": 9,
+          "material": 12,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6923076923076923,
+          "ci": null,
+          "sf19": {
+            "severe": 12,
+            "material": 12,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 9,
+            "material": 13,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 2,
+          "players": 2,
+          "severe": 1,
+          "material": 1,
+          "small": 0,
+          "top": 0,
+          "rate": 0.5,
+          "ci": null,
+          "sf19": {
+            "severe": 1,
+            "material": 1,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 1,
+            "material": 2,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        }
+      },
+      "lower": {
+        "total": {
+          "n": 94,
+          "players": 85,
+          "severe": 77,
+          "material": 90,
+          "small": 1,
+          "top": 0,
+          "rate": 0.8191489361702128,
+          "ci": [
+            0.7340425531914894,
+            0.8958333333333334
+          ],
+          "sf19": {
+            "severe": 90,
+            "material": 90,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 78,
+            "material": 93,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 13,
+          "sf18Only": 1
+        },
+        "confirmed": {
+          "n": 22,
+          "players": 22,
+          "severe": 21,
+          "material": 21,
+          "small": 1,
+          "top": 0,
+          "rate": 0.9545454545454546,
+          "ci": null,
+          "sf19": {
+            "severe": 21,
+            "material": 21,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 22,
+            "material": 22,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 1
+        },
+        "unconfirmed": {
+          "n": 72,
+          "players": 66,
+          "severe": 56,
+          "material": 69,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7777777777777778,
+          "ci": [
+            0.6714285714285714,
+            0.8732394366197183
+          ],
+          "sf19": {
+            "severe": 69,
+            "material": 69,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 56,
+            "material": 71,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 13,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 47,
+          "players": 43,
+          "severe": 39,
+          "material": 46,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8297872340425532,
+          "ci": null,
+          "sf19": {
+            "severe": 46,
+            "material": 46,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 39,
+            "material": 46,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 7,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 85,
+          "players": 78,
+          "severe": 68,
+          "material": 81,
+          "small": 1,
+          "top": 0,
+          "rate": 0.8,
+          "ci": null,
+          "sf19": {
+            "severe": 81,
+            "material": 81,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 69,
+            "material": 84,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 13,
+          "sf18Only": 1
+        },
+        "clean": {
+          "n": 13,
+          "players": 13,
+          "severe": 11,
+          "material": 13,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8461538461538461,
+          "ci": null,
+          "sf19": {
+            "severe": 13,
+            "material": 13,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 11,
+            "material": 13,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 39,
+          "players": 39,
+          "severe": 31,
+          "material": 36,
+          "small": 1,
+          "top": 0,
+          "rate": 0.7948717948717948,
+          "ci": null,
+          "sf19": {
+            "severe": 36,
+            "material": 36,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 32,
+            "material": 38,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 5,
+          "sf18Only": 1
+        },
+        "exceptional": {
+          "n": 13,
+          "players": 12,
+          "severe": 12,
+          "material": 13,
+          "small": 0,
+          "top": 0,
+          "rate": 0.9230769230769231,
+          "ci": null,
+          "sf19": {
+            "severe": 13,
+            "material": 13,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 12,
+            "material": 13,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 0
+        }
+      },
+      "midLow": {
+        "total": {
+          "n": 129,
+          "players": 123,
+          "severe": 108,
+          "material": 124,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8372093023255814,
+          "ci": [
+            0.7727272727272727,
+            0.8984375
+          ],
+          "sf19": {
+            "severe": 123,
+            "material": 127,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 109,
+            "material": 125,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 15,
+          "sf18Only": 1
+        },
+        "confirmed": {
+          "n": 33,
+          "players": 32,
+          "severe": 31,
+          "material": 32,
+          "small": 0,
+          "top": 0,
+          "rate": 0.9393939393939394,
+          "ci": null,
+          "sf19": {
+            "severe": 32,
+            "material": 32,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 31,
+            "material": 32,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 0
+        },
+        "unconfirmed": {
+          "n": 96,
+          "players": 92,
+          "severe": 77,
+          "material": 92,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8020833333333334,
+          "ci": [
+            0.7216494845360825,
+            0.8775510204081632
+          ],
+          "sf19": {
+            "severe": 91,
+            "material": 95,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 78,
+            "material": 93,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 14,
+          "sf18Only": 1
+        },
+        "long": {
+          "n": 68,
+          "players": 65,
+          "severe": 58,
+          "material": 67,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8529411764705882,
+          "ci": null,
+          "sf19": {
+            "severe": 65,
+            "material": 67,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 58,
+            "material": 67,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 7,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 123,
+          "players": 117,
+          "severe": 104,
+          "material": 118,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8455284552845529,
+          "ci": null,
+          "sf19": {
+            "severe": 118,
+            "material": 121,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 105,
+            "material": 119,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 14,
+          "sf18Only": 1
+        },
+        "clean": {
+          "n": 14,
+          "players": 14,
+          "severe": 12,
+          "material": 14,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8571428571428571,
+          "ci": null,
+          "sf19": {
+            "severe": 14,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 12,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 59,
+          "players": 59,
+          "severe": 52,
+          "material": 57,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8813559322033898,
+          "ci": null,
+          "sf19": {
+            "severe": 56,
+            "material": 58,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 52,
+            "material": 57,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 4,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 21,
+          "players": 21,
+          "severe": 19,
+          "material": 21,
+          "small": 0,
+          "top": 0,
+          "rate": 0.9047619047619048,
+          "ci": null,
+          "sf19": {
+            "severe": 21,
+            "material": 21,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 19,
+            "material": 21,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        }
+      },
+      "midHigh": {
+        "total": {
+          "n": 61,
+          "players": 57,
+          "severe": 41,
+          "material": 58,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6721311475409836,
+          "ci": [
+            0.55,
+            0.7868852459016393
+          ],
+          "sf19": {
+            "severe": 55,
+            "material": 58,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 41,
+            "material": 61,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 14,
+          "sf18Only": 0
+        },
+        "confirmed": {
+          "n": 9,
+          "players": 9,
+          "severe": 9,
+          "material": 9,
+          "small": 0,
+          "top": 0,
+          "rate": 1,
+          "ci": null,
+          "sf19": {
+            "severe": 9,
+            "material": 9,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 9,
+            "material": 9,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        },
+        "unconfirmed": {
+          "n": 52,
+          "players": 48,
+          "severe": 32,
+          "material": 49,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6153846153846154,
+          "ci": [
+            0.48,
+            0.75
+          ],
+          "sf19": {
+            "severe": 46,
+            "material": 49,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 32,
+            "material": 52,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 14,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 37,
+          "players": 34,
+          "severe": 23,
+          "material": 34,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6216216216216216,
+          "ci": null,
+          "sf19": {
+            "severe": 32,
+            "material": 34,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 23,
+            "material": 37,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 9,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 57,
+          "players": 54,
+          "severe": 37,
+          "material": 54,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6491228070175439,
+          "ci": null,
+          "sf19": {
+            "severe": 51,
+            "material": 54,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 37,
+            "material": 57,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 14,
+          "sf18Only": 0
+        },
+        "clean": {
+          "n": 7,
+          "players": 7,
+          "severe": 4,
+          "material": 6,
+          "small": 0,
+          "top": 0,
+          "rate": 0.5714285714285714,
+          "ci": null,
+          "sf19": {
+            "severe": 6,
+            "material": 6,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 4,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 12,
+          "players": 12,
+          "severe": 10,
+          "material": 12,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8333333333333334,
+          "ci": null,
+          "sf19": {
+            "severe": 12,
+            "material": 12,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 10,
+            "material": 12,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 3,
+          "players": 3,
+          "severe": 3,
+          "material": 3,
+          "small": 0,
+          "top": 0,
+          "rate": 1,
+          "ci": null,
+          "sf19": {
+            "severe": 3,
+            "material": 3,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 3,
+            "material": 3,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "total": {
+          "n": 25,
+          "players": 21,
+          "severe": 20,
+          "material": 25,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8,
+          "ci": null,
+          "sf19": {
+            "severe": 23,
+            "material": 25,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 20,
+            "material": 25,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "confirmed": {
+          "n": 7,
+          "players": 7,
+          "severe": 7,
+          "material": 7,
+          "small": 0,
+          "top": 0,
+          "rate": 1,
+          "ci": null,
+          "sf19": {
+            "severe": 7,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 7,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        },
+        "unconfirmed": {
+          "n": 18,
+          "players": 16,
+          "severe": 13,
+          "material": 18,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7222222222222222,
+          "ci": null,
+          "sf19": {
+            "severe": 16,
+            "material": 18,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 13,
+            "material": 18,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 14,
+          "players": 13,
+          "severe": 11,
+          "material": 14,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7857142857142857,
+          "ci": null,
+          "sf19": {
+            "severe": 14,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 11,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 21,
+          "players": 18,
+          "severe": 16,
+          "material": 21,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7619047619047619,
+          "ci": null,
+          "sf19": {
+            "severe": 19,
+            "material": 21,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 16,
+            "material": 21,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "clean": {
+          "n": 4,
+          "players": 4,
+          "severe": 3,
+          "material": 4,
+          "small": 0,
+          "top": 0,
+          "rate": 0.75,
+          "ci": null,
+          "sf19": {
+            "severe": 3,
+            "material": 4,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 3,
+            "material": 4,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 10,
+          "players": 10,
+          "severe": 8,
+          "material": 10,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8,
+          "ci": null,
+          "sf19": {
+            "severe": 10,
+            "material": 10,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 8,
+            "material": 10,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 2,
+          "players": 1,
+          "severe": 1,
+          "material": 2,
+          "small": 0,
+          "top": 0,
+          "rate": 0.5,
+          "ci": null,
+          "sf19": {
+            "severe": 2,
+            "material": 2,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 1,
+            "material": 2,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 0
+        }
+      },
+      "lower": {
+        "total": {
+          "n": 89,
+          "players": 79,
+          "severe": 59,
+          "material": 87,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6629213483146067,
+          "ci": [
+            0.5632183908045977,
+            0.7613636363636364
+          ],
+          "sf19": {
+            "severe": 81,
+            "material": 88,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 60,
+            "material": 88,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 22,
+          "sf18Only": 1
+        },
+        "confirmed": {
+          "n": 15,
+          "players": 15,
+          "severe": 13,
+          "material": 15,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8666666666666667,
+          "ci": null,
+          "sf19": {
+            "severe": 14,
+            "material": 15,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 14,
+            "material": 15,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 1
+        },
+        "unconfirmed": {
+          "n": 74,
+          "players": 68,
+          "severe": 46,
+          "material": 72,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6216216216216216,
+          "ci": [
+            0.5068493150684932,
+            0.7323943661971831
+          ],
+          "sf19": {
+            "severe": 67,
+            "material": 73,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 46,
+            "material": 73,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 21,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 50,
+          "players": 45,
+          "severe": 32,
+          "material": 50,
+          "small": 0,
+          "top": 0,
+          "rate": 0.64,
+          "ci": null,
+          "sf19": {
+            "severe": 46,
+            "material": 50,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 33,
+            "material": 50,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 14,
+          "sf18Only": 1
+        },
+        "limited": {
+          "n": 78,
+          "players": 69,
+          "severe": 54,
+          "material": 77,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6923076923076923,
+          "ci": null,
+          "sf19": {
+            "severe": 72,
+            "material": 77,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 55,
+            "material": 78,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 18,
+          "sf18Only": 1
+        },
+        "clean": {
+          "n": 12,
+          "players": 12,
+          "severe": 9,
+          "material": 12,
+          "small": 0,
+          "top": 0,
+          "rate": 0.75,
+          "ci": null,
+          "sf19": {
+            "severe": 11,
+            "material": 12,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 9,
+            "material": 12,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 37,
+          "players": 37,
+          "severe": 23,
+          "material": 36,
+          "small": 0,
+          "top": 0,
+          "rate": 0.6216216216216216,
+          "ci": null,
+          "sf19": {
+            "severe": 33,
+            "material": 36,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 24,
+            "material": 37,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 10,
+          "sf18Only": 1
+        },
+        "exceptional": {
+          "n": 6,
+          "players": 6,
+          "severe": 3,
+          "material": 6,
+          "small": 0,
+          "top": 0,
+          "rate": 0.5,
+          "ci": null,
+          "sf19": {
+            "severe": 6,
+            "material": 6,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 3,
+            "material": 6,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        }
+      },
+      "midLow": {
+        "total": {
+          "n": 411,
+          "players": 374,
+          "severe": 290,
+          "material": 401,
+          "small": 2,
+          "top": 0,
+          "rate": 0.7055961070559611,
+          "ci": [
+            0.6618004866180048,
+            0.7487562189054726
+          ],
+          "sf19": {
+            "severe": 377,
+            "material": 405,
+            "small": 2,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 295,
+            "material": 405,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 87,
+          "sf18Only": 5
+        },
+        "confirmed": {
+          "n": 88,
+          "players": 87,
+          "severe": 77,
+          "material": 87,
+          "small": 0,
+          "top": 0,
+          "rate": 0.875,
+          "ci": null,
+          "sf19": {
+            "severe": 84,
+            "material": 88,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 80,
+            "material": 87,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 7,
+          "sf18Only": 3
+        },
+        "unconfirmed": {
+          "n": 323,
+          "players": 300,
+          "severe": 213,
+          "material": 314,
+          "small": 2,
+          "top": 0,
+          "rate": 0.6594427244582043,
+          "ci": [
+            0.60790273556231,
+            0.7098765432098766
+          ],
+          "sf19": {
+            "severe": 293,
+            "material": 317,
+            "small": 2,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 215,
+            "material": 318,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 80,
+          "sf18Only": 2
+        },
+        "long": {
+          "n": 240,
+          "players": 225,
+          "severe": 173,
+          "material": 234,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7208333333333333,
+          "ci": null,
+          "sf19": {
+            "severe": 224,
+            "material": 237,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 177,
+            "material": 236,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 51,
+          "sf18Only": 4
+        },
+        "limited": {
+          "n": 377,
+          "players": 343,
+          "severe": 271,
+          "material": 367,
+          "small": 2,
+          "top": 0,
+          "rate": 0.7188328912466844,
+          "ci": null,
+          "sf19": {
+            "severe": 344,
+            "material": 371,
+            "small": 2,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 276,
+            "material": 371,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 73,
+          "sf18Only": 5
+        },
+        "clean": {
+          "n": 59,
+          "players": 59,
+          "severe": 32,
+          "material": 57,
+          "small": 1,
+          "top": 0,
+          "rate": 0.5423728813559322,
+          "ci": null,
+          "sf19": {
+            "severe": 53,
+            "material": 58,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 34,
+            "material": 58,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 21,
+          "sf18Only": 2
+        },
+        "other": {
+          "n": 160,
+          "players": 160,
+          "severe": 128,
+          "material": 158,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8,
+          "ci": null,
+          "sf19": {
+            "severe": 148,
+            "material": 160,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 128,
+            "material": 158,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 20,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 47,
+          "players": 46,
+          "severe": 35,
+          "material": 45,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7446808510638298,
+          "ci": null,
+          "sf19": {
+            "severe": 43,
+            "material": 47,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 35,
+            "material": 45,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 8,
+          "sf18Only": 0
+        }
+      },
+      "midHigh": {
+        "total": {
+          "n": 335,
+          "players": 316,
+          "severe": 234,
+          "material": 328,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6985074626865672,
+          "ci": [
+            0.6488095238095238,
+            0.7455621301775148
+          ],
+          "sf19": {
+            "severe": 312,
+            "material": 331,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 235,
+            "material": 329,
+            "small": 1,
+            "top": 0
+          },
+          "sf19Only": 78,
+          "sf18Only": 1
+        },
+        "confirmed": {
+          "n": 54,
+          "players": 53,
+          "severe": 48,
+          "material": 54,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8888888888888888,
+          "ci": null,
+          "sf19": {
+            "severe": 52,
+            "material": 54,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 49,
+            "material": 54,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 4,
+          "sf18Only": 1
+        },
+        "unconfirmed": {
+          "n": 281,
+          "players": 269,
+          "severe": 186,
+          "material": 274,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6619217081850534,
+          "ci": [
+            0.6072727272727273,
+            0.7148014440433214
+          ],
+          "sf19": {
+            "severe": 260,
+            "material": 277,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 186,
+            "material": 275,
+            "small": 1,
+            "top": 0
+          },
+          "sf19Only": 74,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 192,
+          "players": 186,
+          "severe": 140,
+          "material": 189,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7291666666666666,
+          "ci": null,
+          "sf19": {
+            "severe": 180,
+            "material": 191,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 141,
+            "material": 189,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 40,
+          "sf18Only": 1
+        },
+        "limited": {
+          "n": 321,
+          "players": 304,
+          "severe": 223,
+          "material": 314,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6947040498442367,
+          "ci": null,
+          "sf19": {
+            "severe": 299,
+            "material": 317,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 224,
+            "material": 315,
+            "small": 1,
+            "top": 0
+          },
+          "sf19Only": 76,
+          "sf18Only": 1
+        },
+        "clean": {
+          "n": 43,
+          "players": 43,
+          "severe": 25,
+          "material": 40,
+          "small": 0,
+          "top": 0,
+          "rate": 0.5813953488372093,
+          "ci": null,
+          "sf19": {
+            "severe": 38,
+            "material": 41,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 25,
+            "material": 41,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 13,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 114,
+          "players": 114,
+          "severe": 86,
+          "material": 113,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7543859649122807,
+          "ci": null,
+          "sf19": {
+            "severe": 107,
+            "material": 113,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 86,
+            "material": 113,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 21,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 29,
+          "players": 28,
+          "severe": 22,
+          "material": 29,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7586206896551724,
+          "ci": null,
+          "sf19": {
+            "severe": 29,
+            "material": 29,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 22,
+            "material": 29,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 7,
+          "sf18Only": 0
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "total": {
+          "n": 33,
+          "players": 29,
+          "severe": 28,
+          "material": 32,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8484848484848485,
+          "ci": null,
+          "sf19": {
+            "severe": 31,
+            "material": 33,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 28,
+            "material": 32,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "confirmed": {
+          "n": 7,
+          "players": 7,
+          "severe": 7,
+          "material": 7,
+          "small": 0,
+          "top": 0,
+          "rate": 1,
+          "ci": null,
+          "sf19": {
+            "severe": 7,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 7,
+            "material": 7,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        },
+        "unconfirmed": {
+          "n": 26,
+          "players": 25,
+          "severe": 21,
+          "material": 25,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8076923076923077,
+          "ci": null,
+          "sf19": {
+            "severe": 24,
+            "material": 26,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 21,
+            "material": 25,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 19,
+          "players": 18,
+          "severe": 16,
+          "material": 18,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8421052631578947,
+          "ci": null,
+          "sf19": {
+            "severe": 18,
+            "material": 19,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 16,
+            "material": 18,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 28,
+          "players": 25,
+          "severe": 23,
+          "material": 27,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8214285714285714,
+          "ci": null,
+          "sf19": {
+            "severe": 26,
+            "material": 28,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 23,
+            "material": 27,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 3,
+          "sf18Only": 0
+        },
+        "clean": {
+          "n": 6,
+          "players": 6,
+          "severe": 6,
+          "material": 6,
+          "small": 0,
+          "top": 0,
+          "rate": 1,
+          "ci": null,
+          "sf19": {
+            "severe": 6,
+            "material": 6,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 6,
+            "material": 6,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 12,
+          "players": 12,
+          "severe": 9,
+          "material": 11,
+          "small": 0,
+          "top": 0,
+          "rate": 0.75,
+          "ci": null,
+          "sf19": {
+            "severe": 10,
+            "material": 12,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 9,
+            "material": 11,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 0,
+          "players": 0,
+          "severe": 0,
+          "material": 0,
+          "small": 0,
+          "top": 0,
+          "rate": null,
+          "ci": null,
+          "sf19": {
+            "severe": 0,
+            "material": 0,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 0,
+            "material": 0,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 0,
+          "sf18Only": 0
+        }
+      },
+      "lower": {
+        "total": {
+          "n": 112,
+          "players": 101,
+          "severe": 84,
+          "material": 110,
+          "small": 1,
+          "top": 0,
+          "rate": 0.75,
+          "ci": [
+            0.6695652173913044,
+            0.8260869565217391
+          ],
+          "sf19": {
+            "severe": 107,
+            "material": 111,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 84,
+            "material": 111,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 23,
+          "sf18Only": 0
+        },
+        "confirmed": {
+          "n": 29,
+          "players": 29,
+          "severe": 28,
+          "material": 29,
+          "small": 0,
+          "top": 0,
+          "rate": 0.9655172413793104,
+          "ci": null,
+          "sf19": {
+            "severe": 29,
+            "material": 29,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 28,
+            "material": 29,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 1,
+          "sf18Only": 0
+        },
+        "unconfirmed": {
+          "n": 83,
+          "players": 79,
+          "severe": 56,
+          "material": 81,
+          "small": 1,
+          "top": 0,
+          "rate": 0.6746987951807228,
+          "ci": [
+            0.5679012345679012,
+            0.7727272727272727
+          ],
+          "sf19": {
+            "severe": 78,
+            "material": 82,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 56,
+            "material": 82,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 22,
+          "sf18Only": 0
+        },
+        "long": {
+          "n": 65,
+          "players": 60,
+          "severe": 47,
+          "material": 64,
+          "small": 1,
+          "top": 0,
+          "rate": 0.7230769230769231,
+          "ci": null,
+          "sf19": {
+            "severe": 62,
+            "material": 64,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 47,
+            "material": 65,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 15,
+          "sf18Only": 0
+        },
+        "limited": {
+          "n": 102,
+          "players": 91,
+          "severe": 77,
+          "material": 100,
+          "small": 1,
+          "top": 0,
+          "rate": 0.7549019607843137,
+          "ci": null,
+          "sf19": {
+            "severe": 97,
+            "material": 101,
+            "small": 1,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 77,
+            "material": 101,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 20,
+          "sf18Only": 0
+        },
+        "clean": {
+          "n": 14,
+          "players": 14,
+          "severe": 10,
+          "material": 14,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7142857142857143,
+          "ci": null,
+          "sf19": {
+            "severe": 14,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 10,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 4,
+          "sf18Only": 0
+        },
+        "other": {
+          "n": 53,
+          "players": 53,
+          "severe": 41,
+          "material": 53,
+          "small": 0,
+          "top": 0,
+          "rate": 0.7735849056603774,
+          "ci": null,
+          "sf19": {
+            "severe": 51,
+            "material": 53,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 41,
+            "material": 53,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 10,
+          "sf18Only": 0
+        },
+        "exceptional": {
+          "n": 14,
+          "players": 14,
+          "severe": 12,
+          "material": 14,
+          "small": 0,
+          "top": 0,
+          "rate": 0.8571428571428571,
+          "ci": null,
+          "sf19": {
+            "severe": 14,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf18": {
+            "severe": 12,
+            "material": 14,
+            "small": 0,
+            "top": 0
+          },
+          "sf19Only": 2,
+          "sf18Only": 0
+        }
+      }
+    }
+  },
+  "checks": {
+    "cal": {
+      "retention": false,
+      "unconfirmed": false,
+      "size": true,
+      "top": true,
+      "intermediate": false,
+      "direction": true
+    },
+    "general": {
+      "retention": false,
+      "unconfirmed": false,
+      "size": true,
+      "top": true,
+      "intermediate": false,
+      "direction": true
+    }
+  },
+  "advance": false
+}

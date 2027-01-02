@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Deeper early feedback](../../../research/experiments/E449-deeper-feedback/RESULT.md) found no selected move promoted to best, yet 267 losses cleared 0.30 only on SF19 and nine only on SF18. Selection used SF19 at 20k so this cannot rank engine strength. The interrupted run reused every completed search.
+
 * [Early loss replay](../../../research/experiments/E448-early-feedback/RESULT.md) verified 3,295 unsupported games and the exact missing evidence requirements. Fewer than half the early selections had immediate tactical confirmation. Keep ratings unchanged.
 
 * [Missing scores](../../../research/experiments/E447-missing-comparisons/RESULT.md) were more common on tactically worse games in each 800–999 sample. E377's ten-opportunity requirement excluded many games with enough total decisions. Measure targeted move feedback before considering changes to strength estimation.

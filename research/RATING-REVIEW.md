@@ -327,6 +327,8 @@ another scoring-rule switch.
 
 [Early move feedback](experiments/E448-early-feedback/RESULT.md) localized more immediate tactical events than comparable moves in the same game. Most selections lacked that narrow corroboration. Check their engine stability at higher budgets before interpreting them.
 
+[Dual-engine verification](experiments/E449-deeper-feedback/RESULT.md) at 250,000 nodes each retained 960/1,318 severe selections on both builds. Another 323 remained at least 0.20 on both. Severity failed the beginner and intermediate checks. Preserve the threshold for diagnostics only.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
