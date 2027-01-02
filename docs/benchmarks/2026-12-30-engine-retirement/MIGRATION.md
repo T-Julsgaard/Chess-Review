@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E467](../../../research/experiments/E467-mating-decision/RESULT.md) found 427 adverse labels on nonforced mating moves.
+  The correction applies to the research benchmark. No engine score
+  or production classification changed. Keep the original results.
+
 * [E466](../../../research/experiments/E466-tactical-sensitivity/RESULT.md) found that a disputed tactical label can alter the
   comparison choice more often than its order. Pooled Peers improved
   overall on mate and material checks. Below-800 support remains sparse.

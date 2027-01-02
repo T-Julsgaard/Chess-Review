@@ -451,6 +451,12 @@ gap after one hypothetical label change, but 394 could reverse.
 Mate and material rates disagreed on 86 of 248 common comparisons.
 Resolve that distinction before changing the benchmark.
 
+[E467](experiments/E467-mating-decision/RESULT.md) confirmed a defect in the tactical benchmark. A legal
+checkmate bypassed a clean capture and was counted as an adverse
+event 427 times. Correcting only those labels left 74 of the 86
+original disagreements in place. Scores were frozen. The below-800
+and incomplete intermediate deficits remain.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
