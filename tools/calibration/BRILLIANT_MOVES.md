@@ -58,23 +58,34 @@ A material heuristic cannot establish human difficulty or aesthetic merit.
    introduced opponent threat. A checking offer can qualify when accepting it is
    a legal check evasion. Repeated checking rook offers remain eligible, including
    defensive sacrifices that draw by stalemate if accepted.
-3. **A real choice.** At least one legal alternative must avoid the local
+3. **A real choice.** Normally at least one legal alternative must avoid the local
    material loss, even if the piece was safe before a forced check evasion.
    Credit captures and promotion gains and check the promoted piece for
    immediate exchange loss too. When moving a piece and ignoring a fresh
    attack on another by the same attacker, require a way to save both.
    Otherwise simply choosing which piece to lose in a fork can earn an award.
+   A quiet retreat gets special treatment when it saves an attacked piece
+   and exposes another piece of equal or lower value to a larger exchange
+   loss. The moving piece must actually be at risk in a legal exchange and
+   safe afterwards. A pinned attacker or an equal trade alone is insufficient.
+   A legal alternative must save the moving piece and reduce the loss on
+   the exposed piece. For example, choosing to offer a whole rook when
+   another retreat would recover a bishop can be a genuine sacrifice.
    A forced sole legal move remains Best. Pure pawn offers do not qualify.
 4. **Quality and soundness.** The move must be in the current Excellent
    expected-points-loss bucket, with existing evaluations available. Its resulting
    mover-relative score must be at least -0.5 pawn, or a winning mate. A delayed
    known mate does not qualify. A preceding opponent error is not required.
-5. **Competitive relevance.** Below +5 pawns, without a pre-existing mate score,
-   the position passes this gate. Escaping a negative mate score is also eligible.
-   At +5 or more, or with a pre-existing winning mate,
-   the highest-ranked scored root alternative must fall below +5 and must not
-   retain a winning mate. A high root score alone cannot establish that the
-   sacrifice was unnecessary. It may be the only winning move.
+5. **Competitive relevance.** Compare alternatives for quiet retreats as
+   defined above and for any offer with a winning mate or a top score
+   within the Excellent margin of +5 pawns or higher. These offers must be
+   the top move. Use the same expected-points comparison as Great, counting
+   only the gap inside the −5 to +5 pawn range. A winning offer needs a gap
+   of at least two percentage points over the runner-up. Even a forced mate
+   cannot turn another easy win at +4.99 into a meaningful gap. Quiet
+   retreats need five points (the Great threshold) at any evaluation.
+   This preserves retreats that win or save the game while filtering out
+   routine escapes. Other offers keep the usual quality and soundness rules.
 
 ### Background verification
 
@@ -95,12 +106,11 @@ original inputs. A verified offer stores its two exact lines under
 `offerSearch` on the original root, keyed by protocol, position, history
 and played move. Both positive and negative checks can be reused.
 
-If the confirmed root is decisive, the move must be its top choice. The
-worker checks a missing runner-up at review depth with 16 MiB hash, as
-it does for decisive SF18 candidates. Reviews requesting more lines use
-the same background pass. The extra search must
-confirm the same top move and mate distance, or still show a clear win for a
-centipawn root. A conflicting or incomplete result keeps the ordinary category.
+When the offer requires a comparison, the worker checks a missing runner-up
+at review depth with 16 MiB hash. Reviews requesting more lines use
+the same background pass. The extra search must confirm the same top move,
+keep the position sound and preserve any winning mate distance or clear win
+within the margin above. A conflicting or incomplete result keeps the ordinary category.
 The targeted check does not enable Great, change panel preferences or replace
 the original best/played scores. The Quality counter shows an ellipsis
 while the first possible award for that side is pending. Checks pause for
@@ -214,7 +224,16 @@ Additional SF19 Lite checks at the same settings, with 500-rated players:
 | `rnb2r1k/pp1n2pp/2p4N/1p1Qp3/q1P1PpB1/2P2P2/PP1B2P1/1K1R2N1 w - - 0 1` | 1. Qg8+ | Brilliant | Rxg8 Nf7# despite many unrelated possible captures |
 | `6nk/3p4/8/8/2N1N3/8/8/1K6 b - - 0 1` | 1... d5 2. Ncd2 | Best on Ncd2 | The pawn forks both knights and one must fall |
 
-Run `node --test tests/brilliant-sf19.test.mjs tests/brilliant-verification.test.mjs tests/brilliant.test.mjs tests/background-annotations.test.mjs`
+The following pair was checked in Chrome with SF19 Lite at depth 16, with
+both one and two lines. The first position is reconstructed from a report.
+In both cases 39...Qf8 allows 40.Bxc8 Qxc8, while 39...Qg5 offers the entire rook.
+
+| FEN | Move | Expected | Reason |
+| --- | --- | --- | --- |
+| `2r3k1/6p1/7p/1N1p1q1n/3Rp1B1/2P1P2P/6P1/6K1 b - - 6 39` | 39... Qg5 | Best | Qf8 also wins comfortably |
+| `2r3k1/6p1/7p/1N1p1q1n/3Rp1B1/2P1P2P/3N2P1/6K1 b - - 6 39` | 39... Qg5 | Brilliant | With a white knight on d2, Qf8 gives away the advantage |
+
+Run `node --test tests/brilliant-retreats.test.mjs tests/brilliant-sf19.test.mjs tests/brilliant-verification.test.mjs tests/brilliant.test.mjs tests/background-annotations.test.mjs`
 for the controlled classifier, persistence, legal continuations and worker checks.
 
 The reported bishop offer can be reproduced from this position. The continuation

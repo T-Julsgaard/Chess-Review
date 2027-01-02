@@ -1159,24 +1159,26 @@ function exchangeGain(chess, square, budget) {
   memo.set(key, best);
   return best;
 }
-// An attacked piece is voluntary only if some legal move could avoid its material loss. This
-// includes moving it, removing the attacker, adding a defender, or an equal-value exchange.
-function couldBeSaved(chess, square, color, budget = { nodes: 0, maxNodes: 128 }, forked = null) {
+// Look for a legal move saving the target and any second threatened piece.
+// Only retreats can allow a smaller, unavoidable loss on the rear piece.
+function couldBeSaved(chess, square, color, budget = { nodes: 0, maxNodes: 128 }, alsoSave = null, maxLoss = 0) {
   const piece = chess.get(square);
   if (!piece || piece.color !== color) return false;
   const legal = chess.moves({ verbose: true });
-  for (const m of legal.sort((a, b) => Number(a.from !== square) - Number(b.from !== square))) {
+  // Spend the limited exchange budget on other escape squares first.
+  const priority = alsoSave && maxLoss > 0 ? alsoSave : square;
+  for (const m of legal.sort((a, b) => Number(a.from !== priority) - Number(b.from !== priority))) {
     // Even an initially safe piece may be exposed by every legal check evasion.
     // Saving one arm of a fork by losing the other isn't a way out of the fork.
     const after = new Chess(m.after);
     const targets = [square];
-    if (forked) targets.push(forked);
+    if (alsoSave) targets.push(alsoSave);
     if (m.promotion) targets.push(m.from);
     if (targets.every(from => {
       const to = from === m.from ? m.to : from === m.rookFrom ? m.rookTo : from;
       if (after.get(to)?.color !== color) return false;
       const gain = exchangeGain(after, to, budget);
-      return gain != null && gain <= captureMaterial(m);
+      return gain != null && gain <= captureMaterial(m) + (from === square ? maxLoss : 0);
     })) return true;
     if (budget.nodes > budget.maxNodes) return false;
   }
@@ -1260,7 +1262,7 @@ function isSacrifice(move, offer) {
     const gain = exchangeGain(after, square, budget);
     if (gain == null) return false;
     if (gain <= captured) continue;
-    let forked = null;
+    let alsoSave = null, retreat = false;
     if (same) {
       // A quiet move does not sacrifice an unrelated piece that was already hanging. Compare
       // legal capture consequences, since removing a pin/defender can create a genuine offer.
@@ -1271,6 +1273,22 @@ function isSacrifice(move, offer) {
       }
       const previousGain = exchangeGain(priorThreats, square, budget);
       if (previousGain == null) return false;
+      // A quiet retreat can uncover a skewer or abandon a defender. Require
+      // real exchange loss before the move and a safe destination afterwards.
+      // A pinned attacker or an equal trade doesn't force a piece to flee.
+      if (!captured && !after.isCheck() && gain > previousGain
+        && SAC_VAL[before.get(move.from)?.type] >= SAC_VAL[piece.type]) {
+        const risk = exchangeGain(priorThreats, move.from, budget);
+        if (risk == null) return false;
+        if (risk > 0) {
+          const remaining = exchangeGain(after, move.to, budget);
+          if (remaining == null) return false;
+          if (remaining <= 0) {
+            retreat = true;
+            alsoSave = move.from;
+          }
+        }
+      }
       // A new check changes the opponent's response obligation. An accepted offer must still
       // be a legal check evasion, as established by exchangeGain after the played move.
       if (gain - captured <= previousGain && !after.isCheck()) {
@@ -1285,12 +1303,17 @@ function isSacrifice(move, offer) {
         if (previousGain <= earlierGain) continue;
         if (["n", "b", "r", "q"].includes(before.get(move.from)?.type)) {
           const attackers = before.attackers(square, _opp(move.color));
-          if (before.attackers(move.from, _opp(move.color)).some(from => attackers.includes(from))) forked = move.from;
+          if (before.attackers(move.from, _opp(move.color)).some(from => attackers.includes(from))) alsoSave = move.from;
         }
       }
     }
-    if (couldBeSaved(before, source, move.color, budget, forked)
-      && hasLastingOffer(after, square, captured, recoveryBudget, offer)) return true;
+    // Saving the rear piece by losing the queen in front proves nothing.
+    // Recovering a bishop for the rook instead of losing the entire rook
+    // does give the player a real choice, even if some loss is inevitable.
+    if (!couldBeSaved(before, source, move.color, budget, alsoSave, retreat ? gain - 1 : 0)) continue;
+    if (!hasLastingOffer(after, square, captured, recoveryBudget, offer)) continue;
+    if (offer && retreat) offer.retreat = true;
+    return true;
   }
   return false;
 }
@@ -1320,8 +1343,8 @@ function brilliantEligible(i, std, wpDrop, state) {
   const {paired, best, played:actual} = state.annotationEvidence[i];
   const p = state.positions[i], played = p.from + p.to + (p.promotion || "");
   const deep = paired && original.calibration?.build === "sf19lite" && original.calibration.nodes === 20000;
-  const strong = (a, b, grade) => grade === "excellent"
-    && (b.mate != null ? b.mate > 0 : b.cp >= BRILLIANT_POLICY.minAfterCp)
+  const sound = score => score.mate != null ? score.mate > 0 : score.cp >= BRILLIANT_POLICY.minAfterCp;
+  const strong = (a, b, grade) => grade === "excellent" && sound(b)
     && (!(a.mate > 0) || b.mate > 0 && b.mate <= a.mate);
   const decisive = score => score.mate > 0 || score.cp >= CLEAR_WIN_CP;
   const passes = strong(best, actual, std[i]);
@@ -1336,7 +1359,7 @@ function brilliantEligible(i, std, wpDrop, state) {
   if (!_sacAt(i, state)) return false;
   const offer = state._offers[i];
   if (offer?.mateOnly && !(paired && best.mate === 2 && actual.mate === 2)) return false;
-  let confirmed = best;
+  let confirmed = best, confirmedMove = original?.bestmove;
   if (deep) {
     if (!exactOfferLine(first, original.bestmove)) return false;
     const search = original.offerSearch;
@@ -1345,14 +1368,22 @@ function brilliantEligible(i, std, wpDrop, state) {
       return false;
     }
     confirmed = search.best.score;
+    confirmedMove = search.bestmove;
     const result = search.played.score;
     const loss = 100 * (expectedPoints(confirmed, SF19_OUTCOME) - expectedPoints(result, SF19_OUTCOME));
     if (!strong(confirmed, result, getStandardRating(loss))) return false;
     if (offer?.mateOnly && !(confirmed.mate === 2 && result.mate === 2)) return false;
-    if (decisive(confirmed) && search.bestmove !== played) return false;
   }
-  if (!decisive(confirmed)) return true;
-  // A decisive offer still needs an independent, same-depth runner-up.
+  // Compare both sides of the clear-win boundary in expected points. A
+  // runner-up just short of +5 is effectively another easy win. A quiet
+  // retreat needs a meaningful advantage over the next move even below +5.
+  const outcome = annotationOutcome(i, state);
+  const excellentLimit = CALIB?.clsWp?.good ?? 2;
+  const clearWin = expectedPoints({cp:CLEAR_WIN_CP}, outcome);
+  const nearWin = score => 100 * (clearWin - expectedPoints(score, outcome)) < excellentLimit;
+  const winning = nearWin(confirmed);
+  if (!winning && !offer?.retreat) return true;
+  if (confirmedMove !== played) return false;
   if (paired && root === original && root.lines?.length === 1) {
     if (deep || exactOfferLine(first, played)) state.brilliantChecks.push(i - 1);
     return false;
@@ -1360,21 +1391,18 @@ function brilliantEligible(i, std, wpDrop, state) {
   if (root?.bestmove !== played || !exactOfferLine(topLine, played)) return false;
   if (root !== original) {
     // A verification search can disagree with the scoring pass. Require the
-    // same winning move and mate evidence, without replacing the paired score.
+    // same sound move and mate evidence, without replacing the paired score.
     const score = topLine.score;
     if (topLine.depth < reviewDepth()) return false;
     if (confirmed.mate > 0) {
       if (score.mate !== confirmed.mate) return false;
-    } else if (!decisive(score)) return false;
+    } else if (!sound(score) || (winning && !nearWin(score))) return false;
   }
-  const line = root.lines[1], other = (line?.pv || "").split(" ")[0];
-  if (line?.multipv !== 2 || line.bound !== "exact" || line.depth !== topLine.depth || !other || other === played) return false;
-  const legal = new Chess(state.positions[i - 1].fen).moves({verbose: true}).map(m => m.lan);
-  if (!legal.includes(played) || !legal.includes(other)) return false;
-  const alternative = line.score;
-  if (!alternative) return false;
-  if (alternative.mate != null) return Number.isInteger(alternative.mate) && alternative.mate < 0;
-  return Number.isFinite(alternative.cp) && alternative.cp < CLEAR_WIN_CP;
+  // Reuse the legal, exact, common-depth comparison used by Great. Capping
+  // the top at +5 keeps even a mate score from inflating a negligible gap.
+  const threshold = offer?.retreat ? (CALIB?.clsWp?.inacc ?? 5) : excellentLimit;
+  const reply = criticalReply(state.positions[i - 1], p.color, root, outcome, threshold);
+  return !!reply?.critical && reply.move === played;
 }
 // Annotation searches never replace the original best/played pair used by numerical scoring.
 function annotationRoot(index, state = S, brilliant = false) {
