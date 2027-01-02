@@ -335,6 +335,8 @@ another scoring-rule switch.
 
 [Ratings when the marker abstains](experiments/E452-rating-contrasts/RESULT.md). For 800–999 players the RMS candidate put the tactically cleaner game first more often on incomplete pairs in both general samples. Both intermediate averages rose, but some players lost correct rankings. Direct Moves only came closer to recorded ratings while losing some performance distinctions.
 
+[Single-move credit](experiments/E453-early-influence/RESULT.md) erased 175 prior Peers gains and restored 46 losses. Two thirds of Peers regressions occurred without either early flag. Strong subsequent play was too rare under the registered definition for a matched test.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
