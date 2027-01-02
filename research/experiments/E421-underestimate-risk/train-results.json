@@ -1,0 +1,4993 @@
+{
+  "input": "0532240c7dfd2c89f532069f962cb99ea2e90310ea34cac6a375e8adaf824ec1",
+  "proof": [
+    {
+      "k": 0,
+      "model": "6a06e8b19054838f981e7662188e48ecd52dd3b837d555c39f9b9f0430588249",
+      "predictions": "deec2d3dd98e20896e90b4fecefa4c6fbb502cd71f53ba97a874e89a8b547ff2",
+      "stats": {
+        "plain": {
+          "natural": {
+            "iter": 22,
+            "residual": 6.809899712801638e-7,
+            "n": 2987,
+            "events": 1410
+          },
+          "protected": {
+            "iter": 22,
+            "residual": 9.494390846576106e-7,
+            "n": 2987,
+            "events": 1410
+          }
+        },
+        "pace": {
+          "natural": {
+            "iter": 22,
+            "residual": 7.973133872732439e-7,
+            "n": 2935,
+            "events": 1386
+          },
+          "protected": {
+            "iter": 22,
+            "residual": 6.990764031160942e-7,
+            "n": 2935,
+            "events": 1386
+          }
+        }
+      }
+    },
+    {
+      "k": 1,
+      "model": "66cb542fdc59a3e3b69a6ba25570805c9ac52c4fbb2cb2e31a3177e18920d36c",
+      "predictions": "16cc6892a8c26decca9e8c808c49fd52cef17f88c4c3efac0e8e1743751a5276",
+      "stats": {
+        "plain": {
+          "natural": {
+            "iter": 14,
+            "residual": 9.931362206269233e-7,
+            "n": 2927,
+            "events": 1369
+          },
+          "protected": {
+            "iter": 15,
+            "residual": 7.106912673792874e-7,
+            "n": 2927,
+            "events": 1369
+          }
+        },
+        "pace": {
+          "natural": {
+            "iter": 18,
+            "residual": 6.30512067156851e-7,
+            "n": 2891,
+            "events": 1367
+          },
+          "protected": {
+            "iter": 18,
+            "residual": 8.883472217963411e-7,
+            "n": 2891,
+            "events": 1367
+          }
+        }
+      }
+    },
+    {
+      "k": 2,
+      "model": "5096d785b9b48f93d27c0b9db1e124daa0094238a44ac36b3bf0dda551bd48a4",
+      "predictions": "1cfc497e490f276e73455dc3cb2c3bc013b39c27447c53bcd43605f208cfe670",
+      "stats": {
+        "plain": {
+          "natural": {
+            "iter": 15,
+            "residual": 6.637764271245558e-7,
+            "n": 2940,
+            "events": 1377
+          },
+          "protected": {
+            "iter": 15,
+            "residual": 8.7438240059046e-7,
+            "n": 2940,
+            "events": 1377
+          }
+        },
+        "pace": {
+          "natural": {
+            "iter": 19,
+            "residual": 8.859436605732421e-7,
+            "n": 2926,
+            "events": 1379
+          },
+          "protected": {
+            "iter": 19,
+            "residual": 8.993909708992706e-7,
+            "n": 2926,
+            "events": 1379
+          }
+        }
+      }
+    },
+    {
+      "k": 3,
+      "model": "d31aedd4d6c9a16079b8eb48b491bb3846ac16ff88edb70b95961a22496dcf48",
+      "predictions": "8e682c581e6c9e32347913846b9fd5ce4cb38799a5e2034abd60aa9ccb6443c9",
+      "stats": {
+        "plain": {
+          "natural": {
+            "iter": 16,
+            "residual": 9.772372140740004e-7,
+            "n": 2592,
+            "events": 1212
+          },
+          "protected": {
+            "iter": 17,
+            "residual": 7.872146870293618e-7,
+            "n": 2592,
+            "events": 1212
+          }
+        },
+        "pace": {
+          "natural": {
+            "iter": 27,
+            "residual": 7.438894349467984e-7,
+            "n": 2562,
+            "events": 1209
+          },
+          "protected": {
+            "iter": 26,
+            "residual": 9.57601475723175e-7,
+            "n": 2562,
+            "events": 1209
+          }
+        }
+      }
+    },
+    {
+      "k": 4,
+      "model": "0867495e6ea68950e49244fdeec56fafe278fd0c5a54382d7d2f86256e40b0a2",
+      "predictions": "058df59d4262c9a361caaad66ee55771ce18069301cefe987a7037cf2605343c",
+      "stats": {
+        "plain": {
+          "natural": {
+            "iter": 9,
+            "residual": 5.397722380507709e-7,
+            "n": 2683,
+            "events": 1248
+          },
+          "protected": {
+            "iter": 10,
+            "residual": 4.5278119192859734e-7,
+            "n": 2683,
+            "events": 1248
+          }
+        },
+        "pace": {
+          "natural": {
+            "iter": 15,
+            "residual": 7.162751017044354e-7,
+            "n": 2646,
+            "events": 1239
+          },
+          "protected": {
+            "iter": 15,
+            "residual": 9.902635496861732e-7,
+            "n": 2646,
+            "events": 1239
+          }
+        }
+      }
+    }
+  ],
+  "accuracy": {
+    "plain": {
+      "n": 3566,
+      "events": 1682,
+      "by": {
+        "natural": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "n": 0,
+              "observed": null,
+              "predicted": null
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.25,
+              "n": 0,
+              "observed": null,
+              "predicted": null
+            },
+            {
+              "lo": 0.25,
+              "hi": 0.5,
+              "n": 2377,
+              "observed": 0.42742953302482123,
+              "predicted": 0.42361264789813463
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.75,
+              "n": 1171,
+              "observed": 0.555935098206661,
+              "predicted": 0.55332950927664
+            },
+            {
+              "lo": 0.75,
+              "hi": 0.9,
+              "n": 17,
+              "observed": 0.8235294117647058,
+              "predicted": 0.8400822411097549
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "n": 1,
+              "observed": 1,
+              "predicted": 0.9560008384518434
+            }
+          ],
+          "brier": 0.24317306898782534,
+          "logLoss": 0.6792578665462866
+        },
+        "protected": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "n": 0,
+              "observed": null,
+              "predicted": null
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.25,
+              "n": 88,
+              "observed": 0.3522727272727273,
+              "predicted": 0.22018766765529466
+            },
+            {
+              "lo": 0.25,
+              "hi": 0.5,
+              "n": 2083,
+              "observed": 0.4272683629380701,
+              "predicted": 0.40639911550134306
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.75,
+              "n": 1366,
+              "observed": 0.54099560761347,
+              "predicted": 0.5744568499091162
+            },
+            {
+              "lo": 0.75,
+              "hi": 0.9,
+              "n": 26,
+              "observed": 0.7307692307692307,
+              "predicted": 0.8131647970746395
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "n": 3,
+              "observed": 1,
+              "predicted": 0.9289020074100053
+            }
+          ],
+          "brier": 0.24561157802579067,
+          "logLoss": 0.684810423691283
+        }
+      },
+      "delta": -0.0024385090379653307,
+      "lower": -0.0051081788927755485,
+      "upper": 0.00014898454147514454,
+      "improved": false
+    },
+    "pace": {
+      "n": 3519,
+      "events": 1676,
+      "by": {
+        "natural": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "n": 0,
+              "observed": null,
+              "predicted": null
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.25,
+              "n": 0,
+              "observed": null,
+              "predicted": null
+            },
+            {
+              "lo": 0.25,
+              "hi": 0.5,
+              "n": 2323,
+              "observed": 0.42315970727507535,
+              "predicted": 0.4198853949408227
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.75,
+              "n": 1174,
+              "observed": 0.5741056218057922,
+              "predicted": 0.5648292275809333
+            },
+            {
+              "lo": 0.75,
+              "hi": 0.9,
+              "n": 9,
+              "observed": 0.7777777777777778,
+              "predicted": 0.8333872993083522
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "n": 13,
+              "observed": 0.9230769230769231,
+              "predicted": 0.9263491960977197
+            }
+          ],
+          "brier": 0.24125446692563146,
+          "logLoss": 0.6752442409135972
+        },
+        "protected": {
+          "bins": [
+            {
+              "lo": 0,
+              "hi": 0.1,
+              "n": 0,
+              "observed": null,
+              "predicted": null
+            },
+            {
+              "lo": 0.1,
+              "hi": 0.25,
+              "n": 102,
+              "observed": 0.3333333333333333,
+              "predicted": 0.2156232505906306
+            },
+            {
+              "lo": 0.25,
+              "hi": 0.5,
+              "n": 1967,
+              "observed": 0.43365531265887136,
+              "predicted": 0.40053206972971345
+            },
+            {
+              "lo": 0.5,
+              "hi": 0.75,
+              "n": 1398,
+              "observed": 0.5357653791130186,
+              "predicted": 0.5810963720843219
+            },
+            {
+              "lo": 0.75,
+              "hi": 0.9,
+              "n": 41,
+              "observed": 0.7317073170731707,
+              "predicted": 0.7953762565529293
+            },
+            {
+              "lo": 0.9,
+              "hi": 1,
+              "n": 11,
+              "observed": 0.9090909090909091,
+              "predicted": 0.93812711816334
+            }
+          ],
+          "brier": 0.24547347363345048,
+          "logLoss": 0.6845061403384909
+        }
+      },
+      "delta": -0.004219006707819023,
+      "lower": -0.006795878462826937,
+      "upper": -0.0015584404286385588,
+      "improved": false
+    }
+  },
+  "scoring": {
+    "input": "afface85c4132b15279fd11cafb6da96f622d8320edf383ef8ae9d25fd5962a5",
+    "proof": [
+      {
+        "k": 0,
+        "model": "6a06e8b19054838f981e7662188e48ecd52dd3b837d555c39f9b9f0430588249",
+        "predictions": "deec2d3dd98e20896e90b4fecefa4c6fbb502cd71f53ba97a874e89a8b547ff2",
+        "stats": {
+          "plain": {
+            "natural": {
+              "iter": 22,
+              "residual": 6.809899712801638e-7,
+              "n": 2987,
+              "events": 1410
+            },
+            "protected": {
+              "iter": 22,
+              "residual": 9.494390846576106e-7,
+              "n": 2987,
+              "events": 1410
+            }
+          },
+          "pace": {
+            "natural": {
+              "iter": 22,
+              "residual": 7.973133872732439e-7,
+              "n": 2935,
+              "events": 1386
+            },
+            "protected": {
+              "iter": 22,
+              "residual": 6.990764031160942e-7,
+              "n": 2935,
+              "events": 1386
+            }
+          }
+        }
+      },
+      {
+        "k": 1,
+        "model": "66cb542fdc59a3e3b69a6ba25570805c9ac52c4fbb2cb2e31a3177e18920d36c",
+        "predictions": "16cc6892a8c26decca9e8c808c49fd52cef17f88c4c3efac0e8e1743751a5276",
+        "stats": {
+          "plain": {
+            "natural": {
+              "iter": 14,
+              "residual": 9.931362206269233e-7,
+              "n": 2927,
+              "events": 1369
+            },
+            "protected": {
+              "iter": 15,
+              "residual": 7.106912673792874e-7,
+              "n": 2927,
+              "events": 1369
+            }
+          },
+          "pace": {
+            "natural": {
+              "iter": 18,
+              "residual": 6.30512067156851e-7,
+              "n": 2891,
+              "events": 1367
+            },
+            "protected": {
+              "iter": 18,
+              "residual": 8.883472217963411e-7,
+              "n": 2891,
+              "events": 1367
+            }
+          }
+        }
+      },
+      {
+        "k": 2,
+        "model": "5096d785b9b48f93d27c0b9db1e124daa0094238a44ac36b3bf0dda551bd48a4",
+        "predictions": "1cfc497e490f276e73455dc3cb2c3bc013b39c27447c53bcd43605f208cfe670",
+        "stats": {
+          "plain": {
+            "natural": {
+              "iter": 15,
+              "residual": 6.637764271245558e-7,
+              "n": 2940,
+              "events": 1377
+            },
+            "protected": {
+              "iter": 15,
+              "residual": 8.7438240059046e-7,
+              "n": 2940,
+              "events": 1377
+            }
+          },
+          "pace": {
+            "natural": {
+              "iter": 19,
+              "residual": 8.859436605732421e-7,
+              "n": 2926,
+              "events": 1379
+            },
+            "protected": {
+              "iter": 19,
+              "residual": 8.993909708992706e-7,
+              "n": 2926,
+              "events": 1379
+            }
+          }
+        }
+      },
+      {
+        "k": 3,
+        "model": "d31aedd4d6c9a16079b8eb48b491bb3846ac16ff88edb70b95961a22496dcf48",
+        "predictions": "8e682c581e6c9e32347913846b9fd5ce4cb38799a5e2034abd60aa9ccb6443c9",
+        "stats": {
+          "plain": {
+            "natural": {
+              "iter": 16,
+              "residual": 9.772372140740004e-7,
+              "n": 2592,
+              "events": 1212
+            },
+            "protected": {
+              "iter": 17,
+              "residual": 7.872146870293618e-7,
+              "n": 2592,
+              "events": 1212
+            }
+          },
+          "pace": {
+            "natural": {
+              "iter": 27,
+              "residual": 7.438894349467984e-7,
+              "n": 2562,
+              "events": 1209
+            },
+            "protected": {
+              "iter": 26,
+              "residual": 9.57601475723175e-7,
+              "n": 2562,
+              "events": 1209
+            }
+          }
+        }
+      },
+      {
+        "k": 4,
+        "model": "0867495e6ea68950e49244fdeec56fafe278fd0c5a54382d7d2f86256e40b0a2",
+        "predictions": "058df59d4262c9a361caaad66ee55771ce18069301cefe987a7037cf2605343c",
+        "stats": {
+          "plain": {
+            "natural": {
+              "iter": 9,
+              "residual": 5.397722380507709e-7,
+              "n": 2683,
+              "events": 1248
+            },
+            "protected": {
+              "iter": 10,
+              "residual": 4.5278119192859734e-7,
+              "n": 2683,
+              "events": 1248
+            }
+          },
+          "pace": {
+            "natural": {
+              "iter": 15,
+              "residual": 7.162751017044354e-7,
+              "n": 2646,
+              "events": 1239
+            },
+            "protected": {
+              "iter": 15,
+              "residual": 9.902635496861732e-7,
+              "n": 2646,
+              "events": 1239
+            }
+          }
+        }
+      }
+    ],
+    "results": {
+      "plain": {
+        "natural": {
+          "scales": {
+            "grid": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 87.63492063492063,
+                  "fromB": {
+                    "mae": 306.8412698412698,
+                    "gain": 91.14285714285714,
+                    "harm": 9.523809523809524,
+                    "help": 100.66666666666667,
+                    "changed": 53,
+                    "cuts": 45,
+                    "worse": 8,
+                    "better": 45,
+                    "severe": 2,
+                    "major": 34,
+                    "small": 6,
+                    "smallHarm": 4.761904761904762,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "fromR": {
+                    "mae": 306.8412698412698,
+                    "gain": 72.88888888888889,
+                    "harm": 0,
+                    "help": 72.88888888888889,
+                    "changed": 29,
+                    "cuts": 29,
+                    "worse": 0,
+                    "better": 29,
+                    "severe": 0,
+                    "major": 23,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 61,
+                  "outside": 14,
+                  "outsideGain": 38.095238095238095
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 67.47107438016528,
+                  "fromB": {
+                    "mae": 253.86501377410468,
+                    "gain": 23.72451790633609,
+                    "harm": 22.78787878787879,
+                    "help": 46.51239669421488,
+                    "changed": 290,
+                    "cuts": 190,
+                    "worse": 114,
+                    "better": 175,
+                    "severe": 39,
+                    "major": 91,
+                    "small": 75,
+                    "smallHarm": 9.680440771349863,
+                    "further": 4,
+                    "tie": 2
+                  },
+                  "fromR": {
+                    "mae": 253.86501377410468,
+                    "gain": 13.746556473829202,
+                    "harm": 3.1735537190082646,
+                    "help": 16.920110192837466,
+                    "changed": 65,
+                    "cuts": 65,
+                    "worse": 16,
+                    "better": 48,
+                    "severe": 6,
+                    "major": 38,
+                    "small": 10,
+                    "smallHarm": 0.8925619834710744,
+                    "further": 2,
+                    "tie": 3
+                  },
+                  "opportunities": 323,
+                  "outside": 36,
+                  "outsideGain": 9.355371900826446
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 157.98587181254308,
+                    "gain": 6.119917298414887,
+                    "harm": 23.45141281874569,
+                    "help": 29.571330117160578,
+                    "changed": 2199,
+                    "cuts": 1242,
+                    "worse": 968,
+                    "better": 1228,
+                    "severe": 309,
+                    "major": 401,
+                    "small": 659,
+                    "smallHarm": 10.775327360441075,
+                    "further": 130,
+                    "tie": 83
+                  },
+                  "fromR": {
+                    "mae": 157.98587181254308,
+                    "gain": -2.5286009648518264,
+                    "harm": 3.310820124052378,
+                    "help": 0.7822191592005513,
+                    "changed": 92,
+                    "cuts": 92,
+                    "worse": 70,
+                    "better": 22,
+                    "severe": 53,
+                    "major": 12,
+                    "small": 17,
+                    "smallHarm": 0.33425223983459684,
+                    "further": 45,
+                    "tie": 17
+                  },
+                  "opportunities": 1787,
+                  "outside": 56,
+                  "outsideGain": -0.839421088904204
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 122.4373482272948,
+                    "gain": 6.96600291403594,
+                    "harm": 19.790675084992714,
+                    "help": 26.756677999028653,
+                    "changed": 2970,
+                    "cuts": 1507,
+                    "worse": 1320,
+                    "better": 1644,
+                    "severe": 292,
+                    "major": 500,
+                    "small": 1028,
+                    "smallHarm": 11.705196697425935,
+                    "further": 817,
+                    "tie": 229
+                  },
+                  "fromR": {
+                    "mae": 122.4373482272948,
+                    "gain": -0.49781447304516757,
+                    "harm": 0.49781447304516757,
+                    "help": 0,
+                    "changed": 9,
+                    "cuts": 9,
+                    "worse": 9,
+                    "better": 0,
+                    "severe": 9,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 9,
+                    "tie": 0
+                  },
+                  "opportunities": 1198,
+                  "outside": 7,
+                  "outsideGain": -0.3885381253035454
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.86497326203208,
+                  "fromB": {
+                    "mae": 223.36764705882354,
+                    "gain": 6.954545454545454,
+                    "harm": 21.155080213903744,
+                    "help": 28.109625668449198,
+                    "changed": 1068,
+                    "cuts": 496,
+                    "worse": 488,
+                    "better": 580,
+                    "severe": 124,
+                    "major": 213,
+                    "small": 364,
+                    "smallHarm": 12.121657754010695,
+                    "further": 463,
+                    "tie": 34
+                  },
+                  "fromR": {
+                    "mae": 223.36764705882354,
+                    "gain": -0.13368983957219252,
+                    "harm": 0.13368983957219252,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 145,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 44.90359168241966,
+                  "fromB": {
+                    "mae": 341.5009451795841,
+                    "gain": 10.53875236294896,
+                    "harm": 18.052930056710775,
+                    "help": 28.591682419659737,
+                    "changed": 719,
+                    "cuts": 299,
+                    "worse": 299,
+                    "better": 420,
+                    "severe": 76,
+                    "major": 145,
+                    "small": 223,
+                    "smallHarm": 10.53875236294896,
+                    "further": 299,
+                    "tie": 0
+                  },
+                  "fromR": {
+                    "mae": 341.5009451795841,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 52,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 176.9622,
+                    "gain": 8.2354,
+                    "harm": 20.9174,
+                    "help": 29.1528,
+                    "changed": 7299,
+                    "cuts": 3779,
+                    "worse": 3197,
+                    "better": 4092,
+                    "severe": 842,
+                    "major": 1384,
+                    "small": 2355,
+                    "smallHarm": 11.257,
+                    "further": 1713,
+                    "tie": 348
+                  },
+                  "fromR": {
+                    "mae": 176.9622,
+                    "gain": -0.0006,
+                    "harm": 1.301,
+                    "help": 1.3004,
+                    "changed": 196,
+                    "cuts": 196,
+                    "worse": 96,
+                    "better": 99,
+                    "severe": 69,
+                    "major": 73,
+                    "small": 27,
+                    "smallHarm": 0.1294,
+                    "further": 57,
+                    "tie": 20
+                  },
+                  "opportunities": 3566,
+                  "outside": 113,
+                  "outsideGain": 0.176
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 157.49429657794676,
+                    "gain": 7.96287184075151,
+                    "harm": 21.25631849698054,
+                    "help": 29.21919033773205,
+                    "changed": 6580,
+                    "cuts": 3480,
+                    "worse": 2898,
+                    "better": 3672,
+                    "severe": 766,
+                    "major": 1239,
+                    "small": 2132,
+                    "smallHarm": 11.341981659583986,
+                    "further": 1414,
+                    "tie": 348
+                  },
+                  "fromR": {
+                    "mae": 157.49429657794676,
+                    "gain": -0.0006709908297919928,
+                    "harm": 1.4549317825989712,
+                    "help": 1.4542607917691792,
+                    "changed": 196,
+                    "cuts": 196,
+                    "worse": 96,
+                    "better": 99,
+                    "severe": 69,
+                    "major": 73,
+                    "small": 27,
+                    "smallHarm": 0.14471035562513979,
+                    "further": 57,
+                    "tie": 20
+                  },
+                  "opportunities": 3514,
+                  "outside": 113,
+                  "outsideGain": 0.19682397673898458
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.823022709475325,
+                  "fromB": {
+                    "mae": 272.3046202036022,
+                    "gain": 8.439310884886453,
+                    "harm": 19.870007830853563,
+                    "help": 28.309318715740016,
+                    "changed": 1787,
+                    "cuts": 795,
+                    "worse": 787,
+                    "better": 1000,
+                    "severe": 200,
+                    "major": 358,
+                    "small": 587,
+                    "smallHarm": 11.465935787000783,
+                    "further": 762,
+                    "tie": 34
+                  },
+                  "fromR": {
+                    "mae": 272.3046202036022,
+                    "gain": -0.07830853563038372,
+                    "harm": 0.07830853563038372,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 197,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            },
+            "raw": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 90.0532427836151,
+                  "fromB": {
+                    "mae": 303.4801938466092,
+                    "gain": 95.57665254029764,
+                    "harm": 9.435790197097138,
+                    "help": 105.01244273739476,
+                    "changed": 63,
+                    "cuts": 51,
+                    "worse": 12,
+                    "better": 51,
+                    "severe": 1,
+                    "major": 32,
+                    "small": 11,
+                    "smallHarm": 6.340338286856132,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 303.4801938466092,
+                    "gain": 75.10204954947025,
+                    "harm": 0,
+                    "help": 75.10204954947025,
+                    "changed": 29,
+                    "cuts": 29,
+                    "worse": 0,
+                    "better": 29,
+                    "severe": 0,
+                    "major": 23,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 61,
+                  "outside": 14,
+                  "outsideGain": 39.41248370964082
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 68.73427146854364,
+                  "fromB": {
+                    "mae": 254.1531251086127,
+                    "gain": 25.114327118923654,
+                    "harm": 22.227164461504664,
+                    "help": 47.3414915804283,
+                    "changed": 363,
+                    "cuts": 220,
+                    "worse": 156,
+                    "better": 207,
+                    "severe": 22,
+                    "major": 66,
+                    "small": 134,
+                    "smallHarm": 13.788634263711788,
+                    "further": 5,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 254.1531251086127,
+                    "gain": 13.658311575246296,
+                    "harm": 3.3351503077297795,
+                    "help": 16.99346188297607,
+                    "changed": 65,
+                    "cuts": 65,
+                    "worse": 15,
+                    "better": 50,
+                    "severe": 5,
+                    "major": 30,
+                    "small": 10,
+                    "smallHarm": 1.238764153590428,
+                    "further": 2,
+                    "tie": null
+                  },
+                  "opportunities": 323,
+                  "outside": 36,
+                  "outsideGain": 9.892788159794677
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 158.23091695490174,
+                    "gain": 5.754603666948334,
+                    "harm": 23.718240354078475,
+                    "help": 29.47284402102682,
+                    "changed": 2902,
+                    "cuts": 1595,
+                    "worse": 1297,
+                    "better": 1605,
+                    "severe": 166,
+                    "major": 195,
+                    "small": 1131,
+                    "smallHarm": 15.745526561933893,
+                    "further": 180,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 158.23091695490174,
+                    "gain": -2.745328772817323,
+                    "harm": 3.4539145613151554,
+                    "help": 0.7085857884978316,
+                    "changed": 92,
+                    "cuts": 92,
+                    "worse": 70,
+                    "better": 22,
+                    "severe": 52,
+                    "major": 8,
+                    "small": 18,
+                    "smallHarm": 0.41092357466328666,
+                    "further": 44,
+                    "tie": null
+                  },
+                  "opportunities": 1787,
+                  "outside": 56,
+                  "outsideGain": -1.0124285911018809
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 121.5626765702443,
+                    "gain": 6.879476084328918,
+                    "harm": 20.035519264221115,
+                    "help": 26.914995348550008,
+                    "changed": 4118,
+                    "cuts": 2113,
+                    "worse": 1897,
+                    "better": 2221,
+                    "severe": 121,
+                    "major": 224,
+                    "small": 1776,
+                    "smallHarm": 16.139002530308456,
+                    "further": 1217,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 121.5626765702443,
+                    "gain": -0.4954117526929023,
+                    "harm": 0.4954117526929023,
+                    "help": 0,
+                    "changed": 9,
+                    "cuts": 9,
+                    "worse": 9,
+                    "better": 0,
+                    "severe": 8,
+                    "major": 0,
+                    "small": 1,
+                    "smallHarm": 0.0238712303948162,
+                    "further": 9,
+                    "tie": null
+                  },
+                  "opportunities": 1198,
+                  "outside": 7,
+                  "outsideGain": -0.3786506345656593
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.76903525934081,
+                  "fromB": {
+                    "mae": 223.14082378389838,
+                    "gain": 6.789228057533466,
+                    "harm": 21.03114272350809,
+                    "help": 27.820370781041554,
+                    "changed": 1496,
+                    "cuts": 713,
+                    "worse": 713,
+                    "better": 783,
+                    "severe": 42,
+                    "major": 96,
+                    "small": 671,
+                    "smallHarm": 17.55652440961396,
+                    "further": 677,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 223.14082378389838,
+                    "gain": -0.14834204596115408,
+                    "harm": 0.14834204596115408,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 145,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 45.23409377351044,
+                  "fromB": {
+                    "mae": 341.5713436130212,
+                    "gain": 10.624350078409998,
+                    "harm": 17.066403743394226,
+                    "help": 27.69075382180422,
+                    "changed": 1058,
+                    "cuts": 470,
+                    "worse": 470,
+                    "better": 588,
+                    "severe": 21,
+                    "major": 74,
+                    "small": 449,
+                    "smallHarm": 14.753402214303676,
+                    "further": 469,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 341.5713436130212,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 52,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 176.635921366944,
+                    "gain": 8.15646197679864,
+                    "harm": 20.95183619944207,
+                    "help": 29.108298176240734,
+                    "changed": 10000,
+                    "cuts": 5162,
+                    "worse": 4545,
+                    "better": 5455,
+                    "severe": 373,
+                    "major": 687,
+                    "small": 4172,
+                    "smallHarm": 15.943230611185767,
+                    "further": 2548,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 176.635921366944,
+                    "gain": -0.05395731736320985,
+                    "harm": 1.3495944916989746,
+                    "help": 1.2956371743357649,
+                    "changed": 196,
+                    "cuts": 196,
+                    "worse": 95,
+                    "better": 101,
+                    "severe": 66,
+                    "major": 61,
+                    "small": 29,
+                    "smallHarm": 0.17404733281920365,
+                    "further": 56,
+                    "tie": null
+                  },
+                  "opportunities": 3566,
+                  "outside": 113,
+                  "outsideGain": 0.15767174911937926
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 157.12108388804072,
+                    "gain": 7.864466269853345,
+                    "harm": 21.411552989701356,
+                    "help": 29.27601925955472,
+                    "changed": 8942,
+                    "cuts": 4692,
+                    "worse": 4075,
+                    "better": 4867,
+                    "severe": 352,
+                    "major": 613,
+                    "small": 3723,
+                    "smallHarm": 16.084008786527022,
+                    "further": 2079,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 157.12108388804072,
+                    "gain": -0.06034144191815013,
+                    "harm": 1.5092758797796628,
+                    "help": 1.4489344378615128,
+                    "changed": 196,
+                    "cuts": 196,
+                    "worse": 95,
+                    "better": 101,
+                    "severe": 66,
+                    "major": 61,
+                    "small": 29,
+                    "smallHarm": 0.19464027378573434,
+                    "further": 56,
+                    "tie": null
+                  },
+                  "opportunities": 3514,
+                  "outside": 113,
+                  "outsideGain": 0.176327162960612
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.903738433965145,
+                  "fromB": {
+                    "mae": 272.2009216614285,
+                    "gain": 8.377935613558277,
+                    "harm": 19.38874106299107,
+                    "help": 27.766676676549338,
+                    "changed": 2554,
+                    "cuts": 1183,
+                    "worse": 1183,
+                    "better": 1371,
+                    "severe": 63,
+                    "major": 170,
+                    "small": 1120,
+                    "smallHarm": 16.395325003725834,
+                    "further": 1146,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 272.2009216614285,
+                    "gain": -0.08689103396941524,
+                    "harm": 0.08689103396941524,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 197,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            }
+          }
+        },
+        "protected": {
+          "scales": {
+            "grid": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 87.63492063492063,
+                  "fromB": {
+                    "mae": 303.6666666666667,
+                    "gain": 94.31746031746032,
+                    "harm": 7.936507936507937,
+                    "help": 102.25396825396825,
+                    "changed": 53,
+                    "cuts": 47,
+                    "worse": 6,
+                    "better": 47,
+                    "severe": 2,
+                    "major": 34,
+                    "small": 4,
+                    "smallHarm": 3.1746031746031744,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "fromR": {
+                    "mae": 303.6666666666667,
+                    "gain": 76.06349206349206,
+                    "harm": 0,
+                    "help": 76.06349206349206,
+                    "changed": 30,
+                    "cuts": 30,
+                    "worse": 0,
+                    "better": 30,
+                    "severe": 0,
+                    "major": 24,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 61,
+                  "outside": 16,
+                  "outsideGain": 42.857142857142854
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 67.47107438016528,
+                  "fromB": {
+                    "mae": 248.8457300275482,
+                    "gain": 28.74380165289256,
+                    "harm": 21.90633608815427,
+                    "help": 50.650137741046834,
+                    "changed": 292,
+                    "cuts": 197,
+                    "worse": 109,
+                    "better": 182,
+                    "severe": 38,
+                    "major": 97,
+                    "small": 71,
+                    "smallHarm": 9.074380165289256,
+                    "further": 4,
+                    "tie": 2
+                  },
+                  "fromR": {
+                    "mae": 248.8457300275482,
+                    "gain": 18.765840220385677,
+                    "harm": 3.0633608815426996,
+                    "help": 21.829201101928376,
+                    "changed": 76,
+                    "cuts": 76,
+                    "worse": 15,
+                    "better": 60,
+                    "severe": 6,
+                    "major": 47,
+                    "small": 9,
+                    "smallHarm": 0.7823691460055097,
+                    "further": 2,
+                    "tie": 3
+                  },
+                  "opportunities": 323,
+                  "outside": 47,
+                  "outsideGain": 14.236914600550964
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 158.58201240523778,
+                    "gain": 5.523776705720193,
+                    "harm": 24.109579600275673,
+                    "help": 29.633356305995864,
+                    "changed": 2202,
+                    "cuts": 1244,
+                    "worse": 973,
+                    "better": 1226,
+                    "severe": 317,
+                    "major": 405,
+                    "small": 656,
+                    "smallHarm": 10.742246726395589,
+                    "further": 130,
+                    "tie": 82
+                  },
+                  "fromR": {
+                    "mae": 158.58201240523778,
+                    "gain": -3.12474155754652,
+                    "harm": 4.074431426602343,
+                    "help": 0.9496898690558235,
+                    "changed": 110,
+                    "cuts": 110,
+                    "worse": 81,
+                    "better": 29,
+                    "severe": 63,
+                    "major": 14,
+                    "small": 18,
+                    "smallHarm": 0.3418332184700207,
+                    "further": 54,
+                    "tie": 21
+                  },
+                  "opportunities": 1787,
+                  "outside": 66,
+                  "outsideGain": -0.8600964851826327
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 122.71661000485673,
+                    "gain": 6.686741136474017,
+                    "harm": 20.03351141330743,
+                    "help": 26.720252549781446,
+                    "changed": 2972,
+                    "cuts": 1511,
+                    "worse": 1324,
+                    "better": 1642,
+                    "severe": 297,
+                    "major": 499,
+                    "small": 1027,
+                    "smallHarm": 11.6930548810102,
+                    "further": 821,
+                    "tie": 229
+                  },
+                  "fromR": {
+                    "mae": 122.71661000485673,
+                    "gain": -0.7770762506070908,
+                    "harm": 0.7770762506070908,
+                    "help": 0,
+                    "changed": 16,
+                    "cuts": 16,
+                    "worse": 16,
+                    "better": 0,
+                    "severe": 15,
+                    "major": 0,
+                    "small": 1,
+                    "smallHarm": 0.012141816415735794,
+                    "further": 16,
+                    "tie": 0
+                  },
+                  "opportunities": 1198,
+                  "outside": 14,
+                  "outsideGain": -0.6556580864497329
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.86497326203208,
+                  "fromB": {
+                    "mae": 223.36764705882354,
+                    "gain": 6.954545454545454,
+                    "harm": 21.155080213903744,
+                    "help": 28.109625668449198,
+                    "changed": 1068,
+                    "cuts": 496,
+                    "worse": 488,
+                    "better": 580,
+                    "severe": 124,
+                    "major": 213,
+                    "small": 364,
+                    "smallHarm": 12.121657754010695,
+                    "further": 463,
+                    "tie": 34
+                  },
+                  "fromR": {
+                    "mae": 223.36764705882354,
+                    "gain": -0.13368983957219252,
+                    "harm": 0.13368983957219252,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 145,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 44.90359168241966,
+                  "fromB": {
+                    "mae": 341.5009451795841,
+                    "gain": 10.53875236294896,
+                    "harm": 18.052930056710775,
+                    "help": 28.591682419659737,
+                    "changed": 719,
+                    "cuts": 299,
+                    "worse": 299,
+                    "better": 420,
+                    "severe": 76,
+                    "major": 145,
+                    "small": 223,
+                    "smallHarm": 10.53875236294896,
+                    "further": 299,
+                    "tie": 0
+                  },
+                  "fromR": {
+                    "mae": 341.5009451795841,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 52,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 177.048,
+                    "gain": 8.1496,
+                    "harm": 21.1664,
+                    "help": 29.316,
+                    "changed": 7306,
+                    "cuts": 3794,
+                    "worse": 3199,
+                    "better": 4097,
+                    "severe": 854,
+                    "major": 1393,
+                    "small": 2345,
+                    "smallHarm": 11.2104,
+                    "further": 1717,
+                    "tie": 347
+                  },
+                  "fromR": {
+                    "mae": 177.048,
+                    "gain": -0.0864,
+                    "harm": 1.6336,
+                    "help": 1.5472,
+                    "changed": 233,
+                    "cuts": 233,
+                    "worse": 113,
+                    "better": 119,
+                    "severe": 85,
+                    "major": 85,
+                    "small": 28,
+                    "smallHarm": 0.1326,
+                    "further": 73,
+                    "tie": 24
+                  },
+                  "opportunities": 3566,
+                  "outside": 143,
+                  "outsideGain": 0.2672
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 157.59024826660703,
+                    "gain": 7.866920152091255,
+                    "harm": 21.53477969134422,
+                    "help": 29.401699843435473,
+                    "changed": 6587,
+                    "cuts": 3495,
+                    "worse": 2900,
+                    "better": 3677,
+                    "severe": 778,
+                    "major": 1248,
+                    "small": 2122,
+                    "smallHarm": 11.289868038470141,
+                    "further": 1418,
+                    "tie": 347
+                  },
+                  "fromR": {
+                    "mae": 157.59024826660703,
+                    "gain": -0.09662267949004696,
+                    "harm": 1.8268843659136658,
+                    "help": 1.7302616864236189,
+                    "changed": 233,
+                    "cuts": 233,
+                    "worse": 113,
+                    "better": 119,
+                    "severe": 85,
+                    "major": 85,
+                    "small": 28,
+                    "smallHarm": 0.1482889733840304,
+                    "further": 73,
+                    "tie": 24
+                  },
+                  "opportunities": 3514,
+                  "outside": 143,
+                  "outsideGain": 0.2988145828673675
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.823022709475325,
+                  "fromB": {
+                    "mae": 272.3046202036022,
+                    "gain": 8.439310884886453,
+                    "harm": 19.870007830853563,
+                    "help": 28.309318715740016,
+                    "changed": 1787,
+                    "cuts": 795,
+                    "worse": 787,
+                    "better": 1000,
+                    "severe": 200,
+                    "major": 358,
+                    "small": 587,
+                    "smallHarm": 11.465935787000783,
+                    "further": 762,
+                    "tie": 34
+                  },
+                  "fromR": {
+                    "mae": 272.3046202036022,
+                    "gain": -0.07830853563038372,
+                    "harm": 0.07830853563038372,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 197,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            },
+            "raw": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 90.0532427836151,
+                  "fromB": {
+                    "mae": 300.23396472133874,
+                    "gain": 98.82288166556816,
+                    "harm": 8.262357779362924,
+                    "help": 107.08523944493108,
+                    "changed": 63,
+                    "cuts": 53,
+                    "worse": 10,
+                    "better": 53,
+                    "severe": 1,
+                    "major": 32,
+                    "small": 9,
+                    "smallHarm": 5.166905869121919,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 300.23396472133874,
+                    "gain": 78.3482786747408,
+                    "harm": 0,
+                    "help": 78.3482786747408,
+                    "changed": 30,
+                    "cuts": 30,
+                    "worse": 0,
+                    "better": 30,
+                    "severe": 0,
+                    "major": 24,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 61,
+                  "outside": 16,
+                  "outsideGain": 44.46371002862214
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 68.73427146854364,
+                  "fromB": {
+                    "mae": 249.06769203632578,
+                    "gain": 30.19976019121057,
+                    "harm": 21.532964893916073,
+                    "help": 51.73272508512663,
+                    "changed": 363,
+                    "cuts": 227,
+                    "worse": 149,
+                    "better": 214,
+                    "severe": 22,
+                    "major": 73,
+                    "small": 127,
+                    "smallHarm": 13.094434696123203,
+                    "further": 5,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 249.06769203632578,
+                    "gain": 18.74374464753323,
+                    "harm": 3.2001157856147318,
+                    "help": 21.94386043314796,
+                    "changed": 76,
+                    "cuts": 76,
+                    "worse": 14,
+                    "better": 62,
+                    "severe": 5,
+                    "major": 40,
+                    "small": 9,
+                    "smallHarm": 1.1037296314753802,
+                    "further": 2,
+                    "tie": null
+                  },
+                  "opportunities": 323,
+                  "outside": 47,
+                  "outsideGain": 14.823797347006089
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 158.77585776605434,
+                    "gain": 5.209662855795718,
+                    "harm": 24.371233558667843,
+                    "help": 29.580896414463584,
+                    "changed": 2902,
+                    "cuts": 1594,
+                    "worse": 1301,
+                    "better": 1601,
+                    "severe": 172,
+                    "major": 198,
+                    "small": 1129,
+                    "smallHarm": 15.751740962444519,
+                    "further": 179,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 158.77585776605434,
+                    "gain": -3.2902695839699354,
+                    "harm": 4.1979284314660035,
+                    "help": 0.907658847496068,
+                    "changed": 110,
+                    "cuts": 110,
+                    "worse": 81,
+                    "better": 29,
+                    "severe": 62,
+                    "major": 11,
+                    "small": 19,
+                    "smallHarm": 0.41767438238409693,
+                    "further": 50,
+                    "tie": null
+                  },
+                  "opportunities": 1787,
+                  "outside": 66,
+                  "outsideGain": -0.987303890052133
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 121.84881835208657,
+                    "gain": 6.593334302486609,
+                    "harm": 20.286294126265435,
+                    "help": 26.879628428752007,
+                    "changed": 4118,
+                    "cuts": 2116,
+                    "worse": 1900,
+                    "better": 2218,
+                    "severe": 127,
+                    "major": 224,
+                    "small": 1773,
+                    "smallHarm": 16.09341136242261,
+                    "further": 1220,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 121.84881835208657,
+                    "gain": -0.7815535345352134,
+                    "harm": 0.7815535345352134,
+                    "help": 0,
+                    "changed": 16,
+                    "cuts": 16,
+                    "worse": 16,
+                    "better": 0,
+                    "severe": 13,
+                    "major": 0,
+                    "small": 3,
+                    "smallHarm": 0.05985000367103554,
+                    "further": 16,
+                    "tie": null
+                  },
+                  "opportunities": 1198,
+                  "outside": 14,
+                  "outsideGain": -0.6571978345848615
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.76903525934081,
+                  "fromB": {
+                    "mae": 223.14082378389838,
+                    "gain": 6.789228057533466,
+                    "harm": 21.03114272350809,
+                    "help": 27.820370781041554,
+                    "changed": 1496,
+                    "cuts": 713,
+                    "worse": 713,
+                    "better": 783,
+                    "severe": 42,
+                    "major": 96,
+                    "small": 671,
+                    "smallHarm": 17.55652440961396,
+                    "further": 677,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 223.14082378389838,
+                    "gain": -0.14834204596115408,
+                    "harm": 0.14834204596115408,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 145,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 45.23409377351044,
+                  "fromB": {
+                    "mae": 341.5713436130212,
+                    "gain": 10.624350078409998,
+                    "harm": 17.066403743394226,
+                    "help": 27.69075382180422,
+                    "changed": 1058,
+                    "cuts": 470,
+                    "worse": 470,
+                    "better": 588,
+                    "severe": 21,
+                    "major": 74,
+                    "small": 449,
+                    "smallHarm": 14.753402214303676,
+                    "further": 469,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 341.5713436130212,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 52,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 176.70684391208982,
+                    "gain": 8.085539431652721,
+                    "harm": 21.212011847068556,
+                    "help": 29.297551278721286,
+                    "changed": 10000,
+                    "cuts": 5173,
+                    "worse": 4543,
+                    "better": 5457,
+                    "severe": 385,
+                    "major": 697,
+                    "small": 4158,
+                    "smallHarm": 15.893667518743369,
+                    "further": 2550,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 176.70684391208982,
+                    "gain": -0.12487986250914129,
+                    "harm": 1.6784387494266382,
+                    "help": 1.5535588869174974,
+                    "changed": 233,
+                    "cuts": 233,
+                    "worse": 112,
+                    "better": 121,
+                    "severe": 81,
+                    "major": 75,
+                    "small": 31,
+                    "smallHarm": 0.18592072290215367,
+                    "further": 69,
+                    "tie": null
+                  },
+                  "opportunities": 3566,
+                  "outside": 143,
+                  "outsideGain": 0.26107555970146534
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 157.20039785040478,
+                    "gain": 7.785152307489287,
+                    "harm": 21.702512112522324,
+                    "help": 29.48766442001162,
+                    "changed": 8942,
+                    "cuts": 4703,
+                    "worse": 4073,
+                    "better": 4869,
+                    "severe": 364,
+                    "major": 623,
+                    "small": 3709,
+                    "smallHarm": 16.028581485652044,
+                    "further": 2081,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 157.20039785040478,
+                    "gain": -0.13965540428219783,
+                    "harm": 1.877028348721358,
+                    "help": 1.7373729444391606,
+                    "changed": 233,
+                    "cuts": 233,
+                    "worse": 112,
+                    "better": 121,
+                    "severe": 81,
+                    "major": 75,
+                    "small": 31,
+                    "smallHarm": 0.2079185002260721,
+                    "further": 69,
+                    "tie": null
+                  },
+                  "opportunities": 3514,
+                  "outside": 143,
+                  "outsideGain": 0.291965510737492
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.903738433965145,
+                  "fromB": {
+                    "mae": 272.2009216614285,
+                    "gain": 8.377935613558277,
+                    "harm": 19.38874106299107,
+                    "help": 27.766676676549338,
+                    "changed": 2554,
+                    "cuts": 1183,
+                    "worse": 1183,
+                    "better": 1371,
+                    "severe": 63,
+                    "major": 170,
+                    "small": 1120,
+                    "smallHarm": 16.395325003725834,
+                    "further": 1146,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 272.2009216614285,
+                    "gain": -0.08689103396941524,
+                    "harm": 0.08689103396941524,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 197,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            }
+          },
+          "limits": {
+            "B": {
+              "below": {
+                "mean": 94.31746031746032,
+                "lower": 70.5079365079365,
+                "upper": 119.71428571428571
+              },
+              "lower": {
+                "mean": 28.74380165289256,
+                "lower": 19.553719008264462,
+                "upper": 38.29201101928375
+              },
+              "midLow": {
+                "mean": 5.523776705720193,
+                "lower": 2.9359062715368713,
+                "upper": 8.1013094417643
+              },
+              "midHigh": {
+                "mean": 6.686741136474017,
+                "lower": 4.78630403108305,
+                "upper": 8.599805730937348
+              },
+              "upper": {
+                "mean": 6.954545454545454,
+                "lower": 3.75,
+                "upper": 10.122994652406417
+              },
+              "high": {
+                "mean": 10.53875236294896,
+                "lower": 6.947069943289225,
+                "upper": 14.272211720226844
+              },
+              "general": {
+                "mean": 8.1496,
+                "lower": 6.7996,
+                "upper": 9.4896
+              },
+              "under2000": {
+                "mean": 7.866920152091255,
+                "lower": 6.4455379109818836,
+                "upper": 9.28584209349139
+              },
+              "upperAll": {
+                "mean": 8.439310884886453,
+                "lower": 6.009397024275646,
+                "upper": 10.83085356303837
+              }
+            },
+            "plain": {
+              "below": {
+                "mean": 76.06349206349206,
+                "lower": 53.17460317460318,
+                "upper": 100
+              },
+              "lower": {
+                "mean": 18.765840220385677,
+                "lower": 12.920110192837466,
+                "upper": 24.99724517906336
+              },
+              "midLow": {
+                "mean": -3.12474155754652,
+                "lower": -4.217091660923501,
+                "upper": -2.1033769813921435
+              },
+              "midHigh": {
+                "mean": -0.7770762506070908,
+                "lower": -1.2263234579893152,
+                "upper": -0.40067994171928123
+              },
+              "upper": {
+                "mean": -0.13368983957219252,
+                "lower": -0.40106951871657753,
+                "upper": 0
+              },
+              "high": {
+                "mean": 0,
+                "lower": 0,
+                "upper": 0
+              },
+              "general": {
+                "mean": -0.0864,
+                "lower": -0.5404,
+                "upper": 0.3544
+              },
+              "under2000": {
+                "mean": -0.09662267949004696,
+                "lower": -0.6043390740326549,
+                "upper": 0.3963319167971371
+              },
+              "upperAll": {
+                "mean": -0.07830853563038372,
+                "lower": -0.23492560689115113,
+                "upper": 0
+              }
+            }
+          },
+          "risk": {
+            "below": {
+              "n": 0,
+              "cut": 0,
+              "rate": null,
+              "harm": null
+            },
+            "lower": {
+              "n": 2,
+              "cut": 2,
+              "rate": {
+                "mean": 1,
+                "lower": 1,
+                "upper": 1
+              },
+              "harm": {
+                "mean": 125,
+                "lower": 100,
+                "upper": 150
+              }
+            },
+            "midLow": {
+              "n": 498,
+              "cut": 54,
+              "rate": {
+                "mean": 0.10843373493975904,
+                "lower": 0.0823293172690763,
+                "upper": 0.13654618473895583
+              },
+              "harm": {
+                "mean": 17.570281124497992,
+                "lower": 12.85140562248996,
+                "upper": 22.59036144578313
+              }
+            },
+            "midHigh": {
+              "n": 2820,
+              "cut": 16,
+              "rate": {
+                "mean": 0.005673758865248227,
+                "lower": 0.0031914893617021275,
+                "upper": 0.00851063829787234
+              },
+              "harm": {
+                "mean": 1.1347517730496455,
+                "lower": 0.5673758865248227,
+                "upper": 1.7907801418439717
+              }
+            },
+            "upper": {
+              "n": 1444,
+              "cut": 1,
+              "rate": {
+                "mean": 0.0006925207756232687,
+                "lower": 0,
+                "upper": 0.002077562326869806
+              },
+              "harm": {
+                "mean": 0.13850415512465375,
+                "lower": 0,
+                "upper": 0.4155124653739612
+              }
+            },
+            "high": {
+              "n": 1058,
+              "cut": 0,
+              "rate": {
+                "mean": 0,
+                "lower": 0,
+                "upper": 0
+              },
+              "harm": {
+                "mean": 0,
+                "lower": 0,
+                "upper": 0
+              }
+            }
+          }
+        }
+      },
+      "pace": {
+        "natural": {
+          "scales": {
+            "grid": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 87.63492063492063,
+                  "fromB": {
+                    "mae": 290.1746031746032,
+                    "gain": 107.80952380952381,
+                    "harm": 11.904761904761905,
+                    "help": 119.71428571428571,
+                    "changed": 57,
+                    "cuts": 49,
+                    "worse": 8,
+                    "better": 49,
+                    "severe": 4,
+                    "major": 40,
+                    "small": 4,
+                    "smallHarm": 3.1746031746031744,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "fromR": {
+                    "mae": 290.1746031746032,
+                    "gain": 81.61904761904762,
+                    "harm": 0,
+                    "help": 81.61904761904762,
+                    "changed": 34,
+                    "cuts": 34,
+                    "worse": 0,
+                    "better": 34,
+                    "severe": 0,
+                    "major": 29,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 58,
+                  "outside": 17,
+                  "outsideGain": 40.476190476190474
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 67.47107438016528,
+                  "fromB": {
+                    "mae": 241.7603305785124,
+                    "gain": 35.829201101928376,
+                    "harm": 19.542699724517906,
+                    "help": 55.37190082644628,
+                    "changed": 290,
+                    "cuts": 207,
+                    "worse": 99,
+                    "better": 190,
+                    "severe": 35,
+                    "major": 112,
+                    "small": 64,
+                    "smallHarm": 8.088154269972451,
+                    "further": 4,
+                    "tie": 2
+                  },
+                  "fromR": {
+                    "mae": 241.7603305785124,
+                    "gain": 17.201101928374655,
+                    "harm": 3.349862258953168,
+                    "help": 20.550964187327825,
+                    "changed": 81,
+                    "cuts": 81,
+                    "worse": 16,
+                    "better": 65,
+                    "severe": 5,
+                    "major": 41,
+                    "small": 11,
+                    "smallHarm": 1.3333333333333333,
+                    "further": 2,
+                    "tie": 4
+                  },
+                  "opportunities": 316,
+                  "outside": 51,
+                  "outsideGain": 11.432506887052341
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 154.92177808407993,
+                    "gain": 9.184011026878014,
+                    "harm": 24.004824259131635,
+                    "help": 33.18883528600965,
+                    "changed": 2230,
+                    "cuts": 1307,
+                    "worse": 926,
+                    "better": 1298,
+                    "severe": 337,
+                    "major": 484,
+                    "small": 589,
+                    "smallHarm": 9.59131633356306,
+                    "further": 111,
+                    "tie": 87
+                  },
+                  "fromR": {
+                    "mae": 154.92177808407993,
+                    "gain": -2.62026188835286,
+                    "harm": 3.5899379738111645,
+                    "help": 0.9696760854583046,
+                    "changed": 110,
+                    "cuts": 110,
+                    "worse": 79,
+                    "better": 31,
+                    "severe": 56,
+                    "major": 13,
+                    "small": 23,
+                    "smallHarm": 0.36319779462439694,
+                    "further": 54,
+                    "tie": 19
+                  },
+                  "opportunities": 1750,
+                  "outside": 81,
+                  "outsideGain": -1.2935906271536872
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 119.37226809130647,
+                    "gain": 10.031083050024284,
+                    "harm": 20.18989800874211,
+                    "help": 30.22098105876639,
+                    "changed": 3088,
+                    "cuts": 1544,
+                    "worse": 1327,
+                    "better": 1750,
+                    "severe": 317,
+                    "major": 605,
+                    "small": 1010,
+                    "smallHarm": 11.524040796503156,
+                    "further": 806,
+                    "tie": 236
+                  },
+                  "fromR": {
+                    "mae": 119.37226809130647,
+                    "gain": -0.3642544924720738,
+                    "harm": 0.3642544924720738,
+                    "help": 0,
+                    "changed": 9,
+                    "cuts": 9,
+                    "worse": 9,
+                    "better": 0,
+                    "severe": 7,
+                    "major": 0,
+                    "small": 2,
+                    "smallHarm": 0.02428363283147159,
+                    "further": 9,
+                    "tie": 0
+                  },
+                  "opportunities": 1194,
+                  "outside": 9,
+                  "outsideGain": -0.3642544924720738
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.86497326203208,
+                  "fromB": {
+                    "mae": 222.49866310160428,
+                    "gain": 7.823529411764706,
+                    "harm": 22.308823529411764,
+                    "help": 30.13235294117647,
+                    "changed": 1092,
+                    "cuts": 505,
+                    "worse": 493,
+                    "better": 599,
+                    "severe": 143,
+                    "major": 224,
+                    "small": 350,
+                    "smallHarm": 11.552139037433156,
+                    "further": 465,
+                    "tie": 35
+                  },
+                  "fromR": {
+                    "mae": 222.49866310160428,
+                    "gain": -0.13368983957219252,
+                    "harm": 0.13368983957219252,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 148,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 44.90359168241966,
+                  "fromB": {
+                    "mae": 340.0359168241966,
+                    "gain": 12.003780718336484,
+                    "harm": 18.47826086956522,
+                    "help": 30.4820415879017,
+                    "changed": 723,
+                    "cuts": 298,
+                    "worse": 298,
+                    "better": 425,
+                    "severe": 80,
+                    "major": 160,
+                    "small": 218,
+                    "smallHarm": 10.302457466918714,
+                    "further": 298,
+                    "tie": 1
+                  },
+                  "fromR": {
+                    "mae": 340.0359168241966,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 53,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 173.9814,
+                    "gain": 11.2162,
+                    "harm": 21.3572,
+                    "help": 32.5734,
+                    "changed": 7480,
+                    "cuts": 3910,
+                    "worse": 3151,
+                    "better": 4311,
+                    "severe": 916,
+                    "major": 1625,
+                    "small": 2235,
+                    "smallHarm": 10.6608,
+                    "further": 1684,
+                    "tie": 361
+                  },
+                  "fromR": {
+                    "mae": 173.9814,
+                    "gain": 0.2082,
+                    "harm": 1.3334,
+                    "help": 1.5416,
+                    "changed": 235,
+                    "cuts": 235,
+                    "worse": 105,
+                    "better": 130,
+                    "severe": 69,
+                    "major": 83,
+                    "small": 36,
+                    "smallHarm": 0.1638,
+                    "further": 66,
+                    "tie": 23
+                  },
+                  "opportunities": 3519,
+                  "outside": 158,
+                  "outsideGain": 0.1446
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 154.33415343323642,
+                    "gain": 11.123014985461865,
+                    "harm": 21.697830462983674,
+                    "help": 32.82084544844554,
+                    "changed": 6757,
+                    "cuts": 3612,
+                    "worse": 2853,
+                    "better": 3886,
+                    "severe": 836,
+                    "major": 1465,
+                    "small": 2017,
+                    "smallHarm": 10.703198389622008,
+                    "further": 1386,
+                    "tie": 360
+                  },
+                  "fromR": {
+                    "mae": 154.33415343323642,
+                    "gain": 0.2328338179378215,
+                    "harm": 1.4911652874077388,
+                    "help": 1.7239991053455603,
+                    "changed": 235,
+                    "cuts": 235,
+                    "worse": 105,
+                    "better": 130,
+                    "severe": 69,
+                    "major": 83,
+                    "small": 36,
+                    "smallHarm": 0.18318049653321405,
+                    "further": 66,
+                    "tie": 23
+                  },
+                  "opportunities": 3466,
+                  "outside": 158,
+                  "outsideGain": 0.1617087899798703
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.823022709475325,
+                  "fromB": {
+                    "mae": 271.18872357086923,
+                    "gain": 9.55520751761942,
+                    "harm": 20.722004698512137,
+                    "help": 30.27721221613156,
+                    "changed": 1815,
+                    "cuts": 803,
+                    "worse": 791,
+                    "better": 1024,
+                    "severe": 223,
+                    "major": 384,
+                    "small": 568,
+                    "smallHarm": 11.034455755677369,
+                    "further": 763,
+                    "tie": 36
+                  },
+                  "fromR": {
+                    "mae": 271.18872357086923,
+                    "gain": -0.07830853563038372,
+                    "harm": 0.07830853563038372,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 201,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            },
+            "raw": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 90.0532427836151,
+                  "fromB": {
+                    "mae": 287.92475480918495,
+                    "gain": 111.13209157772185,
+                    "harm": 12.340989766011258,
+                    "help": 123.47308134373311,
+                    "changed": 63,
+                    "cuts": 51,
+                    "worse": 12,
+                    "better": 51,
+                    "severe": 2,
+                    "major": 37,
+                    "small": 10,
+                    "smallHarm": 6.241898540945151,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 287.92475480918495,
+                    "gain": 85.26644168482532,
+                    "harm": 0,
+                    "help": 85.26644168482532,
+                    "changed": 34,
+                    "cuts": 34,
+                    "worse": 0,
+                    "better": 34,
+                    "severe": 0,
+                    "major": 29,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 58,
+                  "outside": 17,
+                  "outsideGain": 44.11673439963639
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 68.73427146854364,
+                  "fromB": {
+                    "mae": 241.94463261262584,
+                    "gain": 37.32281961491045,
+                    "harm": 19.49718655663192,
+                    "help": 56.82000617154236,
+                    "changed": 363,
+                    "cuts": 242,
+                    "worse": 135,
+                    "better": 228,
+                    "severe": 18,
+                    "major": 93,
+                    "small": 117,
+                    "smallHarm": 12.705722188777784,
+                    "further": 5,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 241.94463261262584,
+                    "gain": 17.191285568007423,
+                    "harm": 3.1869299334408643,
+                    "help": 20.378215501448285,
+                    "changed": 81,
+                    "cuts": 81,
+                    "worse": 14,
+                    "better": 67,
+                    "severe": 5,
+                    "major": 34,
+                    "small": 9,
+                    "smallHarm": 1.1498513046484344,
+                    "further": 3,
+                    "tie": null
+                  },
+                  "opportunities": 316,
+                  "outside": 51,
+                  "outsideGain": 11.743477814445502
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 154.8982225540097,
+                    "gain": 9.08729806784011,
+                    "harm": 24.461872856707327,
+                    "help": 33.54917092454741,
+                    "changed": 2902,
+                    "cuts": 1652,
+                    "worse": 1249,
+                    "better": 1653,
+                    "severe": 195,
+                    "major": 277,
+                    "small": 1054,
+                    "smallHarm": 14.77336698855324,
+                    "further": 168,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 154.8982225540097,
+                    "gain": -2.724865294299937,
+                    "harm": 3.6436938075679395,
+                    "help": 0.9188285132680034,
+                    "changed": 110,
+                    "cuts": 110,
+                    "worse": 78,
+                    "better": 32,
+                    "severe": 50,
+                    "major": 10,
+                    "small": 28,
+                    "smallHarm": 0.5924611029428459,
+                    "further": 51,
+                    "tie": null
+                  },
+                  "opportunities": 1750,
+                  "outside": 81,
+                  "outsideGain": -1.3721538902421053
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 118.65315956594493,
+                    "gain": 9.788993088628255,
+                    "harm": 20.286544104066817,
+                    "help": 30.075537192695098,
+                    "changed": 4118,
+                    "cuts": 2064,
+                    "worse": 1822,
+                    "better": 2296,
+                    "severe": 141,
+                    "major": 298,
+                    "small": 1681,
+                    "smallHarm": 15.833295242079359,
+                    "further": 1153,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 118.65315956594493,
+                    "gain": -0.36829797925913077,
+                    "harm": 0.36829797925913077,
+                    "help": 0,
+                    "changed": 9,
+                    "cuts": 9,
+                    "worse": 9,
+                    "better": 0,
+                    "severe": 7,
+                    "major": 0,
+                    "small": 2,
+                    "smallHarm": 0.0316097095784205,
+                    "further": 9,
+                    "tie": null
+                  },
+                  "opportunities": 1194,
+                  "outside": 9,
+                  "outsideGain": -0.36829797925913077
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.76903525934081,
+                  "fromB": {
+                    "mae": 222.22188227348732,
+                    "gain": 7.708169567944886,
+                    "harm": 22.116219187462818,
+                    "help": 29.82438875540767,
+                    "changed": 1496,
+                    "cuts": 713,
+                    "worse": 703,
+                    "better": 793,
+                    "severe": 53,
+                    "major": 113,
+                    "small": 650,
+                    "smallHarm": 17.436688383802807,
+                    "further": 673,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 222.22188227348732,
+                    "gain": -0.14731263333723382,
+                    "harm": 0.14731263333723382,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 148,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 45.23409377351044,
+                  "fromB": {
+                    "mae": 341.2802145014949,
+                    "gain": 10.915479189936352,
+                    "harm": 18.720519225261043,
+                    "help": 29.635998415197417,
+                    "changed": 1058,
+                    "cuts": 468,
+                    "worse": 468,
+                    "better": 590,
+                    "severe": 25,
+                    "major": 81,
+                    "small": 443,
+                    "smallHarm": 15.800917243713032,
+                    "further": 467,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 341.2802145014949,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 53,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 173.7611916959383,
+                    "gain": 11.031191647805047,
+                    "harm": 21.527547797079915,
+                    "help": 32.55873944488489,
+                    "changed": 10000,
+                    "cuts": 5190,
+                    "worse": 4389,
+                    "better": 5611,
+                    "severe": 434,
+                    "major": 899,
+                    "small": 3955,
+                    "smallHarm": 15.588189383628801,
+                    "further": 2466,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 173.7611916959383,
+                    "gain": 0.19676326252106704,
+                    "harm": 1.3467885773462798,
+                    "help": 1.5435518398673467,
+                    "changed": 235,
+                    "cuts": 235,
+                    "worse": 102,
+                    "better": 133,
+                    "severe": 63,
+                    "major": 73,
+                    "small": 39,
+                    "smallHarm": 0.22668869283714563,
+                    "further": 64,
+                    "tie": null
+                  },
+                  "opportunities": 3519,
+                  "outside": 158,
+                  "outsideGain": 0.15435950457491207
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 153.94066763775385,
+                    "gain": 11.044882520140662,
+                    "harm": 21.859669943018627,
+                    "help": 32.9045524631593,
+                    "changed": 8942,
+                    "cuts": 4722,
+                    "worse": 3921,
+                    "better": 5021,
+                    "severe": 409,
+                    "major": 818,
+                    "small": 3512,
+                    "smallHarm": 15.56301983811667,
+                    "further": 1999,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 153.94066763775385,
+                    "gain": 0.22004390798598417,
+                    "harm": 1.506137975113263,
+                    "help": 1.726181883099247,
+                    "changed": 235,
+                    "cuts": 235,
+                    "worse": 102,
+                    "better": 133,
+                    "severe": 63,
+                    "major": 73,
+                    "small": 39,
+                    "smallHarm": 0.25351005685209754,
+                    "further": 64,
+                    "tie": null
+                  },
+                  "opportunities": 3466,
+                  "outside": 158,
+                  "outsideGain": 0.1726230201016686
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.903738433965145,
+                  "fromB": {
+                    "mae": 271.5420527892398,
+                    "gain": 9.036804485747142,
+                    "harm": 20.709543165532715,
+                    "help": 29.74634765127988,
+                    "changed": 2554,
+                    "cuts": 1181,
+                    "worse": 1171,
+                    "better": 1383,
+                    "severe": 78,
+                    "major": 194,
+                    "small": 1093,
+                    "smallHarm": 16.75906666641244,
+                    "further": 1140,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 271.5420527892398,
+                    "gain": -0.0862880577417783,
+                    "harm": 0.0862880577417783,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 201,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            }
+          }
+        },
+        "protected": {
+          "scales": {
+            "grid": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 87.63492063492063,
+                  "fromB": {
+                    "mae": 295.73015873015873,
+                    "gain": 102.25396825396825,
+                    "harm": 13.492063492063492,
+                    "help": 115.74603174603175,
+                    "changed": 56,
+                    "cuts": 47,
+                    "worse": 9,
+                    "better": 47,
+                    "severe": 5,
+                    "major": 38,
+                    "small": 4,
+                    "smallHarm": 3.1746031746031744,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "fromR": {
+                    "mae": 295.73015873015873,
+                    "gain": 76.06349206349206,
+                    "harm": 0,
+                    "help": 76.06349206349206,
+                    "changed": 31,
+                    "cuts": 31,
+                    "worse": 0,
+                    "better": 31,
+                    "severe": 0,
+                    "major": 26,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 58,
+                  "outside": 15,
+                  "outsideGain": 36.507936507936506
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 67.47107438016528,
+                  "fromB": {
+                    "mae": 235.3305785123967,
+                    "gain": 42.25895316804408,
+                    "harm": 18.78236914600551,
+                    "help": 61.04132231404959,
+                    "changed": 295,
+                    "cuts": 217,
+                    "worse": 95,
+                    "better": 199,
+                    "severe": 34,
+                    "major": 121,
+                    "small": 61,
+                    "smallHarm": 7.603305785123967,
+                    "further": 4,
+                    "tie": 2
+                  },
+                  "fromR": {
+                    "mae": 235.3305785123967,
+                    "gain": 23.63085399449036,
+                    "harm": 3.349862258953168,
+                    "help": 26.980716253443525,
+                    "changed": 98,
+                    "cuts": 98,
+                    "worse": 16,
+                    "better": 82,
+                    "severe": 5,
+                    "major": 52,
+                    "small": 11,
+                    "smallHarm": 1.3333333333333333,
+                    "further": 2,
+                    "tie": 4
+                  },
+                  "opportunities": 316,
+                  "outside": 68,
+                  "outsideGain": 17.862258953168045
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 154.8907649896623,
+                    "gain": 9.215024121295658,
+                    "harm": 24.31564438318401,
+                    "help": 33.53066850447967,
+                    "changed": 2230,
+                    "cuts": 1314,
+                    "worse": 928,
+                    "better": 1296,
+                    "severe": 342,
+                    "major": 486,
+                    "small": 586,
+                    "smallHarm": 9.55065472088215,
+                    "further": 116,
+                    "tie": 87
+                  },
+                  "fromR": {
+                    "mae": 154.8907649896623,
+                    "gain": -2.589248793935217,
+                    "harm": 4.048931771192281,
+                    "help": 1.459682977257064,
+                    "changed": 135,
+                    "cuts": 135,
+                    "worse": 91,
+                    "better": 44,
+                    "severe": 62,
+                    "major": 19,
+                    "small": 29,
+                    "smallHarm": 0.4355616815988973,
+                    "further": 60,
+                    "tie": 21
+                  },
+                  "opportunities": 1750,
+                  "outside": 105,
+                  "outsideGain": -1.1764300482425913
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 119.5908207867897,
+                    "gain": 9.812530354541039,
+                    "harm": 20.38416707139388,
+                    "help": 30.19669742593492,
+                    "changed": 3091,
+                    "cuts": 1548,
+                    "worse": 1331,
+                    "better": 1749,
+                    "severe": 321,
+                    "major": 604,
+                    "small": 1010,
+                    "smallHarm": 11.524040796503156,
+                    "further": 810,
+                    "tie": 236
+                  },
+                  "fromR": {
+                    "mae": 119.5908207867897,
+                    "gain": -0.5828071879553182,
+                    "harm": 0.5828071879553182,
+                    "help": 0,
+                    "changed": 14,
+                    "cuts": 14,
+                    "worse": 14,
+                    "better": 0,
+                    "severe": 11,
+                    "major": 0,
+                    "small": 3,
+                    "smallHarm": 0.036425449247207385,
+                    "further": 14,
+                    "tie": 0
+                  },
+                  "opportunities": 1194,
+                  "outside": 13,
+                  "outsideGain": -0.5342399222923749
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.86497326203208,
+                  "fromB": {
+                    "mae": 222.49866310160428,
+                    "gain": 7.823529411764706,
+                    "harm": 22.308823529411764,
+                    "help": 30.13235294117647,
+                    "changed": 1092,
+                    "cuts": 505,
+                    "worse": 493,
+                    "better": 599,
+                    "severe": 143,
+                    "major": 224,
+                    "small": 350,
+                    "smallHarm": 11.552139037433156,
+                    "further": 465,
+                    "tie": 35
+                  },
+                  "fromR": {
+                    "mae": 222.49866310160428,
+                    "gain": -0.13368983957219252,
+                    "harm": 0.13368983957219252,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 148,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 44.90359168241966,
+                  "fromB": {
+                    "mae": 340.0359168241966,
+                    "gain": 12.003780718336484,
+                    "harm": 18.47826086956522,
+                    "help": 30.4820415879017,
+                    "changed": 723,
+                    "cuts": 298,
+                    "worse": 298,
+                    "better": 425,
+                    "severe": 80,
+                    "major": 160,
+                    "small": 218,
+                    "smallHarm": 10.302457466918714,
+                    "further": 298,
+                    "tie": 1
+                  },
+                  "fromR": {
+                    "mae": 340.0359168241966,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": 0
+                  },
+                  "opportunities": 53,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 173.864,
+                    "gain": 11.3336,
+                    "harm": 21.5098,
+                    "help": 32.8434,
+                    "changed": 7487,
+                    "cuts": 3929,
+                    "worse": 3154,
+                    "better": 4315,
+                    "severe": 925,
+                    "major": 1633,
+                    "small": 2229,
+                    "smallHarm": 10.6314,
+                    "further": 1693,
+                    "tie": 361
+                  },
+                  "fromR": {
+                    "mae": 173.864,
+                    "gain": 0.3256,
+                    "harm": 1.5566,
+                    "help": 1.8822,
+                    "changed": 279,
+                    "cuts": 279,
+                    "worse": 122,
+                    "better": 157,
+                    "severe": 79,
+                    "major": 97,
+                    "small": 43,
+                    "smallHarm": 0.1898,
+                    "further": 77,
+                    "tie": 25
+                  },
+                  "opportunities": 3519,
+                  "outside": 201,
+                  "outsideGain": 0.317
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 154.2028628942071,
+                    "gain": 11.254305524491166,
+                    "harm": 21.86848579736077,
+                    "help": 33.122791321851935,
+                    "changed": 6764,
+                    "cuts": 3631,
+                    "worse": 2856,
+                    "better": 3890,
+                    "severe": 845,
+                    "major": 1473,
+                    "small": 2011,
+                    "smallHarm": 10.6703198389622,
+                    "further": 1395,
+                    "tie": 360
+                  },
+                  "fromR": {
+                    "mae": 154.2028628942071,
+                    "gain": 0.3641243569671215,
+                    "harm": 1.7407738760903602,
+                    "help": 2.1048982330574817,
+                    "changed": 279,
+                    "cuts": 279,
+                    "worse": 122,
+                    "better": 157,
+                    "severe": 79,
+                    "major": 97,
+                    "small": 43,
+                    "smallHarm": 0.21225676582420042,
+                    "further": 77,
+                    "tie": 25
+                  },
+                  "opportunities": 3466,
+                  "outside": 201,
+                  "outsideGain": 0.3545068217401029
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.823022709475325,
+                  "fromB": {
+                    "mae": 271.18872357086923,
+                    "gain": 9.55520751761942,
+                    "harm": 20.722004698512137,
+                    "help": 30.27721221613156,
+                    "changed": 1815,
+                    "cuts": 803,
+                    "worse": 791,
+                    "better": 1024,
+                    "severe": 223,
+                    "major": 384,
+                    "small": 568,
+                    "smallHarm": 11.034455755677369,
+                    "further": 763,
+                    "tie": 36
+                  },
+                  "fromR": {
+                    "mae": 271.18872357086923,
+                    "gain": -0.07830853563038372,
+                    "harm": 0.07830853563038372,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": 0
+                  },
+                  "opportunities": 201,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            },
+            "raw": {
+              "table": {
+                "below": {
+                  "n": 63,
+                  "required": 90.0532427836151,
+                  "fromB": {
+                    "mae": 293.97359037063455,
+                    "gain": 105.0832560162723,
+                    "harm": 14.004341485115852,
+                    "help": 119.08759750138815,
+                    "changed": 63,
+                    "cuts": 49,
+                    "worse": 14,
+                    "better": 49,
+                    "severe": 2,
+                    "major": 36,
+                    "small": 12,
+                    "smallHarm": 7.905250260049743,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 293.97359037063455,
+                    "gain": 79.21760612337573,
+                    "harm": 0,
+                    "help": 79.21760612337573,
+                    "changed": 31,
+                    "cuts": 31,
+                    "worse": 0,
+                    "better": 31,
+                    "severe": 0,
+                    "major": 26,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 58,
+                  "outside": 15,
+                  "outsideGain": 39.78980831265883
+                },
+                "lower": {
+                  "n": 363,
+                  "required": 68.73427146854364,
+                  "fromB": {
+                    "mae": 235.27297105779215,
+                    "gain": 43.994481169744205,
+                    "harm": 18.72757145404203,
+                    "help": 62.72205262378622,
+                    "changed": 363,
+                    "cuts": 250,
+                    "worse": 128,
+                    "better": 235,
+                    "severe": 18,
+                    "major": 103,
+                    "small": 110,
+                    "smallHarm": 11.936107086187883,
+                    "further": 5,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 235.27297105779215,
+                    "gain": 23.862947122841156,
+                    "harm": 3.1869299334408643,
+                    "help": 27.049877056282032,
+                    "changed": 98,
+                    "cuts": 98,
+                    "worse": 14,
+                    "better": 84,
+                    "severe": 5,
+                    "major": 47,
+                    "small": 9,
+                    "smallHarm": 1.1498513046484344,
+                    "further": 3,
+                    "tie": null
+                  },
+                  "opportunities": 316,
+                  "outside": 68,
+                  "outsideGain": 18.41513936927924
+                },
+                "midLow": {
+                  "n": 2902,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 154.8977191394498,
+                    "gain": 9.087801482399975,
+                    "harm": 24.787085130666558,
+                    "help": 33.87488661306653,
+                    "changed": 2902,
+                    "cuts": 1658,
+                    "worse": 1250,
+                    "better": 1652,
+                    "severe": 200,
+                    "major": 282,
+                    "small": 1050,
+                    "smallHarm": 14.727969237727322,
+                    "further": 173,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 154.8977191394498,
+                    "gain": -2.7243618797400715,
+                    "harm": 4.117406412508913,
+                    "help": 1.3930445327688434,
+                    "changed": 135,
+                    "cuts": 135,
+                    "worse": 91,
+                    "better": 44,
+                    "severe": 56,
+                    "major": 17,
+                    "small": 35,
+                    "smallHarm": 0.6627386967334388,
+                    "further": 58,
+                    "tie": null
+                  },
+                  "opportunities": 1750,
+                  "outside": 105,
+                  "outsideGain": -1.2886484065393924
+                },
+                "midHigh": {
+                  "n": 4118,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 118.88673115959456,
+                    "gain": 9.555421494978608,
+                    "harm": 20.496187984085267,
+                    "help": 30.0516094790639,
+                    "changed": 4118,
+                    "cuts": 2065,
+                    "worse": 1823,
+                    "better": 2295,
+                    "severe": 145,
+                    "major": 298,
+                    "small": 1678,
+                    "smallHarm": 15.832873352912213,
+                    "further": 1154,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 118.88673115959456,
+                    "gain": -0.601869572908779,
+                    "harm": 0.601869572908779,
+                    "help": 0,
+                    "changed": 14,
+                    "cuts": 14,
+                    "worse": 14,
+                    "better": 0,
+                    "severe": 11,
+                    "major": 0,
+                    "small": 3,
+                    "smallHarm": 0.04671922374705164,
+                    "further": 14,
+                    "tie": null
+                  },
+                  "opportunities": 1194,
+                  "outside": 13,
+                  "outsideGain": -0.551328564728075
+                },
+                "upper": {
+                  "n": 1496,
+                  "required": 20.76903525934081,
+                  "fromB": {
+                    "mae": 222.22188227348732,
+                    "gain": 7.708169567944886,
+                    "harm": 22.116219187462818,
+                    "help": 29.82438875540767,
+                    "changed": 1496,
+                    "cuts": 713,
+                    "worse": 703,
+                    "better": 793,
+                    "severe": 53,
+                    "major": 113,
+                    "small": 650,
+                    "smallHarm": 17.436688383802807,
+                    "further": 673,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 222.22188227348732,
+                    "gain": -0.14731263333723382,
+                    "harm": 0.14731263333723382,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 148,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "high": {
+                  "n": 1058,
+                  "required": 45.23409377351044,
+                  "fromB": {
+                    "mae": 341.2802145014949,
+                    "gain": 10.915479189936352,
+                    "harm": 18.720519225261043,
+                    "help": 29.635998415197417,
+                    "changed": 1058,
+                    "cuts": 468,
+                    "worse": 468,
+                    "better": 590,
+                    "severe": 25,
+                    "major": 81,
+                    "small": 443,
+                    "smallHarm": 15.800917243713032,
+                    "further": 467,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 341.2802145014949,
+                    "gain": 0,
+                    "harm": 0,
+                    "help": 0,
+                    "changed": 0,
+                    "cuts": 0,
+                    "worse": 0,
+                    "better": 0,
+                    "severe": 0,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 0,
+                    "tie": null
+                  },
+                  "opportunities": 53,
+                  "outside": 0,
+                  "outsideGain": 0
+                },
+                "general": {
+                  "n": 10000,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 173.65315673689466,
+                    "gain": 11.13922660684872,
+                    "harm": 21.690797836380828,
+                    "help": 32.8300244432295,
+                    "changed": 10000,
+                    "cuts": 5203,
+                    "worse": 4386,
+                    "better": 5614,
+                    "severe": 443,
+                    "major": 913,
+                    "small": 3943,
+                    "smallHarm": 15.557383309986431,
+                    "further": 2472,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 173.65315673689466,
+                    "gain": 0.3047982215647473,
+                    "harm": 1.580444757565075,
+                    "help": 1.8852429791298222,
+                    "changed": 279,
+                    "cuts": 279,
+                    "worse": 120,
+                    "better": 159,
+                    "severe": 73,
+                    "major": 90,
+                    "small": 47,
+                    "smallHarm": 0.25330534848981795,
+                    "further": 76,
+                    "tie": null
+                  },
+                  "opportunities": 3519,
+                  "outside": 201,
+                  "outsideGain": 0.3181424809418341
+                },
+                "under2000": {
+                  "n": 8942,
+                  "required": 0,
+                  "fromB": {
+                    "mae": 153.8198501930617,
+                    "gain": 11.16569996483277,
+                    "harm": 22.04223540857547,
+                    "help": 33.20793537340821,
+                    "changed": 8942,
+                    "cuts": 4735,
+                    "worse": 3918,
+                    "better": 5024,
+                    "severe": 418,
+                    "major": 832,
+                    "small": 3500,
+                    "smallHarm": 15.52856884992345,
+                    "further": 2005,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 153.8198501930617,
+                    "gain": 0.34086135267808915,
+                    "harm": 1.767439898864991,
+                    "help": 2.10830125154308,
+                    "changed": 279,
+                    "cuts": 279,
+                    "worse": 120,
+                    "better": 159,
+                    "severe": 73,
+                    "major": 90,
+                    "small": 47,
+                    "smallHarm": 0.2832759432898881,
+                    "further": 76,
+                    "tie": null
+                  },
+                  "opportunities": 3466,
+                  "outside": 201,
+                  "outsideGain": 0.3557844787987409
+                },
+                "upperAll": {
+                  "n": 2554,
+                  "required": 30.903738433965145,
+                  "fromB": {
+                    "mae": 271.5420527892398,
+                    "gain": 9.036804485747142,
+                    "harm": 20.709543165532715,
+                    "help": 29.74634765127988,
+                    "changed": 2554,
+                    "cuts": 1181,
+                    "worse": 1171,
+                    "better": 1383,
+                    "severe": 78,
+                    "major": 194,
+                    "small": 1093,
+                    "smallHarm": 16.75906666641244,
+                    "further": 1140,
+                    "tie": null
+                  },
+                  "fromR": {
+                    "mae": 271.5420527892398,
+                    "gain": -0.0862880577417783,
+                    "harm": 0.0862880577417783,
+                    "help": 0,
+                    "changed": 1,
+                    "cuts": 1,
+                    "worse": 1,
+                    "better": 0,
+                    "severe": 1,
+                    "major": 0,
+                    "small": 0,
+                    "smallHarm": 0,
+                    "further": 1,
+                    "tie": null
+                  },
+                  "opportunities": 201,
+                  "outside": 0,
+                  "outsideGain": 0
+                }
+              },
+              "checks": {
+                "retained": false,
+                "losses": [],
+                "worseThanRank": [
+                  "midLow",
+                  "midHigh"
+                ],
+                "unsafe": [
+                  "fromB",
+                  "fromR"
+                ],
+                "averages": false
+              }
+            }
+          },
+          "limits": {
+            "B": {
+              "below": {
+                "mean": 102.25396825396825,
+                "lower": 73.80952380952381,
+                "upper": 130.82539682539684
+              },
+              "lower": {
+                "mean": 42.25895316804408,
+                "lower": 32.78236914600551,
+                "upper": 52.28650137741047
+              },
+              "midLow": {
+                "mean": 9.215024121295658,
+                "lower": 6.450723638869745,
+                "upper": 11.923501033769814
+              },
+              "midHigh": {
+                "mean": 9.812530354541039,
+                "lower": 7.746478873239437,
+                "upper": 11.867411364740166
+              },
+              "upper": {
+                "mean": 7.823529411764706,
+                "lower": 4.43048128342246,
+                "upper": 11.168449197860962
+              },
+              "high": {
+                "mean": 12.003780718336484,
+                "lower": 8.2703213610586,
+                "upper": 15.973534971644613
+              },
+              "general": {
+                "mean": 11.3336,
+                "lower": 9.9434,
+                "upper": 12.7394
+              },
+              "under2000": {
+                "mean": 11.254305524491166,
+                "lower": 9.751286065757101,
+                "upper": 12.741892194140014
+              },
+              "upperAll": {
+                "mean": 9.55520751761942,
+                "lower": 7.098668754894283,
+                "upper": 12.086922474549725
+              }
+            },
+            "pace": {
+              "below": {
+                "mean": 76.06349206349206,
+                "lower": 55.55555555555556,
+                "upper": 98.28571428571429
+              },
+              "lower": {
+                "mean": 23.63085399449036,
+                "lower": 17.333333333333332,
+                "upper": 30.352617079889807
+              },
+              "midLow": {
+                "mean": -2.589248793935217,
+                "lower": -3.684355616815989,
+                "upper": -1.56237077877326
+              },
+              "midHigh": {
+                "mean": -0.5828071879553182,
+                "lower": -0.9834871296745993,
+                "upper": -0.25497814473045166
+              },
+              "upper": {
+                "mean": -0.13368983957219252,
+                "lower": -0.40106951871657753,
+                "upper": 0
+              },
+              "high": {
+                "mean": 0,
+                "lower": 0,
+                "upper": 0
+              },
+              "general": {
+                "mean": 0.3256,
+                "lower": -0.1082,
+                "upper": 0.7642
+              },
+              "under2000": {
+                "mean": 0.3641243569671215,
+                "lower": -0.12100201297248937,
+                "upper": 0.8546186535450682
+              },
+              "upperAll": {
+                "mean": -0.07830853563038372,
+                "lower": -0.23492560689115113,
+                "upper": 0
+              }
+            }
+          },
+          "risk": {
+            "below": {
+              "n": 0,
+              "cut": 0,
+              "rate": null,
+              "harm": null
+            },
+            "lower": {
+              "n": 2,
+              "cut": 2,
+              "rate": {
+                "mean": 1,
+                "lower": 1,
+                "upper": 1
+              },
+              "harm": {
+                "mean": 100,
+                "lower": 100,
+                "upper": 100
+              }
+            },
+            "midLow": {
+              "n": 493,
+              "cut": 60,
+              "rate": {
+                "mean": 0.12170385395537525,
+                "lower": 0.09330628803245436,
+                "upper": 0.15212981744421908
+              },
+              "harm": {
+                "mean": 18.45841784989858,
+                "lower": 13.793103448275861,
+                "upper": 23.529411764705884
+              }
+            },
+            "midHigh": {
+              "n": 2848,
+              "cut": 14,
+              "rate": {
+                "mean": 0.0049157303370786515,
+                "lower": 0.0024578651685393258,
+                "upper": 0.007724719101123595
+              },
+              "harm": {
+                "mean": 0.8426966292134831,
+                "lower": 0.351123595505618,
+                "upper": 1.4396067415730338
+              }
+            },
+            "upper": {
+              "n": 1448,
+              "cut": 1,
+              "rate": {
+                "mean": 0.0006906077348066298,
+                "lower": 0,
+                "upper": 0.0020718232044198894
+              },
+              "harm": {
+                "mean": 0.13812154696132597,
+                "lower": 0,
+                "upper": 0.4143646408839779
+              }
+            },
+            "high": {
+              "n": 1058,
+              "cut": 0,
+              "rate": {
+                "mean": 0,
+                "lower": 0,
+                "upper": 0
+              },
+              "harm": {
+                "mean": 0,
+                "lower": 0,
+                "upper": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "sparse": [
+      "below"
+    ],
+    "passed": {
+      "plain": [],
+      "pace": []
+    }
+  },
+  "bounds": {
+    "plain": {
+      "natural": {
+        "base": {
+          "grid": {
+            "below": {
+              "start": 18.253968253968253,
+              "n": 63,
+              "required": 87.63492063492063
+            },
+            "lower": {
+              "start": 9.977961432506888,
+              "n": 363,
+              "required": 67.47107438016528
+            },
+            "midLow": {
+              "start": 8.648518263266713,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 7.463817387081107,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 7.088235294117647,
+              "n": 1496,
+              "required": 20.86497326203208
+            },
+            "high": {
+              "start": 10.53875236294896,
+              "n": 1058,
+              "required": 44.90359168241966
+            },
+            "general": {
+              "start": 8.236,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 7.963542831581302,
+              "n": 8942,
+              "required": 0
+            }
+          },
+          "raw": {
+            "below": {
+              "start": 20.474602990827393,
+              "n": 63,
+              "required": 90.0532427836151
+            },
+            "lower": {
+              "start": 11.456015543677358,
+              "n": 363,
+              "required": 68.73427146854364
+            },
+            "midLow": {
+              "start": 8.499932439765658,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 7.374887837021821,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 6.93757010349462,
+              "n": 1496,
+              "required": 20.76903525934081
+            },
+            "high": {
+              "start": 10.624350078409998,
+              "n": 1058,
+              "required": 45.23409377351044
+            },
+            "general": {
+              "start": 8.21041929416185,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 7.9248077117714955,
+              "n": 8942,
+              "required": 0
+            }
+          }
+        },
+        "thresholds": {
+          "total": 3567,
+          "retained": 2876,
+          "averages": 0,
+          "preserve": 0,
+          "first": {
+            "n": 691,
+            "grid": {
+              "by": {
+                "below": 162.57142857142858,
+                "lower": 67.75206611570249,
+                "midLow": -0.34596829772570636,
+                "midHigh": 4.537639630888781,
+                "upper": 6.653743315508021,
+                "high": 10.53875236294896
+              },
+              "costs": [
+                -8.994486560992419,
+                -2.9261777561923266
+              ],
+              "further": 220,
+              "tie": 63,
+              "weak": false,
+              "beginners": true,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 167.76583255088212,
+                "lower": 69.5680223562434,
+                "midLow": -0.8016477936109787,
+                "midHigh": 4.409761980851547,
+                "upper": 6.532660862723147,
+                "high": 10.624350078409998
+              },
+              "costs": [
+                -9.301580233376637,
+                -2.9651258561702734
+              ],
+              "further": 220,
+              "tie": 0,
+              "weak": false,
+              "beginners": true,
+              "rank": false
+            }
+          },
+          "best": {
+            "n": 0,
+            "grid": {
+              "by": {
+                "below": 18.253968253968253,
+                "lower": 9.977961432506888,
+                "midLow": 8.648518263266713,
+                "midHigh": 7.463817387081107,
+                "upper": 7.088235294117647,
+                "high": 10.53875236294896
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            },
+            "raw": {
+              "by": {
+                "below": 20.474602990827393,
+                "lower": 11.456015543677358,
+                "midLow": 8.499932439765658,
+                "midHigh": 7.374887837021821,
+                "upper": 6.93757010349462,
+                "high": 10.624350078409998
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            }
+          },
+          "original": {
+            "n": 196,
+            "grid": {
+              "by": {
+                "below": 91.14285714285714,
+                "lower": 23.72451790633609,
+                "midLow": 6.119917298414887,
+                "midHigh": 6.96600291403594,
+                "upper": 6.954545454545454,
+                "high": 10.53875236294896
+              },
+              "costs": [
+                -2.5286009648518264,
+                -0.49781447304516757
+              ],
+              "further": 54,
+              "tie": 17,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 95.57665254029767,
+                "lower": 25.114327118923647,
+                "midLow": 5.754603666948334,
+                "midHigh": 6.879476084328918,
+                "upper": 6.789228057533466,
+                "high": 10.624350078409998
+              },
+              "costs": [
+                -2.745328772817324,
+                -0.4954117526929023
+              ],
+              "further": 53,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            }
+          }
+        },
+        "safety": {
+          "grid": {
+            "n": 1484,
+            "zero": {
+              "below": 21.428571428571427,
+              "lower": 10.942148760330578
+            },
+            "minimum": 118,
+            "before": {
+              "below": 138.88888888888889,
+              "lower": 67.42699724517907
+            },
+            "relaxed": {
+              "below": 138.88888888888889,
+              "lower": 67.70247933884298
+            }
+          },
+          "raw": {
+            "n": 1483,
+            "zero": {
+              "below": 20.474602990827393,
+              "lower": 11.456015543677358
+            },
+            "minimum": 153,
+            "before": {
+              "below": 148.84159460375184,
+              "lower": 66.39797311483727
+            },
+            "relaxed": {
+              "below": 155.05065601902828,
+              "lower": 69.53176400491837
+            }
+          }
+        },
+        "mean": {
+          "below": {
+            "bound": 101.50124972860955,
+            "multiplier": 16,
+            "group": [
+              "midLow",
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": false
+          },
+          "lower": {
+            "bound": 34.641953148431746,
+            "multiplier": 16,
+            "group": [
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": true
+          }
+        }
+      },
+      "protected": {
+        "base": {
+          "grid": {
+            "below": {
+              "start": 18.253968253968253,
+              "n": 63,
+              "required": 87.63492063492063
+            },
+            "lower": {
+              "start": 9.977961432506884,
+              "n": 363,
+              "required": 67.47107438016528
+            },
+            "midLow": {
+              "start": 8.648518263266713,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 7.463817387081107,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 7.088235294117647,
+              "n": 1496,
+              "required": 20.86497326203208
+            },
+            "high": {
+              "start": 10.53875236294896,
+              "n": 1058,
+              "required": 44.90359168241966
+            },
+            "general": {
+              "start": 8.235999999999999,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 7.963542831581302,
+              "n": 8942,
+              "required": 0
+            }
+          },
+          "raw": {
+            "below": {
+              "start": 20.474602990827364,
+              "n": 63,
+              "required": 90.0532427836151
+            },
+            "lower": {
+              "start": 11.456015543677339,
+              "n": 363,
+              "required": 68.73427146854364
+            },
+            "midLow": {
+              "start": 8.499932439765653,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 7.374887837021822,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 6.93757010349462,
+              "n": 1496,
+              "required": 20.76903525934081
+            },
+            "high": {
+              "start": 10.624350078409998,
+              "n": 1058,
+              "required": 45.23409377351044
+            },
+            "general": {
+              "start": 8.210419294161863,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 7.924807711771486,
+              "n": 8942,
+              "required": 0
+            }
+          }
+        },
+        "thresholds": {
+          "total": 3567,
+          "retained": 2879,
+          "averages": 0,
+          "preserve": 0,
+          "first": {
+            "n": 688,
+            "grid": {
+              "by": {
+                "below": 153.84126984126985,
+                "lower": 67.53168044077135,
+                "midLow": 0.33425223983459595,
+                "midHigh": 4.234094220495386,
+                "upper": 6.620320855614973,
+                "high": 10.53875236294896
+              },
+              "costs": [
+                -8.314266023432117,
+                -3.229723166585721
+              ],
+              "further": 224,
+              "tie": 63,
+              "weak": true,
+              "beginners": true,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 159.4641126774481,
+                "lower": 69.43666741191025,
+                "midLow": -0.168976659383409,
+                "midHigh": 4.10236398168863,
+                "upper": 6.4901040571906625,
+                "high": 10.624350078409998
+              },
+              "costs": [
+                -8.668909099149062,
+                -3.2725238553331915
+              ],
+              "further": 224,
+              "tie": 0,
+              "weak": false,
+              "beginners": true,
+              "rank": false
+            }
+          },
+          "best": {
+            "n": 0,
+            "grid": {
+              "by": {
+                "below": 18.253968253968253,
+                "lower": 9.977961432506884,
+                "midLow": 8.648518263266713,
+                "midHigh": 7.463817387081107,
+                "upper": 7.088235294117647,
+                "high": 10.53875236294896
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            },
+            "raw": {
+              "by": {
+                "below": 20.474602990827364,
+                "lower": 11.456015543677339,
+                "midLow": 8.499932439765653,
+                "midHigh": 7.374887837021822,
+                "upper": 6.93757010349462,
+                "high": 10.624350078409998
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            }
+          },
+          "original": {
+            "n": 233,
+            "grid": {
+              "by": {
+                "below": 94.31746031746032,
+                "lower": 28.74380165289256,
+                "midLow": 5.523776705720193,
+                "midHigh": 6.686741136474017,
+                "upper": 6.954545454545454,
+                "high": 10.53875236294896
+              },
+              "costs": [
+                -3.12474155754652,
+                -0.7770762506070908
+              ],
+              "further": 70,
+              "tie": 21,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 98.82288166556816,
+                "lower": 30.199760191210565,
+                "midLow": 5.209662855795717,
+                "midHigh": 6.593334302486609,
+                "upper": 6.789228057533466,
+                "high": 10.624350078409998
+              },
+              "costs": [
+                -3.290269583969936,
+                -0.7815535345352134
+              ],
+              "further": 66,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            }
+          }
+        },
+        "safety": {
+          "grid": {
+            "n": 1484,
+            "zero": {
+              "below": 22.22222222222222,
+              "lower": 10.942148760330575
+            },
+            "minimum": 114,
+            "before": {
+              "below": 133.33333333333331,
+              "lower": 67.21763085399449
+            },
+            "relaxed": {
+              "below": 133.33333333333331,
+              "lower": 67.4931129476584
+            }
+          },
+          "raw": {
+            "n": 1483,
+            "zero": {
+              "below": 20.474602990827364,
+              "lower": 11.456015543677339
+            },
+            "minimum": 157,
+            "before": {
+              "below": 145.71270223960238,
+              "lower": 68.69925503802642
+            },
+            "relaxed": {
+              "below": 148.76862742038583,
+              "lower": 69.30750839184776
+            }
+          }
+        },
+        "mean": {
+          "below": {
+            "bound": 95.69302390926815,
+            "multiplier": 16,
+            "group": [
+              "midLow",
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": false
+          },
+          "lower": {
+            "bound": 31.854213444998273,
+            "multiplier": 16,
+            "group": [
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": true
+          }
+        }
+      }
+    },
+    "pace": {
+      "natural": {
+        "base": {
+          "grid": {
+            "below": {
+              "start": 26.19047619047619,
+              "n": 63,
+              "required": 87.63492063492063
+            },
+            "lower": {
+              "start": 18.62809917355372,
+              "n": 363,
+              "required": 67.47107438016528
+            },
+            "midLow": {
+              "start": 11.804272915230875,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 10.395337542496359,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 7.957219251336898,
+              "n": 1496,
+              "required": 20.86497326203208
+            },
+            "high": {
+              "start": 12.003780718336484,
+              "n": 1058,
+              "required": 44.90359168241966
+            },
+            "general": {
+              "start": 11.008000000000001,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 10.890181167524043,
+              "n": 8942,
+              "required": 0
+            }
+          },
+          "raw": {
+            "below": {
+              "start": 25.865649892896528,
+              "n": 63,
+              "required": 90.0532427836151
+            },
+            "lower": {
+              "start": 20.131534046903028,
+              "n": 363,
+              "required": 68.73427146854364
+            },
+            "midLow": {
+              "start": 11.812163362140046,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 10.157291067887385,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 7.855482201282119,
+              "n": 1496,
+              "required": 20.76903525934081
+            },
+            "high": {
+              "start": 10.915479189936352,
+              "n": 1058,
+              "required": 45.23409377351044
+            },
+            "general": {
+              "start": 10.83442838528398,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 10.824838612154679,
+              "n": 8942,
+              "required": 0
+            }
+          }
+        },
+        "thresholds": {
+          "total": 3520,
+          "retained": 2979,
+          "averages": 407,
+          "preserve": 0,
+          "first": {
+            "n": 541,
+            "grid": {
+              "by": {
+                "below": 144.3174603174603,
+                "lower": 67.65289256198346,
+                "midLow": 5.402481047553412,
+                "midHigh": 8.865468674113648,
+                "upper": 7.790106951871658,
+                "high": 12.003780718336484
+              },
+              "costs": [
+                -6.401791867677463,
+                -1.52986886838271
+              ],
+              "further": 166,
+              "tie": 51,
+              "weak": true,
+              "beginners": true,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 148.20455730986012,
+                "lower": 69.05384075828738,
+                "midLow": 5.244775230992319,
+                "midHigh": 8.579056251382461,
+                "upper": 7.678106921456249,
+                "high": 10.915479189936352
+              },
+              "costs": [
+                -6.567388131147727,
+                -1.5782348165049247
+              ],
+              "further": 164,
+              "tie": 0,
+              "weak": true,
+              "beginners": true,
+              "rank": false
+            }
+          },
+          "best": {
+            "n": 0,
+            "grid": {
+              "by": {
+                "below": 26.19047619047619,
+                "lower": 18.62809917355372,
+                "midLow": 11.804272915230875,
+                "midHigh": 10.395337542496359,
+                "upper": 7.957219251336898,
+                "high": 12.003780718336484
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            },
+            "raw": {
+              "by": {
+                "below": 25.865649892896528,
+                "lower": 20.131534046903028,
+                "midLow": 11.812163362140046,
+                "midHigh": 10.157291067887385,
+                "upper": 7.855482201282119,
+                "high": 10.915479189936352
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            }
+          },
+          "original": {
+            "n": 235,
+            "grid": {
+              "by": {
+                "below": 107.80952380952381,
+                "lower": 35.829201101928376,
+                "midLow": 9.184011026878014,
+                "midHigh": 10.031083050024284,
+                "upper": 7.823529411764706,
+                "high": 12.003780718336484
+              },
+              "costs": [
+                -2.62026188835286,
+                -0.3642544924720738
+              ],
+              "further": 63,
+              "tie": 19,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 111.13209157772185,
+                "lower": 37.32281961491046,
+                "midLow": 9.08729806784011,
+                "midHigh": 9.788993088628255,
+                "upper": 7.708169567944886,
+                "high": 10.915479189936352
+              },
+              "costs": [
+                -2.724865294299936,
+                -0.3682979792591308
+              ],
+              "further": 60,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            }
+          }
+        },
+        "safety": {
+          "grid": {
+            "n": 1474,
+            "zero": {
+              "below": 29.365079365079364,
+              "lower": 19.04132231404959
+            },
+            "minimum": 83,
+            "before": {
+              "below": 126.98412698412699,
+              "lower": 67.35537190082644
+            },
+            "relaxed": {
+              "below": 126.98412698412699,
+              "lower": 68.04407713498622
+            }
+          },
+          "raw": {
+            "n": 1484,
+            "zero": {
+              "below": 28.652349216118886,
+              "lower": 20.131534046903028
+            },
+            "minimum": 107,
+            "before": {
+              "below": 134.4397376950443,
+              "lower": 68.11073532393983
+            },
+            "relaxed": {
+              "below": 134.4397376950443,
+              "lower": 68.93694841685962
+            }
+          }
+        },
+        "mean": {
+          "below": {
+            "bound": 109.39226973698176,
+            "multiplier": 16,
+            "group": [
+              "midLow",
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": false
+          },
+          "lower": {
+            "bound": 48.09928027736443,
+            "multiplier": 16,
+            "group": [
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": true
+          }
+        }
+      },
+      "protected": {
+        "base": {
+          "grid": {
+            "below": {
+              "start": 26.19047619047619,
+              "n": 63,
+              "required": 87.63492063492063
+            },
+            "lower": {
+              "start": 18.62809917355372,
+              "n": 363,
+              "required": 67.47107438016528
+            },
+            "midLow": {
+              "start": 11.804272915230875,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 10.395337542496357,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 7.957219251336898,
+              "n": 1496,
+              "required": 20.86497326203208
+            },
+            "high": {
+              "start": 12.003780718336484,
+              "n": 1058,
+              "required": 44.90359168241966
+            },
+            "general": {
+              "start": 11.008000000000001,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 10.890181167524045,
+              "n": 8942,
+              "required": 0
+            }
+          },
+          "raw": {
+            "below": {
+              "start": 25.86564989289657,
+              "n": 63,
+              "required": 90.0532427836151
+            },
+            "lower": {
+              "start": 20.13153404690305,
+              "n": 363,
+              "required": 68.73427146854364
+            },
+            "midLow": {
+              "start": 11.812163362140046,
+              "n": 2902,
+              "required": 0
+            },
+            "midHigh": {
+              "start": 10.157291067887387,
+              "n": 4118,
+              "required": 0
+            },
+            "upper": {
+              "start": 7.855482201282119,
+              "n": 1496,
+              "required": 20.76903525934081
+            },
+            "high": {
+              "start": 10.915479189936352,
+              "n": 1058,
+              "required": 45.23409377351044
+            },
+            "general": {
+              "start": 10.834428385283973,
+              "n": 10000,
+              "required": 0
+            },
+            "under2000": {
+              "start": 10.82483861215468,
+              "n": 8942,
+              "required": 0
+            }
+          }
+        },
+        "thresholds": {
+          "total": 3520,
+          "retained": 2963,
+          "averages": 526,
+          "preserve": 0,
+          "first": {
+            "n": 557,
+            "grid": {
+              "by": {
+                "below": 148.28571428571428,
+                "lower": 67.88429752066116,
+                "midLow": 5.6016540317022745,
+                "midHigh": 8.610490529383195,
+                "upper": 7.790106951871658,
+                "high": 12.003780718336484
+              },
+              "costs": [
+                -6.202618883528601,
+                -1.7848470131131617
+              ],
+              "further": 171,
+              "tie": 51,
+              "weak": true,
+              "beginners": true,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 152.11467974653158,
+                "lower": 69.5272643975809,
+                "midLow": 5.478819324076212,
+                "midHigh": 8.320593373602216,
+                "upper": 7.678106921456249,
+                "high": 10.915479189936352
+              },
+              "costs": [
+                -6.333344038063834,
+                -1.8366976942851703
+              ],
+              "further": 170,
+              "tie": 0,
+              "weak": true,
+              "beginners": true,
+              "rank": false
+            }
+          },
+          "best": {
+            "n": 0,
+            "grid": {
+              "by": {
+                "below": 26.19047619047619,
+                "lower": 18.62809917355372,
+                "midLow": 11.804272915230875,
+                "midHigh": 10.395337542496357,
+                "upper": 7.957219251336898,
+                "high": 12.003780718336484
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            },
+            "raw": {
+              "by": {
+                "below": 25.86564989289657,
+                "lower": 20.13153404690305,
+                "midLow": 11.812163362140046,
+                "midHigh": 10.157291067887387,
+                "upper": 7.855482201282119,
+                "high": 10.915479189936352
+              },
+              "costs": [
+                0,
+                0
+              ],
+              "further": 0,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": true
+            }
+          },
+          "original": {
+            "n": 279,
+            "grid": {
+              "by": {
+                "below": 102.25396825396825,
+                "lower": 42.25895316804408,
+                "midLow": 9.215024121295658,
+                "midHigh": 9.812530354541039,
+                "upper": 7.823529411764706,
+                "high": 12.003780718336484
+              },
+              "costs": [
+                -2.589248793935217,
+                -0.5828071879553182
+              ],
+              "further": 74,
+              "tie": 21,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            },
+            "raw": {
+              "by": {
+                "below": 105.08325601627229,
+                "lower": 43.99448116974422,
+                "midLow": 9.087801482399975,
+                "midHigh": 9.555421494978608,
+                "upper": 7.708169567944886,
+                "high": 10.915479189936352
+              },
+              "costs": [
+                -2.7243618797400715,
+                -0.601869572908779
+              ],
+              "further": 72,
+              "tie": 0,
+              "weak": true,
+              "beginners": false,
+              "rank": false
+            }
+          }
+        },
+        "safety": {
+          "grid": {
+            "n": 1474,
+            "zero": {
+              "below": 27.77777777777778,
+              "lower": 19.04132231404959
+            },
+            "minimum": 79,
+            "before": {
+              "below": 123.01587301587301,
+              "lower": 67.17355371900827
+            },
+            "relaxed": {
+              "below": 123.01587301587301,
+              "lower": 67.58677685950414
+            }
+          },
+          "raw": {
+            "n": 1484,
+            "zero": {
+              "below": 25.86564989289657,
+              "lower": 20.13153404690305
+            },
+            "minimum": 115,
+            "before": {
+              "below": 138.88386223737064,
+              "lower": 68.58263930957493
+            },
+            "relaxed": {
+              "below": 138.88386223737064,
+              "lower": 68.8554494133752
+            }
+          }
+        },
+        "mean": {
+          "below": {
+            "bound": 109.53691476228165,
+            "multiplier": 16,
+            "group": [
+              "midLow",
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": false
+          },
+          "lower": {
+            "bound": 45.57511662794826,
+            "multiplier": 16,
+            "group": [
+              "midHigh"
+            ],
+            "bins": 512,
+            "excluded": true
+          }
+        }
+      }
+    }
+  },
+  "passed": {
+    "plain": [],
+    "pace": []
+  }
+}

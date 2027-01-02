@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E421](../../../research/experiments/E421-underestimate-risk/RESULT.md) reduced further cuts from 200 to 77 relative to rank,
+  but missed the 800–999 gain by 25 points. Full risk prediction lost
+  to the score-only control on timed opportunities. No production change.
+
 * [E420](../../../research/experiments/E420-switch-limits/RESULT.md) ruled out all cutoffs and shared monotone fractions of
   the E418 downward gap on June. The 800–999 raw ceiling of 44.94
   under upper intermediate mean protection misses 68.73. No new searches.

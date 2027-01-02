@@ -189,6 +189,12 @@ raw gain ceiling at 800–999 was 44.94 versus 68.73 required when
 protecting the 1400–1799 mean. Further work needs a different way to
 order decisions or a different action.
 
+[E421 tested a separate prediction of underestimation](experiments/E421-underestimate-risk/RESULT.md).
+The timed penalty reduced further cuts from 200 to 77, largely by
+suppressing switches. The gain at 800–999 fell from 71 to 42 versus
+67 required. The extra features worsened risk prediction. Keep this
+penalty out of the extension.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
