@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Targeted history changes](../../../research/experiments/E417-beginner-routing/RESULT.md) cleared the below-800 and both
+  intermediate mean checks. The timed rule saved only 35 of 67
+  needed at 800–999 and introduced 17 more further cuts.
+
 * [Forecast agreement](../../../research/experiments/E416-four-forecasts/RESULT.md) cleared the beginner targets but
   increased upper intermediate error by 15 points and lowered 811
   already-low or tied displays. Reject the rule.

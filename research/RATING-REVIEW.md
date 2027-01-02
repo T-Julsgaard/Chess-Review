@@ -163,6 +163,12 @@ regained 119 and 80 points in the two beginner bands, at a cost of
 15 points at 1400–1799. It still lowered 811 already-low or tied
 displays. The four-score monotone blend also fails the safety bound.
 
+[Using the history score only on beginner forecasts](experiments/E417-beginner-routing/RESULT.md)
+saved about 94, 35, 5 and 10 points versus the three-game baseline
+in the first four bands. Only 93 of the 225 larger reductions went
+to beginners. The 800–999 target failed and 17 additional low
+estimates fell further compared with the rank policy.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

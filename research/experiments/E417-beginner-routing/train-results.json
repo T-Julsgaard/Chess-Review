@@ -1,0 +1,2743 @@
+{
+  "sparse": [
+    "below"
+  ],
+  "checks": {
+    "plain": {
+      "restricted": {
+        "grid": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "under2000",
+            "general"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "raw": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "under2000",
+            "general"
+          ],
+          "unsafe": true,
+          "pass": false
+        }
+      },
+      "hybrid": {
+        "grid": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true,
+          "pass": false
+        },
+        "raw": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true,
+          "pass": false
+        }
+      }
+    },
+    "pace": {
+      "restricted": {
+        "grid": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "under2000",
+            "general"
+          ],
+          "unsafe": true,
+          "pass": false
+        },
+        "raw": {
+          "retained": false,
+          "losses": [
+            "midLow",
+            "midHigh",
+            "upper",
+            "under2000",
+            "general"
+          ],
+          "unsafe": true,
+          "pass": false
+        }
+      },
+      "hybrid": {
+        "grid": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true,
+          "pass": false
+        },
+        "raw": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true,
+          "pass": false
+        }
+      }
+    }
+  },
+  "groups": {
+    "below": {
+      "grid": {
+        "n": 63,
+        "required": 87.63492063492063,
+        "limits": {
+          "plain": {
+            "gain": 119.04761904761905,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 115.87301587301587,
+            "minimumOutside": 0
+          },
+          "any": {
+            "gain": 159.52380952380952,
+            "minimumOutside": 0
+          }
+        },
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 295.73015873015873,
+              "gain": 102.25396825396825,
+              "harm": 0,
+              "help": 102.25396825396825,
+              "changed": 28,
+              "cuts": 28,
+              "worse": 0,
+              "better": 28,
+              "severe": 0,
+              "major": 28,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0,
+              "qualify": 28,
+              "down": 28,
+              "up": 0,
+              "versusFallback": 102.25396825396825,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 308.42857142857144,
+              "gain": 89.55555555555556,
+              "harm": 22.22222222222222,
+              "help": 111.77777777777777,
+              "changed": 54,
+              "cuts": 36,
+              "worse": 18,
+              "better": 36,
+              "severe": 6,
+              "major": 32,
+              "small": 12,
+              "smallHarm": 9.523809523809524,
+              "further": 0,
+              "tie": 0,
+              "qualify": 28,
+              "down": 28,
+              "up": 0,
+              "versusFallback": 71.3015873015873,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 299.6984126984127,
+              "gain": 98.28571428571429,
+              "harm": 0,
+              "help": 98.28571428571429,
+              "changed": 26,
+              "cuts": 26,
+              "worse": 0,
+              "better": 26,
+              "severe": 0,
+              "major": 26,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0,
+              "qualify": 26,
+              "down": 26,
+              "up": 0,
+              "versusFallback": 98.28571428571429,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 303.6666666666667,
+              "gain": 94.31746031746032,
+              "harm": 19.841269841269842,
+              "help": 114.15873015873017,
+              "changed": 52,
+              "cuts": 36,
+              "worse": 16,
+              "better": 36,
+              "severe": 6,
+              "major": 34,
+              "small": 10,
+              "smallHarm": 7.936507936507937,
+              "further": 0,
+              "tie": 0,
+              "qualify": 26,
+              "down": 26,
+              "up": 0,
+              "versusFallback": 68.12698412698413,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 63,
+        "required": 90.0532427836151,
+        "limits": {
+          "plain": {
+            "gain": 122.527661645351,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 118.77697200893033,
+            "minimumOutside": 0
+          },
+          "any": {
+            "gain": 163.19708561016955,
+            "minimumOutside": 0
+          }
+        },
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 294.9475781592885,
+              "gain": 104.10926822761834,
+              "harm": 0,
+              "help": 104.10926822761834,
+              "changed": 28,
+              "cuts": 28,
+              "worse": 0,
+              "better": 28,
+              "severe": 0,
+              "major": 28,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null,
+              "qualify": 28,
+              "down": 28,
+              "up": 0,
+              "versusFallback": 104.10926822761834,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 305.1268188377748,
+              "gain": 93.93002754913205,
+              "harm": 21.533636313086088,
+              "help": 115.46366386221811,
+              "changed": 63,
+              "cuts": 40,
+              "worse": 23,
+              "better": 40,
+              "severe": 3,
+              "major": 32,
+              "small": 20,
+              "smallHarm": 13.468135422330148,
+              "further": 0,
+              "tie": null,
+              "qualify": 28,
+              "down": 28,
+              "up": 0,
+              "versusFallback": 73.45542455830467,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 299.4365812226811,
+              "gain": 99.62026516422571,
+              "harm": 0,
+              "help": 99.62026516422571,
+              "changed": 26,
+              "cuts": 26,
+              "worse": 0,
+              "better": 26,
+              "severe": 0,
+              "major": 26,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null,
+              "qualify": 26,
+              "down": 26,
+              "up": 0,
+              "versusFallback": 99.62026516422571,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 303.94491320808,
+              "gain": 95.11193317882694,
+              "harm": 21.175606157557706,
+              "help": 116.28753933638463,
+              "changed": 63,
+              "cuts": 39,
+              "worse": 24,
+              "better": 39,
+              "severe": 2,
+              "major": 31,
+              "small": 22,
+              "smallHarm": 15.076514932491602,
+              "further": 0,
+              "tie": null,
+              "qualify": 26,
+              "down": 26,
+              "up": 0,
+              "versusFallback": 69.2462832859303,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "lower": {
+      "grid": {
+        "n": 363,
+        "required": 67.47107438016528,
+        "limits": {
+          "plain": {
+            "gain": 69.1129476584022,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 65.54820936639119,
+            "minimumOutside": 2
+          },
+          "any": {
+            "gain": 102.65564738292011,
+            "minimumOutside": 0
+          }
+        },
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 243.5013774104683,
+              "gain": 34.08815426997245,
+              "harm": 1.4545454545454546,
+              "help": 35.54269972451791,
+              "changed": 77,
+              "cuts": 77,
+              "worse": 9,
+              "better": 66,
+              "severe": 2,
+              "major": 57,
+              "small": 7,
+              "smallHarm": 0.46831955922865015,
+              "further": 0,
+              "tie": 1,
+              "qualify": 77,
+              "down": 77,
+              "up": 0,
+              "versusFallback": 34.08815426997245,
+              "additionalDecrease": 0,
+              "additionalTie": 1,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 247.28099173553719,
+              "gain": 30.308539944903583,
+              "harm": 24.18732782369146,
+              "help": 54.49586776859504,
+              "changed": 288,
+              "cuts": 169,
+              "worse": 126,
+              "better": 160,
+              "severe": 38,
+              "major": 95,
+              "small": 88,
+              "smallHarm": 11.630853994490359,
+              "further": 0,
+              "tie": 1,
+              "qualify": 77,
+              "down": 77,
+              "up": 0,
+              "versusFallback": 20.330578512396695,
+              "additionalDecrease": 2,
+              "additionalTie": 2,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 246.4931129476584,
+              "gain": 31.096418732782368,
+              "harm": 1.3663911845730028,
+              "help": 32.46280991735537,
+              "changed": 67,
+              "cuts": 67,
+              "worse": 8,
+              "better": 58,
+              "severe": 2,
+              "major": 52,
+              "small": 6,
+              "smallHarm": 0.38016528925619836,
+              "further": 0,
+              "tie": 1,
+              "qualify": 67,
+              "down": 67,
+              "up": 0,
+              "versusFallback": 31.096418732782368,
+              "additionalDecrease": 0,
+              "additionalTie": 1,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 242.30027548209367,
+              "gain": 35.289256198347104,
+              "harm": 21.895316804407713,
+              "help": 57.184573002754824,
+              "changed": 277,
+              "cuts": 172,
+              "worse": 111,
+              "better": 165,
+              "severe": 39,
+              "major": 107,
+              "small": 72,
+              "smallHarm": 9.614325068870523,
+              "further": 0,
+              "tie": 1,
+              "qualify": 67,
+              "down": 67,
+              "up": 0,
+              "versusFallback": 16.661157024793386,
+              "additionalDecrease": 1,
+              "additionalTie": 3,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 363,
+        "required": 68.73427146854364,
+        "limits": {
+          "plain": {
+            "gain": 72.36064015850022,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 68.55858052280409,
+            "minimumOutside": 1
+          },
+          "any": {
+            "gain": 107.65478156214175,
+            "minimumOutside": 0
+          }
+        },
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 245.86991428759205,
+              "gain": 33.39753793994416,
+              "harm": 1.4268820506945348,
+              "help": 34.82441999063869,
+              "changed": 77,
+              "cuts": 77,
+              "worse": 9,
+              "better": 68,
+              "severe": 2,
+              "major": 57,
+              "small": 7,
+              "smallHarm": 0.5131653612375959,
+              "further": 1,
+              "tie": null,
+              "qualify": 77,
+              "down": 77,
+              "up": 0,
+              "versusFallback": 33.39753793994416,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 247.78084517294167,
+              "gain": 31.4866070545946,
+              "harm": 23.45839756132922,
+              "help": 54.945004615923835,
+              "changed": 363,
+              "cuts": 194,
+              "worse": 176,
+              "better": 187,
+              "severe": 20,
+              "major": 79,
+              "small": 156,
+              "smallHarm": 15.984833511010319,
+              "further": 1,
+              "tie": null,
+              "qualify": 77,
+              "down": 77,
+              "up": 0,
+              "versusFallback": 20.030591510917258,
+              "additionalDecrease": 2,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 248.695401121325,
+              "gain": 30.57205110621127,
+              "harm": 1.1974249123956677,
+              "help": 31.769476018606937,
+              "changed": 67,
+              "cuts": 67,
+              "worse": 7,
+              "better": 60,
+              "severe": 2,
+              "major": 52,
+              "small": 5,
+              "smallHarm": 0.283708222938729,
+              "further": 1,
+              "tie": null,
+              "qualify": 67,
+              "down": 67,
+              "up": 0,
+              "versusFallback": 30.57205110621127,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 242.91438305804152,
+              "gain": 36.35306916949476,
+              "harm": 21.60370648983766,
+              "help": 57.9567756593324,
+              "changed": 363,
+              "cuts": 210,
+              "worse": 159,
+              "better": 204,
+              "severe": 22,
+              "major": 92,
+              "small": 137,
+              "smallHarm": 14.069728423899242,
+              "further": 1,
+              "tie": null,
+              "qualify": 67,
+              "down": 67,
+              "up": 0,
+              "versusFallback": 16.22153512259172,
+              "additionalDecrease": 2,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "midLow": {
+      "grid": {
+        "n": 2902,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 171.7446588559614,
+              "gain": -7.638869745003446,
+              "harm": 8.180565127498276,
+              "help": 0.5416953824948312,
+              "changed": 145,
+              "cuts": 145,
+              "worse": 125,
+              "better": 19,
+              "severe": 107,
+              "major": 8,
+              "small": 18,
+              "smallHarm": 0.21157822191592005,
+              "further": 60,
+              "tie": 22,
+              "qualify": 145,
+              "down": 145,
+              "up": 0,
+              "versusFallback": -7.638869745003446,
+              "additionalDecrease": 60,
+              "additionalTie": 22,
+              "introduced": 60,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 163.17815299793247,
+              "gain": 0.9276361130254996,
+              "harm": 27.988973121984838,
+              "help": 28.916609235010338,
+              "changed": 2212,
+              "cuts": 1226,
+              "worse": 1002,
+              "better": 1207,
+              "severe": 359,
+              "major": 399,
+              "small": 643,
+              "smallHarm": 10.514128187456926,
+              "further": 118,
+              "tie": 77,
+              "qualify": 145,
+              "down": 145,
+              "up": 0,
+              "versusFallback": -7.720882150241213,
+              "additionalDecrease": 93,
+              "additionalTie": 26,
+              "introduced": 17,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 170.5144727773949,
+              "gain": -6.40868366643694,
+              "harm": 6.835975189524466,
+              "help": 0.4272915230875258,
+              "changed": 120,
+              "cuts": 120,
+              "worse": 104,
+              "better": 15,
+              "severe": 88,
+              "major": 6,
+              "small": 16,
+              "smallHarm": 0.1819434872501723,
+              "further": 46,
+              "tie": 22,
+              "qualify": 120,
+              "down": 120,
+              "up": 0,
+              "versusFallback": -6.40868366643694,
+              "additionalDecrease": 46,
+              "additionalTie": 22,
+              "introduced": 46,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 158.97553411440387,
+              "gain": 5.1302549965541,
+              "harm": 27.08959338387319,
+              "help": 32.219848380427294,
+              "changed": 2223,
+              "cuts": 1276,
+              "worse": 949,
+              "better": 1268,
+              "severe": 371,
+              "major": 467,
+              "small": 578,
+              "smallHarm": 9.409372846312888,
+              "further": 104,
+              "tie": 79,
+              "qualify": 120,
+              "down": 120,
+              "up": 0,
+              "versusFallback": -6.674017918676775,
+              "additionalDecrease": 77,
+              "additionalTie": 19,
+              "introduced": 14,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 2902,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 171.59146836882636,
+              "gain": -7.605947746976545,
+              "harm": 8.149229252841069,
+              "help": 0.5432815058645188,
+              "changed": 145,
+              "cuts": 145,
+              "worse": 126,
+              "better": 19,
+              "severe": 103,
+              "major": 5,
+              "small": 23,
+              "smallHarm": 0.3675035064048669,
+              "further": 60,
+              "tie": null,
+              "qualify": 145,
+              "down": 145,
+              "up": 0,
+              "versusFallback": -7.605947746976545,
+              "additionalDecrease": 60,
+              "additionalTie": null,
+              "introduced": 60,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 163.11031117742354,
+              "gain": 0.8752094444265843,
+              "harm": 27.977338735442277,
+              "help": 28.852548179868908,
+              "changed": 2902,
+              "cuts": 1558,
+              "worse": 1330,
+              "better": 1572,
+              "severe": 213,
+              "major": 186,
+              "small": 1117,
+              "smallHarm": 15.495096000001404,
+              "further": 159,
+              "tie": null,
+              "qualify": 145,
+              "down": 145,
+              "up": 0,
+              "versusFallback": -7.624722995339079,
+              "additionalDecrease": 90,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 170.30594312933653,
+              "gain": -6.320422507486826,
+              "harm": 6.768807866198857,
+              "help": 0.44838535871203233,
+              "changed": 120,
+              "cuts": 120,
+              "worse": 105,
+              "better": 15,
+              "severe": 85,
+              "major": 4,
+              "small": 20,
+              "smallHarm": 0.2995198751596093,
+              "further": 46,
+              "tie": null,
+              "qualify": 120,
+              "down": 120,
+              "up": 0,
+              "versusFallback": -6.320422507486826,
+              "additionalDecrease": 46,
+              "additionalTie": null,
+              "introduced": 46,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 158.74497488573365,
+              "gain": 5.240545736116089,
+              "harm": 27.32179103276753,
+              "help": 32.56233676888362,
+              "changed": 2902,
+              "cuts": 1612,
+              "worse": 1274,
+              "better": 1628,
+              "severe": 228,
+              "major": 265,
+              "small": 1046,
+              "smallHarm": 14.565837739330354,
+              "further": 152,
+              "tie": null,
+              "qualify": 120,
+              "down": 120,
+              "up": 0,
+              "versusFallback": -6.571617626023953,
+              "additionalDecrease": 74,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "grid": {
+        "n": 4118,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 130.60539096648859,
+              "gain": -1.2020398251578437,
+              "harm": 1.2020398251578437,
+              "help": 0,
+              "changed": 17,
+              "cuts": 17,
+              "worse": 17,
+              "better": 0,
+              "severe": 17,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 17,
+              "tie": 0,
+              "qualify": 17,
+              "down": 17,
+              "up": 0,
+              "versusFallback": -1.2020398251578437,
+              "additionalDecrease": 17,
+              "additionalTie": 0,
+              "introduced": 17,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 122.9108790675085,
+              "gain": 6.492472073822244,
+              "harm": 20.349198640116562,
+              "help": 26.841670713938804,
+              "changed": 2974,
+              "cuts": 1506,
+              "worse": 1319,
+              "better": 1649,
+              "severe": 294,
+              "major": 501,
+              "small": 1025,
+              "smallHarm": 11.668771248178727,
+              "further": 816,
+              "tie": 229,
+              "qualify": 17,
+              "down": 17,
+              "up": 0,
+              "versusFallback": -0.9713453132588636,
+              "additionalDecrease": 17,
+              "additionalTie": 0,
+              "introduced": 6,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 130.19256920835358,
+              "gain": -0.7892180670228266,
+              "harm": 0.7892180670228266,
+              "help": 0,
+              "changed": 11,
+              "cuts": 11,
+              "worse": 11,
+              "better": 0,
+              "severe": 11,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 11,
+              "tie": 0,
+              "qualify": 11,
+              "down": 11,
+              "up": 0,
+              "versusFallback": -0.7892180670228266,
+              "additionalDecrease": 11,
+              "additionalTie": 0,
+              "introduced": 11,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 119.65152986886838,
+              "gain": 9.75182127246236,
+              "harm": 20.542010684798445,
+              "help": 30.293831957260807,
+              "changed": 3089,
+              "cuts": 1542,
+              "worse": 1325,
+              "better": 1753,
+              "severe": 320,
+              "major": 606,
+              "small": 1005,
+              "smallHarm": 11.463331714424477,
+              "further": 804,
+              "tie": 236,
+              "qualify": 11,
+              "down": 11,
+              "up": 0,
+              "versusFallback": -0.6435162700339969,
+              "additionalDecrease": 11,
+              "additionalTie": 0,
+              "introduced": 2,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 4118,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 129.61106083922047,
+              "gain": -1.1689081846472702,
+              "harm": 1.1689081846472702,
+              "help": 0,
+              "changed": 17,
+              "cuts": 17,
+              "worse": 17,
+              "better": 0,
+              "severe": 17,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 17,
+              "tie": null,
+              "qualify": 17,
+              "down": 17,
+              "up": 0,
+              "versusFallback": -1.1689081846472702,
+              "additionalDecrease": 17,
+              "additionalTie": null,
+              "introduced": 17,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 122.0167022378838,
+              "gain": 6.425450416689413,
+              "harm": 20.559505399058807,
+              "help": 26.984955815748194,
+              "changed": 4118,
+              "cuts": 2108,
+              "worse": 1892,
+              "better": 2226,
+              "severe": 127,
+              "major": 225,
+              "small": 1765,
+              "smallHarm": 16.03678733130909,
+              "further": 1212,
+              "tie": null,
+              "qualify": 17,
+              "down": 17,
+              "up": 0,
+              "versusFallback": -0.9494374203324085,
+              "additionalDecrease": 17,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 129.19647282564716,
+              "gain": -0.7543201710739804,
+              "harm": 0.7543201710739804,
+              "help": 0,
+              "changed": 11,
+              "cuts": 11,
+              "worse": 11,
+              "better": 0,
+              "severe": 11,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 11,
+              "tie": null,
+              "qualify": 11,
+              "down": 11,
+              "up": 0,
+              "versusFallback": -0.7543201710739804,
+              "additionalDecrease": 11,
+              "additionalTie": null,
+              "introduced": 11,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 118.90609305341282,
+              "gain": 9.536059601160309,
+              "harm": 20.603495752864198,
+              "help": 30.13955535402453,
+              "changed": 4118,
+              "cuts": 2061,
+              "worse": 1819,
+              "better": 2299,
+              "severe": 145,
+              "major": 299,
+              "small": 1674,
+              "smallHarm": 15.760208757911643,
+              "further": 1150,
+              "tie": null,
+              "qualify": 11,
+              "down": 11,
+              "up": 0,
+              "versusFallback": -0.6212314667270693,
+              "additionalDecrease": 11,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "upper": {
+      "grid": {
+        "n": 1496,
+        "required": 20.86497326203208,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 230.4558823529412,
+              "gain": -0.13368983957219252,
+              "harm": 0.13368983957219252,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": 0,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.13368983957219252,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 223.36764705882354,
+              "gain": 6.954545454545454,
+              "harm": 21.155080213903744,
+              "help": 28.109625668449198,
+              "changed": 1068,
+              "cuts": 496,
+              "worse": 488,
+              "better": 580,
+              "severe": 124,
+              "major": 213,
+              "small": 364,
+              "smallHarm": 12.121657754010695,
+              "further": 463,
+              "tie": 34,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.1336898395721926,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 230.4558823529412,
+              "gain": -0.13368983957219252,
+              "harm": 0.13368983957219252,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": 0,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.13368983957219252,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 222.49866310160428,
+              "gain": 7.823529411764706,
+              "harm": 22.308823529411764,
+              "help": 30.13235294117647,
+              "changed": 1092,
+              "cuts": 505,
+              "worse": 493,
+              "better": 599,
+              "severe": 143,
+              "major": 224,
+              "small": 350,
+              "smallHarm": 11.552139037433156,
+              "further": 465,
+              "tie": 35,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.1336898395721926,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 1496,
+        "required": 20.76903525934081,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 230.0837323219789,
+              "gain": -0.1536804805468347,
+              "harm": 0.1536804805468347,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.1536804805468347,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 223.14082378389838,
+              "gain": 6.789228057533466,
+              "harm": 21.03114272350809,
+              "help": 27.820370781041554,
+              "changed": 1496,
+              "cuts": 713,
+              "worse": 713,
+              "better": 783,
+              "severe": 42,
+              "major": 96,
+              "small": 671,
+              "smallHarm": 17.55652440961396,
+              "further": 677,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.14834204596114997,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 230.0837323219789,
+              "gain": -0.1536804805468347,
+              "harm": 0.1536804805468347,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.1536804805468347,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 222.22188227348732,
+              "gain": 7.708169567944886,
+              "harm": 22.116219187462818,
+              "help": 29.82438875540767,
+              "changed": 1496,
+              "cuts": 713,
+              "worse": 703,
+              "better": 793,
+              "severe": 53,
+              "major": 113,
+              "small": 650,
+              "smallHarm": 17.436688383802807,
+              "further": 673,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.14731263333723366,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "grid": {
+        "n": 1058,
+        "required": 44.90359168241966,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 352.0396975425331,
+              "gain": 0,
+              "harm": 0,
+              "help": 0,
+              "changed": 0,
+              "cuts": 0,
+              "worse": 0,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 341.5009451795841,
+              "gain": 10.53875236294896,
+              "harm": 18.052930056710775,
+              "help": 28.591682419659737,
+              "changed": 719,
+              "cuts": 299,
+              "worse": 299,
+              "better": 420,
+              "severe": 76,
+              "major": 145,
+              "small": 223,
+              "smallHarm": 10.53875236294896,
+              "further": 299,
+              "tie": 0,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 352.0396975425331,
+              "gain": 0,
+              "harm": 0,
+              "help": 0,
+              "changed": 0,
+              "cuts": 0,
+              "worse": 0,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 340.0359168241966,
+              "gain": 12.003780718336484,
+              "harm": 18.47826086956522,
+              "help": 30.4820415879017,
+              "changed": 723,
+              "cuts": 298,
+              "worse": 298,
+              "better": 425,
+              "severe": 80,
+              "major": 160,
+              "small": 218,
+              "smallHarm": 10.302457466918714,
+              "further": 298,
+              "tie": 1,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": 0,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 1058,
+        "required": 45.23409377351044,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 352.1956936914315,
+              "gain": 0,
+              "harm": 0,
+              "help": 0,
+              "changed": 0,
+              "cuts": 0,
+              "worse": 0,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 341.5713436130212,
+              "gain": 10.624350078409998,
+              "harm": 17.066403743394226,
+              "help": 27.69075382180422,
+              "changed": 1058,
+              "cuts": 470,
+              "worse": 470,
+              "better": 588,
+              "severe": 21,
+              "major": 74,
+              "small": 449,
+              "smallHarm": 14.753402214303676,
+              "further": 469,
+              "tie": null,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 352.1956936914315,
+              "gain": 0,
+              "harm": 0,
+              "help": 0,
+              "changed": 0,
+              "cuts": 0,
+              "worse": 0,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 341.2802145014949,
+              "gain": 10.915479189936352,
+              "harm": 18.720519225261043,
+              "help": 29.635998415197417,
+              "changed": 1058,
+              "cuts": 468,
+              "worse": 468,
+              "better": 590,
+              "severe": 25,
+              "major": 81,
+              "small": 443,
+              "smallHarm": 15.800917243713032,
+              "further": 467,
+              "tie": null,
+              "qualify": 0,
+              "down": 0,
+              "up": 0,
+              "versusFallback": 0,
+              "additionalDecrease": 0,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "grid": {
+        "n": 10000,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 186.0478,
+              "gain": -0.8502,
+              "harm": 2.9418,
+              "help": 2.0916,
+              "changed": 268,
+              "cuts": 268,
+              "worse": 152,
+              "better": 113,
+              "severe": 127,
+              "major": 93,
+              "small": 25,
+              "smallHarm": 0.0784,
+              "further": 78,
+              "tie": 23,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -0.8502,
+              "additionalDecrease": 78,
+              "additionalTie": 23,
+              "introduced": 78,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 178.435,
+              "gain": 6.7626,
+              "harm": 22.595,
+              "help": 29.3576,
+              "changed": 7315,
+              "cuts": 3732,
+              "worse": 3252,
+              "better": 4052,
+              "severe": 897,
+              "major": 1385,
+              "small": 2355,
+              "smallHarm": 11.267,
+              "further": 1696,
+              "tie": 341,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -1.4734000000000007,
+              "additionalDecrease": 113,
+              "additionalTie": 28,
+              "introduced": 24,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 185.6544,
+              "gain": -0.4568,
+              "harm": 2.3784,
+              "help": 1.9216,
+              "changed": 225,
+              "cuts": 225,
+              "worse": 124,
+              "better": 99,
+              "severe": 102,
+              "major": 84,
+              "small": 22,
+              "smallHarm": 0.0666,
+              "further": 58,
+              "tie": 23,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -0.4568,
+              "additionalDecrease": 58,
+              "additionalTie": 23,
+              "introduced": 58,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 175.3774,
+              "gain": 9.8202,
+              "harm": 22.5328,
+              "help": 32.353,
+              "changed": 7456,
+              "cuts": 3829,
+              "worse": 3192,
+              "better": 4246,
+              "severe": 959,
+              "major": 1598,
+              "small": 2233,
+              "smallHarm": 10.6684,
+              "further": 1671,
+              "tie": 352,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -1.1877999999999993,
+              "additionalDecrease": 90,
+              "additionalTie": 22,
+              "introduced": 17,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 10000,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 185.6357573531888,
+              "gain": -0.8433740094461782,
+              "harm": 2.9210491379422425,
+              "help": 2.0776751284960637,
+              "changed": 268,
+              "cuts": 268,
+              "worse": 153,
+              "better": 115,
+              "severe": 123,
+              "major": 90,
+              "small": 30,
+              "smallHarm": 0.12527742017161714,
+              "further": 79,
+              "tie": null,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -0.8433740094461782,
+              "additionalDecrease": 79,
+              "additionalTie": null,
+              "introduced": 79,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 178.01794931603317,
+              "gain": 6.774434027709397,
+              "harm": 22.524514232094386,
+              "help": 29.298948259803748,
+              "changed": 10000,
+              "cuts": 5083,
+              "worse": 4604,
+              "better": 5396,
+              "severe": 426,
+              "major": 692,
+              "small": 4178,
+              "smallHarm": 15.95309059779545,
+              "further": 2518,
+              "tie": null,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -1.4359852664524482,
+              "additionalDecrease": 110,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 185.22281647606346,
+              "gain": -0.4304331323206574,
+              "harm": 2.3413942134289436,
+              "help": 1.9109610811082849,
+              "changed": 225,
+              "cuts": 225,
+              "worse": 124,
+              "better": 101,
+              "severe": 99,
+              "major": 82,
+              "small": 25,
+              "smallHarm": 0.09721927626399449,
+              "further": 59,
+              "tie": null,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -0.4304331323206574,
+              "additionalDecrease": 59,
+              "additionalTie": null,
+              "introduced": 59,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 175.11780617182538,
+              "gain": 9.674577171917838,
+              "harm": 22.620141497589437,
+              "help": 32.29471866950721,
+              "changed": 10000,
+              "cuts": 5103,
+              "worse": 4447,
+              "better": 5553,
+              "severe": 475,
+              "major": 881,
+              "small": 3972,
+              "smallHarm": 15.603038890925705,
+              "further": 2443,
+              "tie": null,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -1.1598512133661352,
+              "additionalDecrease": 88,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "under2000": {
+      "grid": {
+        "n": 8942,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 166.40796242451353,
+              "gain": -0.9507940058152539,
+              "harm": 3.289868038470141,
+              "help": 2.339074032654887,
+              "changed": 268,
+              "cuts": 268,
+              "worse": 152,
+              "better": 113,
+              "severe": 127,
+              "major": 93,
+              "small": 25,
+              "smallHarm": 0.08767613509282039,
+              "further": 78,
+              "tie": 23,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -0.9507940058152539,
+              "additionalDecrease": 78,
+              "additionalTie": 23,
+              "introduced": 78,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 159.14135540147618,
+              "gain": 6.315813017222098,
+              "harm": 23.132408857078953,
+              "help": 29.44822187430105,
+              "changed": 6596,
+              "cuts": 3433,
+              "worse": 2953,
+              "better": 3632,
+              "severe": 821,
+              "major": 1240,
+              "small": 2132,
+              "smallHarm": 11.353164840080519,
+              "further": 1397,
+              "tie": 341,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -1.647729814359204,
+              "additionalDecrease": 113,
+              "additionalTie": 28,
+              "introduced": 24,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 165.96801610377992,
+              "gain": -0.5108476850816372,
+              "harm": 2.6598076492954594,
+              "help": 2.1489599642138226,
+              "changed": 225,
+              "cuts": 225,
+              "worse": 124,
+              "better": 99,
+              "severe": 102,
+              "major": 84,
+              "small": 22,
+              "smallHarm": 0.0744799821069112,
+              "further": 58,
+              "tie": 23,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -0.5108476850816372,
+              "additionalDecrease": 58,
+              "additionalTie": 23,
+              "introduced": 58,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 155.89532543055245,
+              "gain": 9.561842988145829,
+              "harm": 23.012525162156116,
+              "help": 32.57436815030194,
+              "changed": 6733,
+              "cuts": 3531,
+              "worse": 2894,
+              "better": 3821,
+              "severe": 879,
+              "major": 1438,
+              "small": 2015,
+              "smallHarm": 10.711697606799374,
+              "further": 1373,
+              "tie": 351,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -1.3283381793782159,
+              "additionalDecrease": 90,
+              "additionalTie": 22,
+              "introduced": 17,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 8942,
+        "required": 0,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 165.92871053526628,
+              "gain": -0.9431603773721519,
+              "harm": 3.2666619748850843,
+              "help": 2.323501597512932,
+              "changed": 268,
+              "cuts": 268,
+              "worse": 153,
+              "better": 115,
+              "severe": 123,
+              "major": 90,
+              "small": 30,
+              "smallHarm": 0.14010000019192254,
+              "further": 79,
+              "tie": null,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -0.9431603773721519,
+              "additionalDecrease": 79,
+              "additionalTie": null,
+              "introduced": 79,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 158.6666306886327,
+              "gain": 6.318919469261483,
+              "harm": 23.170307219909713,
+              "help": 29.489226689171183,
+              "changed": 8942,
+              "cuts": 4613,
+              "worse": 4134,
+              "better": 4808,
+              "severe": 405,
+              "major": 618,
+              "small": 3729,
+              "smallHarm": 16.09503538752195,
+              "further": 2049,
+              "tie": null,
+              "qualify": 268,
+              "down": 268,
+              "up": 0,
+              "versusFallback": -1.6058882425100096,
+              "additionalDecrease": 110,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 165.46691129893725,
+              "gain": -0.4813611410430076,
+              "harm": 2.6184234102314288,
+              "help": 2.13706226918842,
+              "changed": 225,
+              "cuts": 225,
+              "worse": 124,
+              "better": 101,
+              "severe": 99,
+              "major": 82,
+              "small": 25,
+              "smallHarm": 0.10872207142025775,
+              "further": 59,
+              "tie": null,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -0.4813611410430076,
+              "additionalDecrease": 59,
+              "additionalTie": null,
+              "introduced": 59,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 155.45779409255934,
+              "gain": 9.527756065335009,
+              "harm": 23.08153719923598,
+              "help": 32.60929326457093,
+              "changed": 8942,
+              "cuts": 4635,
+              "worse": 3979,
+              "better": 4963,
+              "severe": 450,
+              "major": 800,
+              "small": 3529,
+              "smallHarm": 15.579626310155255,
+              "further": 1976,
+              "tie": null,
+              "qualify": 225,
+              "down": 225,
+              "up": 0,
+              "versusFallback": -1.2970825468197091,
+              "additionalDecrease": 88,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    },
+    "upperAll": {
+      "grid": {
+        "n": 2554,
+        "required": 30.823022709475325,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 280.82223962411905,
+              "gain": -0.07830853563038372,
+              "harm": 0.07830853563038372,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": 0,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.07830853563038372,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 272.3046202036022,
+              "gain": 8.439310884886453,
+              "harm": 19.870007830853563,
+              "help": 28.309318715740016,
+              "changed": 1787,
+              "cuts": 795,
+              "worse": 787,
+              "better": 1000,
+              "severe": 200,
+              "major": 358,
+              "small": 587,
+              "smallHarm": 11.465935787000783,
+              "further": 762,
+              "tie": 34,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.07830853563038431,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 280.82223962411905,
+              "gain": -0.07830853563038372,
+              "harm": 0.07830853563038372,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": 0,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.07830853563038372,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 271.18872357086923,
+              "gain": 9.55520751761942,
+              "harm": 20.722004698512137,
+              "help": 30.27721221613156,
+              "changed": 1815,
+              "cuts": 803,
+              "worse": 791,
+              "better": 1024,
+              "severe": 223,
+              "major": 384,
+              "small": 568,
+              "smallHarm": 11.034455755677369,
+              "further": 763,
+              "tie": 36,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.07830853563038431,
+              "additionalDecrease": 1,
+              "additionalTie": 0,
+              "introduced": 1,
+              "resolved": 0
+            }
+          }
+        }
+      },
+      "raw": {
+        "n": 2554,
+        "required": 30.903738433965145,
+        "limits": null,
+        "scores": {
+          "plain": {
+            "restricted": {
+              "mae": 280.66887528551854,
+              "gain": -0.09001801053174029,
+              "harm": 0.09001801053174029,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.09001801053174029,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 272.2009216614285,
+              "gain": 8.377935613558277,
+              "harm": 19.38874106299107,
+              "help": 27.766676676549338,
+              "changed": 2554,
+              "cuts": 1183,
+              "worse": 1183,
+              "better": 1371,
+              "severe": 63,
+              "major": 170,
+              "small": 1120,
+              "smallHarm": 16.395325003725834,
+              "further": 1146,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.08689103396941711,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          },
+          "pace": {
+            "restricted": {
+              "mae": 280.66887528551854,
+              "gain": -0.09001801053174029,
+              "harm": 0.09001801053174029,
+              "help": 0,
+              "changed": 1,
+              "cuts": 1,
+              "worse": 1,
+              "better": 0,
+              "severe": 1,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 1,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.09001801053174029,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 1,
+              "resolved": 0
+            },
+            "hybrid": {
+              "mae": 271.5420527892398,
+              "gain": 9.036804485747142,
+              "harm": 20.709543165532715,
+              "help": 29.74634765127988,
+              "changed": 2554,
+              "cuts": 1181,
+              "worse": 1171,
+              "better": 1383,
+              "severe": 78,
+              "major": 194,
+              "small": 1093,
+              "smallHarm": 16.75906666641244,
+              "further": 1140,
+              "tie": null,
+              "qualify": 1,
+              "down": 1,
+              "up": 0,
+              "versusFallback": -0.08628805774177728,
+              "additionalDecrease": 1,
+              "additionalTie": null,
+              "introduced": 0,
+              "resolved": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "ci": {
+    "restricted": {
+      "below": {
+        "plain": {
+          "gain": {
+            "mean": 102.25396825396825,
+            "lower": 72.22222222222223,
+            "upper": 131.61904761904762
+          },
+          "harm": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "additional": {
+            "mean": 84,
+            "lower": 60.857142857142854,
+            "upper": 107.55555555555556
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 98.28571428571429,
+            "lower": 68.12698412698413,
+            "upper": 128.44444444444446
+          },
+          "harm": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "additional": {
+            "mean": 72.0952380952381,
+            "lower": 45.904761904761905,
+            "upper": 98.28571428571429
+          }
+        }
+      },
+      "lower": {
+        "plain": {
+          "gain": {
+            "mean": 34.08815426997245,
+            "lower": 25.53168044077135,
+            "upper": 43.20661157024794
+          },
+          "harm": {
+            "mean": 1.4545454545454546,
+            "lower": 0.29201101928374656,
+            "upper": 3.090909090909091
+          },
+          "additional": {
+            "mean": 24.110192837465565,
+            "lower": 15.15702479338843,
+            "upper": 32.86501377410468
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 31.096418732782368,
+            "lower": 22.68870523415978,
+            "upper": 39.955922865013775
+          },
+          "harm": {
+            "mean": 1.3663911845730028,
+            "lower": 0.23140495867768596,
+            "upper": 2.975206611570248
+          },
+          "additional": {
+            "mean": 12.46831955922865,
+            "lower": 3.553719008264463,
+            "upper": 21.322314049586776
+          }
+        }
+      },
+      "midLow": {
+        "plain": {
+          "gain": {
+            "mean": -7.638869745003446,
+            "lower": -9.293590627153687,
+            "upper": -6.123363197794625
+          },
+          "harm": {
+            "mean": 8.180565127498276,
+            "lower": 6.670572019297037,
+            "upper": 9.830461750516886
+          },
+          "additional": {
+            "mean": -16.28738800827016,
+            "lower": -19.035148173673328,
+            "upper": -13.454169538249483
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": -6.40868366643694,
+            "lower": -7.9565816678153,
+            "upper": -5.0241212956581665
+          },
+          "harm": {
+            "mean": 6.835975189524466,
+            "lower": 5.4631288766368025,
+            "upper": 8.369400413507925
+          },
+          "additional": {
+            "mean": -18.212956581667815,
+            "lower": -20.982081323225362,
+            "upper": -15.33907649896623
+          }
+        }
+      },
+      "midHigh": {
+        "plain": {
+          "gain": {
+            "mean": -1.2020398251578437,
+            "lower": -1.8091306459446332,
+            "upper": -0.6435162700339971
+          },
+          "harm": {
+            "mean": 1.2020398251578437,
+            "lower": 0.6435162700339971,
+            "upper": 1.8091306459446332
+          },
+          "additional": {
+            "mean": -8.66585721223895,
+            "lower": -10.5891209324915,
+            "upper": -6.732880038853812
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": -0.7892180670228266,
+            "lower": -1.3113161728994658,
+            "upper": -0.33997085964060225
+          },
+          "harm": {
+            "mean": 0.7892180670228266,
+            "lower": 0.33997085964060225,
+            "upper": 1.3113161728994658
+          },
+          "additional": {
+            "mean": -11.184555609519185,
+            "lower": -13.241379310344827,
+            "upper": -9.121418164157358
+          }
+        }
+      },
+      "upper": {
+        "plain": {
+          "gain": {
+            "mean": -0.13368983957219252,
+            "lower": -0.40106951871657753,
+            "upper": 0
+          },
+          "harm": {
+            "mean": 0.13368983957219252,
+            "lower": 0,
+            "upper": 0.40106951871657753
+          },
+          "additional": {
+            "mean": -7.221925133689839,
+            "lower": -10.340909090909092,
+            "upper": -3.9879679144385025
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": -0.13368983957219252,
+            "lower": -0.40106951871657753,
+            "upper": 0
+          },
+          "harm": {
+            "mean": 0.13368983957219252,
+            "lower": 0,
+            "upper": 0.40106951871657753
+          },
+          "additional": {
+            "mean": -8.090909090909092,
+            "lower": -11.506684491978609,
+            "upper": -4.676470588235294
+          }
+        }
+      },
+      "high": {
+        "plain": {
+          "gain": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "harm": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "additional": {
+            "mean": -10.53875236294896,
+            "lower": -14.272211720226844,
+            "upper": -6.947069943289225
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "harm": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "additional": {
+            "mean": -12.003780718336484,
+            "lower": -15.973534971644613,
+            "upper": -8.2703213610586
+          }
+        }
+      },
+      "general": {
+        "plain": {
+          "gain": {
+            "mean": -0.8502,
+            "lower": -1.4912,
+            "upper": -0.2132
+          },
+          "harm": {
+            "mean": 2.9418,
+            "lower": 2.444,
+            "upper": 3.4634
+          },
+          "additional": {
+            "mean": -9.0862,
+            "lower": -10.4218,
+            "upper": -7.7338
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": -0.4568,
+            "lower": -1.0654,
+            "upper": 0.1218
+          },
+          "harm": {
+            "mean": 2.3784,
+            "lower": 1.9248,
+            "upper": 2.8708
+          },
+          "additional": {
+            "mean": -11.4648,
+            "lower": -12.863,
+            "upper": -10.0516
+          }
+        }
+      },
+      "under2000": {
+        "plain": {
+          "gain": {
+            "mean": -0.9507940058152539,
+            "lower": -1.667635875643033,
+            "upper": -0.23842540818608812
+          },
+          "harm": {
+            "mean": 3.289868038470141,
+            "lower": 2.7331693133527177,
+            "upper": 3.873182733169313
+          },
+          "additional": {
+            "mean": -8.914336837396556,
+            "lower": -10.298143592037576,
+            "upper": -7.467009617535227
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": -0.5108476850816372,
+            "lower": -1.1914560501006486,
+            "upper": 0.13621113844777455
+          },
+          "harm": {
+            "mean": 2.6598076492954594,
+            "lower": 2.152538581972713,
+            "upper": 3.210467456944755
+          },
+          "additional": {
+            "mean": -11.40102885260568,
+            "lower": -12.85864459852382,
+            "upper": -9.914560501006486
+          }
+        }
+      },
+      "upperAll": {
+        "plain": {
+          "gain": {
+            "mean": -0.07830853563038372,
+            "lower": -0.23492560689115113,
+            "upper": 0
+          },
+          "harm": {
+            "mean": 0.07830853563038372,
+            "lower": 0,
+            "upper": 0.23492560689115113
+          },
+          "additional": {
+            "mean": -8.59592795614722,
+            "lower": -10.99608457321848,
+            "upper": -6.192638997650744
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": -0.07830853563038372,
+            "lower": -0.23492560689115113,
+            "upper": 0
+          },
+          "harm": {
+            "mean": 0.07830853563038372,
+            "lower": 0,
+            "upper": 0.23492560689115113
+          },
+          "additional": {
+            "mean": -9.711824588880187,
+            "lower": -12.25293657008614,
+            "upper": -7.245105716523101
+          }
+        }
+      }
+    },
+    "hybrid": {
+      "below": {
+        "plain": {
+          "gain": {
+            "mean": 89.55555555555556,
+            "lower": 53.96825396825397,
+            "upper": 123.80952380952381
+          },
+          "harm": {
+            "mean": 22.22222222222222,
+            "lower": 12.698412698412698,
+            "upper": 33.333333333333336
+          },
+          "additional": {
+            "mean": 71.3015873015873,
+            "lower": 50,
+            "upper": 94.19047619047619
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 94.31746031746032,
+            "lower": 58.73015873015873,
+            "upper": 128.85714285714286
+          },
+          "harm": {
+            "mean": 19.841269841269842,
+            "lower": 11.11111111111111,
+            "upper": 30.952380952380953
+          },
+          "additional": {
+            "mean": 68.12698412698413,
+            "lower": 46.44444444444444,
+            "upper": 90.47619047619048
+          }
+        }
+      },
+      "lower": {
+        "plain": {
+          "gain": {
+            "mean": 30.308539944903583,
+            "lower": 19.40495867768595,
+            "upper": 41.476584022038566
+          },
+          "harm": {
+            "mean": 24.18732782369146,
+            "lower": 20.27548209366391,
+            "upper": 28.39669421487603
+          },
+          "additional": {
+            "mean": 20.330578512396695,
+            "lower": 13.928374655647383,
+            "upper": 26.898071625344354
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 35.289256198347104,
+            "lower": 24.578512396694215,
+            "upper": 46.18732782369146
+          },
+          "harm": {
+            "mean": 21.895316804407713,
+            "lower": 18.115702479338843,
+            "upper": 25.94490358126722
+          },
+          "additional": {
+            "mean": 16.66115702479339,
+            "lower": 11.068870523415978,
+            "upper": 22.46831955922865
+          }
+        }
+      },
+      "midLow": {
+        "plain": {
+          "gain": {
+            "mean": 0.9276361130254996,
+            "lower": -1.912474155754652,
+            "upper": 3.8056512749827704
+          },
+          "harm": {
+            "mean": 27.988973121984838,
+            "lower": 26.09579600275672,
+            "upper": 29.96829772570641
+          },
+          "additional": {
+            "mean": -7.720882150241213,
+            "lower": -9.22329427980703,
+            "upper": -6.299104066161268
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 5.1302549965541,
+            "lower": 2.162646450723639,
+            "upper": 8.075120606478292
+          },
+          "harm": {
+            "mean": 27.08959338387319,
+            "lower": 25.17436250861475,
+            "upper": 28.988973121984838
+          },
+          "additional": {
+            "mean": -6.674017918676775,
+            "lower": -8.080634045485871,
+            "upper": -5.3480358373535495
+          }
+        }
+      },
+      "midHigh": {
+        "plain": {
+          "gain": {
+            "mean": 6.492472073822244,
+            "lower": 4.539582321515299,
+            "upper": 8.475473530840214
+          },
+          "harm": {
+            "mean": 20.349198640116562,
+            "lower": 19.211267605633804,
+            "upper": 21.496843127731907
+          },
+          "additional": {
+            "mean": -0.9713453132588635,
+            "lower": -1.481301602719767,
+            "upper": -0.5220981058766392
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 9.75182127246236,
+            "lower": 7.673627974745022,
+            "upper": 11.833899951432734
+          },
+          "harm": {
+            "mean": 20.542010684798445,
+            "lower": 19.43322000971345,
+            "upper": 21.678484701311316
+          },
+          "additional": {
+            "mean": -0.6435162700339971,
+            "lower": -1.056338028169014,
+            "upper": -0.26711996114618747
+          }
+        }
+      },
+      "upper": {
+        "plain": {
+          "gain": {
+            "mean": 6.954545454545454,
+            "lower": 3.728609625668449,
+            "upper": 10.397058823529411
+          },
+          "harm": {
+            "mean": 21.155080213903744,
+            "lower": 19.426470588235293,
+            "upper": 22.879679144385026
+          },
+          "additional": {
+            "mean": -0.13368983957219252,
+            "lower": -0.40106951871657753,
+            "upper": 0
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 7.823529411764706,
+            "lower": 4.31283422459893,
+            "upper": 11.381016042780749
+          },
+          "harm": {
+            "mean": 22.308823529411764,
+            "lower": 20.483957219251337,
+            "upper": 24.247326203208555
+          },
+          "additional": {
+            "mean": -0.13368983957219252,
+            "lower": -0.40106951871657753,
+            "upper": 0
+          }
+        }
+      },
+      "high": {
+        "plain": {
+          "gain": {
+            "mean": 10.53875236294896,
+            "lower": 6.8998109640831755,
+            "upper": 14.224952741020793
+          },
+          "harm": {
+            "mean": 18.052930056710775,
+            "lower": 16.20982986767486,
+            "upper": 19.99054820415879
+          },
+          "additional": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 12.003780718336484,
+            "lower": 8.2703213610586,
+            "upper": 15.973534971644613
+          },
+          "harm": {
+            "mean": 18.47826086956522,
+            "lower": 16.493383742911153,
+            "upper": 20.46313799621928
+          },
+          "additional": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          }
+        }
+      },
+      "general": {
+        "plain": {
+          "gain": {
+            "mean": 6.7626,
+            "lower": 5.3822,
+            "upper": 8.1316
+          },
+          "harm": {
+            "mean": 22.595,
+            "lower": 21.7674,
+            "upper": 23.4386
+          },
+          "additional": {
+            "mean": -1.4734,
+            "lower": -2.0252,
+            "upper": -0.9382
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 9.8202,
+            "lower": 8.3698,
+            "upper": 11.2562
+          },
+          "harm": {
+            "mean": 22.5328,
+            "lower": 21.7314,
+            "upper": 23.3544
+          },
+          "additional": {
+            "mean": -1.1878,
+            "lower": -1.6868,
+            "upper": -0.6956
+          }
+        }
+      },
+      "under2000": {
+        "plain": {
+          "gain": {
+            "mean": 6.315813017222098,
+            "lower": 4.8045180049206,
+            "upper": 7.757101319615298
+          },
+          "harm": {
+            "mean": 23.132408857078953,
+            "lower": 22.244240662044284,
+            "upper": 24.042719749496758
+          },
+          "additional": {
+            "mean": -1.6477298143592038,
+            "lower": -2.2648177141579064,
+            "upper": -1.0492059941847462
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 9.561842988145829,
+            "lower": 7.999329009170208,
+            "upper": 11.102214269738313
+          },
+          "harm": {
+            "mean": 23.012525162156116,
+            "lower": 22.152314918362784,
+            "upper": 23.902035338850368
+          },
+          "additional": {
+            "mean": -1.3283381793782152,
+            "lower": -1.8863788861552226,
+            "upper": -0.7779020353388504
+          }
+        }
+      },
+      "upperAll": {
+        "plain": {
+          "gain": {
+            "mean": 8.439310884886453,
+            "lower": 6.032889584964761,
+            "upper": 10.874706342991386
+          },
+          "harm": {
+            "mean": 19.870007830853563,
+            "lower": 18.57948316366484,
+            "upper": 21.164447924823804
+          },
+          "additional": {
+            "mean": -0.07830853563038372,
+            "lower": -0.23492560689115113,
+            "upper": 0
+          }
+        },
+        "pace": {
+          "gain": {
+            "mean": 9.55520751761942,
+            "lower": 6.985904463586531,
+            "upper": 12.20203602192639
+          },
+          "harm": {
+            "mean": 20.722004698512137,
+            "lower": 19.35708692247455,
+            "upper": 22.103367267032105
+          },
+          "additional": {
+            "mean": -0.07830853563038372,
+            "lower": -0.23492560689115113,
+            "upper": 0
+          }
+        }
+      }
+    }
+  }
+}
