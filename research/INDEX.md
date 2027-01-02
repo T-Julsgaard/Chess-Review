@@ -405,6 +405,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E448 | [Early feedback without an estimate](experiments/E448-early-feedback/RESULT.md) | diagnostic | D025 June fit and calibration | At 800–999 exact tactical evidence matched 22/94, 15/89 and 29/112 selected moves. Higher than same-game controls but below half. |
 | E449 | [Deeper feedback verification](experiments/E449-deeper-feedback/RESULT.md) | diagnostic | D025 June fit and calibration | Both engines retained 960/1,318 severe losses and 1,283 at 0.20. No selected move became best. The primary severity gate failed. |
 | E450 | [Severity crossing decomposition](experiments/E450-severity-crossings/RESULT.md) | diagnostic | D025 June fit and calibration | In 261/267 SF19-only severe losses, SF18 missed only the centipawn curve. The engines recommended the same move in 220/267. |
+| E451 | [WDL-only early selection](experiments/E451-wdl-switch/plan.md) | registered | D025 June fit and calibration | Compare extra and displaced feedback with same-game controls and 250k checks by both engines. |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
