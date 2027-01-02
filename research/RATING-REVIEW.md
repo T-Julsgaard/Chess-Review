@@ -678,6 +678,13 @@ for E499 recipients. Clock details alone helped 721 but lowered 153
 already low or equal estimates at 1400–1799. Reject the combined
 inputs for this second decision.
 
+[E502](experiments/E502-rank-quotas/RESULT.md) found that even perfect selection within displayed
+rank and time control loses at least 2.64 displayed points per eligible
+player at 1400–1799. Relaxing rank alone reduces unavoidable harmful
+cuts there from 63 to four. The hindsight assignment with permission
+to skip cuts preserves both beginner first-step gains. This still needs
+a prediction rule.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

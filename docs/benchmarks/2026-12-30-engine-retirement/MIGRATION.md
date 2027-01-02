@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E502](../../../research/experiments/E502-rank-quotas/RESULT.md) rules out retaining the same count of first cuts
+  per displayed rank and control. Even with the actual answers, 455
+  of 1,247 would need skipping to protect each player on both scales.
+  Removing the rank constraint alone brings this to 82.
+
 * [E501](../../../research/experiments/E501-fixed-action/RESULT.md) confirms that adding the original move aggregates to
   the first-step model hurt prediction. The best timed downward point
   estimate used extra clock features alone and still hurt 1400–1799.
