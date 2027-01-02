@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E427](../../../research/experiments/E427-july-raw-evidence/RESULT.md) found the primary within-display signal inconclusive on
+  897 disjoint July pairs. The fixed rule worsened 987 of 1,885
+  timed raises. Keep the extension unchanged.
+
 * [E426](../../../research/experiments/E426-raw-evidence/RESULT.md) found modest raw rank information within matching
   displays. A full raise on positive remainder failed both beginner
   requirements and worsened 1000–1399.

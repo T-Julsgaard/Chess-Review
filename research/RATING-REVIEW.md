@@ -223,6 +223,11 @@ On 1,233 disjoint timed pairs it saved 4.75 points per pair above
 random assignment. Broader matching was inconclusive. The individual
 rule fell to gains of 55 and 27 for beginners and cost 6 at 1000–1399.
 
+[E427 did not confirm the primary raw rank signal on July players](experiments/E427-july-raw-evidence/RESULT.md).
+All three timed intervals included chance or zero. The fixed rule
+raised 1,885 displays and worsened 987. It cost 2.48 points per
+player versus keeping the earlier history decision.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
