@@ -1,0 +1,22 @@
+{
+  "input": "cea5f220359b4b1e4fe692fefe72ab3ff45fa7ec32a0de8b79de82601d1a094e",
+  "decision": "99e820d18d0527674677d53598d95a01138e15dab0d9c857e41f6b181d56abb4",
+  "summary": {
+    "counts": {
+      "below": 62,
+      "lower": 359,
+      "midLow": 2878,
+      "midHigh": 4083,
+      "upper": 1487,
+      "high": 1054
+    },
+    "sizes": {
+      "plain": 3537,
+      "pace": 3490
+    },
+    "models": "9f077e630342523eca5d767f1da639a526bd5dad7125bacfb274e098a6578a56"
+  },
+  "proof": "09d4246be9b8d22dc188f9dffe0f9b743b34d65c5c2459e769185ffffa347aa2",
+  "rankModel": "4162d9612518361c2c4fb968345a5d2823ee9e05197d947afe736af939f380dd",
+  "replicate": true
+}
