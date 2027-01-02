@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E501](../../../research/experiments/E501-fixed-action/RESULT.md) confirms that adding the original move aggregates to
+  the first-step model hurt prediction. The best timed downward point
+  estimate used extra clock features alone and still hurt 1400–1799.
+  No new engine searches or runtime changes.
+
 * [E500 local choices](../../../research/experiments/E500-local-choices/RESULT.md) increased error by 0.93 with
   timing and 0.54 without versus E499. Both versions missed both
   intermediate goals. No training tables were packaged.

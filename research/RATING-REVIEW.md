@@ -671,6 +671,13 @@ Holding the decisions and their sizes fixed, redistributing them
 among comparable players gave a 2.00-point gain over rank versus
 1.94 for the actual model. Close this lookup approach.
 
+[E501](experiments/E501-fixed-action/RESULT.md) held the first step to 50 points and matched the
+number of recipients. On 3,519 eligible histories timed decreases
+with all details helped 685 and hurt 560, compared with 712 and 532
+for E499 recipients. Clock details alone helped 721 but lowered 153
+already low or equal estimates at 1400–1799. Reject the combined
+inputs for this second decision.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
