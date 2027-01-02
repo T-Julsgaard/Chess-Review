@@ -143,6 +143,11 @@ export function deferred() {
 
 export async function settle() { for (let i = 0; i < 12; i++) await Promise.resolve(); }
 
-export function fakeEngine(analyse = async () => ({ score: { cp: 0 }, bestmove: 'e2e4', lines: [] })) {
+export function fakeEngine(analyse = async (fen,depth,count) => {
+  if (!(count > 1)) return {score:{cp:0},bestmove:'e2e4',lines:[]};
+  const lines = new Chess(fen).moves({verbose:true}).slice(0,count).map((move,i) =>
+    ({score:{cp:0},pv:move.lan,depth,multipv:i+1,bound:'exact'}));
+  return {score:{cp:0},bestmove:lines[0]?.pv,lines};
+}) {
   return { dead: false, analyse, async setOptions() {}, stop() {}, cancelPending() {}, terminate() { this.dead = true; } };
 }

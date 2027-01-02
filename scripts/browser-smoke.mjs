@@ -99,7 +99,7 @@ try {
   };
   const assertModern=preferences=>{
     const settings=preferences.settings;
-    if(settings.uiSetup!=='modern'||settings.uiSetupBase!=='modern'||settings.engineLines!==1||settings.classifyLines!==1||preferences.layoutMode!=='custom')throw Error('Modern defaults missing');
+    if(settings.uiSetup!=='modern'||settings.uiSetupBase!=='modern'||settings.enginePath!=='sf19lite'||settings.engineLines!==2||settings.classifyLines!==2||preferences.layoutMode!=='custom')throw Error('Modern defaults missing');
     for(const [key,value]of Object.entries(UI_SETUPS.modern.designs))if(settings[key]!==value)throw Error('Modern design missing: '+key);
     for(const [key,box]of Object.entries(MODERN_LAYOUT))for(const [property,value]of Object.entries(box)){
       if(!(Math.abs(preferences.layout[key]?.[property]-value)<=1e-6))throw Error('Modern layout mismatch: '+key+'.'+property+' '+preferences.layout[key]?.[property]+' instead of '+value);
@@ -145,6 +145,7 @@ try {
     let saved;
     for(let i=0;i<250;i++){await wait(100);saved=(await browserAPI.storage.local.get('analysis:'+id))['analysis:'+id];if(saved)break;}
     if(!saved||saved.engineBuild!==key||saved.evals.length!==23||!saved.evals.every(Boolean))throw Error('Review did not complete with '+key+': '+frame.contentDocument?.body?.innerText?.slice(-1200));
+    if(!saved.bests.every(root=>root.annotationSearch?.result.lines.length===2))throw Error('Missing alternatives at first save for '+key);
     const board=frame.contentDocument.querySelector('.board');if(!board)throw Error('Board missing');
     const doc=frame.contentDocument;
     if(typeof frame.contentWindow.navigator.locks?.request!=='function')throw Error('Cross-tab library locks unavailable');
@@ -336,13 +337,13 @@ try {
   // Simulate upgrading a 0.3.0 user to 0.4.0 against real browser storage and render the
   // resulting defaults. Existing engine tests above also populate saved games. Without the
   // new-install marker this is an updating user, who never gets the intro tour.
-  await browserAPI.storage.local.remove(['settingsResetFor040','introTour:seen','introTour:explanationsPending','introTour:newInstall','learningAnnouncement:puzzles:seen','learningAnnouncement:puzzles:disabled']);
+  await browserAPI.storage.local.remove(['settingsResetFor040','stockfish19LinesV1','introTour:seen','introTour:explanationsPending','introTour:newInstall','learningAnnouncement:puzzles:seen','learningAnnouncement:puzzles:disabled']);
   localStorage.removeItem('introTour:seen');localStorage.removeItem('learningAnnouncement:puzzles:seen');localStorage.removeItem('learningAnnouncement:puzzles:disabled');
   const resetJob={pgn:'1. e4 e5 *',meta:{gameId:'reset-smoke'},source:'pgn'};
   const library=(await browserAPI.storage.local.get('library')).library;
   library[0].fav=true;
   await browserAPI.storage.local.set({settingsResetFor030:true,username:'reset-user',library,
-    settings:{uiSetup:'old',boardTheme:'custom',pieceStyle:'merida',coach:'professor',sound:false,soundVolume:0,moveAnim:false,animSpeed:3,soundFx:{move:{snd:'default',volume:21}},enginePath:'sf19lite',engineLines:1,classifyLines:3},
+    settings:{uiSetup:'old',boardTheme:'custom',pieceStyle:'merida',coach:'professor',sound:false,soundVolume:0,moveAnim:false,animSpeed:3,soundFx:{move:{snd:'default',volume:21}},enginePath:'nnue',engineLines:1,classifyLines:1},
     'playerHistory:v1':{chesscom:[{id:'preserved-history',white:'reset-user',black:'opponent'}]},
     layout:{board:{x:20,y:30,w:400,h:400}},layoutMode:'custom',layoutVersion:8,
     'job:reset-smoke':resetJob});
@@ -386,7 +387,7 @@ try {
   // Exercise recovery when the install/update handler never completed: actual
   // review startup must reset before building its first UI, without an event.
   resetFrame.src='about:blank';await wait(100);
-  await browserAPI.storage.local.remove('settingsResetFor040');
+  await browserAPI.storage.local.remove(['settingsResetFor040','stockfish19LinesV1']);
   await browserAPI.storage.local.set({'job:reset-smoke':resetJob});
   resetFrame.src='analysis.html#reset-smoke';
   const retried=await preferences();

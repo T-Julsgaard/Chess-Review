@@ -38,8 +38,8 @@ function fastBackground(a) {
   a.replace('backgroundAnalysisBusy', () => false);
 }
 
-test('one line is selected by default and skips the background pass', t => {
-  const a = review(t, {}), S = a.state;
+test('selecting one line skips the background pass', t => {
+  const a = review(t, {classifyLines:1, engineLines:1}), S = a.state;
   assert.equal(S.settings.classifyLines, 1);
   assert.equal(S.settings.engineLines, 1);
   a.call('schedulePanelPrecalculation');
@@ -48,7 +48,7 @@ test('one line is selected by default and skips the background pass', t => {
   const doc = a.dom.window.document;
   assert.equal(doc.querySelector('[data-setting="classifyLines"].on').dataset.value, '1');
   assert.doesNotMatch(doc.querySelector('#settings').textContent, /Results appear after the first/);
-  assert.match(a.run('ENGINE_INFO.classifyLines'), /Results appear after the first analysis line/);
+  assert.match(a.run('ENGINE_INFO.classifyLines'), /before the review finishes/);
   assert.doesNotMatch(doc.querySelector('#settings').textContent, /require 1 analysis line/);
   for (const count of [1, 2, 3]) {
     const legacy = {enginePath: 'nnue', classifyLines: count};
@@ -257,4 +257,113 @@ test('switching games or restarting analysis discards pending background results
   loadGame(a, '1. d4 d5'); ready.resolve(stale); await pending;
   assert.equal(original.annotationSearch, undefined); assert.equal(engine.dead, true);
   assert.equal(a.run('panelLineCache.size'), 0);
+});
+
+test('the first completed review already includes Great and reuses valid alternatives', async t => {
+  const a = review(t, {enginePath:'nnue', classifyLines:2, engineLines:2, engineWorkers:2}), S = a.state;
+  const before = numbers(S), gate = deferred(), waiting = deferred(), searches = [], saves = [];
+  S.analyzedSettingsKey = a.call('analysisSettingsKey');
+  a.replace('createEngine', async () => ({...fakeEngine(async (_fen, depth, count, history) => {
+    const index = history.moves.length;
+    searches.push(index);
+    if (index === 2) { waiting.resolve(); await gate.promise; }
+    return result(a, index, count);
+  }), buildKey:'nnue'}));
+  a.replace('analyseCalibratedPosition', () => { throw Error('Must reuse the calibrated scores'); });
+  a.replace('requestPanelLines', () => {});
+  a.replace('saveToLibrary', () => { saves.push([S.analyzing, S.classif[3], S.counts.w.great]); });
+  const running = a.call('startAnalysis', {preserveCompleted:true});
+  await waiting.promise;
+  assert.equal(S.analyzing, true);
+  assert.ok(a.call('reviewCompleted') < S.total);
+  assert.equal(saves.length, 0);
+  gate.resolve(); await running;
+  assert.equal(S.analysisError, null);
+  assert.deepEqual(saves, [[false, 'great', 1]]);
+  assert.equal(numbers(S), before);
+  assert.deepEqual(searches.sort(), [0,1,2,3]);
+  assert.equal(a.call('missingReviewLines', 2).length, 0);
+  S.bests[0].annotationSearch.result.lines[1] = null;
+  S.bests[1].annotationSearch.key = 'old settings';
+  assert.deepEqual([...a.call('missingReviewLines', 2)], [0,1]);
+});
+
+test('incomplete alternatives cannot publish a finished review', async t => {
+  const a = review(t, {enginePath:'nnue', classifyLines:2, engineWorkers:1}), S = a.state;
+  S.analyzedSettingsKey = a.call('analysisSettingsKey');
+  a.replace('requestPanelLines', () => {});
+  a.replace('createEngine', async () => ({...fakeEngine(async () => result(a, 0, 1)), buildKey:'nnue'}));
+  let saved = false;
+  a.replace('saveToLibrary', () => { saved = true; });
+  await a.call('startAnalysis', {preserveCompleted:true});
+  assert.equal(saved, false);
+  assert.ok(S.analysisError);
+  assert.equal(S.analyzing, false);
+});
+
+for (const change of ['three lines', 'one line', 'new game', 'switch engine']) {
+  test('pending candidates respect a change to ' + change, async t => {
+    const a = review(t, {enginePath:'nnue', classifyLines:2, engineLines:2, engineWorkers:1}), S = a.state;
+    S.analyzedSettingsKey = a.call('analysisSettingsKey');
+    const gate = deferred(), waiting = deferred(), saved = [];
+    a.replace('createEngine', async () => ({...fakeEngine(async (_fen, _depth, count, history) => {
+      waiting.resolve(); await gate.promise;
+      return result(a, history.moves.length, count);
+    }), buildKey:'nnue'}));
+    a.replace('requestPanelLines', () => {});
+    a.replace('schedulePanelPrecalculation', () => {});
+    a.replace('saveToLibrary', () => { saved.push(S.settings.classifyLines); });
+    const running = a.call('startAnalysis', {preserveCompleted:true});
+    await waiting.promise;
+    assert.equal(a.call('analysisProgressText'), 'Analyzing … 4/8');
+    if (change === 'new game') S.batchGen++;
+    else if (change === 'switch engine') S.settings.enginePath = 'sf19lite';
+    else await a.call('setEngineSetting', 'classifyLines', change === 'three lines' ? 3 : 1);
+    gate.resolve(); await running;
+    if (change === 'three lines') {
+      assert.deepEqual(saved, [3]);
+      assert.ok(S.bests.every(root => root.annotationSearch?.count === 3));
+    } else {
+      assert.deepEqual(saved, change === 'one line' ? [1] : []);
+      assert.ok(S.bests.every(root => !root.annotationSearch));
+    }
+  });
+}
+
+test('reopening a partial review searches just the missing alternatives, once', async t => {
+  const a = review(t, {enginePath:'nnue', classifyLines:2, engineLines:2}), S = a.state;
+  const searches = [], complete = deferred();
+  for (const i of [0,1,3]) assert.ok(a.call('rememberAnnotationSearch', i, a.call('panelContextKey', i), 2, result(a, i), false));
+  const saved = {pgn:S.pgn, settingsKey:a.call('analysisSettingsKey'), engineBuild:'nnue',
+    bests:structuredClone(S.bests), evals:structuredClone(S.evals)};
+  a.replace('analyseCalibratedPosition', () => { throw Error('Must retain existing scores'); });
+  a.replace('createEngine', async () => ({...fakeEngine(async (_fen, _depth, count, history) => {
+    searches.push(history.moves.length);
+    return result(a, history.moves.length, count);
+  }), buildKey:'nnue'}));
+  a.replace('requestPanelLines', () => {});
+  a.replace('saveToLibrary', () => { complete.resolve(); });
+  await a.call('applyGame', {pgn:saved.pgn, meta:{gameId:'partial'}, analysis:saved});
+  await complete.promise;
+  assert.equal(S.restoredAnalysis, true);
+  assert.deepEqual(searches, [2]);
+  assert.equal(S.classif[3], 'great');
+  assert.equal(S.analyzing, false);
+});
+
+test('a reduced skill choice outside the ranked lines leaves scoring and full-strength checks intact', t => {
+  const a = review(t), S = a.state, before = numbers(S);
+  const candidate = result(a, 2);
+  candidate.bestmove = 'd2d4';
+  assert.ok(candidate.lines.every(line => line.pv !== candidate.bestmove));
+  assert.equal(a.call('rememberAnnotationSearch', 2, a.call('panelContextKey', 2), 2, candidate, false), false);
+  S.settings.engineSkill = 5;
+  const key = a.call('panelContextKey', 2);
+  assert.equal(a.call('rememberAnnotationSearch', 2, key, 2, {...candidate, bestmove:'e2e8'}, false), false);
+  assert.equal(a.call('rememberAnnotationSearch', 2, key, 2, candidate, false), true);
+  assert.equal(candidate.bestmove, 'd2d4');
+  assert.equal(S.bests[2].annotationSearch.result.skillMove, 'd2d4');
+  assert.equal(S.bests[2].annotationSearch.result.bestmove, 'g1f3');
+  assert.equal(numbers(S), before);
+  assert.ok(!a.call('missingReviewLines', 2).includes(2));
 });

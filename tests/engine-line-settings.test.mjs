@@ -45,18 +45,18 @@ for (const design of ['original', 'focus', 'minimal']) {
   });
 }
 
-test('new and reset engine settings show one analysis line', async t => {
+test('new and reset engine settings show two analysis lines', async t => {
   const a = review(t);
-  assert.equal(a.state.settings.classifyLines, 1);
-  assert.equal(a.state.settings.engineLines, 1);
-  assert.equal(rowCount(a), 1);
+  assert.equal(a.state.settings.classifyLines, 2);
+  assert.equal(a.state.settings.engineLines, 2);
+  assert.equal(rowCount(a), 2);
   await a.call('setEngineSetting', 'classifyLines', 3);
   a.replace('applySettings', () => {});
   a.replace('scheduleReanalyze', () => {});
   await a.call('resetEngineSettings');
-  assert.equal(a.state.settings.classifyLines, 1);
-  assert.equal(a.state.settings.engineLines, 1);
-  assert.equal(a.store.settings.engineLines, 1);
+  assert.equal(a.state.settings.classifyLines, 2);
+  assert.equal(a.state.settings.engineLines, 2);
+  assert.equal(a.store.settings.engineLines, 2);
 });
 
 test('panel removals change the analysis-line setting and survive reloads', async t => {
@@ -109,6 +109,7 @@ test('the next review remembers both enabling and disabling extra analysis lines
 
 test('adding a panel line selects that many analysis lines in settings', async t => {
   const a = review(t), S = a.state;
+  S.settings.engineLines = S.settings.classifyLines = 1;
   S.analysisMode = true;
   a.replace('scheduleReanalyze', () => { throw Error('Line changes must retain numerical analysis'); });
   a.call('renderEngineCurrent');
@@ -170,6 +171,7 @@ for (const count of [1, 2, 3]) {
     S.settings.classifyLines = count;
     const engine = {...fakeEngine(async (fen, depth, lines, history, progress, config) => {
       calls.push({lines, config});
+      if (lines > 1) { const moves = candidates(fen, lines); return {bestmove:moves[0].pv, score:moves[0].score, lines:moves}; }
       const line = candidates(fen, 1)[0];
       const bestmove = config.searchMove || line.pv;
       return {bestmove, score: line.score, lines: [{...line, pv: bestmove}]};
@@ -181,7 +183,9 @@ for (const count of [1, 2, 3]) {
     assert.equal(S.analysisError, null);
     assert.equal(S.completed, S.total);
     assert.ok(calls.length >= S.positions.length);
-    assert.ok(calls.every(call => call.lines === 1));
+    assert.ok(calls.filter(c=>c.config.budget).every(c=>c.lines===1));
+    assert.equal(calls.filter(c=>c.lines>1).length,count>1?S.positions.length:0);
+    if(count>1) assert.ok(S.bests.every(root=>root.annotationSearch?.count===count));
     assert.ok(Number.isFinite(S.acc.w)); assert.ok(Number.isFinite(S.acc.b));
     assert.ok(S.bests.slice(0, S.total).every(root => root.calibration.qualityVersion));
     assert.ok(a.call('canRestoreAnalysis', {pgn: S.pgn, settingsKey: a.call('analysisSettingsKey'), bests: S.bests, evals: S.evals}));

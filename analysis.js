@@ -197,7 +197,7 @@ const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 const ACCURACY_INFO = "Both engines use the published public-data move-quality model, calibrated with SF18 at depth 16, hash 16 MB and maximum strength. SF19 Lite applies the same model to its fixed-node evaluations. Custom settings still produce accuracy estimates, with less validation. Forced moves are excluded and opening moves are included. Annotations do not alter accuracy. Scores are estimates, not official platform scores.";
 // Explanations for the engine settings (shown on hover, same tooltip as the accuracy panel).
 const ENGINE_INFO = {
-  classifyLines: "How many candidate moves the engine analyzes and shows in the panel. You can remove displayed lines in the panel. Results appear after the first analysis line. Additional lines run in the background to check move categories, including Great. Background work uses one worker, pauses between positions and yields while you interact. Accuracy and rating scores stay unchanged.",
+  classifyLines: "With two or three lines, Stockfish checks alternatives for Great moves before the review finishes. More lines take longer. Accuracy and rating scores stay unchanged.",
   engineDepth:   "How many plies (half-moves) deep Stockfish searches each position. Higher depth gives more accurate evaluations and fewer false mistakes, but takes longer.",
   engineWorkers: "Number of Stockfish instances analysing positions in parallel. The default uses available CPU cores, up to four workers. Your selection is respected; if a worker fails to start, the review continues with the workers that did start. Search depth and scoring settings stay the same.",
   fastAnalysis:  "Trades quality for speed: the classification pass uses fewer engine lines. ~1.3×/1.6× faster, but evals shift slightly and clean games can pick up a few false inaccuracies.",
@@ -408,18 +408,17 @@ const DEFAULT_SETTINGS = {
   // Accuracy check that runs by itself after a profile is built: depth (off/fast/balanced/deep) and which games.
   profileDepth: "fast", profileSample: "all",
   // Display the selected analysis lines; the panel's +/− changes that same selection.
-  // Extra candidates are searched after scoring or on demand without re-analyzing the game.
+  // The batch checks alternatives before finishing. Panel edits can also request them later.
   // Default SF18 searches match the published depth16/Hash16 quality model.
-  engineLines: 1, engineDepth: 16, enginePath: "sf19lite", engineHash: 16, engineSkill: 20,
+  engineLines: 2, engineDepth: 16, enginePath: "sf19lite", engineHash: 16, engineSkill: 20,
   // Parallel analysis workers: independent single-threaded Stockfish instances that pull
   // positions from a shared queue. Each position is still searched identically (cold, same
   // depth/lines), so results are unchanged — only the wall-clock is parallelized. Default ≈
   // (CPU cores − 1), capped at 4. Manual selections are respected.
   engineWorkers: engineWorkerCount(),
   // Extra lines serve annotation and candidate inspection. Calibrated SF18 scores use one line.
-  classifyLines: 1,
-  // Fast analysis: kept for backwards compatibility, but now a no-op for line count — the batch
-  // already searches a single line, so there are no extra lines to drop.
+  classifyLines: 2,
+  // Legacy fast-analysis settings no longer change the number of lines.
   fastAnalysis: false, fastLines: 3,
   // --- Move-classification thresholds (pawns of eval lost). The category logic (classifyMove /
   // getStandardRating) reads these live, so tweaking them re-labels the game WITHOUT re-analysing. ---
@@ -840,7 +839,7 @@ const S = {
   // `progress` is the contiguous prefix that is safe to navigate to while a batch is
   // still running. `completed` is the total number of game plies already returned by
   // any worker. They differ when parallel workers finish out of order.
-  analyzing: true, progress: 0, completed: 0, analysisError: null, userArrows: [], userMarks: [], qbreakExpanded: false, accuracyPage: 0, originalAccuracyExpanded: false,
+  analyzing: true, progress: 0, completed: 0, lineWork: null, analysisError: null, userArrows: [], userMarks: [], qbreakExpanded: false, accuracyPage: 0, originalAccuracyExpanded: false,
   restoredAnalysis: false, progressiveAccuracy: false, reviewDepth: null,
   // Collapsible settings sections: open/closed state, keyed by section title.
   setOpen: {},
@@ -4816,11 +4815,23 @@ function startCoachIdle() {
   };
   tick();
 }
+function reviewCompleted() {
+  const done = S.completed ?? S.progress;
+  if (!S.analyzing || S.settings.classifyLines < 2) return done;
+  // Each pass contributes half of the progress bar. Board navigation and the
+  // move counter in the library still follow the actual scored positions.
+  const fraction = S.lineWork ? S.lineWork.done / S.lineWork.total : 0;
+  return Math.floor((done + fraction * S.total) / 2);
+}
 function analysisProgressText() {
-  // The initial position is searched too, but is not a played ply; keep the displayed
-  // denominator aligned with the game's move count.
-  const done = Math.min(S.total, S.completed == null ? S.progress : S.completed);
-  return `Analyzing … ${done}/${S.total}`;
+  // Show actual search counts across both passes, including the initial position.
+  if (S.settings.classifyLines > 1) {
+    const positions = S.total + 1;
+    const scored = S.completed + (S.bests[0] ? 1 : 0);
+    const remaining = S.lineWork ? S.lineWork.total - S.lineWork.done : positions;
+    return `Analyzing … ${scored + positions - remaining}/${2 * positions}`;
+  }
+  return `Analyzing … ${Math.min(S.total, reviewCompleted())}/${S.total}`;
 }
 function renderReview() {
   explanationPreview.cancel();
@@ -6600,19 +6611,36 @@ function backgroundAnalysisBusy() {
     || !!S._panelRequest || !!S.liveEngine?.current || !!S.helperEngine?.current
     || Date.now() - backgroundInteractionAt < 500;
 }
-function rememberAnnotationSearch(i, key, count, result) {
-  const root = S.bests[i], top = result?.lines?.find(line => line.multipv === 1);
-  if ((S.settings.classifyLines <= 1 && !S.brilliantChecks.includes(i)) || !root || i >= S.total || count < 2
-    || key !== panelContextKey(i) || !top || !Number.isInteger(top.depth) || top.depth < reviewDepth()
+function validCandidateLines(i, count, result) {
+  const top = Array.isArray(result?.lines) && result.lines[0];
+  if (typeof top?.pv !== 'string' || !Number.isInteger(top.depth) || top.depth < reviewDepth()
     || result.bestmove !== (top.pv || '').split(' ')[0]) return false;
   const legal = new Set(new Chess(S.positions[i].fen).moves({verbose: true}).map(move => move.lan));
   const lines = result.lines.slice(0, Math.min(count, legal.size));
-  if (lines.length < Math.min(count, legal.size) || lines.some((line, rank) => line.multipv !== rank + 1
+  if (lines.length < Math.min(count, legal.size) || lines.some((line, rank) => typeof line?.pv !== 'string' || line.multipv !== rank + 1
     || line.depth !== top.depth || line.bound !== 'exact' || !legal.has((line.pv || '').split(' ')[0])
     || (line.score?.mate != null ? !Number.isInteger(line.score.mate) || line.score.mate === 0 : !Number.isFinite(line.score?.cp)))
     || new Set(lines.map(line => line.pv.split(' ')[0])).size !== lines.length) return false;
+  return lines;
+}
+function rememberAnnotationSearch(i, key, count, result, refresh = true) {
+  const root = S.bests[i];
+  if ((S.settings.classifyLines <= 1 && !S.brilliantChecks.includes(i)) || !root || i > S.total || (refresh && i === S.total)
+    || key !== panelContextKey(i) || count < 2) return false;
+  // At reduced skill the UCI bestmove can be a deliberately weaker choice
+  // outside MultiPV. Rank alternatives by the exact first PV, retaining the
+  // skill choice separately. Never change the primary scoring observation.
+  const pv = result?.lines?.[0]?.pv;
+  const first = typeof pv === 'string' && pv.split(' ')[0];
+  if (S.settings.engineSkill < 20 && first && first !== result.bestmove) {
+    const legal = new Chess(S.positions[i].fen).moves({verbose:true});
+    if (!legal.some(move => move.lan === result.bestmove)) return false;
+    result = {...result, skillMove:result.bestmove, bestmove:first};
+  }
+  const lines = validCandidateLines(i, count, result);
+  if (!lines) return false;
   root.annotationSearch = {key, count, result: {...result, lines}};
-  refreshAnnotations(i);
+  if (refresh && i < S.total) refreshAnnotations(i);
   return true;
 }
 function refreshAnnotations(i) {
@@ -8454,10 +8482,8 @@ async function setEngineSetting(key, value, {warn = true} = {}) {
   if (S.analysisMode && S.variation) {
     requestLiveEval();
   }
-  // Classification always searches a single line now, and the engine panel fills extra candidate
-  // lines on demand for the position you're viewing. So the line-count settings (panel "Lines",
-  // fast-mode lines/toggle) are purely a display choice — they never require re-analysis; just
-  // refresh the panel (which kicks off an on-demand search if more lines are wanted).
+  // Numerical scores use the fixed single-line protocol. Changing panel
+  // options can refresh the alternatives without invalidating those scores.
   if (fixedProtocol) {
     if (["engineDepth","engineHash","engineSkill"].includes(key)) S._panelNeedsLive = true;
     computeDerived(); renderReview(); renderStats(); renderGraph(); renderMoves();
@@ -9210,7 +9236,7 @@ const libraryImportHooks = {
   workers: () => engineWorkerCount(S.settings.engineWorkers),
   library: () => S.library,
   openGame: payload => applyGame(payload),
-  progress: () => ({pgn: S.pgn, completed: S.completed, total: S.total, analyzing: S.analyzing,
+  progress: () => ({pgn: S.pgn, completed: reviewCompleted(), scored: S.completed, total: S.total, analyzing: S.analyzing,
     error: S.analysisError, complete: !S.blank && !S.analysisError && completeAnalysis(S, S.total + 1)}),
   save: () => saveImportedReview(saveToLibrary()).then(Boolean),
   savedId: () => currentGameId(),
@@ -9811,9 +9837,62 @@ document.addEventListener("visibilitychange", () => {
   _progDeferred = null;
   requestProgress(gen);
 });
+// The depth-based alternatives are for annotations and the Engine panel only.
+// Keep the calibrated single-PV best/played observations intact for scores.
+function missingReviewLines(count) {
+  const missing = [];
+  if (count < 2) return missing;
+  for (let i = 0; i <= S.total; i++) {
+    const root = S.bests[i], extra = root?.annotationSearch;
+    if (terminalScore(S.positions[i].fen, i)) continue;
+    const key = panelContextKey(i);
+    if (extra?.key === key && extra.count >= count && validCandidateLines(i, count, extra.result)) {
+      rememberPanelLines(i, key, extra.count, extra.result.lines);
+    } else {
+      // A broken cache entry must not be used by computeDerived while its replacement is pending.
+      if (extra?.key === key && extra.count >= count) delete root.annotationSearch;
+      missing.push(i);
+    }
+  }
+  return missing;
+}
+
+async function completeReviewLines(engines, gen, selectedBuild) {
+  const active = () => gen === S.batchGen && S.analyzing && selectedBuild === S.settings.enginePath;
+  while (active() && S.settings.classifyLines > 1) {
+    const count = S.settings.classifyLines, depth = reviewDepth(), context = panelContextKey(0);
+    const current = () => active() && count === S.settings.classifyLines && context === panelContextKey(0);
+    const indices = missingReviewLines(count);
+    if (!indices.length) return;
+    const work = S.lineWork = {done:0, total:indices.length};
+    requestProgress(gen);
+    let next = 0;
+    async function worker(engine) {
+      await engine.setOptions({Hash:16, 'Skill Level':S.settings.engineSkill, UCI_ShowWDL:false});
+      while (current()) {
+        const i = indices[next++];
+        if (i == null) return;
+        const fen = S.positions[i].fen, history = searchHistory(S.positions, i), key = panelContextKey(i);
+        const result = await engine.analyse(fen, depth, count, history, null, {cold:true});
+        if (!current()) return;
+        if (!rememberAnnotationSearch(i, key, count, result, false)) {
+          throw Error('Incomplete candidate lines at position ' + i);
+        }
+        rememberPanelLines(i, key, count, result.lines);
+        work.done++;
+        requestProgress(gen);
+      }
+    }
+    await Promise.all(engines.slice(0, indices.length).map(worker));
+    if (current()) return;
+    // The user changed the line count or search settings while the pool was running.
+  }
+}
+
 async function startAnalysis({preserveCompleted = false} = {}) {
   if(S.blank)return;
   stopPanelPrecalculation();
+  S.lineWork = null;
   S.progressiveAccuracy = true;
   if (S.practice) exitPractice();
   S._lastEngineLines = null;
@@ -9857,7 +9936,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   }
   if (gen !== S.batchGen) return;
 
-  // Publish the single-line scoring pass before any extra annotation/candidate work.
+  // Scores and ratings always use the calibrated single-line search.
   const multipv = scoringSettings.classifyLines;
   S.analyzedSettingsKey = analysisSettingsKey();
   S.analyzedMultipv = multipv; // remember how many lines this run computed (for setEngineSetting)
@@ -9936,6 +10015,10 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   const runPgn = S.pgn, runPositions = S.bests.filter(best => !best).length, runStarted = performance.now();
   try {
     await Promise.all(engines.map((e) => worker(e)));
+    await completeReviewLines(engines, gen, scoringSettings.enginePath);
+    // A build switch schedules a fresh pool after a short debounce. Never save
+    // the old pool's scores or candidates under the newly selected engine.
+    if (scoringSettings.enginePath !== S.settings.enginePath) return;
   } catch (e) {
     if (gen !== S.batchGen) return;
     console.error("[Chess Review] engine stopped during batch analysis:", e);
@@ -9963,7 +10046,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   const saved = saveToLibrary();   // the game is fully analyzed → keep it in the user's library
   schedulePanelPrecalculation();
   libraryImport?.analysisDone({pgn: runPgn, positions: runPositions, ms: performance.now() - runStarted,
-    workers: engines.length, settings: scoringSettings, saved:saveImportedReview(saved)});
+    workers: engines.length, settings: {...analyzedSettings(), enginePath: build || scoringSettings.enginePath}, saved:saveImportedReview(saved)});
 }
 
 /* ---------------- Render everything ---------------- */
@@ -10099,6 +10182,7 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   S.reviewDepth = validReviewDepth(payload.depth) ?? (saved?.pgn === payload.pgn ? validReviewDepth(saved.depth) : null);
   const restored = canRestoreAnalysis(saved);
   S.restoredAnalysis = restored;
+  S.lineWork = null;
   S.progressiveAccuracy = false;
   S._panelNeedsLive = false;
   if (restored) {
@@ -10109,7 +10193,8 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
     S.bests = saved.bests;
     S.analyzedMultipv = saved.multipv || null;
     S.activeEngineBuild = saved.engineBuild || S.settings.enginePath;
-    S.analyzing = false;
+    S.analyzedSettingsKey = analysisSettingsKey();
+    S.analyzing = missingReviewLines(S.settings.classifyLines).length > 0;
     S.progress = S.total;
     S.completed = S.total;
   }
@@ -10122,6 +10207,7 @@ function mountReviewGame(payload, positions, saved, wasBlank) {
   requestAnimationFrame(alignPlayers);
   rememberReviewJob();
   if (!restored) startAnalysis();
+  else if (S.analyzing) startAnalysis({preserveCompleted:true});
   else syncRestoredBrilliants();
   if(wasBlank)initTabZoom();
 }

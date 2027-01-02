@@ -6,7 +6,7 @@ test('line controls add up to three candidates, remove back to one, and save wit
   const a=app(t),doc=a.dom.window.document;
   loadGame(a,'1. e4 e5 2. Nf3 Nc6');
   a.call('computeDerived');a.call('buildUI');
-  a.state.settings.engineDesign='minimal';
+  a.state.settings.engineDesign='minimal';a.state.settings.engineLines=a.state.settings.classifyLines=1;
   a.state.bests[0].lines=[
     {score:{cp:42},pv:'e2e4 e7e5'}, {score:{cp:21},pv:'d2d4 d7d5'},
     {score:{cp:12},pv:'g1f3 d7d5'}, {score:{cp:8},pv:'c2c4 e7e5'},
@@ -59,7 +59,7 @@ test('all engine designs cap saved four-line preferences and searches at three',
 test('Add line cannot reveal answers during practice or act on loading, final and error states', t => {
   const a=app(t),doc=a.dom.window.document;
   loadGame(a,'1. e4 e5');a.call('computeDerived');a.call('buildUI');
-  a.state.settings.engineDesign='minimal';
+  a.state.settings.engineDesign='minimal';a.state.settings.engineLines=a.state.settings.classifyLines=1;
   for(const input of [null,[]]) {
     a.state._lastEngineLines=null;a.call('renderEngine',input);
     assert.equal(doc.querySelector('.engine-minimal-add').disabled,true);

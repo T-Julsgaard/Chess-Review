@@ -18,7 +18,7 @@ function setup(t, fen, score = {mate:2}) {
   const a = app(t), black = fen === reflected;
   const S = loadGame(a, pgn(fen, black ? 'Qg1+' : 'Qg8+'), [{mate:black ? -2 : 2}, {mate:black ? -1 : 1}]);
   const bestmove = black ? 'd4g1' : 'd5g8';
-  Object.assign(S.settings, {engineDepth:16, coachEngineReplies:true});
+  Object.assign(S.settings, {engineDepth:16, coachEngineReplies:true, classifyLines:1, engineLines:1});
   S.activeEngineBuild = 'nnue';
   S.bests[0] = {bestmove, score, playedScore:score, lines:[line(bestmove, score, 1)],
     calibration:{version:a.context.__publicCalibration.version, build:'nnue', qualityVersion:null}};
@@ -154,6 +154,7 @@ test('non-sacrifices and non-top moves do not trigger automatic engine work', t 
 
 test('forced fork explains the offer, but a quiet check is not proof of safe recovery', t => {
   const a = app(t), S = loadGame(a, pgn(fork, 'Rxe8+'));
+  S.settings.engineLines = S.settings.classifyLines = 1;
   S.bests[0] = {bestmove:'e1e8', score:{cp:438}, playedScore:{cp:438}, lines:[line('e1e8', {cp:438}, 1)]};
   S.bests[1] = {bestmove:'f8e8', lines:[line('f8e8 b5c7 e8d7 c7a6', {cp:-438}, 1)]};
   a.call('computeDerived');

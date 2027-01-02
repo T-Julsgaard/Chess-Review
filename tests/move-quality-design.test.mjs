@@ -4,6 +4,7 @@ import {app, loadGame} from './helpers/app.mjs';
 
 function review(t) {
   const a = app(t); loadGame(a, '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5');
+  Object.assign(a.state.settings, {classifyLines: 1, engineLines: 1});
   a.state.meSide = 'b';
   a.state.settings.accuracyDesign = 'phases';
   a.call('computeDerived'); a.call('buildUI');

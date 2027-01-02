@@ -11,6 +11,14 @@ const RESET_MARKER = "settingsResetFor040";
 // minimum version and marker fixed too, so later choices are never reset again.
 const TAB_RESET_RELEASE = "0.5.0";
 const TAB_RESET_MARKER = "tabStylesResetFor050";
+// Written atomically with the settings on install, update or startup recovery.
+// Later user choices (including 18 NNUE and a single line) must survive.
+const ENGINE_MARKER = "stockfish19LinesV1";
+function upgradeEngine(settings) {
+  // The analysis selector owns the count. Older profiles may only have a panel count.
+  const lines = Number(settings.classifyLines ?? settings.engineLines) >= 3 ? 3 : 2;
+  return {enginePath:"sf19lite", classifyLines:lines, engineLines:lines, analysisPanelLinesVersion:1};
+}
 const DEFAULT_TAB_STYLES = { ...UI_SETUPS.modern.designs, barStyle: "flat2" };
 const PRESERVED_SETTINGS = [
   "enginePath", "ratingMode",
@@ -48,14 +56,19 @@ export async function resetSettingsForRelease(details) {
   // A review must wait for the reset before loading or saving any preferences.
   const resetTabs = versionAtLeast(browserAPI.runtime.getManifest().version, TAB_RESET_RELEASE);
   return navigator.locks.request("chess-review-release-settings", async () => {
-    const stored = await browserAPI.storage.local.get([RESET_MARKER, TAB_RESET_MARKER, "settings", "layout", "layoutVersion"]);
+    const stored = await browserAPI.storage.local.get([RESET_MARKER, TAB_RESET_MARKER, ENGINE_MARKER, "settings", "layout", "layoutVersion"]);
+    const upgrade = !stored[ENGINE_MARKER] && versionAtLeast(browserAPI.runtime.getManifest().version, "0.7.1");
     if (stored[RESET_MARKER]) {
       if (!resetTabs) return;
       const update = {};
+      if (upgrade) {
+        update.settings = {...stored.settings, ...upgradeEngine(stored.settings || {})};
+        update[ENGINE_MARKER] = true;
+      }
       if (!stored[TAB_RESET_MARKER]) {
         // Only the tab styles change. A setup whose designs no longer match
         // (for example Old) is labelled Custom on the next review startup.
-        update.settings = { ...(stored.settings || {}), ...DEFAULT_TAB_STYLES };
+        update.settings = { ...(update.settings || stored.settings), ...DEFAULT_TAB_STYLES };
         update[TAB_RESET_MARKER] = true;
       }
       // Not tied to the tab-reset marker: an early 0.5.0 build completed that step
@@ -84,6 +97,10 @@ export async function resetSettingsForRelease(details) {
     // learning progress and the independent announcement markers survive.
     // The full reset already saves the default tab styles, so it completes both steps.
     if (resetTabs) Object.assign(reset.settings, DEFAULT_TAB_STYLES);
+    if (upgrade) {
+      Object.assign(reset.settings, upgradeEngine(stored.settings || {}));
+      reset[ENGINE_MARKER] = true;
+    }
     await browserAPI.storage.local.set({ ...reset, [RESET_MARKER]: true, ...(resetTabs ? { [TAB_RESET_MARKER]: true } : {}) });
   });
 }

@@ -106,7 +106,8 @@ test('payloads face the imported account and prefill prefers the last import', (
 
 function review(t, {search} = {}) {
   const a = app(t), S = loadGame(a, '1. d4 d5');
-  S.settings.enginePath = 'nnue'; // These fixtures supply an SF18 worker and depth-specific timings.
+  // The initial board has no pending annotation work. Use the single-line SF18 timings below.
+  Object.assign(S.settings, {enginePath:'nnue', classifyLines:1, engineLines:1});
   a.call('computeDerived'); a.call('buildUI'); a.call('renderAll');
   a.replace('renderEngineCurrent', () => {});
   a.replace('createEngine', async () => ({...fakeEngine(), buildKey: 'nnue'}));
@@ -212,6 +213,7 @@ test('an imported review reopens at its own depth without analyzing again', asyn
   const {a, S, select, open, choose} = review(t, {search: async () => { searches++; return {score: {cp: 0}, lines: [], bestmove: 'a1a1'}; }});
   Object.assign(a.state.settings, {enginePath: 'nnue', engineDepth: 16});
   a.replace('scoringEvidenceComplete', () => true);   // the stub search records no rating evidence
+  S.settings.classifyLines = S.settings.engineLines = 2;
   await open('River', [row(61, 2000), row(62, 1000)]);
   choose('Depth', '12 Fast');
   select('.li-form').requestSubmit();
@@ -368,4 +370,18 @@ test('opening another game ends the import and moving away pauses following', as
   assert.equal(select('.li-game').textContent, 'Stopped because another game was opened.');
   assert.equal(S.meta.gameId, 'mine');
   assert.equal(a.store.library, undefined);
+});
+
+test('speed estimates separate single-line scores from depth-based alternatives on both builds', () => {
+  for (const enginePath of ['nnue','sf19lite']) {
+    const one = {enginePath, engineDepth:16, classifyLines:1}, two = {...one, classifyLines:2};
+    const speeds = recordSpeed({}, one, {positions:10, ms:1000});
+    assert.equal(workerSpeed(speeds, two).source, 'guess');
+    assert.ok(guessWorkerMs(two) > guessWorkerMs(one));
+    const updated = recordSpeed(speeds, two, {positions:10, ms:8000});
+    assert.equal(workerMs(updated, one), 100);
+    assert.equal(workerMs(updated, two), 800);
+    assert.notEqual(speedKey(two), speedKey({...two, engineDepth:18}));
+    assert.equal(workerSpeed(updated, {...two, classifyLines:3}).source, 'guess');
+  }
 });

@@ -109,6 +109,7 @@ for (const design of ['pages', 'dials', 'reveal', 'phases', 'phases2', 'phases-m
 for (const source of ['library', 'cached import']) {
   test(`${source} restores all phase scores immediately without a staged reveal or new analysis`, async t => {
     const a = app(t); loadGame(a, '1. e4 e5 2. Nf3 Nc6');
+    a.state.settings.engineLines = a.state.settings.classifyLines = 1;
     const calibration = a.run('CALIB');
     a.state.bests.forEach(root => Object.assign(root, {playedScore: {cp: 0},
       calibration: {version: calibration.version, build: 'nnue', qualityVersion: calibration.quality.candidateVersion}}));

@@ -69,11 +69,11 @@ async function workspace(t) {
   return a;
 }
 
-function assertModern(settings) {
+function assertModern(settings, lines = 1) {
   assert.equal(settings.uiSetup, 'modern');
   assert.equal(settings.uiSetupBase, 'modern');
-  assert.equal(settings.engineLines, 1);
-  assert.equal(settings.classifyLines, 1);
+  assert.equal(settings.engineLines, lines);
+  assert.equal(settings.classifyLines, lines);
   for (const [key, value] of Object.entries(UI_SETUPS.modern.designs)) assert.equal(settings[key], value);
 }
 
@@ -133,7 +133,7 @@ for (const version of ['0.4.0', '0.4.1', '0.10.0', '1.0.0']) {
   test(`${version} migrates users who skipped 0.4.0, but never repeats after completion`, async () => {
     const { store, writes } = setup(version);
     await installed({ reason: 'update', previousVersion: '0.3.0' });
-    assertModern(store.settings);
+    assertModern(store.settings, ['0.10.0', '1.0.0'].includes(version) ? 3 : 1);
     store.settings = { uiSetup: 'old', boardTheme: 'coral', soundVolume: 23 };
     store.layout = { board: { x: 10 } }; store.layoutMode = 'custom'; store.layoutVersion = 9;
     const customized = structuredClone(store);
@@ -157,20 +157,20 @@ for (const version of ['0.4.0', '0.4.1', '1.0.0']) {
     const { store } = setup(version);
     for (const key of Object.keys(store)) delete store[key];
     await installed({ reason: 'install' });
-    assertModern(store.settings); assert.equal(store[seen], undefined); assert.equal(store[newInstall], true);
+    assertModern(store.settings, version === '1.0.0' ? 2 : 1); assert.equal(store[seen], undefined); assert.equal(store[newInstall], true);
     const first = await workspace(t);
     // A new installation starts in English with no language prompt; the intro tour shows straight away.
     await settle(); await first.run('learningAnnouncement?.ready');
     assert.equal(first.dom.window.document.querySelector('.lang-overlay'), null);
     assert.equal(store.language, undefined, 'Nothing is guessed or saved for the language');
-    assertModern(first.state.settings);
+    assertModern(first.state.settings, version === '1.0.0' ? 2 : 1);
     assert.equal(first.state.settings.soundVolume, 50);
     assert.ok(first.dom.window.document.querySelector('#archive-username.learning-announcement-target'));
     assert.ok(first.dom.window.document.querySelector('.learning-announcement'));
     assert.equal(store[seen], true);
     assert.equal(first.dom.window.document.querySelector('.learning-announcement button:not([hidden])'), null);
     const reopened = await workspace(t);
-    assertModern(reopened.state.settings);
+    assertModern(reopened.state.settings, version === '1.0.0' ? 2 : 1);
     assert.equal(reopened.dom.window.document.querySelector('.learning-announcement'), null);
   });
 }
@@ -332,7 +332,8 @@ for (const version of ['0.5.0', '0.5.1', '1.0.0']) {
     const { store, before, writes } = migratedUser(version);
     await installed({ reason: 'update', previousVersion: '0.4.0' });
     assert.equal(store.tabStylesResetFor050, true);
-    assert.deepEqual(store.settings, { ...before.settings, ...DEFAULT_TABS });
+    const engine = version === '1.0.0' ? {enginePath: 'sf19lite', classifyLines: 3, analysisPanelLinesVersion: 1} : {};
+    assert.deepEqual(store.settings, { ...before.settings, ...DEFAULT_TABS, ...engine });
     for (const key of Object.keys(before).filter(key => key !== 'settings')) {
       assert.deepEqual(store[key], before[key], `Preserve ${key}`);
     }
@@ -429,4 +430,39 @@ test('a new module context and a late update event retain later customization', 
 
 test('removal opens the feedback page without any data in its address', () => {
   assert.equal(uninstallPage, 'https://tally.so/r/J10Lk7');
+});
+
+for (const lines of [1, 2, 3]) test('upgrade to 19 Lite runs once for ' + lines + ' line(s)', async () => {
+  const {store, writes} = migratedUser('0.7.1');
+  store.tabStylesResetFor050 = true;
+  Object.assign(store.settings, {enginePath: 'nnue', classifyLines: lines, engineLines: lines, engineWorkers: 6, engineDepth: 18});
+  const before = structuredClone(store), expected = Math.max(2, lines);
+  const startup = () => resetSettingsForRelease({reason: 'startup'});
+  const update = () => installed({reason: 'update', previousVersion: '0.7.0'});
+  await Promise.all(lines === 1 ? [startup(), update()] : [update(), startup()]);
+  assert.deepEqual(store, {...before, stockfish19LinesV1: true, settings: {...before.settings, enginePath: 'sf19lite',
+    classifyLines: expected, engineLines: expected, analysisPanelLinesVersion: 1}});
+  assert.equal(writes.length, 1);
+  Object.assign(store.settings, {enginePath: 'nnue', classifyLines: 1, engineLines: 1});
+  chrome.runtime.getManifest = () => ({version: '1.0.0'});
+  await startup(); await update();
+  assert.equal(writes.length, 1);
+  assert.equal(store.settings.enginePath, 'nnue');
+  assert.equal(store.settings.classifyLines, 1);
+});
+
+test('a failed engine upgrade retries on the next startup without losing preferences', async () => {
+  const {store} = migratedUser('0.7.1');
+  store.tabStylesResetFor050 = true;
+  store.settings.enginePath = 'nnue';
+  const write = chrome.storage.local.set;
+  chrome.storage.local.set = async () => { throw Error('storage busy'); };
+  await assert.rejects(resetSettingsForRelease({reason: 'startup'}), /storage busy/);
+  assert.equal(store.stockfish19LinesV1, undefined);
+  assert.equal(store.settings.enginePath, 'nnue');
+  chrome.storage.local.set = write;
+  await resetSettingsForRelease({reason: 'startup'});
+  assert.equal(store.stockfish19LinesV1, true);
+  assert.equal(store.settings.enginePath, 'sf19lite');
+  assert.equal(store.settings.classifyLines, 3);
 });

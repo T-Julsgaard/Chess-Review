@@ -278,7 +278,12 @@ Exact original asset URLs and SHA-256 values are in engine/checksums.json. The 1
 pair is renamed to stockfish-nnue locally; file contents are unchanged. Networks
 are embedded in WASM. No engine compilation or minification is performed here.
 Stockfish 19 Lite is the default. Stockfish 18 NNUE remains selectable.
-Preserve the engine preference. Check a fresh installation, both engine
+On the first install or upgrade at 0.7.1 or later, `stockfish19LinesV1` selects
+Stockfish 19 Lite and raises one line to two. Keep three-line selections.
+Confirm that choosing 18 NNUE or one line afterward survives startup and future
+updates. Confirm that the first completed review contains Great move evidence
+and that reopening it reuses the saved lines.
+Check a fresh installation, both engine
 switches, saved games, and an upgrade from the old Strength selection.
 Verify that Estimated rating shows Performance and that opening Strength
 in Advanced leaves the overview unchanged. Check the engine named in the

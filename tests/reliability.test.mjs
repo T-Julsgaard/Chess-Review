@@ -85,7 +85,7 @@ test('superseded batch startup cannot overwrite or terminate the newer batch',as
   a.replace('createEngine',()=>calls++===0?oldStart.promise:newStart.promise);
   const oldRun=a.call('startAnalysis');await settle();
   const newRun=a.call('startAnalysis');
-  const current=fakeEngine(()=>search.promise);newStart.resolve(current);await settle();
+  const current=fakeEngine((...args)=>args[2]>1?fakeEngine().analyse(...args):search.promise);newStart.resolve(current);await settle();
   const obsolete=fakeEngine();oldStart.resolve(obsolete);await oldRun;
   assert.equal(obsolete.dead,true);assert.equal(current.dead,false);assert.equal(S.evalEngines[0],current);
   search.resolve({score:{cp:0},bestmove:'e2e4',lines:[]});await newRun;assert.equal(saved,1);
@@ -161,7 +161,9 @@ test('batch review sends full move prefixes and refuses FEN-only saved analyses'
   const a=app(t),S=loadGame(a,'1. Nf3 Nf6 2. Ng1 Ng8');quiet(a);
   const calls=[];S.settings.engineWorkers=1;a.replace('saveToLibrary',()=>{});
   a.replace('createEngine',async()=>fakeEngine(async(fen,depth,lines,history)=>{
-    calls.push({fen,history});return {score:{cp:0},bestmove:'g1f3',lines:[]};
+    calls.push({fen,history});
+    if(lines>1)return fakeEngine().analyse(fen,depth,lines);
+    return {score:{cp:0},bestmove:'g1f3',lines:[]};
   }));
   await a.call('startAnalysis');
   assert.deepEqual(Array.from(calls.at(-1).history.moves),['g1f3','g8f6','f3g1','f6g8']);

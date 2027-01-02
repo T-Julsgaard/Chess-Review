@@ -55,6 +55,7 @@ function setup(t, {cp=0, black=false, mate=false}={}) {
   const a = app(t);
   const fen = mate ? crowded : black ? 'k2q4/8/8/8/8/4P3/8/7K b - - 0 1' : '7k/8/4p3/8/8/8/8/K2Q4 w - - 0 1';
   const S = loadGame(a, pgn(fen, mate ? '1. Qg8+' : black ? '1... Qd4' : '1. Qd5'));
+  S.settings.engineLines = S.settings.classifyLines = 1;
   S.activeEngineBuild = S.settings.enginePath = 'sf19lite';
   S.settings.engineDepth = 16;
   const played = mate ? 'd5g8' : black ? 'd8d4' : 'd1d5';
@@ -189,6 +190,7 @@ test('restoring an obsolete fork award updates the collection without rewriting 
   const a = app(t);
   const S = loadGame(a, pgn('6nk/3p4/8/8/2N1N3/8/8/1K6 b - - 0 1','1... d5 2. Ncd2'));
   S.meta = {gameId:'fork'};
+  S.settings.engineLines = S.settings.classifyLines = 1;
   S.activeEngineBuild = S.settings.enginePath = 'sf19lite';
   for (const [i, move] of ['d7d5','c4d2'].entries()) {
     S.bests[i] = {...result(move,{cp:0}), playedScore:{cp:0},

@@ -66,8 +66,9 @@ test('precalculation covers the whole game beyond sixteen positions, retaining c
   assert.equal(searches.length, S.positions.length * 2);
 });
 
-test('game statistics finish before additional lines and navigation joins a background search', async t => {
+test('with one analysis line, navigation joins a background display-only search', async t => {
   const a = review(t), S = a.state, ready = deferred();
+  S.settings.classifyLines = 1;
   let searches = 0;
   a.replace('createEngine', async () => fakeEngine(async (fen, depth, count) => {
     searches++; if (searches === 1) return ready.promise;
