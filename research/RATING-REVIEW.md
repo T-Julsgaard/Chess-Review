@@ -54,6 +54,30 @@ reduced error by another 135.05 points below 800 and 61.09 at
 1400–1799. All 51 switches in the latter group made estimates worse.
 Keep that adjustment out of the extension.
 
+**Can we protect intermediate players while keeping beginner gains?**
+The same 10,000 June histories allow a direct comparison. Every
+entry below uses the timed three-game model with plain fallback.
+Positive values mean fewer rating points of mean absolute error
+than the [rank estimate](experiments/E414-single-player-rank/RESULT.md).
+The final column counts players whose displayed rank estimate was
+already at or below their actual rating and was lowered again.
+
+| June adjustment | Below 800 | 800–999 | 1000–1399 | 1400–1799 | Further cuts |
+|---|---:|---:|---:|---:|---:|
+| [Full switch](experiments/E418-switch-benefit/RESULT.md) | +120.51 | +52.61 | −6.35 | −2.01 | 200 |
+| [50-point steps](experiments/E493-step-benefit/RESULT.md) | +125.27 | +61.32 | −4.82 | −2.17 | 434 |
+| [Two stages](experiments/E497-joint-steps/RESULT.md) | +123.68 | +57.18 | −20.71 | +1.45 | 429 |
+| [Extra cost for intermediate harm](experiments/E499-band-cost/RESULT.md) | +134.79 | +65.44 | −7.25 | −3.98 | 466 |
+| [128 similar histories](experiments/E500-local-choices/RESULT.md) | +129.24 | +64.63 | −10.12 | −5.09 | 443 |
+
+All five cleared the displayed beginner targets on this development
+sample. None preserved both intermediate means. Only 63 players
+were below 800. The adjustments remain research comparisons.
+The [two-stage threshold search](experiments/E498-two-cutoffs/RESULT.md)
+ruled out a single pair of cutoffs on those fixed scores. These
+figures measure three-game strength, separate from accuracy and
+single-game performance.
+
 **What the new June work can tell us.** The account-free percentile
 is a single-game performance indicator. It has no Elo interpretation.
 The [two-formula study](experiments/E460-combined-scores/RESULT.md)
@@ -640,6 +664,12 @@ changes from 4,350 to 2,231. Both beginner targets held. Timed
 error remained 7.25 and 3.98 above rank in the two intermediate
 groups. The within-group gain over redistributed decisions was
 0.43 points. Test local estimates at the same costs.
+
+[E500 used nearby training histories](experiments/E500-local-choices/RESULT.md)
+and kept both beginner gains. Timed error grew 0.93 versus E499.
+Holding the decisions and their sizes fixed, redistributing them
+among comparable players gave a 2.00-point gain over rank versus
+1.94 for the actual model. Close this lookup approach.
 
 **What the next decision depends on.**
 

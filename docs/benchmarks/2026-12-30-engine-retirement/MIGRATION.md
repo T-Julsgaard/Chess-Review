@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E500 local choices](../../../research/experiments/E500-local-choices/RESULT.md) increased error by 0.93 with
+  timing and 0.54 without versus E499. Both versions missed both
+  intermediate goals. No training tables were packaged.
+
 * [E499 direct, cost-weighted choices](../../../research/experiments/E499-band-cost/RESULT.md) retained the
   beginner means and helped relative to the neutral control but
   missed both intermediate requirements. No production change.
