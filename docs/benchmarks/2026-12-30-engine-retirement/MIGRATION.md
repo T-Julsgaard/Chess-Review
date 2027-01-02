@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [A learned history decision](../../../research/experiments/E418-switch-benefit/RESULT.md) passed June mean targets on
+  both scales. Relative to the E414 rank score it lowered 200
+  already-low displays and lost 6 and 2 points in the middle.
+  Confirm the signal separately and withhold the adjustment.
+
 * [Targeted history changes](../../../research/experiments/E417-beginner-routing/RESULT.md) cleared the below-800 and both
   intermediate mean checks. The timed rule saved only 35 of 67
   needed at 800–999 and introduced 17 more further cuts.

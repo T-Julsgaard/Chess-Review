@@ -169,6 +169,12 @@ in the first four bands. Only 93 of the 225 larger reductions went
 to beginners. The 800–999 target failed and 17 additional low
 estimates fell further compared with the rank policy.
 
+[Learning when to use the history score](experiments/E418-switch-benefit/RESULT.md)
+saved about 147, 71, 5 and 8 points against the three-game baseline
+in the first four groups. All June mean targets passed for the timed
+model. Relative to E414, 139 of 493 already-low displays at 1000–1399
+fell further. No version passed the safety checks.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
