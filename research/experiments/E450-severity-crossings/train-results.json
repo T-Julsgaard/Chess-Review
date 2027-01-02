@@ -1,0 +1,3260 @@
+{
+  "total": {
+    "n": 1318,
+    "same": 1139,
+    "joint": {
+      "sf19Only": 267,
+      "sf18Only": 9,
+      "both": 960,
+      "neither": 82
+    },
+    "wdl": {
+      "sf19Only": 8,
+      "sf18Only": 24,
+      "both": 1267,
+      "neither": 19
+    },
+    "curve": {
+      "sf19Only": 280,
+      "sf18Only": 2,
+      "both": 969,
+      "neither": 67
+    },
+    "crossing": {
+      "sf19Only": {
+        "total": {
+          "n": 267,
+          "gates": {
+            "curve": 261,
+            "wdl": 1,
+            "both": 5
+          },
+          "swaps": {
+            "best": 28,
+            "played": 196,
+            "joint": 13,
+            "either": 30
+          },
+          "near": 191,
+          "bestCredit": 49.5,
+          "playedCredit": 217.5,
+          "best": {
+            "n": 266,
+            "positive": 171,
+            "equal": 9,
+            "mean": 19.785714285714285,
+            "points": {
+              "curve": 0.013693991584823848,
+              "wdl": 0.00792134831460674
+            }
+          },
+          "played": {
+            "n": 267,
+            "positive": 253,
+            "equal": 2,
+            "mean": 127.45692883895131,
+            "points": {
+              "curve": 0.07607221454525402,
+              "wdl": 0.008342696629213482
+            }
+          }
+        },
+        "same": {
+          "n": 220,
+          "gates": {
+            "curve": 215,
+            "wdl": 1,
+            "both": 4
+          },
+          "swaps": {
+            "best": 27,
+            "played": 159,
+            "joint": 11,
+            "either": 23
+          },
+          "near": 154,
+          "bestCredit": 44,
+          "playedCredit": 176,
+          "best": {
+            "n": 219,
+            "positive": 145,
+            "equal": 8,
+            "mean": 23.19634703196347,
+            "points": {
+              "curve": 0.015713810572640485,
+              "wdl": 0.008197727272727282
+            }
+          },
+          "played": {
+            "n": 220,
+            "positive": 206,
+            "equal": 2,
+            "mean": 123.10909090909091,
+            "points": {
+              "curve": 0.0741265454954563,
+              "wdl": 0.008495454545454539
+            }
+          }
+        },
+        "different": {
+          "n": 47,
+          "gates": {
+            "curve": 46,
+            "wdl": 0,
+            "both": 1
+          },
+          "swaps": {
+            "best": 1,
+            "played": 37,
+            "joint": 2,
+            "either": 7
+          },
+          "near": 37,
+          "bestCredit": 5.5,
+          "playedCredit": 41.5,
+          "best": {
+            "n": 47,
+            "positive": 26,
+            "equal": 1,
+            "mean": 3.893617021276596,
+            "points": {
+              "curve": 0.004239519726958745,
+              "wdl": 0.006627659574468083
+            }
+          },
+          "played": {
+            "n": 47,
+            "positive": 47,
+            "equal": 0,
+            "mean": 147.80851063829786,
+            "points": {
+              "curve": 0.08517960158686044,
+              "wdl": 0.007627659574468087
+            }
+          }
+        }
+      },
+      "sf18Only": {
+        "total": {
+          "n": 9,
+          "gates": {
+            "curve": 1,
+            "wdl": 7,
+            "both": 1
+          },
+          "swaps": {
+            "best": 8,
+            "played": 1,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 6,
+          "bestCredit": 8,
+          "playedCredit": 1,
+          "best": {
+            "n": 9,
+            "positive": 8,
+            "equal": 0,
+            "mean": 38.55555555555556,
+            "points": {
+              "curve": 0.04341015558789656,
+              "wdl": 0.12899999999999998
+            }
+          },
+          "played": {
+            "n": 9,
+            "positive": 1,
+            "equal": 0,
+            "mean": -205.11111111111111,
+            "points": {
+              "curve": -0.03104089260576041,
+              "wdl": 0.0054444444444444445
+            }
+          }
+        },
+        "same": {
+          "n": 8,
+          "gates": {
+            "curve": 1,
+            "wdl": 6,
+            "both": 1
+          },
+          "swaps": {
+            "best": 7,
+            "played": 1,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 5,
+          "bestCredit": 7,
+          "playedCredit": 1,
+          "best": {
+            "n": 8,
+            "positive": 7,
+            "equal": 0,
+            "mean": 40.375,
+            "points": {
+              "curve": 0.04525930063175886,
+              "wdl": 0.13149999999999998
+            }
+          },
+          "played": {
+            "n": 8,
+            "positive": 1,
+            "equal": 0,
+            "mean": -207.125,
+            "points": {
+              "curve": -0.029151218821081955,
+              "wdl": 0.006125
+            }
+          }
+        },
+        "different": {
+          "n": 1,
+          "gates": {
+            "curve": 0,
+            "wdl": 1,
+            "both": 0
+          },
+          "swaps": {
+            "best": 1,
+            "played": 0,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 1,
+          "bestCredit": 1,
+          "playedCredit": 0,
+          "best": {
+            "n": 1,
+            "positive": 1,
+            "equal": 0,
+            "mean": 24,
+            "points": {
+              "curve": 0.028616995236998122,
+              "wdl": 0.10899999999999999
+            }
+          },
+          "played": {
+            "n": 1,
+            "positive": 0,
+            "equal": 0,
+            "mean": -189,
+            "points": {
+              "curve": -0.04615828288318802,
+              "wdl": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "samples": {
+    "cal": {
+      "below": {
+        "n": 29,
+        "same": 26,
+        "joint": {
+          "sf19Only": 9,
+          "sf18Only": 0,
+          "both": 19,
+          "neither": 1
+        },
+        "wdl": {
+          "sf19Only": 1,
+          "sf18Only": 0,
+          "both": 27,
+          "neither": 1
+        },
+        "curve": {
+          "sf19Only": 10,
+          "sf18Only": 0,
+          "both": 19,
+          "neither": 0
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 9,
+              "gates": {
+                "curve": 8,
+                "wdl": 0,
+                "both": 1
+              },
+              "swaps": {
+                "best": 1,
+                "played": 7,
+                "joint": 1,
+                "either": 0
+              },
+              "near": 6,
+              "bestCredit": 1.5,
+              "playedCredit": 7.5,
+              "best": {
+                "n": 9,
+                "positive": 6,
+                "equal": 0,
+                "mean": 16.333333333333332,
+                "points": {
+                  "curve": 0.014003083274006326,
+                  "wdl": 0.014555555555555544
+                }
+              },
+              "played": {
+                "n": 9,
+                "positive": 8,
+                "equal": 1,
+                "mean": 130.55555555555554,
+                "points": {
+                  "curve": 0.07504028680154605,
+                  "wdl": 0.0008333333333333334
+                }
+              }
+            },
+            "same": {
+              "n": 7,
+              "gates": {
+                "curve": 7,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 6,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 5,
+              "bestCredit": 1,
+              "playedCredit": 6,
+              "best": {
+                "n": 7,
+                "positive": 5,
+                "equal": 0,
+                "mean": 20.142857142857142,
+                "points": {
+                  "curve": 0.0171037544397533,
+                  "wdl": 0.006357142857142839
+                }
+              },
+              "played": {
+                "n": 7,
+                "positive": 6,
+                "equal": 1,
+                "mean": 122.85714285714286,
+                "points": {
+                  "curve": 0.07466378525145616,
+                  "wdl": 0.0006428571428571429
+                }
+              }
+            },
+            "different": {
+              "n": 2,
+              "gates": {
+                "curve": 1,
+                "wdl": 0,
+                "both": 1
+              },
+              "swaps": {
+                "best": 0,
+                "played": 1,
+                "joint": 1,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 0.5,
+              "playedCredit": 1.5,
+              "best": {
+                "n": 2,
+                "positive": 1,
+                "equal": 0,
+                "mean": 3,
+                "points": {
+                  "curve": 0.0031507341938919187,
+                  "wdl": 0.04325000000000001
+                }
+              },
+              "played": {
+                "n": 2,
+                "positive": 2,
+                "equal": 0,
+                "mean": 157.5,
+                "points": {
+                  "curve": 0.0763580422268607,
+                  "wdl": 0.0015
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "same": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "lower": {
+        "n": 94,
+        "same": 78,
+        "joint": {
+          "sf19Only": 13,
+          "sf18Only": 1,
+          "both": 77,
+          "neither": 3
+        },
+        "wdl": {
+          "sf19Only": 0,
+          "sf18Only": 1,
+          "both": 90,
+          "neither": 3
+        },
+        "curve": {
+          "sf19Only": 14,
+          "sf18Only": 1,
+          "both": 77,
+          "neither": 2
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 13,
+              "gates": {
+                "curve": 13,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 2,
+                "played": 9,
+                "joint": 0,
+                "either": 2
+              },
+              "near": 10,
+              "bestCredit": 3,
+              "playedCredit": 10,
+              "best": {
+                "n": 13,
+                "positive": 9,
+                "equal": 1,
+                "mean": 11.923076923076923,
+                "points": {
+                  "curve": 0.012325574578887149,
+                  "wdl": 0.014999999999999996
+                }
+              },
+              "played": {
+                "n": 13,
+                "positive": 12,
+                "equal": 0,
+                "mean": 126,
+                "points": {
+                  "curve": 0.07235094276051011,
+                  "wdl": 0.004230769230769235
+                }
+              }
+            },
+            "same": {
+              "n": 8,
+              "gates": {
+                "curve": 8,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 5,
+                "joint": 0,
+                "either": 2
+              },
+              "near": 6,
+              "bestCredit": 2,
+              "playedCredit": 6,
+              "best": {
+                "n": 8,
+                "positive": 7,
+                "equal": 0,
+                "mean": 17.625,
+                "points": {
+                  "curve": 0.018418474786581138,
+                  "wdl": 0.027874999999999997
+                }
+              },
+              "played": {
+                "n": 8,
+                "positive": 7,
+                "equal": 0,
+                "mean": 116.5,
+                "points": {
+                  "curve": 0.06922997535044134,
+                  "wdl": 0.0037500000000000033
+                }
+              }
+            },
+            "different": {
+              "n": 5,
+              "gates": {
+                "curve": 5,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 4,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 4,
+              "bestCredit": 1,
+              "playedCredit": 4,
+              "best": {
+                "n": 5,
+                "positive": 2,
+                "equal": 1,
+                "mean": 2.8,
+                "points": {
+                  "curve": 0.0025769342465767676,
+                  "wdl": -0.005600000000000005
+                }
+              },
+              "played": {
+                "n": 5,
+                "positive": 5,
+                "equal": 0,
+                "mean": 141.2,
+                "points": {
+                  "curve": 0.07734449061662015,
+                  "wdl": 0.0050000000000000044
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 1
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 212,
+                "points": {
+                  "curve": 0.2306851218954934,
+                  "wdl": 0.477
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -594,
+                "points": {
+                  "curve": -0.017904106841518136,
+                  "wdl": 0
+                }
+              }
+            },
+            "same": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 1
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 212,
+                "points": {
+                  "curve": 0.2306851218954934,
+                  "wdl": 0.477
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -594,
+                "points": {
+                  "curve": -0.017904106841518136,
+                  "wdl": 0
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "midLow": {
+        "n": 129,
+        "same": 117,
+        "joint": {
+          "sf19Only": 15,
+          "sf18Only": 1,
+          "both": 108,
+          "neither": 5
+        },
+        "wdl": {
+          "sf19Only": 0,
+          "sf18Only": 1,
+          "both": 127,
+          "neither": 1
+        },
+        "curve": {
+          "sf19Only": 15,
+          "sf18Only": 0,
+          "both": 109,
+          "neither": 5
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 15,
+              "gates": {
+                "curve": 15,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 9,
+                "joint": 2,
+                "either": 3
+              },
+              "near": 12,
+              "bestCredit": 3.5,
+              "playedCredit": 11.5,
+              "best": {
+                "n": 15,
+                "positive": 10,
+                "equal": 0,
+                "mean": 17.866666666666667,
+                "points": {
+                  "curve": 0.01492861535550067,
+                  "wdl": 0.012533333333333325
+                }
+              },
+              "played": {
+                "n": 15,
+                "positive": 14,
+                "equal": 0,
+                "mean": 138.2,
+                "points": {
+                  "curve": 0.08390853930686917,
+                  "wdl": 0.001366666666666669
+                }
+              }
+            },
+            "same": {
+              "n": 12,
+              "gates": {
+                "curve": 12,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 7,
+                "joint": 1,
+                "either": 3
+              },
+              "near": 10,
+              "bestCredit": 3,
+              "playedCredit": 9,
+              "best": {
+                "n": 12,
+                "positive": 7,
+                "equal": 0,
+                "mean": 19.833333333333332,
+                "points": {
+                  "curve": 0.015548713121675842,
+                  "wdl": 0.012749999999999992
+                }
+              },
+              "played": {
+                "n": 12,
+                "positive": 11,
+                "equal": 0,
+                "mean": 129.75,
+                "points": {
+                  "curve": 0.08159997553950539,
+                  "wdl": -0.000124999999999997
+                }
+              }
+            },
+            "different": {
+              "n": 3,
+              "gates": {
+                "curve": 3,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 2,
+                "joint": 1,
+                "either": 0
+              },
+              "near": 2,
+              "bestCredit": 0.5,
+              "playedCredit": 2.5,
+              "best": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 10,
+                "points": {
+                  "curve": 0.012448224290799984,
+                  "wdl": 0.011666666666666659
+                }
+              },
+              "played": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 172,
+                "points": {
+                  "curve": 0.09314279437632426,
+                  "wdl": 0.007333333333333334
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 32,
+                "points": {
+                  "curve": 0.03730156813142815,
+                  "wdl": 0.177
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -192,
+                "points": {
+                  "curve": -0.041485998020523676,
+                  "wdl": 0
+                }
+              }
+            },
+            "same": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 32,
+                "points": {
+                  "curve": 0.03730156813142815,
+                  "wdl": 0.177
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -192,
+                "points": {
+                  "curve": -0.041485998020523676,
+                  "wdl": 0
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "midHigh": {
+        "n": 61,
+        "same": 49,
+        "joint": {
+          "sf19Only": 14,
+          "sf18Only": 0,
+          "both": 41,
+          "neither": 6
+        },
+        "wdl": {
+          "sf19Only": 0,
+          "sf18Only": 2,
+          "both": 56,
+          "neither": 3
+        },
+        "curve": {
+          "sf19Only": 15,
+          "sf18Only": 0,
+          "both": 41,
+          "neither": 5
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 14,
+              "gates": {
+                "curve": 14,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 10,
+                "joint": 1,
+                "either": 3
+              },
+              "near": 8,
+              "bestCredit": 2,
+              "playedCredit": 12,
+              "best": {
+                "n": 14,
+                "positive": 7,
+                "equal": 1,
+                "mean": 2.2142857142857144,
+                "points": {
+                  "curve": 0.002895796428634051,
+                  "wdl": -0.009357142857142854
+                }
+              },
+              "played": {
+                "n": 14,
+                "positive": 14,
+                "equal": 0,
+                "mean": 158.21428571428572,
+                "points": {
+                  "curve": 0.09348347694073914,
+                  "wdl": 0.0010000000000000002
+                }
+              }
+            },
+            "same": {
+              "n": 11,
+              "gates": {
+                "curve": 11,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 8,
+                "joint": 1,
+                "either": 2
+              },
+              "near": 5,
+              "bestCredit": 1.5,
+              "playedCredit": 9.5,
+              "best": {
+                "n": 11,
+                "positive": 6,
+                "equal": 1,
+                "mean": 4.818181818181818,
+                "points": {
+                  "curve": 0.006093664880874191,
+                  "wdl": -0.003772727272727266
+                }
+              },
+              "played": {
+                "n": 11,
+                "positive": 11,
+                "equal": 0,
+                "mean": 159.45454545454547,
+                "points": {
+                  "curve": 0.09651627696091108,
+                  "wdl": 0.0012272727272727275
+                }
+              }
+            },
+            "different": {
+              "n": 3,
+              "gates": {
+                "curve": 3,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 2,
+                "joint": 0,
+                "either": 1
+              },
+              "near": 3,
+              "bestCredit": 0.5,
+              "playedCredit": 2.5,
+              "best": {
+                "n": 3,
+                "positive": 1,
+                "equal": 0,
+                "mean": -7.333333333333333,
+                "points": {
+                  "curve": -0.008829721229579793,
+                  "wdl": -0.02983333333333334
+                }
+              },
+              "played": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 153.66666666666666,
+                "points": {
+                  "curve": 0.0823632102001088,
+                  "wdl": 0.00016666666666666666
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "same": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "n": 25,
+        "same": 24,
+        "joint": {
+          "sf19Only": 3,
+          "sf18Only": 0,
+          "both": 20,
+          "neither": 2
+        },
+        "wdl": {
+          "sf19Only": 0,
+          "sf18Only": 0,
+          "both": 25,
+          "neither": 0
+        },
+        "curve": {
+          "sf19Only": 3,
+          "sf18Only": 0,
+          "both": 20,
+          "neither": 2
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 3,
+              "gates": {
+                "curve": 3,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 3,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 2,
+              "bestCredit": 0,
+              "playedCredit": 3,
+              "best": {
+                "n": 3,
+                "positive": 1,
+                "equal": 0,
+                "mean": -3,
+                "points": {
+                  "curve": -0.003779824328258926,
+                  "wdl": 0.00016666666666672233
+                }
+              },
+              "played": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 126.66666666666667,
+                "points": {
+                  "curve": 0.09374457978131472,
+                  "wdl": 0.007833333333333333
+                }
+              }
+            },
+            "same": {
+              "n": 3,
+              "gates": {
+                "curve": 3,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 3,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 2,
+              "bestCredit": 0,
+              "playedCredit": 3,
+              "best": {
+                "n": 3,
+                "positive": 1,
+                "equal": 0,
+                "mean": -3,
+                "points": {
+                  "curve": -0.003779824328258926,
+                  "wdl": 0.00016666666666672233
+                }
+              },
+              "played": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 126.66666666666667,
+                "points": {
+                  "curve": 0.09374457978131472,
+                  "wdl": 0.007833333333333333
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "same": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "lower": {
+        "n": 89,
+        "same": 79,
+        "joint": {
+          "sf19Only": 22,
+          "sf18Only": 1,
+          "both": 59,
+          "neither": 7
+        },
+        "wdl": {
+          "sf19Only": 1,
+          "sf18Only": 2,
+          "both": 84,
+          "neither": 2
+        },
+        "curve": {
+          "sf19Only": 23,
+          "sf18Only": 0,
+          "both": 60,
+          "neither": 6
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 22,
+              "gates": {
+                "curve": 21,
+                "wdl": 0,
+                "both": 1
+              },
+              "swaps": {
+                "best": 5,
+                "played": 15,
+                "joint": 0,
+                "either": 2
+              },
+              "near": 15,
+              "bestCredit": 6,
+              "playedCredit": 16,
+              "best": {
+                "n": 22,
+                "positive": 18,
+                "equal": 0,
+                "mean": 47.40909090909091,
+                "points": {
+                  "curve": 0.025663726948971965,
+                  "wdl": 0.010045454545454541
+                }
+              },
+              "played": {
+                "n": 22,
+                "positive": 20,
+                "equal": 0,
+                "mean": 118.0909090909091,
+                "points": {
+                  "curve": 0.06784934406180461,
+                  "wdl": 0.009545454545454551
+                }
+              }
+            },
+            "same": {
+              "n": 19,
+              "gates": {
+                "curve": 18,
+                "wdl": 0,
+                "both": 1
+              },
+              "swaps": {
+                "best": 5,
+                "played": 13,
+                "joint": 0,
+                "either": 1
+              },
+              "near": 13,
+              "bestCredit": 5.5,
+              "playedCredit": 13.5,
+              "best": {
+                "n": 19,
+                "positive": 15,
+                "equal": 0,
+                "mean": 50.10526315789474,
+                "points": {
+                  "curve": 0.024782443296452426,
+                  "wdl": 0.00926315789473684
+                }
+              },
+              "played": {
+                "n": 19,
+                "positive": 17,
+                "equal": 0,
+                "mean": 119.47368421052632,
+                "points": {
+                  "curve": 0.0659066315303426,
+                  "wdl": -0.0010789473684210478
+                }
+              }
+            },
+            "different": {
+              "n": 3,
+              "gates": {
+                "curve": 3,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 2,
+                "joint": 0,
+                "either": 1
+              },
+              "near": 2,
+              "bestCredit": 0.5,
+              "playedCredit": 2.5,
+              "best": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 30.333333333333332,
+                "points": {
+                  "curve": 0.03124519008159571,
+                  "wdl": 0.014999999999999994
+                }
+              },
+              "played": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 109.33333333333333,
+                "points": {
+                  "curve": 0.0801531900943974,
+                  "wdl": 0.07683333333333334
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 4,
+                "points": {
+                  "curve": 0.004760380930033559,
+                  "wdl": 0.018500000000000016
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -210,
+                "points": {
+                  "curve": -0.05477030774182074,
+                  "wdl": 0
+                }
+              }
+            },
+            "same": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 4,
+                "points": {
+                  "curve": 0.004760380930033559,
+                  "wdl": 0.018500000000000016
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -210,
+                "points": {
+                  "curve": -0.05477030774182074,
+                  "wdl": 0
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "midLow": {
+        "n": 411,
+        "same": 359,
+        "joint": {
+          "sf19Only": 87,
+          "sf18Only": 5,
+          "both": 290,
+          "neither": 29
+        },
+        "wdl": {
+          "sf19Only": 3,
+          "sf18Only": 10,
+          "both": 394,
+          "neither": 4
+        },
+        "curve": {
+          "sf19Only": 90,
+          "sf18Only": 1,
+          "both": 296,
+          "neither": 24
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 87,
+              "gates": {
+                "curve": 86,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 11,
+                "played": 67,
+                "joint": 4,
+                "either": 5
+              },
+              "near": 65,
+              "bestCredit": 15.5,
+              "playedCredit": 71.5,
+              "best": {
+                "n": 86,
+                "positive": 51,
+                "equal": 2,
+                "mean": 23.11627906976744,
+                "points": {
+                  "curve": 0.014045432651805469,
+                  "wdl": 0.005735632183908047
+                }
+              },
+              "played": {
+                "n": 87,
+                "positive": 83,
+                "equal": 0,
+                "mean": 119.55172413793103,
+                "points": {
+                  "curve": 0.07430766950467117,
+                  "wdl": 0.013741379310344826
+                }
+              }
+            },
+            "same": {
+              "n": 76,
+              "gates": {
+                "curve": 75,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 11,
+                "played": 57,
+                "joint": 4,
+                "either": 4
+              },
+              "near": 56,
+              "bestCredit": 15,
+              "playedCredit": 61,
+              "best": {
+                "n": 75,
+                "positive": 46,
+                "equal": 2,
+                "mean": 26.586666666666666,
+                "points": {
+                  "curve": 0.016230659270486444,
+                  "wdl": 0.00430921052631579
+                }
+              },
+              "played": {
+                "n": 76,
+                "positive": 72,
+                "equal": 0,
+                "mean": 116.88157894736842,
+                "points": {
+                  "curve": 0.07315018045290461,
+                  "wdl": 0.015309210526315786
+                }
+              }
+            },
+            "different": {
+              "n": 11,
+              "gates": {
+                "curve": 11,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 10,
+                "joint": 0,
+                "either": 1
+              },
+              "near": 9,
+              "bestCredit": 0.5,
+              "playedCredit": 10.5,
+              "best": {
+                "n": 11,
+                "positive": 5,
+                "equal": 0,
+                "mean": -0.5454545454545454,
+                "points": {
+                  "curve": -0.0010524967136267321,
+                  "wdl": 0.015590909090909095
+                }
+              },
+              "played": {
+                "n": 11,
+                "positive": 11,
+                "equal": 0,
+                "mean": 138,
+                "points": {
+                  "curve": 0.08230486658960377,
+                  "wdl": 0.0029090909090909093
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 5,
+              "gates": {
+                "curve": 1,
+                "wdl": 4,
+                "both": 0
+              },
+              "swaps": {
+                "best": 4,
+                "played": 1,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 4,
+              "bestCredit": 4,
+              "playedCredit": 1,
+              "best": {
+                "n": 5,
+                "positive": 4,
+                "equal": 0,
+                "mean": 15,
+                "points": {
+                  "curve": 0.017865466819423158,
+                  "wdl": 0.0759
+                }
+              },
+              "played": {
+                "n": 5,
+                "positive": 1,
+                "equal": 0,
+                "mean": -132.2,
+                "points": {
+                  "curve": -0.023809867592958618,
+                  "wdl": 0.0098
+                }
+              }
+            },
+            "same": {
+              "n": 5,
+              "gates": {
+                "curve": 1,
+                "wdl": 4,
+                "both": 0
+              },
+              "swaps": {
+                "best": 4,
+                "played": 1,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 4,
+              "bestCredit": 4,
+              "playedCredit": 1,
+              "best": {
+                "n": 5,
+                "positive": 4,
+                "equal": 0,
+                "mean": 15,
+                "points": {
+                  "curve": 0.017865466819423158,
+                  "wdl": 0.0759
+                }
+              },
+              "played": {
+                "n": 5,
+                "positive": 1,
+                "equal": 0,
+                "mean": -132.2,
+                "points": {
+                  "curve": -0.023809867592958618,
+                  "wdl": 0.0098
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "midHigh": {
+        "n": 335,
+        "same": 283,
+        "joint": {
+          "sf19Only": 78,
+          "sf18Only": 1,
+          "both": 234,
+          "neither": 22
+        },
+        "wdl": {
+          "sf19Only": 3,
+          "sf18Only": 6,
+          "both": 323,
+          "neither": 3
+        },
+        "curve": {
+          "sf19Only": 81,
+          "sf18Only": 0,
+          "both": 235,
+          "neither": 19
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 78,
+              "gates": {
+                "curve": 75,
+                "wdl": 0,
+                "both": 3
+              },
+              "swaps": {
+                "best": 5,
+                "played": 57,
+                "joint": 4,
+                "either": 12
+              },
+              "near": 53,
+              "bestCredit": 13,
+              "playedCredit": 65,
+              "best": {
+                "n": 78,
+                "positive": 50,
+                "equal": 4,
+                "mean": 11.91025641025641,
+                "points": {
+                  "curve": 0.009285216064113052,
+                  "wdl": 0.008378205128205134
+                }
+              },
+              "played": {
+                "n": 78,
+                "positive": 74,
+                "equal": 0,
+                "mean": 130.1153846153846,
+                "points": {
+                  "curve": 0.07823516899358253,
+                  "wdl": 0.006339743589743591
+                }
+              }
+            },
+            "same": {
+              "n": 61,
+              "gates": {
+                "curve": 58,
+                "wdl": 0,
+                "both": 3
+              },
+              "swaps": {
+                "best": 5,
+                "played": 43,
+                "joint": 4,
+                "either": 9
+              },
+              "near": 38,
+              "bestCredit": 11.5,
+              "playedCredit": 49.5,
+              "best": {
+                "n": 61,
+                "positive": 42,
+                "equal": 4,
+                "mean": 15.704918032786885,
+                "points": {
+                  "curve": 0.01245118669527589,
+                  "wdl": 0.012024590163934434
+                }
+              },
+              "played": {
+                "n": 61,
+                "positive": 57,
+                "equal": 0,
+                "mean": 122.77049180327869,
+                "points": {
+                  "curve": 0.07474542403503409,
+                  "wdl": 0.007368852459016395
+                }
+              }
+            },
+            "different": {
+              "n": 17,
+              "gates": {
+                "curve": 17,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 14,
+                "joint": 0,
+                "either": 3
+              },
+              "near": 15,
+              "bestCredit": 1.5,
+              "playedCredit": 15.5,
+              "best": {
+                "n": 17,
+                "positive": 8,
+                "equal": 0,
+                "mean": -1.7058823529411764,
+                "points": {
+                  "curve": -0.0020750314947653612,
+                  "wdl": -0.00470588235294118
+                }
+              },
+              "played": {
+                "n": 17,
+                "positive": 17,
+                "equal": 0,
+                "mean": 156.47058823529412,
+                "points": {
+                  "curve": 0.09075719502131518,
+                  "wdl": 0.0026470588235294116
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 24,
+                "points": {
+                  "curve": 0.028616995236998122,
+                  "wdl": 0.10899999999999999
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -189,
+                "points": {
+                  "curve": -0.04615828288318802,
+                  "wdl": 0
+                }
+              }
+            },
+            "same": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "different": {
+              "n": 1,
+              "gates": {
+                "curve": 0,
+                "wdl": 1,
+                "both": 0
+              },
+              "swaps": {
+                "best": 1,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 1,
+              "playedCredit": 0,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 24,
+                "points": {
+                  "curve": 0.028616995236998122,
+                  "wdl": 0.10899999999999999
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 0,
+                "equal": 0,
+                "mean": -189,
+                "points": {
+                  "curve": -0.04615828288318802,
+                  "wdl": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "n": 33,
+        "same": 26,
+        "joint": {
+          "sf19Only": 3,
+          "sf18Only": 0,
+          "both": 28,
+          "neither": 2
+        },
+        "wdl": {
+          "sf19Only": 0,
+          "sf18Only": 0,
+          "both": 32,
+          "neither": 1
+        },
+        "curve": {
+          "sf19Only": 4,
+          "sf18Only": 0,
+          "both": 28,
+          "neither": 1
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 3,
+              "gates": {
+                "curve": 3,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 2,
+                "joint": 0,
+                "either": 1
+              },
+              "near": 1,
+              "bestCredit": 0.5,
+              "playedCredit": 2.5,
+              "best": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 32.666666666666664,
+                "points": {
+                  "curve": 0.040080801321727144,
+                  "wdl": 0.0745
+                }
+              },
+              "played": {
+                "n": 3,
+                "positive": 3,
+                "equal": 0,
+                "mean": 116,
+                "points": {
+                  "curve": 0.07294219171569066,
+                  "wdl": 0.033
+                }
+              }
+            },
+            "same": {
+              "n": 1,
+              "gates": {
+                "curve": 1,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 1,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 0,
+              "playedCredit": 1,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 17,
+                "points": {
+                  "curve": 0.020262108942232904,
+                  "wdl": 0.07899999999999996
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 46,
+                "points": {
+                  "curve": 0.0499021866291976,
+                  "wdl": 0.0985
+                }
+              }
+            },
+            "different": {
+              "n": 2,
+              "gates": {
+                "curve": 2,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 1,
+                "joint": 0,
+                "either": 1
+              },
+              "near": 0,
+              "bestCredit": 0.5,
+              "playedCredit": 1.5,
+              "best": {
+                "n": 2,
+                "positive": 2,
+                "equal": 0,
+                "mean": 40.5,
+                "points": {
+                  "curve": 0.049990147511474264,
+                  "wdl": 0.07225000000000001
+                }
+              },
+              "played": {
+                "n": 2,
+                "positive": 2,
+                "equal": 0,
+                "mean": 151,
+                "points": {
+                  "curve": 0.0844621942589372,
+                  "wdl": 0.00025
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "same": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "lower": {
+        "n": 112,
+        "same": 98,
+        "joint": {
+          "sf19Only": 23,
+          "sf18Only": 0,
+          "both": 84,
+          "neither": 5
+        },
+        "wdl": {
+          "sf19Only": 0,
+          "sf18Only": 2,
+          "both": 109,
+          "neither": 1
+        },
+        "curve": {
+          "sf19Only": 25,
+          "sf18Only": 0,
+          "both": 84,
+          "neither": 3
+        },
+        "crossing": {
+          "sf19Only": {
+            "total": {
+              "n": 23,
+              "gates": {
+                "curve": 23,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 3,
+                "played": 17,
+                "joint": 1,
+                "either": 2
+              },
+              "near": 19,
+              "bestCredit": 4.5,
+              "playedCredit": 18.5,
+              "best": {
+                "n": 23,
+                "positive": 16,
+                "equal": 1,
+                "mean": 26.652173913043477,
+                "points": {
+                  "curve": 0.021124379837274304,
+                  "wdl": 0.005847826086956517
+                }
+              },
+              "played": {
+                "n": 23,
+                "positive": 22,
+                "equal": 1,
+                "mean": 132.7826086956522,
+                "points": {
+                  "curve": 0.0681784072805364,
+                  "wdl": 0.004695652173913044
+                }
+              }
+            },
+            "same": {
+              "n": 22,
+              "gates": {
+                "curve": 22,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 3,
+                "played": 16,
+                "joint": 1,
+                "either": 2
+              },
+              "near": 18,
+              "bestCredit": 4.5,
+              "playedCredit": 17.5,
+              "best": {
+                "n": 22,
+                "positive": 15,
+                "equal": 1,
+                "mean": 27.045454545454547,
+                "points": {
+                  "curve": 0.02106853745006394,
+                  "wdl": 0.0049090909090909055
+                }
+              },
+              "played": {
+                "n": 22,
+                "positive": 21,
+                "equal": 1,
+                "mean": 132.4090909090909,
+                "points": {
+                  "curve": 0.06764674776295833,
+                  "wdl": 0.004909090909090911
+                }
+              }
+            },
+            "different": {
+              "n": 1,
+              "gates": {
+                "curve": 1,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 1,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 1,
+              "bestCredit": 0,
+              "playedCredit": 1,
+              "best": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 18,
+                "points": {
+                  "curve": 0.02235291235590231,
+                  "wdl": 0.026499999999999968
+                }
+              },
+              "played": {
+                "n": 1,
+                "positive": 1,
+                "equal": 0,
+                "mean": 141,
+                "points": {
+                  "curve": 0.07987491666725378,
+                  "wdl": 0
+                }
+              }
+            }
+          },
+          "sf18Only": {
+            "total": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "same": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            },
+            "different": {
+              "n": 0,
+              "gates": {
+                "curve": 0,
+                "wdl": 0,
+                "both": 0
+              },
+              "swaps": {
+                "best": 0,
+                "played": 0,
+                "joint": 0,
+                "either": 0
+              },
+              "near": 0,
+              "bestCredit": 0,
+              "playedCredit": 0,
+              "best": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              },
+              "played": {
+                "n": 0,
+                "positive": 0,
+                "equal": 0,
+                "mean": null,
+                "points": {
+                  "curve": null,
+                  "wdl": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "confirmed": {
+    "n": 271,
+    "same": 227,
+    "joint": {
+      "sf19Only": 15,
+      "sf18Only": 6,
+      "both": 246,
+      "neither": 4
+    },
+    "wdl": {
+      "sf19Only": 1,
+      "sf18Only": 7,
+      "both": 261,
+      "neither": 2
+    },
+    "curve": {
+      "sf19Only": 16,
+      "sf18Only": 1,
+      "both": 252,
+      "neither": 2
+    },
+    "crossing": {
+      "sf19Only": {
+        "total": {
+          "n": 15,
+          "gates": {
+            "curve": 14,
+            "wdl": 1,
+            "both": 0
+          },
+          "swaps": {
+            "best": 1,
+            "played": 12,
+            "joint": 0,
+            "either": 2
+          },
+          "near": 13,
+          "bestCredit": 2,
+          "playedCredit": 13,
+          "best": {
+            "n": 14,
+            "positive": 5,
+            "equal": 0,
+            "mean": 9.928571428571429,
+            "points": {
+              "curve": 0.007878094309084382,
+              "wdl": -0.0013333333333333383
+            }
+          },
+          "played": {
+            "n": 15,
+            "positive": 14,
+            "equal": 1,
+            "mean": 167.6,
+            "points": {
+              "curve": 0.08340600479005494,
+              "wdl": 0.012733333333333334
+            }
+          }
+        },
+        "same": {
+          "n": 14,
+          "gates": {
+            "curve": 13,
+            "wdl": 1,
+            "both": 0
+          },
+          "swaps": {
+            "best": 1,
+            "played": 12,
+            "joint": 0,
+            "either": 1
+          },
+          "near": 12,
+          "bestCredit": 1.5,
+          "playedCredit": 12.5,
+          "best": {
+            "n": 13,
+            "positive": 4,
+            "equal": 0,
+            "mean": 6.923076923076923,
+            "points": {
+              "curve": 0.004074874371472375,
+              "wdl": -0.004535714285714286
+            }
+          },
+          "played": {
+            "n": 14,
+            "positive": 13,
+            "equal": 1,
+            "mean": 166.78571428571428,
+            "points": {
+              "curve": 0.08278361962891548,
+              "wdl": 0.013642857142857142
+            }
+          }
+        },
+        "different": {
+          "n": 1,
+          "gates": {
+            "curve": 1,
+            "wdl": 0,
+            "both": 0
+          },
+          "swaps": {
+            "best": 0,
+            "played": 0,
+            "joint": 0,
+            "either": 1
+          },
+          "near": 1,
+          "bestCredit": 0.5,
+          "playedCredit": 0.5,
+          "best": {
+            "n": 1,
+            "positive": 1,
+            "equal": 0,
+            "mean": 49,
+            "points": {
+              "curve": 0.06112317343565249,
+              "wdl": 0.04349999999999993
+            }
+          },
+          "played": {
+            "n": 1,
+            "positive": 1,
+            "equal": 0,
+            "mean": 179,
+            "points": {
+              "curve": 0.09211939704600737,
+              "wdl": 0
+            }
+          }
+        }
+      },
+      "sf18Only": {
+        "total": {
+          "n": 6,
+          "gates": {
+            "curve": 0,
+            "wdl": 5,
+            "both": 1
+          },
+          "swaps": {
+            "best": 6,
+            "played": 0,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 5,
+          "bestCredit": 6,
+          "playedCredit": 0,
+          "best": {
+            "n": 6,
+            "positive": 6,
+            "equal": 0,
+            "mean": 50,
+            "points": {
+              "curve": 0.05595446206943492,
+              "wdl": 0.14633333333333332
+            }
+          },
+          "played": {
+            "n": 6,
+            "positive": 0,
+            "equal": 0,
+            "mean": -261.1666666666667,
+            "points": {
+              "curve": -0.04316026256525684,
+              "wdl": 0
+            }
+          }
+        },
+        "same": {
+          "n": 5,
+          "gates": {
+            "curve": 0,
+            "wdl": 4,
+            "both": 1
+          },
+          "swaps": {
+            "best": 5,
+            "played": 0,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 4,
+          "bestCredit": 5,
+          "playedCredit": 0,
+          "best": {
+            "n": 5,
+            "positive": 5,
+            "equal": 0,
+            "mean": 55.2,
+            "points": {
+              "curve": 0.061421955435922285,
+              "wdl": 0.1538
+            }
+          },
+          "played": {
+            "n": 5,
+            "positive": 0,
+            "equal": 0,
+            "mean": -275.6,
+            "points": {
+              "curve": -0.0425606585016706,
+              "wdl": 0
+            }
+          }
+        },
+        "different": {
+          "n": 1,
+          "gates": {
+            "curve": 0,
+            "wdl": 1,
+            "both": 0
+          },
+          "swaps": {
+            "best": 1,
+            "played": 0,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 1,
+          "bestCredit": 1,
+          "playedCredit": 0,
+          "best": {
+            "n": 1,
+            "positive": 1,
+            "equal": 0,
+            "mean": 24,
+            "points": {
+              "curve": 0.028616995236998122,
+              "wdl": 0.10899999999999999
+            }
+          },
+          "played": {
+            "n": 1,
+            "positive": 0,
+            "equal": 0,
+            "mean": -189,
+            "points": {
+              "curve": -0.04615828288318802,
+              "wdl": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "unconfirmed": {
+    "n": 1047,
+    "same": 912,
+    "joint": {
+      "sf19Only": 252,
+      "sf18Only": 3,
+      "both": 714,
+      "neither": 78
+    },
+    "wdl": {
+      "sf19Only": 7,
+      "sf18Only": 17,
+      "both": 1006,
+      "neither": 17
+    },
+    "curve": {
+      "sf19Only": 264,
+      "sf18Only": 1,
+      "both": 717,
+      "neither": 65
+    },
+    "crossing": {
+      "sf19Only": {
+        "total": {
+          "n": 252,
+          "gates": {
+            "curve": 247,
+            "wdl": 0,
+            "both": 5
+          },
+          "swaps": {
+            "best": 27,
+            "played": 184,
+            "joint": 13,
+            "either": 28
+          },
+          "near": 178,
+          "bestCredit": 47.5,
+          "playedCredit": 204.5,
+          "best": {
+            "n": 252,
+            "positive": 166,
+            "equal": 9,
+            "mean": 20.333333333333332,
+            "points": {
+              "curve": 0.014040175946475003,
+              "wdl": 0.00847222222222222
+            }
+          },
+          "played": {
+            "n": 252,
+            "positive": 239,
+            "equal": 1,
+            "mean": 125.06746031746032,
+            "points": {
+              "curve": 0.0756356794116349,
+              "wdl": 0.008081349206349198
+            }
+          }
+        },
+        "same": {
+          "n": 206,
+          "gates": {
+            "curve": 202,
+            "wdl": 0,
+            "both": 4
+          },
+          "swaps": {
+            "best": 26,
+            "played": 147,
+            "joint": 11,
+            "either": 22
+          },
+          "near": 142,
+          "bestCredit": 42.5,
+          "playedCredit": 163.5,
+          "best": {
+            "n": 206,
+            "positive": 141,
+            "equal": 8,
+            "mean": 24.223300970873787,
+            "points": {
+              "curve": 0.01650480623679754,
+              "wdl": 0.009063106796116513
+            }
+          },
+          "played": {
+            "n": 206,
+            "positive": 193,
+            "equal": 1,
+            "mean": 120.14077669902913,
+            "points": {
+              "curve": 0.07353820065143479,
+              "wdl": 0.008145631067961158
+            }
+          }
+        },
+        "different": {
+          "n": 46,
+          "gates": {
+            "curve": 45,
+            "wdl": 0,
+            "both": 1
+          },
+          "swaps": {
+            "best": 1,
+            "played": 37,
+            "joint": 2,
+            "either": 6
+          },
+          "near": 36,
+          "bestCredit": 5,
+          "playedCredit": 41,
+          "best": {
+            "n": 46,
+            "positive": 25,
+            "equal": 1,
+            "mean": 2.9130434782608696,
+            "points": {
+              "curve": 0.003002918559378446,
+              "wdl": 0.005826086956521738
+            }
+          },
+          "played": {
+            "n": 46,
+            "positive": 46,
+            "equal": 0,
+            "mean": 147.1304347826087,
+            "points": {
+              "curve": 0.08502873646818335,
+              "wdl": 0.007793478260869568
+            }
+          }
+        }
+      },
+      "sf18Only": {
+        "total": {
+          "n": 3,
+          "gates": {
+            "curve": 1,
+            "wdl": 2,
+            "both": 0
+          },
+          "swaps": {
+            "best": 2,
+            "played": 1,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 1,
+          "bestCredit": 2,
+          "playedCredit": 1,
+          "best": {
+            "n": 3,
+            "positive": 2,
+            "equal": 0,
+            "mean": 15.666666666666666,
+            "points": {
+              "curve": 0.01832154262481983,
+              "wdl": 0.09433333333333334
+            }
+          },
+          "played": {
+            "n": 3,
+            "positive": 1,
+            "equal": 0,
+            "mean": -93,
+            "points": {
+              "curve": -0.006802152686767547,
+              "wdl": 0.016333333333333335
+            }
+          }
+        },
+        "same": {
+          "n": 3,
+          "gates": {
+            "curve": 1,
+            "wdl": 2,
+            "both": 0
+          },
+          "swaps": {
+            "best": 2,
+            "played": 1,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 1,
+          "bestCredit": 2,
+          "playedCredit": 1,
+          "best": {
+            "n": 3,
+            "positive": 2,
+            "equal": 0,
+            "mean": 15.666666666666666,
+            "points": {
+              "curve": 0.01832154262481983,
+              "wdl": 0.09433333333333334
+            }
+          },
+          "played": {
+            "n": 3,
+            "positive": 1,
+            "equal": 0,
+            "mean": -93,
+            "points": {
+              "curve": -0.006802152686767547,
+              "wdl": 0.016333333333333335
+            }
+          }
+        },
+        "different": {
+          "n": 0,
+          "gates": {
+            "curve": 0,
+            "wdl": 0,
+            "both": 0
+          },
+          "swaps": {
+            "best": 0,
+            "played": 0,
+            "joint": 0,
+            "either": 0
+          },
+          "near": 0,
+          "bestCredit": 0,
+          "playedCredit": 0,
+          "best": {
+            "n": 0,
+            "positive": 0,
+            "equal": 0,
+            "mean": null,
+            "points": {
+              "curve": null,
+              "wdl": null
+            }
+          },
+          "played": {
+            "n": 0,
+            "positive": 0,
+            "equal": 0,
+            "mean": null,
+            "points": {
+              "curve": null,
+              "wdl": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

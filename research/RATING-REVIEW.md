@@ -329,6 +329,8 @@ another scoring-rule switch.
 
 [Dual-engine verification](experiments/E449-deeper-feedback/RESULT.md) at 250,000 nodes each retained 960/1,318 severe selections on both builds. Another 323 remained at least 0.20 on both. Severity failed the beginner and intermediate checks. Preserve the threshold for diagnostics only.
 
+[Separating severity tests](experiments/E450-severity-crossings/RESULT.md) showed that a shared centipawn curve accounts for most observed crossings. In 261/267 SF19-only cases, SF18's WDL already passed. Assess the extra cases a WDL rule would select before interpreting its agreement as an improvement.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
