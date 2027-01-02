@@ -10,11 +10,11 @@ games with engine evidence through D026. Repeated searches count once.
 
 ## Which comparison should guide the decision?
 
-**The Developer tools comparison still uses E284 for Model test.**
-Preview keeps the current scores. Neither view runs the later SF19
-research below. These benchmarks use historical Lichess blitz games.
-One game's performance and an estimate of account strength answer
-different questions.
+**[Follow engine](#compare-your-own-games) compares current SF18 with
+experimental single-game SF19 ratings.** Preview keeps the current
+scores. Model test still uses E284. These benchmarks use historical
+Lichess blitz games. One game's performance and an estimate of account
+strength answer different questions.
 
 **Peers measures a single game.** On [separate July players](experiments/E469-july-mate-audit/RESULT.md),
 the RMS formula ranked the tactically cleaner game higher more
@@ -930,7 +930,7 @@ and passed the performance checks. It did worse than the account rating
 for predicting later results. Test the cutoff and 852 further reductions
 of already below-account estimates before considering a rollout. This
 model is only in the [offline comparison](experiments/E311-sf19-peers/report.html).
-Developer tools still use the previously approved comparison.
+The later Follow engine comparison excludes this E311 candidate.
 
 [E312](experiments/E312-gradual-peers/RESULT.md) found 809 of the 852
 further cuts also occurred with full accuracy. Gradual weighting kept
@@ -1013,8 +1013,31 @@ Test training weights before another fresh confirmation sample.
 ## Compare your own games
 
 Open a reviewed game and choose **Settings → Developer tools → Engine**.
-The table shows White and Black side by side. Switch views without
-changing the game or restarting its analysis. The selection persists.
+The table shows White and Black side by side. Selecting a view keeps
+the current analysis. The selection persists.
+
+1. Choose **Follow engine**. **18 NNUE** uses the regular ratings with
+   the existing evidence warnings. **19 Lite** uses the experimental
+   ratings below. The highlighted rows show which build supplied the scores.
+2. Choose **Peers** for one-game performance relative to similarly rated
+   players. SF19 uses RMS Peers (E335). For missing ratings, sparse
+   references or ratings outside 400–2497, look for a Moves only fallback.
+   **Moves only** tests E315 on SF19. It estimates Lichess blitz strength
+   using this game's decisions and time control. Click the estimate to see
+   any 3+0 assumption. Neither model uses a three-game history.
+3. Switch builds in **Compare engines** and wait for the review to finish.
+   This changes the regular engine setting and runs the normal analysis.
+   You can also switch in **Settings → Engine**. Compare SF19 current and
+   SF19 test on identical inputs. Then compare with SF18. Accuracy always
+   uses the published formula with each engine's own evaluations.
+4. Only the last completed summary per build for the open game stays in
+   memory. Changing mode hides ratings from the other mode. Changing games
+   or reloading clears the comparison. The normal engine and rating settings
+   persist and normal reviews can be saved. Test numbers stay out of storage.
+   Choose **Current** to turn off the comparison and restore your preferred
+   build and mode separately. [Scope and example](promotions/P014-follow-engine.md).
+
+The other views remain available.
 
 - **Current** shows today's estimate using your regular rating setting.
   Peers measures this game relative to similarly rated players.
@@ -1034,7 +1057,7 @@ to stop or click **Retry** on an estimate to try again. In Current or Preview,
 **Calculate comparison** can still fill the table on demand. Extra scores are discarded
 on changing games, restarting analysis or closing the tab. Return to
 **Current** to restore the usual display. Change the actual Stockfish build
-or regular rating method under the separate **Settings → Engine** category.
+or regular rating method under **Settings → Engine** without turning on Follow engine.
 See the [22-review check](promotions/P013-developer-rating-comparison.md#owner-comparison-check)
 for the figures from the extension. In the SF19 queen-loss example, Model test
 is 500 below Current and 300 above Moves only. Use Moves only as the baseline

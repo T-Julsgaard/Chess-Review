@@ -1517,7 +1517,7 @@ function estimateElo(acc, rating, side = null) {
 
 const ratingComparison = createRatingComparison(() => {
   // A different game or view may be active when the local weights arrive.
-  if (S.settings.devRatingView === "model" && UI.stats) renderStats();
+  if (["model", "linked"].includes(S.settings.devRatingView) && UI.stats) renderStats();
   else refreshRatingComparison();
 });
 
@@ -1537,7 +1537,7 @@ function ratingValue(side, busy, {original = false, category} = {}) {
   }
   if (busy) return el(tag, props, accuracyPendingValue());
   const view = S.settings.devRatingView;
-  if ((view === "preview" || view === "model") && !S.blank && S.calibrated && CALIB) {
+  if (["preview", "model", "linked"].includes(view) && !S.blank && S.calibrated && CALIB) {
     const detail = ratingComparison.detail(S, CALIB, side, view);
     const button = ratingButton(document, detail, {original, category, color: side, onRetry: ratingComparison.retry});
     if (category) button.style.color = QUALITY[category].color;
@@ -5505,7 +5505,7 @@ function updateRatingProgress(done, total) {
   }
 }
 function renderStats() {
-  if (S.settings.devRatingView !== "model" || !libraryImport?.running()) {
+  if (!["model", "linked"].includes(S.settings.devRatingView) || !libraryImport?.running()) {
     ratingComparison.prepare(S, CALIB, () => new Engine(ENGINE_BUILDS.nnue), updateRatingProgress);
   }
   refreshRatingComparison();
@@ -5519,7 +5519,8 @@ function renderStats() {
   const revealOnce = JSON.stringify([design, S.batchGen, S.meSide]);
   const revealKey = JSON.stringify([design, S.batchGen, S.meSide, S.acc, S.calibrated?.w.rating, S.calibrated?.b.rating,
     S.calibrated?.w.ratingMethod, S.calibrated?.b.ratingMethod, i18n.language, S.gameStats,
-    S.settings.devRatingView, S.settings.devRatingView === "model" && [ratingComparison.status, ratingComparison.revision]]);
+    S.settings.devRatingView, ["model", "linked"].includes(S.settings.devRatingView) &&
+      [S.settings.ratingMode, ratingComparison.status, ratingComparison.revision]]);
   const animate = S.settings.uiAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (reveal && !S.analyzing && !S.accuracyPage && animate
       && overviewReveal.matches(UI.stats.firstChild, S.positions, revealKey)) return;
@@ -7377,13 +7378,27 @@ function developerEngine() {
   const panel = el("div", {class:"rating-comparison", "aria-live":"polite"});
   ratingComparison.fill(panel, S, CALIB, () => new Engine(ENGINE_BUILDS.nnue));
   const help = {
-    current: "The regular estimate uses your selected rating method. Switching views keeps the same analysis.",
+    current: "The regular estimate uses your selected rating method. Choose a build below to compare engines.",
+    linked: "SF18 uses current ratings. SF19 tests RMS Peers or E315 Moves only. Both use the same accuracy formula on their own evaluations. Test ratings are never saved.",
     preview: "Same scoring, with method labels and warnings for short or inconclusive games. Click an estimate for details.",
-    model: "Experimental blitz strength from moves and timing. Stockfish 18 automatically calculates missing scores while this view is selected.",
+    model: "Earlier E284 blitz estimate from moves and timing. Stockfish 18 automatically calculates missing scores while this view is selected.",
   };
+  const linked = S.settings.devRatingView === "linked";
+  function choices(label, key, values, attribute) {
+    return el("div", {class:"set-row"}, setLabel(label),
+      el("div", {class:"set-seg", role:"group", "aria-label":label},
+        ...values.map(([value, name]) => {
+          const selected = linked && S.settings[key] === value;
+          return el("button", {type:"button", [attribute]:value, "aria-pressed":String(selected),
+            class:selected ? "on" : "", onclick:() => setEngineSetting(key, value, {follow:key === "enginePath"})}, name);
+        })));
+  }
   return el("div", {class:"rating-lab", lang:"en", translate:"no"},
     seg("Rating view", "devRatingView", Object.keys(ratingViews), null, key => ratingViews[key]),
     el("p", {}, help[S.settings.devRatingView] || help.current),
+    choices("Compare engines", "enginePath", [["nnue","18 NNUE"],["sf19lite","19 Lite"]], "data-compare-build"),
+    linked ? choices("Rating mode", "ratingMode", [["context","Peers"],["moves","Moves only"]], "data-compare-mode") : null,
+    el("p", {}, "Switching builds reanalyzes this game and changes your engine setting."),
     panel);
 }
 
@@ -7475,6 +7490,8 @@ function motorSettings() {
           el("button", { class: S.settings.enginePath === "sf19lite" ? "on" : "", onclick: () => setEngineSetting("enginePath", "sf19lite") }, "Stockfish 19 Lite"),
         ),
       ),
+      S.settings.devRatingView === "linked" ? el("div", {class:"set-row hint"},
+        el("span", {class:"set-note"}, "Developer comparison is on. SF19 uses experimental ratings. Choose Current in Developer tools to turn it off.")) : null,
       // Keep the warning visible when any analysis worker had to use a fallback.
       (S.engineFallbackBuild && S.engineFallbackBuild !== S.settings.enginePath)
         ? el("div", { class: "set-row hint" },
@@ -8199,7 +8216,11 @@ function calibrationWarning(title, message, remainLabel, recommended = false) {
   return calibrationWarningPending;
 }
 // `warn: false` skips the calibration warnings, for a depth the user picked where it is labeled.
-async function setEngineSetting(key, value, {warn = true} = {}) {
+async function setEngineSetting(key, value, {warn = true, follow = false} = {}) {
+  if (follow && key === "enginePath" && S.settings.enginePath === value) {
+    if (S.settings.devRatingView !== "linked") return setSetting("devRatingView", "linked");
+    return;
+  }
   if (key === 'engineLines' || key === 'classifyLines') value = normalizeEngineLineCount(value);
   const patch = {[key]: value};
   // Selecting analysis lines also selects the candidates shown in the evaluation panel.
@@ -8217,6 +8238,12 @@ async function setEngineSetting(key, value, {warn = true} = {}) {
   }
   const previous = {pgn:S.pgn, settingsKey:analysisSettingsKey(), bests:S.bests, evals:S.evals,
     engineBuild:S.engineFallbackBuild || S.activeEngineBuild};
+  if (follow && key === "enginePath") {
+    patch.devRatingView = "linked";
+    ratingComparison.reset();
+    statsRefs = null;
+    hideQTip();
+  }
   // A depth chosen in Settings replaces the open review's own depth, if it had one.
   if (key === "engineDepth") S.reviewDepth = null;
   Object.assign(S.settings, patch);

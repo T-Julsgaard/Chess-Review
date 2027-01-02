@@ -309,3 +309,113 @@ test('Escape and close immediately return focus even when Chrome defers the clos
     assert.equal(doc.activeElement,button);
   }
 });
+
+test('Follow engine uses the actual build, preserves both accuracies and keeps research out of saved scores', async t => {
+  const {s,a} = game(t);
+  const old = game(t,'nnue',false).s;
+  const panel = a.dom.window.document.createElement('div');
+  const loads = [];
+  let runs = 0;
+  const lab = createRatingComparison(()=>{},()=>assert.fail('unexpected E284'),async mode => {
+    loads.push(mode);
+    return () => {
+      runs++;
+      const peer = {value:1710,percentile:.86,effectiveSides:125,nearby:55,extrapolated:false};
+      return {peers:{w:peer,b:{...peer,nearby:0,extrapolated:true}},moves:{w:{value:970},b:{value:2310,assumed:true}}};
+    };
+  });
+  const never = () => assert.fail('unexpected extra worker');
+  const fill = () => lab.fill(panel,s,calibration,never);
+  const show = c => lab.detail(s,calibration,c,'linked');
+  s.settings.devRatingView = 'linked';
+  s.settings.enginePath = 'nnue';
+  s.players.b.rating = 3200;
+  s.calibrated = calibratedReview(s.positions,s.bests,calibration,s.players);
+  s.calibrated.w.accuracy = 91.12;
+  const before = structuredClone([s.calibrated,s.bests]);
+  lab.prepare(s,calibration,never);
+  assert.equal(show('w').pending,true);
+  await settle();
+  lab.prepare(s,calibration,never);
+  fill();
+  assert.match(panel.textContent,/requested build differs/);
+  assert.equal(show('w').estimate,1700);
+  assert.equal(show('w').variant,'peers');
+  assert.equal(show('b').estimate,2300);
+  assert.match(show('b').fallback,/nearby/);
+  assert.equal(show('b').inputs,'Assumed 3+0');
+  assert.equal(runs,1);
+  assert.deepEqual(structuredClone([s.calibrated,s.bests]),before);
+  lab.reset();
+  s.bests = old.bests;
+  s.calibrated = old.calibrated;
+  s.calibrated.w.accuracy = 88.28;
+  lab.prepare(s,calibration,never);
+  fill();
+  assert.deepEqual(show('w'),lab.detail(s,calibration,'w','preview'));
+  assert.match(panel.textContent,/SF19 test1700RMS Peers2300E315/);
+  assert.match(panel.textContent,/Δ accuracy\+2.8 pp/);
+  assert.deepEqual(loads,['context']);
+  s.settings.ratingMode = 'moves';
+  fill();
+  assert.match(panel.textContent,/Δ accuracy/);
+  assert.doesNotMatch(panel.textContent,/SF19 test/);
+  s.positions = [...s.positions];
+  fill();
+  assert.doesNotMatch(panel.textContent,/Δ accuracy|SF19 ·/);
+});
+
+test('Follow engine loads only on complete evidence and retries a failed local model without reanalysis', async t => {
+  const {s} = game(t);
+  s.settings.ratingMode = 'moves';
+  s.settings.devRatingView = 'linked';
+  let attempts = 0;
+  const lab = createRatingComparison(()=>{},undefined,async mode => {
+    assert.equal(mode,'moves');
+    if (++attempts===1) throw Error('missing');
+    return () => ({peers:{},moves:{w:{value:1298}}});
+  });
+  const show = () => lab.detail(s,calibration,'w','linked');
+  const tag = s.bests[6].calibration;
+  tag.build = 'nnue';
+  assert.equal(show().state,'unavailable');
+  tag.build = 'sf19lite';
+  s.calibrated.w.decisions = 9;
+  assert.equal(show().state,'short');
+  await settle();
+  assert.equal(attempts,0);
+  s.calibrated.w.decisions = 12;
+  assert.ok(show().pending);
+  await settle();
+  assert.ok(show().retry);
+  lab.retry();
+  assert.ok(show().pending);
+  await settle();
+  assert.equal(show().variant,'direct');
+  assert.equal(show().estimate,1300);
+  assert.equal(attempts,2);
+});
+
+test('Compare engines respects the switch warning and selecting the active engine only changes the view', async t => {
+  const {a,s} = game(t,'nnue',false);
+  a.call('computeDerived');
+  a.call('buildUI');
+  const doc = a.dom.window.document;
+  a.call('toggleSettings');
+  a.call('selectSettingsCategory','developer');
+  [...doc.querySelectorAll('.set-sect-head')].find(b => b.textContent === 'Engine').click();
+  const gen = s.batchGen, key = a.call('analysisSettingsKey');
+  doc.querySelector('[data-compare-build=sf19lite]').click();
+  doc.querySelector('.calibration-warning-actions button:first-child').click();
+  await settle();
+  assert.equal(s.settings.devRatingView,'current');
+  assert.equal(s.settings.enginePath,'nnue');
+  doc.querySelector('[data-compare-build=nnue]').click();
+  await settle();
+  assert.equal(a.store.settings.devRatingView,'linked');
+  assert.equal(s.batchGen,gen);
+  assert.equal(a.call('analysisSettingsKey'),key);
+  assert.equal(doc.querySelector('[data-compare-mode=context]').getAttribute('aria-pressed'),'true');
+  assert.equal(doc.querySelectorAll('.match-count').length,2);
+  assert.match(doc.querySelector('.rating-comparison').textContent,/SF18 rating/);
+});

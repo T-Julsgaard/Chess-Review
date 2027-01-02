@@ -4,6 +4,17 @@
 
 **Pursue 19 Lite as the primary review engine. Keep 18 installed and selected by default pending review.** First investigate peer calibration and bounded engine failures. Preserve historical scores and a fallback path even if the new default passes. Retiring the executable is a later decision.
 
+## Local developer comparison · 2027-01-02
+
+The owner requested a build switch that also selects the scoring method.
+[Follow engine](../../../research/promotions/P014-follow-engine.md) now
+pairs the SF18 baseline with E335 Peers or E315 Moves only on actual SF19
+evidence. The ordinary review retains its own ratings. The
+[E281 accuracy refit](../../../research/experiments/E281-paired-accuracy/RESULT.md)
+failed, so compare accuracy on the existing formula. The two builds run
+one at a time. No default, engine binary or saved format changes.
+[Instructions](../../../research/RATING-REVIEW.md#compare-your-own-games).
+
 ## Thirty-first round · 2027-01-02
 
 * [E508](../../../research/experiments/E508-vote-weight/RESULT.md) ruled out rescue by changing the influence of the
