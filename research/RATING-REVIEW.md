@@ -372,6 +372,12 @@ and 39 below RMS overall. Peers retained roughly 2.8 points of
 800–999 agreement gain but missed the below-800 and incomplete
 1400–1799 checks. Hold both displays.
 
+[E463](experiments/E463-grid-sensitivity/RESULT.md) tested the whole rounding interval. No shared offset
+cleared both samples on any of six comparisons. Pooled Peers gained
+at 800–999 across 100% of calibration and 85.87% of fit offsets.
+On 64 incomplete 1400–1799 calibration pairs it declined throughout.
+Preserve the current grid and check pair selection next.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

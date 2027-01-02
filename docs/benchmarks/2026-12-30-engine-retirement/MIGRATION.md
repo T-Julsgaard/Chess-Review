@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E463](../../../research/experiments/E463-grid-sensitivity/RESULT.md) ruled out a rounding-only solution on June data.
+  Of 161 strict wins lost with pooled Peers, 76 already had the
+  wrong raw order. No shared grid offset passed both samples.
+
 * [E462](../../../research/experiments/E462-pooled-ranks/RESULT.md) pooled the game ranks before peer conversion.
   Rounded matches dropped below RMS overall but remained above
   RMS for beginners. Same-player protection is unresolved.
