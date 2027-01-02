@@ -620,6 +620,13 @@ of 0.48 and 0.89 points in the intermediate bands. The remaining
 and 19 new full reductions. Include earlier differences between
 the average and rank in the next step model.
 
+[E497 gated both stages](experiments/E497-joint-steps/RESULT.md)
+and prevented 1,421 earlier reductions from already-low estimates.
+Timed display error fell 1.82 overall versus E493. At 1000–1399
+the model raised 749 rank estimates, worsening 723 and losing
+20.71 points against rank overall in that band. Check the limits
+of separate thresholds for the two stages.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

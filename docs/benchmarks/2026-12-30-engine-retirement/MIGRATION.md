@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E497 joint step decisions](../../../research/experiments/E497-joint-steps/RESULT.md) removed 1,421 inherited
+  timed further cuts. At 1000–1399, 723 of 749 raises worsened
+  the rank estimate. The timed model retained both beginner goals,
+  and failed intermediate protection.
+
 * [E496 timing evidence](../../../research/experiments/E496-clock-contrast/RESULT.md) reversed 330 partial reductions,
   improving 160 and hurting 169. Perfect choices on these cases
   alone still missed both intermediate targets. Close this veto.
