@@ -323,6 +323,8 @@ another scoring-rule switch.
 
 [Within-player ordering](experiments/E446-within-player-order/RESULT.md) showed no reliable gain from switching peer distributions. Among complete 800–999 comparisons with a low, one order deteriorated and none improved. About 40% of judged pairs were incomplete. Investigate missing evidence.
 
+[Missing evidence](experiments/E447-missing-comparisons/RESULT.md) affected 75 worse vs 36 cleaner games among 255 general fit comparisons at 800–999. Both other June groups showed the same direction. D025 already requires ten choices. Test feedback on decisive early errors separately from numerical strength.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
