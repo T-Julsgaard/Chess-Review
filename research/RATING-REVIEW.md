@@ -716,6 +716,10 @@ timed cuts the votes hurt 100 versus 85 with E503, including all
 33 cuts at 1400–1799. Only 98 of 316 eligible players at 800–999
 received a vote. Reject the rule.
 
+[E508](experiments/E508-vote-weight/RESULT.md) closes E507 vote tuning. Even independent rules
+by vote count and ideal depths reached only 22.39 displayed points
+saved at 800–999 with 67.47 required. Leave the vote rule out.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

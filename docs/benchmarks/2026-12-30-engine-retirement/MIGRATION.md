@@ -6,6 +6,9 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E508](../../../research/experiments/E508-vote-weight/RESULT.md) ruled out rescue by changing the influence of the
+  E507 reference votes. They are excluded from developer scoring.
+
 * [E507](../../../research/experiments/E507-held-ordering/RESULT.md) found no benefit from adding training reference
   votes to safety predictions in any outer fold. No comparison table
   or model change belongs in production.

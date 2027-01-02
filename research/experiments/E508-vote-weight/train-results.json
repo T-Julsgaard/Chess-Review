@@ -1,0 +1,535 @@
+{
+  "forecasts": "be68cdab1616d261d3bc30cb7a759ab3d84bd1949bec8965f588204484ad6d70",
+  "analysis": {
+    "plain": {
+      "base": 0.24380987015117334,
+      "mix": {
+        "actual": -0.006466103113202884,
+        "own": {
+          "gain": 0.000008857638974961186,
+          "levels": 1,
+          "blocks": 1
+        },
+        "ordered": {
+          "gain": 0.00004683776732746849,
+          "levels": 16,
+          "blocks": 2
+        },
+        "flex": {
+          "gain": 0.00037813564690949183,
+          "levels": 16,
+          "blocks": 16
+        }
+      },
+      "signal": {
+        "derivative": {
+          "mean": -0.0006197878254627789,
+          "clusters": 357,
+          "lo": -0.0015372990495778308,
+          "hi": 0.00033112503039869423
+        },
+        "curvature": 0.0006158577652883164,
+        "upper": 0
+      },
+      "folds": {
+        "0": {
+          "actual": -0.008058321861715918,
+          "own": {
+            "gain": 0,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0,
+            "levels": 10,
+            "blocks": 2
+          },
+          "flex": {
+            "gain": 0.0015862929855661016,
+            "levels": 10,
+            "blocks": 10
+          }
+        },
+        "1": {
+          "actual": -0.004072527714952075,
+          "own": {
+            "gain": 0.0002506260910618315,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.0004801849636825957,
+            "levels": 13,
+            "blocks": 3
+          },
+          "flex": {
+            "gain": 0.002237778726748049,
+            "levels": 13,
+            "blocks": 13
+          }
+        },
+        "2": {
+          "actual": -0.008666567570636989,
+          "own": {
+            "gain": 0.0000054795409198981434,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.00032485318231329516,
+            "levels": 12,
+            "blocks": 5
+          },
+          "flex": {
+            "gain": 0.0018403670518241557,
+            "levels": 12,
+            "blocks": 12
+          }
+        },
+        "3": {
+          "actual": -0.0040136570261182,
+          "own": {
+            "gain": 0.0005334874602084343,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.0011822244210201783,
+            "levels": 13,
+            "blocks": 5
+          },
+          "flex": {
+            "gain": 0.002038492716086723,
+            "levels": 13,
+            "blocks": 13
+          }
+        },
+        "4": {
+          "actual": -0.008210672275500576,
+          "own": {
+            "gain": 0,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.00043560016544310417,
+            "levels": 14,
+            "blocks": 3
+          },
+          "flex": {
+            "gain": 0.0013391405113528066,
+            "levels": 14,
+            "blocks": 14
+          }
+        }
+      },
+      "groups": {
+        "below": {
+          "n": 61,
+          "signal": {
+            "derivative": {
+              "mean": -0.000662492428578976,
+              "clusters": 50
+            },
+            "curvature": 0.00020203002007904538,
+            "upper": 0
+          }
+        },
+        "lower": {
+          "n": 323,
+          "signal": {
+            "derivative": {
+              "mean": 0.0009839117192592805,
+              "clusters": 141,
+              "lo": -0.001685377150121975,
+              "hi": 0.003463526541444458
+            },
+            "curvature": 0.0005827607949384202,
+            "upper": 0.00041530001662090594
+          }
+        },
+        "midLow": {
+          "n": 1787,
+          "signal": {
+            "derivative": {
+              "mean": -0.002234955268047821,
+              "clusters": 243,
+              "lo": -0.003994885811553682,
+              "hi": -0.0005932136619336987
+            },
+            "curvature": 0.0006646901102085607,
+            "upper": 0
+          }
+        },
+        "midHigh": {
+          "n": 1198,
+          "signal": {
+            "derivative": {
+              "mean": 0.0009103425515330604,
+              "clusters": 229,
+              "lo": -0.0012837500483128337,
+              "hi": 0.0030340079060017996
+            },
+            "curvature": 0.0006091616052070422,
+            "upper": 0.0003401082545452186
+          }
+        }
+      },
+      "strict": {
+        "eligible": 3566,
+        "admitted": 30,
+        "byBand": {
+          "below": {
+            "n": 63,
+            "eligible": 61,
+            "zero": 47,
+            "admitted": 2,
+            "noVotes": 0,
+            "grid": {
+              "gain": 18.253968253968253,
+              "required": 87.63492063492063,
+              "max": 28.57142857142857,
+              "possible": false
+            },
+            "raw": {
+              "gain": 20.47460299082738,
+              "required": 90.05324278361516,
+              "max": 31.02254419829292,
+              "possible": false
+            }
+          },
+          "lower": {
+            "n": 363,
+            "eligible": 323,
+            "zero": 175,
+            "admitted": 9,
+            "noVotes": 0,
+            "grid": {
+              "gain": 9.977961432506888,
+              "required": 67.47107438016529,
+              "max": 15.338842975206612,
+              "possible": false
+            },
+            "raw": {
+              "gain": 11.456015543677342,
+              "required": 68.73427146854381,
+              "max": 16.714564975470815,
+              "possible": false
+            }
+          }
+        },
+        "possible": false
+      },
+      "loose": {
+        "eligible": 3566,
+        "admitted": 37,
+        "byBand": {
+          "below": {
+            "n": 63,
+            "eligible": 61,
+            "zero": 47,
+            "admitted": 3,
+            "noVotes": 0,
+            "grid": {
+              "gain": 18.253968253968253,
+              "required": 87.63492063492063,
+              "max": 31.746031746031747,
+              "possible": false
+            },
+            "raw": {
+              "gain": 20.47460299082738,
+              "required": 90.05324278361516,
+              "max": 34.39199419163709,
+              "possible": false
+            }
+          },
+          "lower": {
+            "n": 363,
+            "eligible": 323,
+            "zero": 175,
+            "admitted": 9,
+            "noVotes": 0,
+            "grid": {
+              "gain": 9.977961432506888,
+              "required": 67.47107438016529,
+              "max": 15.338842975206612,
+              "possible": false
+            },
+            "raw": {
+              "gain": 11.456015543677342,
+              "required": 68.73427146854381,
+              "max": 16.714564975470815,
+              "possible": false
+            }
+          }
+        },
+        "possible": false
+      }
+    },
+    "pace": {
+      "base": 0.24015236085442898,
+      "mix": {
+        "actual": -0.003931595095188258,
+        "own": {
+          "gain": 0,
+          "levels": 1,
+          "blocks": 1
+        },
+        "ordered": {
+          "gain": 1.0712011631069022e-7,
+          "levels": 15,
+          "blocks": 4
+        },
+        "flex": {
+          "gain": 0.000182767633881747,
+          "levels": 15,
+          "blocks": 15
+        }
+      },
+      "signal": {
+        "derivative": {
+          "mean": -0.0007441074490918147,
+          "clusters": 362,
+          "lo": -0.0016490343965328183,
+          "hi": 0.00017253360660859373
+        },
+        "curvature": 0.000560224788668679,
+        "upper": 0
+      },
+      "folds": {
+        "0": {
+          "actual": -0.003624912710045124,
+          "own": {
+            "gain": 0,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.00012412326992532945,
+            "levels": 8,
+            "blocks": 4
+          },
+          "flex": {
+            "gain": 0.0011588034323009254,
+            "levels": 8,
+            "blocks": 8
+          }
+        },
+        "1": {
+          "actual": -0.0029828157152041817,
+          "own": {
+            "gain": 0.0005796466789138721,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.000580028361732722,
+            "levels": 12,
+            "blocks": 2
+          },
+          "flex": {
+            "gain": 0.004269033495135313,
+            "levels": 12,
+            "blocks": 12
+          }
+        },
+        "2": {
+          "actual": -0.006317209401562519,
+          "own": {
+            "gain": 0,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.000281558349335732,
+            "levels": 9,
+            "blocks": 2
+          },
+          "flex": {
+            "gain": 0.0010251196519744418,
+            "levels": 9,
+            "blocks": 9
+          }
+        },
+        "3": {
+          "actual": -0.003252378928793104,
+          "own": {
+            "gain": 0.000132423477681585,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.0002194921662191374,
+            "levels": 13,
+            "blocks": 2
+          },
+          "flex": {
+            "gain": 0.0011780462341479826,
+            "levels": 13,
+            "blocks": 13
+          }
+        },
+        "4": {
+          "actual": -0.003907907934517121,
+          "own": {
+            "gain": 0,
+            "levels": 1,
+            "blocks": 1
+          },
+          "ordered": {
+            "gain": 0.0013288107929146766,
+            "levels": 10,
+            "blocks": 7
+          },
+          "flex": {
+            "gain": 0.0018094672238544926,
+            "levels": 10,
+            "blocks": 10
+          }
+        }
+      },
+      "groups": {
+        "below": {
+          "n": 58,
+          "signal": {
+            "derivative": {
+              "mean": -0.0023261356101471654,
+              "clusters": 48
+            },
+            "curvature": 0.00025119583617943327,
+            "upper": 0
+          }
+        },
+        "lower": {
+          "n": 316,
+          "signal": {
+            "derivative": {
+              "mean": -0.0005508178580810895,
+              "clusters": 133,
+              "lo": -0.0030969805270018433,
+              "hi": 0.002008865794454839
+            },
+            "curvature": 0.00042739861549670016,
+            "upper": 0
+          }
+        },
+        "midLow": {
+          "n": 1750,
+          "signal": {
+            "derivative": {
+              "mean": -0.001337829244987362,
+              "clusters": 244,
+              "lo": -0.003194255876922638,
+              "hi": 0.00048355119681098996
+            },
+            "curvature": 0.0006201891870815227,
+            "upper": 0
+          }
+        },
+        "midHigh": {
+          "n": 1194,
+          "signal": {
+            "derivative": {
+              "mean": -0.00013866098824175528,
+              "clusters": 226,
+              "lo": -0.0018781829089157612,
+              "hi": 0.001571578316514448
+            },
+            "curvature": 0.0005755622645638006,
+            "upper": 0
+          }
+        }
+      },
+      "strict": {
+        "eligible": 3519,
+        "admitted": 18,
+        "byBand": {
+          "below": {
+            "n": 63,
+            "eligible": 58,
+            "zero": 52,
+            "admitted": 1,
+            "noVotes": 1,
+            "grid": {
+              "gain": 26.19047619047619,
+              "required": 87.63492063492063,
+              "max": 28.57142857142857,
+              "possible": false
+            },
+            "raw": {
+              "gain": 25.865649892896638,
+              "required": 90.05324278361516,
+              "max": 28.652349216118996,
+              "possible": false
+            }
+          },
+          "lower": {
+            "n": 363,
+            "eligible": 316,
+            "zero": 218,
+            "admitted": 6,
+            "noVotes": 1,
+            "grid": {
+              "gain": 18.628099173553718,
+              "required": 67.47107438016529,
+              "max": 22.385674931129476,
+              "possible": false
+            },
+            "raw": {
+              "gain": 20.131534046903038,
+              "required": 68.73427146854381,
+              "max": 23.772046228082527,
+              "possible": false
+            }
+          }
+        },
+        "possible": false
+      },
+      "loose": {
+        "eligible": 3519,
+        "admitted": 19,
+        "byBand": {
+          "below": {
+            "n": 63,
+            "eligible": 58,
+            "zero": 52,
+            "admitted": 1,
+            "noVotes": 1,
+            "grid": {
+              "gain": 26.19047619047619,
+              "required": 87.63492063492063,
+              "max": 28.57142857142857,
+              "possible": false
+            },
+            "raw": {
+              "gain": 25.865649892896638,
+              "required": 90.05324278361516,
+              "max": 28.652349216118996,
+              "possible": false
+            }
+          },
+          "lower": {
+            "n": 363,
+            "eligible": 316,
+            "zero": 218,
+            "admitted": 6,
+            "noVotes": 1,
+            "grid": {
+              "gain": 18.628099173553718,
+              "required": 67.47107438016529,
+              "max": 22.385674931129476,
+              "possible": false
+            },
+            "raw": {
+              "gain": 20.131534046903038,
+              "required": 68.73427146854381,
+              "max": 23.772046228082527,
+              "possible": false
+            }
+          }
+        },
+        "possible": false
+      }
+    }
+  }
+}
