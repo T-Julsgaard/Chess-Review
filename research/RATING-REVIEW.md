@@ -516,6 +516,8 @@ mixed. Direct failed both samples.
 
 [E478](experiments/E478-sustained-play/RESULT.md) found a small advantage for the weaker half on comparable games. Requiring two supported halves lost 21 of 23 original cleaner beginner Peers flags before scoring. Test preserving the whole-game score on short or one-sided games.
 
+[E479](experiments/E479-supported-switch/RESULT.md) kept the original score on short or one-sided games and retained the 12 cleaner 800–999 flags in the E477 disagreement subset. Peers midpoint improved 32 intermediate comparisons versus 12 worse but newly praised an avoidable mate. No switch passed safety.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

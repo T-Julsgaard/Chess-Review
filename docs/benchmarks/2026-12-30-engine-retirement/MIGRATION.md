@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E479](../../../research/experiments/E479-supported-switch/RESULT.md) retained the earlier beginner gain using one saved analysis. A new avoidable mate and new material losses blocked the supported switches. Check search warnings separately from actual replies.
+
 * [E478](../../../research/experiments/E478-sustained-play/RESULT.md) used saved searches only. Requiring support in both chronological halves lost most useful beginner flags, even though the split helped Peers at equal volume. No production change.
 
 * [E477](../../../research/experiments/E477-high-eligibility/RESULT.md) separated the severity veto from percentile thresholds. Neither full vote reached the seven safe eligible cleaner 800–999 fit games. Relaxing the rule recovered some games but failed safety. No engine switch.
