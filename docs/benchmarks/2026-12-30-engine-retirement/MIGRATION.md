@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E494 split step decisions into four actions](../../../research/experiments/E494-step-reach/RESULT.md).
+  New partial cuts helped 76 of 78 at 800–999 and hurt all 87 at
+  1400–1799 with timing. No combination retained the beginner gains
+  and protected both intermediate means against rank.
+
 * [E493 step decisions](../../../research/experiments/E493-step-benefit/RESULT.md) retained the beginner gains
   on both scales with and without timing. Timed error fell 0.74
   versus the switch. Further cuts from already-low rank estimates

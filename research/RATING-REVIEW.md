@@ -598,6 +598,14 @@ relative to rank in the intermediate groups. It cut 434 already-low
 rank estimates versus 200 previously. Separate the 605 newly reduced
 players from the original switches before considering another fit.
 
+[E494 separated reach from reduction size](experiments/E494-step-reach/RESULT.md).
+Limiting steps to original switches cut further reductions from
+434 to 178 but left 61.63 points at 800–999 against 67.47 needed.
+New timed partial reductions helped 76 of 78 at 800–999 and hurt
+all 87 at 1400–1799. The plain results were 82 of 84 helped and
+all 96 hurt respectively. None of the 16 combinations preserved
+both objectives. Check for additional evidence in those decisions.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
