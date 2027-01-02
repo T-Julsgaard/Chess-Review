@@ -1,0 +1,4478 @@
+{
+  "samples": {
+    "cal": {
+      "below": {
+        "all": {
+          "pairs": 38,
+          "n": 14,
+          "disagree": 3,
+          "credit": {
+            "base": 6,
+            "fixed": 6,
+            "updated": 6,
+            "average": 6,
+            "averageFixed": 6
+          },
+          "rate": {
+            "base": 0.42857142857142855,
+            "fixed": 0.42857142857142855,
+            "updated": 0.42857142857142855,
+            "average": 0.42857142857142855,
+            "averageFixed": 0.42857142857142855
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 6,
+          "n": 3,
+          "disagree": 1,
+          "credit": {
+            "base": 0,
+            "fixed": 0,
+            "updated": 0,
+            "average": 0,
+            "averageFixed": 0
+          },
+          "rate": {
+            "base": 0,
+            "fixed": 0,
+            "updated": 0,
+            "average": 0,
+            "averageFixed": 0
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 11,
+          "n": 6,
+          "disagree": 0,
+          "credit": {
+            "base": 3,
+            "fixed": 3,
+            "updated": 3,
+            "average": 3,
+            "averageFixed": 3
+          },
+          "rate": {
+            "base": 0.5,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 0.5,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "both": {
+          "pairs": 1,
+          "n": 1,
+          "disagree": 0,
+          "credit": {
+            "base": 0,
+            "fixed": 0,
+            "updated": 0,
+            "average": 0,
+            "averageFixed": 0
+          },
+          "rate": {
+            "base": 0,
+            "fixed": 0,
+            "updated": 0,
+            "average": 0,
+            "averageFixed": 0
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 17,
+          "n": 9,
+          "disagree": 2,
+          "credit": {
+            "base": 2,
+            "fixed": 2,
+            "updated": 2,
+            "average": 2,
+            "averageFixed": 2
+          },
+          "rate": {
+            "base": 0.2222222222222222,
+            "fixed": 0.2222222222222222,
+            "updated": 0.2222222222222222,
+            "average": 0.2222222222222222,
+            "averageFixed": 0.2222222222222222
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 232,
+          "n": 143,
+          "disagree": 17,
+          "credit": {
+            "base": 89,
+            "fixed": 89,
+            "updated": 89,
+            "average": 90,
+            "averageFixed": 91
+          },
+          "rate": {
+            "base": 0.6223776223776224,
+            "fixed": 0.6223776223776224,
+            "updated": 0.6223776223776224,
+            "average": 0.6293706293706294,
+            "averageFixed": 0.6363636363636364
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 141,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.02097902097902098,
+                0.02097902097902098
+              ]
+            },
+            "updated": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 141,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.02097902097902098,
+                0.02097902097902098
+              ]
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 143,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 2,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 140,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.006993006993006993,
+              "ci": [
+                -0.013986013986013986,
+                0.027972027972027972
+              ]
+            },
+            "averageFixed": {
+              "win": 3,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 139,
+              "changed": 4,
+              "discordant": 4,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.013986013986013986,
+              "ci": [
+                -0.013986013986013986,
+                0.04195804195804196
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 40,
+          "n": 24,
+          "disagree": 5,
+          "credit": {
+            "base": 9,
+            "fixed": 9,
+            "updated": 9,
+            "average": 11,
+            "averageFixed": 12
+          },
+          "rate": {
+            "base": 0.375,
+            "fixed": 0.375,
+            "updated": 0.375,
+            "average": 0.4583333333333333,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 24,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 24,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 24,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 2,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 22,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.08333333333333333,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 3,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 21,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 3,
+              "rate": 0.125,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 74,
+          "n": 57,
+          "disagree": 2,
+          "credit": {
+            "base": 41,
+            "fixed": 41,
+            "updated": 41,
+            "average": 40,
+            "averageFixed": 41
+          },
+          "rate": {
+            "base": 0.7192982456140351,
+            "fixed": 0.7192982456140351,
+            "updated": 0.7192982456140351,
+            "average": 0.7017543859649122,
+            "averageFixed": 0.7192982456140351
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 57,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 57,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 57,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 56,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.017543859649122806,
+              "ci": [
+                -0.05263157894736842,
+                0
+              ]
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 55,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.05263157894736842,
+                0.05263157894736842
+              ]
+            }
+          }
+        },
+        "both": {
+          "pairs": 8,
+          "n": 8,
+          "disagree": 2,
+          "credit": {
+            "base": 4,
+            "fixed": 4,
+            "updated": 4,
+            "average": 3,
+            "averageFixed": 4
+          },
+          "rate": {
+            "base": 0.5,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 0.375,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 7,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.125,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 109,
+          "n": 64,
+          "disagree": 7,
+          "credit": {
+            "base": 36,
+            "fixed": 35,
+            "updated": 35,
+            "average": 37,
+            "averageFixed": 37
+          },
+          "rate": {
+            "base": 0.5625,
+            "fixed": 0.546875,
+            "updated": 0.546875,
+            "average": 0.578125,
+            "averageFixed": 0.578125
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 63,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.015625,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 63,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.015625,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 64,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 63,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.015625,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 63,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.015625,
+              "ci": null
+            }
+          }
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 459,
+          "n": 325,
+          "disagree": 41,
+          "credit": {
+            "base": 209,
+            "fixed": 209,
+            "updated": 210,
+            "average": 213,
+            "averageFixed": 213
+          },
+          "rate": {
+            "base": 0.6430769230769231,
+            "fixed": 0.6430769230769231,
+            "updated": 0.6461538461538462,
+            "average": 0.6553846153846153,
+            "averageFixed": 0.6553846153846153
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 325,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 324,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.003076923076923077,
+              "ci": [
+                0,
+                0.009230769230769232
+              ]
+            },
+            "drift": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 324,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.003076923076923077,
+              "ci": [
+                0,
+                0.009230769230769232
+              ]
+            },
+            "average": {
+              "win": 6,
+              "loss": 2,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 317,
+              "changed": 8,
+              "discordant": 8,
+              "flat": 0,
+              "sum": 4,
+              "rate": 0.012307692307692308,
+              "ci": [
+                -0.003076923076923077,
+                0.03076923076923077
+              ]
+            },
+            "averageFixed": {
+              "win": 6,
+              "loss": 2,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 317,
+              "changed": 8,
+              "discordant": 8,
+              "flat": 0,
+              "sum": 4,
+              "rate": 0.012307692307692308,
+              "ci": [
+                -0.003076923076923077,
+                0.03076923076923077
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 103,
+          "n": 71,
+          "disagree": 2,
+          "credit": {
+            "base": 50,
+            "fixed": 50,
+            "updated": 50,
+            "average": 50,
+            "averageFixed": 50
+          },
+          "rate": {
+            "base": 0.704225352112676,
+            "fixed": 0.704225352112676,
+            "updated": 0.704225352112676,
+            "average": 0.704225352112676,
+            "averageFixed": 0.704225352112676
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 71,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 71,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 71,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 71,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 71,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 106,
+          "n": 91,
+          "disagree": 5,
+          "credit": {
+            "base": 67,
+            "fixed": 67,
+            "updated": 68,
+            "average": 67,
+            "averageFixed": 67
+          },
+          "rate": {
+            "base": 0.7362637362637363,
+            "fixed": 0.7362637362637363,
+            "updated": 0.7472527472527473,
+            "average": 0.7362637362637363,
+            "averageFixed": 0.7362637362637363
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 91,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 90,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.01098901098901099,
+              "ci": [
+                0,
+                0.03296703296703297
+              ]
+            },
+            "drift": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 90,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.01098901098901099,
+              "ci": [
+                0,
+                0.03296703296703297
+              ]
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 91,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 91,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "both": {
+          "pairs": 9,
+          "n": 9,
+          "disagree": 2,
+          "credit": {
+            "base": 5,
+            "fixed": 5,
+            "updated": 6,
+            "average": 5,
+            "averageFixed": 5
+          },
+          "rate": {
+            "base": 0.5555555555555556,
+            "fixed": 0.5555555555555556,
+            "updated": 0.6666666666666666,
+            "average": 0.5555555555555556,
+            "averageFixed": 0.5555555555555556
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.1111111111111111,
+              "ci": null
+            },
+            "drift": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.1111111111111111,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 222,
+          "n": 158,
+          "disagree": 24,
+          "credit": {
+            "base": 93,
+            "fixed": 93,
+            "updated": 93,
+            "average": 94,
+            "averageFixed": 94
+          },
+          "rate": {
+            "base": 0.5886075949367089,
+            "fixed": 0.5886075949367089,
+            "updated": 0.5886075949367089,
+            "average": 0.5949367088607594,
+            "averageFixed": 0.5949367088607594
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 158,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 158,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 158,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 2,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 155,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.006329113924050633,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 155,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.006329113924050633,
+              "ci": null
+            }
+          }
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 349,
+          "n": 285,
+          "disagree": 39,
+          "credit": {
+            "base": 184,
+            "fixed": 184,
+            "updated": 184,
+            "average": 180,
+            "averageFixed": 180
+          },
+          "rate": {
+            "base": 0.6456140350877193,
+            "fixed": 0.6456140350877193,
+            "updated": 0.6456140350877193,
+            "average": 0.631578947368421,
+            "averageFixed": 0.631578947368421
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 285,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 285,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 285,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 5,
+              "loss": 9,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 271,
+              "changed": 14,
+              "discordant": 14,
+              "flat": 0,
+              "sum": -4,
+              "rate": -0.014035087719298246,
+              "ci": [
+                -0.042105263157894736,
+                0.010526315789473684
+              ]
+            },
+            "averageFixed": {
+              "win": 5,
+              "loss": 9,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 271,
+              "changed": 14,
+              "discordant": 14,
+              "flat": 0,
+              "sum": -4,
+              "rate": -0.014035087719298246,
+              "ci": [
+                -0.042105263157894736,
+                0.010526315789473684
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 54,
+          "n": 46,
+          "disagree": 3,
+          "credit": {
+            "base": 34,
+            "fixed": 34,
+            "updated": 34,
+            "average": 33,
+            "averageFixed": 33
+          },
+          "rate": {
+            "base": 0.7391304347826086,
+            "fixed": 0.7391304347826086,
+            "updated": 0.7391304347826086,
+            "average": 0.717391304347826,
+            "averageFixed": 0.717391304347826
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 46,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 46,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 46,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 45,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.021739130434782608,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 45,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.021739130434782608,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 54,
+          "n": 47,
+          "disagree": 1,
+          "credit": {
+            "base": 35,
+            "fixed": 35,
+            "updated": 35,
+            "average": 34,
+            "averageFixed": 34
+          },
+          "rate": {
+            "base": 0.7446808510638298,
+            "fixed": 0.7446808510638298,
+            "updated": 0.7446808510638298,
+            "average": 0.723404255319149,
+            "averageFixed": 0.723404255319149
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 47,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 47,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 47,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 46,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.02127659574468085,
+              "ci": [
+                -0.06382978723404255,
+                0
+              ]
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 46,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.02127659574468085,
+              "ci": [
+                -0.06382978723404255,
+                0
+              ]
+            }
+          }
+        },
+        "both": {
+          "pairs": 2,
+          "n": 2,
+          "disagree": 0,
+          "credit": {
+            "base": 1,
+            "fixed": 1,
+            "updated": 1,
+            "average": 1,
+            "averageFixed": 1
+          },
+          "rate": {
+            "base": 0.5,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 0.5,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 172,
+          "n": 143,
+          "disagree": 24,
+          "credit": {
+            "base": 89,
+            "fixed": 89,
+            "updated": 89,
+            "average": 84,
+            "averageFixed": 84
+          },
+          "rate": {
+            "base": 0.6223776223776224,
+            "fixed": 0.6223776223776224,
+            "updated": 0.6223776223776224,
+            "average": 0.5874125874125874,
+            "averageFixed": 0.5874125874125874
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 143,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 143,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 143,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 3,
+              "loss": 8,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 132,
+              "changed": 11,
+              "discordant": 11,
+              "flat": 0,
+              "sum": -5,
+              "rate": -0.03496503496503497,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 3,
+              "loss": 8,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 132,
+              "changed": 11,
+              "discordant": 11,
+              "flat": 0,
+              "sum": -5,
+              "rate": -0.03496503496503497,
+              "ci": null
+            }
+          }
+        }
+      }
+    },
+    "general": {
+      "below": {
+        "all": {
+          "pairs": 48,
+          "n": 21,
+          "disagree": 4,
+          "credit": {
+            "base": 11,
+            "fixed": 12,
+            "updated": 12,
+            "average": 13,
+            "averageFixed": 13
+          },
+          "rate": {
+            "base": 0.5238095238095238,
+            "fixed": 0.5714285714285714,
+            "updated": 0.5714285714285714,
+            "average": 0.6190476190476191,
+            "averageFixed": 0.6190476190476191
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 20,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.047619047619047616,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 20,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.047619047619047616,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 21,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 2,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 19,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.09523809523809523,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 19,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.09523809523809523,
+              "ci": null
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 4,
+          "n": 2,
+          "disagree": 1,
+          "credit": {
+            "base": 1,
+            "fixed": 1,
+            "updated": 1,
+            "average": 1,
+            "averageFixed": 1
+          },
+          "rate": {
+            "base": 0.5,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 0.5,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 18,
+          "n": 10,
+          "disagree": 1,
+          "credit": {
+            "base": 5,
+            "fixed": 5,
+            "updated": 5,
+            "average": 5,
+            "averageFixed": 5
+          },
+          "rate": {
+            "base": 0.5,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 0.5,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 10,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 10,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 10,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 10,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 10,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "both": {
+          "pairs": 0,
+          "n": 0,
+          "disagree": 0,
+          "credit": {
+            "base": 0,
+            "fixed": 0,
+            "updated": 0,
+            "average": 0,
+            "averageFixed": 0
+          },
+          "rate": {
+            "base": null,
+            "fixed": null,
+            "updated": null,
+            "average": null,
+            "averageFixed": null
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 0,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": null,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 0,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": null,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 0,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": null,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 0,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": null,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 0,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": null,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 20,
+          "n": 8,
+          "disagree": 1,
+          "credit": {
+            "base": 5,
+            "fixed": 5,
+            "updated": 5,
+            "average": 5,
+            "averageFixed": 5
+          },
+          "rate": {
+            "base": 0.625,
+            "fixed": 0.625,
+            "updated": 0.625,
+            "average": 0.625,
+            "averageFixed": 0.625
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 255,
+          "n": 155,
+          "disagree": 22,
+          "credit": {
+            "base": 108,
+            "fixed": 112,
+            "updated": 112,
+            "average": 110,
+            "averageFixed": 110
+          },
+          "rate": {
+            "base": 0.6967741935483871,
+            "fixed": 0.7225806451612903,
+            "updated": 0.7225806451612903,
+            "average": 0.7096774193548387,
+            "averageFixed": 0.7096774193548387
+          },
+          "effect": {
+            "fixed": {
+              "win": 5,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 149,
+              "changed": 6,
+              "discordant": 6,
+              "flat": 0,
+              "sum": 4,
+              "rate": 0.025806451612903226,
+              "ci": [
+                0,
+                0.05806451612903226
+              ]
+            },
+            "updated": {
+              "win": 5,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 149,
+              "changed": 6,
+              "discordant": 6,
+              "flat": 0,
+              "sum": 4,
+              "rate": 0.025806451612903226,
+              "ci": [
+                0,
+                0.05806451612903226
+              ]
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 155,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 6,
+              "loss": 4,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 145,
+              "changed": 10,
+              "discordant": 10,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.012903225806451613,
+              "ci": [
+                -0.025806451612903226,
+                0.05161290322580645
+              ]
+            },
+            "averageFixed": {
+              "win": 6,
+              "loss": 4,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 145,
+              "changed": 10,
+              "discordant": 10,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.012903225806451613,
+              "ci": [
+                -0.025806451612903226,
+                0.05161290322580645
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 46,
+          "n": 31,
+          "disagree": 5,
+          "credit": {
+            "base": 24,
+            "fixed": 24,
+            "updated": 24,
+            "average": 23,
+            "averageFixed": 23
+          },
+          "rate": {
+            "base": 0.7741935483870968,
+            "fixed": 0.7741935483870968,
+            "updated": 0.7741935483870968,
+            "average": 0.7419354838709677,
+            "averageFixed": 0.7419354838709677
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 31,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 31,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 31,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 30,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.03225806451612903,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 30,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.03225806451612903,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 79,
+          "n": 60,
+          "disagree": 2,
+          "credit": {
+            "base": 48,
+            "fixed": 47,
+            "updated": 47,
+            "average": 47,
+            "averageFixed": 47
+          },
+          "rate": {
+            "base": 0.8,
+            "fixed": 0.7833333333333333,
+            "updated": 0.7833333333333333,
+            "average": 0.7833333333333333,
+            "averageFixed": 0.7833333333333333
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 59,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.016666666666666666,
+              "ci": [
+                -0.05,
+                0
+              ]
+            },
+            "updated": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 59,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.016666666666666666,
+              "ci": [
+                -0.05,
+                0
+              ]
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 60,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 59,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.016666666666666666,
+              "ci": [
+                -0.05,
+                0
+              ]
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 59,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.016666666666666666,
+              "ci": [
+                -0.05,
+                0
+              ]
+            }
+          }
+        },
+        "both": {
+          "pairs": 6,
+          "n": 6,
+          "disagree": 1,
+          "credit": {
+            "base": 5,
+            "fixed": 4,
+            "updated": 4,
+            "average": 4,
+            "averageFixed": 4
+          },
+          "rate": {
+            "base": 0.8333333333333334,
+            "fixed": 0.6666666666666666,
+            "updated": 0.6666666666666666,
+            "average": 0.6666666666666666,
+            "averageFixed": 0.6666666666666666
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.16666666666666666,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.16666666666666666,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 6,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.16666666666666666,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.16666666666666666,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 100,
+          "n": 61,
+          "disagree": 10,
+          "credit": {
+            "base": 39,
+            "fixed": 40,
+            "updated": 40,
+            "average": 39,
+            "averageFixed": 39
+          },
+          "rate": {
+            "base": 0.639344262295082,
+            "fixed": 0.6557377049180327,
+            "updated": 0.6557377049180327,
+            "average": 0.639344262295082,
+            "averageFixed": 0.639344262295082
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 60,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.01639344262295082,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 60,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.01639344262295082,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 61,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 2,
+              "loss": 2,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 57,
+              "changed": 4,
+              "discordant": 4,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 2,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 57,
+              "changed": 4,
+              "discordant": 4,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        }
+      },
+      "midLow": {
+        "all": {
+          "pairs": 1759,
+          "n": 1287,
+          "disagree": 157,
+          "credit": {
+            "base": 866,
+            "fixed": 867,
+            "updated": 867,
+            "average": 862,
+            "averageFixed": 861
+          },
+          "rate": {
+            "base": 0.6728826728826729,
+            "fixed": 0.6736596736596736,
+            "updated": 0.6736596736596736,
+            "average": 0.6697746697746698,
+            "averageFixed": 0.668997668997669
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1286,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.000777000777000777,
+              "ci": [
+                0,
+                0.002331002331002331
+              ]
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1286,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.000777000777000777,
+              "ci": [
+                0,
+                0.002331002331002331
+              ]
+            },
+            "drift": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1285,
+              "changed": 2,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.002331002331002331,
+                0.002331002331002331
+              ]
+            },
+            "average": {
+              "win": 25,
+              "loss": 29,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1233,
+              "changed": 54,
+              "discordant": 54,
+              "flat": 0,
+              "sum": -4,
+              "rate": -0.003108003108003108,
+              "ci": [
+                -0.014763014763014764,
+                0.00777000777000777
+              ]
+            },
+            "averageFixed": {
+              "win": 25,
+              "loss": 30,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1232,
+              "changed": 55,
+              "discordant": 55,
+              "flat": 0,
+              "sum": -5,
+              "rate": -0.003885003885003885,
+              "ci": [
+                -0.01554001554001554,
+                0.00777000777000777
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 359,
+          "n": 259,
+          "disagree": 30,
+          "credit": {
+            "base": 177,
+            "fixed": 177,
+            "updated": 178,
+            "average": 175,
+            "averageFixed": 175
+          },
+          "rate": {
+            "base": 0.6833976833976834,
+            "fixed": 0.6833976833976834,
+            "updated": 0.6872586872586872,
+            "average": 0.6756756756756757,
+            "averageFixed": 0.6756756756756757
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 259,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 258,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.003861003861003861,
+              "ci": null
+            },
+            "drift": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 258,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.003861003861003861,
+              "ci": null
+            },
+            "average": {
+              "win": 3,
+              "loss": 5,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 251,
+              "changed": 8,
+              "discordant": 8,
+              "flat": 0,
+              "sum": -2,
+              "rate": -0.007722007722007722,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 3,
+              "loss": 5,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 251,
+              "changed": 8,
+              "discordant": 8,
+              "flat": 0,
+              "sum": -2,
+              "rate": -0.007722007722007722,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 384,
+          "n": 317,
+          "disagree": 15,
+          "credit": {
+            "base": 252,
+            "fixed": 252,
+            "updated": 253,
+            "average": 251,
+            "averageFixed": 251
+          },
+          "rate": {
+            "base": 0.7949526813880127,
+            "fixed": 0.7949526813880127,
+            "updated": 0.7981072555205048,
+            "average": 0.7917981072555205,
+            "averageFixed": 0.7917981072555205
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 317,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 316,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.0031545741324921135,
+              "ci": [
+                0,
+                0.00946372239747634
+              ]
+            },
+            "drift": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 316,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.0031545741324921135,
+              "ci": [
+                0,
+                0.00946372239747634
+              ]
+            },
+            "average": {
+              "win": 1,
+              "loss": 2,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 314,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.0031545741324921135,
+              "ci": [
+                -0.015772870662460567,
+                0.006309148264984227
+              ]
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 2,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 314,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.0031545741324921135,
+              "ci": [
+                -0.015772870662460567,
+                0.006309148264984227
+              ]
+            }
+          }
+        },
+        "both": {
+          "pairs": 23,
+          "n": 23,
+          "disagree": 8,
+          "credit": {
+            "base": 19,
+            "fixed": 19,
+            "updated": 19,
+            "average": 19,
+            "averageFixed": 19
+          },
+          "rate": {
+            "base": 0.8260869565217391,
+            "fixed": 0.8260869565217391,
+            "updated": 0.8260869565217391,
+            "average": 0.8260869565217391,
+            "averageFixed": 0.8260869565217391
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 23,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 23,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 23,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 21,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 21,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 806,
+          "n": 578,
+          "disagree": 77,
+          "credit": {
+            "base": 369,
+            "fixed": 369,
+            "updated": 370,
+            "average": 368,
+            "averageFixed": 368
+          },
+          "rate": {
+            "base": 0.6384083044982699,
+            "fixed": 0.6384083044982699,
+            "updated": 0.6401384083044983,
+            "average": 0.6366782006920415,
+            "averageFixed": 0.6366782006920415
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 578,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 577,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.0017301038062283738,
+              "ci": null
+            },
+            "drift": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 577,
+              "changed": 1,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.0017301038062283738,
+              "ci": null
+            },
+            "average": {
+              "win": 13,
+              "loss": 14,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 551,
+              "changed": 27,
+              "discordant": 27,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.0017301038062283738,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 13,
+              "loss": 14,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 551,
+              "changed": 27,
+              "discordant": 27,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.0017301038062283738,
+              "ci": null
+            }
+          }
+        }
+      },
+      "midHigh": {
+        "all": {
+          "pairs": 2037,
+          "n": 1649,
+          "disagree": 229,
+          "credit": {
+            "base": 1082,
+            "fixed": 1082,
+            "updated": 1082,
+            "average": 1082,
+            "averageFixed": 1082
+          },
+          "rate": {
+            "base": 0.656155245603396,
+            "fixed": 0.656155245603396,
+            "updated": 0.656155245603396,
+            "average": 0.656155245603396,
+            "averageFixed": 0.656155245603396
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1649,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1649,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1649,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 33,
+              "loss": 33,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1583,
+              "changed": 66,
+              "discordant": 66,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.009702850212249849,
+                0.009702850212249849
+              ]
+            },
+            "averageFixed": {
+              "win": 33,
+              "loss": 33,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1583,
+              "changed": 66,
+              "discordant": 66,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.009702850212249849,
+                0.009702850212249849
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 357,
+          "n": 292,
+          "disagree": 28,
+          "credit": {
+            "base": 206,
+            "fixed": 206,
+            "updated": 206,
+            "average": 209,
+            "averageFixed": 209
+          },
+          "rate": {
+            "base": 0.7054794520547946,
+            "fixed": 0.7054794520547946,
+            "updated": 0.7054794520547946,
+            "average": 0.7157534246575342,
+            "averageFixed": 0.7157534246575342
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 292,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 292,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 292,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 4,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 287,
+              "changed": 5,
+              "discordant": 5,
+              "flat": 0,
+              "sum": 3,
+              "rate": 0.010273972602739725,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 4,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 287,
+              "changed": 5,
+              "discordant": 5,
+              "flat": 0,
+              "sum": 3,
+              "rate": 0.010273972602739725,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 250,
+          "n": 221,
+          "disagree": 12,
+          "credit": {
+            "base": 174,
+            "fixed": 174,
+            "updated": 174,
+            "average": 173,
+            "averageFixed": 173
+          },
+          "rate": {
+            "base": 0.7873303167420814,
+            "fixed": 0.7873303167420814,
+            "updated": 0.7873303167420814,
+            "average": 0.7828054298642534,
+            "averageFixed": 0.7828054298642534
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 221,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 221,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 221,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 220,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.004524886877828055,
+              "ci": [
+                -0.013574660633484163,
+                0
+              ]
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 220,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.004524886877828055,
+              "ci": [
+                -0.013574660633484163,
+                0
+              ]
+            }
+          }
+        },
+        "both": {
+          "pairs": 9,
+          "n": 9,
+          "disagree": 5,
+          "credit": {
+            "base": 6,
+            "fixed": 6,
+            "updated": 6,
+            "average": 5,
+            "averageFixed": 5
+          },
+          "rate": {
+            "base": 0.6666666666666666,
+            "fixed": 0.6666666666666666,
+            "updated": 0.6666666666666666,
+            "average": 0.5555555555555556,
+            "averageFixed": 0.5555555555555556
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 9,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.1111111111111111,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 0,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 8,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": -1,
+              "rate": -0.1111111111111111,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 936,
+          "n": 750,
+          "disagree": 135,
+          "credit": {
+            "base": 446,
+            "fixed": 446,
+            "updated": 446,
+            "average": 454,
+            "averageFixed": 454
+          },
+          "rate": {
+            "base": 0.5946666666666667,
+            "fixed": 0.5946666666666667,
+            "updated": 0.5946666666666667,
+            "average": 0.6053333333333333,
+            "averageFixed": 0.6053333333333333
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 750,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 750,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 750,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 25,
+              "loss": 17,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 708,
+              "changed": 42,
+              "discordant": 42,
+              "flat": 0,
+              "sum": 8,
+              "rate": 0.010666666666666666,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 25,
+              "loss": 17,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 708,
+              "changed": 42,
+              "discordant": 42,
+              "flat": 0,
+              "sum": 8,
+              "rate": 0.010666666666666666,
+              "ci": null
+            }
+          }
+        }
+      }
+    },
+    "supplement": {
+      "below": {
+        "all": {
+          "pairs": 61,
+          "n": 29,
+          "disagree": 5,
+          "credit": {
+            "base": 17,
+            "fixed": 18,
+            "updated": 18,
+            "average": 18,
+            "averageFixed": 18
+          },
+          "rate": {
+            "base": 0.5862068965517241,
+            "fixed": 0.6206896551724138,
+            "updated": 0.6206896551724138,
+            "average": 0.6206896551724138,
+            "averageFixed": 0.6206896551724138
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 28,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.034482758620689655,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 28,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.034482758620689655,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 29,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 28,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.034482758620689655,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 26,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.034482758620689655,
+              "ci": null
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 8,
+          "n": 4,
+          "disagree": 2,
+          "credit": {
+            "base": 1,
+            "fixed": 2,
+            "updated": 2,
+            "average": 1,
+            "averageFixed": 2
+          },
+          "rate": {
+            "base": 0.25,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 0.25,
+            "averageFixed": 0.5
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.25,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.25,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 4,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 4,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 3,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.25,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 24,
+          "n": 15,
+          "disagree": 3,
+          "credit": {
+            "base": 9,
+            "fixed": 10,
+            "updated": 10,
+            "average": 10,
+            "averageFixed": 11
+          },
+          "rate": {
+            "base": 0.6,
+            "fixed": 0.6666666666666666,
+            "updated": 0.6666666666666666,
+            "average": 0.6666666666666666,
+            "averageFixed": 0.7333333333333333
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.06666666666666667,
+              "ci": null
+            },
+            "updated": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.06666666666666667,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 15,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 14,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.06666666666666667,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 13,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.13333333333333333,
+              "ci": null
+            }
+          }
+        },
+        "both": {
+          "pairs": 2,
+          "n": 2,
+          "disagree": 1,
+          "credit": {
+            "base": 1,
+            "fixed": 1,
+            "updated": 1,
+            "average": 2,
+            "averageFixed": 2
+          },
+          "rate": {
+            "base": 0.5,
+            "fixed": 0.5,
+            "updated": 0.5,
+            "average": 1,
+            "averageFixed": 1
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 2,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.5,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 1,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.5,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 33,
+          "n": 17,
+          "disagree": 2,
+          "credit": {
+            "base": 8,
+            "fixed": 8,
+            "updated": 8,
+            "average": 8,
+            "averageFixed": 8
+          },
+          "rate": {
+            "base": 0.47058823529411764,
+            "fixed": 0.47058823529411764,
+            "updated": 0.47058823529411764,
+            "average": 0.47058823529411764,
+            "averageFixed": 0.47058823529411764
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 17,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 17,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 17,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 17,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 15,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            }
+          }
+        }
+      },
+      "lower": {
+        "all": {
+          "pairs": 260,
+          "n": 155,
+          "disagree": 20,
+          "credit": {
+            "base": 104,
+            "fixed": 104,
+            "updated": 104,
+            "average": 105,
+            "averageFixed": 107
+          },
+          "rate": {
+            "base": 0.6709677419354839,
+            "fixed": 0.6709677419354839,
+            "updated": 0.6709677419354839,
+            "average": 0.6774193548387096,
+            "averageFixed": 0.6903225806451613
+          },
+          "effect": {
+            "fixed": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 153,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.01935483870967742,
+                0.01935483870967742
+              ]
+            },
+            "updated": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 153,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": [
+                -0.01935483870967742,
+                0.01935483870967742
+              ]
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 155,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 2,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 152,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.0064516129032258064,
+              "ci": [
+                -0.012903225806451613,
+                0.03225806451612903
+              ]
+            },
+            "averageFixed": {
+              "win": 4,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 150,
+              "changed": 5,
+              "discordant": 5,
+              "flat": 0,
+              "sum": 3,
+              "rate": 0.01935483870967742,
+              "ci": [
+                -0.0064516129032258064,
+                0.04516129032258064
+              ]
+            }
+          }
+        },
+        "exceptional": {
+          "pairs": 57,
+          "n": 37,
+          "disagree": 6,
+          "credit": {
+            "base": 27,
+            "fixed": 27,
+            "updated": 27,
+            "average": 28,
+            "averageFixed": 29
+          },
+          "rate": {
+            "base": 0.7297297297297297,
+            "fixed": 0.7297297297297297,
+            "updated": 0.7297297297297297,
+            "average": 0.7567567567567568,
+            "averageFixed": 0.7837837837837838
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 37,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 37,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 37,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 36,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.02702702702702703,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 35,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 2,
+              "rate": 0.05405405405405406,
+              "ci": null
+            }
+          }
+        },
+        "low": {
+          "pairs": 63,
+          "n": 41,
+          "disagree": 3,
+          "credit": {
+            "base": 30,
+            "fixed": 30,
+            "updated": 30,
+            "average": 31,
+            "averageFixed": 31
+          },
+          "rate": {
+            "base": 0.7317073170731707,
+            "fixed": 0.7317073170731707,
+            "updated": 0.7317073170731707,
+            "average": 0.7560975609756098,
+            "averageFixed": 0.7560975609756098
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 41,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 41,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 41,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 40,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.024390243902439025,
+              "ci": [
+                0,
+                0.07317073170731707
+              ]
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 40,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.024390243902439025,
+              "ci": [
+                0,
+                0.07317073170731707
+              ]
+            }
+          }
+        },
+        "both": {
+          "pairs": 5,
+          "n": 5,
+          "disagree": 2,
+          "credit": {
+            "base": 2,
+            "fixed": 2,
+            "updated": 2,
+            "average": 3,
+            "averageFixed": 3
+          },
+          "rate": {
+            "base": 0.4,
+            "fixed": 0.4,
+            "updated": 0.4,
+            "average": 0.6,
+            "averageFixed": 0.6
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 5,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 4,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.2,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 1,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 4,
+              "changed": 1,
+              "discordant": 1,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.2,
+              "ci": null
+            }
+          }
+        },
+        "same": {
+          "pairs": 124,
+          "n": 77,
+          "disagree": 11,
+          "credit": {
+            "base": 51,
+            "fixed": 51,
+            "updated": 51,
+            "average": 51,
+            "averageFixed": 52
+          },
+          "rate": {
+            "base": 0.6623376623376623,
+            "fixed": 0.6623376623376623,
+            "updated": 0.6623376623376623,
+            "average": 0.6623376623376623,
+            "averageFixed": 0.6753246753246753
+          },
+          "effect": {
+            "fixed": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 77,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "updated": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 77,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "drift": {
+              "win": 0,
+              "loss": 0,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 77,
+              "changed": 0,
+              "discordant": 0,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "average": {
+              "win": 1,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 75,
+              "changed": 2,
+              "discordant": 2,
+              "flat": 0,
+              "sum": 0,
+              "rate": 0,
+              "ci": null
+            },
+            "averageFixed": {
+              "win": 2,
+              "loss": 1,
+              "tieGain": 0,
+              "tieLoss": 0,
+              "equal": 74,
+              "changed": 3,
+              "discordant": 3,
+              "flat": 0,
+              "sum": 1,
+              "rate": 0.012987012987012988,
+              "ci": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "cal": {
+      "support": false,
+      "positive": false,
+      "precise": false,
+      "low": false,
+      "beginner": true,
+      "intermediate": true
+    },
+    "general": {
+      "support": false,
+      "positive": true,
+      "precise": false,
+      "low": false,
+      "beginner": true,
+      "intermediate": true
+    }
+  },
+  "advance": false
+}

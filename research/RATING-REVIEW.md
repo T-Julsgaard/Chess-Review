@@ -321,6 +321,8 @@ another scoring-rule switch.
 
 [Mean loss in contested positions](experiments/E445-contested-order/RESULT.md) lost useful feedback in all three 800–999 groups. The rating blend improved overall ordering among lows by 2–3 points but the limits span zero. Check same-player ordering before tuning any threshold.
 
+[Within-player ordering](experiments/E446-within-player-order/RESULT.md) showed no reliable gain from switching peer distributions. Among complete 800–999 comparisons with a low, one order deteriorated and none improved. About 40% of judged pairs were incomplete. Investigate missing evidence.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Same-player comparison](../../../research/experiments/E446-within-player-order/RESULT.md) found ten changed orders across the three 800–999 groups. Updating the rating between games added no net credit there. Check which performances score coverage omits.
+
 * [Contested mean comparison](../../../research/experiments/E445-contested-order/RESULT.md) reduced useful feedback in both June samples. Reject. The small blended ordering gain mainly compares games across players. It cannot establish a better review for the same player.
 
 * [Equal judged volumes](../../../research/experiments/E444-judged-volume/RESULT.md) removed the one-flag apparent gain at 800–999. Changing peer thresholds mainly changes how many flags appear. Require evidence of improved ordering before adding a switch.
