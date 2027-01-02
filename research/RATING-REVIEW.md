@@ -296,6 +296,10 @@ but covered only 1.50 choices per game. Timed raw error below 2000
 improved by 0.03 points. Display error worsened by 0.14 and 443 low
 or tied ranks fell further. Reject this adjustment.
 
+[Gradual Peers protection](experiments/E439-peer-transition/RESULT.md) withdrew 53 of 86 cleaner-game
+lows but also 67 of 183 useful ones below 2000 in June. The 1000–1399
+net fell 0.98 percentage points. Reject the 400-point transition.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
