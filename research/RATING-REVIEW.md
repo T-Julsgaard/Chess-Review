@@ -504,6 +504,12 @@ confirmed a forced finish in six of 14 first misses among the
 additional high flags. The remaining eight had no short proof.
 Treat missed finishes separately from throwing away a win.
 
+[King-safety sensitivity](experiments/E475-king-safety/RESULT.md)
+retained a 5.58-point Peers advantage on 3488 pairs when both games
+excluded avoidable offers and unproved missed finishes. The 800–999
+incomplete calibration interval crossed zero. Below 800 remained
+mixed. Direct failed both samples.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

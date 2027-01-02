@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E475](../../../research/experiments/E475-king-safety/RESULT.md) held the four displays fixed. Symmetric king-safety checks retained a +5.58-point overall Peers gain. Direct did not pass. Smaller calibration cells still limit the beginner claim.
+
 * [E474](../../../research/experiments/E474-alternative-mates/RESULT.md) verified 1298 short alternative mating strategies across 2977 missed opportunities. No verified alternative also met the large-drop screen. Independent of engine evaluations, with a shared rules library.
 
 * [E473](../../../research/experiments/E473-mate-consequences/RESULT.md) legally replayed 38,286 games. All 2750 general misses and 5011 offers matched the engine's immediate mate scores. First misses often left another apparent win, while 991 material-clean games ended in avoidable mate.
