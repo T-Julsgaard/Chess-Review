@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E461](../../../research/experiments/E461-score-disagreement/RESULT.md) separated rounding and cancellation. The experimental
+  half blend matched the exact account on 51/28,050 games. Neither
+  a disagreement marker nor a cap cleared validation.
+
 * [E460](../../../research/experiments/E460-combined-scores/RESULT.md) combined two scoring profiles on saved SF19 evidence.
   Half Peers improved 800–999 ordering by roughly three points but
   missed intermediate protection and increased account matches.

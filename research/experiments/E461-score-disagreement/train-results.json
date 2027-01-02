@@ -1,0 +1,4169 @@
+{
+  "peers": {
+    "samples": {
+      "cal": {
+        "below": {
+          "players": 45,
+          "flagged": 22,
+          "changed": 9,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 7,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 38,
+                  "1": 7,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "candidate": {
+                "match": 4,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 1,
+                "histories": {
+                  "0": 41,
+                  "1": 4,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 10,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 2,
+                "histories": {
+                  "0": 35,
+                  "1": 10,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "bounded": {
+                "match": 10,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 2,
+                "histories": {
+                  "0": 35,
+                  "1": 10,
+                  "2": 0,
+                  "3": 0
+                }
+              }
+            },
+            "retained": 2,
+            "lost": 5,
+            "added": 8,
+            "byType": {
+              "dependent": {
+                "n": 7,
+                "exact": 0,
+                "neither": 6
+              },
+              "opposed": {
+                "n": 1,
+                "exact": 0,
+                "neither": 0
+              },
+              "other": {
+                "n": 0,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 22,
+            "tie": 4,
+            "losses": 12,
+            "half": {
+              "win": 22,
+              "tie": 5,
+              "losses": 11
+            },
+            "risk": {
+              "flagged": {
+                "n": 11,
+                "wrong": 7,
+                "tie": 2,
+                "error": 0.7272727272727273,
+                "strict": 0.7777777777777778
+              },
+              "quiet": {
+                "n": 27,
+                "wrong": 4,
+                "tie": 3,
+                "error": 0.2037037037037037,
+                "strict": 0.16666666666666666
+              }
+            },
+            "reversal": 0,
+            "n": 38,
+            "delta": -0.013157894736842105,
+            "ci": null,
+            "gain": 2,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 38,
+              "delta": -0.013157894736842105,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 15,
+            "tie": 1,
+            "losses": 8,
+            "half": {
+              "win": 15,
+              "tie": 1,
+              "losses": 8
+            },
+            "risk": {
+              "flagged": {
+                "n": 7,
+                "wrong": 6,
+                "tie": 0,
+                "error": 0.8571428571428571,
+                "strict": 0.8571428571428571
+              },
+              "quiet": {
+                "n": 17,
+                "wrong": 2,
+                "tie": 1,
+                "error": 0.14705882352941177,
+                "strict": 0.125
+              }
+            },
+            "reversal": 0,
+            "n": 24,
+            "delta": 0,
+            "ci": null,
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 24,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 3,
+            "tie": 1,
+            "losses": 2,
+            "half": {
+              "win": 3,
+              "tie": 2,
+              "losses": 1
+            },
+            "risk": {
+              "flagged": {
+                "n": 1,
+                "wrong": 0,
+                "tie": 1,
+                "error": 0.5,
+                "strict": null
+              },
+              "quiet": {
+                "n": 5,
+                "wrong": 1,
+                "tie": 1,
+                "error": 0.3,
+                "strict": 0.25
+              }
+            },
+            "reversal": 0,
+            "n": 6,
+            "delta": 0.08333333333333333,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 6,
+              "delta": -0.08333333333333333,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "lower": {
+          "players": 322,
+          "flagged": 177,
+          "changed": 63,
+          "flat": 3,
+          "oldFlat": 1,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 71,
+                "displayExact": 1,
+                "rawExact": 0,
+                "withinOne": 4,
+                "histories": {
+                  "0": 259,
+                  "1": 55,
+                  "2": 8,
+                  "3": 0
+                }
+              },
+              "candidate": {
+                "match": 71,
+                "displayExact": 1,
+                "rawExact": 0,
+                "withinOne": 2,
+                "histories": {
+                  "0": 258,
+                  "1": 57,
+                  "2": 7,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 101,
+                "displayExact": 1,
+                "rawExact": 0,
+                "withinOne": 5,
+                "histories": {
+                  "0": 229,
+                  "1": 85,
+                  "2": 8,
+                  "3": 0
+                }
+              },
+              "bounded": {
+                "match": 89,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 4,
+                "histories": {
+                  "0": 239,
+                  "1": 77,
+                  "2": 6,
+                  "3": 0
+                }
+              }
+            },
+            "retained": 24,
+            "lost": 47,
+            "added": 77,
+            "byType": {
+              "dependent": {
+                "n": 68,
+                "exact": 0,
+                "neither": 62
+              },
+              "opposed": {
+                "n": 4,
+                "exact": 0,
+                "neither": 2
+              },
+              "other": {
+                "n": 5,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 162,
+            "tie": 19,
+            "losses": 51,
+            "half": {
+              "win": 163,
+              "tie": 17,
+              "losses": 52
+            },
+            "risk": {
+              "flagged": {
+                "n": 84,
+                "wrong": 19,
+                "tie": 5,
+                "error": 0.25595238095238093,
+                "strict": 0.24050632911392406
+              },
+              "quiet": {
+                "n": 148,
+                "wrong": 33,
+                "tie": 12,
+                "error": 0.2635135135135135,
+                "strict": 0.2426470588235294
+              }
+            },
+            "reversal": 0,
+            "n": 232,
+            "delta": 0.034482758620689655,
+            "ci": [
+              0.010775862068965518,
+              0.0603448275862069
+            ],
+            "gain": 6,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 232,
+              "delta": 0,
+              "ci": [
+                -0.008620689655172414,
+                0.01293103448275862
+              ],
+              "gain": 1,
+              "loss": 2,
+              "toTie": 2,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 60,
+            "tie": 8,
+            "losses": 21,
+            "half": {
+              "win": 60,
+              "tie": 7,
+              "losses": 22
+            },
+            "risk": {
+              "flagged": {
+                "n": 39,
+                "wrong": 8,
+                "tie": 1,
+                "error": 0.21794871794871795,
+                "strict": 0.21052631578947367
+              },
+              "quiet": {
+                "n": 50,
+                "wrong": 14,
+                "tie": 6,
+                "error": 0.34,
+                "strict": 0.3181818181818182
+              }
+            },
+            "reversal": 0,
+            "n": 89,
+            "delta": 0.033707865168539325,
+            "ci": [
+              0,
+              0.07303370786516854
+            ],
+            "gain": 3,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 89,
+              "delta": 0.0056179775280898875,
+              "ci": [
+                -0.016853932584269662,
+                0.033707865168539325
+              ],
+              "gain": 1,
+              "loss": 1,
+              "toTie": 1,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 27,
+            "tie": 2,
+            "losses": 11,
+            "half": {
+              "win": 27,
+              "tie": 2,
+              "losses": 11
+            },
+            "risk": {
+              "flagged": {
+                "n": 11,
+                "wrong": 3,
+                "tie": 0,
+                "error": 0.2727272727272727,
+                "strict": 0.2727272727272727
+              },
+              "quiet": {
+                "n": 29,
+                "wrong": 8,
+                "tie": 2,
+                "error": 0.3103448275862069,
+                "strict": 0.2962962962962963
+              }
+            },
+            "reversal": 0,
+            "n": 40,
+            "delta": 0,
+            "ci": [
+              -0.05,
+              0.05
+            ],
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 40,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midLow": {
+          "players": 750,
+          "flagged": 370,
+          "changed": 149,
+          "flat": 8,
+          "oldFlat": 8,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 155,
+                "displayExact": 1,
+                "rawExact": 0,
+                "withinOne": 11,
+                "histories": {
+                  "0": 609,
+                  "1": 128,
+                  "2": 12,
+                  "3": 1
+                }
+              },
+              "candidate": {
+                "match": 133,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 4,
+                "histories": {
+                  "0": 624,
+                  "1": 119,
+                  "2": 7,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 209,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 4,
+                "histories": {
+                  "0": 559,
+                  "1": 175,
+                  "2": 14,
+                  "3": 2
+                }
+              },
+              "bounded": {
+                "match": 189,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 5,
+                "histories": {
+                  "0": 574,
+                  "1": 163,
+                  "2": 13,
+                  "3": 0
+                }
+              }
+            },
+            "retained": 61,
+            "lost": 94,
+            "added": 148,
+            "byType": {
+              "dependent": {
+                "n": 127,
+                "exact": 0,
+                "neither": 118
+              },
+              "opposed": {
+                "n": 11,
+                "exact": 0,
+                "neither": 5
+              },
+              "other": {
+                "n": 10,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 304,
+            "tie": 30,
+            "losses": 125,
+            "half": {
+              "win": 302,
+              "tie": 34,
+              "losses": 123
+            },
+            "risk": {
+              "flagged": {
+                "n": 151,
+                "wrong": 43,
+                "tie": 8,
+                "error": 0.31125827814569534,
+                "strict": 0.3006993006993007
+              },
+              "quiet": {
+                "n": 308,
+                "wrong": 80,
+                "tie": 26,
+                "error": 0.30194805194805197,
+                "strict": 0.28368794326241137
+              }
+            },
+            "reversal": 0,
+            "n": 459,
+            "delta": 0.014161220043572984,
+            "ci": [
+              -0.0032679738562091504,
+              0.03159041394335512
+            ],
+            "gain": 18,
+            "loss": 9,
+            "toTie": 7,
+            "toLoss": 2,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 459,
+              "delta": 0,
+              "ci": [
+                -0.0054466230936819175,
+                0.0054466230936819175
+              ],
+              "gain": 3,
+              "loss": 1,
+              "toTie": 1,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 98,
+            "tie": 8,
+            "losses": 28,
+            "half": {
+              "win": 98,
+              "tie": 9,
+              "losses": 27
+            },
+            "risk": {
+              "flagged": {
+                "n": 68,
+                "wrong": 14,
+                "tie": 3,
+                "error": 0.22794117647058823,
+                "strict": 0.2153846153846154
+              },
+              "quiet": {
+                "n": 66,
+                "wrong": 13,
+                "tie": 6,
+                "error": 0.24242424242424243,
+                "strict": 0.21666666666666667
+              }
+            },
+            "reversal": 0,
+            "n": 134,
+            "delta": 0.0037313432835820895,
+            "ci": [
+              -0.029850746268656716,
+              0.03731343283582089
+            ],
+            "gain": 4,
+            "loss": 2,
+            "toTie": 0,
+            "toLoss": 2,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 134,
+              "delta": -0.0037313432835820895,
+              "ci": [
+                -0.018656716417910446,
+                0.007462686567164179
+              ],
+              "gain": 1,
+              "loss": 1,
+              "toTie": 1,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 73,
+            "tie": 10,
+            "losses": 20,
+            "half": {
+              "win": 71,
+              "tie": 12,
+              "losses": 20
+            },
+            "risk": {
+              "flagged": {
+                "n": 32,
+                "wrong": 8,
+                "tie": 3,
+                "error": 0.296875,
+                "strict": 0.27586206896551724
+              },
+              "quiet": {
+                "n": 71,
+                "wrong": 12,
+                "tie": 9,
+                "error": 0.2323943661971831,
+                "strict": 0.1935483870967742
+              }
+            },
+            "reversal": 0,
+            "n": 103,
+            "delta": 0.043689320388349516,
+            "ci": [
+              0.0048543689320388345,
+              0.09223300970873786
+            ],
+            "gain": 6,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 103,
+              "delta": 0.009708737864077669,
+              "ci": [
+                0,
+                0.024271844660194174
+              ],
+              "gain": 2,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midHigh": {
+          "players": 750,
+          "flagged": 444,
+          "changed": 161,
+          "flat": 5,
+          "oldFlat": 3,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 178,
+                "displayExact": 4,
+                "rawExact": 0,
+                "withinOne": 11,
+                "histories": {
+                  "0": 585,
+                  "1": 153,
+                  "2": 11,
+                  "3": 1
+                }
+              },
+              "candidate": {
+                "match": 162,
+                "displayExact": 5,
+                "rawExact": 0,
+                "withinOne": 7,
+                "histories": {
+                  "0": 602,
+                  "1": 134,
+                  "2": 14,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 214,
+                "displayExact": 5,
+                "rawExact": 0,
+                "withinOne": 11,
+                "histories": {
+                  "0": 554,
+                  "1": 178,
+                  "2": 18,
+                  "3": 0
+                }
+              },
+              "bounded": {
+                "match": 185,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 8,
+                "histories": {
+                  "0": 579,
+                  "1": 158,
+                  "2": 12,
+                  "3": 1
+                }
+              }
+            },
+            "retained": 59,
+            "lost": 119,
+            "added": 155,
+            "byType": {
+              "dependent": {
+                "n": 131,
+                "exact": 0,
+                "neither": 126
+              },
+              "opposed": {
+                "n": 16,
+                "exact": 0,
+                "neither": 9
+              },
+              "other": {
+                "n": 8,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 214,
+            "tie": 28,
+            "losses": 107,
+            "half": {
+              "win": 218,
+              "tie": 24,
+              "losses": 107
+            },
+            "risk": {
+              "flagged": {
+                "n": 138,
+                "wrong": 49,
+                "tie": 9,
+                "error": 0.38768115942028986,
+                "strict": 0.3798449612403101
+              },
+              "quiet": {
+                "n": 211,
+                "wrong": 58,
+                "tie": 15,
+                "error": 0.3104265402843602,
+                "strict": 0.29591836734693877
+              }
+            },
+            "reversal": 0,
+            "n": 349,
+            "delta": 0.024355300859598854,
+            "ci": [
+              0.0057306590257879654,
+              0.044412607449856735
+            ],
+            "gain": 17,
+            "loss": 7,
+            "toTie": 7,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 349,
+              "delta": -0.0057306590257879654,
+              "ci": [
+                -0.015759312320916905,
+                0.004297994269340974
+              ],
+              "gain": 1,
+              "loss": 5,
+              "toTie": 5,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 41,
+            "tie": 4,
+            "losses": 19,
+            "half": {
+              "win": 40,
+              "tie": 3,
+              "losses": 21
+            },
+            "risk": {
+              "flagged": {
+                "n": 30,
+                "wrong": 8,
+                "tie": 1,
+                "error": 0.2833333333333333,
+                "strict": 0.27586206896551724
+              },
+              "quiet": {
+                "n": 34,
+                "wrong": 13,
+                "tie": 2,
+                "error": 0.4117647058823529,
+                "strict": 0.40625
+              }
+            },
+            "reversal": 0,
+            "n": 64,
+            "delta": 0.0078125,
+            "ci": [
+              -0.03125,
+              0.0546875
+            ],
+            "gain": 2,
+            "loss": 3,
+            "toTie": 3,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 64,
+              "delta": 0.0234375,
+              "ci": [
+                0,
+                0.0625
+              ],
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 37,
+            "tie": 5,
+            "losses": 12,
+            "half": {
+              "win": 37,
+              "tie": 5,
+              "losses": 12
+            },
+            "risk": {
+              "flagged": {
+                "n": 19,
+                "wrong": 5,
+                "tie": 0,
+                "error": 0.2631578947368421,
+                "strict": 0.2631578947368421
+              },
+              "quiet": {
+                "n": 35,
+                "wrong": 7,
+                "tie": 5,
+                "error": 0.2714285714285714,
+                "strict": 0.23333333333333334
+              }
+            },
+            "reversal": 0,
+            "n": 54,
+            "delta": 0.027777777777777776,
+            "ci": [
+              -0.027777777777777776,
+              0.08333333333333333
+            ],
+            "gain": 4,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 54,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        }
+      },
+      "general": {
+        "below": {
+          "players": 63,
+          "flagged": 34,
+          "changed": 14,
+          "flat": 2,
+          "oldFlat": 1,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 11,
+                "displayExact": 1,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 52,
+                  "1": 11,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "candidate": {
+                "match": 13,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 50,
+                  "1": 13,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 13,
+                "displayExact": 2,
+                "rawExact": 0,
+                "withinOne": 1,
+                "histories": {
+                  "0": 50,
+                  "1": 13,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "bounded": {
+                "match": 16,
+                "displayExact": 2,
+                "rawExact": 0,
+                "withinOne": 1,
+                "histories": {
+                  "0": 48,
+                  "1": 14,
+                  "2": 1,
+                  "3": 0
+                }
+              }
+            },
+            "retained": 3,
+            "lost": 8,
+            "added": 10,
+            "byType": {
+              "dependent": {
+                "n": 10,
+                "exact": 0,
+                "neither": 8
+              },
+              "opposed": {
+                "n": 0,
+                "exact": 0,
+                "neither": 0
+              },
+              "other": {
+                "n": 0,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 26,
+            "tie": 5,
+            "losses": 17,
+            "half": {
+              "win": 26,
+              "tie": 5,
+              "losses": 17
+            },
+            "risk": {
+              "flagged": {
+                "n": 16,
+                "wrong": 8,
+                "tie": 1,
+                "error": 0.53125,
+                "strict": 0.5333333333333333
+              },
+              "quiet": {
+                "n": 32,
+                "wrong": 9,
+                "tie": 4,
+                "error": 0.34375,
+                "strict": 0.32142857142857145
+              }
+            },
+            "reversal": 0,
+            "n": 48,
+            "delta": 0,
+            "ci": [
+              -0.052083333333333336,
+              0.052083333333333336
+            ],
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 48,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 14,
+            "tie": 3,
+            "losses": 10,
+            "half": {
+              "win": 14,
+              "tie": 3,
+              "losses": 10
+            },
+            "risk": {
+              "flagged": {
+                "n": 8,
+                "wrong": 4,
+                "tie": 0,
+                "error": 0.5,
+                "strict": 0.5
+              },
+              "quiet": {
+                "n": 19,
+                "wrong": 6,
+                "tie": 3,
+                "error": 0.39473684210526316,
+                "strict": 0.375
+              }
+            },
+            "reversal": 0,
+            "n": 27,
+            "delta": 0,
+            "ci": null,
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 27,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 1,
+            "tie": 0,
+            "losses": 3,
+            "half": {
+              "win": 1,
+              "tie": 0,
+              "losses": 3
+            },
+            "risk": {
+              "flagged": {
+                "n": 0,
+                "wrong": 0,
+                "tie": 0,
+                "error": null,
+                "strict": null
+              },
+              "quiet": {
+                "n": 4,
+                "wrong": 3,
+                "tie": 0,
+                "error": 0.75,
+                "strict": 0.75
+              }
+            },
+            "reversal": 0,
+            "n": 4,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 4,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "lower": {
+          "players": 358,
+          "flagged": 164,
+          "changed": 54,
+          "flat": 1,
+          "oldFlat": 2,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 62,
+                "displayExact": 2,
+                "rawExact": 0,
+                "withinOne": 2,
+                "histories": {
+                  "0": 299,
+                  "1": 56,
+                  "2": 3,
+                  "3": 0
+                }
+              },
+              "candidate": {
+                "match": 70,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 4,
+                "histories": {
+                  "0": 294,
+                  "1": 58,
+                  "2": 6,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 92,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 5,
+                "histories": {
+                  "0": 273,
+                  "1": 78,
+                  "2": 7,
+                  "3": 0
+                }
+              },
+              "bounded": {
+                "match": 86,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 2,
+                "histories": {
+                  "0": 276,
+                  "1": 78,
+                  "2": 4,
+                  "3": 0
+                }
+              }
+            },
+            "retained": 29,
+            "lost": 33,
+            "added": 63,
+            "byType": {
+              "dependent": {
+                "n": 51,
+                "exact": 0,
+                "neither": 44
+              },
+              "opposed": {
+                "n": 5,
+                "exact": 0,
+                "neither": 3
+              },
+              "other": {
+                "n": 7,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 175,
+            "tie": 17,
+            "losses": 63,
+            "half": {
+              "win": 174,
+              "tie": 20,
+              "losses": 61
+            },
+            "risk": {
+              "flagged": {
+                "n": 62,
+                "wrong": 18,
+                "tie": 8,
+                "error": 0.3548387096774194,
+                "strict": 0.3333333333333333
+              },
+              "quiet": {
+                "n": 193,
+                "wrong": 43,
+                "tie": 12,
+                "error": 0.2538860103626943,
+                "strict": 0.23756906077348067
+              }
+            },
+            "reversal": 0,
+            "n": 255,
+            "delta": 0.027450980392156862,
+            "ci": [
+              0.0058823529411764705,
+              0.050980392156862744
+            ],
+            "gain": 11,
+            "loss": 2,
+            "toTie": 1,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 255,
+              "delta": -0.00196078431372549,
+              "ci": [
+                -0.00980392156862745,
+                0.00392156862745098
+              ],
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 67,
+            "tie": 6,
+            "losses": 27,
+            "half": {
+              "win": 66,
+              "tie": 7,
+              "losses": 27
+            },
+            "risk": {
+              "flagged": {
+                "n": 37,
+                "wrong": 10,
+                "tie": 3,
+                "error": 0.3108108108108108,
+                "strict": 0.29411764705882354
+              },
+              "quiet": {
+                "n": 63,
+                "wrong": 17,
+                "tie": 4,
+                "error": 0.30158730158730157,
+                "strict": 0.288135593220339
+              }
+            },
+            "reversal": 0,
+            "n": 100,
+            "delta": 0.03,
+            "ci": [
+              0.005,
+              0.065
+            ],
+            "gain": 4,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 100,
+              "delta": 0.005,
+              "ci": [
+                0,
+                0.015
+              ],
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 35,
+            "tie": 0,
+            "losses": 11,
+            "half": {
+              "win": 35,
+              "tie": 0,
+              "losses": 11
+            },
+            "risk": {
+              "flagged": {
+                "n": 12,
+                "wrong": 2,
+                "tie": 0,
+                "error": 0.16666666666666666,
+                "strict": 0.16666666666666666
+              },
+              "quiet": {
+                "n": 34,
+                "wrong": 9,
+                "tie": 0,
+                "error": 0.2647058823529412,
+                "strict": 0.2647058823529412
+              }
+            },
+            "reversal": 0,
+            "n": 46,
+            "delta": 0.010869565217391304,
+            "ci": [
+              0,
+              0.03260869565217391
+            ],
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 46,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midLow": {
+          "players": 2903,
+          "flagged": 1547,
+          "changed": 598,
+          "flat": 25,
+          "oldFlat": 26,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 652,
+                "displayExact": 8,
+                "rawExact": 0,
+                "withinOne": 23,
+                "histories": {
+                  "0": 2296,
+                  "1": 564,
+                  "2": 41,
+                  "3": 2
+                }
+              },
+              "candidate": {
+                "match": 606,
+                "displayExact": 8,
+                "rawExact": 0,
+                "withinOne": 23,
+                "histories": {
+                  "0": 2339,
+                  "1": 524,
+                  "2": 38,
+                  "3": 2
+                }
+              },
+              "half": {
+                "match": 872,
+                "displayExact": 15,
+                "rawExact": 0,
+                "withinOne": 35,
+                "histories": {
+                  "0": 2113,
+                  "1": 712,
+                  "2": 74,
+                  "3": 4
+                }
+              },
+              "bounded": {
+                "match": 796,
+                "displayExact": 10,
+                "rawExact": 0,
+                "withinOne": 26,
+                "histories": {
+                  "0": 2174,
+                  "1": 665,
+                  "2": 61,
+                  "3": 3
+                }
+              }
+            },
+            "retained": 263,
+            "lost": 389,
+            "added": 609,
+            "byType": {
+              "dependent": {
+                "n": 515,
+                "exact": 0,
+                "neither": 467
+              },
+              "opposed": {
+                "n": 46,
+                "exact": 0,
+                "neither": 27
+              },
+              "other": {
+                "n": 48,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 1087,
+            "tie": 144,
+            "losses": 528,
+            "half": {
+              "win": 1092,
+              "tie": 148,
+              "losses": 519
+            },
+            "risk": {
+              "flagged": {
+                "n": 601,
+                "wrong": 201,
+                "tie": 49,
+                "error": 0.3752079866888519,
+                "strict": 0.3641304347826087
+              },
+              "quiet": {
+                "n": 1158,
+                "wrong": 318,
+                "tie": 99,
+                "error": 0.3173575129533679,
+                "strict": 0.3002832861189802
+              }
+            },
+            "reversal": 0,
+            "n": 1759,
+            "delta": 0.016770892552586698,
+            "ci": [
+              0.007674815235929506,
+              0.025582717453098352
+            ],
+            "gain": 80,
+            "loss": 43,
+            "toTie": 36,
+            "toLoss": 7,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 1759,
+              "delta": -0.003979533826037522,
+              "ci": [
+                -0.00824332006822058,
+                0
+              ],
+              "gain": 14,
+              "loss": 19,
+              "toTie": 17,
+              "toLoss": 2,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 300,
+            "tie": 43,
+            "losses": 129,
+            "half": {
+              "win": 298,
+              "tie": 48,
+              "losses": 126
+            },
+            "risk": {
+              "flagged": {
+                "n": 222,
+                "wrong": 65,
+                "tie": 21,
+                "error": 0.3400900900900901,
+                "strict": 0.32338308457711445
+              },
+              "quiet": {
+                "n": 250,
+                "wrong": 61,
+                "tie": 27,
+                "error": 0.298,
+                "strict": 0.273542600896861
+              }
+            },
+            "reversal": 0,
+            "n": 472,
+            "delta": 0.0211864406779661,
+            "ci": [
+              0.005296610169491525,
+              0.038135593220338986
+            ],
+            "gain": 20,
+            "loss": 13,
+            "toTie": 13,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 472,
+              "delta": -0.001059322033898305,
+              "ci": [
+                -0.011652542372881356,
+                0.009533898305084746
+              ],
+              "gain": 9,
+              "loss": 7,
+              "toTie": 6,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 227,
+            "tie": 34,
+            "losses": 98,
+            "half": {
+              "win": 226,
+              "tie": 37,
+              "losses": 96
+            },
+            "risk": {
+              "flagged": {
+                "n": 117,
+                "wrong": 37,
+                "tie": 11,
+                "error": 0.36324786324786323,
+                "strict": 0.3490566037735849
+              },
+              "quiet": {
+                "n": 242,
+                "wrong": 59,
+                "tie": 26,
+                "error": 0.2975206611570248,
+                "strict": 0.27314814814814814
+              }
+            },
+            "reversal": 0,
+            "n": 359,
+            "delta": 0.020891364902506964,
+            "ci": [
+              0,
+              0.04178272980501393
+            ],
+            "gain": 20,
+            "loss": 10,
+            "toTie": 9,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 359,
+              "delta": -0.001392757660167131,
+              "ci": [
+                -0.011142061281337047,
+                0.006963788300835654
+              ],
+              "gain": 4,
+              "loss": 3,
+              "toTie": 3,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midHigh": {
+          "players": 4159,
+          "flagged": 2358,
+          "changed": 910,
+          "flat": 33,
+          "oldFlat": 41,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 939,
+                "displayExact": 23,
+                "rawExact": 0,
+                "withinOne": 45,
+                "histories": {
+                  "0": 3290,
+                  "1": 801,
+                  "2": 66,
+                  "3": 2
+                }
+              },
+              "candidate": {
+                "match": 900,
+                "displayExact": 19,
+                "rawExact": 0,
+                "withinOne": 35,
+                "histories": {
+                  "0": 3331,
+                  "1": 758,
+                  "2": 68,
+                  "3": 2
+                }
+              },
+              "half": {
+                "match": 1241,
+                "displayExact": 22,
+                "rawExact": 0,
+                "withinOne": 55,
+                "histories": {
+                  "0": 3030,
+                  "1": 1019,
+                  "2": 108,
+                  "3": 2
+                }
+              },
+              "bounded": {
+                "match": 1175,
+                "displayExact": 23,
+                "rawExact": 0,
+                "withinOne": 43,
+                "histories": {
+                  "0": 3085,
+                  "1": 974,
+                  "2": 99,
+                  "3": 1
+                }
+              }
+            },
+            "retained": 327,
+            "lost": 612,
+            "added": 914,
+            "byType": {
+              "dependent": {
+                "n": 795,
+                "exact": 0,
+                "neither": 720
+              },
+              "opposed": {
+                "n": 50,
+                "exact": 0,
+                "neither": 33
+              },
+              "other": {
+                "n": 69,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 1248,
+            "tie": 174,
+            "losses": 615,
+            "half": {
+              "win": 1255,
+              "tie": 165,
+              "losses": 617
+            },
+            "risk": {
+              "flagged": {
+                "n": 744,
+                "wrong": 241,
+                "tie": 59,
+                "error": 0.3635752688172043,
+                "strict": 0.3518248175182482
+              },
+              "quiet": {
+                "n": 1293,
+                "wrong": 376,
+                "tie": 106,
+                "error": 0.33178654292343385,
+                "strict": 0.3167649536647009
+              }
+            },
+            "reversal": 0,
+            "n": 2037,
+            "delta": 0.010063819342169858,
+            "ci": [
+              0.001718213058419244,
+              0.018163966617574866
+            ],
+            "gain": 78,
+            "loss": 60,
+            "toTie": 54,
+            "toLoss": 6,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 2037,
+              "delta": -0.0012272950417280314,
+              "ci": [
+                -0.005400098183603338,
+                0.002700049091801669
+              ],
+              "gain": 11,
+              "loss": 18,
+              "toTie": 16,
+              "toLoss": 2,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 229,
+            "tie": 34,
+            "losses": 125,
+            "half": {
+              "win": 230,
+              "tie": 35,
+              "losses": 123
+            },
+            "risk": {
+              "flagged": {
+                "n": 185,
+                "wrong": 59,
+                "tie": 19,
+                "error": 0.37027027027027026,
+                "strict": 0.35542168674698793
+              },
+              "quiet": {
+                "n": 203,
+                "wrong": 64,
+                "tie": 16,
+                "error": 0.35467980295566504,
+                "strict": 0.3422459893048128
+              }
+            },
+            "reversal": 0,
+            "n": 388,
+            "delta": -0.003865979381443299,
+            "ci": [
+              -0.024484536082474227,
+              0.015463917525773196
+            ],
+            "gain": 12,
+            "loss": 18,
+            "toTie": 15,
+            "toLoss": 3,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 388,
+              "delta": -0.003865979381443299,
+              "ci": [
+                -0.01675257731958763,
+                0.00902061855670103
+              ],
+              "gain": 3,
+              "loss": 4,
+              "toTie": 3,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 241,
+            "tie": 34,
+            "losses": 82,
+            "half": {
+              "win": 242,
+              "tie": 34,
+              "losses": 81
+            },
+            "risk": {
+              "flagged": {
+                "n": 123,
+                "wrong": 31,
+                "tie": 13,
+                "error": 0.3048780487804878,
+                "strict": 0.2818181818181818
+              },
+              "quiet": {
+                "n": 234,
+                "wrong": 50,
+                "tie": 21,
+                "error": 0.25854700854700857,
+                "strict": 0.2347417840375587
+              }
+            },
+            "reversal": 0,
+            "n": 357,
+            "delta": 0.0056022408963585435,
+            "ci": [
+              -0.014005602240896359,
+              0.025210084033613446
+            ],
+            "gain": 12,
+            "loss": 12,
+            "toTie": 11,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 357,
+              "delta": -0.0028011204481792717,
+              "ci": [
+                -0.011204481792717087,
+                0.0056022408963585435
+              ],
+              "gain": 1,
+              "loss": 2,
+              "toTie": 2,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        }
+      },
+      "supplement": {
+        "below": {
+          "players": 76,
+          "flagged": 36,
+          "changed": 15,
+          "flat": 1,
+          "oldFlat": 0,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 11,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 66,
+                  "1": 9,
+                  "2": 1,
+                  "3": 0
+                }
+              },
+              "candidate": {
+                "match": 8,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 68,
+                  "1": 8,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 11,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 65,
+                  "1": 11,
+                  "2": 0,
+                  "3": 0
+                }
+              },
+              "bounded": {
+                "match": 14,
+                "displayExact": 0,
+                "rawExact": 0,
+                "withinOne": 0,
+                "histories": {
+                  "0": 62,
+                  "1": 14,
+                  "2": 0,
+                  "3": 0
+                }
+              }
+            },
+            "retained": 4,
+            "lost": 7,
+            "added": 7,
+            "byType": {
+              "dependent": {
+                "n": 7,
+                "exact": 0,
+                "neither": 7
+              },
+              "opposed": {
+                "n": 0,
+                "exact": 0,
+                "neither": 0
+              },
+              "other": {
+                "n": 0,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 35,
+            "tie": 4,
+            "losses": 22,
+            "half": {
+              "win": 37,
+              "tie": 3,
+              "losses": 21
+            },
+            "risk": {
+              "flagged": {
+                "n": 22,
+                "wrong": 9,
+                "tie": 1,
+                "error": 0.4318181818181818,
+                "strict": 0.42857142857142855
+              },
+              "quiet": {
+                "n": 39,
+                "wrong": 12,
+                "tie": 2,
+                "error": 0.3333333333333333,
+                "strict": 0.32432432432432434
+              }
+            },
+            "reversal": 0,
+            "n": 61,
+            "delta": -0.02459016393442623,
+            "ci": [
+              -0.07377049180327869,
+              0.02459016393442623
+            ],
+            "gain": 3,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 61,
+              "delta": -0.02459016393442623,
+              "ci": [
+                -0.07377049180327869,
+                0.01639344262295082
+              ],
+              "gain": 0,
+              "loss": 2,
+              "toTie": 1,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 18,
+            "tie": 2,
+            "losses": 12,
+            "half": {
+              "win": 20,
+              "tie": 2,
+              "losses": 10
+            },
+            "risk": {
+              "flagged": {
+                "n": 15,
+                "wrong": 5,
+                "tie": 1,
+                "error": 0.36666666666666664,
+                "strict": 0.35714285714285715
+              },
+              "quiet": {
+                "n": 17,
+                "wrong": 5,
+                "tie": 1,
+                "error": 0.3235294117647059,
+                "strict": 0.3125
+              }
+            },
+            "reversal": 0,
+            "n": 32,
+            "delta": 0,
+            "ci": null,
+            "gain": 2,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 32,
+              "delta": -0.0625,
+              "ci": null,
+              "gain": 0,
+              "loss": 2,
+              "toTie": 1,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 3,
+            "tie": 2,
+            "losses": 3,
+            "half": {
+              "win": 3,
+              "tie": 2,
+              "losses": 3
+            },
+            "risk": {
+              "flagged": {
+                "n": 3,
+                "wrong": 2,
+                "tie": 0,
+                "error": 0.6666666666666666,
+                "strict": 0.6666666666666666
+              },
+              "quiet": {
+                "n": 5,
+                "wrong": 1,
+                "tie": 2,
+                "error": 0.4,
+                "strict": 0.3333333333333333
+              }
+            },
+            "reversal": 0,
+            "n": 8,
+            "delta": -0.125,
+            "ci": null,
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 8,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "lower": {
+          "players": 369,
+          "flagged": 202,
+          "changed": 80,
+          "flat": 1,
+          "oldFlat": 2,
+          "account": {
+            "result": {
+              "rms": {
+                "match": 88,
+                "displayExact": 3,
+                "rawExact": 0,
+                "withinOne": 3,
+                "histories": {
+                  "0": 293,
+                  "1": 64,
+                  "2": 12,
+                  "3": 0
+                }
+              },
+              "candidate": {
+                "match": 82,
+                "displayExact": 1,
+                "rawExact": 0,
+                "withinOne": 2,
+                "histories": {
+                  "0": 293,
+                  "1": 70,
+                  "2": 6,
+                  "3": 0
+                }
+              },
+              "half": {
+                "match": 111,
+                "displayExact": 2,
+                "rawExact": 0,
+                "withinOne": 7,
+                "histories": {
+                  "0": 266,
+                  "1": 97,
+                  "2": 4,
+                  "3": 2
+                }
+              },
+              "bounded": {
+                "match": 115,
+                "displayExact": 2,
+                "rawExact": 0,
+                "withinOne": 7,
+                "histories": {
+                  "0": 263,
+                  "1": 98,
+                  "2": 7,
+                  "3": 1
+                }
+              }
+            },
+            "retained": 40,
+            "lost": 48,
+            "added": 71,
+            "byType": {
+              "dependent": {
+                "n": 57,
+                "exact": 0,
+                "neither": 52
+              },
+              "opposed": {
+                "n": 7,
+                "exact": 0,
+                "neither": 5
+              },
+              "other": {
+                "n": 7,
+                "exact": 0,
+                "neither": 0
+              }
+            }
+          },
+          "all": {
+            "win": 161,
+            "tie": 16,
+            "losses": 83,
+            "half": {
+              "win": 163,
+              "tie": 16,
+              "losses": 81
+            },
+            "risk": {
+              "flagged": {
+                "n": 93,
+                "wrong": 32,
+                "tie": 8,
+                "error": 0.3870967741935484,
+                "strict": 0.3764705882352941
+              },
+              "quiet": {
+                "n": 167,
+                "wrong": 49,
+                "tie": 8,
+                "error": 0.31736526946107785,
+                "strict": 0.3081761006289308
+              }
+            },
+            "reversal": 0,
+            "n": 260,
+            "delta": 0.015384615384615385,
+            "ci": [
+              0,
+              0.032692307692307694
+            ],
+            "gain": 8,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 260,
+              "delta": -0.007692307692307693,
+              "ci": [
+                -0.021153846153846155,
+                0.0057692307692307696
+              ],
+              "gain": 1,
+              "loss": 3,
+              "toTie": 2,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 63,
+            "tie": 5,
+            "losses": 37,
+            "half": {
+              "win": 63,
+              "tie": 8,
+              "losses": 34
+            },
+            "risk": {
+              "flagged": {
+                "n": 52,
+                "wrong": 17,
+                "tie": 5,
+                "error": 0.375,
+                "strict": 0.3617021276595745
+              },
+              "quiet": {
+                "n": 53,
+                "wrong": 17,
+                "tie": 3,
+                "error": 0.3490566037735849,
+                "strict": 0.34
+              }
+            },
+            "reversal": 0,
+            "n": 105,
+            "delta": 0.009523809523809525,
+            "ci": [
+              -0.014285714285714285,
+              0.03333333333333333
+            ],
+            "gain": 4,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 105,
+              "delta": -0.014285714285714285,
+              "ci": [
+                -0.04285714285714286,
+                0.009523809523809525
+              ],
+              "gain": 1,
+              "loss": 1,
+              "toTie": 0,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 40,
+            "tie": 2,
+            "losses": 15,
+            "half": {
+              "win": 39,
+              "tie": 4,
+              "losses": 14
+            },
+            "risk": {
+              "flagged": {
+                "n": 17,
+                "wrong": 6,
+                "tie": 2,
+                "error": 0.4117647058823529,
+                "strict": 0.4
+              },
+              "quiet": {
+                "n": 40,
+                "wrong": 8,
+                "tie": 2,
+                "error": 0.225,
+                "strict": 0.21052631578947367
+              }
+            },
+            "reversal": 0,
+            "n": 57,
+            "delta": 0,
+            "ci": [
+              -0.02631578947368421,
+              0.02631578947368421
+            ],
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 57,
+              "delta": 0,
+              "ci": [
+                -0.02631578947368421,
+                0.02631578947368421
+              ],
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        }
+      }
+    },
+    "adjusted": {
+      "cal": {
+        "quiet": 605,
+        "flagged": 355,
+        "strata": 37,
+        "weight": 215.95646812234517,
+        "delta": 0.04126094489015814,
+        "ci": [
+          -0.025243473236466616,
+          0.09711476502302313
+        ],
+        "raw": {
+          "flagged": {
+            "n": 384,
+            "wrong": 118,
+            "tie": 24,
+            "error": 0.3385416666666667,
+            "strict": 0.3277777777777778
+          },
+          "quiet": {
+            "n": 694,
+            "wrong": 175,
+            "tie": 56,
+            "error": 0.29250720461095103,
+            "strict": 0.274294670846395
+          }
+        }
+      },
+      "general": {
+        "quiet": 2439,
+        "flagged": 1305,
+        "strata": 51,
+        "weight": 836.6707031745233,
+        "delta": 0.04295289254580898,
+        "ci": [
+          0.010348532198824884,
+          0.07430180383444161
+        ],
+        "raw": {
+          "flagged": {
+            "n": 1423,
+            "wrong": 468,
+            "tie": 117,
+            "error": 0.36999297259311315,
+            "strict": 0.35834609494640124
+          },
+          "quiet": {
+            "n": 2676,
+            "wrong": 746,
+            "tie": 221,
+            "error": 0.32006726457399104,
+            "strict": 0.30386965376782077
+          }
+        }
+      },
+      "supplement": {
+        "quiet": 194,
+        "flagged": 103,
+        "strata": 20,
+        "weight": 62.24852010884212,
+        "delta": 0.04368775967388913,
+        "ci": null,
+        "raw": {
+          "flagged": {
+            "n": 115,
+            "wrong": 41,
+            "tie": 9,
+            "error": 0.39565217391304347,
+            "strict": 0.3867924528301887
+          },
+          "quiet": {
+            "n": 206,
+            "wrong": 61,
+            "tie": 10,
+            "error": 0.32038834951456313,
+            "strict": 0.3112244897959184
+          }
+        }
+      }
+    },
+    "signal": false,
+    "checks": {
+      "cal": {
+        "lower": true,
+        "below": false,
+        "incomplete": true,
+        "middle": true,
+        "positive": true
+      },
+      "general": {
+        "lower": true,
+        "below": true,
+        "incomplete": true,
+        "middle": false,
+        "positive": true
+      }
+    },
+    "safe": true,
+    "flat": -5,
+    "excess": 471,
+    "pass": false
+  },
+  "percentile": {
+    "samples": {
+      "cal": {
+        "below": {
+          "players": 45,
+          "flagged": 38,
+          "changed": 33,
+          "flat": 1,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 22,
+            "tie": 1,
+            "losses": 15,
+            "half": {
+              "win": 22,
+              "tie": 1,
+              "losses": 15
+            },
+            "risk": {
+              "flagged": {
+                "n": 15,
+                "wrong": 9,
+                "tie": 0,
+                "error": 0.6,
+                "strict": 0.6
+              },
+              "quiet": {
+                "n": 23,
+                "wrong": 6,
+                "tie": 1,
+                "error": 0.2826086956521739,
+                "strict": 0.2727272727272727
+              }
+            },
+            "reversal": 0,
+            "n": 38,
+            "delta": -0.05263157894736842,
+            "ci": null,
+            "gain": 0,
+            "loss": 2,
+            "toTie": 1,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 38,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 15,
+            "tie": 0,
+            "losses": 9,
+            "half": {
+              "win": 15,
+              "tie": 0,
+              "losses": 9
+            },
+            "risk": {
+              "flagged": {
+                "n": 10,
+                "wrong": 6,
+                "tie": 0,
+                "error": 0.6,
+                "strict": 0.6
+              },
+              "quiet": {
+                "n": 14,
+                "wrong": 3,
+                "tie": 0,
+                "error": 0.21428571428571427,
+                "strict": 0.21428571428571427
+              }
+            },
+            "reversal": 0,
+            "n": 24,
+            "delta": -0.0625,
+            "ci": null,
+            "gain": 0,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 24,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 3,
+            "tie": 0,
+            "losses": 3,
+            "half": {
+              "win": 3,
+              "tie": 0,
+              "losses": 3
+            },
+            "risk": {
+              "flagged": {
+                "n": 2,
+                "wrong": 1,
+                "tie": 0,
+                "error": 0.5,
+                "strict": 0.5
+              },
+              "quiet": {
+                "n": 4,
+                "wrong": 2,
+                "tie": 0,
+                "error": 0.5,
+                "strict": 0.5
+              }
+            },
+            "reversal": 0,
+            "n": 6,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 6,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "lower": {
+          "players": 322,
+          "flagged": 330,
+          "changed": 298,
+          "flat": 1,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 162,
+            "tie": 9,
+            "losses": 61,
+            "half": {
+              "win": 166,
+              "tie": 6,
+              "losses": 60
+            },
+            "risk": {
+              "flagged": {
+                "n": 124,
+                "wrong": 29,
+                "tie": 0,
+                "error": 0.23387096774193547,
+                "strict": 0.23387096774193547
+              },
+              "quiet": {
+                "n": 108,
+                "wrong": 31,
+                "tie": 6,
+                "error": 0.3148148148148148,
+                "strict": 0.30392156862745096
+              }
+            },
+            "reversal": 0,
+            "n": 232,
+            "delta": 0.017241379310344827,
+            "ci": [
+              -0.010775862068965518,
+              0.04525862068965517
+            ],
+            "gain": 6,
+            "loss": 5,
+            "toTie": 3,
+            "toLoss": 2,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 232,
+              "delta": -0.010775862068965518,
+              "ci": [
+                -0.034482758620689655,
+                0.01293103448275862
+              ],
+              "gain": 3,
+              "loss": 7,
+              "toTie": 3,
+              "toLoss": 4,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 61,
+            "tie": 2,
+            "losses": 26,
+            "half": {
+              "win": 63,
+              "tie": 2,
+              "losses": 24
+            },
+            "risk": {
+              "flagged": {
+                "n": 47,
+                "wrong": 10,
+                "tie": 0,
+                "error": 0.2127659574468085,
+                "strict": 0.2127659574468085
+              },
+              "quiet": {
+                "n": 42,
+                "wrong": 14,
+                "tie": 2,
+                "error": 0.35714285714285715,
+                "strict": 0.35
+              }
+            },
+            "reversal": 0,
+            "n": 89,
+            "delta": 0,
+            "ci": [
+              -0.0449438202247191,
+              0.0449438202247191
+            ],
+            "gain": 2,
+            "loss": 3,
+            "toTie": 1,
+            "toLoss": 2,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 89,
+              "delta": -0.02247191011235955,
+              "ci": [
+                -0.06741573033707865,
+                0.02247191011235955
+              ],
+              "gain": 1,
+              "loss": 3,
+              "toTie": 0,
+              "toLoss": 3,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 27,
+            "tie": 1,
+            "losses": 12,
+            "half": {
+              "win": 27,
+              "tie": 1,
+              "losses": 12
+            },
+            "risk": {
+              "flagged": {
+                "n": 19,
+                "wrong": 6,
+                "tie": 0,
+                "error": 0.3157894736842105,
+                "strict": 0.3157894736842105
+              },
+              "quiet": {
+                "n": 21,
+                "wrong": 6,
+                "tie": 1,
+                "error": 0.30952380952380953,
+                "strict": 0.3
+              }
+            },
+            "reversal": 0,
+            "n": 40,
+            "delta": -0.0375,
+            "ci": [
+              -0.0875,
+              0
+            ],
+            "gain": 0,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 40,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midLow": {
+          "players": 750,
+          "flagged": 819,
+          "changed": 738,
+          "flat": 0,
+          "oldFlat": 2,
+          "account": null,
+          "all": {
+            "win": 322,
+            "tie": 6,
+            "losses": 131,
+            "half": {
+              "win": 319,
+              "tie": 9,
+              "losses": 131
+            },
+            "risk": {
+              "flagged": {
+                "n": 285,
+                "wrong": 85,
+                "tie": 6,
+                "error": 0.3087719298245614,
+                "strict": 0.3046594982078853
+              },
+              "quiet": {
+                "n": 174,
+                "wrong": 46,
+                "tie": 3,
+                "error": 0.27298850574712646,
+                "strict": 0.26900584795321636
+              }
+            },
+            "reversal": 0,
+            "n": 459,
+            "delta": 0.02287581699346405,
+            "ci": [
+              0.0054466230936819175,
+              0.04139433551198257
+            ],
+            "gain": 14,
+            "loss": 5,
+            "toTie": 1,
+            "toLoss": 4,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 459,
+              "delta": 0.0032679738562091504,
+              "ci": [
+                -0.00980392156862745,
+                0.016339869281045753
+              ],
+              "gain": 7,
+              "loss": 4,
+              "toTie": 2,
+              "toLoss": 2,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 106,
+            "tie": 0,
+            "losses": 28,
+            "half": {
+              "win": 104,
+              "tie": 1,
+              "losses": 29
+            },
+            "risk": {
+              "flagged": {
+                "n": 82,
+                "wrong": 18,
+                "tie": 1,
+                "error": 0.22560975609756098,
+                "strict": 0.2222222222222222
+              },
+              "quiet": {
+                "n": 52,
+                "wrong": 11,
+                "tie": 0,
+                "error": 0.21153846153846154,
+                "strict": 0.21153846153846154
+              }
+            },
+            "reversal": 0,
+            "n": 134,
+            "delta": 0.026119402985074626,
+            "ci": [
+              -0.018656716417910446,
+              0.07462686567164178
+            ],
+            "gain": 7,
+            "loss": 3,
+            "toTie": 0,
+            "toLoss": 3,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 134,
+              "delta": 0.011194029850746268,
+              "ci": [
+                -0.007462686567164179,
+                0.03731343283582089
+              ],
+              "gain": 2,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 76,
+            "tie": 1,
+            "losses": 26,
+            "half": {
+              "win": 75,
+              "tie": 2,
+              "losses": 26
+            },
+            "risk": {
+              "flagged": {
+                "n": 57,
+                "wrong": 16,
+                "tie": 2,
+                "error": 0.2982456140350877,
+                "strict": 0.2909090909090909
+              },
+              "quiet": {
+                "n": 46,
+                "wrong": 10,
+                "tie": 0,
+                "error": 0.21739130434782608,
+                "strict": 0.21739130434782608
+              }
+            },
+            "reversal": 0,
+            "n": 103,
+            "delta": 0.024271844660194174,
+            "ci": [
+              -0.019417475728155338,
+              0.07281553398058252
+            ],
+            "gain": 4,
+            "loss": 2,
+            "toTie": 0,
+            "toLoss": 2,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 103,
+              "delta": 0.0048543689320388345,
+              "ci": [
+                -0.019417475728155338,
+                0.02912621359223301
+              ],
+              "gain": 2,
+              "loss": 1,
+              "toTie": 1,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midHigh": {
+          "players": 750,
+          "flagged": 890,
+          "changed": 811,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 227,
+            "tie": 3,
+            "losses": 119,
+            "half": {
+              "win": 227,
+              "tie": 3,
+              "losses": 119
+            },
+            "risk": {
+              "flagged": {
+                "n": 234,
+                "wrong": 85,
+                "tie": 3,
+                "error": 0.3696581196581197,
+                "strict": 0.36796536796536794
+              },
+              "quiet": {
+                "n": 115,
+                "wrong": 34,
+                "tie": 0,
+                "error": 0.2956521739130435,
+                "strict": 0.2956521739130435
+              }
+            },
+            "reversal": 0,
+            "n": 349,
+            "delta": 0.022922636103151862,
+            "ci": [
+              0.004297994269340974,
+              0.04297994269340974
+            ],
+            "gain": 11,
+            "loss": 3,
+            "toTie": 2,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 349,
+              "delta": 0,
+              "ci": [
+                -0.015759312320916905,
+                0.015759312320916905
+              ],
+              "gain": 5,
+              "loss": 5,
+              "toTie": 1,
+              "toLoss": 4,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 42,
+            "tie": 2,
+            "losses": 20,
+            "half": {
+              "win": 41,
+              "tie": 0,
+              "losses": 23
+            },
+            "risk": {
+              "flagged": {
+                "n": 43,
+                "wrong": 15,
+                "tie": 0,
+                "error": 0.3488372093023256,
+                "strict": 0.3488372093023256
+              },
+              "quiet": {
+                "n": 21,
+                "wrong": 8,
+                "tie": 0,
+                "error": 0.38095238095238093,
+                "strict": 0.38095238095238093
+              }
+            },
+            "reversal": 0,
+            "n": 64,
+            "delta": 0,
+            "ci": [
+              -0.03125,
+              0.0390625
+            ],
+            "gain": 1,
+            "loss": 2,
+            "toTie": 2,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 64,
+              "delta": 0.03125,
+              "ci": [
+                0,
+                0.0703125
+              ],
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 40,
+            "tie": 0,
+            "losses": 14,
+            "half": {
+              "win": 40,
+              "tie": 0,
+              "losses": 14
+            },
+            "risk": {
+              "flagged": {
+                "n": 31,
+                "wrong": 9,
+                "tie": 0,
+                "error": 0.2903225806451613,
+                "strict": 0.2903225806451613
+              },
+              "quiet": {
+                "n": 23,
+                "wrong": 5,
+                "tie": 0,
+                "error": 0.21739130434782608,
+                "strict": 0.21739130434782608
+              }
+            },
+            "reversal": 0,
+            "n": 54,
+            "delta": 0.046296296296296294,
+            "ci": [
+              -0.009259259259259259,
+              0.1111111111111111
+            ],
+            "gain": 3,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 54,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        }
+      },
+      "general": {
+        "below": {
+          "players": 63,
+          "flagged": 60,
+          "changed": 53,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 28,
+            "tie": 1,
+            "losses": 19,
+            "half": {
+              "win": 27,
+              "tie": 2,
+              "losses": 19
+            },
+            "risk": {
+              "flagged": {
+                "n": 31,
+                "wrong": 15,
+                "tie": 1,
+                "error": 0.5,
+                "strict": 0.5
+              },
+              "quiet": {
+                "n": 17,
+                "wrong": 4,
+                "tie": 1,
+                "error": 0.2647058823529412,
+                "strict": 0.25
+              }
+            },
+            "reversal": 0,
+            "n": 48,
+            "delta": 0.020833333333333332,
+            "ci": [
+              -0.020833333333333332,
+              0.07291666666666667
+            ],
+            "gain": 2,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 48,
+              "delta": 0.010416666666666666,
+              "ci": [
+                -0.03125,
+                0.0625
+              ],
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 15,
+            "tie": 1,
+            "losses": 11,
+            "half": {
+              "win": 14,
+              "tie": 1,
+              "losses": 12
+            },
+            "risk": {
+              "flagged": {
+                "n": 18,
+                "wrong": 9,
+                "tie": 0,
+                "error": 0.5,
+                "strict": 0.5
+              },
+              "quiet": {
+                "n": 9,
+                "wrong": 3,
+                "tie": 1,
+                "error": 0.3888888888888889,
+                "strict": 0.375
+              }
+            },
+            "reversal": 0,
+            "n": 27,
+            "delta": 0.018518518518518517,
+            "ci": null,
+            "gain": 1,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 27,
+              "delta": 0.037037037037037035,
+              "ci": null,
+              "gain": 1,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 1,
+            "tie": 0,
+            "losses": 3,
+            "half": {
+              "win": 1,
+              "tie": 0,
+              "losses": 3
+            },
+            "risk": {
+              "flagged": {
+                "n": 2,
+                "wrong": 2,
+                "tie": 0,
+                "error": 1,
+                "strict": 1
+              },
+              "quiet": {
+                "n": 2,
+                "wrong": 1,
+                "tie": 0,
+                "error": 0.5,
+                "strict": 0.5
+              }
+            },
+            "reversal": 0,
+            "n": 4,
+            "delta": 0,
+            "ci": null,
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 4,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "lower": {
+          "players": 358,
+          "flagged": 318,
+          "changed": 286,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 179,
+            "tie": 1,
+            "losses": 75,
+            "half": {
+              "win": 178,
+              "tie": 3,
+              "losses": 74
+            },
+            "risk": {
+              "flagged": {
+                "n": 109,
+                "wrong": 35,
+                "tie": 2,
+                "error": 0.3302752293577982,
+                "strict": 0.32710280373831774
+              },
+              "quiet": {
+                "n": 146,
+                "wrong": 39,
+                "tie": 1,
+                "error": 0.2705479452054795,
+                "strict": 0.2689655172413793
+              }
+            },
+            "reversal": 0,
+            "n": 255,
+            "delta": -0.00392156862745098,
+            "ci": [
+              -0.027450980392156862,
+              0.021568627450980392
+            ],
+            "gain": 6,
+            "loss": 4,
+            "toTie": 0,
+            "toLoss": 4,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 255,
+              "delta": 0,
+              "ci": [
+                -0.013725490196078431,
+                0.013725490196078431
+              ],
+              "gain": 2,
+              "loss": 1,
+              "toTie": 0,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 69,
+            "tie": 0,
+            "losses": 31,
+            "half": {
+              "win": 67,
+              "tie": 0,
+              "losses": 33
+            },
+            "risk": {
+              "flagged": {
+                "n": 40,
+                "wrong": 12,
+                "tie": 0,
+                "error": 0.3,
+                "strict": 0.3
+              },
+              "quiet": {
+                "n": 60,
+                "wrong": 21,
+                "tie": 0,
+                "error": 0.35,
+                "strict": 0.35
+              }
+            },
+            "reversal": 0,
+            "n": 100,
+            "delta": 0,
+            "ci": [
+              -0.035,
+              0.035
+            ],
+            "gain": 2,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 100,
+              "delta": 0.02,
+              "ci": [
+                0,
+                0.05
+              ],
+              "gain": 2,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 35,
+            "tie": 0,
+            "losses": 11,
+            "half": {
+              "win": 35,
+              "tie": 0,
+              "losses": 11
+            },
+            "risk": {
+              "flagged": {
+                "n": 15,
+                "wrong": 4,
+                "tie": 0,
+                "error": 0.26666666666666666,
+                "strict": 0.26666666666666666
+              },
+              "quiet": {
+                "n": 31,
+                "wrong": 7,
+                "tie": 0,
+                "error": 0.22580645161290322,
+                "strict": 0.22580645161290322
+              }
+            },
+            "reversal": 0,
+            "n": 46,
+            "delta": -0.010869565217391304,
+            "ci": [
+              -0.03260869565217391,
+              0
+            ],
+            "gain": 0,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 46,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midLow": {
+          "players": 2903,
+          "flagged": 3151,
+          "changed": 2891,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 1159,
+            "tie": 13,
+            "losses": 587,
+            "half": {
+              "win": 1169,
+              "tie": 14,
+              "losses": 576
+            },
+            "risk": {
+              "flagged": {
+                "n": 1029,
+                "wrong": 363,
+                "tie": 8,
+                "error": 0.3566569484936832,
+                "strict": 0.3555337904015671
+              },
+              "quiet": {
+                "n": 730,
+                "wrong": 213,
+                "tie": 6,
+                "error": 0.2958904109589041,
+                "strict": 0.2941988950276243
+              }
+            },
+            "reversal": 0,
+            "n": 1759,
+            "delta": 0.013644115974985787,
+            "ci": [
+              0.004832291074474133,
+              0.02274019329164298
+            ],
+            "gain": 50,
+            "loss": 25,
+            "toTie": 7,
+            "toLoss": 18,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 1759,
+              "delta": -0.005969300739056282,
+              "ci": [
+                -0.013928368391131325,
+                0.001989766913018761
+              ],
+              "gain": 23,
+              "loss": 33,
+              "toTie": 4,
+              "toLoss": 29,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 320,
+            "tie": 6,
+            "losses": 146,
+            "half": {
+              "win": 320,
+              "tie": 4,
+              "losses": 148
+            },
+            "risk": {
+              "flagged": {
+                "n": 272,
+                "wrong": 93,
+                "tie": 2,
+                "error": 0.34558823529411764,
+                "strict": 0.34444444444444444
+              },
+              "quiet": {
+                "n": 200,
+                "wrong": 55,
+                "tie": 2,
+                "error": 0.28,
+                "strict": 0.2777777777777778
+              }
+            },
+            "reversal": 0,
+            "n": 472,
+            "delta": 0.013771186440677966,
+            "ci": [
+              -0.00423728813559322,
+              0.03283898305084746
+            ],
+            "gain": 13,
+            "loss": 8,
+            "toTie": 2,
+            "toLoss": 6,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 472,
+              "delta": 0.00211864406779661,
+              "ci": [
+                -0.015889830508474576,
+                0.020127118644067795
+              ],
+              "gain": 12,
+              "loss": 12,
+              "toTie": 4,
+              "toLoss": 8,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 245,
+            "tie": 2,
+            "losses": 112,
+            "half": {
+              "win": 243,
+              "tie": 3,
+              "losses": 113
+            },
+            "risk": {
+              "flagged": {
+                "n": 206,
+                "wrong": 77,
+                "tie": 2,
+                "error": 0.3786407766990291,
+                "strict": 0.37745098039215685
+              },
+              "quiet": {
+                "n": 153,
+                "wrong": 36,
+                "tie": 1,
+                "error": 0.238562091503268,
+                "strict": 0.23684210526315788
+              }
+            },
+            "reversal": 0,
+            "n": 359,
+            "delta": 0.03064066852367688,
+            "ci": [
+              0.006963788300835654,
+              0.055710306406685235
+            ],
+            "gain": 17,
+            "loss": 6,
+            "toTie": 2,
+            "toLoss": 4,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 359,
+              "delta": 0.004178272980501393,
+              "ci": [
+                -0.012534818941504178,
+                0.020891364902506964
+              ],
+              "gain": 6,
+              "loss": 4,
+              "toTie": 0,
+              "toLoss": 4,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "midHigh": {
+          "players": 4159,
+          "flagged": 4881,
+          "changed": 4408,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 1320,
+            "tie": 28,
+            "losses": 689,
+            "half": {
+              "win": 1342,
+              "tie": 19,
+              "losses": 676
+            },
+            "risk": {
+              "flagged": {
+                "n": 1298,
+                "wrong": 458,
+                "tie": 7,
+                "error": 0.35554699537750384,
+                "strict": 0.35476374903175834
+              },
+              "quiet": {
+                "n": 739,
+                "wrong": 218,
+                "tie": 12,
+                "error": 0.30311231393775373,
+                "strict": 0.2998624484181568
+              }
+            },
+            "reversal": 0,
+            "n": 2037,
+            "delta": 0.012518409425625921,
+            "ci": [
+              0.004418262150220913,
+              0.020864015709376533
+            ],
+            "gain": 50,
+            "loss": 30,
+            "toTie": 11,
+            "toLoss": 19,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 2037,
+              "delta": -0.00859106529209622,
+              "ci": [
+                -0.01644575355915562,
+                -0.0009818360333824251
+              ],
+              "gain": 23,
+              "loss": 45,
+              "toTie": 7,
+              "toLoss": 38,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 246,
+            "tie": 4,
+            "losses": 138,
+            "half": {
+              "win": 248,
+              "tie": 2,
+              "losses": 138
+            },
+            "risk": {
+              "flagged": {
+                "n": 258,
+                "wrong": 96,
+                "tie": 0,
+                "error": 0.37209302325581395,
+                "strict": 0.37209302325581395
+              },
+              "quiet": {
+                "n": 130,
+                "wrong": 42,
+                "tie": 2,
+                "error": 0.33076923076923076,
+                "strict": 0.328125
+              }
+            },
+            "reversal": 0,
+            "n": 388,
+            "delta": 0.003865979381443299,
+            "ci": [
+              -0.01288659793814433,
+              0.02190721649484536
+            ],
+            "gain": 8,
+            "loss": 7,
+            "toTie": 3,
+            "toLoss": 4,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 388,
+              "delta": -0.002577319587628866,
+              "ci": [
+                -0.024484536082474227,
+                0.01804123711340206
+              ],
+              "gain": 8,
+              "loss": 10,
+              "toTie": 0,
+              "toLoss": 10,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 259,
+            "tie": 4,
+            "losses": 94,
+            "half": {
+              "win": 262,
+              "tie": 5,
+              "losses": 90
+            },
+            "risk": {
+              "flagged": {
+                "n": 227,
+                "wrong": 68,
+                "tie": 2,
+                "error": 0.3039647577092511,
+                "strict": 0.3022222222222222
+              },
+              "quiet": {
+                "n": 130,
+                "wrong": 22,
+                "tie": 3,
+                "error": 0.18076923076923077,
+                "strict": 0.1732283464566929
+              }
+            },
+            "reversal": 0,
+            "n": 357,
+            "delta": 0.00980392156862745,
+            "ci": [
+              -0.0070028011204481795,
+              0.028011204481792718
+            ],
+            "gain": 7,
+            "loss": 4,
+            "toTie": 1,
+            "toLoss": 3,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 357,
+              "delta": -0.00980392156862745,
+              "ci": [
+                -0.029411764705882353,
+                0.00980392156862745
+              ],
+              "gain": 6,
+              "loss": 9,
+              "toTie": 1,
+              "toLoss": 8,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        }
+      },
+      "supplement": {
+        "below": {
+          "players": 76,
+          "flagged": 69,
+          "changed": 62,
+          "flat": 0,
+          "oldFlat": 0,
+          "account": null,
+          "all": {
+            "win": 35,
+            "tie": 2,
+            "losses": 24,
+            "half": {
+              "win": 36,
+              "tie": 1,
+              "losses": 24
+            },
+            "risk": {
+              "flagged": {
+                "n": 37,
+                "wrong": 16,
+                "tie": 0,
+                "error": 0.43243243243243246,
+                "strict": 0.43243243243243246
+              },
+              "quiet": {
+                "n": 24,
+                "wrong": 8,
+                "tie": 1,
+                "error": 0.3541666666666667,
+                "strict": 0.34782608695652173
+              }
+            },
+            "reversal": 0,
+            "n": 61,
+            "delta": 0.00819672131147541,
+            "ci": [
+              -0.06557377049180328,
+              0.08196721311475409
+            ],
+            "gain": 3,
+            "loss": 2,
+            "toTie": 0,
+            "toLoss": 2,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 61,
+              "delta": -0.00819672131147541,
+              "ci": [
+                -0.05737704918032787,
+                0.040983606557377046
+              ],
+              "gain": 1,
+              "loss": 2,
+              "toTie": 1,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 18,
+            "tie": 2,
+            "losses": 12,
+            "half": {
+              "win": 20,
+              "tie": 1,
+              "losses": 11
+            },
+            "risk": {
+              "flagged": {
+                "n": 18,
+                "wrong": 6,
+                "tie": 0,
+                "error": 0.3333333333333333,
+                "strict": 0.3333333333333333
+              },
+              "quiet": {
+                "n": 14,
+                "wrong": 5,
+                "tie": 1,
+                "error": 0.39285714285714285,
+                "strict": 0.38461538461538464
+              }
+            },
+            "reversal": 0,
+            "n": 32,
+            "delta": 0.0625,
+            "ci": null,
+            "gain": 3,
+            "loss": 1,
+            "toTie": 0,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 32,
+              "delta": -0.046875,
+              "ci": null,
+              "gain": 0,
+              "loss": 2,
+              "toTie": 1,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 5,
+            "tie": 0,
+            "losses": 3,
+            "half": {
+              "win": 5,
+              "tie": 0,
+              "losses": 3
+            },
+            "risk": {
+              "flagged": {
+                "n": 4,
+                "wrong": 2,
+                "tie": 0,
+                "error": 0.5,
+                "strict": 0.5
+              },
+              "quiet": {
+                "n": 4,
+                "wrong": 1,
+                "tie": 0,
+                "error": 0.25,
+                "strict": 0.25
+              }
+            },
+            "reversal": 0,
+            "n": 8,
+            "delta": 0.0625,
+            "ci": null,
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 8,
+              "delta": 0,
+              "ci": null,
+              "gain": 0,
+              "loss": 0,
+              "toTie": 0,
+              "toLoss": 0,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        },
+        "lower": {
+          "players": 369,
+          "flagged": 356,
+          "changed": 324,
+          "flat": 0,
+          "oldFlat": 2,
+          "account": null,
+          "all": {
+            "win": 172,
+            "tie": 4,
+            "losses": 84,
+            "half": {
+              "win": 175,
+              "tie": 2,
+              "losses": 83
+            },
+            "risk": {
+              "flagged": {
+                "n": 144,
+                "wrong": 57,
+                "tie": 0,
+                "error": 0.3958333333333333,
+                "strict": 0.3958333333333333
+              },
+              "quiet": {
+                "n": 116,
+                "wrong": 26,
+                "tie": 2,
+                "error": 0.23275862068965517,
+                "strict": 0.22807017543859648
+              }
+            },
+            "reversal": 0,
+            "n": 260,
+            "delta": 0.025,
+            "ci": [
+              0.0038461538461538464,
+              0.04807692307692308
+            ],
+            "gain": 10,
+            "loss": 2,
+            "toTie": 1,
+            "toLoss": 1,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 260,
+              "delta": -0.007692307692307693,
+              "ci": [
+                -0.026923076923076925,
+                0.011538461538461539
+              ],
+              "gain": 2,
+              "loss": 5,
+              "toTie": 1,
+              "toLoss": 4,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "incomplete": {
+            "win": 69,
+            "tie": 4,
+            "losses": 32,
+            "half": {
+              "win": 70,
+              "tie": 2,
+              "losses": 33
+            },
+            "risk": {
+              "flagged": {
+                "n": 53,
+                "wrong": 23,
+                "tie": 0,
+                "error": 0.4339622641509434,
+                "strict": 0.4339622641509434
+              },
+              "quiet": {
+                "n": 52,
+                "wrong": 10,
+                "tie": 2,
+                "error": 0.21153846153846154,
+                "strict": 0.2
+              }
+            },
+            "reversal": 0,
+            "n": 105,
+            "delta": 0.03333333333333333,
+            "ci": [
+              0.004761904761904762,
+              0.06666666666666667
+            ],
+            "gain": 5,
+            "loss": 1,
+            "toTie": 1,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 105,
+              "delta": 0,
+              "ci": [
+                -0.03333333333333333,
+                0.02857142857142857
+              ],
+              "gain": 1,
+              "loss": 2,
+              "toTie": 1,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          },
+          "exceptional": {
+            "win": 42,
+            "tie": 0,
+            "losses": 15,
+            "half": {
+              "win": 43,
+              "tie": 0,
+              "losses": 14
+            },
+            "risk": {
+              "flagged": {
+                "n": 33,
+                "wrong": 10,
+                "tie": 0,
+                "error": 0.30303030303030304,
+                "strict": 0.30303030303030304
+              },
+              "quiet": {
+                "n": 24,
+                "wrong": 4,
+                "tie": 0,
+                "error": 0.16666666666666666,
+                "strict": 0.16666666666666666
+              }
+            },
+            "reversal": 0,
+            "n": 57,
+            "delta": 0.017543859649122806,
+            "ci": [
+              0,
+              0.05263157894736842
+            ],
+            "gain": 1,
+            "loss": 0,
+            "toTie": 0,
+            "toLoss": 0,
+            "missing": 0,
+            "newMissing": 0,
+            "vsHalf": {
+              "n": 57,
+              "delta": -0.017543859649122806,
+              "ci": [
+                -0.05263157894736842,
+                0
+              ],
+              "gain": 0,
+              "loss": 1,
+              "toTie": 0,
+              "toLoss": 1,
+              "missing": 0,
+              "newMissing": 0
+            }
+          }
+        }
+      }
+    },
+    "adjusted": {
+      "cal": {
+        "quiet": 316,
+        "flagged": 513,
+        "strata": 146,
+        "weight": 165.3156066156066,
+        "delta": 0.0032807239344072084,
+        "ci": [
+          -0.07372214336601676,
+          0.07788741589966953
+        ],
+        "raw": {
+          "flagged": {
+            "n": 658,
+            "wrong": 208,
+            "tie": 9,
+            "error": 0.3229483282674772,
+            "strict": 0.3204930662557781
+          },
+          "quiet": {
+            "n": 420,
+            "wrong": 117,
+            "tie": 10,
+            "error": 0.2904761904761905,
+            "strict": 0.28536585365853656
+          }
+        }
+      },
+      "general": {
+        "quiet": 1492,
+        "flagged": 2396,
+        "strata": 219,
+        "weight": 840.0529234952695,
+        "delta": 0.04101710511566666,
+        "ci": [
+          0.008569591033370311,
+          0.07158439710774202
+        ],
+        "raw": {
+          "flagged": {
+            "n": 2467,
+            "wrong": 871,
+            "tie": 18,
+            "error": 0.356708552898257,
+            "strict": 0.3556553695385872
+          },
+          "quiet": {
+            "n": 1632,
+            "wrong": 474,
+            "tie": 20,
+            "error": 0.2965686274509804,
+            "strict": 0.29404466501240695
+          }
+        }
+      },
+      "supplement": {
+        "quiet": 106,
+        "flagged": 115,
+        "strata": 53,
+        "weight": 47.48055555555553,
+        "delta": 0.18258100642702535,
+        "ci": null,
+        "raw": {
+          "flagged": {
+            "n": 181,
+            "wrong": 73,
+            "tie": 0,
+            "error": 0.40331491712707185,
+            "strict": 0.40331491712707185
+          },
+          "quiet": {
+            "n": 140,
+            "wrong": 34,
+            "tie": 3,
+            "error": 0.25357142857142856,
+            "strict": 0.24817518248175183
+          }
+        }
+      }
+    },
+    "signal": false,
+    "checks": {
+      "cal": {
+        "lower": true,
+        "below": false,
+        "incomplete": true,
+        "middle": true,
+        "positive": false
+      },
+      "general": {
+        "lower": false,
+        "below": true,
+        "incomplete": true,
+        "middle": true,
+        "positive": false
+      }
+    },
+    "safe": true,
+    "flat": 0,
+    "excess": null,
+    "pass": false
+  }
+}

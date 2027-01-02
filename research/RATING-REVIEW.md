@@ -360,6 +360,12 @@ pairs and increased rounded account matches from 7.40% to 9.81%
 despite fewer identical three-game histories. No tested fixed
 percentage passed both samples for either performance display.
 
+[E461](experiments/E461-score-disagreement/RESULT.md) isolated 1984 new rounded account matches and 1307
+lost. Of the new ones, 1704 depended on opposite deviations and all
+required rounding. Only 51 of 28,050 half displays equaled the exact
+header. The risk marker missed confirmation. Capping the influence
+of disagreement missed protection below 800 and at 1400–1799.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
