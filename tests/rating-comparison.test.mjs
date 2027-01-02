@@ -169,6 +169,25 @@ test('saved Model test starts once on a completed SF18 review without opening Se
   assert.deepEqual(structuredClone([s.bests,s.calibrated]),original);
 });
 
+test('Strength shares the SF18 model search and reuses its evidence without applying the model', async t => {
+  const {s,moves} = game(t,'nnue',false);
+  const original = structuredClone([s.bests,s.calibrated]);
+  const lab = createRatingComparison(() => {});
+  s.settings.devRatingView='model';
+  let starts=0;
+  const create = () => {
+    starts++;
+    return fakeEngine(async (fen,depth,lines,history) => ({bestmove:moves[history.moves.length],score}));
+  };
+  lab.prepare(s,calibration,create);
+  const request = () => lab.strengthEvidence(s,calibration,['w','b'],create,()=>{});
+  const roots = await request();
+  assert.ok(roots[0].ratingEvidence);
+  assert.equal(await request(),roots);
+  assert.equal(starts,1);
+  assert.deepEqual(structuredClone([s.bests,s.calibrated]),original);
+});
+
 test('switching reviews discards an unfinished comparison before it can update the next game', async t => {
   const {s} = game(t,'nnue',false);
   const wait = deferred(), engine = fakeEngine(() => wait.promise);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {app, fakeEngine, loadGame} from './helpers/app.mjs';
+import {app, fakeEngine, loadGame, settle, deferred} from './helpers/app.mjs';
 import {calibratedReview, ratingSearchPlan} from '../lib/calibrated-review.js';
 import {contextualRating, contextPeers, movesOnlyRating} from '../lib/public-scoring.js';
 import {computerGame} from '../lib/computer-game.js';
@@ -51,6 +51,98 @@ async function analyse(t, build, game, top = true) {
     bests: structuredClone(S.bests), evals: structuredClone(S.evals)};
   return {a, S, fixed, saved};
 }
+
+test('Default v2 switches both estimates in place and remembers the Engine preference', async t => {
+  const {a, S, fixed} = await analyse(t, 'sf19lite', pgn(1250, 1700));
+  const doc = a.dom.window.document;
+  await a.call('setSetting', 'accuracyDesign', 'phases-modern');
+  const choose = mode => doc.querySelector('[data-rating-mode="' + mode + '"]');
+  const ratings = () => [...doc.querySelectorAll('.phase-rating-values .acc-elo')].map(n => [n.dataset.ratingMethod, n.textContent]);
+  const initial = ratings(), count = fixed.length;
+  const keep = [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen];
+  const upper = [...doc.querySelectorAll('.acc-players,.phase-summary,.phase-report')];
+  const html = upper.map(n => n.outerHTML);
+  assert.equal(choose('context').getAttribute('aria-pressed'), 'true');
+  choose('moves').focus();
+  choose('moves').click();
+  await settle();
+  assert.equal(a.store.settings.ratingMode, 'moves');
+  assert.equal(doc.activeElement, choose('moves'));
+  assert.equal(choose('moves').getAttribute('aria-pressed'), 'true');
+  const predicted = calibratedReview(S.positions, S.bests, calibration, {}, 'moves');
+  assert.deepEqual(ratings(), ['w','b'].map(c => ['moves', '≈ ' + Math.round(predicted[c].rating / 50) * 50]));
+  assert.notDeepEqual(ratings(), initial);
+  assert.ok(upper.every((node, i) => node.isConnected && node.outerHTML === html[i]));
+  [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen].forEach((value,i) => assert.equal(value,keep[i]));
+  a.call('setAccuracyPage', 1);
+  a.call('setAccuracyPage', 0);
+  assert.equal(choose('moves').getAttribute('aria-pressed'), 'true');
+  choose('moves').dispatchEvent(new a.dom.window.KeyboardEvent('keydown', {key:'ArrowLeft', bubbles:true}));
+  await settle();
+  assert.equal(doc.activeElement, choose('context'));
+  assert.equal(a.store.settings.ratingMode, 'context');
+  assert.deepEqual(ratings(), initial);
+  assert.equal(fixed.length, count);
+});
+
+test('Default v2 identifies mixed and missing peers without changing the saved selection', async t => {
+  const {a, S} = await analyse(t, 'sf19lite', pgn(3200, 1500));
+  S.meSide = 'b';
+  await a.call('setSetting', 'accuracyDesign', 'phases-modern');
+  const doc = a.dom.window.document;
+  assert.match(doc.querySelector('.rating-caption').textContent, /White shows strength/);
+  S.players.b.rating = null;
+  a.call('computeDerived'); a.call('renderStats');
+  assert.match(doc.querySelector('.rating-caption').textContent, /Showing strength/);
+  assert.equal(S.settings.ratingMode, 'context');
+  S.analyzing = true;
+  a.call('renderStats');
+  assert.equal(doc.querySelectorAll('.rating-switch button:disabled').length, 2);
+});
+
+test('Default v2 requests only missing SF18 scores once, handles failure and cancels stale work', async t => {
+  const {a, S} = await analyse(t, 'nnue', pgn(400, 1500));
+  await a.call('setSetting', 'accuracyDesign', 'phases-modern');
+  const doc = a.dom.window.document, phases = doc.querySelector('.phase-report');
+  let saved, saves = 0;
+  a.replace('saveToLibrary', () => {
+    saves++;
+    saved = {pgn:S.pgn, settingsKey:a.call('analysisSettingsKey'), engineBuild:'nnue', bests:S.bests, evals:S.evals};
+  });
+  const select = mode => a.call('selectOverviewRating', mode);
+  await select('moves'); // The test harness rejects unexpected engine creation.
+  assert.match(doc.querySelector('.rating-caption').textContent, /retry/);
+  assert.equal(S.settings.ratingMode, 'context');
+  const gate = deferred(), searched = [];
+  a.replace('Engine', class {
+    constructor() {
+      return fakeEngine(async (fen, depth, lines, history) => {
+        await gate.promise;
+        const i = history.moves.length, next = S.positions[i + 1];
+        searched.push(i);
+        const bestmove = next.from + next.to, score = {cp:0,wdl:[300,400,300]};
+        return {bestmove, score, lines:[{pv:bestmove,score,depth,multipv:1,bound:'exact'}]};
+      });
+    }
+  });
+  const pending = select('moves');
+  assert.equal(doc.querySelector('.rating-progress').max, 10);
+  await select('context');
+  gate.resolve();
+  await pending;
+  assert.equal(S.settings.ratingMode, 'context');
+  searched.length = 0;
+  await select('moves');
+  assert.equal(S.settings.ratingMode, 'moves');
+  assert.equal(S.calibrated.b.ratingMethod, 'moves');
+  assert.equal(phases, doc.querySelector('.phase-report'));
+  assert.deepEqual(searched, [1,3,5,7,9,11,13,15,17,19]);
+  await select('context');
+  assert.equal(a.call('canRestoreAnalysis', saved), true);
+  await select('moves');
+  assert.equal(searched.length, 10);
+  assert.equal(saves, 1);
+});
 
 for (const [build, unsupported] of [['nnue', 400], ['sf19lite', 3200]]) {
   for (const color of ['w', 'b']) test(build + ' ' + color + ' uses moves when peers are insufficient', async t => {

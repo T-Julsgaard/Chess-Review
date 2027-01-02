@@ -57,11 +57,15 @@ test('Modern v2 saves separately and keeps Modern arcs, phase evidence and all t
   a.state.settings.uiAnim = false;
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
   const original = doc.querySelector('.phase-overview').textContent;
+  const scores = () => [...doc.querySelectorAll('.phase-summary,.phase-report,.phase-rating-values')].map(n => n.textContent);
+  const originalScores = scores();
+  assert.ok(doc.querySelector('.rating-switch'));
   const before = JSON.stringify({acc:a.state.acc, stats:a.state.gameStats, layout:a.state.layout, idx:a.state.idx});
   await a.call('setSetting', 'accuracyDesign', 'phases-modern-v2');
   assert.equal(a.store.settings.accuracyDesign, 'phases-modern-v2');
   assert.ok(doc.querySelector('.accuracy-phase-modern.accuracy-phase-modern-v2'));
-  assert.equal(doc.querySelector('.phase-overview').textContent, original);
+  assert.deepEqual(scores(), originalScores);
+  assert.equal(doc.querySelector('.rating-switch'), null);
   assert.equal(doc.querySelectorAll('.acc-dial-fill').length, 2);
   assert.equal(doc.querySelectorAll('.phase-report-cell').length, 6);
   a.call('setAccuracyPage', 1);

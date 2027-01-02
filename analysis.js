@@ -1517,7 +1517,7 @@ function estimateElo(acc, rating, side = null) {
 
 const ratingComparison = createRatingComparison(() => {
   // A different game or view may be active when the local weights arrive.
-  if (["model", "linked"].includes(S.settings.devRatingView) && UI.stats) renderStats();
+  if (["model", "linked"].includes(S.settings.devRatingView) && UI.stats && !refreshOverviewRating()) renderStats();
   else refreshRatingComparison();
 });
 
@@ -1528,7 +1528,7 @@ function refreshRatingComparison() {
 }
 
 // Show the method actually used for each player, including mixed-mode games.
-function ratingValue(side, busy, {original = false, category} = {}) {
+function ratingValue(side, busy, {original = false, category, view = S.settings.devRatingView} = {}) {
   const props = {class: original ? 'est-rating' : 'acc-elo'};
   const tag = original ? 'span' : 'strong';
   if (category) {
@@ -1536,7 +1536,6 @@ function ratingValue(side, busy, {original = false, category} = {}) {
     props.style = {color: QUALITY[category].color};
   }
   if (busy) return el(tag, props, accuracyPendingValue());
-  const view = S.settings.devRatingView;
   if (["preview", "model", "linked"].includes(view) && !S.blank && S.calibrated && CALIB) {
     const detail = ratingComparison.detail(S, CALIB, side, view);
     const button = ratingButton(document, detail, {original, category, color: side, onRetry: ratingComparison.retry});
@@ -5500,6 +5499,7 @@ const MODERN_ACCURACY_DESIGNS = ['phases-modern', 'phases-modern-v2', 'phases-co
 const SPLIT_SCORE_DESIGNS = ['phases-gauge', 'phases-band'];
 function updateRatingProgress(done, total) {
   for (const bar of UI.stats.querySelectorAll(".rating-progress")) {
+    bar.max = total;
     bar.value = done;
     bar.title = "Calculating comparison · " + done + " / " + total;
   }
@@ -5769,9 +5769,115 @@ function renderPhaseOverview(sides, busy, modern = false) {
         : busy ? loaderNode('acc-val', 'var(--accent)')
         : el('strong', {class: 'acc-val'}, S.acc[side] == null ? '—' : S.acc[side] >= 100 ? '100' : S.acc[side].toFixed(1))))),
     renderPhaseReport(sides, busy),
-    el('div', {class: 'phase-rating'},
+    design === 'phases-modern' ? overviewRating(sides, busy) : el('div', {class: 'phase-rating'},
       el('span', {class: 'acc-elo-label'}, 'Estimated rating'),
       el('div', {class: 'phase-rating-values'}, ...sides.map(side => ratingValue(side, busy, {category: band(side)?.category})))));
+}
+
+// Default v2 shares the Engine preference. Keep the two buttons mounted so
+// switching estimates doesn't restart the accuracy reveal or lose focus.
+let strengthRequest = null;
+function overviewRating(sides, busy) {
+  const choices = [['context', 'Performance', CONTEXT_INFO], ['moves', 'Strength', MOVES_INFO]];
+  const group = el('div', {class:'rating-switch', role:'group', 'aria-label':'Estimated rating'},
+    ...choices.map(([mode, label, description]) => el('button', {
+      type:'button', 'data-rating-mode':mode, title:description, disabled:busy,
+      onclick:() => selectOverviewRating(mode),
+      onkeydown:event => {
+        const index = {ArrowLeft:0, ArrowRight:1, Home:0, End:1}[event.key];
+        if (index == null) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const button = group.children[index];
+        button.focus();
+        button.click();
+      },
+    }, label)));
+  const footer = el('div', {class:'phase-rating'}, group,
+    el('div', {class:'rating-result', 'aria-live':'polite', 'aria-atomic':'true'}));
+  updateOverviewRating(footer, sides, busy);
+  return footer;
+}
+
+function refreshOverviewRating() {
+  const footer = UI.stats?.querySelector('.rating-switch')?.parentElement;
+  if (!footer || S.analyzing) return false;
+  if (S.settings.devRatingView === 'linked') ratingComparison.prepare(S, CALIB);
+  updateOverviewRating(footer, [S.meSide, S.meSide === 'w' ? 'b' : 'w'], false);
+  return true;
+}
+
+function updateOverviewRating(footer, sides, busy) {
+  const job = strengthRequest && strengthRequest.positions === S.positions && strengthRequest.batch === S.batchGen ? strengthRequest : null;
+  const loading = job && !job.failed;
+  const moves = loading || S.settings.ratingMode === 'moves';
+  for (const button of footer.querySelectorAll('[data-rating-mode]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.ratingMode === (moves ? 'moves' : 'context')));
+  }
+  const result = footer.querySelector('.rating-result');
+  if (loading) {
+    result.replaceChildren(el('span', {class:'rating-caption'}, 'Calculating strength with Stockfish 18…'),
+      el('progress', {class:'rating-progress', 'aria-label':'Calculating strength', max:job.total, value:job.done}));
+    return;
+  }
+  // The legacy developer test only predicts strength. Its Performance
+  // counterpart is the ordinary peer comparison with preview checks.
+  const view = !moves && S.settings.devRatingView === 'model' ? 'preview' : S.settings.devRatingView;
+  const values = sides.map(side => ratingValue(side, busy, {view}));
+  const fallback = moves ? [] : values.filter(node => node.dataset.ratingMethod === 'moves');
+  let caption = moves ? 'Estimated without account ratings' : 'Compared with similarly rated players';
+  if (fallback.length === 2) caption = 'No peer comparison · Showing strength';
+  else if (fallback.length) caption = sides[values.indexOf(fallback[0])] === 'w' ? 'White shows strength · No peers' : 'Black shows strength · No peers';
+  if (job?.failed) caption = 'Calculation failed · Select Strength to retry';
+  result.replaceChildren(el('span', {class:'rating-caption', title:caption}, caption),
+    el('div', {class:'phase-rating-values'}, ...values));
+}
+
+async function selectOverviewRating(mode) {
+  if (S.analyzing) return;
+  if (strengthRequest) {
+    if (mode === 'moves' && !strengthRequest.failed && strengthRequest.positions === S.positions && strengthRequest.batch === S.batchGen) return;
+    strengthRequest = null;
+    ratingComparison.cancelStrength();
+    refreshOverviewRating();
+  }
+  if (S.settings.ratingMode === mode) return;
+  hideQTip();
+  const {positions, bests, batchGen:batch} = S;
+  const complete = !S.blank && !S.analysisError && S.calibrated && scoringEvidenceComplete(bests, S.total, CALIB);
+  if (complete && mode === 'moves' && bests[0]?.calibration?.build === 'nnue'
+      && !ratingEvidenceComplete(positions, bests, S.players, mode, CALIB)) {
+    const plan = ratingSearchPlan(positions, S.players, mode, CALIB, 'nnue');
+    const colors = ['w','b'].filter(c => plan[c] && S.calibrated[c].ratingMoves.length !== S.calibrated[c].moves.length);
+    const job = strengthRequest = {positions, batch, done:0, total:1};
+    refreshOverviewRating();
+    const evidence = await ratingComparison.strengthEvidence(S, CALIB, colors, () => new Engine(ENGINE_BUILDS.nnue),
+      (done, total) => {
+        if (strengthRequest !== job) return;
+        Object.assign(job, {done, total});
+        updateRatingProgress(done, total);
+      });
+    if (job !== strengthRequest || batch !== S.batchGen || positions !== S.positions || bests !== S.bests || S.analyzing) return;
+    if (!evidence || !ratingEvidenceComplete(positions, evidence, S.players, mode, CALIB)) {
+      job.failed = true;
+      refreshOverviewRating();
+      return;
+    }
+    strengthRequest = null;
+    // Keep any lines added in the background while collecting these scores.
+    S.bests = bests.map((root, i) => evidence[i]?.ratingEvidence ? {...root, ratingEvidence:evidence[i].ratingEvidence} : root);
+  }
+  const sameAnalysis = S.analyzedSettingsKey === analysisSettingsKey();
+  S.settings.ratingMode = mode;
+  if (sameAnalysis) S.analyzedSettingsKey = analysisSettingsKey();
+  if (complete) S.calibrated = calibratedReview(positions, S.bests, CALIB, S.players, mode);
+  writeSettings({ratingMode:mode});
+  refreshOverviewRating();
+  refreshRatingComparison();
+  // Only a newly completed SF18 search adds evidence worth saving. Toggling
+  // the same scores shouldn't reorder an old game in the library.
+  if (complete && S.bests !== bests) saveToLibrary();
+  if (UI.settings && !UI.settings.hidden) renderSettings();
 }
 
 function renderOriginalStats() {
@@ -8217,6 +8323,11 @@ function calibrationWarning(title, message, remainLabel, recommended = false) {
 }
 // `warn: false` skips the calibration warnings, for a depth the user picked where it is labeled.
 async function setEngineSetting(key, value, {warn = true, follow = false} = {}) {
+  if (strengthRequest && key === 'ratingMode') {
+    strengthRequest = null;
+    ratingComparison.cancelStrength();
+    refreshOverviewRating();
+  }
   if (follow && key === "enginePath" && S.settings.enginePath === value) {
     if (S.settings.devRatingView !== "linked") return setSetting("devRatingView", "linked");
     return;
@@ -8862,7 +8973,8 @@ function completeAnalysis(saved, count) {
 function canRestoreAnalysis(saved) {
   return completeAnalysis(saved, S.total + 1) && saved.pgn === S.pgn
     && (!saved.engineBuild || Object.hasOwn(ENGINE_BUILDS, saved.engineBuild))
-    && (saved.settingsKey === analysisSettingsKey() || reusableSf19Analysis(saved))
+    && (saved.settingsKey === analysisSettingsKey() || reusableSf19Analysis(saved)
+      || (saved.engineBuild === 'nnue' && S.settings.enginePath === 'nnue' && reusableRatingAnalysis(saved)))
     && scoringEvidenceComplete(saved.bests, S.total, CALIB)
     && ratingEvidenceComplete(S.positions, saved.bests, S.players, S.settings.ratingMode, CALIB);
 }
@@ -9565,6 +9677,7 @@ function scheduleReanalyze(preserveCompleted = false) {
   }, 400);
 }
 function terminateEngines() {
+  strengthRequest = null;
   ratingComparison.reset();
   if (S.evalEngines) for (const e of S.evalEngines) { try { e.terminate(); } catch {} }
   S.evalEngines = [];

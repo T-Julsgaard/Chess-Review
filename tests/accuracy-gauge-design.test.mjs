@@ -61,7 +61,7 @@ test('retired Default version 3 changes only the overall scores: a whole number 
   const a = review(t), doc = a.dom.window.document;
   await a.call('applyUiSetup', 'modern');
   await a.call('setSetting', 'accuracyDesign', 'phases-modern');
-  const strip = node => { const copy = node.cloneNode(true); copy.querySelector('.phase-summary').remove(); return copy.innerHTML; };
+  const strip = node => [...node.querySelectorAll('.phase-report,.phase-rating-values')].map(n => n.outerHTML).join('');
   const defaultOverview = doc.querySelector('.phase-overview'), defaultRest = strip(defaultOverview);
   const defaultDials = [...defaultOverview.querySelectorAll('.acc-dial svg')].map(svg => svg.outerHTML);
   assert.equal(doc.querySelector('.acc-val-split'), null, 'Default is unchanged');
@@ -74,7 +74,7 @@ test('retired Default version 3 changes only the overall scores: a whole number 
   const overview = doc.querySelector('.phase-overview');
   assert.equal(strip(overview), defaultRest, 'Phases and ratings are Default\'s');
   assert.deepEqual([...overview.querySelectorAll('.acc-dial svg')].map(svg => svg.outerHTML), defaultDials, 'Same arcs');
-  assert.equal(overview.textContent, defaultOverview.textContent);
+  assert.equal(overview.querySelector('.phase-summary').textContent, defaultOverview.querySelector('.phase-summary').textContent);
   assert.equal(JSON.stringify({acc: a.state.acc, idx: a.state.idx}), before);
 
   a.state.acc = {w: 85.2, b: 100}; a.call('renderStats');
