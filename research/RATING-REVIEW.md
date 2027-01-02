@@ -584,6 +584,12 @@ original switch. Both beginner bands had fewer than 100 movable
 changes. Check how much of the advantage comes from unrounded
 forecasts before investing in more fits.
 
+[Unrounded ordering](experiments/E492-raw-order/RESULT.md)
+recovered 0.52 of the 1.00-point gain over random assignment in
+the timed switch. In 649 pairs with both estimates within 12.5
+points, E490 saved 3.33 points per player [−0.24, 6.72]. Close the
+refit approach and test decisions at individual display boundaries.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

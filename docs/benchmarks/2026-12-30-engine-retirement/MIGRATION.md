@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E492 raw ordering controls](../../../research/experiments/E492-raw-order/RESULT.md) recovered about half
+  of E491's advantage in the timed switch. All four close-pair
+  intervals included zero. No additional refits justified.
+
 * [E491 compared who received each adjustment](../../../research/experiments/E491-matched-forecasts/RESULT.md) across
   10,000 June histories. The timed switch gained 1.36 points
   versus 0.36 expected after matching both displays, fold and

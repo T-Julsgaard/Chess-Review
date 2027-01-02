@@ -1,0 +1,1714 @@
+{
+  "analysis": {
+    "pace": {
+      "switch": {
+        "table": {
+          "below": {
+            "n": 63,
+            "observed": {
+              "gain": -24.603174603174605,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 6,
+              "severe": 2
+            },
+            "shuffle": -40.954423345695645,
+            "orders": {
+              "mid": {
+                "gain": -27.77777777777778,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 6,
+                "severe": 2,
+                "extra": 3.174603174603174,
+                "changed": 14,
+                "supported": false,
+                "limits": [
+                  -17.46031746031746,
+                  25.396825396825395
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -32.53968253968254,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 7,
+                "severe": 2,
+                "extra": 7.936507936507933,
+                "changed": 14,
+                "supported": false,
+                "limits": [
+                  -12.698412698412698,
+                  30.158730158730158
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -30.158730158730158,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 7,
+                "severe": 2,
+                "extra": 5.555555555555554,
+                "changed": 14,
+                "supported": false,
+                "limits": [
+                  -14.285714285714286,
+                  26.19047619047619
+                ],
+                "signal": false
+              }
+            }
+          },
+          "lower": {
+            "n": 363,
+            "observed": {
+              "gain": -19.90082644628099,
+              "further": 4,
+              "cost": 450,
+              "helpRemoved": 38,
+              "severe": 25
+            },
+            "shuffle": -24.92184497208049,
+            "orders": {
+              "mid": {
+                "gain": -24.881542699724516,
+                "further": 4,
+                "cost": 450,
+                "helpRemoved": 48,
+                "severe": 25,
+                "extra": 4.980716253443525,
+                "changed": 83,
+                "supported": false,
+                "limits": [
+                  -0.4903581267217631,
+                  10.887052341597796
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -25.65840220385675,
+                "further": 4,
+                "cost": 450,
+                "helpRemoved": 53,
+                "severe": 25,
+                "extra": 5.757575757575758,
+                "changed": 104,
+                "supported": true,
+                "limits": [
+                  -0.14325068870523416,
+                  11.983471074380166
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -24.352617079889807,
+                "further": 4,
+                "cost": 450,
+                "helpRemoved": 45,
+                "severe": 25,
+                "extra": 4.451790633608816,
+                "changed": 77,
+                "supported": false,
+                "limits": [
+                  -1.2011019283746556,
+                  10.606060606060606
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midLow": {
+            "n": 2902,
+            "observed": {
+              "gain": -1.540317022742936,
+              "further": 108,
+              "cost": 13100,
+              "helpRemoved": 185,
+              "severe": 347
+            },
+            "shuffle": -2.7923809273510476,
+            "orders": {
+              "mid": {
+                "gain": -1.9641626464507236,
+                "further": 113,
+                "cost": 14200,
+                "helpRemoved": 189,
+                "severe": 349,
+                "extra": 0.42384562370778767,
+                "changed": 441,
+                "supported": true,
+                "limits": [
+                  -0.7401791867677464,
+                  1.6326671261199173
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -2.7181254307374223,
+                "further": 122,
+                "cost": 15750,
+                "helpRemoved": 204,
+                "severe": 355,
+                "extra": 1.1778084079944864,
+                "changed": 616,
+                "supported": true,
+                "limits": [
+                  -0.07512060647829083,
+                  2.425913163335631
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -1.8414886285320469,
+                "further": 111,
+                "cost": 13850,
+                "helpRemoved": 184,
+                "severe": 348,
+                "extra": 0.30117160578911095,
+                "changed": 323,
+                "supported": true,
+                "limits": [
+                  -0.7698139214334941,
+                  1.3783597518952446
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midHigh": {
+            "n": 4118,
+            "observed": {
+              "gain": 3.466731423020884,
+              "further": 631,
+              "cost": 43300,
+              "helpRemoved": 86,
+              "severe": 244
+            },
+            "shuffle": 2.7364748080420194,
+            "orders": {
+              "mid": {
+                "gain": 3.105876639145216,
+                "further": 642,
+                "cost": 44450,
+                "helpRemoved": 85,
+                "severe": 251,
+                "extra": 0.3608547838756677,
+                "changed": 381,
+                "supported": true,
+                "limits": [
+                  -0.1437591063623118,
+                  0.8761534725594949
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 2.8630403108305003,
+                "further": 655,
+                "cost": 45300,
+                "helpRemoved": 89,
+                "severe": 253,
+                "extra": 0.6036911121903836,
+                "changed": 627,
+                "supported": true,
+                "limits": [
+                  -0.03593977659057795,
+                  1.258863525983487
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 2.962603205439534,
+                "further": 641,
+                "cost": 45000,
+                "helpRemoved": 94,
+                "severe": 258,
+                "extra": 0.50412821758135,
+                "changed": 208,
+                "supported": true,
+                "limits": [
+                  0.0718795531811559,
+                  0.9528897523069452
+                ],
+                "signal": true
+              }
+            }
+          },
+          "upper": {
+            "n": 1496,
+            "observed": {
+              "gain": 5.294117647058823,
+              "further": 360,
+              "cost": 24250,
+              "helpRemoved": 7,
+              "severe": 101
+            },
+            "shuffle": 5.006633199363833,
+            "orders": {
+              "mid": {
+                "gain": 5.152406417112299,
+                "further": 362,
+                "cost": 24550,
+                "helpRemoved": 7,
+                "severe": 104,
+                "extra": 0.14171122994652396,
+                "changed": 128,
+                "supported": true,
+                "limits": [
+                  -0.5748663101604278,
+                  0.8703208556149733
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 5.00668449197861,
+                "further": 366,
+                "cost": 24800,
+                "helpRemoved": 6,
+                "severe": 107,
+                "extra": 0.2874331550802136,
+                "changed": 210,
+                "supported": true,
+                "limits": [
+                  -0.660427807486631,
+                  1.2219251336898396
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 5.494652406417113,
+                "further": 359,
+                "cost": 23950,
+                "helpRemoved": 7,
+                "severe": 97,
+                "extra": -0.20053475935828935,
+                "changed": 54,
+                "supported": false,
+                "limits": [
+                  -0.7018716577540107,
+                  0.30080213903743314
+                ],
+                "signal": false
+              }
+            }
+          },
+          "high": {
+            "n": 1058,
+            "observed": {
+              "gain": 4.395085066162571,
+              "further": 245,
+              "cost": 14900,
+              "helpRemoved": 0,
+              "severe": 45
+            },
+            "shuffle": 4.319368100831034,
+            "orders": {
+              "mid": {
+                "gain": 4.111531190926276,
+                "further": 246,
+                "cost": 15200,
+                "helpRemoved": 0,
+                "severe": 51,
+                "extra": 0.2835538752362954,
+                "changed": 60,
+                "supported": false,
+                "limits": [
+                  -0.42533081285444235,
+                  0.9924385633270322
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 4.158790170132325,
+                "further": 245,
+                "cost": 15150,
+                "helpRemoved": 0,
+                "severe": 51,
+                "extra": 0.23629489603024645,
+                "changed": 101,
+                "supported": true,
+                "limits": [
+                  -0.6616257088846881,
+                  1.1814744801512287
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 4.253308128544424,
+                "further": 247,
+                "cost": 15050,
+                "helpRemoved": 0,
+                "severe": 46,
+                "extra": 0.1417769376181477,
+                "changed": 13,
+                "supported": false,
+                "limits": [
+                  -0.1890359168241966,
+                  0.4725897920604915
+                ],
+                "signal": false
+              }
+            }
+          },
+          "general": {
+            "n": 10000,
+            "observed": {
+              "gain": 1.3602,
+              "further": 1348,
+              "cost": 96000,
+              "helpRemoved": 322,
+              "severe": 764
+            },
+            "shuffle": 0.3598370129628044,
+            "orders": {
+              "mid": {
+                "gain": 0.8366,
+                "further": 1367,
+                "cost": 98850,
+                "helpRemoved": 335,
+                "severe": 782,
+                "extra": 0.5236000000000001,
+                "changed": 1107,
+                "supported": true,
+                "limits": [
+                  0.0478,
+                  1.0384
+                ],
+                "signal": true
+              },
+              "start": {
+                "gain": 0.4428,
+                "further": 1392,
+                "cost": 101450,
+                "helpRemoved": 359,
+                "severe": 793,
+                "extra": 0.9174,
+                "changed": 1672,
+                "supported": true,
+                "limits": [
+                  0.3636,
+                  1.4776
+                ],
+                "signal": true
+              },
+              "end": {
+                "gain": 0.8836,
+                "further": 1362,
+                "cost": 98300,
+                "helpRemoved": 337,
+                "severe": 776,
+                "extra": 0.4766,
+                "changed": 689,
+                "supported": true,
+                "limits": [
+                  0.041,
+                  0.9332
+                ],
+                "signal": true
+              }
+            }
+          }
+        },
+        "pairs": {
+          "n": 649,
+          "wins": 201,
+          "losses": 164,
+          "ties": 284,
+          "mean": 3.3312788906009243,
+          "limits": [
+            -0.2357473035439137,
+            6.7180277349768875
+          ],
+          "further": 381,
+          "swapped": 394,
+          "supported": true,
+          "signal": false
+        },
+        "signal": false
+      },
+      "rank": {
+        "table": {
+          "below": {
+            "n": 63,
+            "observed": {
+              "gain": -12.698412698412698,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 7,
+              "severe": 6
+            },
+            "shuffle": -12.252583117244768,
+            "orders": {
+              "mid": {
+                "gain": -10.317460317460318,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 4,
+                "severe": 6,
+                "extra": -2.3809523809523796,
+                "changed": 7,
+                "supported": false,
+                "limits": [
+                  -6.349206349206349,
+                  1.5873015873015872
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -11.904761904761905,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 4,
+                "severe": 6,
+                "extra": -0.7936507936507926,
+                "changed": 13,
+                "supported": false,
+                "limits": [
+                  -6.349206349206349,
+                  4.761904761904762
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -10.317460317460318,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 5,
+                "severe": 6,
+                "extra": -2.3809523809523796,
+                "changed": 3,
+                "supported": false,
+                "limits": [
+                  -5.555555555555555,
+                  0
+                ],
+                "signal": false
+              }
+            }
+          },
+          "lower": {
+            "n": 363,
+            "observed": {
+              "gain": -8.677685950413224,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 27,
+              "severe": 37
+            },
+            "shuffle": -9.921565974778405,
+            "orders": {
+              "mid": {
+                "gain": -9.917355371900827,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 27,
+                "severe": 37,
+                "extra": 1.2396694214876032,
+                "changed": 39,
+                "supported": false,
+                "limits": [
+                  -0.4132231404958678,
+                  3.0303030303030303
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -12.369146005509641,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 34,
+                "severe": 37,
+                "extra": 3.6914600550964174,
+                "changed": 73,
+                "supported": false,
+                "limits": [
+                  1.4600550964187329,
+                  6.033057851239669
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -8.539944903581267,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 27,
+                "severe": 37,
+                "extra": -0.1377410468319571,
+                "changed": 19,
+                "supported": false,
+                "limits": [
+                  -1.3774104683195592,
+                  0.9641873278236914
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midLow": {
+            "n": 2902,
+            "observed": {
+              "gain": -4.778773259820813,
+              "further": 60,
+              "cost": 4100,
+              "helpRemoved": 178,
+              "severe": 280
+            },
+            "shuffle": -5.313977458683117,
+            "orders": {
+              "mid": {
+                "gain": -4.962784286698828,
+                "further": 61,
+                "cost": 4150,
+                "helpRemoved": 186,
+                "severe": 281,
+                "extra": 0.1840110268780153,
+                "changed": 307,
+                "supported": true,
+                "limits": [
+                  -0.39972432804962094,
+                  0.7567195037904894
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -5.25499655410062,
+                "further": 62,
+                "cost": 4350,
+                "helpRemoved": 197,
+                "severe": 283,
+                "extra": 0.4762232942798068,
+                "changed": 537,
+                "supported": true,
+                "limits": [
+                  -0.3039283252929014,
+                  1.2267401791867678
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -4.624396967608546,
+                "further": 61,
+                "cost": 4050,
+                "helpRemoved": 178,
+                "severe": 278,
+                "extra": -0.1543762922122669,
+                "changed": 145,
+                "supported": true,
+                "limits": [
+                  -0.5506547208821503,
+                  0.2370778773259821
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midHigh": {
+            "n": 4118,
+            "observed": {
+              "gain": 2.7260806216610005,
+              "further": 610,
+              "cost": 39450,
+              "helpRemoved": 86,
+              "severe": 223
+            },
+            "shuffle": 2.1327924306062416,
+            "orders": {
+              "mid": {
+                "gain": 2.474502185526955,
+                "further": 617,
+                "cost": 40100,
+                "helpRemoved": 85,
+                "severe": 229,
+                "extra": 0.2515784361340456,
+                "changed": 356,
+                "supported": true,
+                "limits": [
+                  -0.17095677513355997,
+                  0.6857697911607576
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 2.2501214181641576,
+                "further": 631,
+                "cost": 40950,
+                "helpRemoved": 88,
+                "severe": 231,
+                "extra": 0.47595920349684295,
+                "changed": 601,
+                "supported": true,
+                "limits": [
+                  -0.0947061680427392,
+                  1.0466245750364254
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 2.4890723652258377,
+                "further": 618,
+                "cost": 40100,
+                "helpRemoved": 94,
+                "severe": 229,
+                "extra": 0.23700825643516277,
+                "changed": 164,
+                "supported": true,
+                "limits": [
+                  -0.053909664885866924,
+                  0.5322972316658572
+                ],
+                "signal": false
+              }
+            }
+          },
+          "upper": {
+            "n": 1496,
+            "observed": {
+              "gain": 5.260695187165775,
+              "further": 358,
+              "cost": 24000,
+              "helpRemoved": 7,
+              "severe": 100
+            },
+            "shuffle": 4.951457082828639,
+            "orders": {
+              "mid": {
+                "gain": 5.0855614973262036,
+                "further": 361,
+                "cost": 24350,
+                "helpRemoved": 7,
+                "severe": 103,
+                "extra": 0.1751336898395719,
+                "changed": 127,
+                "supported": true,
+                "limits": [
+                  -0.5347593582887701,
+                  0.9010695187165776
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 4.939839572192513,
+                "further": 365,
+                "cost": 24600,
+                "helpRemoved": 6,
+                "severe": 106,
+                "extra": 0.3208556149732624,
+                "changed": 211,
+                "supported": true,
+                "limits": [
+                  -0.6377005347593583,
+                  1.2647058823529411
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 5.461229946524064,
+                "further": 357,
+                "cost": 23700,
+                "helpRemoved": 7,
+                "severe": 96,
+                "extra": -0.20053475935828846,
+                "changed": 54,
+                "supported": false,
+                "limits": [
+                  -0.7018716577540107,
+                  0.30080213903743314
+                ],
+                "signal": false
+              }
+            }
+          },
+          "high": {
+            "n": 1058,
+            "observed": {
+              "gain": 4.395085066162571,
+              "further": 245,
+              "cost": 14900,
+              "helpRemoved": 0,
+              "severe": 45
+            },
+            "shuffle": 4.3190329307657445,
+            "orders": {
+              "mid": {
+                "gain": 4.111531190926276,
+                "further": 246,
+                "cost": 15200,
+                "helpRemoved": 0,
+                "severe": 51,
+                "extra": 0.2835538752362954,
+                "changed": 60,
+                "supported": false,
+                "limits": [
+                  -0.42533081285444235,
+                  0.9924385633270322
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 4.158790170132325,
+                "further": 245,
+                "cost": 15150,
+                "helpRemoved": 0,
+                "severe": 51,
+                "extra": 0.23629489603024645,
+                "changed": 101,
+                "supported": true,
+                "limits": [
+                  -0.6616257088846881,
+                  1.1814744801512287
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 4.253308128544424,
+                "further": 247,
+                "cost": 15050,
+                "helpRemoved": 0,
+                "severe": 46,
+                "extra": 0.1417769376181477,
+                "changed": 13,
+                "supported": false,
+                "limits": [
+                  -0.1890359168241966,
+                  0.4725897920604915
+                ],
+                "signal": false
+              }
+            }
+          },
+          "general": {
+            "n": 10000,
+            "observed": {
+              "gain": 0.5928,
+              "further": 1273,
+              "cost": 82450,
+              "helpRemoved": 305,
+              "severe": 691
+            },
+            "shuffle": 0.09651520955686752,
+            "orders": {
+              "mid": {
+                "gain": 0.3496,
+                "further": 1285,
+                "cost": 83800,
+                "helpRemoved": 309,
+                "severe": 707,
+                "extra": 0.24319999999999997,
+                "changed": 896,
+                "supported": true,
+                "limits": [
+                  -0.0356,
+                  0.5346
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 0.0566,
+                "further": 1303,
+                "cost": 85050,
+                "helpRemoved": 329,
+                "severe": 714,
+                "extra": 0.5362,
+                "changed": 1536,
+                "supported": true,
+                "limits": [
+                  0.1674,
+                  0.9208
+                ],
+                "signal": true
+              },
+              "end": {
+                "gain": 0.575,
+                "further": 1283,
+                "cost": 82900,
+                "helpRemoved": 311,
+                "severe": 692,
+                "extra": 0.017800000000000038,
+                "changed": 398,
+                "supported": true,
+                "limits": [
+                  -0.1746,
+                  0.2124
+                ],
+                "signal": false
+              }
+            }
+          }
+        },
+        "pairs": {
+          "n": 563,
+          "wins": 156,
+          "losses": 144,
+          "ties": 263,
+          "mean": 0.6625222024866785,
+          "limits": [
+            -2.072824156305506,
+            3.4014209591474245
+          ],
+          "further": 349,
+          "swapped": 352,
+          "supported": true,
+          "signal": false
+        },
+        "signal": false
+      }
+    },
+    "plain": {
+      "switch": {
+        "table": {
+          "below": {
+            "n": 63,
+            "observed": {
+              "gain": -52.38095238095238,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 16,
+              "severe": 0
+            },
+            "shuffle": -64.61772102003195,
+            "orders": {
+              "mid": {
+                "gain": -42.857142857142854,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 11,
+                "severe": 0,
+                "extra": -9.523809523809526,
+                "changed": 22,
+                "supported": false,
+                "limits": [
+                  -32.53968253968254,
+                  13.492063492063492
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -67.46031746031746,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 18,
+                "severe": 0,
+                "extra": 15.079365079365076,
+                "changed": 22,
+                "supported": false,
+                "limits": [
+                  -4.761904761904762,
+                  34.92063492063492
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -42.857142857142854,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 11,
+                "severe": 0,
+                "extra": -9.523809523809526,
+                "changed": 19,
+                "supported": false,
+                "limits": [
+                  -32.53968253968254,
+                  13.492063492063492
+                ],
+                "signal": false
+              }
+            }
+          },
+          "lower": {
+            "n": 363,
+            "observed": {
+              "gain": -26.958677685950413,
+              "further": 4,
+              "cost": 450,
+              "helpRemoved": 62,
+              "severe": 27
+            },
+            "shuffle": -28.987879233286346,
+            "orders": {
+              "mid": {
+                "gain": -29.421487603305785,
+                "further": 4,
+                "cost": 450,
+                "helpRemoved": 70,
+                "severe": 27,
+                "extra": 2.462809917355372,
+                "changed": 103,
+                "supported": true,
+                "limits": [
+                  -4.022038567493113,
+                  9.223140495867769
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -28.418732782369148,
+                "further": 4,
+                "cost": 450,
+                "helpRemoved": 63,
+                "severe": 27,
+                "extra": 1.4600550964187349,
+                "changed": 121,
+                "supported": true,
+                "limits": [
+                  -5.515151515151516,
+                  8.743801652892563
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -31.81267217630854,
+                "further": 4,
+                "cost": 450,
+                "helpRemoved": 72,
+                "severe": 27,
+                "extra": 4.853994490358126,
+                "changed": 94,
+                "supported": false,
+                "limits": [
+                  -1.4820936639118458,
+                  11.316804407713498
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midLow": {
+            "n": 2902,
+            "observed": {
+              "gain": -1.0103376981392143,
+              "further": 113,
+              "cost": 13100,
+              "helpRemoved": 217,
+              "severe": 316
+            },
+            "shuffle": -1.563350656264485,
+            "orders": {
+              "mid": {
+                "gain": -0.6237077877325982,
+                "further": 113,
+                "cost": 13300,
+                "helpRemoved": 212,
+                "severe": 306,
+                "extra": -0.3866299104066161,
+                "changed": 423,
+                "supported": true,
+                "limits": [
+                  -1.5396278428669883,
+                  0.7532736044107512
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -1.755341144038594,
+                "further": 121,
+                "cost": 15400,
+                "helpRemoved": 235,
+                "severe": 317,
+                "extra": 0.7450034458993797,
+                "changed": 581,
+                "supported": true,
+                "limits": [
+                  -0.5334252239834597,
+                  2.0192970365265333
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -0.12818745692625774,
+                "further": 113,
+                "cost": 13550,
+                "helpRemoved": 211,
+                "severe": 311,
+                "extra": -0.8821502412129565,
+                "changed": 319,
+                "supported": true,
+                "limits": [
+                  -2.037904893177119,
+                  0.23638869745003446
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midHigh": {
+            "n": 4118,
+            "observed": {
+              "gain": 4.139873725109276,
+              "further": 631,
+              "cost": 42350,
+              "helpRemoved": 110,
+              "severe": 215
+            },
+            "shuffle": 3.6805427557120756,
+            "orders": {
+              "mid": {
+                "gain": 3.850412821758135,
+                "further": 628,
+                "cost": 43350,
+                "helpRemoved": 115,
+                "severe": 223,
+                "extra": 0.2894609033511415,
+                "changed": 399,
+                "supported": true,
+                "limits": [
+                  -0.25449247207382225,
+                  0.8392423506556581
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 4.124332200097134,
+                "further": 633,
+                "cost": 42700,
+                "helpRemoved": 107,
+                "severe": 212,
+                "extra": 0.01554152501214201,
+                "changed": 637,
+                "supported": true,
+                "limits": [
+                  -0.6134045653229723,
+                  0.6435162700339971
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 3.877610490529383,
+                "further": 634,
+                "cost": 43650,
+                "helpRemoved": 108,
+                "severe": 220,
+                "extra": 0.2622632345798932,
+                "changed": 213,
+                "supported": true,
+                "limits": [
+                  -0.1821272462360369,
+                  0.7231665857212239
+                ],
+                "signal": false
+              }
+            }
+          },
+          "upper": {
+            "n": 1496,
+            "observed": {
+              "gain": 5.491978609625669,
+              "further": 355,
+              "cost": 22600,
+              "helpRemoved": 3,
+              "severe": 83
+            },
+            "shuffle": 5.4489580763091086,
+            "orders": {
+              "mid": {
+                "gain": 5.382352941176471,
+                "further": 363,
+                "cost": 22700,
+                "helpRemoved": 5,
+                "severe": 79,
+                "extra": 0.10962566844919763,
+                "changed": 129,
+                "supported": true,
+                "limits": [
+                  -0.606951871657754,
+                  0.8449197860962567
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 5.754010695187166,
+                "further": 354,
+                "cost": 22150,
+                "helpRemoved": 6,
+                "severe": 77,
+                "extra": -0.26203208556149704,
+                "changed": 196,
+                "supported": true,
+                "limits": [
+                  -1.1898395721925135,
+                  0.6711229946524064
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 5.778074866310161,
+                "further": 353,
+                "cost": 22250,
+                "helpRemoved": 5,
+                "severe": 80,
+                "extra": -0.286096256684492,
+                "changed": 63,
+                "supported": false,
+                "limits": [
+                  -0.7994652406417112,
+                  0.22727272727272727
+                ],
+                "signal": false
+              }
+            }
+          },
+          "high": {
+            "n": 1058,
+            "observed": {
+              "gain": 5.00945179584121,
+              "further": 228,
+              "cost": 13800,
+              "helpRemoved": 0,
+              "severe": 43
+            },
+            "shuffle": 4.412722500239098,
+            "orders": {
+              "mid": {
+                "gain": 4.678638941398866,
+                "further": 234,
+                "cost": 14150,
+                "helpRemoved": 0,
+                "severe": 44,
+                "extra": 0.3308128544423443,
+                "changed": 63,
+                "supported": false,
+                "limits": [
+                  -0.42533081285444235,
+                  1.0396975425330812
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 3.9224952741020793,
+                "further": 245,
+                "cost": 14950,
+                "helpRemoved": 0,
+                "severe": 50,
+                "extra": 1.0869565217391308,
+                "changed": 111,
+                "supported": true,
+                "limits": [
+                  0.14177693761814744,
+                  2.0793950850661624
+                ],
+                "signal": true
+              },
+              "end": {
+                "gain": 4.914933837429111,
+                "further": 230,
+                "cost": 13900,
+                "helpRemoved": 0,
+                "severe": 43,
+                "extra": 0.09451795841209876,
+                "changed": 34,
+                "supported": false,
+                "limits": [
+                  -0.4725897920604915,
+                  0.6143667296786389
+                ],
+                "signal": false
+              }
+            }
+          },
+          "general": {
+            "n": 10000,
+            "observed": {
+              "gain": 1.4546,
+              "further": 1331,
+              "cost": 92300,
+              "helpRemoved": 408,
+              "severe": 684
+            },
+            "shuffle": 0.8846416565009247,
+            "orders": {
+              "mid": {
+                "gain": 1.3668,
+                "further": 1342,
+                "cost": 93950,
+                "helpRemoved": 413,
+                "severe": 679,
+                "extra": 0.08779999999999988,
+                "changed": 1139,
+                "supported": true,
+                "limits": [
+                  -0.4386,
+                  0.6018
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 1.0082,
+                "further": 1357,
+                "cost": 95650,
+                "helpRemoved": 429,
+                "severe": 683,
+                "extra": 0.4463999999999999,
+                "changed": 1668,
+                "supported": true,
+                "limits": [
+                  -0.1114,
+                  1.0042
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 1.5192,
+                "further": 1334,
+                "cost": 93800,
+                "helpRemoved": 407,
+                "severe": 681,
+                "extra": -0.06460000000000021,
+                "changed": 742,
+                "supported": true,
+                "limits": [
+                  -0.5406,
+                  0.411
+                ],
+                "signal": false
+              }
+            }
+          }
+        },
+        "pairs": {
+          "n": 669,
+          "wins": 196,
+          "losses": 189,
+          "ties": 284,
+          "mean": 1.4768310911808669,
+          "limits": [
+            -2.2376681614349776,
+            5.28101644245142
+          ],
+          "further": 362,
+          "swapped": 380,
+          "supported": true,
+          "signal": false
+        },
+        "signal": false
+      },
+      "rank": {
+        "table": {
+          "below": {
+            "n": 63,
+            "observed": {
+              "gain": -13.492063492063492,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 8,
+              "severe": 6
+            },
+            "shuffle": -13.006441707117627,
+            "orders": {
+              "mid": {
+                "gain": -13.492063492063492,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 7,
+                "severe": 6,
+                "extra": 0,
+                "changed": 6,
+                "supported": false,
+                "limits": [
+                  -3.9682539682539684,
+                  3.9682539682539684
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -13.492063492063492,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 5,
+                "severe": 6,
+                "extra": 0,
+                "changed": 12,
+                "supported": false,
+                "limits": [
+                  -5.555555555555555,
+                  5.555555555555555
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -13.492063492063492,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 7,
+                "severe": 6,
+                "extra": 0,
+                "changed": 2,
+                "supported": false,
+                "limits": [
+                  -2.380952380952381,
+                  2.380952380952381
+                ],
+                "signal": false
+              }
+            }
+          },
+          "lower": {
+            "n": 363,
+            "observed": {
+              "gain": -9.515151515151516,
+              "further": 0,
+              "cost": 0,
+              "helpRemoved": 41,
+              "severe": 36
+            },
+            "shuffle": -10.20472337056131,
+            "orders": {
+              "mid": {
+                "gain": -11.443526170798899,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 45,
+                "severe": 36,
+                "extra": 1.9283746556473833,
+                "changed": 34,
+                "supported": false,
+                "limits": [
+                  0.4132231404958678,
+                  3.581267217630854
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -11.71900826446281,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 46,
+                "severe": 36,
+                "extra": 2.203856749311294,
+                "changed": 60,
+                "supported": false,
+                "limits": [
+                  0.13774104683195593,
+                  4.2699724517906334
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -9.239669421487603,
+                "further": 0,
+                "cost": 0,
+                "helpRemoved": 40,
+                "severe": 36,
+                "extra": -0.2754820936639124,
+                "changed": 10,
+                "supported": false,
+                "limits": [
+                  -1.1019283746556474,
+                  0.5509641873278237
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midLow": {
+            "n": 2902,
+            "observed": {
+              "gain": -4.8407994486560995,
+              "further": 66,
+              "cost": 4150,
+              "helpRemoved": 204,
+              "severe": 255
+            },
+            "shuffle": -5.190339354543191,
+            "orders": {
+              "mid": {
+                "gain": -4.904203997243281,
+                "further": 66,
+                "cost": 4350,
+                "helpRemoved": 199,
+                "severe": 259,
+                "extra": 0.06340454858718125,
+                "changed": 272,
+                "supported": true,
+                "limits": [
+                  -0.49758787043418334,
+                  0.6092350103376981
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": -5.230186078566506,
+                "further": 61,
+                "cost": 4050,
+                "helpRemoved": 215,
+                "severe": 258,
+                "extra": 0.3893866299104065,
+                "changed": 479,
+                "supported": true,
+                "limits": [
+                  -0.3314955203308063,
+                  1.1206064782908338
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": -4.552033080634046,
+                "further": 62,
+                "cost": 3900,
+                "helpRemoved": 202,
+                "severe": 255,
+                "extra": -0.2887663680220536,
+                "changed": 135,
+                "supported": true,
+                "limits": [
+                  -0.6809097174362508,
+                  0.09648518263266713
+                ],
+                "signal": false
+              }
+            }
+          },
+          "midHigh": {
+            "n": 4118,
+            "observed": {
+              "gain": 2.4035939776590576,
+              "further": 611,
+              "cost": 39050,
+              "helpRemoved": 110,
+              "severe": 195
+            },
+            "shuffle": 2.2475943408339005,
+            "orders": {
+              "mid": {
+                "gain": 2.369111219038368,
+                "further": 602,
+                "cost": 38950,
+                "helpRemoved": 115,
+                "severe": 198,
+                "extra": 0.0344827586206895,
+                "changed": 359,
+                "supported": true,
+                "limits": [
+                  -0.4045653229723167,
+                  0.4647887323943662
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 2.339485186983973,
+                "further": 619,
+                "cost": 39650,
+                "helpRemoved": 107,
+                "severe": 194,
+                "extra": 0.06410879067508457,
+                "changed": 609,
+                "supported": true,
+                "limits": [
+                  -0.4774162214667314,
+                  0.6236036911121904
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 2.455560951918407,
+                "further": 609,
+                "cost": 39100,
+                "helpRemoved": 107,
+                "severe": 196,
+                "extra": -0.051966974259349374,
+                "changed": 175,
+                "supported": true,
+                "limits": [
+                  -0.36668285575522097,
+                  0.2588635259834871
+                ],
+                "signal": false
+              }
+            }
+          },
+          "upper": {
+            "n": 1496,
+            "observed": {
+              "gain": 5.258021390374331,
+              "further": 354,
+              "cost": 22400,
+              "helpRemoved": 3,
+              "severe": 82
+            },
+            "shuffle": 5.266655410360384,
+            "orders": {
+              "mid": {
+                "gain": 5.148395721925134,
+                "further": 362,
+                "cost": 22500,
+                "helpRemoved": 5,
+                "severe": 78,
+                "extra": 0.10962566844919763,
+                "changed": 129,
+                "supported": true,
+                "limits": [
+                  -0.606951871657754,
+                  0.8449197860962567
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 5.419786096256685,
+                "further": 353,
+                "cost": 22100,
+                "helpRemoved": 6,
+                "severe": 77,
+                "extra": -0.16176470588235325,
+                "changed": 196,
+                "supported": true,
+                "limits": [
+                  -1.0374331550802138,
+                  0.7540106951871658
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 5.544117647058823,
+                "further": 352,
+                "cost": 22050,
+                "helpRemoved": 5,
+                "severe": 79,
+                "extra": -0.286096256684492,
+                "changed": 63,
+                "supported": false,
+                "limits": [
+                  -0.7994652406417112,
+                  0.22727272727272727
+                ],
+                "signal": false
+              }
+            }
+          },
+          "high": {
+            "n": 1058,
+            "observed": {
+              "gain": 5.00945179584121,
+              "further": 228,
+              "cost": 13800,
+              "helpRemoved": 0,
+              "severe": 43
+            },
+            "shuffle": 4.408579506592573,
+            "orders": {
+              "mid": {
+                "gain": 4.631379962192817,
+                "further": 234,
+                "cost": 14200,
+                "helpRemoved": 0,
+                "severe": 45,
+                "extra": 0.37807183364839325,
+                "changed": 64,
+                "supported": false,
+                "limits": [
+                  -0.3780718336483932,
+                  1.1342155009451795
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 3.9224952741020793,
+                "further": 245,
+                "cost": 14950,
+                "helpRemoved": 0,
+                "severe": 50,
+                "extra": 1.0869565217391308,
+                "changed": 111,
+                "supported": true,
+                "limits": [
+                  0.14177693761814744,
+                  2.0793950850661624
+                ],
+                "signal": true
+              },
+              "end": {
+                "gain": 4.8676748582230625,
+                "further": 231,
+                "cost": 13950,
+                "helpRemoved": 0,
+                "severe": 43,
+                "extra": 0.1417769376181477,
+                "changed": 33,
+                "supported": false,
+                "limits": [
+                  -0.42533081285444235,
+                  0.6616257088846881
+                ],
+                "signal": false
+              }
+            }
+          },
+          "general": {
+            "n": 10000,
+            "observed": {
+              "gain": 0.4712,
+              "further": 1259,
+              "cost": 79400,
+              "helpRemoved": 366,
+              "severe": 617
+            },
+            "shuffle": 0.22127018894811853,
+            "orders": {
+              "mid": {
+                "gain": 0.3122,
+                "further": 1264,
+                "cost": 80000,
+                "helpRemoved": 371,
+                "severe": 622,
+                "extra": 0.15900000000000003,
+                "changed": 864,
+                "supported": true,
+                "limits": [
+                  -0.1268,
+                  0.4376
+                ],
+                "signal": false
+              },
+              "start": {
+                "gain": 0.161,
+                "further": 1278,
+                "cost": 80750,
+                "helpRemoved": 379,
+                "severe": 621,
+                "extra": 0.31020000000000003,
+                "changed": 1467,
+                "supported": true,
+                "limits": [
+                  -0.0578,
+                  0.6702
+                ],
+                "signal": false
+              },
+              "end": {
+                "gain": 0.6142,
+                "further": 1254,
+                "cost": 79000,
+                "helpRemoved": 361,
+                "severe": 615,
+                "extra": -0.14299999999999996,
+                "changed": 418,
+                "supported": true,
+                "limits": [
+                  -0.342,
+                  0.0528
+                ],
+                "signal": false
+              }
+            }
+          }
+        },
+        "pairs": {
+          "n": 562,
+          "wins": 149,
+          "losses": 157,
+          "ties": 256,
+          "mean": -0.1619217081850534,
+          "limits": [
+            -3.0854092526690393,
+            2.692170818505338
+          ],
+          "further": 330,
+          "swapped": 333,
+          "supported": true,
+          "signal": false
+        },
+        "signal": false
+      }
+    }
+  },
+  "primary": false,
+  "reps": 5000
+}
