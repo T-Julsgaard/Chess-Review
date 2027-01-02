@@ -568,6 +568,13 @@ already low timed rank estimates. The stricter filter missed both
 beginner targets and left all 1,654 such cuts inherited from the
 earlier rank step. Keep strength separate from single-game praise.
 
+[E490 bounded the size of earlier reductions](experiments/E490-supported-reductions/RESULT.md)
+by all four refits. It removed 423 unsafe displayed cuts from
+the timed switch and 322 helpful ones. At 800–999 the gain fell
+to 51.33 against a 67.47 target. The overall mean improvement
+did not carry across bands. Test how much of that gain survives
+random reassignment of the same changes to comparable players.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

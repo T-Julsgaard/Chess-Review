@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E490](../../../research/experiments/E490-supported-reductions/RESULT.md) tested rank and the complete three-game estimate.
+  The latter improved 1.36 points overall and regressed below
+  1400. Refit agreement did not identify unsafe cuts within
+  matching displayed predictions. No serving changes.
+
 * [E489](../../../research/experiments/E489-training-stability/RESULT.md) refitted the three-game rank and switch using
   the saved analysis only. Training sensitivity did not reliably
   identify harmful reductions and missed beginner requirements.
