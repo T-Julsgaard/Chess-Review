@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E420](../../../research/experiments/E420-switch-limits/RESULT.md) ruled out all cutoffs and shared monotone fractions of
+  the E418 downward gap on June. The 800–999 raw ceiling of 44.94
+  under upper intermediate mean protection misses 68.73. No new searches.
+
 * [E419](../../../research/experiments/E419-july-switch/RESULT.md) reproduced the average gains on 8,000 separate July
   histories. Both weighted variants still worsened intermediate error
   versus rank alone. The timed one pushed 212 already-low or equal

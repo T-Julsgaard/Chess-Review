@@ -182,6 +182,13 @@ to rank alone, it cost 9 and 3 points in the middle. It lowered 160
 of 459 already-low estimates at 1000–1399 and all 51 changes at
 1400–1799 increased error. Keep it research-only.
 
+[E420 ruled out cutoff tuning and gradual weighting on the existing benefit score](experiments/E420-switch-limits/RESULT.md).
+No timed weighted cutoff among 3,520 kept both beginner gains and
+both intermediate rank means. Even allowing individual losses, the
+raw gain ceiling at 800–999 was 44.94 versus 68.73 required when
+protecting the 1400–1799 mean. Further work needs a different way to
+order decisions or a different action.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
