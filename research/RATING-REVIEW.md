@@ -32,6 +32,10 @@ certify a particular Elo or replace independent human judgment.
 | All below 2000 | 3859 | 58.06% | 65.55% |
 | Exceptional contrasts below 2000 | 649 | 59.94% | 69.41% |
 
+This table retains the original July labels. [June verification](experiments/E467-mating-decision/RESULT.md)
+found that the same audit could penalize delivering mate instead
+of capturing material. The July comparison needs a fixed-score check.
+
 The last row overlaps the others. These numbers compare two SF19
 scoring formulas. They cannot establish the effect of replacing
 Stockfish 18. Near the upper extreme, [no game within 200 points
@@ -456,6 +460,12 @@ checkmate bypassed a clean capture and was counted as an adverse
 event 427 times. Correcting only those labels left 74 of the 86
 original disagreements in place. Scores were frozen. The below-800
 and incomplete intermediate deficits remain.
+
+[Retraining after the mate correction](experiments/E468-mate-aware-fit/RESULT.md)
+left the 800–999 Peers gains unchanged. With the corrected benchmark
+held fixed, pooled agreement slipped from 67.16% to 67.12%. Both
+displays still fail protections. The recorded three-game strength
+targets are independent of this label correction.
 
 **What the next decision depends on.**
 
