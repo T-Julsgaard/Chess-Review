@@ -83,3 +83,13 @@ records. Stop on mismatch or over 900 seconds or 8 MiB for cache
 and results per run. Retain player-level evidence in ignored
 storage only. The cache allows further comparisons without replaying
 the chess calculations.
+
+### Export correction · 2027-01-02
+
+The first run at `f7cbe8da` stopped during inherited source checks.
+Its blanket file-name exclusion omitted the D011 test-scores.json
+inventory required by a historical fingerprint. Restore E381's
+historical metadata scope while still excluding E377 and E381 test
+records, E335 and D026 entirely, and every compressed file outside
+the five-item allowlist. No test games or candidate results added.
+Repeat both exports without changing the model or comparisons.

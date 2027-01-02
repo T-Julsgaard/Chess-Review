@@ -44,7 +44,7 @@ try {
   if ($LASTEXITCODE) { throw 'Cannot enumerate frozen inputs' }
   $files=@(foreach ($path in $tree) {
     if ($path -like "$study/*" -and $path -match '\.json') { continue }
-    if ($path -match '/(E335|D026)-|/test[^/]*\.json$|/E(369|371)-[^/]+/(human|control).*\.json$') { continue }
+    if ($path -match '/(E335|D026)-|/E(377|381)-[^/]+/test[^/]*\.json$|/E(369|371)-[^/]+/(human|control).*\.json$') { continue }
     if ($path -match '/E325-[^/]+/.*\.json' -and $path -notmatch '/features(-replay|-results)?\.json$') { continue }
     if ($path -match '/E330-[^/]+/.*\.json' -and $path -notmatch '/train(-replay|-results)?\.json$') { continue }
     if ($path -match '\.gz$' -and $path -notmatch '/D017-longer-history/development\.json\.gz$|/D025-population-histories/(roster|fit|cal|cal-nodes19)\.json\.gz$') { continue }
