@@ -492,6 +492,13 @@ agreed with improvement and seven ran against it. Substituting
 other earlier histories gave 23.65 expected improvements. Hold the
 marker and check mate evidence separately.
 
+[Immediate mate outcomes](experiments/E473-mate-consequences/RESULT.md)
+show why a material check alone cannot certify exceptional play.
+Of 12,918 material-clean general games, 991 ended with an opponent
+taking an avoidable mate. In 14 additional highs with missed mates,
+all first alternatives still looked winning. Retain the distinction
+between a missed finish and a lost win.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
