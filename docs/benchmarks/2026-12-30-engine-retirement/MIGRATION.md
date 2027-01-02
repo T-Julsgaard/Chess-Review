@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E495 costly recaptures](../../../research/experiments/E495-costly-recaptures/RESULT.md) failed both matched
+  comparisons. The two models shared 387 of 810 histories, all
+  using existing SF19 evaluations. No new searches or model.
+
 * [E494 split step decisions into four actions](../../../research/experiments/E494-step-reach/RESULT.md).
   New partial cuts helped 76 of 78 at 800–999 and hurt all 87 at
   1400–1799 with timing. No combination retained the beginner gains

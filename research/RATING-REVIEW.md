@@ -606,6 +606,12 @@ all 87 at 1400–1799. The plain results were 82 of 84 helped and
 all 96 hurt respectively. None of the 16 combinations preserved
 both objectives. Check for additional evidence in those decisions.
 
+[E495 tested costly recaptures](experiments/E495-costly-recaptures/RESULT.md)
+on the 810 distinct histories with a new partial reduction in
+either model. Timed ordering was 47.09% and plain 48.66% with
+ties credited halfway. Neither cleared support or accuracy
+requirements. Test signed clock evidence before further fitting.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
