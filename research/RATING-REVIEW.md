@@ -697,6 +697,13 @@ and both intermediate means. Even using every score separately
 by rank and control, the best protected gain at 800–999 was 14.04
 against 40.39 required for this first-step comparison.
 
+[E505](experiments/E505-depth-capacity/RESULT.md) tested the original targets across 10,000 histories
+at every permitted correction depth. All scores alone fell short.
+Independent rules per rank and control plus three forecast directions
+allowed a protected assignment against R with the answers available.
+It still added nine timed violations against B. Check sparsity before
+training.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E505](../../../research/experiments/E505-depth-capacity/RESULT.md) found that access to every correction depth alone
+  cannot solve the beginner problem. A flexible hindsight assignment
+  preserved R but inherited existing violations and added nine from B.
+
 * [E504](../../../research/experiments/E504-monotone-safety/RESULT.md) ruled out combining the two first-step scores by
   cutoff alone. No pair preserved the four band means on both
   scales. Check the full beginner targets separately.
