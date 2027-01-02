@@ -1,0 +1,5252 @@
+{
+  "input": "c2d51d560c6442b6f7ac69cccd844db1481acffa5311d281797eae5ab1ed8a48",
+  "raw": {
+    "groups": {
+      "below": {
+        "n": 63,
+        "start": 399.0568463869069,
+        "required": 90.0532427836151,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 378.5822433960796,
+              "gain": 20.47460299082738,
+              "harm": 21.533636313086088,
+              "help": 42.00823930391346,
+              "changed": 63,
+              "cuts": 40,
+              "worse": 23,
+              "better": 40,
+              "severe": 3,
+              "major": 12,
+              "small": 20,
+              "smallHarm": 13.468135422330148,
+              "further": 0,
+              "tie": null
+            },
+            "down": {
+              "mae": 357.0486070829935,
+              "gain": 42.00823930391346,
+              "harm": 0,
+              "help": 42.00823930391346,
+              "changed": 40,
+              "cuts": 40,
+              "worse": 0,
+              "better": 40,
+              "severe": 0,
+              "major": 12,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "up": {
+              "mae": 420.590482699993,
+              "gain": -21.533636313086088,
+              "harm": 21.533636313086088,
+              "help": 0,
+              "changed": 23,
+              "cuts": 0,
+              "worse": 23,
+              "better": 0,
+              "severe": 3,
+              "major": 0,
+              "small": 20,
+              "smallHarm": 13.468135422330148,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 387.87592505728844,
+              "gain": 11.180921329618542,
+              "harm": 13.709706816172394,
+              "help": 24.890628145790938,
+              "changed": 63,
+              "cuts": 40,
+              "worse": 23,
+              "better": 40,
+              "severe": 0,
+              "major": 0,
+              "small": 23,
+              "smallHarm": 13.709706816172394,
+              "further": 0,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 374.166218241116,
+              "gain": 24.890628145790938,
+              "harm": 0,
+              "help": 24.890628145790938,
+              "changed": 40,
+              "cuts": 40,
+              "worse": 0,
+              "better": 40,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 412.76655320307935,
+              "gain": -13.709706816172394,
+              "harm": 13.709706816172394,
+              "help": 0,
+              "changed": 23,
+              "cuts": 0,
+              "worse": 23,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 23,
+              "smallHarm": 13.709706816172394,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 378.5822433960796,
+              "gain": 20.47460299082738,
+              "harm": 21.533636313086088,
+              "help": 42.00823930391346,
+              "changed": 63,
+              "cuts": 40,
+              "worse": 23,
+              "better": 40,
+              "severe": 3,
+              "major": 12,
+              "small": 20,
+              "smallHarm": 13.468135422330148,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 373.19119649401034,
+              "gain": 25.865649892896638,
+              "harm": 21.175606157557706,
+              "help": 47.04125605045436,
+              "changed": 63,
+              "cuts": 39,
+              "worse": 24,
+              "better": 39,
+              "severe": 2,
+              "major": 12,
+              "small": 22,
+              "smallHarm": 15.076514932491602,
+              "further": 0,
+              "tie": null
+            },
+            "down": {
+              "mae": 352.01559033645265,
+              "gain": 47.04125605045436,
+              "harm": 0,
+              "help": 47.04125605045436,
+              "changed": 39,
+              "cuts": 39,
+              "worse": 0,
+              "better": 39,
+              "severe": 0,
+              "major": 12,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "up": {
+              "mae": 420.2324525444646,
+              "gain": -21.175606157557706,
+              "harm": 21.175606157557706,
+              "help": 0,
+              "changed": 24,
+              "cuts": 0,
+              "worse": 24,
+              "better": 0,
+              "severe": 2,
+              "major": 0,
+              "small": 22,
+              "smallHarm": 15.076514932491602,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 386.1320693772112,
+              "gain": 12.924777009695681,
+              "harm": 13.193025496438759,
+              "help": 26.11780250613444,
+              "changed": 63,
+              "cuts": 39,
+              "worse": 24,
+              "better": 39,
+              "severe": 0,
+              "major": 0,
+              "small": 24,
+              "smallHarm": 13.193025496438759,
+              "further": 0,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 372.93904388077254,
+              "gain": 26.11780250613444,
+              "harm": 0,
+              "help": 26.11780250613444,
+              "changed": 39,
+              "cuts": 39,
+              "worse": 0,
+              "better": 39,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 412.24987188334563,
+              "gain": -13.193025496438759,
+              "harm": 13.193025496438759,
+              "help": 0,
+              "changed": 24,
+              "cuts": 0,
+              "worse": 24,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 24,
+              "smallHarm": 13.193025496438759,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 373.19119649401034,
+              "gain": 25.865649892896638,
+              "harm": 21.175606157557706,
+              "help": 47.04125605045436,
+              "changed": 63,
+              "cuts": 39,
+              "worse": 24,
+              "better": 39,
+              "severe": 2,
+              "major": 12,
+              "small": 22,
+              "smallHarm": 15.076514932491602,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 42.00823930391346,
+            "minimumOutside": 6
+          },
+          "pace": {
+            "gain": 47.04125605045436,
+            "minimumOutside": 5
+          },
+          "joint": {
+            "gain": 53.958060202801065,
+            "minimumOutside": 5
+          },
+          "history": {
+            "gain": 185.18470433474656,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 363,
+        "start": 279.2674522275362,
+        "required": 68.73427146854364,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 267.81143668385903,
+              "gain": 11.456015543677342,
+              "harm": 22.109688551447178,
+              "help": 33.565704095124524,
+              "changed": 363,
+              "cuts": 194,
+              "worse": 168,
+              "better": 195,
+              "severe": 18,
+              "major": 41,
+              "small": 150,
+              "smallHarm": 15.549841190585214,
+              "further": 1,
+              "tie": null
+            },
+            "down": {
+              "mae": 246.04363403751492,
+              "gain": 33.2238181900214,
+              "harm": 0.07817304081248926,
+              "help": 33.30199123083389,
+              "changed": 194,
+              "cuts": 194,
+              "worse": 1,
+              "better": 193,
+              "severe": 0,
+              "major": 41,
+              "small": 1,
+              "smallHarm": 0.07817304081248926,
+              "further": 1,
+              "tie": null
+            },
+            "up": {
+              "mae": 301.0352548738803,
+              "gain": -21.76780264634406,
+              "harm": 22.031515510634694,
+              "help": 0.26371286429063456,
+              "changed": 169,
+              "cuts": 0,
+              "worse": 167,
+              "better": 2,
+              "severe": 18,
+              "major": 0,
+              "small": 149,
+              "smallHarm": 15.471668149772725,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 273.47592319444817,
+              "gain": 5.7915290330882065,
+              "harm": 15.220824468153438,
+              "help": 21.01235350124164,
+              "changed": 363,
+              "cuts": 194,
+              "worse": 166,
+              "better": 197,
+              "severe": 0,
+              "major": 0,
+              "small": 166,
+              "smallHarm": 15.220824468153438,
+              "further": 1,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 258.56617765339684,
+              "gain": 20.70127457413956,
+              "harm": 0.07817304081248926,
+              "help": 20.779447614952048,
+              "changed": 194,
+              "cuts": 194,
+              "worse": 1,
+              "better": 193,
+              "severe": 0,
+              "major": 0,
+              "small": 1,
+              "smallHarm": 0.07817304081248926,
+              "further": 1,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 294.17719776858735,
+              "gain": -14.909745541051352,
+              "harm": 15.142651427340946,
+              "help": 0.23290588628959413,
+              "changed": 169,
+              "cuts": 0,
+              "worse": 165,
+              "better": 4,
+              "severe": 0,
+              "major": 0,
+              "small": 165,
+              "smallHarm": 15.142651427340946,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 267.7332636430466,
+              "gain": 11.534188584489831,
+              "harm": 22.031515510634694,
+              "help": 33.565704095124524,
+              "changed": 362,
+              "cuts": 193,
+              "worse": 167,
+              "better": 195,
+              "severe": 18,
+              "major": 41,
+              "small": 149,
+              "smallHarm": 15.471668149772725,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 259.13591818063315,
+              "gain": 20.131534046903038,
+              "harm": 20.424178009551188,
+              "help": 40.55571205645421,
+              "changed": 363,
+              "cuts": 210,
+              "worse": 153,
+              "better": 210,
+              "severe": 20,
+              "major": 60,
+              "small": 133,
+              "smallHarm": 13.803916633069708,
+              "further": 1,
+              "tie": null
+            },
+            "down": {
+              "mae": 238.97226951580646,
+              "gain": 40.29518271172974,
+              "harm": 0.01789643210919541,
+              "help": 40.31307914383894,
+              "changed": 210,
+              "cuts": 210,
+              "worse": 1,
+              "better": 209,
+              "severe": 0,
+              "major": 60,
+              "small": 1,
+              "smallHarm": 0.01789643210919541,
+              "further": 1,
+              "tie": null
+            },
+            "up": {
+              "mae": 299.4311008923631,
+              "gain": -20.163648664826702,
+              "harm": 20.406281577441987,
+              "help": 0.24263291261528494,
+              "changed": 153,
+              "cuts": 0,
+              "worse": 152,
+              "better": 1,
+              "severe": 20,
+              "major": 0,
+              "small": 132,
+              "smallHarm": 13.786020200960513,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 270.34120001504675,
+              "gain": 8.926252212489521,
+              "harm": 13.926438996717847,
+              "help": 22.852691209207364,
+              "changed": 363,
+              "cuts": 210,
+              "worse": 150,
+              "better": 213,
+              "severe": 0,
+              "major": 0,
+              "small": 150,
+              "smallHarm": 13.926438996717847,
+              "further": 1,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 256.6655633367277,
+              "gain": 22.60188889080858,
+              "harm": 0.01789643210919541,
+              "help": 22.61978532291777,
+              "changed": 210,
+              "cuts": 210,
+              "worse": 1,
+              "better": 209,
+              "severe": 0,
+              "major": 0,
+              "small": 1,
+              "smallHarm": 0.01789643210919541,
+              "further": 1,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 292.9430889058553,
+              "gain": -13.675636678319055,
+              "harm": 13.908542564608654,
+              "help": 0.23290588628959413,
+              "changed": 153,
+              "cuts": 0,
+              "worse": 149,
+              "better": 4,
+              "severe": 0,
+              "major": 0,
+              "small": 149,
+              "smallHarm": 13.908542564608654,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 259.1180217485239,
+              "gain": 20.14943047901223,
+              "harm": 20.406281577441987,
+              "help": 40.55571205645421,
+              "changed": 362,
+              "cuts": 209,
+              "worse": 152,
+              "better": 210,
+              "severe": 20,
+              "major": 60,
+              "small": 132,
+              "smallHarm": 13.786020200960513,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 33.88225254393673,
+            "minimumOutside": 26
+          },
+          "pace": {
+            "gain": 40.87238874380669,
+            "minimumOutside": 21
+          },
+          "joint": {
+            "gain": 44.964112362845626,
+            "minimumOutside": 18
+          },
+          "history": {
+            "gain": 161.9596542811281,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "midLow": {
+        "n": 2902,
+        "start": 163.98552062184973,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 155.4855881820844,
+              "gain": 8.499932439765663,
+              "harm": 21.023877208428516,
+              "help": 29.5238096481942,
+              "changed": 2902,
+              "cuts": 1558,
+              "worse": 1275,
+              "better": 1627,
+              "severe": 118,
+              "major": 189,
+              "small": 1157,
+              "smallHarm": 15.999134890211451,
+              "further": 159,
+              "tie": null
+            },
+            "down": {
+              "mae": 142.37223861078166,
+              "gain": 21.6132820110681,
+              "harm": 3.264530368950928,
+              "help": 24.8778123800191,
+              "changed": 1558,
+              "cuts": 1558,
+              "worse": 217,
+              "better": 1341,
+              "severe": 17,
+              "major": 163,
+              "small": 200,
+              "smallHarm": 2.5299554240793474,
+              "further": 159,
+              "tie": null
+            },
+            "up": {
+              "mae": 177.09887019315238,
+              "gain": -13.113349571302514,
+              "harm": 17.75934683947761,
+              "help": 4.645997268175107,
+              "changed": 1344,
+              "cuts": 0,
+              "worse": 1058,
+              "better": 286,
+              "severe": 101,
+              "major": 26,
+              "small": 957,
+              "smallHarm": 13.469179466132134,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 157.1793976341356,
+              "gain": 6.806122987714673,
+              "harm": 14.43939706382728,
+              "help": 21.245520051541916,
+              "changed": 2902,
+              "cuts": 1558,
+              "worse": 1231,
+              "better": 1671,
+              "severe": 0,
+              "major": 0,
+              "small": 1231,
+              "smallHarm": 14.43939706382728,
+              "further": 159,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 148.6223800657113,
+              "gain": 15.363140556138555,
+              "harm": 2.1259309364475083,
+              "help": 17.489071492586067,
+              "changed": 1558,
+              "cuts": 1558,
+              "worse": 197,
+              "better": 1361,
+              "severe": 0,
+              "major": 0,
+              "small": 197,
+              "smallHarm": 2.1259309364475083,
+              "further": 159,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 172.54253819027412,
+              "gain": -8.557017568423904,
+              "harm": 12.31346612737978,
+              "help": 3.756448558955872,
+              "changed": 1344,
+              "cuts": 0,
+              "worse": 1034,
+              "better": 310,
+              "severe": 0,
+              "major": 0,
+              "small": 1034,
+              "smallHarm": 12.31346612737978,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 152.6819233901443,
+              "gain": 11.303597231705787,
+              "harm": 18.09349265964458,
+              "help": 29.39708989135036,
+              "changed": 2683,
+              "cuts": 1339,
+              "worse": 1080,
+              "better": 1603,
+              "severe": 105,
+              "major": 189,
+              "small": 975,
+              "smallHarm": 13.620553493586804,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 152.1733572597098,
+              "gain": 11.812163362140042,
+              "harm": 21.503179406485664,
+              "help": 33.31534276862566,
+              "changed": 2902,
+              "cuts": 1612,
+              "worse": 1226,
+              "better": 1676,
+              "severe": 146,
+              "major": 270,
+              "small": 1080,
+              "smallHarm": 15.076085963301512,
+              "further": 152,
+              "tie": null
+            },
+            "down": {
+              "mae": 138.75669140350143,
+              "gain": 25.228829218348217,
+              "harm": 3.2442206733862626,
+              "help": 28.473049891734494,
+              "changed": 1612,
+              "cuts": 1612,
+              "worse": 211,
+              "better": 1401,
+              "severe": 19,
+              "major": 234,
+              "small": 192,
+              "smallHarm": 2.376210029311207,
+              "further": 152,
+              "tie": null
+            },
+            "up": {
+              "mae": 177.40218647805796,
+              "gain": -13.41666585620821,
+              "harm": 18.2589587330994,
+              "help": 4.842292876891198,
+              "changed": 1290,
+              "cuts": 0,
+              "worse": 1015,
+              "better": 275,
+              "severe": 127,
+              "major": 36,
+              "small": 888,
+              "smallHarm": 12.699875933990302,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 154.946856198094,
+              "gain": 9.03866442375592,
+              "harm": 13.783663337400041,
+              "help": 22.82232776115594,
+              "changed": 2902,
+              "cuts": 1612,
+              "worse": 1165,
+              "better": 1737,
+              "severe": 0,
+              "major": 0,
+              "small": 1165,
+              "smallHarm": 13.783663337400041,
+              "further": 152,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 147.17466755631222,
+              "gain": 16.81085306553761,
+              "harm": 2.0043802300040308,
+              "help": 18.815233295541635,
+              "changed": 1612,
+              "cuts": 1612,
+              "worse": 192,
+              "better": 1420,
+              "severe": 0,
+              "major": 0,
+              "small": 192,
+              "smallHarm": 2.0043802300040308,
+              "further": 152,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 171.75770926363165,
+              "gain": -7.772188641781706,
+              "harm": 11.779283107396003,
+              "help": 4.007094465614298,
+              "changed": 1290,
+              "cuts": 0,
+              "worse": 973,
+              "better": 317,
+              "severe": 0,
+              "major": 0,
+              "small": 973,
+              "smallHarm": 11.779283107396003,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 149.3624889422158,
+              "gain": 14.623031679633987,
+              "harm": 18.58574483022375,
+              "help": 33.208776509857714,
+              "changed": 2689,
+              "cuts": 1399,
+              "worse": 1038,
+              "better": 1651,
+              "severe": 130,
+              "major": 270,
+              "small": 908,
+              "smallHarm": 12.89518447756769,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 31.806562129313452,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 36.00205922515634,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 40.10216584889543,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 71.80515676083517,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "midHigh": {
+        "n": 4118,
+        "start": 128.44215265457316,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 121.06726481755142,
+              "gain": 7.374887837021822,
+              "harm": 19.610067978726402,
+              "help": 26.984955815748194,
+              "changed": 4118,
+              "cuts": 2108,
+              "worse": 1892,
+              "better": 2226,
+              "severe": 113,
+              "major": 225,
+              "small": 1779,
+              "smallHarm": 16.156684660347874,
+              "further": 1212,
+              "tie": null
+            },
+            "down": {
+              "mae": 135.27847852212776,
+              "gain": -6.836325867554185,
+              "harm": 14.908676348337593,
+              "help": 8.072350480783435,
+              "changed": 2108,
+              "cuts": 2108,
+              "worse": 1359,
+              "better": 749,
+              "severe": 96,
+              "major": 37,
+              "small": 1263,
+              "smallHarm": 11.944598175961621,
+              "further": 1212,
+              "tie": null
+            },
+            "up": {
+              "mae": 114.23093894999691,
+              "gain": 14.211213704575998,
+              "harm": 4.701391630388745,
+              "help": 18.91260533496475,
+              "changed": 2010,
+              "cuts": 0,
+              "worse": 533,
+              "better": 1477,
+              "severe": 17,
+              "major": 188,
+              "small": 516,
+              "smallHarm": 4.212086484386278,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 122.5340244939449,
+              "gain": 5.908128160628306,
+              "harm": 13.98310164931118,
+              "help": 19.891229809939496,
+              "changed": 4118,
+              "cuts": 2108,
+              "worse": 1827,
+              "better": 2291,
+              "severe": 0,
+              "major": 0,
+              "small": 1827,
+              "smallHarm": 13.98310164931118,
+              "further": 1212,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 132.38726583637438,
+              "gain": -3.945113181800944,
+              "harm": 10.50472790485009,
+              "help": 6.559614723049149,
+              "changed": 2108,
+              "cuts": 2108,
+              "worse": 1324,
+              "better": 784,
+              "severe": 0,
+              "major": 0,
+              "small": 1324,
+              "smallHarm": 10.50472790485009,
+              "further": 1212,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 118.58891131214371,
+              "gain": 9.85324134242926,
+              "harm": 3.4783737444611043,
+              "help": 13.331615086890345,
+              "changed": 2010,
+              "cuts": 0,
+              "worse": 503,
+              "better": 1507,
+              "severe": 0,
+              "major": 0,
+              "small": 503,
+              "smallHarm": 3.4783737444611043,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 106.87268726710842,
+              "gain": 21.569465387464735,
+              "harm": 5.27884917724861,
+              "help": 26.84831456471341,
+              "changed": 2769,
+              "cuts": 759,
+              "worse": 589,
+              "better": 2180,
+              "severe": 21,
+              "major": 225,
+              "small": 568,
+              "smallHarm": 4.663310348640606,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 118.28486158668579,
+              "gain": 10.157291067887378,
+              "harm": 19.982264286137113,
+              "help": 30.13955535402453,
+              "changed": 4118,
+              "cuts": 2061,
+              "worse": 1819,
+              "better": 2299,
+              "severe": 135,
+              "major": 299,
+              "small": 1684,
+              "smallHarm": 15.861490715061882,
+              "further": 1150,
+              "tie": null
+            },
+            "down": {
+              "mae": 134.55294609525308,
+              "gain": -6.110793440679868,
+              "harm": 14.82243300412905,
+              "help": 8.711639563449179,
+              "changed": 2061,
+              "cuts": 2061,
+              "worse": 1307,
+              "better": 754,
+              "severe": 109,
+              "major": 55,
+              "small": 1198,
+              "smallHarm": 11.474115286788464,
+              "further": 1150,
+              "tie": null
+            },
+            "up": {
+              "mae": 112.17406814600605,
+              "gain": 16.268084508567238,
+              "harm": 5.159831282008098,
+              "help": 21.42791579057536,
+              "changed": 2057,
+              "cuts": 0,
+              "worse": 512,
+              "better": 1545,
+              "severe": 26,
+              "major": 244,
+              "small": 486,
+              "smallHarm": 4.387375428273431,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 121.22998317753927,
+              "gain": 7.212169477033984,
+              "harm": 13.773927160418818,
+              "help": 20.986096637452818,
+              "changed": 4118,
+              "cuts": 2061,
+              "worse": 1744,
+              "better": 2374,
+              "severe": 0,
+              "major": 0,
+              "small": 1744,
+              "smallHarm": 13.773927160418818,
+              "further": 1150,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 131.8659984718972,
+              "gain": -3.423845817324246,
+              "harm": 10.26566907035933,
+              "help": 6.841823253035075,
+              "changed": 2061,
+              "cuts": 2061,
+              "worse": 1267,
+              "better": 794,
+              "severe": 0,
+              "major": 0,
+              "small": 1267,
+              "smallHarm": 10.26566907035933,
+              "further": 1150,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 117.80613736021515,
+              "gain": 10.636015294358224,
+              "harm": 3.5082580900594804,
+              "help": 14.144273384417705,
+              "changed": 2057,
+              "cuts": 0,
+              "worse": 477,
+              "better": 1580,
+              "severe": 0,
+              "major": 0,
+              "small": 477,
+              "smallHarm": 3.5082580900594804,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 104.20063936739417,
+              "gain": 24.241513287179195,
+              "harm": 5.777568528901994,
+              "help": 30.019081816081172,
+              "changed": 2831,
+              "cuts": 774,
+              "worse": 575,
+              "better": 2256,
+              "severe": 32,
+              "major": 299,
+              "small": 543,
+              "smallHarm": 4.829784671101137,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 29.321242359588226,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 32.92891220808647,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 36.7646583614832,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 46.19144915014982,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "upper": {
+        "n": 1496,
+        "start": 229.93005184143215,
+        "required": 20.76903525934081,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 222.99248173793723,
+              "gain": 6.937570103494616,
+              "harm": 20.882800677546935,
+              "help": 27.820370781041554,
+              "changed": 1496,
+              "cuts": 713,
+              "worse": 713,
+              "better": 783,
+              "severe": 41,
+              "major": 96,
+              "small": 672,
+              "smallHarm": 17.56186284419964,
+              "further": 677,
+              "tie": null
+            },
+            "down": {
+              "mae": 249.80163804324127,
+              "gain": -19.871586201809276,
+              "harm": 20.446023939696712,
+              "help": 0.5744377378874292,
+              "changed": 713,
+              "cuts": 713,
+              "worse": 690,
+              "better": 23,
+              "severe": 41,
+              "major": 0,
+              "small": 649,
+              "smallHarm": 17.125086106349418,
+              "further": 677,
+              "tie": null
+            },
+            "up": {
+              "mae": 203.12089553612822,
+              "gain": 26.80915630530392,
+              "harm": 0.43677673785023147,
+              "help": 27.245933043154135,
+              "changed": 783,
+              "cuts": 0,
+              "worse": 23,
+              "better": 760,
+              "severe": 0,
+              "major": 96,
+              "small": 23,
+              "smallHarm": 0.43677673785023147,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 226.63566797549365,
+              "gain": 3.294383865938532,
+              "harm": 15.877903767931667,
+              "help": 19.172287633870226,
+              "changed": 1496,
+              "cuts": 713,
+              "worse": 707,
+              "better": 789,
+              "severe": 0,
+              "major": 0,
+              "small": 707,
+              "smallHarm": 15.877903767931667,
+              "further": 677,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 244.91296124837757,
+              "gain": -14.982909406945602,
+              "harm": 15.507877808248962,
+              "help": 0.5249684013033685,
+              "changed": 713,
+              "cuts": 713,
+              "worse": 686,
+              "better": 27,
+              "severe": 0,
+              "major": 0,
+              "small": 686,
+              "smallHarm": 15.507877808248962,
+              "further": 677,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 211.65275856854817,
+              "gain": 18.277293272884155,
+              "harm": 0.37002595968269597,
+              "help": 18.647319232566854,
+              "changed": 783,
+              "cuts": 0,
+              "worse": 21,
+              "better": 762,
+              "severe": 0,
+              "major": 0,
+              "small": 21,
+              "smallHarm": 0.37002595968269597,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 202.67524876303005,
+              "gain": 27.254803078402077,
+              "harm": 0.5561012909652394,
+              "help": 27.81090436936731,
+              "changed": 810,
+              "cuts": 27,
+              "worse": 29,
+              "better": 781,
+              "severe": 0,
+              "major": 96,
+              "small": 29,
+              "smallHarm": 0.5561012909652394,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 222.07456964015012,
+              "gain": 7.855482201282119,
+              "harm": 21.96890655412559,
+              "help": 29.82438875540767,
+              "changed": 1496,
+              "cuts": 713,
+              "worse": 703,
+              "better": 793,
+              "severe": 52,
+              "major": 113,
+              "small": 651,
+              "smallHarm": 17.443056231012406,
+              "further": 673,
+              "tie": null
+            },
+            "down": {
+              "mae": 251.1013483108388,
+              "gain": -21.171296469406595,
+              "harm": 21.686240682292482,
+              "help": 0.5149442128858783,
+              "changed": 713,
+              "cuts": 713,
+              "worse": 687,
+              "better": 26,
+              "severe": 52,
+              "major": 0,
+              "small": 635,
+              "smallHarm": 17.16039035917931,
+              "further": 673,
+              "tie": null
+            },
+            "up": {
+              "mae": 200.90327317074355,
+              "gain": 29.026778670688703,
+              "harm": 0.282665871833104,
+              "help": 29.309444542521806,
+              "changed": 783,
+              "cuts": 0,
+              "worse": 16,
+              "better": 767,
+              "severe": 0,
+              "major": 113,
+              "small": 16,
+              "smallHarm": 0.282665871833104,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 226.13812481453732,
+              "gain": 3.791927026895218,
+              "harm": 15.833336327279216,
+              "help": 19.62526335417444,
+              "changed": 1496,
+              "cuts": 713,
+              "worse": 696,
+              "better": 800,
+              "severe": 0,
+              "major": 0,
+              "small": 696,
+              "smallHarm": 15.833336327279216,
+              "further": 673,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 244.99618420310617,
+              "gain": -15.066132361674061,
+              "harm": 15.636059797783515,
+              "help": 0.5699274361094655,
+              "changed": 713,
+              "cuts": 713,
+              "worse": 683,
+              "better": 30,
+              "severe": 0,
+              "major": 0,
+              "small": 683,
+              "smallHarm": 15.636059797783515,
+              "further": 673,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 211.07199245286313,
+              "gain": 18.858059388569284,
+              "harm": 0.1972765294956939,
+              "help": 19.05533591806498,
+              "changed": 783,
+              "cuts": 0,
+              "worse": 13,
+              "better": 770,
+              "severe": 0,
+              "major": 0,
+              "small": 13,
+              "smallHarm": 0.1972765294956939,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 200.60749139679243,
+              "gain": 29.322560444639667,
+              "harm": 0.493942351576578,
+              "help": 29.81650279621624,
+              "changed": 814,
+              "cuts": 31,
+              "worse": 22,
+              "better": 792,
+              "severe": 1,
+              "major": 113,
+              "small": 21,
+              "smallHarm": 0.4031178522333134,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 28.152778706208046,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 30.45662463548917,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 35.38305191534083,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 78.78024869209062,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "high": {
+        "n": 1058,
+        "start": 352.1956936914315,
+        "required": 45.23409377351044,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 341.5713436130212,
+              "gain": 10.624350078409998,
+              "harm": 17.066403743394226,
+              "help": 27.69075382180422,
+              "changed": 1058,
+              "cuts": 470,
+              "worse": 470,
+              "better": 588,
+              "severe": 21,
+              "major": 74,
+              "small": 449,
+              "smallHarm": 14.753402214303676,
+              "further": 469,
+              "tie": null
+            },
+            "down": {
+              "mae": 369.26209743482576,
+              "gain": -17.066403743394226,
+              "harm": 17.066403743394226,
+              "help": 0,
+              "changed": 470,
+              "cuts": 470,
+              "worse": 470,
+              "better": 0,
+              "severe": 21,
+              "major": 0,
+              "small": 449,
+              "smallHarm": 14.753402214303676,
+              "further": 469,
+              "tie": null
+            },
+            "up": {
+              "mae": 324.5049398696269,
+              "gain": 27.69075382180422,
+              "harm": 0,
+              "help": 27.69075382180422,
+              "changed": 588,
+              "cuts": 0,
+              "worse": 0,
+              "better": 588,
+              "severe": 0,
+              "major": 74,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 346.6815658320313,
+              "gain": 5.51412785940025,
+              "harm": 13.537179410107182,
+              "help": 19.051307269507433,
+              "changed": 1058,
+              "cuts": 470,
+              "worse": 470,
+              "better": 588,
+              "severe": 0,
+              "major": 0,
+              "small": 470,
+              "smallHarm": 13.537179410107182,
+              "further": 469,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 365.732873101539,
+              "gain": -13.537179410107182,
+              "harm": 13.537179410107182,
+              "help": 0,
+              "changed": 470,
+              "cuts": 470,
+              "worse": 470,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 470,
+              "smallHarm": 13.537179410107182,
+              "further": 469,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 333.14438642192414,
+              "gain": 19.051307269507433,
+              "harm": 0,
+              "help": 19.051307269507433,
+              "changed": 588,
+              "cuts": 0,
+              "worse": 0,
+              "better": 588,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 324.5049398696269,
+              "gain": 27.69075382180422,
+              "harm": 0,
+              "help": 27.69075382180422,
+              "changed": 588,
+              "cuts": 0,
+              "worse": 0,
+              "better": 588,
+              "severe": 0,
+              "major": 74,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 341.2802145014949,
+              "gain": 10.915479189936352,
+              "harm": 18.720519225261043,
+              "help": 29.635998415197417,
+              "changed": 1058,
+              "cuts": 468,
+              "worse": 468,
+              "better": 590,
+              "severe": 25,
+              "major": 81,
+              "small": 443,
+              "smallHarm": 15.800917243713032,
+              "further": 467,
+              "tie": null
+            },
+            "down": {
+              "mae": 370.9162129166924,
+              "gain": -18.720519225261043,
+              "harm": 18.720519225261043,
+              "help": 0,
+              "changed": 468,
+              "cuts": 468,
+              "worse": 468,
+              "better": 0,
+              "severe": 25,
+              "major": 0,
+              "small": 443,
+              "smallHarm": 15.800917243713032,
+              "further": 467,
+              "tie": null
+            },
+            "up": {
+              "mae": 322.55969527623427,
+              "gain": 29.635998415197417,
+              "harm": 0,
+              "help": 29.635998415197417,
+              "changed": 590,
+              "cuts": 0,
+              "worse": 0,
+              "better": 590,
+              "severe": 0,
+              "major": 81,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 347.387180058011,
+              "gain": 4.808513633420507,
+              "harm": 14.567471539405696,
+              "help": 19.37598517282621,
+              "changed": 1058,
+              "cuts": 468,
+              "worse": 468,
+              "better": 590,
+              "severe": 0,
+              "major": 0,
+              "small": 468,
+              "smallHarm": 14.567471539405696,
+              "further": 467,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 366.7631652308374,
+              "gain": -14.567471539405696,
+              "harm": 14.567471539405696,
+              "help": 0,
+              "changed": 468,
+              "cuts": 468,
+              "worse": 468,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 468,
+              "smallHarm": 14.567471539405696,
+              "further": 467,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 332.81970851860547,
+              "gain": 19.37598517282621,
+              "harm": 0,
+              "help": 19.37598517282621,
+              "changed": 590,
+              "cuts": 0,
+              "worse": 0,
+              "better": 590,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 322.55969527623427,
+              "gain": 29.635998415197417,
+              "harm": 0,
+              "help": 29.635998415197417,
+              "changed": 590,
+              "cuts": 0,
+              "worse": 0,
+              "better": 590,
+              "severe": 0,
+              "major": 81,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 27.6917781361571,
+            "minimumOutside": 31
+          },
+          "pace": {
+            "gain": 29.6370227295503,
+            "minimumOutside": 28
+          },
+          "joint": {
+            "gain": 34.78393420799417,
+            "minimumOutside": 18
+          },
+          "history": {
+            "gain": 102.5359684977493,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "general": {
+        "n": 10000,
+        "start": 184.79238334374273,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 176.58196404958088,
+              "gain": 8.210419294161845,
+              "harm": 20.04449126012756,
+              "help": 28.25491055428942,
+              "changed": 10000,
+              "cuts": 5083,
+              "worse": 4541,
+              "better": 5459,
+              "severe": 314,
+              "major": 637,
+              "small": 4227,
+              "smallHarm": 16.13374481241516,
+              "further": 2518,
+              "tie": null
+            },
+            "down": {
+              "mae": 184.6431462003189,
+              "gain": 0.1492371434238232,
+              "harm": 11.95394801212622,
+              "help": 12.103185155550051,
+              "changed": 5083,
+              "cuts": 5083,
+              "worse": 2737,
+              "better": 2346,
+              "severe": 175,
+              "major": 253,
+              "small": 2562,
+              "smallHarm": 9.778639110093527,
+              "further": 2518,
+              "tie": null
+            },
+            "up": {
+              "mae": 176.73120119300455,
+              "gain": 8.061182150738011,
+              "harm": 8.090543248001376,
+              "help": 16.151725398739394,
+              "changed": 4917,
+              "cuts": 0,
+              "worse": 1804,
+              "better": 3113,
+              "severe": 139,
+              "major": 384,
+              "small": 1665,
+              "smallHarm": 6.355105702321637,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 179.02737241401442,
+              "gain": 5.765010929728186,
+              "harm": 14.395009353516807,
+              "help": 20.16002028324501,
+              "changed": 10000,
+              "cuts": 5083,
+              "worse": 4424,
+              "better": 5576,
+              "severe": 0,
+              "major": 0,
+              "small": 4424,
+              "smallHarm": 14.395009353516807,
+              "further": 2518,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 184.72400716712582,
+              "gain": 0.06837617661713218,
+              "harm": 8.69784189205922,
+              "help": 8.766218068676343,
+              "changed": 5083,
+              "cuts": 5083,
+              "worse": 2678,
+              "better": 2405,
+              "severe": 0,
+              "major": 0,
+              "small": 2678,
+              "smallHarm": 8.69784189205922,
+              "further": 2518,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 179.09574859063144,
+              "gain": 5.696634753111041,
+              "harm": 5.697167461457586,
+              "help": 11.39380221456864,
+              "changed": 4917,
+              "cuts": 0,
+              "worse": 1746,
+              "better": 3171,
+              "severe": 0,
+              "major": 0,
+              "small": 1746,
+              "smallHarm": 5.697167461457586,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 165.07509224120858,
+              "gain": 19.717291102534105,
+              "harm": 8.443160335956728,
+              "help": 28.16045143849075,
+              "changed": 7275,
+              "cuts": 2358,
+              "worse": 1888,
+              "better": 5387,
+              "severe": 147,
+              "major": 637,
+              "small": 1741,
+              "smallHarm": 6.602699385534924,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 173.95795495845934,
+              "gain": 10.834428385283973,
+              "harm": 20.610902431862584,
+              "help": 31.44533081714652,
+              "changed": 10000,
+              "cuts": 5103,
+              "worse": 4393,
+              "better": 5607,
+              "severe": 380,
+              "major": 835,
+              "small": 4013,
+              "smallHarm": 15.784124497412042,
+              "further": 2443,
+              "tie": null
+            },
+            "down": {
+              "mae": 183.37618368375286,
+              "gain": 1.4161996599904965,
+              "harm": 12.270892931106166,
+              "help": 13.687092591096668,
+              "changed": 5103,
+              "cuts": 5103,
+              "worse": 2674,
+              "better": 2429,
+              "severe": 205,
+              "major": 361,
+              "small": 2469,
+              "smallHarm": 9.654197908209232,
+              "further": 2443,
+              "tie": null
+            },
+            "up": {
+              "mae": 175.37415461844907,
+              "gain": 9.418228725293488,
+              "harm": 8.34000950075635,
+              "help": 17.75823822604984,
+              "changed": 4897,
+              "cuts": 0,
+              "worse": 1719,
+              "better": 3178,
+              "severe": 175,
+              "major": 474,
+              "small": 1544,
+              "smallHarm": 6.129926589202769,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 177.7179294612126,
+              "gain": 7.074453882530416,
+              "harm": 14.170673704812492,
+              "help": 21.245127587342925,
+              "changed": 10000,
+              "cuts": 5103,
+              "worse": 4247,
+              "better": 5753,
+              "severe": 0,
+              "major": 0,
+              "small": 4247,
+              "smallHarm": 14.170673704812492,
+              "further": 2443,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 184.1339546593488,
+              "gain": 0.6584286843943266,
+              "harm": 8.690116341024254,
+              "help": 9.348545025418572,
+              "changed": 5103,
+              "cuts": 5103,
+              "worse": 2611,
+              "better": 2492,
+              "severe": 0,
+              "major": 0,
+              "small": 2611,
+              "smallHarm": 8.690116341024254,
+              "further": 2443,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 178.37635814560647,
+              "gain": 6.416025198136086,
+              "harm": 5.4805573637882325,
+              "help": 11.89658256192433,
+              "changed": 4897,
+              "cuts": 0,
+              "worse": 1636,
+              "better": 3261,
+              "severe": 0,
+              "major": 0,
+              "small": 1636,
+              "smallHarm": 5.4805573637882325,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 162.14960278309357,
+              "gain": 22.64278056064961,
+              "harm": 8.72083398578237,
+              "help": 31.363614546431922,
+              "changed": 7349,
+              "cuts": 2452,
+              "worse": 1811,
+              "better": 5538,
+              "severe": 185,
+              "major": 835,
+              "small": 1626,
+              "smallHarm": 6.3868088710132485,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 29.940775429818896,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 33.47985930920405,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 37.72291270639798,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 69.53912501113875,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "under2000": {
+        "n": 8942,
+        "start": 164.98555015789424,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 157.06074244612276,
+              "gain": 7.924807711771493,
+              "harm": 20.39685276680436,
+              "help": 28.321660478575858,
+              "changed": 8942,
+              "cuts": 4613,
+              "worse": 4071,
+              "better": 4871,
+              "severe": 293,
+              "major": 563,
+              "small": 3778,
+              "smallHarm": 16.297064256477128,
+              "further": 2049,
+              "tie": null
+            },
+            "down": {
+              "mae": 162.79939196120992,
+              "gain": 2.186158196684111,
+              "harm": 11.349052221063648,
+              "help": 13.535210417747765,
+              "changed": 4613,
+              "cuts": 4613,
+              "worse": 2267,
+              "better": 2346,
+              "severe": 154,
+              "major": 253,
+              "small": 2113,
+              "smallHarm": 9.19003484211608,
+              "further": 2049,
+              "tie": null
+            },
+            "up": {
+              "mae": 159.24690064280725,
+              "gain": 5.7386495150873955,
+              "harm": 9.047800545740747,
+              "help": 14.786450060828123,
+              "changed": 4329,
+              "cuts": 0,
+              "worse": 1804,
+              "better": 2525,
+              "severe": 139,
+              "major": 310,
+              "small": 1665,
+              "smallHarm": 7.107029414361035,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 159.19085523259437,
+              "gain": 5.794694925300422,
+              "harm": 14.496506119355258,
+              "help": 20.291201044655665,
+              "changed": 8942,
+              "cuts": 4613,
+              "worse": 3954,
+              "better": 4988,
+              "severe": 0,
+              "major": 0,
+              "small": 3954,
+              "smallHarm": 14.496506119355258,
+              "further": 2049,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 163.30739117980625,
+              "gain": 1.678158978088204,
+              "harm": 8.12526091530963,
+              "help": 9.803419893397834,
+              "changed": 4613,
+              "cuts": 4613,
+              "worse": 2208,
+              "better": 2405,
+              "severe": 0,
+              "major": 0,
+              "small": 2208,
+              "smallHarm": 8.12526091530963,
+              "further": 2049,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 160.86901421068245,
+              "gain": 4.11653594721222,
+              "harm": 6.371245204045612,
+              "help": 10.487781151257836,
+              "changed": 4329,
+              "cuts": 0,
+              "worse": 1746,
+              "better": 2583,
+              "severe": 0,
+              "major": 0,
+              "small": 1746,
+              "smallHarm": 6.371245204045612,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 146.2116636132877,
+              "gain": 18.77388654460654,
+              "harm": 9.44213859981741,
+              "help": 28.21602514442393,
+              "changed": 6687,
+              "cuts": 2358,
+              "worse": 1888,
+              "better": 4799,
+              "severe": 147,
+              "major": 563,
+              "small": 1741,
+              "smallHarm": 7.383917899278599,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 154.1607115457398,
+              "gain": 10.824838612154718,
+              "harm": 20.83456888596506,
+              "help": 31.659407498119688,
+              "changed": 8942,
+              "cuts": 4635,
+              "worse": 3925,
+              "better": 5017,
+              "severe": 355,
+              "major": 754,
+              "small": 3570,
+              "smallHarm": 15.782137612421353,
+              "further": 1976,
+              "tie": null
+            },
+            "down": {
+              "mae": 161.1868131929841,
+              "gain": 3.7987369649106597,
+              "harm": 11.50778572698898,
+              "help": 15.30652269189965,
+              "changed": 4635,
+              "cuts": 4635,
+              "worse": 2206,
+              "better": 2429,
+              "severe": 180,
+              "major": 361,
+              "small": 2026,
+              "smallHarm": 8.92693006466605,
+              "further": 1976,
+              "tie": null
+            },
+            "up": {
+              "mae": 157.9594485106502,
+              "gain": 7.026101647244,
+              "harm": 9.326783158976012,
+              "help": 16.35288480622001,
+              "changed": 4307,
+              "cuts": 0,
+              "worse": 1719,
+              "better": 2588,
+              "severe": 175,
+              "major": 393,
+              "small": 1544,
+              "smallHarm": 6.855207547755277,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 157.64299464445844,
+              "gain": 7.342555513436062,
+              "harm": 14.12372535891673,
+              "help": 21.46628087235283,
+              "changed": 8942,
+              "cuts": 4635,
+              "worse": 3779,
+              "better": 5163,
+              "severe": 0,
+              "major": 0,
+              "small": 3779,
+              "smallHarm": 14.12372535891673,
+              "further": 1976,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 162.52562265480432,
+              "gain": 2.459927503090417,
+              "harm": 7.994719136831944,
+              "help": 10.454646639922357,
+              "changed": 4635,
+              "cuts": 4635,
+              "worse": 2143,
+              "better": 2492,
+              "severe": 0,
+              "major": 0,
+              "small": 2143,
+              "smallHarm": 7.994719136831944,
+              "further": 1976,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 160.10292214754844,
+              "gain": 4.882628010345647,
+              "harm": 6.129006222084805,
+              "help": 11.011634232430472,
+              "changed": 4307,
+              "cuts": 0,
+              "worse": 1636,
+              "better": 2671,
+              "severe": 0,
+              "major": 0,
+              "small": 1636,
+              "smallHarm": 6.129006222084805,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 143.1701934945962,
+              "gain": 21.815356663298708,
+              "harm": 9.752666054330541,
+              "help": 31.56802271762921,
+              "changed": 6759,
+              "cuts": 2452,
+              "worse": 1811,
+              "better": 4948,
+              "severe": 185,
+              "major": 754,
+              "small": 1626,
+              "smallHarm": 7.1424836401400675,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 30.206872403280517,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 33.934536238445126,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 38.07064691030222,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 65.63500284508694,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "upperAll": {
+        "n": 2554,
+        "start": 280.5788572749868,
+        "required": 30.903738433965145,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 272.11403062745916,
+              "gain": 8.464826647527694,
+              "harm": 19.30185002902165,
+              "help": 27.766676676549338,
+              "changed": 2554,
+              "cuts": 1183,
+              "worse": 1183,
+              "better": 1371,
+              "severe": 62,
+              "major": 170,
+              "small": 1121,
+              "smallHarm": 16.39845198028816,
+              "further": 1146,
+              "tie": null
+            },
+            "down": {
+              "mae": 299.2883906024799,
+              "gain": -18.709533327493247,
+              "harm": 19.046008995417917,
+              "help": 0.3364756679246649,
+              "changed": 1183,
+              "cuts": 1183,
+              "worse": 1160,
+              "better": 23,
+              "severe": 62,
+              "major": 0,
+              "small": 1098,
+              "smallHarm": 16.142610946684417,
+              "further": 1146,
+              "tie": null
+            },
+            "up": {
+              "mae": 253.40449729996575,
+              "gain": 27.174359975020938,
+              "harm": 0.2558410336037378,
+              "help": 27.430201008624667,
+              "changed": 1371,
+              "cuts": 0,
+              "worse": 23,
+              "better": 1348,
+              "severe": 0,
+              "major": 170,
+              "small": 23,
+              "smallHarm": 0.2558410336037378,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 276.3649396795721,
+              "gain": 4.213917595414845,
+              "harm": 14.908253661988718,
+              "help": 19.12217125740354,
+              "changed": 2554,
+              "cuts": 1183,
+              "worse": 1177,
+              "better": 1377,
+              "severe": 0,
+              "major": 0,
+              "small": 1177,
+              "smallHarm": 14.908253661988718,
+              "further": 1146,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 294.9628699173846,
+              "gain": -14.384012642397826,
+              "harm": 14.69151175294984,
+              "help": 0.30749911055201223,
+              "changed": 1183,
+              "cuts": 1183,
+              "worse": 1156,
+              "better": 27,
+              "severe": 0,
+              "major": 0,
+              "small": 1156,
+              "smallHarm": 14.69151175294984,
+              "further": 1146,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 261.98092703717435,
+              "gain": 18.597930237812633,
+              "harm": 0.21674190903888535,
+              "help": 18.81467214685152,
+              "changed": 1371,
+              "cuts": 0,
+              "worse": 21,
+              "better": 1350,
+              "severe": 0,
+              "major": 0,
+              "small": 21,
+              "smallHarm": 0.21674190903888535,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 253.143460662317,
+              "gain": 27.43539661266968,
+              "harm": 0.32573513362725065,
+              "help": 27.76113174629693,
+              "changed": 1398,
+              "cuts": 27,
+              "worse": 29,
+              "better": 1369,
+              "severe": 0,
+              "major": 170,
+              "small": 29,
+              "smallHarm": 0.32573513362725065,
+              "further": 0,
+              "tie": null
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 271.455764731498,
+              "gain": 9.12309254348892,
+              "harm": 20.623255107790936,
+              "help": 29.74634765127988,
+              "changed": 2554,
+              "cuts": 1181,
+              "worse": 1171,
+              "better": 1383,
+              "severe": 77,
+              "major": 194,
+              "small": 1094,
+              "smallHarm": 16.7627966192024,
+              "further": 1140,
+              "tie": null
+            },
+            "down": {
+              "mae": 300.7349139932948,
+              "gain": -20.156056718307916,
+              "harm": 20.45768418208133,
+              "help": 0.30162746377340405,
+              "changed": 1181,
+              "cuts": 1181,
+              "worse": 1155,
+              "better": 26,
+              "severe": 77,
+              "major": 0,
+              "small": 1078,
+              "smallHarm": 16.597225693492796,
+              "further": 1140,
+              "tie": null
+            },
+            "up": {
+              "mae": 251.29970801319018,
+              "gain": 29.279149261796867,
+              "harm": 0.16557092570960202,
+              "help": 29.444720187506473,
+              "changed": 1373,
+              "cuts": 0,
+              "worse": 16,
+              "better": 1357,
+              "severe": 0,
+              "major": 194,
+              "small": 16,
+              "smallHarm": 0.16557092570960202,
+              "further": 0,
+              "tie": null
+            },
+            "step": {
+              "mae": 276.3658070571349,
+              "gain": 4.213050217852058,
+              "harm": 15.308949112882114,
+              "help": 19.521999330734175,
+              "changed": 2554,
+              "cuts": 1181,
+              "worse": 1164,
+              "better": 1390,
+              "severe": 0,
+              "major": 0,
+              "small": 1164,
+              "smallHarm": 15.308949112882114,
+              "further": 1140,
+              "tie": null
+            },
+            "stepDown": {
+              "mae": 295.43841831717765,
+              "gain": -14.859561042190913,
+              "harm": 15.193394810562001,
+              "help": 0.33383376837108863,
+              "changed": 1181,
+              "cuts": 1181,
+              "worse": 1151,
+              "better": 30,
+              "severe": 0,
+              "major": 0,
+              "small": 1151,
+              "smallHarm": 15.193394810562001,
+              "further": 1140,
+              "tie": null
+            },
+            "stepUp": {
+              "mae": 261.5062460149438,
+              "gain": 19.072611260042976,
+              "harm": 0.11555430232010888,
+              "help": 19.18816556236309,
+              "changed": 1373,
+              "cuts": 0,
+              "worse": 13,
+              "better": 1360,
+              "severe": 0,
+              "major": 0,
+              "small": 13,
+              "smallHarm": 0.11555430232010888,
+              "further": 0,
+              "tie": null
+            },
+            "protect": {
+              "mae": 251.12645447605985,
+              "gain": 29.452402798927114,
+              "harm": 0.28932566873866905,
+              "help": 29.74172846766579,
+              "changed": 1404,
+              "cuts": 31,
+              "worse": 22,
+              "better": 1382,
+              "severe": 1,
+              "major": 194,
+              "small": 21,
+              "smallHarm": 0.23612541383752422,
+              "further": 0,
+              "tie": null
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 27.96180822730675,
+            "minimumOutside": 12
+          },
+          "pace": {
+            "gain": 30.117102780953832,
+            "minimumOutside": 3
+          },
+          "joint": {
+            "gain": 35.13486611488169,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 88.62110677916453,
+            "minimumOutside": 0
+          }
+        }
+      }
+    },
+    "checks": {
+      "plain": {
+        "full": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "down": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "up": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "step": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "stepDown": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "stepUp": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "protect": {
+          "retained": false,
+          "losses": [],
+          "unsafe": false
+        }
+      },
+      "pace": {
+        "full": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "down": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "up": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "step": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "stepDown": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "stepUp": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "protect": {
+          "retained": false,
+          "losses": [],
+          "unsafe": false
+        }
+      }
+    }
+  },
+  "grid": {
+    "groups": {
+      "below": {
+        "n": 63,
+        "start": 397.984126984127,
+        "required": 87.63492063492063,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 379.73015873015873,
+              "gain": 18.253968253968253,
+              "harm": 22.22222222222222,
+              "help": 40.476190476190474,
+              "changed": 49,
+              "cuts": 31,
+              "worse": 18,
+              "better": 31,
+              "severe": 6,
+              "major": 17,
+              "small": 12,
+              "smallHarm": 9.523809523809524,
+              "further": 0,
+              "tie": 0
+            },
+            "down": {
+              "mae": 357.5079365079365,
+              "gain": 40.476190476190474,
+              "harm": 0,
+              "help": 40.476190476190474,
+              "changed": 31,
+              "cuts": 31,
+              "worse": 0,
+              "better": 31,
+              "severe": 0,
+              "major": 17,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "up": {
+              "mae": 420.2063492063492,
+              "gain": -22.22222222222222,
+              "harm": 22.22222222222222,
+              "help": 0,
+              "changed": 18,
+              "cuts": 0,
+              "worse": 18,
+              "better": 0,
+              "severe": 6,
+              "major": 0,
+              "small": 12,
+              "smallHarm": 9.523809523809524,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 387.6666666666667,
+              "gain": 10.317460317460318,
+              "harm": 14.285714285714286,
+              "help": 24.603174603174605,
+              "changed": 49,
+              "cuts": 31,
+              "worse": 18,
+              "better": 31,
+              "severe": 0,
+              "major": 0,
+              "small": 18,
+              "smallHarm": 14.285714285714286,
+              "further": 0,
+              "tie": 0
+            },
+            "stepDown": {
+              "mae": 373.3809523809524,
+              "gain": 24.603174603174605,
+              "harm": 0,
+              "help": 24.603174603174605,
+              "changed": 31,
+              "cuts": 31,
+              "worse": 0,
+              "better": 31,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "stepUp": {
+              "mae": 412.26984126984127,
+              "gain": -14.285714285714286,
+              "harm": 14.285714285714286,
+              "help": 0,
+              "changed": 18,
+              "cuts": 0,
+              "worse": 18,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 18,
+              "smallHarm": 14.285714285714286,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 379.73015873015873,
+              "gain": 18.253968253968253,
+              "harm": 22.22222222222222,
+              "help": 40.476190476190474,
+              "changed": 49,
+              "cuts": 31,
+              "worse": 18,
+              "better": 31,
+              "severe": 6,
+              "major": 17,
+              "small": 12,
+              "smallHarm": 9.523809523809524,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 371.7936507936508,
+              "gain": 26.19047619047619,
+              "harm": 19.841269841269842,
+              "help": 46.03174603174603,
+              "changed": 48,
+              "cuts": 32,
+              "worse": 16,
+              "better": 32,
+              "severe": 6,
+              "major": 20,
+              "small": 10,
+              "smallHarm": 7.936507936507937,
+              "further": 0,
+              "tie": 0
+            },
+            "down": {
+              "mae": 351.95238095238096,
+              "gain": 46.03174603174603,
+              "harm": 0,
+              "help": 46.03174603174603,
+              "changed": 32,
+              "cuts": 32,
+              "worse": 0,
+              "better": 32,
+              "severe": 0,
+              "major": 20,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "up": {
+              "mae": 417.8253968253968,
+              "gain": -19.841269841269842,
+              "harm": 19.841269841269842,
+              "help": 0,
+              "changed": 16,
+              "cuts": 0,
+              "worse": 16,
+              "better": 0,
+              "severe": 6,
+              "major": 0,
+              "small": 10,
+              "smallHarm": 7.936507936507937,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 385.2857142857143,
+              "gain": 12.698412698412698,
+              "harm": 12.698412698412698,
+              "help": 25.396825396825395,
+              "changed": 48,
+              "cuts": 32,
+              "worse": 16,
+              "better": 32,
+              "severe": 0,
+              "major": 0,
+              "small": 16,
+              "smallHarm": 12.698412698412698,
+              "further": 0,
+              "tie": 0
+            },
+            "stepDown": {
+              "mae": 372.58730158730157,
+              "gain": 25.396825396825395,
+              "harm": 0,
+              "help": 25.396825396825395,
+              "changed": 32,
+              "cuts": 32,
+              "worse": 0,
+              "better": 32,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "stepUp": {
+              "mae": 410.6825396825397,
+              "gain": -12.698412698412698,
+              "harm": 12.698412698412698,
+              "help": 0,
+              "changed": 16,
+              "cuts": 0,
+              "worse": 16,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 16,
+              "smallHarm": 12.698412698412698,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 371.7936507936508,
+              "gain": 26.19047619047619,
+              "harm": 19.841269841269842,
+              "help": 46.03174603174603,
+              "changed": 48,
+              "cuts": 32,
+              "worse": 16,
+              "better": 32,
+              "severe": 6,
+              "major": 20,
+              "small": 10,
+              "smallHarm": 7.936507936507937,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 40.476190476190474,
+            "minimumOutside": 6
+          },
+          "pace": {
+            "gain": 46.03174603174603,
+            "minimumOutside": 5
+          },
+          "joint": {
+            "gain": 52.38095238095238,
+            "minimumOutside": 5
+          },
+          "history": {
+            "gain": 180.15873015873015,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "lower": {
+        "n": 363,
+        "start": 277.58953168044076,
+        "required": 67.47107438016528,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 267.6115702479339,
+              "gain": 9.977961432506888,
+              "harm": 22.859504132231404,
+              "help": 32.837465564738295,
+              "changed": 272,
+              "cuts": 153,
+              "worse": 118,
+              "better": 154,
+              "severe": 36,
+              "major": 65,
+              "small": 82,
+              "smallHarm": 11.289256198347108,
+              "further": 0,
+              "tie": 1
+            },
+            "down": {
+              "mae": 245.099173553719,
+              "gain": 32.490358126721766,
+              "harm": 0.12672176308539945,
+              "help": 32.617079889807165,
+              "changed": 153,
+              "cuts": 153,
+              "worse": 1,
+              "better": 152,
+              "severe": 0,
+              "major": 65,
+              "small": 1,
+              "smallHarm": 0.12672176308539945,
+              "further": 0,
+              "tie": 1
+            },
+            "up": {
+              "mae": 300.10192837465564,
+              "gain": -22.512396694214875,
+              "harm": 22.732782369146005,
+              "help": 0.22038567493112948,
+              "changed": 119,
+              "cuts": 0,
+              "worse": 117,
+              "better": 2,
+              "severe": 36,
+              "major": 0,
+              "small": 81,
+              "smallHarm": 11.162534435261708,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 272.42148760330576,
+              "gain": 5.1680440771349865,
+              "harm": 16.005509641873278,
+              "help": 21.173553719008265,
+              "changed": 272,
+              "cuts": 153,
+              "worse": 117,
+              "better": 155,
+              "severe": 0,
+              "major": 0,
+              "small": 117,
+              "smallHarm": 16.005509641873278,
+              "further": 0,
+              "tie": 1
+            },
+            "stepDown": {
+              "mae": 256.77961432506885,
+              "gain": 20.8099173553719,
+              "harm": 0.12672176308539945,
+              "help": 20.9366391184573,
+              "changed": 153,
+              "cuts": 153,
+              "worse": 1,
+              "better": 152,
+              "severe": 0,
+              "major": 0,
+              "small": 1,
+              "smallHarm": 0.12672176308539945,
+              "further": 0,
+              "tie": 1
+            },
+            "stepUp": {
+              "mae": 293.2314049586777,
+              "gain": -15.641873278236915,
+              "harm": 15.878787878787879,
+              "help": 0.2369146005509642,
+              "changed": 119,
+              "cuts": 0,
+              "worse": 116,
+              "better": 3,
+              "severe": 0,
+              "major": 0,
+              "small": 116,
+              "smallHarm": 15.878787878787879,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 267.4848484848485,
+              "gain": 10.104683195592287,
+              "harm": 22.732782369146005,
+              "help": 32.837465564738295,
+              "changed": 271,
+              "cuts": 152,
+              "worse": 117,
+              "better": 154,
+              "severe": 36,
+              "major": 65,
+              "small": 81,
+              "smallHarm": 11.162534435261708,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 258.96143250688704,
+              "gain": 18.628099173553718,
+              "harm": 20.52892561983471,
+              "help": 39.15702479338843,
+              "changed": 267,
+              "cuts": 162,
+              "worse": 103,
+              "better": 164,
+              "severe": 37,
+              "major": 85,
+              "small": 66,
+              "smallHarm": 9.234159779614325,
+              "further": 0,
+              "tie": 0
+            },
+            "down": {
+              "mae": 238.63636363636363,
+              "gain": 38.95316804407714,
+              "harm": 0,
+              "help": 38.95316804407714,
+              "changed": 162,
+              "cuts": 162,
+              "worse": 0,
+              "better": 162,
+              "severe": 0,
+              "major": 85,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "up": {
+              "mae": 297.91460055096417,
+              "gain": -20.325068870523417,
+              "harm": 20.52892561983471,
+              "help": 0.20385674931129477,
+              "changed": 105,
+              "cuts": 0,
+              "worse": 103,
+              "better": 2,
+              "severe": 37,
+              "major": 0,
+              "small": 66,
+              "smallHarm": 9.234159779614325,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 268.9889807162534,
+              "gain": 8.600550964187327,
+              "harm": 13.950413223140496,
+              "help": 22.550964187327825,
+              "changed": 267,
+              "cuts": 162,
+              "worse": 102,
+              "better": 165,
+              "severe": 0,
+              "major": 0,
+              "small": 102,
+              "smallHarm": 13.950413223140496,
+              "further": 0,
+              "tie": 0
+            },
+            "stepDown": {
+              "mae": 255.27548209366392,
+              "gain": 22.31404958677686,
+              "harm": 0,
+              "help": 22.31404958677686,
+              "changed": 162,
+              "cuts": 162,
+              "worse": 0,
+              "better": 162,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "stepUp": {
+              "mae": 291.3030303030303,
+              "gain": -13.713498622589531,
+              "harm": 13.950413223140496,
+              "help": 0.2369146005509642,
+              "changed": 105,
+              "cuts": 0,
+              "worse": 102,
+              "better": 3,
+              "severe": 0,
+              "major": 0,
+              "small": 102,
+              "smallHarm": 13.950413223140496,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 258.96143250688704,
+              "gain": 18.628099173553718,
+              "harm": 20.52892561983471,
+              "help": 39.15702479338843,
+              "changed": 267,
+              "cuts": 162,
+              "worse": 103,
+              "better": 164,
+              "severe": 37,
+              "major": 85,
+              "small": 66,
+              "smallHarm": 9.234159779614325,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 32.870523415977964,
+            "minimumOutside": 26
+          },
+          "pace": {
+            "gain": 39.1900826446281,
+            "minimumOutside": 22
+          },
+          "joint": {
+            "gain": 43.201101928374655,
+            "minimumOutside": 19
+          },
+          "history": {
+            "gain": 155.96143250688706,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "midLow": {
+        "n": 2902,
+        "start": 164.10578911095797,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 155.45727084769123,
+              "gain": 8.648518263266713,
+              "harm": 20.993108201240524,
+              "help": 29.641626464507237,
+              "changed": 2178,
+              "cuts": 1192,
+              "worse": 931,
+              "better": 1245,
+              "severe": 267,
+              "major": 403,
+              "small": 664,
+              "smallHarm": 10.9276361130255,
+              "further": 101,
+              "tie": 72
+            },
+            "down": {
+              "mae": 142.01619572708478,
+              "gain": 22.08959338387319,
+              "harm": 3.1922811853893864,
+              "help": 25.281874569262577,
+              "changed": 1192,
+              "cuts": 1192,
+              "worse": 160,
+              "better": 1031,
+              "severe": 30,
+              "major": 355,
+              "small": 130,
+              "smallHarm": 2.018607856650586,
+              "further": 101,
+              "tie": 72
+            },
+            "up": {
+              "mae": 177.54686423156443,
+              "gain": -13.44107512060648,
+              "harm": 17.800827015851137,
+              "help": 4.359751895244659,
+              "changed": 986,
+              "cuts": 0,
+              "worse": 771,
+              "better": 214,
+              "severe": 237,
+              "major": 48,
+              "small": 534,
+              "smallHarm": 8.909028256374913,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 157.0051688490696,
+              "gain": 7.100620261888353,
+              "harm": 14.458993797381117,
+              "help": 21.55961405926947,
+              "changed": 2178,
+              "cuts": 1192,
+              "worse": 884,
+              "better": 1292,
+              "severe": 0,
+              "major": 0,
+              "small": 884,
+              "smallHarm": 14.458993797381117,
+              "further": 101,
+              "tie": 72
+            },
+            "stepDown": {
+              "mae": 148.2815299793246,
+              "gain": 15.824259131633356,
+              "harm": 2.0737422467263955,
+              "help": 17.89800137835975,
+              "changed": 1192,
+              "cuts": 1192,
+              "worse": 140,
+              "better": 1050,
+              "severe": 0,
+              "major": 0,
+              "small": 140,
+              "smallHarm": 2.0737422467263955,
+              "further": 101,
+              "tie": 72
+            },
+            "stepUp": {
+              "mae": 172.82942798070297,
+              "gain": -8.723638869745004,
+              "harm": 12.38525155065472,
+              "help": 3.6616126809097174,
+              "changed": 986,
+              "cuts": 0,
+              "worse": 744,
+              "better": 242,
+              "severe": 0,
+              "major": 0,
+              "small": 744,
+              "smallHarm": 12.38525155065472,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 152.5565127498277,
+              "gain": 11.549276361130255,
+              "harm": 18.092350103376983,
+              "help": 29.641626464507237,
+              "changed": 2036,
+              "cuts": 1050,
+              "worse": 790,
+              "better": 1245,
+              "severe": 240,
+              "major": 403,
+              "small": 550,
+              "smallHarm": 9.06685044796692,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 152.3015161957271,
+              "gain": 11.804272915230875,
+              "harm": 21.172984148862852,
+              "help": 32.97725706409373,
+              "changed": 2200,
+              "cuts": 1253,
+              "worse": 888,
+              "better": 1306,
+              "severe": 294,
+              "major": 476,
+              "small": 594,
+              "smallHarm": 9.73328738800827,
+              "further": 90,
+              "tie": 76
+            },
+            "down": {
+              "mae": 138.9024810475534,
+              "gain": 25.20330806340455,
+              "harm": 3.19710544452102,
+              "help": 28.400413507925567,
+              "changed": 1253,
+              "cuts": 1253,
+              "worse": 152,
+              "better": 1099,
+              "severe": 35,
+              "major": 419,
+              "small": 117,
+              "smallHarm": 1.784975878704342,
+              "further": 90,
+              "tie": 76
+            },
+            "up": {
+              "mae": 177.50482425913162,
+              "gain": -13.399035148173674,
+              "harm": 17.975878704341834,
+              "help": 4.57684355616816,
+              "changed": 947,
+              "cuts": 0,
+              "worse": 736,
+              "better": 207,
+              "severe": 259,
+              "major": 57,
+              "small": 477,
+              "smallHarm": 7.948311509303928,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 154.7935906271537,
+              "gain": 9.312198483804274,
+              "harm": 13.483804272915231,
+              "help": 22.796002756719503,
+              "changed": 2200,
+              "cuts": 1253,
+              "worse": 830,
+              "better": 1368,
+              "severe": 0,
+              "major": 0,
+              "small": 830,
+              "smallHarm": 13.483804272915231,
+              "further": 90,
+              "tie": 76
+            },
+            "stepDown": {
+              "mae": 147.01619572708478,
+              "gain": 17.08959338387319,
+              "harm": 1.9496898690558235,
+              "help": 19.039283252929014,
+              "changed": 1253,
+              "cuts": 1253,
+              "worse": 134,
+              "better": 1118,
+              "severe": 0,
+              "major": 0,
+              "small": 134,
+              "smallHarm": 1.9496898690558235,
+              "further": 90,
+              "tie": 76
+            },
+            "stepUp": {
+              "mae": 171.88318401102688,
+              "gain": -7.777394900068918,
+              "harm": 11.534114403859407,
+              "help": 3.7567195037904892,
+              "changed": 947,
+              "cuts": 0,
+              "worse": 696,
+              "better": 250,
+              "severe": 0,
+              "major": 0,
+              "small": 696,
+              "smallHarm": 11.534114403859407,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 149.3697450034459,
+              "gain": 14.736044107512061,
+              "harm": 18.241212956581666,
+              "help": 32.97725706409373,
+              "changed": 2065,
+              "cuts": 1118,
+              "worse": 754,
+              "better": 1306,
+              "severe": 261,
+              "major": 476,
+              "small": 493,
+              "smallHarm": 8.122674017918676,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 30.88352860096485,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 34.45210199862164,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 38.53756030323915,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 67.30186078566506,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "midHigh": {
+        "n": 4118,
+        "start": 129.40335114133075,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 121.93953375424964,
+              "gain": 7.463817387081107,
+              "harm": 19.377853326857696,
+              "help": 26.841670713938804,
+              "changed": 2968,
+              "cuts": 1500,
+              "worse": 1313,
+              "better": 1649,
+              "severe": 283,
+              "major": 501,
+              "small": 1030,
+              "smallHarm": 11.729480330257406,
+              "further": 810,
+              "tie": 229
+            },
+            "down": {
+              "mae": 136.1517727051967,
+              "gain": -6.748421563865954,
+              "harm": 14.724623603691112,
+              "help": 7.976202039825158,
+              "changed": 1500,
+              "cuts": 1500,
+              "worse": 958,
+              "better": 540,
+              "severe": 233,
+              "major": 124,
+              "small": 725,
+              "smallHarm": 8.40942204953861,
+              "further": 810,
+              "tie": 229
+            },
+            "up": {
+              "mae": 115.19111219038368,
+              "gain": 14.21223895094706,
+              "harm": 4.653229723166586,
+              "help": 18.865468674113647,
+              "changed": 1468,
+              "cuts": 0,
+              "worse": 355,
+              "better": 1109,
+              "severe": 50,
+              "major": 377,
+              "small": 305,
+              "smallHarm": 3.3200582807187957,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 123.34895580378824,
+              "gain": 6.054395337542497,
+              "harm": 13.7095677513356,
+              "help": 19.763963088878096,
+              "changed": 2968,
+              "cuts": 1500,
+              "worse": 1237,
+              "better": 1724,
+              "severe": 0,
+              "major": 0,
+              "small": 1237,
+              "smallHarm": 13.7095677513356,
+              "further": 810,
+              "tie": 229
+            },
+            "stepDown": {
+              "mae": 133.25667799902865,
+              "gain": -3.8533268576979114,
+              "harm": 10.343370568237008,
+              "help": 6.490043710539097,
+              "changed": 1500,
+              "cuts": 1500,
+              "worse": 906,
+              "better": 591,
+              "severe": 0,
+              "major": 0,
+              "small": 906,
+              "smallHarm": 10.343370568237008,
+              "further": 810,
+              "tie": 229
+            },
+            "stepUp": {
+              "mae": 119.49562894609033,
+              "gain": 9.907722195240408,
+              "harm": 3.3661971830985915,
+              "help": 13.273919378339,
+              "changed": 1468,
+              "cuts": 0,
+              "worse": 331,
+              "better": 1133,
+              "severe": 0,
+              "major": 0,
+              "small": 331,
+              "smallHarm": 3.3661971830985915,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 107.7229237493929,
+              "gain": 21.680427391937833,
+              "harm": 5.1612433220009715,
+              "help": 26.841670713938804,
+              "changed": 2059,
+              "cuts": 591,
+              "worse": 406,
+              "better": 1649,
+              "severe": 52,
+              "major": 501,
+              "small": 354,
+              "smallHarm": 3.761534725594949,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 119.00801359883438,
+              "gain": 10.395337542496357,
+              "harm": 19.89849441476445,
+              "help": 30.293831957260807,
+              "changed": 3087,
+              "cuts": 1540,
+              "worse": 1323,
+              "better": 1753,
+              "severe": 311,
+              "major": 606,
+              "small": 1012,
+              "smallHarm": 11.54832442933463,
+              "further": 802,
+              "tie": 236
+            },
+            "down": {
+              "mae": 135.6121903836814,
+              "gain": -6.208839242350655,
+              "harm": 14.891209324915007,
+              "help": 8.682370082564352,
+              "changed": 1540,
+              "cuts": 1540,
+              "worse": 960,
+              "better": 574,
+              "severe": 241,
+              "major": 145,
+              "small": 719,
+              "smallHarm": 8.373482272948033,
+              "further": 802,
+              "tie": 236
+            },
+            "up": {
+              "mae": 112.79917435648373,
+              "gain": 16.604176784847013,
+              "harm": 5.007285089849441,
+              "help": 21.611461874696456,
+              "changed": 1547,
+              "cuts": 0,
+              "worse": 363,
+              "better": 1179,
+              "severe": 70,
+              "major": 461,
+              "small": 293,
+              "smallHarm": 3.1748421563865956,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 121.90650801359884,
+              "gain": 7.496843127731909,
+              "harm": 13.699854298203011,
+              "help": 21.19669742593492,
+              "changed": 3087,
+              "cuts": 1540,
+              "worse": 1237,
+              "better": 1842,
+              "severe": 0,
+              "major": 0,
+              "small": 1237,
+              "smallHarm": 13.699854298203011,
+              "further": 802,
+              "tie": 236
+            },
+            "stepDown": {
+              "mae": 132.77586206896552,
+              "gain": -3.372510927634774,
+              "harm": 10.304516755706654,
+              "help": 6.93200582807188,
+              "changed": 1540,
+              "cuts": 1540,
+              "worse": 905,
+              "better": 630,
+              "severe": 0,
+              "major": 0,
+              "small": 905,
+              "smallHarm": 10.304516755706654,
+              "further": 802,
+              "tie": 236
+            },
+            "stepUp": {
+              "mae": 118.53399708596406,
+              "gain": 10.869354055366683,
+              "harm": 3.3953375424963577,
+              "help": 14.26469159786304,
+              "changed": 1547,
+              "cuts": 0,
+              "worse": 332,
+              "better": 1212,
+              "severe": 0,
+              "major": 0,
+              "small": 332,
+              "smallHarm": 3.3953375424963577,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 104.70883924235065,
+              "gain": 24.69451189898009,
+              "harm": 5.5993200582807185,
+              "help": 30.293831957260807,
+              "changed": 2177,
+              "cuts": 630,
+              "worse": 416,
+              "better": 1753,
+              "severe": 73,
+              "major": 606,
+              "small": 343,
+              "smallHarm": 3.671685284118504,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 27.794560466245752,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 31.610976202039826,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 35.01505585235551,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 43.37591063623118,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "upper": {
+        "n": 1496,
+        "start": 230.32219251336898,
+        "required": 20.86497326203208,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 223.23395721925132,
+              "gain": 7.088235294117647,
+              "harm": 21.02139037433155,
+              "help": 28.109625668449198,
+              "changed": 1067,
+              "cuts": 495,
+              "worse": 487,
+              "better": 580,
+              "severe": 123,
+              "major": 213,
+              "small": 364,
+              "smallHarm": 12.121657754010695,
+              "further": 462,
+              "tie": 34
+            },
+            "down": {
+              "mae": 250.3355614973262,
+              "gain": -20.013368983957218,
+              "harm": 20.60427807486631,
+              "help": 0.5909090909090909,
+              "changed": 495,
+              "cuts": 495,
+              "worse": 474,
+              "better": 21,
+              "severe": 123,
+              "major": 2,
+              "small": 351,
+              "smallHarm": 11.704545454545455,
+              "further": 462,
+              "tie": 34
+            },
+            "up": {
+              "mae": 203.22058823529412,
+              "gain": 27.101604278074866,
+              "harm": 0.41711229946524064,
+              "help": 27.518716577540108,
+              "changed": 572,
+              "cuts": 0,
+              "worse": 13,
+              "better": 559,
+              "severe": 0,
+              "major": 211,
+              "small": 13,
+              "smallHarm": 0.41711229946524064,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 227.06283422459893,
+              "gain": 3.2593582887700534,
+              "harm": 15.945187165775401,
+              "help": 19.204545454545453,
+              "changed": 1067,
+              "cuts": 495,
+              "worse": 484,
+              "better": 583,
+              "severe": 0,
+              "major": 0,
+              "small": 484,
+              "smallHarm": 15.945187165775401,
+              "further": 462,
+              "tie": 34
+            },
+            "stepDown": {
+              "mae": 245.3716577540107,
+              "gain": -15.04946524064171,
+              "harm": 15.617647058823529,
+              "help": 0.5681818181818182,
+              "changed": 495,
+              "cuts": 495,
+              "worse": 472,
+              "better": 23,
+              "severe": 0,
+              "major": 0,
+              "small": 472,
+              "smallHarm": 15.617647058823529,
+              "further": 462,
+              "tie": 34
+            },
+            "stepUp": {
+              "mae": 212.0133689839572,
+              "gain": 18.308823529411764,
+              "harm": 0.32754010695187163,
+              "help": 18.636363636363637,
+              "changed": 572,
+              "cuts": 0,
+              "worse": 12,
+              "better": 560,
+              "severe": 0,
+              "major": 0,
+              "small": 12,
+              "smallHarm": 0.32754010695187163,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 202.66978609625667,
+              "gain": 27.6524064171123,
+              "harm": 0.4572192513368984,
+              "help": 28.109625668449198,
+              "changed": 595,
+              "cuts": 23,
+              "worse": 15,
+              "better": 580,
+              "severe": 0,
+              "major": 213,
+              "small": 15,
+              "smallHarm": 0.4572192513368984,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 222.3649732620321,
+              "gain": 7.957219251336898,
+              "harm": 22.175133689839573,
+              "help": 30.13235294117647,
+              "changed": 1091,
+              "cuts": 504,
+              "worse": 492,
+              "better": 599,
+              "severe": 142,
+              "major": 224,
+              "small": 350,
+              "smallHarm": 11.552139037433156,
+              "further": 464,
+              "tie": 35
+            },
+            "down": {
+              "mae": 251.54144385026737,
+              "gain": -21.219251336898395,
+              "harm": 21.86096256684492,
+              "help": 0.6417112299465241,
+              "changed": 504,
+              "cuts": 504,
+              "worse": 480,
+              "better": 24,
+              "severe": 142,
+              "major": 1,
+              "small": 338,
+              "smallHarm": 11.237967914438503,
+              "further": 464,
+              "tie": 35
+            },
+            "up": {
+              "mae": 201.1457219251337,
+              "gain": 29.176470588235293,
+              "harm": 0.3141711229946524,
+              "help": 29.490641711229948,
+              "changed": 587,
+              "cuts": 0,
+              "worse": 12,
+              "better": 575,
+              "severe": 0,
+              "major": 223,
+              "small": 12,
+              "smallHarm": 0.3141711229946524,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 226.30080213903744,
+              "gain": 4.021390374331551,
+              "harm": 15.95187165775401,
+              "help": 19.97326203208556,
+              "changed": 1091,
+              "cuts": 504,
+              "worse": 483,
+              "better": 608,
+              "severe": 0,
+              "major": 0,
+              "small": 483,
+              "smallHarm": 15.95187165775401,
+              "further": 464,
+              "tie": 35
+            },
+            "stepDown": {
+              "mae": 245.3101604278075,
+              "gain": -14.987967914438503,
+              "harm": 15.716577540106952,
+              "help": 0.7286096256684492,
+              "changed": 504,
+              "cuts": 504,
+              "worse": 475,
+              "better": 29,
+              "severe": 0,
+              "major": 0,
+              "small": 475,
+              "smallHarm": 15.716577540106952,
+              "further": 464,
+              "tie": 35
+            },
+            "stepUp": {
+              "mae": 211.31283422459893,
+              "gain": 19.009358288770052,
+              "harm": 0.23529411764705882,
+              "help": 19.244652406417114,
+              "changed": 587,
+              "cuts": 0,
+              "worse": 8,
+              "better": 579,
+              "severe": 0,
+              "major": 0,
+              "small": 8,
+              "smallHarm": 0.23529411764705882,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 200.63235294117646,
+              "gain": 29.689839572192515,
+              "harm": 0.4425133689839572,
+              "help": 30.13235294117647,
+              "changed": 616,
+              "cuts": 29,
+              "worse": 17,
+              "better": 599,
+              "severe": 0,
+              "major": 224,
+              "small": 17,
+              "smallHarm": 0.4425133689839572,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 28.279411764705884,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 30.4572192513369,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 35.653743315508024,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 77.26737967914438,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "high": {
+        "n": 1058,
+        "start": 352.0396975425331,
+        "required": 44.90359168241966,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 341.5009451795841,
+              "gain": 10.53875236294896,
+              "harm": 18.052930056710775,
+              "help": 28.591682419659737,
+              "changed": 719,
+              "cuts": 299,
+              "worse": 299,
+              "better": 420,
+              "severe": 76,
+              "major": 145,
+              "small": 223,
+              "smallHarm": 10.53875236294896,
+              "further": 299,
+              "tie": 0
+            },
+            "down": {
+              "mae": 370.0926275992439,
+              "gain": -18.052930056710775,
+              "harm": 18.052930056710775,
+              "help": 0,
+              "changed": 299,
+              "cuts": 299,
+              "worse": 299,
+              "better": 0,
+              "severe": 76,
+              "major": 0,
+              "small": 223,
+              "smallHarm": 10.53875236294896,
+              "further": 299,
+              "tie": 0
+            },
+            "up": {
+              "mae": 323.44801512287336,
+              "gain": 28.591682419659737,
+              "harm": 0,
+              "help": 28.591682419659737,
+              "changed": 420,
+              "cuts": 0,
+              "worse": 0,
+              "better": 420,
+              "severe": 0,
+              "major": 145,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 346.32136105860116,
+              "gain": 5.718336483931947,
+              "harm": 14.130434782608695,
+              "help": 19.84877126654064,
+              "changed": 719,
+              "cuts": 299,
+              "worse": 299,
+              "better": 420,
+              "severe": 0,
+              "major": 0,
+              "small": 299,
+              "smallHarm": 14.130434782608695,
+              "further": 299,
+              "tie": 0
+            },
+            "stepDown": {
+              "mae": 366.17013232514176,
+              "gain": -14.130434782608695,
+              "harm": 14.130434782608695,
+              "help": 0,
+              "changed": 299,
+              "cuts": 299,
+              "worse": 299,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 299,
+              "smallHarm": 14.130434782608695,
+              "further": 299,
+              "tie": 0
+            },
+            "stepUp": {
+              "mae": 332.1909262759924,
+              "gain": 19.84877126654064,
+              "harm": 0,
+              "help": 19.84877126654064,
+              "changed": 420,
+              "cuts": 0,
+              "worse": 0,
+              "better": 420,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 323.44801512287336,
+              "gain": 28.591682419659737,
+              "harm": 0,
+              "help": 28.591682419659737,
+              "changed": 420,
+              "cuts": 0,
+              "worse": 0,
+              "better": 420,
+              "severe": 0,
+              "major": 145,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 340.0359168241966,
+              "gain": 12.003780718336484,
+              "harm": 18.47826086956522,
+              "help": 30.4820415879017,
+              "changed": 723,
+              "cuts": 298,
+              "worse": 298,
+              "better": 425,
+              "severe": 80,
+              "major": 160,
+              "small": 218,
+              "smallHarm": 10.302457466918714,
+              "further": 298,
+              "tie": 1
+            },
+            "down": {
+              "mae": 370.5179584120983,
+              "gain": -18.47826086956522,
+              "harm": 18.47826086956522,
+              "help": 0,
+              "changed": 298,
+              "cuts": 298,
+              "worse": 298,
+              "better": 0,
+              "severe": 80,
+              "major": 0,
+              "small": 218,
+              "smallHarm": 10.302457466918714,
+              "further": 298,
+              "tie": 1
+            },
+            "up": {
+              "mae": 321.5576559546314,
+              "gain": 30.4820415879017,
+              "harm": 0,
+              "help": 30.4820415879017,
+              "changed": 425,
+              "cuts": 0,
+              "worse": 0,
+              "better": 425,
+              "severe": 0,
+              "major": 160,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 346.03780718336486,
+              "gain": 6.001890359168242,
+              "harm": 14.083175803402646,
+              "help": 20.08506616257089,
+              "changed": 723,
+              "cuts": 298,
+              "worse": 298,
+              "better": 425,
+              "severe": 0,
+              "major": 0,
+              "small": 298,
+              "smallHarm": 14.083175803402646,
+              "further": 298,
+              "tie": 1
+            },
+            "stepDown": {
+              "mae": 366.1228733459357,
+              "gain": -14.083175803402646,
+              "harm": 14.083175803402646,
+              "help": 0,
+              "changed": 298,
+              "cuts": 298,
+              "worse": 298,
+              "better": 0,
+              "severe": 0,
+              "major": 0,
+              "small": 298,
+              "smallHarm": 14.083175803402646,
+              "further": 298,
+              "tie": 1
+            },
+            "stepUp": {
+              "mae": 331.95463137996217,
+              "gain": 20.08506616257089,
+              "harm": 0,
+              "help": 20.08506616257089,
+              "changed": 425,
+              "cuts": 0,
+              "worse": 0,
+              "better": 425,
+              "severe": 0,
+              "major": 0,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 321.5576559546314,
+              "gain": 30.4820415879017,
+              "harm": 0,
+              "help": 30.4820415879017,
+              "changed": 425,
+              "cuts": 0,
+              "worse": 0,
+              "better": 425,
+              "severe": 0,
+              "major": 160,
+              "small": 0,
+              "smallHarm": 0,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 28.591682419659737,
+            "minimumOutside": 30
+          },
+          "pace": {
+            "gain": 30.4820415879017,
+            "minimumOutside": 26
+          },
+          "joint": {
+            "gain": 35.30245746691872,
+            "minimumOutside": 17
+          },
+          "history": {
+            "gain": 101.66729678638941,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "general": {
+        "n": 10000,
+        "start": 185.1976,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 176.9616,
+              "gain": 8.236,
+              "harm": 20.0966,
+              "help": 28.3326,
+              "changed": 7253,
+              "cuts": 3670,
+              "worse": 3166,
+              "better": 4079,
+              "severe": 791,
+              "major": 1344,
+              "small": 2375,
+              "smallHarm": 11.3996,
+              "further": 1672,
+              "tie": 336
+            },
+            "down": {
+              "mae": 185.0358,
+              "gain": 0.1618,
+              "harm": 11.987,
+              "help": 12.1488,
+              "changed": 3670,
+              "cuts": 3670,
+              "worse": 1892,
+              "better": 1775,
+              "severe": 462,
+              "major": 563,
+              "small": 1430,
+              "smallHarm": 6.9194,
+              "further": 1672,
+              "tie": 336
+            },
+            "up": {
+              "mae": 177.1234,
+              "gain": 8.0742,
+              "harm": 8.1096,
+              "help": 16.1838,
+              "changed": 3583,
+              "cuts": 0,
+              "worse": 1274,
+              "better": 2304,
+              "severe": 329,
+              "major": 781,
+              "small": 945,
+              "smallHarm": 4.4802,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 179.2986,
+              "gain": 5.899,
+              "harm": 14.393,
+              "help": 20.292,
+              "changed": 7253,
+              "cuts": 3670,
+              "worse": 3039,
+              "better": 4205,
+              "severe": 0,
+              "major": 0,
+              "small": 3039,
+              "smallHarm": 14.393,
+              "further": 1672,
+              "tie": 336
+            },
+            "stepDown": {
+              "mae": 185.0282,
+              "gain": 0.1694,
+              "harm": 8.6972,
+              "help": 8.8666,
+              "changed": 3670,
+              "cuts": 3670,
+              "worse": 1818,
+              "better": 1847,
+              "severe": 0,
+              "major": 0,
+              "small": 1818,
+              "smallHarm": 8.6972,
+              "further": 1672,
+              "tie": 336
+            },
+            "stepUp": {
+              "mae": 179.468,
+              "gain": 5.7296,
+              "harm": 5.6958,
+              "help": 11.4254,
+              "changed": 3583,
+              "cuts": 0,
+              "worse": 1221,
+              "better": 2358,
+              "severe": 0,
+              "major": 0,
+              "small": 1221,
+              "smallHarm": 5.6958,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 165.2744,
+              "gain": 19.9232,
+              "harm": 8.4094,
+              "help": 28.3326,
+              "changed": 5430,
+              "cuts": 1847,
+              "worse": 1346,
+              "better": 4079,
+              "severe": 334,
+              "major": 1344,
+              "small": 1012,
+              "smallHarm": 4.7138,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 174.1896,
+              "gain": 11.008,
+              "harm": 20.4812,
+              "help": 31.4892,
+              "changed": 7416,
+              "cuts": 3789,
+              "worse": 3120,
+              "better": 4279,
+              "severe": 870,
+              "major": 1571,
+              "small": 2250,
+              "smallHarm": 10.7836,
+              "further": 1654,
+              "tie": 348
+            },
+            "down": {
+              "mae": 183.8658,
+              "gain": 1.3318,
+              "harm": 12.2854,
+              "help": 13.6172,
+              "changed": 3789,
+              "cuts": 3789,
+              "worse": 1890,
+              "better": 1891,
+              "severe": 498,
+              "major": 670,
+              "small": 1392,
+              "smallHarm": 6.7374,
+              "further": 1654,
+              "tie": 348
+            },
+            "up": {
+              "mae": 175.5214,
+              "gain": 9.6762,
+              "harm": 8.1958,
+              "help": 17.872,
+              "changed": 3627,
+              "cuts": 0,
+              "worse": 1230,
+              "better": 2388,
+              "severe": 372,
+              "major": 901,
+              "small": 858,
+              "smallHarm": 4.0462,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 177.7792,
+              "gain": 7.4184,
+              "harm": 14.0174,
+              "help": 21.4358,
+              "changed": 7416,
+              "cuts": 3789,
+              "worse": 2966,
+              "better": 4440,
+              "severe": 0,
+              "major": 0,
+              "small": 2966,
+              "smallHarm": 14.0174,
+              "further": 1654,
+              "tie": 348
+            },
+            "stepDown": {
+              "mae": 184.3892,
+              "gain": 0.8084,
+              "harm": 8.6504,
+              "help": 9.4588,
+              "changed": 3789,
+              "cuts": 3789,
+              "worse": 1812,
+              "better": 1971,
+              "severe": 0,
+              "major": 0,
+              "small": 1812,
+              "smallHarm": 8.6504,
+              "further": 1654,
+              "tie": 348
+            },
+            "stepUp": {
+              "mae": 178.5876,
+              "gain": 6.61,
+              "harm": 5.367,
+              "help": 11.977,
+              "changed": 3627,
+              "cuts": 0,
+              "worse": 1154,
+              "better": 2469,
+              "severe": 0,
+              "major": 0,
+              "small": 1154,
+              "smallHarm": 5.367,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 162.2442,
+              "gain": 22.9534,
+              "harm": 8.5358,
+              "help": 31.4892,
+              "changed": 5598,
+              "cuts": 1971,
+              "worse": 1306,
+              "better": 4279,
+              "severe": 377,
+              "major": 1571,
+              "small": 929,
+              "smallHarm": 4.3206,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 29.112,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 32.5094,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 36.5698,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 66.5052,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "under2000": {
+        "n": 8942,
+        "start": 165.45716841869827,
+        "required": 0,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 157.49362558711698,
+              "gain": 7.963542831581302,
+              "harm": 20.338403041825096,
+              "help": 28.301945873406396,
+              "changed": 6534,
+              "cuts": 3371,
+              "worse": 2867,
+              "better": 3659,
+              "severe": 715,
+              "major": 1199,
+              "small": 2152,
+              "smallHarm": 11.501453813464549,
+              "further": 1373,
+              "tie": 336
+            },
+            "down": {
+              "mae": 163.1402370834265,
+              "gain": 2.316931335271751,
+              "harm": 11.26929098635652,
+              "help": 13.586222321628272,
+              "changed": 3371,
+              "cuts": 3371,
+              "worse": 1593,
+              "better": 1775,
+              "severe": 386,
+              "major": 563,
+              "small": 1207,
+              "smallHarm": 6.491165287407739,
+              "further": 1373,
+              "tie": 336
+            },
+            "up": {
+              "mae": 159.81055692238874,
+              "gain": 5.646611496309551,
+              "harm": 9.069112055468576,
+              "help": 14.715723551778126,
+              "changed": 3163,
+              "cuts": 0,
+              "worse": 1274,
+              "better": 1884,
+              "severe": 329,
+              "major": 636,
+              "small": 945,
+              "smallHarm": 5.010288526056811,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 159.53679266383358,
+              "gain": 5.920375754864684,
+              "harm": 14.42406620442854,
+              "help": 20.344441959293224,
+              "changed": 6534,
+              "cuts": 3371,
+              "worse": 2740,
+              "better": 3785,
+              "severe": 0,
+              "major": 0,
+              "small": 2740,
+              "smallHarm": 14.42406620442854,
+              "further": 1373,
+              "tie": 336
+            },
+            "stepDown": {
+              "mae": 163.5958398568553,
+              "gain": 1.8613285618429882,
+              "harm": 8.054350257213152,
+              "help": 9.91567881905614,
+              "changed": 3371,
+              "cuts": 3371,
+              "worse": 1519,
+              "better": 1847,
+              "severe": 0,
+              "major": 0,
+              "small": 1519,
+              "smallHarm": 8.054350257213152,
+              "further": 1373,
+              "tie": 336
+            },
+            "stepUp": {
+              "mae": 161.3981212256766,
+              "gain": 4.059047193021695,
+              "harm": 6.369715947215388,
+              "help": 10.428763140237084,
+              "changed": 3163,
+              "cuts": 0,
+              "worse": 1221,
+              "better": 1938,
+              "severe": 0,
+              "major": 0,
+              "small": 1221,
+              "smallHarm": 6.369715947215388,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 146.55960635204653,
+              "gain": 18.897562066651755,
+              "harm": 9.404383806754641,
+              "help": 28.301945873406396,
+              "changed": 5010,
+              "cuts": 1847,
+              "worse": 1346,
+              "better": 3659,
+              "severe": 334,
+              "major": 1199,
+              "small": 1012,
+              "smallHarm": 5.271527622455826,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 154.56698725117423,
+              "gain": 10.890181167524045,
+              "harm": 20.718183851487364,
+              "help": 31.60836501901141,
+              "changed": 6693,
+              "cuts": 3491,
+              "worse": 2822,
+              "better": 3854,
+              "severe": 790,
+              "major": 1411,
+              "small": 2032,
+              "smallHarm": 10.840527846119436,
+              "further": 1356,
+              "tie": 347
+            },
+            "down": {
+              "mae": 161.78148065309773,
+              "gain": 3.6756877656005367,
+              "harm": 11.552672780138671,
+              "help": 15.228360545739209,
+              "changed": 3491,
+              "cuts": 3491,
+              "worse": 1592,
+              "better": 1891,
+              "severe": 418,
+              "major": 670,
+              "small": 1174,
+              "smallHarm": 6.315589353612167,
+              "further": 1356,
+              "tie": 347
+            },
+            "up": {
+              "mae": 158.24267501677477,
+              "gain": 7.214493401923507,
+              "harm": 9.165511071348691,
+              "help": 16.380004473272198,
+              "changed": 3202,
+              "cuts": 0,
+              "worse": 1230,
+              "better": 1963,
+              "severe": 372,
+              "major": 741,
+              "small": 858,
+              "smallHarm": 4.524938492507269,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 157.87116976067995,
+              "gain": 7.58599865801834,
+              "harm": 14.009617535227019,
+              "help": 21.59561619324536,
+              "changed": 6693,
+              "cuts": 3491,
+              "worse": 2668,
+              "better": 4015,
+              "severe": 0,
+              "major": 0,
+              "small": 2668,
+              "smallHarm": 14.009617535227019,
+              "further": 1356,
+              "tie": 347
+            },
+            "stepDown": {
+              "mae": 162.8868262133751,
+              "gain": 2.570342205323194,
+              "harm": 8.007604562737642,
+              "help": 10.577946768060837,
+              "changed": 3491,
+              "cuts": 3491,
+              "worse": 1514,
+              "better": 1971,
+              "severe": 0,
+              "major": 0,
+              "small": 1514,
+              "smallHarm": 8.007604562737642,
+              "further": 1356,
+              "tie": 347
+            },
+            "stepUp": {
+              "mae": 160.44151196600313,
+              "gain": 5.015656452695146,
+              "harm": 6.002012972489376,
+              "help": 11.017669425184522,
+              "changed": 3202,
+              "cuts": 0,
+              "worse": 1154,
+              "better": 2044,
+              "severe": 0,
+              "major": 0,
+              "small": 1154,
+              "smallHarm": 6.002012972489376,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 143.39454260791769,
+              "gain": 22.062625810780585,
+              "harm": 9.54573920823082,
+              "help": 31.60836501901141,
+              "changed": 5173,
+              "cuts": 1971,
+              "worse": 1306,
+              "better": 3854,
+              "severe": 377,
+              "major": 1411,
+              "small": 929,
+              "smallHarm": 4.83180496533214,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 29.173562961306196,
+            "minimumOutside": 0
+          },
+          "pace": {
+            "gain": 32.749273093267725,
+            "minimumOutside": 0
+          },
+          "joint": {
+            "gain": 36.719749496756876,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 62.34488928651309,
+            "minimumOutside": 0
+          }
+        }
+      },
+      "upperAll": {
+        "n": 2554,
+        "start": 280.74393108848864,
+        "required": 30.823022709475325,
+        "changes": {
+          "plain": {
+            "full": {
+              "mae": 272.2263116679718,
+              "gain": 8.517619420516837,
+              "harm": 19.79169929522318,
+              "help": 28.309318715740016,
+              "changed": 1786,
+              "cuts": 794,
+              "worse": 786,
+              "better": 1000,
+              "severe": 199,
+              "major": 358,
+              "small": 587,
+              "smallHarm": 11.465935787000783,
+              "further": 761,
+              "tie": 34
+            },
+            "down": {
+              "mae": 299.9451840250587,
+              "gain": -19.201252936570086,
+              "harm": 19.547376664056383,
+              "help": 0.346123727486296,
+              "changed": 794,
+              "cuts": 794,
+              "worse": 773,
+              "better": 21,
+              "severe": 199,
+              "major": 2,
+              "small": 574,
+              "smallHarm": 11.221613155833985,
+              "further": 761,
+              "tie": 34
+            },
+            "up": {
+              "mae": 253.0250587314017,
+              "gain": 27.718872357086923,
+              "harm": 0.24432263116679717,
+              "help": 27.96319498825372,
+              "changed": 992,
+              "cuts": 0,
+              "worse": 13,
+              "better": 979,
+              "severe": 0,
+              "major": 356,
+              "small": 13,
+              "smallHarm": 0.24432263116679717,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 276.4659357870008,
+              "gain": 4.277995301487862,
+              "harm": 15.193422083007048,
+              "help": 19.47141738449491,
+              "changed": 1786,
+              "cuts": 794,
+              "worse": 783,
+              "better": 1003,
+              "severe": 0,
+              "major": 0,
+              "small": 783,
+              "smallHarm": 15.193422083007048,
+              "further": 761,
+              "tie": 34
+            },
+            "stepDown": {
+              "mae": 295.41268598277213,
+              "gain": -14.668754894283477,
+              "harm": 15.001566170712607,
+              "help": 0.3328112764291308,
+              "changed": 794,
+              "cuts": 794,
+              "worse": 771,
+              "better": 23,
+              "severe": 0,
+              "major": 0,
+              "small": 771,
+              "smallHarm": 15.001566170712607,
+              "further": 761,
+              "tie": 34
+            },
+            "stepUp": {
+              "mae": 261.7971808927173,
+              "gain": 18.94675019577134,
+              "harm": 0.1918559122944401,
+              "help": 19.13860610806578,
+              "changed": 992,
+              "cuts": 0,
+              "worse": 12,
+              "better": 980,
+              "severe": 0,
+              "major": 0,
+              "small": 12,
+              "smallHarm": 0.1918559122944401,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 252.70242756460453,
+              "gain": 28.041503523884103,
+              "harm": 0.2678151918559123,
+              "help": 28.309318715740016,
+              "changed": 1015,
+              "cuts": 23,
+              "worse": 15,
+              "better": 1000,
+              "severe": 0,
+              "major": 358,
+              "small": 15,
+              "smallHarm": 0.2678151918559123,
+              "further": 0,
+              "tie": 0
+            }
+          },
+          "pace": {
+            "full": {
+              "mae": 271.1104150352388,
+              "gain": 9.633516053249805,
+              "harm": 20.643696162881753,
+              "help": 30.27721221613156,
+              "changed": 1814,
+              "cuts": 802,
+              "worse": 790,
+              "better": 1024,
+              "severe": 222,
+              "major": 384,
+              "small": 568,
+              "smallHarm": 11.034455755677369,
+              "further": 762,
+              "tie": 36
+            },
+            "down": {
+              "mae": 300.82772122161316,
+              "gain": -20.08379013312451,
+              "harm": 20.459671104150353,
+              "help": 0.37588097102584184,
+              "changed": 802,
+              "cuts": 802,
+              "worse": 778,
+              "better": 24,
+              "severe": 222,
+              "major": 1,
+              "small": 556,
+              "smallHarm": 10.850430696945967,
+              "further": 762,
+              "tie": 36
+            },
+            "up": {
+              "mae": 251.02662490211432,
+              "gain": 29.717306186374316,
+              "harm": 0.18402505873140174,
+              "help": 29.901331245105716,
+              "changed": 1012,
+              "cuts": 0,
+              "worse": 12,
+              "better": 1000,
+              "severe": 0,
+              "major": 383,
+              "small": 12,
+              "smallHarm": 0.18402505873140174,
+              "further": 0,
+              "tie": 0
+            },
+            "step": {
+              "mae": 275.90211433046204,
+              "gain": 4.841816758026625,
+              "harm": 15.177760375880972,
+              "help": 20.019577133907596,
+              "changed": 1814,
+              "cuts": 802,
+              "worse": 781,
+              "better": 1033,
+              "severe": 0,
+              "major": 0,
+              "small": 781,
+              "smallHarm": 15.177760375880972,
+              "further": 762,
+              "tie": 36
+            },
+            "stepDown": {
+              "mae": 295.35708692247454,
+              "gain": -14.613155833985905,
+              "harm": 15.039937353171496,
+              "help": 0.4267815191855912,
+              "changed": 802,
+              "cuts": 802,
+              "worse": 773,
+              "better": 29,
+              "severe": 0,
+              "major": 0,
+              "small": 773,
+              "smallHarm": 15.039937353171496,
+              "further": 762,
+              "tie": 36
+            },
+            "stepUp": {
+              "mae": 261.28895849647614,
+              "gain": 19.454972592012528,
+              "harm": 0.13782302270947533,
+              "help": 19.592795614722004,
+              "changed": 1012,
+              "cuts": 0,
+              "worse": 8,
+              "better": 1004,
+              "severe": 0,
+              "major": 0,
+              "small": 8,
+              "smallHarm": 0.13782302270947533,
+              "further": 0,
+              "tie": 0
+            },
+            "protect": {
+              "mae": 250.72592012529367,
+              "gain": 30.01801096319499,
+              "harm": 0.2592012529365701,
+              "help": 30.27721221613156,
+              "changed": 1041,
+              "cuts": 29,
+              "worse": 17,
+              "better": 1024,
+              "severe": 0,
+              "major": 384,
+              "small": 17,
+              "smallHarm": 0.2592012529365701,
+              "further": 0,
+              "tie": 0
+            }
+          }
+        },
+        "ceilings": {
+          "plain": {
+            "gain": 28.408770555990603,
+            "minimumOutside": 10
+          },
+          "pace": {
+            "gain": 30.46750195771339,
+            "minimumOutside": 2
+          },
+          "joint": {
+            "gain": 35.50822239624119,
+            "minimumOutside": 0
+          },
+          "history": {
+            "gain": 87.37509788566953,
+            "minimumOutside": 0
+          }
+        }
+      }
+    },
+    "checks": {
+      "plain": {
+        "full": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "down": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "up": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "step": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "stepDown": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "stepUp": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "protect": {
+          "retained": false,
+          "losses": [],
+          "unsafe": false
+        }
+      },
+      "pace": {
+        "full": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "down": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "up": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "step": {
+          "retained": false,
+          "losses": [],
+          "unsafe": true
+        },
+        "stepDown": {
+          "retained": false,
+          "losses": [
+            "midHigh",
+            "upper"
+          ],
+          "unsafe": true
+        },
+        "stepUp": {
+          "retained": false,
+          "losses": [
+            "midLow"
+          ],
+          "unsafe": false
+        },
+        "protect": {
+          "retained": false,
+          "losses": [],
+          "unsafe": false
+        }
+      }
+    }
+  },
+  "sparse": [
+    "below"
+  ],
+  "pass": {
+    "plain": [],
+    "pace": []
+  },
+  "intervals": {
+    "below": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 18.253968253968253,
+            "lower": -0.7936507936507936,
+            "upper": 36.507936507936506
+          },
+          "harm": {
+            "mean": 22.22222222222222,
+            "lower": 12.698412698412698,
+            "upper": 33.333333333333336
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 10.317460317460318,
+            "lower": -0.7936507936507936,
+            "upper": 20.634920634920636
+          },
+          "harm": {
+            "mean": 14.285714285714286,
+            "lower": 8.73015873015873,
+            "upper": 19.841269841269842
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 26.19047619047619,
+            "lower": 6.349206349206349,
+            "upper": 45.23809523809524
+          },
+          "harm": {
+            "mean": 19.841269841269842,
+            "lower": 11.11111111111111,
+            "upper": 30.952380952380953
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 12.698412698412698,
+            "lower": 2.380952380952381,
+            "upper": 23.015873015873016
+          },
+          "harm": {
+            "mean": 12.698412698412698,
+            "lower": 7.936507936507937,
+            "upper": 18.253968253968253
+          }
+        }
+      }
+    },
+    "lower": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 9.977961432506888,
+            "lower": 2.5785123966942147,
+            "upper": 17.21212121212121
+          },
+          "harm": {
+            "mean": 22.859504132231404,
+            "lower": 19.074380165289256,
+            "upper": 26.848484848484848
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 5.1680440771349865,
+            "lower": 0.7988980716253443,
+            "upper": 9.553719008264462
+          },
+          "harm": {
+            "mean": 16.005509641873278,
+            "lower": 13.702479338842975,
+            "upper": 18.457300275482094
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 18.628099173553718,
+            "lower": 10.942148760330578,
+            "upper": 26.391184573002754
+          },
+          "harm": {
+            "mean": 20.52892561983471,
+            "lower": 16.881542699724516,
+            "upper": 24.380165289256198
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 8.600550964187327,
+            "lower": 4.402203856749312,
+            "upper": 12.90358126721763
+          },
+          "harm": {
+            "mean": 13.950413223140496,
+            "lower": 11.746556473829202,
+            "upper": 16.292011019283745
+          }
+        }
+      }
+    },
+    "midLow": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 8.648518263266713,
+            "lower": 6.279807029634735,
+            "upper": 11.084769124741557
+          },
+          "harm": {
+            "mean": 20.993108201240524,
+            "lower": 19.668504479669192,
+            "upper": 22.267401791867677
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 7.100620261888353,
+            "lower": 5.609924190213646,
+            "upper": 8.645761543762923
+          },
+          "harm": {
+            "mean": 14.458993797381117,
+            "lower": 13.636802205375602,
+            "upper": 15.249483115093039
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 11.804272915230875,
+            "lower": 9.296347346657477,
+            "upper": 14.313576843556168
+          },
+          "harm": {
+            "mean": 21.172984148862852,
+            "lower": 19.82356995175741,
+            "upper": 22.53824948311509
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 9.312198483804274,
+            "lower": 7.7849758787043415,
+            "upper": 10.835286009648518
+          },
+          "harm": {
+            "mean": 13.483804272915231,
+            "lower": 12.678842177808407,
+            "upper": 14.272915230875258
+          }
+        }
+      }
+    },
+    "midHigh": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 7.463817387081107,
+            "lower": 5.562408936376882,
+            "upper": 9.352112676056338
+          },
+          "harm": {
+            "mean": 19.377853326857696,
+            "lower": 18.358426420592522,
+            "upper": 20.4108790675085
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 6.054395337542497,
+            "lower": 4.797474502185527,
+            "upper": 7.274890723652258
+          },
+          "harm": {
+            "mean": 13.7095677513356,
+            "lower": 13.053423992229238,
+            "upper": 14.38368139873725
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 10.395337542496357,
+            "lower": 8.387566779990287,
+            "upper": 12.423020883924234
+          },
+          "harm": {
+            "mean": 19.89849441476445,
+            "lower": 18.860126274890725,
+            "upper": 20.933948518698397
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 7.496843127731909,
+            "lower": 6.216124332200097,
+            "upper": 8.746964545896066
+          },
+          "harm": {
+            "mean": 13.699854298203011,
+            "lower": 13.026226323457989,
+            "upper": 14.36716852841185
+          }
+        }
+      }
+    },
+    "upper": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 7.088235294117647,
+            "lower": 3.9197860962566846,
+            "upper": 10.449197860962567
+          },
+          "harm": {
+            "mean": 21.02139037433155,
+            "lower": 19.288770053475936,
+            "upper": 22.740641711229948
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 3.2593582887700534,
+            "lower": 1.217914438502674,
+            "upper": 5.387700534759358
+          },
+          "harm": {
+            "mean": 15.945187165775401,
+            "lower": 14.759358288770054,
+            "upper": 17.09893048128342
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 7.957219251336898,
+            "lower": 4.491978609625669,
+            "upper": 11.509358288770054
+          },
+          "harm": {
+            "mean": 22.175133689839573,
+            "lower": 20.36096256684492,
+            "upper": 24.0548128342246
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 4.021390374331551,
+            "lower": 1.8823529411764706,
+            "upper": 6.211229946524064
+          },
+          "harm": {
+            "mean": 15.95187165775401,
+            "lower": 14.792780748663102,
+            "upper": 17.13368983957219
+          }
+        }
+      }
+    },
+    "high": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 10.53875236294896,
+            "lower": 6.8998109640831755,
+            "upper": 14.224952741020793
+          },
+          "harm": {
+            "mean": 18.052930056710775,
+            "lower": 16.20982986767486,
+            "upper": 19.99054820415879
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 5.718336483931947,
+            "lower": 3.260869565217391,
+            "upper": 8.223062381852552
+          },
+          "harm": {
+            "mean": 14.130434782608695,
+            "lower": 12.80718336483932,
+            "upper": 15.500945179584122
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 12.003780718336484,
+            "lower": 8.2703213610586,
+            "upper": 15.973534971644613
+          },
+          "harm": {
+            "mean": 18.47826086956522,
+            "lower": 16.493383742911153,
+            "upper": 20.46313799621928
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 6.001890359168242,
+            "lower": 3.6389413988657844,
+            "upper": 8.506616257088847
+          },
+          "harm": {
+            "mean": 14.083175803402646,
+            "lower": 12.712665406427222,
+            "upper": 15.406427221172022
+          }
+        }
+      }
+    },
+    "general": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 8.236,
+            "lower": 7.0196,
+            "upper": 9.487
+          },
+          "harm": {
+            "mean": 20.0966,
+            "lower": 19.4212,
+            "upper": 20.764
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 5.899,
+            "lower": 5.1046,
+            "upper": 6.71
+          },
+          "harm": {
+            "mean": 14.393,
+            "lower": 13.9604,
+            "upper": 14.819
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 11.008,
+            "lower": 9.7204,
+            "upper": 12.3432
+          },
+          "harm": {
+            "mean": 20.4812,
+            "lower": 19.7988,
+            "upper": 21.165
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 7.4184,
+            "lower": 6.6282,
+            "upper": 8.2606
+          },
+          "harm": {
+            "mean": 14.0174,
+            "lower": 13.574,
+            "upper": 14.4452
+          }
+        }
+      }
+    },
+    "under2000": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 7.963542831581302,
+            "lower": 6.661820621784836,
+            "upper": 9.263252068888391
+          },
+          "harm": {
+            "mean": 20.338403041825096,
+            "lower": 19.632744352493848,
+            "upper": 21.052337284723777
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 5.920375754864684,
+            "lower": 5.076269290986357,
+            "upper": 6.792216506374413
+          },
+          "harm": {
+            "mean": 14.42406620442854,
+            "lower": 13.963990158801163,
+            "upper": 14.87899798702751
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 10.890181167524045,
+            "lower": 9.486468351599195,
+            "upper": 12.35003354954149
+          },
+          "harm": {
+            "mean": 20.718183851487364,
+            "lower": 19.991277119212704,
+            "upper": 21.450011183180496
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 7.58599865801834,
+            "lower": 6.742339521359875,
+            "upper": 8.493401923507045
+          },
+          "harm": {
+            "mean": 14.009617535227019,
+            "lower": 13.551554462089019,
+            "upper": 14.456497427868486
+          }
+        }
+      }
+    },
+    "upperAll": {
+      "plain": {
+        "full": {
+          "gain": {
+            "mean": 8.517619420516837,
+            "lower": 6.110415035238841,
+            "upper": 10.940485512920908
+          },
+          "harm": {
+            "mean": 19.79169929522318,
+            "lower": 18.505090054815977,
+            "upper": 21.08770555990603
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 4.277995301487862,
+            "lower": 2.677368833202819,
+            "upper": 5.891934220830071
+          },
+          "harm": {
+            "mean": 15.193422083007048,
+            "lower": 14.317932654659359,
+            "upper": 16.090837901331245
+          }
+        }
+      },
+      "pace": {
+        "full": {
+          "gain": {
+            "mean": 9.633516053249805,
+            "lower": 7.06734534064213,
+            "upper": 12.27173061863743
+          },
+          "harm": {
+            "mean": 20.643696162881753,
+            "lower": 19.281127642913077,
+            "upper": 22.025841816758028
+          }
+        },
+        "step": {
+          "gain": {
+            "mean": 4.841816758026625,
+            "lower": 3.2576350822239624,
+            "upper": 6.463586530931871
+          },
+          "harm": {
+            "mean": 15.177760375880972,
+            "lower": 14.295223179326547,
+            "upper": 16.057948316366485
+          }
+        }
+      }
+    }
+  }
+}

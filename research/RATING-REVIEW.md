@@ -151,6 +151,13 @@ Beginner gains of 28 and 16 missed targets of 94 and 68. Errors grew
 by at least 100 for 635 people. The baseline is the research average
 over three games. Keep both models out of production.
 
+[Separating increases and decreases](experiments/E415-direction-costs/RESULT.md)
+shows why a 50-point cap misses the problem. It leaves all 1,654
+further cuts from low or tied displays. Even ideal individual blends
+of the baseline and both E414 scores miss both beginner targets.
+Adding the earlier history forecast provides enough range, with
+selection still unresolved.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

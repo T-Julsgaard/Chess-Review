@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [Directional costs](../../../research/experiments/E415-direction-costs/RESULT.md) show that a one-step cap still lowers
+  1,654 already-low or tied scores. Even ideal blending of B and the
+  two E414 forecasts cannot reach the beginner requirements.
+
 * [Frozen three-game rank estimates](../../../research/experiments/E414-single-player-rank/RESULT.md) reduced average July
   error by 12.77 versus the E315 average. Both intermediate groups
   improved, but 1,177 already-low or tied displays fell further.
