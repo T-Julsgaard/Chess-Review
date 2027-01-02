@@ -16,7 +16,7 @@ import { browserAPI as platformAPI } from "./browser-compat.js";
 import { resetSettingsForRelease } from "./release-settings.js";
 import { expectedPoints, SF19_OUTCOME } from "./lib/public-scoring.js";
 import { calibratedReview, scoringEvidenceComplete, ratingEvidenceComplete, ratingSearchPlan } from "./lib/calibrated-review.js";
-import { createRatingComparison, createButton as ratingButton, ratingViews } from "./lib/rating-comparison.js";
+import { createRatingEstimates, createButton as ratingButton } from "./lib/rating-comparison.js";
 import { gameStatistics, GAME_PHASES, criticalReply, CLEAR_WIN_CP } from "./lib/game-statistics.js";
 import { PANEL_DESIGNS, panelDesign, normalizePanelDesigns } from "./lib/panel-designs.js";
 import { UI_SETUPS, MODERN_LAYOUT } from "./lib/ui-setups.js";
@@ -195,16 +195,15 @@ const settingsText = (text, context) => i18n.text(text, context);
 const settingsFormat = (template, ...args) => i18n.format(template, ...args);
 // Explanations for the accuracy and elo numbers (shown as a tooltip like the categories).
 const ACCURACY_INFO = "Both engines use the published public-data move-quality model, calibrated with SF18 at depth 16, hash 16 MB and maximum strength. SF19 Lite applies the same model to its fixed-node evaluations. Custom settings still produce accuracy estimates, with less validation. Forced moves are excluded and opening moves are included. Annotations do not alter accuracy. Scores are estimates, not official platform scores.";
-const ELO_INFO = "Estimates are rounded to the nearest 50. Neither mode changes your account rating.";
-const CONTEXT_INFO = "Compares your play with players near the rating recorded in the game. If the rating is missing or there are too few peers, we use Moves only.";
-const MOVES_INFO = "Estimates a Lichess blitz rating from your moves alone. Needs at least 10 non-forced moves.";
+const CONTEXT_INFO = "Compared with similarly rated players";
+const MOVES_INFO = "Estimated without account ratings";
 // Explanations for the engine settings (shown on hover, same tooltip as the accuracy panel).
 const ENGINE_INFO = {
   classifyLines: "How many candidate moves the engine analyzes and shows in the panel. You can remove displayed lines in the panel. Results appear after the first analysis line. Additional lines run in the background to check move categories, including Great. Background work uses one worker, pauses between positions and yields while you interact. Accuracy and rating scores stay unchanged.",
   engineDepth:   "How many plies (half-moves) deep Stockfish searches each position. Higher depth gives more accurate evaluations and fewer false mistakes, but takes longer.",
   engineWorkers: "Number of Stockfish instances analysing positions in parallel. The default uses available CPU cores, up to four workers. Your selection is respected; if a worker fails to start, the review continues with the workers that did start. Search depth and scoring settings stay the same.",
   fastAnalysis:  "Trades quality for speed: the classification pass uses fewer engine lines. ~1.3×/1.6× faster, but evals shift slightly and clean games can pick up a few false inaccuracies.",
-  enginePath:    "Stockfish 18 NNUE is the default. Stockfish 19 Lite uses a smaller evaluation network for a compact alternative. Both run locally; Lite is not the full-strength Stockfish 19 build.",
+  enginePath:    "Stockfish 19 Lite is the default. Switching engines reanalyzes this game and uses the selected engine’s rating models. Both engines run locally.",
   engineSkill:   "Caps the engine's playing strength (Stockfish 'Skill Level'). Max (20) = full strength. Lower values play deliberately weaker — useful for more human-like suggestions.",
   engineHash:    "Recommended: 16 MB for most reviews (the default). Try 32–64 MB for deeper analysis if your computer has spare memory. Each parallel worker uses its own hash table, so memory use is roughly Hash × Workers.",
 };
@@ -413,7 +412,7 @@ const DEFAULT_SETTINGS = {
   // Display the selected analysis lines; the panel's +/− changes that same selection.
   // Extra candidates are searched after scoring or on demand without re-analyzing the game.
   // Default SF18 searches match the published depth16/Hash16 quality model.
-  engineLines: 1, engineDepth: 16, enginePath: "nnue", engineHash: 16, engineSkill: 20,
+  engineLines: 1, engineDepth: 16, enginePath: "sf19lite", engineHash: 16, engineSkill: 20,
   // Parallel analysis workers: independent single-threaded Stockfish instances that pull
   // positions from a shared queue. Each position is still searched identically (cold, same
   // depth/lines), so results are unchanged — only the wall-clock is parallelized. Default ≈
@@ -433,7 +432,6 @@ const DEFAULT_SETTINGS = {
   clsMistakeLoss: 1.2, // minimum eval lost for a move to count as a Mistake / a punishable slip
   clsMissTol: 0.5,     // how close to giving back the whole advantage still counts as a Miss
   ratingMode: "context",
-  devRatingView: "current",
   // Metric ids starred on the Advanced page; they gather in a Starred group at the top.
   starredStats: [],
 };
@@ -441,13 +439,14 @@ const DEFAULT_SETTINGS = {
 const ENGINE_SETTING_KEYS = [
   "engineDepth", "classifyLines", "engineLines", "engineWorkers", "enginePath", "engineHash", "engineSkill",
   "clsGood", "clsInacc", "clsBlunder", "clsClearAdv", "clsMistakeLoss", "clsMissTol",
-  "ratingMode",
 ];
 // Two single-threaded builds; the app parallelizes positions across independent workers.
 const ENGINE_BUILDS = { nnue: "engine/stockfish-nnue.js", sf19lite: "engine/stockfish-19-lite-single.js" };
-const ENGINE_FALLBACK_ORDER = ["nnue", "sf19lite"];
+const ENGINE_FALLBACK_ORDER = ["sf19lite", "nnue"];
 
 function migrateEngineSettings(settings) {
+  delete settings.devRatingView;
+  if (settings.ratingMode !== "moves") settings.ratingMode = "context";
   if (settings.enginePath === "sf19") settings.enginePath = "sf19lite";
   if (!Object.hasOwn(ENGINE_BUILDS, settings.enginePath)) settings.enginePath = DEFAULT_SETTINGS.enginePath;
   for (const key of ['engineLines', 'classifyLines']) {
@@ -1511,24 +1510,21 @@ const round50 = (v) => Math.round(v / 50) * 50;
 // Display rounding is separate from the full-precision published models.
 function estimateElo(acc, rating, side = null) {
   side ||= ["w", "b"].find(color => Number(S.players[color]?.rating) === Number(rating));
+  if (side && S.calibrated && CALIB && S.bests?.[0]?.calibration) {
+    return ratingEstimates.detail(S, CALIB, side).estimate;
+  }
   const value = S.calibrated?.[side]?.rating;
   return Number.isFinite(value) ? round50(Math.max(0, Math.min(5000, value))) : null;
 }
 
-const ratingComparison = createRatingComparison(() => {
-  // A different game or view may be active when the local weights arrive.
-  if (["model", "linked"].includes(S.settings.devRatingView) && UI.stats && !refreshOverviewRating()) renderStats();
-  else refreshRatingComparison();
+const ratingEstimates = createRatingEstimates(() => {
+  // A different review may be open when the bundled models finish loading.
+  if (!UI.stats || S.analyzing || S.accuracyPage) return;
+  if (!refreshOverviewRating()) renderStats();
 });
 
-function refreshRatingComparison() {
-  if (S.settingsTab !== "developer" || !S.setOpen.Engine || !UI.settings || UI.settings.hidden) return;
-  const panel = UI.settings.querySelector(".rating-comparison");
-  if (panel) ratingComparison.fill(panel, S, CALIB, () => new Engine(ENGINE_BUILDS.nnue));
-}
-
 // Show the method actually used for each player, including mixed-mode games.
-function ratingValue(side, busy, {original = false, category, view = S.settings.devRatingView} = {}) {
+function ratingValue(side, busy, {original = false, category} = {}) {
   const props = {class: original ? 'est-rating' : 'acc-elo'};
   const tag = original ? 'span' : 'strong';
   if (category) {
@@ -1536,23 +1532,13 @@ function ratingValue(side, busy, {original = false, category, view = S.settings.
     props.style = {color: QUALITY[category].color};
   }
   if (busy) return el(tag, props, accuracyPendingValue());
-  if (["preview", "model", "linked"].includes(view) && !S.blank && S.calibrated && CALIB) {
-    const detail = ratingComparison.detail(S, CALIB, side, view);
-    const button = ratingButton(document, detail, {original, category, color: side, onRetry: ratingComparison.retry});
+  if (!S.blank && S.calibrated && CALIB && S.bests[0]?.calibration) {
+    const detail = ratingEstimates.detail(S, CALIB, side);
+    const button = ratingButton(document, detail, {original, category, color:side, onRetry:ratingEstimates.retry});
     if (category) button.style.color = QUALITY[category].color;
     return button;
   }
-  const rating = estimateElo(S.accElo[side], S.players[side]?.rating, side);
-  const method = S.calibrated?.[side]?.ratingMethod;
-  if (method) {
-    const moves = method === 'moves';
-    const label = settingsText(moves ? 'Moves only' : 'Use recorded rating');
-    const info = settingsText(moves ? MOVES_INFO : CONTEXT_INFO) + ' ' + settingsText(ELO_INFO);
-    const show = e => showInfoTip(e.currentTarget, label, info);
-    Object.assign(props, {'data-rating-method': method, tabindex: 0, 'aria-description': label + '. ' + info,
-      onmouseenter: show, onfocus: show, onmouseleave: hideQTip, onblur: hideQTip});
-  }
-  return el(tag, props, rating == null ? '—' : '≈ ' + rating + (original ? ' elo' : ''));
+  return el(tag, props, '—');
 }
 
 function classifyLine(state) {
@@ -5501,14 +5487,10 @@ function updateRatingProgress(done, total) {
   for (const bar of UI.stats.querySelectorAll(".rating-progress")) {
     bar.max = total;
     bar.value = done;
-    bar.title = "Calculating comparison · " + done + " / " + total;
+    bar.title = "Calculating strength · " + done + " / " + total;
   }
 }
 function renderStats() {
-  if (!["model", "linked"].includes(S.settings.devRatingView) || !libraryImport?.running()) {
-    ratingComparison.prepare(S, CALIB, () => new Engine(ENGINE_BUILDS.nnue), updateRatingProgress);
-  }
-  refreshRatingComparison();
   const design = panelDesign('accuracy', S.settings);
   const phaseReport2 = design === 'phases2';
   const phaseModern = MODERN_ACCURACY_DESIGNS.includes(design);
@@ -5519,8 +5501,7 @@ function renderStats() {
   const revealOnce = JSON.stringify([design, S.batchGen, S.meSide]);
   const revealKey = JSON.stringify([design, S.batchGen, S.meSide, S.acc, S.calibrated?.w.rating, S.calibrated?.b.rating,
     S.calibrated?.w.ratingMethod, S.calibrated?.b.ratingMethod, i18n.language, S.gameStats,
-    S.settings.devRatingView, ["model", "linked"].includes(S.settings.devRatingView) &&
-      [S.settings.ratingMode, ratingComparison.status, ratingComparison.revision]]);
+    S.settings.ratingMode, ratingEstimates.revision]);
   const animate = S.settings.uiAnim !== false && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (reveal && !S.analyzing && !S.accuracyPage && animate
       && overviewReveal.matches(UI.stats.firstChild, S.positions, revealKey)) return;
@@ -5759,8 +5740,6 @@ function renderPhaseReport(sides, busy, compact = false) {
 }
 function renderPhaseOverview(sides, busy, modern = false) {
   const design = panelDesign('accuracy', S.settings), banded = design === 'phases-band';
-  // Version 4 colours each player's rating like their overall score.
-  const band = side => banded && !busy ? phasePerformance(S.acc[side]) : null;
   return el('div', {class: 'phase-overview'},
     el('div', {class: 'phase-summary'},
       el('span', {class: 'phase-summary-label'}, 'Accuracy'),
@@ -5769,12 +5748,12 @@ function renderPhaseOverview(sides, busy, modern = false) {
         : busy ? loaderNode('acc-val', 'var(--accent)')
         : el('strong', {class: 'acc-val'}, S.acc[side] == null ? '—' : S.acc[side] >= 100 ? '100' : S.acc[side].toFixed(1))))),
     renderPhaseReport(sides, busy),
-    design === 'phases-modern' ? overviewRating(sides, busy) : el('div', {class: 'phase-rating'},
+    design === 'phases-modern' || banded ? overviewRating(sides, busy) : el('div', {class: 'phase-rating'},
       el('span', {class: 'acc-elo-label'}, 'Estimated rating'),
-      el('div', {class: 'phase-rating-values'}, ...sides.map(side => ratingValue(side, busy, {category: band(side)?.category})))));
+      el('div', {class: 'phase-rating-values'}, ...sides.map(side => ratingValue(side, busy)))));
 }
 
-// Default v2 shares the Engine preference. Keep the two buttons mounted so
+// All supported overviews share one preference. Keep the two buttons mounted so
 // switching estimates doesn't restart the accuracy reveal or lose focus.
 let strengthRequest = null;
 function overviewRating(sides, busy) {
@@ -5802,7 +5781,6 @@ function overviewRating(sides, busy) {
 function refreshOverviewRating() {
   const footer = UI.stats?.querySelector('.rating-switch')?.parentElement;
   if (!footer || S.analyzing) return false;
-  if (S.settings.devRatingView === 'linked') ratingComparison.prepare(S, CALIB);
   updateOverviewRating(footer, [S.meSide, S.meSide === 'w' ? 'b' : 'w'], false);
   return true;
 }
@@ -5820,12 +5798,13 @@ function updateOverviewRating(footer, sides, busy) {
       el('progress', {class:'rating-progress', 'aria-label':'Calculating strength', max:job.total, value:job.done}));
     return;
   }
-  // The legacy developer test only predicts strength. Its Performance
-  // counterpart is the ordinary peer comparison with preview checks.
-  const view = !moves && S.settings.devRatingView === 'model' ? 'preview' : S.settings.devRatingView;
-  const values = sides.map(side => ratingValue(side, busy, {view}));
-  const fallback = moves ? [] : values.filter(node => node.dataset.ratingMethod === 'moves');
-  let caption = moves ? 'Estimated without account ratings' : 'Compared with similarly rated players';
+  const design = panelDesign('accuracy', S.settings);
+  const values = sides.map(side => ratingValue(side, busy, {
+    original:design === 'original',
+    category:design === 'phases-band' && !busy ? phasePerformance(S.acc[side])?.category : undefined,
+  }));
+  const fallback = moves ? [] : values.filter(node => node.dataset.ratingMethod === 'moves' && !node.classList.contains('rating-status'));
+  let caption = moves ? MOVES_INFO : CONTEXT_INFO;
   if (fallback.length === 2) caption = 'No peer comparison · Showing strength';
   else if (fallback.length) caption = sides[values.indexOf(fallback[0])] === 'w' ? 'White shows strength · No peers' : 'Black shows strength · No peers';
   if (job?.failed) caption = 'Calculation failed · Select Strength to retry';
@@ -5838,7 +5817,7 @@ async function selectOverviewRating(mode) {
   if (strengthRequest) {
     if (mode === 'moves' && !strengthRequest.failed && strengthRequest.positions === S.positions && strengthRequest.batch === S.batchGen) return;
     strengthRequest = null;
-    ratingComparison.cancelStrength();
+    ratingEstimates.cancelStrength();
     refreshOverviewRating();
   }
   if (S.settings.ratingMode === mode) return;
@@ -5851,7 +5830,7 @@ async function selectOverviewRating(mode) {
     const colors = ['w','b'].filter(c => plan[c] && S.calibrated[c].ratingMoves.length !== S.calibrated[c].moves.length);
     const job = strengthRequest = {positions, batch, done:0, total:1};
     refreshOverviewRating();
-    const evidence = await ratingComparison.strengthEvidence(S, CALIB, colors, () => new Engine(ENGINE_BUILDS.nnue),
+    const evidence = await ratingEstimates.strengthEvidence(S, CALIB, colors, () => new Engine(ENGINE_BUILDS.nnue),
       (done, total) => {
         if (strengthRequest !== job) return;
         Object.assign(job, {done, total});
@@ -5873,7 +5852,6 @@ async function selectOverviewRating(mode) {
   if (complete) S.calibrated = calibratedReview(positions, S.bests, CALIB, S.players, mode);
   writeSettings({ratingMode:mode});
   refreshOverviewRating();
-  refreshRatingComparison();
   // Only a newly completed SF18 search adds evidence worth saving. Toggling
   // the same scores shouldn't reorder an old game in the library.
   if (complete && S.bests !== bests) saveToLibrary();
@@ -5916,7 +5894,7 @@ function renderOriginalStats() {
             ? loaderNode("acc-val", "var(--accent)")
             : el("span", { class: "acc-val", style: { color: "var(--accent)" }, onmouseenter: (e) => showInfoTip(e.currentTarget, "Accuracy", ACCURACY_INFO), onmouseleave: hideQTip }, meAcc == null ? "—" : meAcc.toFixed(1)),
           el("span", { class: "acc-bar" }, el("i", { style: { width: (S.analyzing ? 0 : (meAcc || 0)) + "%", background: "var(--accent)" } })),
-          ratingValue(S.meSide, S.analyzing, {original: true})),
+        ),
         el("span", { class: "acc-vs" }, "VS"),
         el("div", { class: "acc-cell right" },
           accuracyPlayerName(opSide),
@@ -5924,8 +5902,9 @@ function renderOriginalStats() {
             ? loaderNode("acc-val", "var(--accent)")
             : el("span", { class: "acc-val", style: { color: "var(--ink-2)" }, onmouseenter: (e) => showInfoTip(e.currentTarget, "Accuracy", ACCURACY_INFO), onmouseleave: hideQTip }, opAcc == null ? "—" : opAcc.toFixed(1)),
           el("span", { class: "acc-bar" }, el("i", { style: { width: (S.analyzing ? 0 : (opAcc || 0)) + "%", background: "var(--ink-3)", marginLeft: (100 - (S.analyzing ? 100 : (opAcc || 0))) + "%" } })),
-          ratingValue(opSide, S.analyzing, {original: true})),
+        ),
       ),
+      overviewRating([S.meSide, opSide], S.analyzing),
       qbreak,
     ),
   ));
@@ -7257,6 +7236,8 @@ function engineSlider(label, key, min, max, step, opts = {}) {
 }
 // Reset every Engine-tab setting to its default and re-run the analysis.
 async function resetEngineSettings() {
+  strengthRequest = null;
+  ratingEstimates.reset();
   for (const k of ENGINE_SETTING_KEYS) S.settings[k] = DEFAULT_SETTINGS[k];
   S.engineFallbackBuild = null;
   S.activeEngineBuild = null;
@@ -7480,41 +7461,12 @@ function soundSettings() {
     }}, "Reset all sound settings"),
   );
 }
-function developerEngine() {
-  const panel = el("div", {class:"rating-comparison", "aria-live":"polite"});
-  ratingComparison.fill(panel, S, CALIB, () => new Engine(ENGINE_BUILDS.nnue));
-  const help = {
-    current: "The regular estimate uses your selected rating method. Choose a build below to compare engines.",
-    linked: "SF18 uses current ratings. SF19 tests RMS Peers or E315 Moves only. Both use the same accuracy formula on their own evaluations. Test ratings are never saved.",
-    preview: "Same scoring, with method labels and warnings for short or inconclusive games. Click an estimate for details.",
-    model: "Earlier E284 blitz estimate from moves and timing. Stockfish 18 automatically calculates missing scores while this view is selected.",
-  };
-  const linked = S.settings.devRatingView === "linked";
-  function choices(label, key, values, attribute) {
-    return el("div", {class:"set-row"}, setLabel(label),
-      el("div", {class:"set-seg", role:"group", "aria-label":label},
-        ...values.map(([value, name]) => {
-          const selected = linked && S.settings[key] === value;
-          return el("button", {type:"button", [attribute]:value, "aria-pressed":String(selected),
-            class:selected ? "on" : "", onclick:() => setEngineSetting(key, value, {follow:key === "enginePath"})}, name);
-        })));
-  }
-  return el("div", {class:"rating-lab", lang:"en", translate:"no"},
-    seg("Rating view", "devRatingView", Object.keys(ratingViews), null, key => ratingViews[key]),
-    el("p", {}, help[S.settings.devRatingView] || help.current),
-    choices("Compare engines", "enginePath", [["nnue","18 NNUE"],["sf19lite","19 Lite"]], "data-compare-build"),
-    linked ? choices("Rating mode", "ratingMode", [["context","Peers"],["moves","Moves only"]], "data-compare-mode") : null,
-    el("p", {}, "Switching builds reanalyzes this game and changes your engine setting."),
-    panel);
-}
-
 function developerSettings() {
   return el("div", {},
     section("Developer debugger",
       el("button", {class:"set-reset","data-debug":"screen-previews",onclick:openScreenSizePreview}, "Open screen-size preview"),
       el("div", {class:"set-row hint"},el("span",{class:"set-note"},"Preview layouts at different screen sizes. Changes are not saved.")),
     ),
-    section("Engine", S.setOpen.Engine && developerEngine()),
   );
 }
 
@@ -7592,12 +7544,10 @@ function motorSettings() {
       el("div", { class: "set-row" },
         setLabel("Build", ENGINE_INFO.enginePath),
         el("div", { class: "set-seg" },
-          el("button", { class: S.settings.enginePath === "nnue" ? "on" : "", onclick: () => setEngineSetting("enginePath", "nnue") }, "Stockfish 18 NNUE"),
           el("button", { class: S.settings.enginePath === "sf19lite" ? "on" : "", onclick: () => setEngineSetting("enginePath", "sf19lite") }, "Stockfish 19 Lite"),
+          el("button", { class: S.settings.enginePath === "nnue" ? "on" : "", onclick: () => setEngineSetting("enginePath", "nnue") }, "Stockfish 18 NNUE"),
         ),
       ),
-      S.settings.devRatingView === "linked" ? el("div", {class:"set-row hint"},
-        el("span", {class:"set-note"}, "Developer comparison is on. SF19 uses experimental ratings. Choose Current in Developer tools to turn it off.")) : null,
       // Keep the warning visible when any analysis worker had to use a fallback.
       (S.engineFallbackBuild && S.engineFallbackBuild !== S.settings.enginePath)
         ? el("div", { class: "set-row hint" },
@@ -7614,13 +7564,6 @@ function motorSettings() {
       engineSeg("Analysis lines", "classifyLines", [1, 2, 3], null, ENGINE_INFO.classifyLines),
       engineSlider("Depth", "engineDepth", 8, 22, 1, { info: ENGINE_INFO.engineDepth }),
       engineSlider("Workers", "engineWorkers", 1, 8, 1, { fmt: (v) => v + (v === 1 ? " (single)" : " parallel"), info: ENGINE_INFO.engineWorkers }),
-    ),
-    section("Estimated rating",
-      el("div", { class: "set-row" }, setLabel("Rating mode", ELO_INFO),
-        ddField(S.settings.ratingMode || "context", [["context", "Use recorded rating"], ["moves", "Moves only"]], value => setEngineSetting("ratingMode", value))),
-      // Explain only the mode that is selected.
-      el("div", { class: "set-row hint" }, el("span", { class: "set-note" }, S.settings.ratingMode === "moves"
-        ? MOVES_INFO : CONTEXT_INFO)),
     ),
     el("button", { class: "set-reset", onclick: resetEngineSettings }, "Reset all engine settings"),
   );
@@ -8093,13 +8036,13 @@ const CREDITS = [
     href: "https://github.com/lichess-org/lila/blob/master/LICENSE",
   },
   {
-    title: "Stockfish 19 Lite",
+    title: "Stockfish 19 Lite (default)",
     by: "Lite single-threaded Stockfish.js 19.0.0 by Nathan Rugg (“nmrugg”), © 2026 Chess.com, LLC; lite network by sscg13; based on the Stockfish team's engine.",
     lic: "GPLv3",
     href: "https://github.com/nmrugg/stockfish.js/tree/v19.0.0",
   },
   {
-    title: "Stockfish 18 NNUE (default)",
+    title: "Stockfish 18 NNUE",
     by: "NNUE build © Chess.com, LLC — distributed as JS/WASM via Nathan Rugg’s (“nmrugg”) Stockfish.js.",
     lic: "GPLv3",
     href: "https://github.com/nmrugg/stockfish.js/tree/v18.0.0",
@@ -8253,7 +8196,6 @@ async function setSetting(key, value) {
   await writeSettings({ [key]: value, ...setupPatch }, key === "badgeSymbols" ? ["badgeSymbols"] : []);
   applySettings();
   if (key === "reviewMode") { renderCoachAvatar(); paintBoard(); renderReview(); fitViewport(); }
-  if (key === "devRatingView") { statsRefs = null; hideQTip(); renderStats(); }
   if (design?.panel.startsWith('accuracy')) { statsRefs = null; hideQTip(); renderStats(); if(key==='accuracyDesign')reflowAccuracy(accuracyLayoutExpanded()); }
   if (key === 'movesDesign') updateMovesDesign();
   if (key === 'engineDesign') renderEngineCurrent();
@@ -8322,26 +8264,17 @@ function calibrationWarning(title, message, remainLabel, recommended = false) {
   return calibrationWarningPending;
 }
 // `warn: false` skips the calibration warnings, for a depth the user picked where it is labeled.
-async function setEngineSetting(key, value, {warn = true, follow = false} = {}) {
+async function setEngineSetting(key, value, {warn = true} = {}) {
   if (strengthRequest && key === 'ratingMode') {
     strengthRequest = null;
-    ratingComparison.cancelStrength();
+    ratingEstimates.cancelStrength();
     refreshOverviewRating();
-  }
-  if (follow && key === "enginePath" && S.settings.enginePath === value) {
-    if (S.settings.devRatingView !== "linked") return setSetting("devRatingView", "linked");
-    return;
   }
   if (key === 'engineLines' || key === 'classifyLines') value = normalizeEngineLineCount(value);
   const patch = {[key]: value};
   // Selecting analysis lines also selects the candidates shown in the evaluation panel.
   if (key === 'classifyLines') patch.engineLines = value;
   if (Object.entries(patch).every(([name, next]) => S.settings[name] === next)) return;
-  if (key === "enginePath" && value === "sf19lite") {
-    const proceed = await calibrationWarning("Switch to Stockfish 19 Lite?",
-      "Our accuracy and estimated-rating calibration is built primarily around Stockfish 18 NNUE. Stockfish 19 Lite has less validation behind its review scores, so switching may produce less reliable results. We recommend remaining on Stockfish 18 for the most consistent game reviews.", "Remain on Stockfish 18", true);
-    if (!proceed) { if (S.settings.enginePath !== "nnue") await setEngineSetting("enginePath", "nnue"); return; }
-  }
   if (warn && key === "engineDepth" && value !== 16 && S.settings.enginePath === "nnue" && S.settings.engineDepth === 16) {
     const proceed = await calibrationWarning("Change the calibrated depth?",
       "Our accuracy and estimated-rating calibration is built primarily around Stockfish 18 NNUE at depth 16. Other depths have less validation behind their review scores, so changing the depth may produce less reliable results. We recommend keeping depth 16 for the most consistent game reviews.", "Keep depth 16", true);
@@ -8349,9 +8282,9 @@ async function setEngineSetting(key, value, {warn = true, follow = false} = {}) 
   }
   const previous = {pgn:S.pgn, settingsKey:analysisSettingsKey(), bests:S.bests, evals:S.evals,
     engineBuild:S.engineFallbackBuild || S.activeEngineBuild};
-  if (follow && key === "enginePath") {
-    patch.devRatingView = "linked";
-    ratingComparison.reset();
+  if (key === "enginePath") {
+    strengthRequest = null;
+    ratingEstimates.reset();
     statsRefs = null;
     hideQTip();
   }
@@ -9678,7 +9611,7 @@ function scheduleReanalyze(preserveCompleted = false) {
 }
 function terminateEngines() {
   strengthRequest = null;
-  ratingComparison.reset();
+  ratingEstimates.reset();
   if (S.evalEngines) for (const e of S.evalEngines) { try { e.terminate(); } catch {} }
   S.evalEngines = [];
 }
@@ -9687,9 +9620,12 @@ function terminateEngines() {
 // next waits twice that cost (capped at a second) so input and the engine messages still get the
 // main thread. Hidden tabs defer refreshes entirely and catch up once when they become visible.
 const PROGRESS_INTERVAL_MS = 140, PROGRESS_INTERVAL_MAX_MS = 1000;
-let _progScheduled = false, _progLast = 0, _progCost = 0, _progDeferred = null;
+let _progScheduled = null, _progLast = 0, _progCost = 0, _progDeferred = null;
 function flushProgress(gen) {
-  _progScheduled = false; _progDeferred = null;
+  // Completion can beat the last throttled update. Don't let it redraw a
+  // finished review while the user is switching between rating estimates.
+  clearTimeout(_progScheduled);
+  _progScheduled = null; _progDeferred = null;
   const started = Date.now();
   _progLast = started;
   if (gen !== S.batchGen) return;
@@ -9722,8 +9658,7 @@ function requestProgress(gen) {
   // Nobody can see a hidden tab. Completion still renders directly through flushProgress().
   if (document.hidden) { _progDeferred = gen; return; }
   if (_progScheduled) return;
-  _progScheduled = true;
-  setTimeout(() => flushProgress(gen), progressDelay());
+  _progScheduled = setTimeout(() => flushProgress(gen), progressDelay());
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || _progDeferred === null) return;
@@ -9804,7 +9739,7 @@ async function startAnalysis({preserveCompleted = false} = {}) {
   // A failed allocation in one worker need not prevent the others reviewing
   // the game. Keep one build throughout the review so its scoring model agrees
   // with every position, even if individual startups took different fallbacks.
-  const build = engines[0].buildKey;
+  const build = engines.find(engine => engine.buildKey === scoringSettings.enginePath)?.buildKey ?? engines[0].buildKey;
   if (priorBuild && build !== priorBuild) {
     S.bests.fill(null); S.evals.fill(null); S.progress = 0; S.completed = 0;
   }

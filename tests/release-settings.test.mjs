@@ -29,7 +29,7 @@ function setup(version = '0.4.0') {
   const store = {
     settingsResetFor030: true,
     settings: { uiSetup: 'old', boardTheme: 'custom', boardCustomLight: '#123456', pieceStyle: 'merida',
-      enginePath: 'sf19lite', engineLines: 1, classifyLines: 3, coach: 'professor', categoryNames: { best: 'Top' },
+      enginePath: 'sf19lite', ratingMode: 'moves', engineLines: 1, classifyLines: 3, coach: 'professor', categoryNames: { best: 'Top' },
       sound: false, soundVolume: 0, soundFx: { move: { snd: 'default', volume: 21 } },
       puzzleSuccessSound: 'soft-retro', puzzleIncorrectSound: 'default',
       moveAnim: false, uiAnim: false, animSpeed: 3, learningTransition: 'morph3' },
@@ -90,7 +90,8 @@ for (const previousVersion of ['0.1.0', '0.2.0', '0.3.0']) {
       assert.deepEqual(store.settings[key], original.settings[key], `Preserve preference ${key}`);
     }
     assert.equal(store.settings.boardTheme, undefined);
-    assert.equal(store.settings.enginePath, undefined);
+    assert.equal(store.settings.enginePath, original.settings.enginePath);
+    assert.equal(store.settings.ratingMode, original.settings.ratingMode);
     assert.equal(store.settings.categoryNames, undefined);
     for (const key of Object.keys(original).filter(key => !['settings', 'layout', 'layoutMode', 'layoutVersion'].includes(key))) {
       assert.deepEqual(store[key], original[key], `Preserve data ${key}`);
@@ -107,7 +108,7 @@ test('old and custom 0.3.0 layouts both open Modern and later deliberate changes
     assertModern(a.state.settings);
     assert.equal(a.state.settings.boardTheme, 'maple');
     assert.equal(a.state.settings.pieceStyle, 'image');
-    assert.equal(a.state.settings.enginePath, 'nnue');
+    assert.equal(a.state.settings.enginePath, 'sf19lite');
     assert.equal(a.state.settings.sound, false); assert.equal(a.state.settings.soundVolume, 0);
     assert.equal(a.state.settings.moveAnim, false); assert.equal(a.state.settings.animSpeed, 3);
     assert.equal(a.state.username, 'saved-user'); assert.equal(a.state.library[0].fav, true);

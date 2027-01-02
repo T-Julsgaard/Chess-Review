@@ -5,6 +5,24 @@ import {calibratedReview, ratingSearchPlan} from '../lib/calibrated-review.js';
 import {contextualRating, contextPeers, movesOnlyRating} from '../lib/public-scoring.js';
 import {computerGame} from '../lib/computer-game.js';
 import {Chess} from '../lib/chess.js';
+import {readFile} from 'node:fs/promises';
+import {estimateDirect,loadDirectModel} from '../lib/developer-direct.js';
+import {estimatePeers,loadPeerModel} from '../lib/developer-peers.js';
+
+test.before(() => {
+  test.mock.method(globalThis,'fetch',async url => {
+    assert.equal(url.protocol,'file:');
+    assert.match(url.pathname,/\/data\/developer\/e[0-9]+\.json\.gz$/);
+    return new Response(await readFile(url));
+  });
+});
+test.after(() => test.mock.restoreAll());
+
+async function waitForRatings(doc) {
+  for (let i=0;i<200 && doc.querySelector('.match-count:disabled');i++)
+    await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal(doc.querySelector('.match-count:disabled'), null);
+}
 import calibration from '../data/calibration.json' with {type: 'json'};
 
 // Synthetic decisions on a legal opening, independent of any real account or bot.
@@ -31,6 +49,7 @@ test('the bundled peer limits use effective sample size, with no fixed rating cu
 
 async function analyse(t, build, game, top = true) {
   const a = app(t), S = loadGame(a, game);
+  a.run('CALIB = __publicCalibration');
   S.players = a.call('derivePlayers', a.call('parseHeaders', game), {}, '').players;
   Object.assign(S.settings, {enginePath: build, engineDepth: 16, engineHash: 16, engineSkill: 20,
     classifyLines: 1, engineWorkers: 1, accuracyDesign: 'phases-band'});
@@ -47,6 +66,7 @@ async function analyse(t, build, game, top = true) {
   }), buildKey: build}));
   await a.call('startAnalysis');
   assert.equal(S.analysisError, null);
+  await waitForRatings(a.dom.window.document);
   const saved = {pgn: game, settingsKey: a.call('analysisSettingsKey'), engineBuild: build,
     bests: structuredClone(S.bests), evals: structuredClone(S.evals)};
   return {a, S, fixed, saved};
@@ -59,6 +79,8 @@ test('Default v2 switches both estimates in place and remembers the Engine prefe
   const choose = mode => doc.querySelector('[data-rating-mode="' + mode + '"]');
   const ratings = () => [...doc.querySelectorAll('.phase-rating-values .acc-elo')].map(n => [n.dataset.ratingMethod, n.textContent]);
   const initial = ratings(), count = fixed.length;
+  const peers = estimatePeers(S, await loadPeerModel());
+  assert.deepEqual(initial, ['w','b'].map(c => ['context', '≈ ' + Math.round(peers[c].value / 50) * 50]));
   const keep = [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen];
   const upper = [...doc.querySelectorAll('.acc-players,.phase-summary,.phase-report')];
   const html = upper.map(n => n.outerHTML);
@@ -69,8 +91,9 @@ test('Default v2 switches both estimates in place and remembers the Engine prefe
   assert.equal(a.store.settings.ratingMode, 'moves');
   assert.equal(doc.activeElement, choose('moves'));
   assert.equal(choose('moves').getAttribute('aria-pressed'), 'true');
-  const predicted = calibratedReview(S.positions, S.bests, calibration, {}, 'moves');
-  assert.deepEqual(ratings(), ['w','b'].map(c => ['moves', '≈ ' + Math.round(predicted[c].rating / 50) * 50]));
+  await waitForRatings(doc);
+  const predicted = estimateDirect(S, await loadDirectModel(), calibration);
+  assert.deepEqual(ratings(), ['w','b'].map(c => ['moves', '≈ ' + Math.round(predicted[c].value / 50) * 50]));
   assert.notDeepEqual(ratings(), initial);
   assert.ok(upper.every((node, i) => node.isConnected && node.outerHTML === html[i]));
   [S.acc, S.gameStats, S.bests, S.evals, S.idx, S.batchGen].forEach((value,i) => assert.equal(value,keep[i]));
@@ -173,9 +196,9 @@ for (const [build, unsupported] of [['nnue', 400], ['sf19lite', 3200]]) {
     }
     const doc = a.dom.window.document, node = doc.querySelector('[data-rating-method="moves"]');
     assert.match(node.textContent, /≈\s*\d/);
-    node.focus();
-    assert.equal(doc.querySelector('.q-tip-nm').textContent, 'Moves only');
-    assert.match(doc.querySelector('.q-tip-body').textContent, /Lichess blitz.*nearest 50/);
+    assert.match(node.getAttribute('aria-label'), /Strength/);
+    assert.match(node.getAttribute('aria-description'), /Stockfish/);
+    assert.equal(node.getAttribute('aria-haspopup'),'dialog');
     a.state.settings.ratingMode = 'moves';
     assert.equal(a.call('reusableRatingAnalysis', saved), build === 'sf19lite');
   });
@@ -191,7 +214,7 @@ for (const [build, unsupported] of [['nnue', 400], ['sf19lite', 3200]]) {
   });
 }
 
-test('SF18 skips impossible fallback searches and shows a dash for the side with nine moves', async t => {
+test('SF18 skips impossible fallback searches and explains the minimum for the side with nine moves', async t => {
   const {a, S, fixed, saved} = await analyse(t, 'nnue', pgn(400, 400).replace(/ Nbd7$/, ''));
   assert.equal(fixed.length, 10);
   assert.ok(Number.isFinite(S.calibrated.w.rating));
@@ -199,8 +222,8 @@ test('SF18 skips impossible fallback searches and shows a dash for the side with
   assert.equal(movesOnlyRating([{...ten[0], eligible: false}, ...ten.slice(1)], calibration.movesOnly.sf18.model), null);
   assert.equal(S.calibrated.b.rating, null);
   assert.equal(a.call('canRestoreAnalysis', saved), true);
-  assert.equal(a.dom.window.document.querySelectorAll('.acc-elo')[1].textContent, '—');
-  assert.match(a.dom.window.document.querySelectorAll('.acc-elo')[1].getAttribute('aria-description'), /10 non-forced/);
+  assert.equal(a.dom.window.document.querySelectorAll('.acc-elo')[1].textContent, 'Too short');
+  assert.match(a.dom.window.document.querySelectorAll('.acc-elo')[1].getAttribute('aria-description'), /at least 10/);
   for (const rating of ['?', '', 0, -1, 5001, Infinity]) {
     const plan = ratingSearchPlan(S.positions, {w: {rating}, b: {rating}}, 'context', calibration, 'nnue');
     assert.deepEqual(plan, {w: true, b: false});

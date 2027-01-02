@@ -25,7 +25,7 @@ test('dragging the Workers slider keeps a finished review and resizes a running 
   S.analyzing=true;slider.value='3';slider.dispatchEvent(new a.dom.window.Event('input'));assert.deepEqual(calls,[true]);
 });
 test('worker-pool resizing preserves completed roots and only searches unfinished positions',async t=>{
-  const a=review(t),S=a.state;S.settings.engineWorkers=1;S.activeEngineBuild='nnue';S.analyzedSettingsKey=a.call('analysisSettingsKey');
+  const a=review(t),S=a.state;S.settings.engineWorkers=1;S.settings.enginePath='nnue';S.activeEngineBuild='nnue';S.analyzedSettingsKey=a.call('analysisSettingsKey');
   const completed=S.bests[0];S.bests.fill(null,1);S.evals.fill(null,1);const searched=[];
   for(const name of ['renderReview','renderStats','renderGraph','renderMoves','renderControls','paintBoard','renderEvalBar','renderBestArrow'])a.replace(name,()=>{});
   a.replace('analyseCalibratedPosition',async(engine,request)=>{searched.push(request.fen);return {score:{cp:0},lines:[],bestmove:'a1a1'};});

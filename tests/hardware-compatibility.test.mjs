@@ -50,8 +50,8 @@ test('worker preferences are bounded only by the supported range and positions',
   assert.equal(a.call('engineWorkerCount',NaN,100,{}),3);
 });
 
-test('a pool with different startup fallbacks uses one scoring engine throughout',async t=>{
-  const a=app(t),S=loadGame(a,'1. e4');S.settings.engineWorkers=2;
+for (const preferred of ['nnue','sf19lite']) test(preferred + ' stays consistent across a pool with mixed startup fallbacks',async t=>{
+  const a=app(t),S=loadGame(a,'1. e4');S.settings.engineWorkers=2;S.settings.enginePath=preferred;
   Object.defineProperty(a.context.navigator,'hardwareConcurrency',{value:4,configurable:true});
   for(const name of ['paintBoard','renderEvalBar','renderMoves','renderControls','renderReview','renderStats','renderEngineCurrent','renderBestArrow','renderGraph'])a.replace(name,()=>{});
   const searches=[],engines=['nnue','sf19lite'].map(buildKey=>Object.assign(fakeEngine(async()=>{
@@ -59,8 +59,8 @@ test('a pool with different startup fallbacks uses one scoring engine throughout
   }),{buildKey}));
   let started=0;a.replace('createEngine',async()=>engines[started++]);a.replace('saveToLibrary',()=>{});
   await a.call('startAnalysis');
-  assert.ok(searches.length);assert.ok(searches.every(build=>'nnue'===build));
-  assert.ok(engines.every(engine=>engine.dead));assert.equal(S.activeEngineBuild,'nnue');assert.equal(S.engineFallbackBuild,null);
+  assert.ok(searches.length);assert.ok(searches.every(build=>preferred===build));
+  assert.ok(engines.every(engine=>engine.dead));assert.equal(S.activeEngineBuild,preferred);assert.equal(S.engineFallbackBuild,null);
 });
 
 test('capability detection distinguishes missing WASM and unsupported SIMD',()=>{

@@ -140,7 +140,9 @@ test('stale, bounded, duplicated, illegal or metadata-free alternatives cannot c
 });
 
 test('Great evidence uses the configured loss boundary and does not change evaluation scores', t => {
-  const a = app(t), {S,ply} = greatScenario(a);
+  const a = app(t);
+  a.state.settings.enginePath = 'nnue'; // The fixture uses SF18's fitted loss curve.
+  const {S,ply} = greatScenario(a);
   a.run('CALIB.display = "winpct"');
   a.call('computeDerived');
   const scores = JSON.stringify({acc:S.acc,elo:S.accElo,perMove:S.accMove,evals:S.evals});

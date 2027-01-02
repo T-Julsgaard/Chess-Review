@@ -4,8 +4,8 @@ All engine code and evaluation networks are bundled. Nothing executable is downl
 
 | Engine | Purpose | Official files | Release |
 | --- | --- | --- | --- |
-| Stockfish 18 NNUE | Default and basis for the accuracy formula | `stockfish-18-lite-single.js` / `.wasm` | [18.0.0](https://github.com/nmrugg/stockfish.js/releases/tag/v18.0.0) |
-| Stockfish 19 Lite | Optional compact alternative | `stockfish-19-lite-single.js` / `.wasm` | [19.0.0](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0) |
+| Stockfish 18 NNUE | Optional build and basis for the accuracy formula | `stockfish-18-lite-single.js` / `.wasm` | [18.0.0](https://github.com/nmrugg/stockfish.js/releases/tag/v18.0.0) |
+| Stockfish 19 Lite | Default review engine | `stockfish-19-lite-single.js` / `.wasm` | [19.0.0](https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0) |
 
 18's files are named `stockfish-nnue.js` / `.wasm` locally. Both pairs are byte-for-byte
 official release assets, with SHA-256 checksums and original download URLs recorded in
@@ -23,11 +23,13 @@ for scoring, even if the depth setting for live analysis changes. A version
 number alone does not establish which search gives better advice.
 
 Both builds use the same published accuracy formula, fitted on SF18 centipawn
-and mate scores. Move labels still use separate outcome curves. **Use recorded rating**
-compares SF18 accuracy or SF19 win/draw/loss (WDL) quality with peers. **Moves only**
-uses a separate model per build, each based on fixed-node WDL scores. SF19
-reuses its primary search. SF18 collects extra scores when required for Moves
-only, a fallback or the optional developer comparison. See the
+and mate scores. Move labels still use separate outcome curves. **Performance**
+compares SF18 accuracy or SF19 weighted root mean square move loss with
+similarly rated players. **Strength** estimates Lichess blitz strength without
+using account ratings. The review chooses its rating models from the actual
+engine evidence, including on fallback. SF19 reuses its primary search.
+SF18 collects extra scores when required for Strength or a missing peer group.
+Switch engines in Settings and rating methods in Accuracy. See the
 [public method](../tools/calibration/PUBLIC_METHOD.md) and
 [paired migration check](../docs/benchmarks/2026-12-30-engine-retirement/README.md).
 Saved engine preferences migrate to supported builds and invalidate incompatible

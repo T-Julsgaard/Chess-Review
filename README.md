@@ -27,7 +27,7 @@ Click the image below to watch the introduction video.
 - **Opening detection** from an offline book, named even for PGNs without headers.
 - **Rated alternatives** while reviewing a game, using the same classification rules
   as the played moves. Exploring does not change the original game or its accuracy.
-- **Stockfish 18 NNUE is the default**, with **Stockfish 19 Lite** as a compact
+- **Stockfish 19 Lite is the default**, with **Stockfish 18 NNUE** as an
   alternative. Both are bundled locally and available in Settings.
 - **Recoverable analysis errors** with a Retry button; unfinished reviews are not
   saved as completed games.
@@ -89,7 +89,7 @@ and reload the extension. The popup shows the source, timing and outcome of the
 last live review lookup. Remove `scratch/direct-review.txt` and reload to disable
 diagnostics. These steps have no effect on game retrieval.
 
-Settings let you choose an engine, rating mode, board, pieces, sounds, coach and
+Settings let you choose an engine, board, pieces, sounds, coach and
 category-badge appearance. The interface is in English by default and can be
 switched to one of 15 other languages from the flag beside Settings; the choice covers
 Settings, the toolbar popup, the review workspace, Learn, Playstyle and the
@@ -97,21 +97,22 @@ buttons on Chess.com and Lichess.
 Badge numbers describe move categories; they are separate from position evaluation
 and game accuracy.
 
-Both engines offer **Use recorded rating** and **Moves only**. The first compares
-your performance with players near the rating saved in the game. If your rating
-is missing or there are too few comparable players, the review uses **Moves
-only** for your side. This includes games imported from the Chess.com bot
-score sheet, which has no rating headers.
+Choose **Performance** or **Strength** in the Accuracy overview. The selection
+applies to both players and is remembered across reviews. Click an estimate for
+details. Switching this selection leaves the accuracy scores unchanged.
 
-**Moves only** ignores both ratings and estimates a level on the Lichess blitz
-scale. It needs at least ten nonforced decisions by that player. A dash means
-no estimate is available. Hover over or focus either estimate to see the method.
-Estimates are rounded to the nearest 50 and can differ substantially from
-account ratings, especially across sites and time controls.
+- **Performance** compares this game with games by similarly rated players.
+  When the recorded rating is missing or there are too few peers, the review
+  shows Strength for that player if possible.
+- **Strength** estimates a Lichess blitz rating without using either account
+  rating. One game can give a misleading estimate, especially for beginners,
+  unusually strong play, bots and other time controls.
 
-An engine can identify its preferred move in a position. A whole game of
-first choices has no unique human rating. In particular, a lower **Moves
-only** estimate in a bot game can coexist with excellent play. See
+Estimates require ten nonforced decisions and are rounded to the nearest 50.
+Changing the engine under **Settings → Engine** reanalyzes the open game and
+uses the corresponding rating models. Existing engine choices are retained.
+Stockfish 19 Lite reuses its analysis for both modes. Stockfish 18 NNUE
+may need extra searches the first time you select Strength. See
 [how the engine, scoring models and display interact](tools/calibration/PUBLIC_METHOD.md#following-a-rating-through-the-extension).
 
 ## Scoring and reproducibility

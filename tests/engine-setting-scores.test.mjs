@@ -70,7 +70,7 @@ for (const build of ['nnue', 'sf19lite']) for (const mode of ['context', 'moves'
 test('changing builds and then returning to custom SF18 settings retains complete scores', async t => {
   const a = app(t), S = loadGame(a, pgn);
   S.players.w.rating = S.players.b.rating = 1500;
-  Object.assign(S.settings, {...defaults, engineDepth: 8, engineHash: 64, engineSkill: 10});
+  Object.assign(S.settings, {...defaults, enginePath: "nnue", engineDepth: 8, engineHash: 64, engineSkill: 10});
   a.call('computeDerived'); a.call('buildUI');
   a.replace('calibrationWarning', async () => true);
   a.replace('schedulePanelPrecalculation', () => {});

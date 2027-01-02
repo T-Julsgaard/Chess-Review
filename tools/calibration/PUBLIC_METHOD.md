@@ -113,8 +113,8 @@ no Chess.com review outputs.
 | Plan the search | [ratingSearchPlan](../../lib/calibrated-review.js) | Player color, selected mode, engine, recorded rating and peer support. SF18 may need an additional fixed-node search. |
 | Evaluate moves | [Engine harness for research](engine.mjs) and [review runtime](../../analysis.js) | Build, network, budget, position history, side to move and the exact played move. Preserve separate depth and fixed-node scores. |
 | Admit evidence | [calibratedReview](../../lib/calibrated-review.js) | Versions, completeness, legal alternatives and the per-side method actually used. Exclude forced moves from numerical decisions. |
-| Compute the estimate | [Public scoring functions](../../lib/public-scoring.js) and [parameters](../../data/calibration.json) | Compare with supported peers or use the build-specific moves regression. Neither estimates an engine's Elo. |
-| Show the number | [estimateElo and ratingValue](../../analysis.js) | Clamp a finite estimate to 0–5000, round to 50, show the method used. A missing value stays unavailable. |
+| Compute the estimate | [Public scoring functions](../../lib/public-scoring.js) and [parameters](../../data/calibration.json) | Prepare the baseline and per-move evidence. SF19 uses [local estimators](../../lib/engine-comparison.js) for the displayed result. |
+| Show the number | [Review details](../../lib/rating-comparison.js) and [ratingValue](../../analysis.js) | Clamp a finite estimate to 0–5000, round to 50, show the method used. A missing value stays unavailable. |
 
 When investigating a report, distinguish **the same number as the
 account**, **the same rounded number after changing moves** and **a
@@ -133,11 +133,39 @@ A high move-quality score alone cannot calibrate those claims.
 
 ## Two rating definitions
 
-Both engines offer both modes; the selected preference persists across engine
-changes. A missing or invalid recorded rating or insufficient peer coverage
-selects Moves only independently for that player.
+Choose Performance or Strength in Accuracy. The selection persists across
+games and builds. Ratings use the build recorded on the review positions,
+including after engine fallback. The extension requires at least ten
+nonforced decisions per player for a displayed estimate. Missing ratings
+and sparse peers fall back to Strength where supported. The game review
+keeps the existing accuracy formula on both engines.
 
-**Use recorded rating**, the default for both engines, conditions on a player's recorded
+**Stockfish 19 Lite** is the default for new installs. It uses 20,000 nodes
+per search. Performance uses the [E335 peer comparison](../../lib/developer-peers.js)
+on 30,000 observations. The quality statistic is 100 minus the square root
+of the weighted mean squared deficit from 100 move quality. The weight
+rises smoothly from zero to one as the best expected outcome rises from
+zero to 0.05. Adjustments beyond 50 points are halved on the excess.
+Require 20 effective observations, at least 20 within 200 rating points
+and a rating inside the reference range. A long ending with no remaining
+measurable loss after a decisive reversal can suppress the estimate.
+
+Strength uses the [E315 tree model](../../lib/developer-direct.js).
+Inputs include the earlier SF19 regression, position and error patterns,
+and the time control, assuming 3+0 when unknown. No account ratings or
+move clocks are inputs. It can overestimate beginners and underestimate
+strong players. The packaged E283 and E284 models remain inputs to E315.
+The earlier standalone developer comparison has been removed. Missing or
+inconsistent evidence cannot substitute an old SF19 number for a new one.
+
+**Stockfish 18 NNUE** retains the original contextual and moves-only
+models described below. SF19's baseline calculations remain in the
+evidence pipeline for compatibility and feature extraction. The SF19
+baseline figures below describe those historical calculations.
+
+### Baseline calculations
+
+**Use recorded rating** (Performance) conditions on a player's recorded
 rating. Gaussian peer weights use a bandwidth selected from 200/400/800 by five
 game-disjoint training-fold CRPS. The observed full-game quality percentile adds
 `400 / ln(10) * logit(percentile)` rating units to the recorded rating. This unit
@@ -146,7 +174,7 @@ effective peer sides the published function returns the input with
 `adjusted: false`. Reviews never display this as a performance estimate.
 They use Moves only with complete evidence or show a dash. Zero nonforced
 decisions yield no estimate. With supported peers, one to nine decisions
-remain short-game extrapolations. Even a valid adjustment can round back
+remain short-game extrapolations in the baseline and are withheld in the UI. Even a valid adjustment can round back
 to the recorded rating.
 
 SF18 retains its existing depth16 quality distribution. SF19 has its own model

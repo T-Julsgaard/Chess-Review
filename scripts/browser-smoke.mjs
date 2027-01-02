@@ -49,6 +49,7 @@ try {
     await fs.appendFile(path.join(sourceDir,'analysis.js'), '\nglobalThis.__smokeModernAccuracy=async()=>{await applyUiSetup("modern");S.settings.moveAnim=false;};\nglobalThis.__smokeAccuracyBusy=busy=>{S.analyzing=busy;statsRefs=null;renderStats();};\n');
     await fs.appendFile(path.join(sourceDir,'analysis.js'), `
 let smokeSavedAnalysis;
+globalThis.__smokeRatingBatch=()=>S.batchGen;
 globalThis.__smokePendingNavigation=action=>{
   if(action==='start'){
     smokeSavedAnalysis={evals:S.evals,bests:S.bests,analyzing:S.analyzing,progress:S.progress,completed:S.completed,idx:S.idx};
@@ -80,7 +81,6 @@ globalThis.__smokePendingNavigation=action=>{
 import {browserAPI} from './browser-compat.js';
 import {Engine} from './engine/uci.js';
 import {Chess} from './lib/chess.js';
-import {calibratedReview} from './lib/calibrated-review.js';
 import {resetSettingsForRelease} from './release-settings.js';
 import {UI_SETUPS,MODERN_LAYOUT} from './lib/ui-setups.js';
 const report=data=>fetch(${JSON.stringify(endpoint)},{method:'POST',body:JSON.stringify({browser:${JSON.stringify(release.browser)},...data})});
@@ -113,7 +113,10 @@ try {
   await resetSettingsForRelease({reason:'startup'});
   const fresh=document.createElement('iframe');fresh.style='width:1680px;height:1000px';
   fresh.src='analysis.html?workspace=blank';document.body.append(fresh);
-  assertModern(await waitWorkspace(fresh));await waitNote(fresh);
+  const initial=await waitWorkspace(fresh);
+  assertModern(initial);
+  if(initial.settings.enginePath!=='sf19lite')throw Error('Fresh review did not default to Stockfish 19 Lite');
+  await waitNote(fresh);
   if(!fresh.contentDocument.querySelector('#archive-username.learning-announcement-target'))throw Error('Intro must start on the username field');
   if(fresh.contentDocument.querySelector('.learning-announcement button:not([hidden])'))throw Error('Search advances through the archive form');
   const firstDocument=fresh.contentDocument;
@@ -137,7 +140,7 @@ try {
     } finally {engine.terminate();}
     const id='smoke-'+key;
     const pgn='[WhiteElo "1500"]\\n[BlackElo "1800"]\\n\\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 Nbd7 11. c4 c6 *';
-    await browserAPI.storage.local.set({settings:{...(key==='sf19lite'?{enginePath:'sf19'}:{}),ratingMode:'context',engineDepth:8,engineWorkers:1,depthBumped:true,sound:false,coachPlain:true},['job:'+id]:{pgn,meta:{gameId:id},source:'pgn'}});
+    await browserAPI.storage.local.set({settings:{enginePath:key==='sf19lite'?'sf19':'nnue',ratingMode:'context',engineDepth:8,engineWorkers:1,depthBumped:true,sound:false,coachPlain:true},['job:'+id]:{pgn,meta:{gameId:id},source:'pgn'}});
     const frame=document.createElement('iframe');frame.style='width:1680px;height:1000px';frame.src='analysis.html#'+id;document.body.append(frame);
     let saved;
     for(let i=0;i<250;i++){await wait(100);saved=(await browserAPI.storage.local.get('analysis:'+id))['analysis:'+id];if(saved)break;}
@@ -155,35 +158,34 @@ try {
     await report({step:'completed-review',key,positions:saved.evals.length,engineBuild:saved.engineBuild});
     doc.querySelector('[aria-label="Settings"]').click();
     [...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-name')].find(button=>button.textContent==='Engine').click();
-    const ratingSection=()=>[...doc.querySelectorAll('.set-section')].find(section=>section.textContent.includes('Estimated rating'));
-    const labels=[...ratingSection().querySelectorAll('.lib-dd-opt')].map(button=>button.textContent);
-    if(JSON.stringify(labels)!==JSON.stringify(['Use recorded rating','Moves only']))throw Error('Rating options missing for '+key);
+    if([...doc.querySelectorAll('.set-sect-head')].some(n=>n.textContent.includes('Estimated rating')))throw Error('Obsolete mode selector');
+    const labels=[...doc.querySelectorAll('.rating-switch button')].map(button=>button.textContent);
+    if(JSON.stringify(labels)!==JSON.stringify(['Performance','Strength']))throw Error('Rating options missing for '+key);
     if(JSON.stringify([...doc.querySelectorAll('.set-category .lib-dd-opt .set-category-name')].map(tab=>tab.textContent))!==JSON.stringify(['Visual','Engine','Review & Coach','Sound','Developer tools']))throw Error('Settings tabs changed');
     if(doc.querySelector('#conceptsMount'))throw Error('Retired concept panel present');
-    const calibration=await (await fetch('./data/calibration.json')).json();
-    const chess=new Chess(),game=new Chess(),positions=[{fen:chess.fen()}];
-    game.loadPgn(pgn);
-    for(const move of game.history({verbose:true})) {
-      const played=chess.move({from:move.from,to:move.to,promotion:move.promotion});
-      positions.push({...played,fen:chess.fen()});
-    }
-    for(const [mode,label] of [['moves','Moves only'],['context','Use recorded rating']]) {
-      const previousKey=saved.settingsKey;
-      ratingSection().querySelector('.lib-dd-btn').click();
-      [...ratingSection().querySelectorAll('.lib-dd-opt')].find(button=>button.textContent===label).click();
-      for(let i=0;i<250;i++) {
+    // Check both the DOM and the actual analysis batch.
+    const batch=frame.contentWindow.__smokeRatingBatch();
+    const top=doc.querySelector('.phase-summary');
+    for(const mode of ['moves','context']) {
+      doc.querySelector('[data-rating-mode="'+mode+'"]').click();
+      let values;
+      for(let i=0;i<350;i++) {
         await wait(100);
-        const next=(await browserAPI.storage.local.get('analysis:'+id))['analysis:'+id];
-        if(next?.settingsKey!==previousKey){saved=next;break;}
+        values=[...doc.querySelectorAll('.rating-result [data-rating-method]')];
+        if(values.length===2&&values.every(n=>n.dataset.ratingMethod===mode&&n.textContent.startsWith('≈ ')))break;
       }
-      const stored=(await browserAPI.storage.local.get('settings')).settings;
-      if(stored.ratingMode!==mode||saved.settingsKey===previousKey)throw Error('Rating mode did not persist/reanalyze for '+key);
-      if(ratingSection().querySelector('.lib-dd-cur').textContent!==label)throw Error('Rating mode display stale for '+key);
-      if(key==='sf19lite') {
-        const scores=calibratedReview(positions,saved.bests,calibration,{w:{rating:1500},b:{rating:1800}},mode);
-        if(['w','b'].some(color=>scores[color].ratingMethod!==mode||!Number.isFinite(scores[color].rating)))throw Error('SF19 rating mode not honored by real evidence');
-        await report({step:'real-rating-mode',key,mode,ratings:{w:scores.w.rating,b:scores.b.rating}});
+      // The footer renders immediately. Storage commits asynchronously under a lock.
+      let stored=(await browserAPI.storage.local.get('settings')).settings;
+      for(let i=0;i<30&&stored.ratingMode!==mode;i++){
+        await wait(100);
+        stored=(await browserAPI.storage.local.get('settings')).settings;
       }
+      if(stored.ratingMode!==mode||doc.querySelector('.rating-switch [aria-pressed=true]')?.dataset.ratingMode!==mode)
+        throw Error('Rating mode did not persist for '+key+' '+JSON.stringify({mode,stored:stored.ratingMode,footer:doc.querySelector('.rating-result')?.textContent}));
+      const currentBatch=frame.contentWindow.__smokeRatingBatch();
+      if(values.length!==2||!values.every(n=>n.dataset.ratingMethod===mode&&n.textContent.startsWith('≈ '))||!top.isConnected||batch!==currentBatch)
+        throw Error('Rating switch or analysis reuse failed for '+key+' '+JSON.stringify({mode,batch,currentBatch,topConnected:top.isConnected,ratings:values.map(n=>[n.dataset.ratingMethod,n.textContent,n.getAttribute('aria-description')])}));
+      await report({step:'real-rating-mode',key,mode,ratings:values.map(n=>n.textContent)});
     }
     await report({step:'rating-controls',key,labels,persistedModes:['moves','context']});
     if(key==='nnue') {
@@ -320,9 +322,10 @@ try {
     await wait(1500);
     const values=mixed.contentDocument.querySelectorAll('[data-rating-method]');
     if(values.length!==2||values[0].dataset.ratingMethod!=='moves'||values[1].dataset.ratingMethod!=='context'
-        ||!values[0].getAttribute('aria-description')?.includes('Lichess blitz'))throw Error('Incorrect mixed rating methods for '+key);
-    values[0].dispatchEvent(new mixed.contentWindow.MouseEvent('mouseenter'));
-    if(mixed.contentDocument.querySelector('.q-tip-nm')?.textContent!=='Moves only')throw Error('Missing rating explanation');
+        ||!values[0].getAttribute('aria-label')?.includes('Strength'))throw Error('Incorrect mixed rating methods for '+key);
+    values[0].click();
+    if(!mixed.contentDocument.querySelector('.match-review')?.textContent.includes('Lichess blitz'))throw Error('Missing rating explanation');
+    mixed.contentDocument.querySelector('.match-close').click();
     const shown=values[0].textContent;
     if(!/^≈ [0-9]+$/.test(shown)||shown==='≈ '+recorded)throw Error('Unexpected top-move estimate '+shown);
     await report({step:'top-move-rating-fallback',key,recorded,shown});
@@ -364,7 +367,7 @@ try {
   const defaults=await preferences();
   assertModern(defaults);await wait(1000);
   if(resetFrame.contentDocument.querySelector('.learning-announcement'))throw Error('An updating user got the intro tour');
-  for(const [key,value] of Object.entries({boardTheme:'maple',pieceStyle:'image',coach:'old_soviet',sound:false,soundVolume:0,moveAnim:false,animSpeed:3,enginePath:'nnue'})) {
+  for(const [key,value] of Object.entries({boardTheme:'maple',pieceStyle:'image',coach:'old_soviet',sound:false,soundVolume:0,moveAnim:false,animSpeed:3,enginePath:'sf19lite'})) {
     if(defaults.settings[key]!==value)throw Error('Reset default incorrect: '+key);
   }
   await wait(400); // Let startup's saved layout settle before the customization.

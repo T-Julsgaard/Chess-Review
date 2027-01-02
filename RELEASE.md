@@ -277,8 +277,11 @@ Both engine pairs are original release assets from Nathan Rugg's Stockfish.js:
 Exact original asset URLs and SHA-256 values are in engine/checksums.json. The 18
 pair is renamed to stockfish-nnue locally; file contents are unchanged. Networks
 are embedded in WASM. No engine compilation or minification is performed here.
-Stockfish 18 NNUE is the default; 19 Lite is optional. Saved engine preferences
-migrate to supported builds. The engine tooltips disclose the Lite tradeoff.
+Stockfish 19 Lite is the default. Stockfish 18 NNUE remains selectable.
+Preserve existing engine and rating preferences. Check a fresh installation,
+both engine switches, saved games, and the Performance and Strength controls
+in each Accuracy overview. Verify the engine named in the rating details
+when a worker falls back.
 
 lib/chess.js is derived from `dist/esm/chess.js` in Jeff Hlywa's chess.js **1.0.0**
 official npm package:

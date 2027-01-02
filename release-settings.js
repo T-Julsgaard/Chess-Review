@@ -13,6 +13,7 @@ const TAB_RESET_RELEASE = "0.5.0";
 const TAB_RESET_MARKER = "tabStylesResetFor050";
 const DEFAULT_TAB_STYLES = { ...UI_SETUPS.modern.designs, barStyle: "flat2" };
 const PRESERVED_SETTINGS = [
+  "enginePath", "ratingMode",
   "sound", "soundVolume", "soundFx", "puzzleSuccessSound", "puzzleIncorrectSound",
   "moveAnim", "uiAnim", "animSpeed", "learningTransition",
 ];

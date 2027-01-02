@@ -10,7 +10,7 @@ function harness(t) {
   let hidden = false;
   Object.defineProperty(doc, 'hidden', {configurable: true, get: () => hidden});
   const flushes = [];
-  a.replace('flushProgress', gen => { flushes.push(gen); a.run('_progScheduled = false; _progDeferred = null'); });
+  a.replace('flushProgress', gen => { flushes.push(gen); a.run('_progScheduled = null; _progDeferred = null'); });
   return {a, doc, flushes, hide: () => { hidden = true; }, show() { hidden = false; doc.dispatchEvent(new a.dom.window.Event('visibilitychange')); }};
 }
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -45,6 +45,22 @@ test('the refresh interval only grows when a refresh measured expensive, and is 
   assert.equal(delay(200, 1000, 1000), 400, 'an expensive refresh waits twice its cost');
   assert.equal(delay(200, 1000, 1300), 100, 'time already elapsed counts toward the wait');
   assert.equal(delay(5000, 1000, 1000), 1000, 'the wait never exceeds one second');
+});
+
+test('completion cancels the last queued redraw before a rating switch', async t => {
+  const a = app(t), S = loadGame(a, '1. e4 e5');
+  Object.defineProperty(a.dom.window.document, 'hidden', {configurable: true, value: false});
+  a.call('buildUI');
+  S.batchGen = 1;
+  S.analyzing = true;
+  a.call('requestProgress', 1);
+  assert.ok(a.run('_progScheduled'));
+  S.analyzing = false;
+  a.call('flushProgress', 1);
+  let lateRefreshes = 0;
+  a.replace('flushProgress', () => { lateRefreshes++; });
+  await wait(200);
+  assert.equal(lateRefreshes, 0);
 });
 
 test('completion renders directly even while hidden, and records the refresh cost', t => {

@@ -238,13 +238,13 @@ test('native commentary sizing migrates the old default once and preserves later
   assert.equal(a.state.settings.insightFont,18,'A deliberate later font choice must survive reopening');
 });
 
-test('Stockfish 18 NNUE is selected by default and listed first', t => {
-  const a=layout(t); assert.equal(a.state.settings.enginePath,'nnue');
+test('Stockfish 19 Lite is selected by default and listed first', t => {
+  const a=layout(t); assert.equal(a.state.settings.enginePath,'sf19lite');
   a.state.settingsTab='engine'; a.call('renderSettings');
   const buttons=[...a.dom.window.document.querySelectorAll('#settings .set-seg button')];
-  const first=buttons.findIndex(b=>b.textContent==='Stockfish 18 NNUE');
+  const first=buttons.findIndex(b=>b.textContent==='Stockfish 19 Lite');
   assert.ok(first>=0); assert.equal(buttons[first].classList.contains('on'),true);
-  assert.equal(buttons[first+1].textContent,'Stockfish 19 Lite');
+  assert.equal(buttons[first+1].textContent,'Stockfish 18 NNUE');
 });
 
 test('Honeywood is the default board theme', t => {

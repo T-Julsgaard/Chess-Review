@@ -106,6 +106,7 @@ test('payloads face the imported account and prefill prefers the last import', (
 
 function review(t, {search} = {}) {
   const a = app(t), S = loadGame(a, '1. d4 d5');
+  S.settings.enginePath = 'nnue'; // These fixtures supply an SF18 worker and depth-specific timings.
   a.call('computeDerived'); a.call('buildUI'); a.call('renderAll');
   a.replace('renderEngineCurrent', () => {});
   a.replace('createEngine', async () => ({...fakeEngine(), buildKey: 'nnue'}));

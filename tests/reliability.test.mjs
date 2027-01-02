@@ -105,6 +105,7 @@ test('progress counts out-of-order results but navigation only exposes a contigu
 
 test('cache restore requires complete data for the same game and engine settings',t=>{
   const a=app(t);const S=loadGame(a,'1. e4');
+  S.settings.enginePath='nnue';
   S.bests[0].playedScore={cp:0};
   S.bests[0].calibration={version:a.run('CALIB.version'),build:'nnue'};
   const saved={pgn:S.pgn,settingsKey:a.call('analysisSettingsKey'),bests:S.bests,evals:S.evals};
@@ -126,7 +127,7 @@ test('removed engines migrate safely and full SF19 cached analysis is invalidate
   assert.equal(a.call('canRestoreAnalysis', saved), false);
   for (const old of ['wasm', 'asm', 'unknown', undefined]) {
     S.settings.enginePath = old; a.call('migrateEngineSettings', S.settings);
-    assert.equal(S.settings.enginePath, 'nnue');
+    assert.equal(S.settings.enginePath, 'sf19lite');
   }
   S.settings.enginePath = 'sf19lite'; a.call('migrateEngineSettings', S.settings);
   assert.equal(S.settings.enginePath, 'sf19lite');
