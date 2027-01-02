@@ -206,6 +206,12 @@ The weighted timed fit reduced further cuts vs B to 528 while leaving
 196 vs R. At 1000–1399 it restored only 14 of 220 previously worse
 than R and created 450 new losses against R. Keep this rule out.
 
+[E424 isolated most of the lower intermediate loss](experiments/E424-lift-stages/RESULT.md).
+At 1000–1399, 450 of 470 raises on unchanged rank increased error.
+Requiring two supporting games still left 377 of 394 worse. No fixed
+combination or shared blend of these decisions preserved both
+intermediate means.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

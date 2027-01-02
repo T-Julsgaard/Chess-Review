@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E424](../../../research/experiments/E424-lift-stages/RESULT.md) found 450 losses in 470 raises on unchanged rank
+  at 1000–1399. Two-game corroboration left the same loss rate.
+  Stage-wide mixtures cannot fix the group's raw error.
+
 * [E423](../../../research/experiments/E423-joint-restoration/RESULT.md) learned upward adjustments to the higher of two references.
   Timed gains of 134 and 63 missed the second beginner criterion.
   The loss at 1000–1399 versus rank alone was 13.38 points.
