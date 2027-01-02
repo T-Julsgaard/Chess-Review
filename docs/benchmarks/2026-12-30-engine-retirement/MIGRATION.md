@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E499 direct, cost-weighted choices](../../../research/experiments/E499-band-cost/RESULT.md) retained the
+  beginner means and helped relative to the neutral control but
+  missed both intermediate requirements. No production change.
+
 * [E498 two-stage threshold search](../../../research/experiments/E498-two-cutoffs/RESULT.md) found no
   global pair preserving both beginner and intermediate goals.
   The failure precedes the individual protection test. Keep

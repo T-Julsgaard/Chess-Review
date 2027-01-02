@@ -634,6 +634,13 @@ on the 10,000 June histories. None of the 78,633,432 timed or
 both intermediate means was 18.63 timed or 9.98 plain, far below
 67.47. Close threshold tuning on these scores.
 
+[E499 directly compared keeping, raising and lowering rank](experiments/E499-band-cost/RESULT.md).
+Charging double for intermediate losses in training cut timed
+changes from 4,350 to 2,231. Both beginner targets held. Timed
+error remained 7.25 and 3.98 above rank in the two intermediate
+groups. The within-group gain over redistributed decisions was
+0.43 points. Test local estimates at the same costs.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
