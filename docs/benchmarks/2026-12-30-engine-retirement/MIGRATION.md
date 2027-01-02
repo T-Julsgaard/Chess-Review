@@ -6,6 +6,10 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E434](../../../research/experiments/E434-defense-switch/RESULT.md) added response and exposure to the June switch.
+  The 0.02-point gain interval included zero, and 197 further cuts
+  remained against rank. Keep the change out of production.
+
 * [E433](../../../research/experiments/E433-july-defense/RESULT.md) reproduced the secondary material comparison on
   1,334 disjoint July pairs. Both registered ordering limits passed,
   including the 455 opposite cases. This warrants a June development

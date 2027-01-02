@@ -269,6 +269,11 @@ half. Both exceeded chance, with a narrow margin overall. Check
 whether adding the rate improves individual June decisions before
 considering any change.
 
+[E434 tested the defensive signal on individual decisions](experiments/E434-defense-switch/RESULT.md).
+Among 10,000 general June histories it helped 42 players and hurt
+38. It avoided 14 cuts of low or equal estimates and added 11. The
+average gain was indistinguishable from zero. Do not advance it.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

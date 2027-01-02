@@ -1,0 +1,4890 @@
+{
+  "input": "97b742a43a2ebd20be67d4ed72bd5c376d67887aaaf8b0e689badda6bc139225",
+  "selected": 3661,
+  "extra": 580,
+  "proof": [
+    {
+      "k": 0,
+      "inner": [
+        {
+          "j": 1,
+          "used": [
+            2,
+            3,
+            4
+          ],
+          "fit": "5bf655b3edfbc4c3471fce1fca04b6e49ff7b9831d83e95bc4a087168ad18ab1",
+          "held": "39699337396ea298738149663c9ae289206fd35dca8145afcd2b506a76f8fa6d"
+        },
+        {
+          "j": 2,
+          "used": [
+            1,
+            3,
+            4
+          ],
+          "fit": "693bcf460e2350f816265a6b76dcf6c9af265e6a302a94cf2704597c2dd1c795",
+          "held": "73bd19e7ebc777a07b001623364dfce3c5ea913502f8ea76333d509589b67532"
+        },
+        {
+          "j": 3,
+          "used": [
+            1,
+            2,
+            4
+          ],
+          "fit": "dc591699b0a407b0c0d7bf9735e0267a52c591bb2719dc5f01adcb8cae0a450a",
+          "held": "19806e234ee85a616e9174ab36d315bbfefb0cb7db9793ab9d8750ef83645df6"
+        },
+        {
+          "j": 4,
+          "used": [
+            1,
+            2,
+            3
+          ],
+          "fit": "1df4378caf66dedd32f25241448c279cbccd29776255e9303fb6af143b60ccd0",
+          "held": "0b537dfd724c4df7316bec362245953d4c5636f338b277c6429bfdda5851f199"
+        }
+      ],
+      "results": {
+        "exposure": {
+          "counts": {
+            "below": 45,
+            "lower": 303,
+            "midLow": 2397,
+            "midHigh": 3361,
+            "upper": 1162,
+            "high": 859
+          },
+          "sizes": {
+            "plain": 2987,
+            "pace": 2935
+          },
+          "models": "135734fa9a88a834c19668a7b24540b1af0d132222cb1494d31201547be21bdf",
+          "held": "8f4dc86e9c65238da1931404dcb7a07aba544fc2676714fb40707f0d4e53f66a"
+        },
+        "material": {
+          "counts": {
+            "below": 45,
+            "lower": 303,
+            "midLow": 2397,
+            "midHigh": 3361,
+            "upper": 1162,
+            "high": 859
+          },
+          "sizes": {
+            "plain": 2987,
+            "pace": 2935
+          },
+          "models": "d357d42e649a515d46d9515dfd6a1d54fac9fa1d4c949b5b774c46a07939f3ab",
+          "held": "0a3b9eab72a40f0d48e052849571b4aa5330fba700cff25a4b7ae82055594cb6"
+        }
+      }
+    },
+    {
+      "k": 1,
+      "inner": [
+        {
+          "j": 0,
+          "used": [
+            2,
+            3,
+            4
+          ],
+          "fit": "5bf655b3edfbc4c3471fce1fca04b6e49ff7b9831d83e95bc4a087168ad18ab1",
+          "held": "bcf681eef1f332cd955423ac8027931f7872c5f0f5e778c02330fb21a2ff2869"
+        },
+        {
+          "j": 2,
+          "used": [
+            0,
+            3,
+            4
+          ],
+          "fit": "300b050579e190b5614c0b39a7eabaf8fd49f20893e5632c5b61fc73c7b9212f",
+          "held": "ba5f0393f7a3af6527b65e6f93056004c6b84fa85eb1593202ef34d375d2b633"
+        },
+        {
+          "j": 3,
+          "used": [
+            0,
+            2,
+            4
+          ],
+          "fit": "3e0cf44e2b19174368f425620d88731ab03d806ea08ebccbe591d827df2fbc14",
+          "held": "e7f9c6606658f3a70fde0dfb73d17fb947b8eaff0cd2782b3f1d287b052a56a9"
+        },
+        {
+          "j": 4,
+          "used": [
+            0,
+            2,
+            3
+          ],
+          "fit": "0b9d246f094d821401871faeb791d5e5d14c52608ae588a69a7b018769db5fa8",
+          "held": "51f3bae0990672e5eef803a071b804244ee11f10911c422d2a6afe67f57348bc"
+        }
+      ],
+      "results": {
+        "exposure": {
+          "counts": {
+            "below": 54,
+            "lower": 298,
+            "midLow": 2241,
+            "midHigh": 3171,
+            "upper": 1202,
+            "high": 811
+          },
+          "sizes": {
+            "plain": 2927,
+            "pace": 2891
+          },
+          "models": "2e235bbc432f5e70930de570d19d0d300444f022b9ddc918dfdd0bcc7598e0a1",
+          "held": "64fb5088f06c44af74860d3665d517d0b66ea72b411411f49422ec045b4d7f88"
+        },
+        "material": {
+          "counts": {
+            "below": 54,
+            "lower": 298,
+            "midLow": 2241,
+            "midHigh": 3171,
+            "upper": 1202,
+            "high": 811
+          },
+          "sizes": {
+            "plain": 2927,
+            "pace": 2891
+          },
+          "models": "3b43255dc6f9946cbcfe0944cfebcac4f3bcb7f75c2ba56a4b5a195228ca757e",
+          "held": "25963801433b66ec1647e48d7875e59aa7839b9b59aea3bc66bcc2bef72becde"
+        }
+      }
+    },
+    {
+      "k": 2,
+      "inner": [
+        {
+          "j": 0,
+          "used": [
+            1,
+            3,
+            4
+          ],
+          "fit": "693bcf460e2350f816265a6b76dcf6c9af265e6a302a94cf2704597c2dd1c795",
+          "held": "8aee1b467c966f14c7c1769207047715efc37fe25dccfba992677704e96e6ca0"
+        },
+        {
+          "j": 1,
+          "used": [
+            0,
+            3,
+            4
+          ],
+          "fit": "300b050579e190b5614c0b39a7eabaf8fd49f20893e5632c5b61fc73c7b9212f",
+          "held": "4aac5048761a738dee05d1833ecdb16081f0af0eccca29d8abe9e707b78bb141"
+        },
+        {
+          "j": 3,
+          "used": [
+            0,
+            1,
+            4
+          ],
+          "fit": "b3b9e22a430b51613df6955fde00ed5c14c556e9d7de4830b4552f5bbac4ff32",
+          "held": "b0c43c7e33121a0cb4bc6a53d63a984992c1ea59fe695ff673842c040c31d6b4"
+        },
+        {
+          "j": 4,
+          "used": [
+            0,
+            1,
+            3
+          ],
+          "fit": "6ffcb826c1f3c3bf5b8ffb09664776aa744135cf1b0f35bc9e5c09babec0f48d",
+          "held": "bbe44a7a00d9b61f0e7c0cc029cf19378b52114a30ed0c209ce902390f74520a"
+        }
+      ],
+      "results": {
+        "exposure": {
+          "counts": {
+            "below": 58,
+            "lower": 302,
+            "midLow": 2400,
+            "midHigh": 3320,
+            "upper": 1179,
+            "high": 845
+          },
+          "sizes": {
+            "plain": 2940,
+            "pace": 2926
+          },
+          "models": "9c4bc41f8f972618fbf10f3027b465b99a8e49033b18fb97f7333a0e9e1e2a6e",
+          "held": "6dde2c83d6b1a8f44052f768dddf56e2546a41c5327e0e712659e7cb89fe3474"
+        },
+        "material": {
+          "counts": {
+            "below": 58,
+            "lower": 302,
+            "midLow": 2400,
+            "midHigh": 3320,
+            "upper": 1179,
+            "high": 845
+          },
+          "sizes": {
+            "plain": 2940,
+            "pace": 2926
+          },
+          "models": "ba0ff7c70db3fcdc4155dae0ebfcab26cba3d01a3ad32e490fbb52140fd62388",
+          "held": "6c86893752f734eb5f45c79214fe6764081616007229125af568010d8c12767c"
+        }
+      }
+    },
+    {
+      "k": 3,
+      "inner": [
+        {
+          "j": 0,
+          "used": [
+            1,
+            2,
+            4
+          ],
+          "fit": "dc591699b0a407b0c0d7bf9735e0267a52c591bb2719dc5f01adcb8cae0a450a",
+          "held": "c4d543411518b7bb848c992ba89d6095661a749bc67f946ca8592dbb5460d5d4"
+        },
+        {
+          "j": 1,
+          "used": [
+            0,
+            2,
+            4
+          ],
+          "fit": "3e0cf44e2b19174368f425620d88731ab03d806ea08ebccbe591d827df2fbc14",
+          "held": "edf23c32afe31b3f796e9641ec94cd5d44935916c5e449b0bb851c8591e6863a"
+        },
+        {
+          "j": 2,
+          "used": [
+            0,
+            1,
+            4
+          ],
+          "fit": "b3b9e22a430b51613df6955fde00ed5c14c556e9d7de4830b4552f5bbac4ff32",
+          "held": "16f5f3785109f03f07cf64cc96bb3c473e464eb690f941cd85f608a224d034ad"
+        },
+        {
+          "j": 4,
+          "used": [
+            0,
+            1,
+            2
+          ],
+          "fit": "e2007034664e96845a56dd62cfc86f11476a9e1387fd467a3ac6fb2f7af5969c",
+          "held": "08c92d2c0cee2fd0449365971bb0f8d503953f76cd63d45ba974174304330bc9"
+        }
+      ],
+      "results": {
+        "exposure": {
+          "counts": {
+            "below": 46,
+            "lower": 249,
+            "midLow": 2246,
+            "midHigh": 3362,
+            "upper": 1215,
+            "high": 862
+          },
+          "sizes": {
+            "plain": 2592,
+            "pace": 2562
+          },
+          "models": "f60530defe7e7e4f5fa4e7b87d385ed7b26f80e327ebf9e7fee0dfa1427af962",
+          "held": "676fd4d0a2ec2cd823d3e8a76de0291c4d539c717f1a895b8d09ec4d2f78f1d2"
+        },
+        "material": {
+          "counts": {
+            "below": 46,
+            "lower": 249,
+            "midLow": 2246,
+            "midHigh": 3362,
+            "upper": 1215,
+            "high": 862
+          },
+          "sizes": {
+            "plain": 2592,
+            "pace": 2562
+          },
+          "models": "b9bdaee67dc6befbada536fba4d29c3ad546b3460d710a6f9e3848c741bc604b",
+          "held": "237df510c1f324ae08c16aa0ae07862927ee8a381e7f6c0059a444c31e65645c"
+        }
+      }
+    },
+    {
+      "k": 4,
+      "inner": [
+        {
+          "j": 0,
+          "used": [
+            1,
+            2,
+            3
+          ],
+          "fit": "1df4378caf66dedd32f25241448c279cbccd29776255e9303fb6af143b60ccd0",
+          "held": "ed973254eda2155f55e10ec137dbbe1912323e0c2ccf6c5cb0b6a4b32483c027"
+        },
+        {
+          "j": 1,
+          "used": [
+            0,
+            2,
+            3
+          ],
+          "fit": "0b9d246f094d821401871faeb791d5e5d14c52608ae588a69a7b018769db5fa8",
+          "held": "15d8128a4031837d1f666cff14011112075a8f9863ba15f3014815e4c0b5abfb"
+        },
+        {
+          "j": 2,
+          "used": [
+            0,
+            1,
+            3
+          ],
+          "fit": "6ffcb826c1f3c3bf5b8ffb09664776aa744135cf1b0f35bc9e5c09babec0f48d",
+          "held": "c7d85d48dd017892dfde10e1756390acf10239adbc3bf814215e4fbd864228ca"
+        },
+        {
+          "j": 3,
+          "used": [
+            0,
+            1,
+            2
+          ],
+          "fit": "e2007034664e96845a56dd62cfc86f11476a9e1387fd467a3ac6fb2f7af5969c",
+          "held": "5236fe35d1ba727bf50a918108c5cb0a0e19d40fe69c64170ae1300bc561ab16"
+        }
+      ],
+      "results": {
+        "exposure": {
+          "counts": {
+            "below": 45,
+            "lower": 284,
+            "midLow": 2228,
+            "midHigh": 3118,
+            "upper": 1190,
+            "high": 839
+          },
+          "sizes": {
+            "plain": 2683,
+            "pace": 2646
+          },
+          "models": "1c8d4ebe03e5abd97cb3a7b857b4ab0eace6fd6feb7b248ca0d56bfd1c89b0f8",
+          "held": "e1842109a333fc26353526ff8ceee54f101ecfaca43e69922cdc251315f581c4"
+        },
+        "material": {
+          "counts": {
+            "below": 45,
+            "lower": 284,
+            "midLow": 2228,
+            "midHigh": 3118,
+            "upper": 1190,
+            "high": 839
+          },
+          "sizes": {
+            "plain": 2683,
+            "pace": 2646
+          },
+          "models": "7f7f64fc9a0661c49904ef4538781c30155a91ffd03f316ffe1fcaeda5a180f8",
+          "held": "7338bf61e6932fd5281afbf15d1de5100675a882fb5a17a07612293509571dd6"
+        }
+      }
+    }
+  ],
+  "scores": {
+    "exposure": {
+      "plain": {
+        "tables": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "B": {
+                "mae": 237.79365079365078,
+                "gain": 160.1904761904762,
+                "harm": 0,
+                "help": 160.1904761904762,
+                "changed": 60,
+                "cuts": 60,
+                "worse": 0,
+                "better": 60,
+                "severe": 0,
+                "major": 52,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "R": {
+                "mae": 237.79365079365078,
+                "gain": 141.93650793650792,
+                "harm": 0,
+                "help": 141.93650793650792,
+                "changed": 53,
+                "cuts": 53,
+                "worse": 0,
+                "better": 53,
+                "severe": 0,
+                "major": 47,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 237.79365079365078,
+                "gain": 3.1746031746031744,
+                "harm": 0,
+                "help": 3.1746031746031744,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 0,
+                "better": 1,
+                "severe": 0,
+                "major": 1,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016528,
+              "B": {
+                "mae": 213.68870523415978,
+                "gain": 63.900826446280995,
+                "harm": 16.209366391184574,
+                "help": 80.11019283746556,
+                "changed": 318,
+                "cuts": 256,
+                "worse": 84,
+                "better": 233,
+                "severe": 28,
+                "major": 146,
+                "small": 56,
+                "smallHarm": 6.545454545454546,
+                "further": 4,
+                "tie": 2
+              },
+              "R": {
+                "mae": 213.68870523415978,
+                "gain": 53.92286501377411,
+                "harm": 3.581267217630854,
+                "help": 57.50413223140496,
+                "changed": 173,
+                "cuts": 173,
+                "worse": 20,
+                "better": 152,
+                "severe": 6,
+                "major": 116,
+                "small": 14,
+                "smallHarm": 1.300275482093664,
+                "further": 2,
+                "tie": 3
+              },
+              "original": {
+                "mae": 213.68870523415978,
+                "gain": -0.7988980716253443,
+                "harm": 2.809917355371901,
+                "help": 2.0110192837465566,
+                "changed": 13,
+                "cuts": 7,
+                "worse": 6,
+                "better": 7,
+                "severe": 6,
+                "major": 2,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 163.3538938662991,
+                "gain": 0.7518952446588559,
+                "harm": 30.3907649896623,
+                "help": 31.14266023432116,
+                "changed": 2280,
+                "cuts": 1405,
+                "worse": 1051,
+                "better": 1226,
+                "severe": 404,
+                "major": 437,
+                "small": 647,
+                "smallHarm": 10.700895933838732,
+                "further": 194,
+                "tie": 116
+              },
+              "R": {
+                "mae": 163.3538938662991,
+                "gain": -7.8966230186078565,
+                "harm": 12.175740868366644,
+                "help": 4.279117849758787,
+                "changed": 381,
+                "cuts": 381,
+                "worse": 243,
+                "better": 138,
+                "severe": 177,
+                "major": 62,
+                "small": 66,
+                "smallHarm": 1.171605789110958,
+                "further": 150,
+                "tie": 60
+              },
+              "original": {
+                "mae": 163.3538938662991,
+                "gain": -0.2556857339765679,
+                "harm": 1.059958649207443,
+                "help": 0.8042729152308753,
+                "changed": 38,
+                "cuts": 25,
+                "worse": 20,
+                "better": 18,
+                "severe": 15,
+                "major": 13,
+                "small": 5,
+                "smallHarm": 0.08063404548587182,
+                "further": 11,
+                "tie": 4
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 124.68358426420592,
+                "gain": 4.719766877124818,
+                "harm": 21.721223895094706,
+                "help": 26.440990772219525,
+                "changed": 2986,
+                "cuts": 1542,
+                "worse": 1355,
+                "better": 1625,
+                "severe": 334,
+                "major": 493,
+                "small": 1021,
+                "smallHarm": 11.63234579893152,
+                "further": 852,
+                "tie": 229
+              },
+              "R": {
+                "mae": 124.68358426420592,
+                "gain": -2.7440505099562893,
+                "harm": 2.7440505099562893,
+                "help": 0,
+                "changed": 68,
+                "cuts": 68,
+                "worse": 68,
+                "better": 0,
+                "severe": 60,
+                "major": 0,
+                "small": 8,
+                "smallHarm": 0.09713453132588636,
+                "further": 67,
+                "tie": 1
+              },
+              "original": {
+                "mae": 124.68358426420592,
+                "gain": 0.1821272462360369,
+                "harm": 0.23069451189898008,
+                "help": 0.412821758135017,
+                "changed": 17,
+                "cuts": 6,
+                "worse": 6,
+                "better": 11,
+                "severe": 4,
+                "major": 8,
+                "small": 2,
+                "smallHarm": 0.02428363283147159,
+                "further": 6,
+                "tie": 0
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.86497326203208,
+              "B": {
+                "mae": 223.66844919786095,
+                "gain": 6.653743315508021,
+                "harm": 21.38903743315508,
+                "help": 28.0427807486631,
+                "changed": 1068,
+                "cuts": 498,
+                "worse": 490,
+                "better": 578,
+                "severe": 127,
+                "major": 213,
+                "small": 363,
+                "smallHarm": 12.088235294117647,
+                "further": 465,
+                "tie": 34
+              },
+              "R": {
+                "mae": 223.66844919786095,
+                "gain": -0.4344919786096257,
+                "harm": 0.4344919786096257,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 3,
+                "major": 0,
+                "small": 1,
+                "smallHarm": 0.03342245989304813,
+                "further": 4,
+                "tie": 0
+              },
+              "original": {
+                "mae": 223.66844919786095,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 44.90359168241966,
+              "B": {
+                "mae": 341.5009451795841,
+                "gain": 10.53875236294896,
+                "harm": 18.052930056710775,
+                "help": 28.591682419659737,
+                "changed": 719,
+                "cuts": 299,
+                "worse": 299,
+                "better": 420,
+                "severe": 76,
+                "major": 145,
+                "small": 223,
+                "smallHarm": 10.53875236294896,
+                "further": 299,
+                "tie": 0
+              },
+              "R": {
+                "mae": 341.5009451795841,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 341.5009451795841,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 177.5966,
+                "gain": 7.601,
+                "harm": 23.4624,
+                "help": 31.0634,
+                "changed": 7431,
+                "cuts": 4060,
+                "worse": 3279,
+                "better": 4142,
+                "severe": 969,
+                "major": 1486,
+                "small": 2310,
+                "smallHarm": 11.0566,
+                "further": 1814,
+                "tie": 381
+              },
+              "R": {
+                "mae": 177.5966,
+                "gain": -0.635,
+                "harm": 4.8584,
+                "help": 4.2234,
+                "changed": 679,
+                "cuts": 679,
+                "worse": 335,
+                "better": 343,
+                "severe": 246,
+                "major": 225,
+                "small": 89,
+                "smallHarm": 0.4322,
+                "further": 223,
+                "tie": 64
+              },
+              "original": {
+                "mae": 177.5966,
+                "gain": -0.0082,
+                "harm": 0.5046,
+                "help": 0.4964,
+                "changed": 69,
+                "cuts": 39,
+                "worse": 32,
+                "better": 37,
+                "severe": 25,
+                "major": 24,
+                "small": 7,
+                "smallHarm": 0.0334,
+                "further": 17,
+                "tie": 4
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 158.20375754864685,
+                "gain": 7.253410870051443,
+                "harm": 24.102437933348245,
+                "help": 31.355848803399688,
+                "changed": 6712,
+                "cuts": 3761,
+                "worse": 2980,
+                "better": 3722,
+                "severe": 893,
+                "major": 1341,
+                "small": 2087,
+                "smallHarm": 11.11787072243346,
+                "further": 1515,
+                "tie": 381
+              },
+              "R": {
+                "mae": 158.20375754864685,
+                "gain": -0.7101319615298591,
+                "harm": 5.433236412435697,
+                "help": 4.723104450905837,
+                "changed": 679,
+                "cuts": 679,
+                "worse": 335,
+                "better": 343,
+                "severe": 246,
+                "major": 225,
+                "small": 89,
+                "smallHarm": 0.4833370610601655,
+                "further": 223,
+                "tie": 64
+              },
+              "original": {
+                "mae": 158.20375754864685,
+                "gain": -0.009170208007157236,
+                "harm": 0.564303287855066,
+                "help": 0.5551330798479087,
+                "changed": 69,
+                "cuts": 39,
+                "worse": 32,
+                "better": 37,
+                "severe": 25,
+                "major": 24,
+                "small": 7,
+                "smallHarm": 0.03735182285842094,
+                "further": 17,
+                "tie": 4
+              }
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.0532427836151,
+              "B": {
+                "mae": 233.77022180589665,
+                "gain": 165.28662458101036,
+                "harm": 0.2618492476637029,
+                "help": 165.54847382867408,
+                "changed": 63,
+                "cuts": 62,
+                "worse": 1,
+                "better": 62,
+                "severe": 0,
+                "major": 48,
+                "small": 1,
+                "smallHarm": 0.2618492476637029,
+                "further": 0,
+                "tie": null
+              },
+              "R": {
+                "mae": 233.77022180589665,
+                "gain": 144.81202159018295,
+                "harm": 0,
+                "help": 144.81202159018295,
+                "changed": 53,
+                "cuts": 53,
+                "worse": 0,
+                "better": 53,
+                "severe": 0,
+                "major": 46,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 233.77022180589665,
+                "gain": 3.6598327343935186,
+                "harm": 0,
+                "help": 3.6598327343935186,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 0,
+                "better": 1,
+                "severe": 0,
+                "major": 1,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854364,
+              "B": {
+                "mae": 213.59668026736713,
+                "gain": 65.67077196016906,
+                "harm": 15.887195518777366,
+                "help": 81.55796747894651,
+                "changed": 363,
+                "cuts": 274,
+                "worse": 107,
+                "better": 256,
+                "severe": 16,
+                "major": 130,
+                "small": 91,
+                "smallHarm": 9.431672811851662,
+                "further": 5,
+                "tie": null
+              },
+              "R": {
+                "mae": 213.59668026736713,
+                "gain": 54.214756416491795,
+                "harm": 3.649847779178199,
+                "help": 57.86460419566998,
+                "changed": 173,
+                "cuts": 173,
+                "worse": 19,
+                "better": 154,
+                "severe": 5,
+                "major": 102,
+                "small": 14,
+                "smallHarm": 1.5534616250388469,
+                "further": 2,
+                "tie": null
+              },
+              "original": {
+                "mae": 213.59668026736713,
+                "gain": -0.7883334583776326,
+                "harm": 2.8503591262188785,
+                "help": 2.0620256678412465,
+                "changed": 13,
+                "cuts": 7,
+                "worse": 6,
+                "better": 7,
+                "severe": 6,
+                "major": 2,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 163.61143207593938,
+                "gain": 0.3740885459107692,
+                "harm": 30.721724284815195,
+                "help": 31.095812830725976,
+                "changed": 2902,
+                "cuts": 1713,
+                "worse": 1349,
+                "better": 1553,
+                "severe": 271,
+                "major": 238,
+                "small": 1078,
+                "smallHarm": 15.304320781225284,
+                "further": 239,
+                "tie": null
+              },
+              "R": {
+                "mae": 163.61143207593938,
+                "gain": -8.125843893854881,
+                "harm": 12.371765470197806,
+                "help": 4.24592157634293,
+                "changed": 381,
+                "cuts": 381,
+                "worse": 246,
+                "better": 135,
+                "severe": 175,
+                "major": 54,
+                "small": 71,
+                "smallHarm": 1.2989920380163167,
+                "further": 149,
+                "tie": null
+              },
+              "original": {
+                "mae": 163.61143207593938,
+                "gain": -0.15037537491105185,
+                "harm": 0.9882664078236858,
+                "help": 0.8378910329126341,
+                "changed": 38,
+                "cuts": 25,
+                "worse": 20,
+                "better": 18,
+                "severe": 13,
+                "major": 13,
+                "small": 7,
+                "smallHarm": 0.1348800356031048,
+                "further": 10,
+                "tie": null
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 123.8362419554531,
+                "gain": 4.605910699120141,
+                "harm": 22.03965837587512,
+                "help": 26.645569074995223,
+                "changed": 4118,
+                "cuts": 2139,
+                "worse": 1923,
+                "better": 2195,
+                "severe": 167,
+                "major": 223,
+                "small": 1756,
+                "smallHarm": 15.962949906593526,
+                "further": 1243,
+                "tie": null
+              },
+              "R": {
+                "mae": 123.8362419554531,
+                "gain": -2.7689771379016794,
+                "harm": 2.7689771379016794,
+                "help": 0,
+                "changed": 68,
+                "cuts": 68,
+                "worse": 68,
+                "better": 0,
+                "severe": 52,
+                "major": 0,
+                "small": 16,
+                "smallHarm": 0.2722496533208844,
+                "further": 67,
+                "tie": null
+              },
+              "original": {
+                "mae": 123.8362419554531,
+                "gain": 0.21594225943798628,
+                "harm": 0.21643635634039854,
+                "help": 0.4323786157783849,
+                "changed": 17,
+                "cuts": 6,
+                "worse": 6,
+                "better": 11,
+                "severe": 4,
+                "major": 8,
+                "small": 2,
+                "smallHarm": 0.01586756058743739,
+                "further": 6,
+                "tie": null
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.76903525934081,
+              "B": {
+                "mae": 223.39739097870873,
+                "gain": 6.532660862723147,
+                "harm": 21.23665531789007,
+                "help": 27.769316180613213,
+                "changed": 1496,
+                "cuts": 715,
+                "worse": 715,
+                "better": 781,
+                "severe": 45,
+                "major": 96,
+                "small": 670,
+                "smallHarm": 17.50710727529409,
+                "further": 679,
+                "tie": null
+              },
+              "R": {
+                "mae": 223.39739097870873,
+                "gain": -0.4049092407714733,
+                "harm": 0.4049092407714733,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 3,
+                "major": 0,
+                "small": 1,
+                "smallHarm": 0.017503289332427556,
+                "further": 4,
+                "tie": null
+              },
+              "original": {
+                "mae": 223.39739097870873,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 45.23409377351044,
+              "B": {
+                "mae": 341.5713436130212,
+                "gain": 10.624350078409998,
+                "harm": 17.066403743394226,
+                "help": 27.69075382180422,
+                "changed": 1058,
+                "cuts": 470,
+                "worse": 470,
+                "better": 588,
+                "severe": 21,
+                "major": 74,
+                "small": 449,
+                "smallHarm": 14.753402214303676,
+                "further": 469,
+                "tie": null
+              },
+              "R": {
+                "mae": 341.5713436130212,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 341.5713436130212,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 177.26061176144805,
+                "gain": 7.531771582294661,
+                "harm": 23.552359705838118,
+                "help": 31.084131288132806,
+                "changed": 10000,
+                "cuts": 5373,
+                "worse": 4565,
+                "better": 5435,
+                "severe": 520,
+                "major": 809,
+                "small": 4045,
+                "smallHarm": 15.538849238234633,
+                "further": 2635,
+                "tie": null
+              },
+              "R": {
+                "mae": 177.26061176144805,
+                "gain": -0.6786477118672066,
+                "harm": 4.923615021642896,
+                "help": 4.24496730977569,
+                "changed": 679,
+                "cuts": 679,
+                "worse": 337,
+                "better": 342,
+                "severe": 235,
+                "major": 202,
+                "small": 102,
+                "smallHarm": 0.5480890457429166,
+                "further": 222,
+                "tie": null
+              },
+              "original": {
+                "mae": 177.26061176144805,
+                "gain": 0.039726530324946614,
+                "harm": 0.47939143937315504,
+                "help": 0.5191179696981019,
+                "changed": 69,
+                "cuts": 39,
+                "worse": 32,
+                "better": 37,
+                "severe": 23,
+                "major": 24,
+                "small": 9,
+                "smallHarm": 0.04567644778192773,
+                "further": 16,
+                "tie": null
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 157.81968643165973,
+                "gain": 7.165863726234472,
+                "harm": 24.3197653654518,
+                "help": 31.485629091686278,
+                "changed": 8942,
+                "cuts": 4903,
+                "worse": 4095,
+                "better": 4847,
+                "severe": 499,
+                "major": 735,
+                "small": 3596,
+                "smallHarm": 15.631781798212158,
+                "further": 2166,
+                "tie": null
+              },
+              "R": {
+                "mae": 157.81968643165973,
+                "gain": -0.7589439855370238,
+                "harm": 5.50616754824748,
+                "help": 4.747223562710457,
+                "changed": 679,
+                "cuts": 679,
+                "worse": 337,
+                "better": 342,
+                "severe": 235,
+                "major": 202,
+                "small": 102,
+                "smallHarm": 0.6129378726715686,
+                "further": 222,
+                "tie": null
+              },
+              "original": {
+                "mae": 157.81968643165973,
+                "gain": 0.04442689591248782,
+                "harm": 0.5361120995002852,
+                "help": 0.5805389954127732,
+                "changed": 69,
+                "cuts": 39,
+                "worse": 32,
+                "better": 37,
+                "severe": 23,
+                "major": 24,
+                "small": 9,
+                "smallHarm": 0.0510807959985772,
+                "further": 16,
+                "tie": null
+              }
+            }
+          }
+        },
+        "moves": {
+          "below": {
+            "n": 63,
+            "was": 52,
+            "now": 53,
+            "added": 1,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "lower": {
+            "n": 363,
+            "was": 172,
+            "now": 173,
+            "added": 7,
+            "withdrawn": 6,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "midLow": {
+            "n": 2902,
+            "was": 369,
+            "now": 381,
+            "added": 25,
+            "withdrawn": 13,
+            "newLow": 11,
+            "savedLow": 7
+          },
+          "midHigh": {
+            "n": 4118,
+            "was": 73,
+            "now": 68,
+            "added": 6,
+            "withdrawn": 11,
+            "newLow": 6,
+            "savedLow": 11
+          },
+          "upper": {
+            "n": 1496,
+            "was": 4,
+            "now": 4,
+            "added": 0,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "high": {
+            "n": 1058,
+            "was": 0,
+            "now": 0,
+            "added": 0,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "general": {
+            "n": 10000,
+            "was": 670,
+            "now": 679,
+            "added": 39,
+            "withdrawn": 30,
+            "newLow": 17,
+            "savedLow": 18
+          },
+          "under2000": {
+            "n": 8942,
+            "was": 670,
+            "now": 679,
+            "added": 39,
+            "withdrawn": 30,
+            "newLow": 17,
+            "savedLow": 18
+          }
+        },
+        "ci": {
+          "below": {
+            "mean": 3.1746031746031744,
+            "lower": 0,
+            "upper": 9.523809523809524
+          },
+          "lower": {
+            "mean": -0.7988980716253443,
+            "lower": -3.884297520661157,
+            "upper": 2.3415977961432506
+          },
+          "midLow": {
+            "mean": -0.2556857339765679,
+            "lower": -0.9731219848380427,
+            "upper": 0.4135079255685734
+          },
+          "midHigh": {
+            "mean": 0.1821272462360369,
+            "lower": -0.16998542982030113,
+            "upper": 0.5342399222923749
+          },
+          "upper": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "high": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "general": {
+            "mean": -0.0082,
+            "lower": -0.2822,
+            "upper": 0.2572
+          },
+          "under2000": {
+            "mean": -0.009170208007157236,
+            "lower": -0.3155893536121673,
+            "upper": 0.2876314023708343
+          }
+        },
+        "control": null,
+        "checks": {
+          "retained": false,
+          "averages": false,
+          "rank": false,
+          "safe": {
+            "B": false,
+            "R": false
+          },
+          "feasible": false
+        },
+        "sparse": [
+          "below"
+        ],
+        "pass": false,
+        "useful": false
+      },
+      "pace": {
+        "tables": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "B": {
+                "mae": 247.31746031746033,
+                "gain": 150.66666666666666,
+                "harm": 5.555555555555555,
+                "help": 156.22222222222223,
+                "changed": 60,
+                "cuts": 55,
+                "worse": 5,
+                "better": 55,
+                "severe": 2,
+                "major": 50,
+                "small": 3,
+                "smallHarm": 2.380952380952381,
+                "further": 0,
+                "tie": 0
+              },
+              "R": {
+                "mae": 247.31746031746033,
+                "gain": 124.47619047619048,
+                "harm": 0,
+                "help": 124.47619047619048,
+                "changed": 48,
+                "cuts": 48,
+                "worse": 0,
+                "better": 48,
+                "severe": 0,
+                "major": 42,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 247.31746031746033,
+                "gain": 3.9682539682539684,
+                "harm": 0,
+                "help": 3.9682539682539684,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 0,
+                "better": 1,
+                "severe": 0,
+                "major": 1,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016528,
+              "B": {
+                "mae": 207.56198347107437,
+                "gain": 70.02754820936639,
+                "harm": 15.327823691460056,
+                "help": 85.35537190082644,
+                "changed": 311,
+                "cuts": 253,
+                "worse": 79,
+                "better": 231,
+                "severe": 27,
+                "major": 157,
+                "small": 52,
+                "smallHarm": 6.181818181818182,
+                "further": 4,
+                "tie": 2
+              },
+              "R": {
+                "mae": 207.56198347107437,
+                "gain": 51.39944903581267,
+                "harm": 4.363636363636363,
+                "help": 55.76308539944903,
+                "changed": 173,
+                "cuts": 173,
+                "worse": 20,
+                "better": 153,
+                "severe": 6,
+                "major": 112,
+                "small": 14,
+                "smallHarm": 1.7630853994490359,
+                "further": 2,
+                "tie": 5
+              },
+              "original": {
+                "mae": 207.56198347107437,
+                "gain": -1.2066115702479339,
+                "harm": 1.8953168044077136,
+                "help": 0.6887052341597796,
+                "changed": 7,
+                "cuts": 1,
+                "worse": 6,
+                "better": 1,
+                "severe": 3,
+                "major": 1,
+                "small": 3,
+                "smallHarm": 0.5179063360881543,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 158.38766368022053,
+                "gain": 5.718125430737422,
+                "harm": 29.273604410751204,
+                "help": 34.99172984148863,
+                "changed": 2290,
+                "cuts": 1428,
+                "worse": 986,
+                "better": 1298,
+                "severe": 414,
+                "major": 509,
+                "small": 572,
+                "smallHarm": 9.458304617505169,
+                "further": 164,
+                "tie": 113
+              },
+              "R": {
+                "mae": 158.38766368022053,
+                "gain": -6.086147484493453,
+                "harm": 10.35079255685734,
+                "help": 4.264645072363887,
+                "changed": 360,
+                "cuts": 360,
+                "worse": 221,
+                "better": 138,
+                "severe": 158,
+                "major": 59,
+                "small": 63,
+                "smallHarm": 1.0516884906960717,
+                "further": 138,
+                "tie": 54
+              },
+              "original": {
+                "mae": 158.38766368022053,
+                "gain": 0.26671261199172985,
+                "harm": 0.44658855961405924,
+                "help": 0.7133011716057891,
+                "changed": 38,
+                "cuts": 23,
+                "worse": 16,
+                "better": 22,
+                "severe": 7,
+                "major": 11,
+                "small": 9,
+                "smallHarm": 0.07580978635423846,
+                "further": 5,
+                "tie": 0
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 120.97498785818358,
+                "gain": 8.428363283147158,
+                "harm": 21.574065080135988,
+                "help": 30.002428363283148,
+                "changed": 3103,
+                "cuts": 1570,
+                "worse": 1353,
+                "better": 1739,
+                "severe": 351,
+                "major": 599,
+                "small": 1002,
+                "smallHarm": 11.426906265177271,
+                "further": 832,
+                "tie": 236
+              },
+              "R": {
+                "mae": 120.97498785818358,
+                "gain": -1.9669742593491986,
+                "harm": 1.9791160757649344,
+                "help": 0.012141816415735794,
+                "changed": 57,
+                "cuts": 57,
+                "worse": 56,
+                "better": 1,
+                "severe": 43,
+                "major": 0,
+                "small": 13,
+                "smallHarm": 0.15784361340456532,
+                "further": 56,
+                "tie": 1
+              },
+              "original": {
+                "mae": 120.97498785818358,
+                "gain": 0.045167557066537155,
+                "harm": 0.12141816415735794,
+                "help": 0.1665857212238951,
+                "changed": 12,
+                "cuts": 6,
+                "worse": 5,
+                "better": 7,
+                "severe": 4,
+                "major": 3,
+                "small": 1,
+                "smallHarm": 0.012141816415735794,
+                "further": 5,
+                "tie": 0
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.86497326203208,
+              "B": {
+                "mae": 222.63235294117646,
+                "gain": 7.689839572192513,
+                "harm": 22.442513368983956,
+                "help": 30.13235294117647,
+                "changed": 1093,
+                "cuts": 506,
+                "worse": 494,
+                "better": 599,
+                "severe": 144,
+                "major": 224,
+                "small": 350,
+                "smallHarm": 11.552139037433156,
+                "further": 466,
+                "tie": 35
+              },
+              "R": {
+                "mae": 222.63235294117646,
+                "gain": -0.26737967914438504,
+                "harm": 0.26737967914438504,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 2,
+                "major": 0,
+                "small": 2,
+                "smallHarm": 0.06684491978609626,
+                "further": 4,
+                "tie": 0
+              },
+              "original": {
+                "mae": 222.63235294117646,
+                "gain": -0.06684491978609626,
+                "harm": 0.06684491978609626,
+                "help": 0,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 1,
+                "better": 0,
+                "severe": 1,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 1,
+                "tie": 0
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 44.90359168241966,
+              "B": {
+                "mae": 340.0359168241966,
+                "gain": 12.003780718336484,
+                "harm": 18.47826086956522,
+                "help": 30.4820415879017,
+                "changed": 723,
+                "cuts": 298,
+                "worse": 298,
+                "better": 425,
+                "severe": 80,
+                "major": 160,
+                "small": 218,
+                "smallHarm": 10.302457466918714,
+                "further": 298,
+                "tie": 1
+              },
+              "R": {
+                "mae": 340.0359168241966,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 340.0359168241966,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 174.1558,
+                "gain": 11.0418,
+                "harm": 23.2832,
+                "help": 34.325,
+                "changed": 7580,
+                "cuts": 4110,
+                "worse": 3215,
+                "better": 4347,
+                "severe": 1018,
+                "major": 1699,
+                "small": 2197,
+                "smallHarm": 10.508,
+                "further": 1764,
+                "tie": 387
+              },
+              "R": {
+                "mae": 174.1558,
+                "gain": 0.0338,
+                "harm": 4.0172,
+                "help": 4.051,
+                "changed": 642,
+                "cuts": 642,
+                "worse": 301,
+                "better": 340,
+                "severe": 209,
+                "major": 213,
+                "small": 92,
+                "smallHarm": 0.4442,
+                "further": 200,
+                "tie": 60
+              },
+              "original": {
+                "mae": 174.1558,
+                "gain": 0.0672,
+                "harm": 0.2584,
+                "help": 0.3256,
+                "changed": 59,
+                "cuts": 32,
+                "worse": 28,
+                "better": 31,
+                "severe": 15,
+                "major": 16,
+                "small": 13,
+                "smallHarm": 0.0458,
+                "further": 11,
+                "tie": 0
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 154.52918810109594,
+                "gain": 10.927980317602326,
+                "harm": 23.85171102661597,
+                "help": 34.77969134421829,
+                "changed": 6857,
+                "cuts": 3812,
+                "worse": 2917,
+                "better": 3922,
+                "severe": 938,
+                "major": 1539,
+                "small": 1979,
+                "smallHarm": 10.532319391634982,
+                "further": 1466,
+                "tie": 386
+              },
+              "R": {
+                "mae": 154.52918810109594,
+                "gain": 0.037799150078282266,
+                "harm": 4.492507269067323,
+                "help": 4.530306419145605,
+                "changed": 642,
+                "cuts": 642,
+                "worse": 301,
+                "better": 340,
+                "severe": 209,
+                "major": 213,
+                "small": 92,
+                "smallHarm": 0.49675687765600535,
+                "further": 200,
+                "tie": 60
+              },
+              "original": {
+                "mae": 154.52918810109594,
+                "gain": 0.0751509729367032,
+                "harm": 0.2889733840304182,
+                "help": 0.3641243569671215,
+                "changed": 59,
+                "cuts": 32,
+                "worse": 28,
+                "better": 31,
+                "severe": 15,
+                "major": 16,
+                "small": 13,
+                "smallHarm": 0.05121896667412212,
+                "further": 11,
+                "tie": 0
+              }
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.0532427836151,
+              "B": {
+                "mae": 244.8763106628777,
+                "gain": 154.18053572402926,
+                "harm": 4.944255833909914,
+                "help": 159.12479155793918,
+                "changed": 63,
+                "cuts": 56,
+                "worse": 7,
+                "better": 56,
+                "severe": 0,
+                "major": 46,
+                "small": 7,
+                "smallHarm": 4.944255833909914,
+                "further": 0,
+                "tie": null
+              },
+              "R": {
+                "mae": 244.8763106628777,
+                "gain": 128.3148858311326,
+                "harm": 0,
+                "help": 128.3148858311326,
+                "changed": 48,
+                "cuts": 48,
+                "worse": 0,
+                "better": 48,
+                "severe": 0,
+                "major": 41,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 244.8763106628777,
+                "gain": 3.9101224366713994,
+                "harm": 0,
+                "help": 3.9101224366713994,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 0,
+                "better": 1,
+                "severe": 0,
+                "major": 1,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854364,
+              "B": {
+                "mae": 207.8818066404725,
+                "gain": 71.38564558706365,
+                "harm": 15.75062742144043,
+                "help": 87.13627300850412,
+                "changed": 363,
+                "cuts": 276,
+                "worse": 107,
+                "better": 256,
+                "severe": 17,
+                "major": 147,
+                "small": 90,
+                "smallHarm": 9.362893098622648,
+                "further": 5,
+                "tie": null
+              },
+              "R": {
+                "mae": 207.8818066404725,
+                "gain": 51.25411154016061,
+                "harm": 4.133005367630234,
+                "help": 55.38711690779085,
+                "changed": 173,
+                "cuts": 173,
+                "worse": 18,
+                "better": 155,
+                "severe": 6,
+                "major": 99,
+                "small": 12,
+                "smallHarm": 1.5656937860570135,
+                "further": 3,
+                "tie": null
+              },
+              "original": {
+                "mae": 207.8818066404725,
+                "gain": -1.1665744259328976,
+                "harm": 1.8436226522263135,
+                "help": 0.6770482262934159,
+                "changed": 7,
+                "cuts": 1,
+                "worse": 6,
+                "better": 1,
+                "severe": 3,
+                "major": 1,
+                "small": 3,
+                "smallHarm": 0.4076128510020825,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 158.43739583665098,
+                "gain": 5.548124785198729,
+                "harm": 29.73321267742789,
+                "help": 35.28133746262667,
+                "changed": 2902,
+                "cuts": 1732,
+                "worse": 1283,
+                "better": 1619,
+                "severe": 282,
+                "major": 315,
+                "small": 1001,
+                "smallHarm": 14.280912554955213,
+                "further": 206,
+                "tie": null
+              },
+              "R": {
+                "mae": 158.43739583665098,
+                "gain": -6.264038576941288,
+                "harm": 10.451852833688399,
+                "help": 4.1878142567471155,
+                "changed": 360,
+                "cuts": 360,
+                "worse": 223,
+                "better": 137,
+                "severe": 149,
+                "major": 52,
+                "small": 74,
+                "smallHarm": 1.3702926242444449,
+                "further": 139,
+                "tie": null
+              },
+              "original": {
+                "mae": 158.43739583665098,
+                "gain": 0.27199571196973077,
+                "harm": 0.46907294290482826,
+                "help": 0.741068654874559,
+                "changed": 38,
+                "cuts": 23,
+                "worse": 15,
+                "better": 23,
+                "severe": 6,
+                "major": 8,
+                "small": 9,
+                "smallHarm": 0.1207451364408078,
+                "further": 5,
+                "tie": null
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 120.3035269142815,
+                "gain": 8.138625740291683,
+                "harm": 21.71971569934356,
+                "help": 29.85834143963529,
+                "changed": 4118,
+                "cuts": 2081,
+                "worse": 1839,
+                "better": 2279,
+                "severe": 175,
+                "major": 298,
+                "small": 1664,
+                "smallHarm": 15.727968614419494,
+                "further": 1170,
+                "tie": null
+              },
+              "R": {
+                "mae": 120.3035269142815,
+                "gain": -2.0186653275957043,
+                "harm": 2.0296944031512627,
+                "help": 0.011029075555558533,
+                "changed": 57,
+                "cuts": 57,
+                "worse": 56,
+                "better": 1,
+                "severe": 41,
+                "major": 0,
+                "small": 15,
+                "smallHarm": 0.19772109832295695,
+                "further": 55,
+                "tie": null
+              },
+              "original": {
+                "mae": 120.3035269142815,
+                "gain": 0.0596434247226047,
+                "harm": 0.11347349672527042,
+                "help": 0.17311692144787513,
+                "changed": 12,
+                "cuts": 6,
+                "worse": 5,
+                "better": 7,
+                "severe": 3,
+                "major": 3,
+                "small": 2,
+                "smallHarm": 0.020744803160472832,
+                "further": 5,
+                "tie": null
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.76903525934081,
+              "B": {
+                "mae": 222.32237529955611,
+                "gain": 7.6076765418761045,
+                "harm": 22.2167122135316,
+                "help": 29.82438875540767,
+                "changed": 1496,
+                "cuts": 713,
+                "worse": 703,
+                "better": 793,
+                "severe": 54,
+                "major": 113,
+                "small": 649,
+                "smallHarm": 17.42144302092211,
+                "further": 673,
+                "tie": null
+              },
+              "R": {
+                "mae": 222.32237529955611,
+                "gain": -0.24780565940601512,
+                "harm": 0.24780565940601512,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 1,
+                "major": 0,
+                "small": 3,
+                "smallHarm": 0.1004930260687813,
+                "further": 4,
+                "tie": null
+              },
+              "original": {
+                "mae": 222.32237529955611,
+                "gain": -0.04881796529718454,
+                "harm": 0.04881796529718454,
+                "help": 0,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 1,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 1,
+                "smallHarm": 0.04881796529718454,
+                "further": 1,
+                "tie": null
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 45.23409377351044,
+              "B": {
+                "mae": 341.2802145014949,
+                "gain": 10.915479189936352,
+                "harm": 18.720519225261043,
+                "help": 29.635998415197417,
+                "changed": 1058,
+                "cuts": 468,
+                "worse": 468,
+                "better": 590,
+                "severe": 25,
+                "major": 81,
+                "small": 443,
+                "smallHarm": 15.800917243713032,
+                "further": 467,
+                "tie": null
+              },
+              "R": {
+                "mae": 341.2802145014949,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 341.2802145014949,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 173.97522903239454,
+                "gain": 10.817154311348537,
+                "harm": 23.47990491230817,
+                "help": 34.29705922365664,
+                "changed": 10000,
+                "cuts": 5326,
+                "worse": 4407,
+                "better": 5593,
+                "severe": 553,
+                "major": 1000,
+                "small": 3854,
+                "smallHarm": 15.270105050414408,
+                "further": 2521,
+                "tie": null
+              },
+              "R": {
+                "mae": 173.97522903239454,
+                "gain": -0.017274073935446336,
+                "harm": 4.056055669046181,
+                "help": 4.038781595110734,
+                "changed": 642,
+                "cuts": 642,
+                "worse": 301,
+                "better": 341,
+                "severe": 197,
+                "major": 192,
+                "small": 104,
+                "smallHarm": 0.5509489089788909,
+                "further": 201,
+                "tie": null
+              },
+              "original": {
+                "mae": 173.97522903239454,
+                "gain": 0.07847826999559131,
+                "harm": 0.2570800238667215,
+                "help": 0.3355582938623129,
+                "changed": 59,
+                "cuts": 32,
+                "worse": 27,
+                "better": 32,
+                "severe": 12,
+                "major": 13,
+                "small": 15,
+                "smallHarm": 0.06568246263643954,
+                "further": 11,
+                "tie": null
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 154.18002945441268,
+                "gain": 10.805520703481648,
+                "harm": 24.043026144347532,
+                "help": 34.84854684782907,
+                "changed": 8942,
+                "cuts": 4858,
+                "worse": 3939,
+                "better": 5003,
+                "severe": 528,
+                "major": 919,
+                "small": 3411,
+                "smallHarm": 15.20730038697108,
+                "further": 2054,
+                "tie": null
+              },
+              "R": {
+                "mae": 154.18002945441268,
+                "gain": -0.01931790867305562,
+                "harm": 4.535960265093022,
+                "help": 4.516642356419967,
+                "changed": 642,
+                "cuts": 642,
+                "worse": 301,
+                "better": 341,
+                "severe": 197,
+                "major": 192,
+                "small": 104,
+                "smallHarm": 0.6161361093478985,
+                "further": 201,
+                "tie": null
+              },
+              "original": {
+                "mae": 154.18002945441268,
+                "gain": 0.08776366584163645,
+                "harm": 0.2874972308954613,
+                "help": 0.37526089673709784,
+                "changed": 59,
+                "cuts": 32,
+                "worse": 27,
+                "better": 32,
+                "severe": 12,
+                "major": 13,
+                "small": 15,
+                "smallHarm": 0.07345388351201022,
+                "further": 11,
+                "tie": null
+              }
+            }
+          }
+        },
+        "moves": {
+          "below": {
+            "n": 63,
+            "was": 47,
+            "now": 48,
+            "added": 1,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "lower": {
+            "n": 363,
+            "was": 178,
+            "now": 173,
+            "added": 1,
+            "withdrawn": 6,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "midLow": {
+            "n": 2902,
+            "was": 352,
+            "now": 360,
+            "added": 23,
+            "withdrawn": 15,
+            "newLow": 5,
+            "savedLow": 6
+          },
+          "midHigh": {
+            "n": 4118,
+            "was": 57,
+            "now": 57,
+            "added": 6,
+            "withdrawn": 6,
+            "newLow": 5,
+            "savedLow": 5
+          },
+          "upper": {
+            "n": 1496,
+            "was": 3,
+            "now": 4,
+            "added": 1,
+            "withdrawn": 0,
+            "newLow": 1,
+            "savedLow": 0
+          },
+          "high": {
+            "n": 1058,
+            "was": 0,
+            "now": 0,
+            "added": 0,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "general": {
+            "n": 10000,
+            "was": 637,
+            "now": 642,
+            "added": 32,
+            "withdrawn": 27,
+            "newLow": 11,
+            "savedLow": 11
+          },
+          "under2000": {
+            "n": 8942,
+            "was": 637,
+            "now": 642,
+            "added": 32,
+            "withdrawn": 27,
+            "newLow": 11,
+            "savedLow": 11
+          }
+        },
+        "ci": {
+          "below": {
+            "mean": 3.9682539682539684,
+            "lower": 0,
+            "upper": 11.904761904761905
+          },
+          "lower": {
+            "mean": -1.2066115702479339,
+            "lower": -3.4490358126721765,
+            "upper": 1.0633608815426998
+          },
+          "midLow": {
+            "mean": 0.26671261199172985,
+            "lower": -0.2191592005513439,
+            "upper": 0.740868366643694
+          },
+          "midHigh": {
+            "mean": 0.045167557066537155,
+            "lower": -0.13355998057309373,
+            "upper": 0.24817872753763964
+          },
+          "upper": {
+            "mean": -0.06684491978609626,
+            "lower": -0.20053475935828877,
+            "upper": 0
+          },
+          "high": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "general": {
+            "mean": 0.0672,
+            "lower": -0.118,
+            "upper": 0.2556
+          },
+          "under2000": {
+            "mean": 0.0751509729367032,
+            "lower": -0.13196152985909193,
+            "upper": 0.28584209349138895
+          }
+        },
+        "control": null,
+        "checks": {
+          "retained": true,
+          "averages": true,
+          "rank": false,
+          "safe": {
+            "B": false,
+            "R": false
+          },
+          "feasible": false
+        },
+        "sparse": [
+          "below"
+        ],
+        "pass": false,
+        "useful": false
+      }
+    },
+    "material": {
+      "plain": {
+        "tables": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "B": {
+                "mae": 244.14285714285714,
+                "gain": 153.84126984126985,
+                "harm": 3.1746031746031744,
+                "help": 157.015873015873,
+                "changed": 60,
+                "cuts": 59,
+                "worse": 1,
+                "better": 59,
+                "severe": 1,
+                "major": 51,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "R": {
+                "mae": 244.14285714285714,
+                "gain": 135.5873015873016,
+                "harm": 0,
+                "help": 135.5873015873016,
+                "changed": 52,
+                "cuts": 52,
+                "worse": 0,
+                "better": 52,
+                "severe": 0,
+                "major": 46,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 244.14285714285714,
+                "gain": -3.1746031746031744,
+                "harm": 6.349206349206349,
+                "help": 3.1746031746031744,
+                "changed": 2,
+                "cuts": 1,
+                "worse": 1,
+                "better": 1,
+                "severe": 1,
+                "major": 1,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 244.14285714285714,
+                "gain": -6.349206349206349,
+                "harm": 6.349206349206349,
+                "help": 0,
+                "changed": 1,
+                "cuts": 0,
+                "worse": 1,
+                "better": 0,
+                "severe": 1,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016528,
+              "B": {
+                "mae": 215.4022038567493,
+                "gain": 62.18732782369146,
+                "harm": 16.931129476584022,
+                "help": 79.11845730027548,
+                "changed": 318,
+                "cuts": 254,
+                "worse": 87,
+                "better": 230,
+                "severe": 29,
+                "major": 146,
+                "small": 58,
+                "smallHarm": 6.820936639118457,
+                "further": 4,
+                "tie": 2
+              },
+              "R": {
+                "mae": 215.4022038567493,
+                "gain": 52.209366391184574,
+                "harm": 4.1652892561983474,
+                "help": 56.37465564738292,
+                "changed": 172,
+                "cuts": 172,
+                "worse": 21,
+                "better": 150,
+                "severe": 7,
+                "major": 115,
+                "small": 14,
+                "smallHarm": 1.300275482093664,
+                "further": 2,
+                "tie": 4
+              },
+              "original": {
+                "mae": 215.4022038567493,
+                "gain": -2.512396694214876,
+                "harm": 3.9724517906336088,
+                "help": 1.4600550964187329,
+                "changed": 14,
+                "cuts": 7,
+                "worse": 8,
+                "better": 6,
+                "severe": 8,
+                "major": 2,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 1
+              },
+              "exposure": {
+                "mae": 215.4022038567493,
+                "gain": -1.7134986225895317,
+                "harm": 2.402203856749311,
+                "help": 0.6887052341597796,
+                "changed": 7,
+                "cuts": 3,
+                "worse": 5,
+                "better": 2,
+                "severe": 4,
+                "major": 2,
+                "small": 1,
+                "smallHarm": 0.13774104683195593,
+                "further": 0,
+                "tie": 1
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 162.973466574776,
+                "gain": 1.1323225361819436,
+                "harm": 30.06064782908339,
+                "help": 31.192970365265335,
+                "changed": 2277,
+                "cuts": 1399,
+                "worse": 1047,
+                "better": 1227,
+                "severe": 399,
+                "major": 437,
+                "small": 648,
+                "smallHarm": 10.721571330117161,
+                "further": 191,
+                "tie": 115
+              },
+              "R": {
+                "mae": 162.973466574776,
+                "gain": -7.516195727084769,
+                "harm": 11.738111647139904,
+                "help": 4.221915920055134,
+                "changed": 372,
+                "cuts": 372,
+                "worse": 237,
+                "better": 135,
+                "severe": 171,
+                "major": 60,
+                "small": 66,
+                "smallHarm": 1.171605789110958,
+                "further": 146,
+                "tie": 57
+              },
+              "original": {
+                "mae": 162.973466574776,
+                "gain": 0.12474155754651964,
+                "harm": 0.8249483115093039,
+                "help": 0.9496898690558235,
+                "changed": 41,
+                "cuts": 22,
+                "worse": 20,
+                "better": 21,
+                "severe": 12,
+                "major": 14,
+                "small": 8,
+                "smallHarm": 0.11991729841488628,
+                "further": 7,
+                "tie": 2
+              },
+              "exposure": {
+                "mae": 162.973466574776,
+                "gain": 0.3804272915230875,
+                "harm": 0.3859407305306685,
+                "help": 0.766368022053756,
+                "changed": 23,
+                "cuts": 7,
+                "worse": 10,
+                "better": 13,
+                "severe": 6,
+                "major": 10,
+                "small": 4,
+                "smallHarm": 0.05651274982770503,
+                "further": 2,
+                "tie": 0
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 124.68358426420592,
+                "gain": 4.719766877124818,
+                "harm": 21.70908207867897,
+                "help": 26.428848955803787,
+                "changed": 2984,
+                "cuts": 1541,
+                "worse": 1354,
+                "better": 1624,
+                "severe": 334,
+                "major": 493,
+                "small": 1020,
+                "smallHarm": 11.620203982515784,
+                "further": 851,
+                "tie": 229
+              },
+              "R": {
+                "mae": 124.68358426420592,
+                "gain": -2.7440505099562893,
+                "harm": 2.7440505099562893,
+                "help": 0,
+                "changed": 67,
+                "cuts": 67,
+                "worse": 67,
+                "better": 0,
+                "severe": 59,
+                "major": 0,
+                "small": 8,
+                "smallHarm": 0.09713453132588636,
+                "further": 66,
+                "tie": 1
+              },
+              "original": {
+                "mae": 124.68358426420592,
+                "gain": 0.1821272462360369,
+                "harm": 0.24283632831471588,
+                "help": 0.4249635745507528,
+                "changed": 18,
+                "cuts": 6,
+                "worse": 6,
+                "better": 12,
+                "severe": 4,
+                "major": 9,
+                "small": 2,
+                "smallHarm": 0.02428363283147159,
+                "further": 6,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 124.68358426420592,
+                "gain": 0,
+                "harm": 0.12141816415735794,
+                "help": 0.12141816415735794,
+                "changed": 7,
+                "cuts": 3,
+                "worse": 3,
+                "better": 4,
+                "severe": 2,
+                "major": 3,
+                "small": 1,
+                "smallHarm": 0.012141816415735794,
+                "further": 3,
+                "tie": 0
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.86497326203208,
+              "B": {
+                "mae": 223.66844919786095,
+                "gain": 6.653743315508021,
+                "harm": 21.38903743315508,
+                "help": 28.0427807486631,
+                "changed": 1068,
+                "cuts": 498,
+                "worse": 490,
+                "better": 578,
+                "severe": 127,
+                "major": 213,
+                "small": 363,
+                "smallHarm": 12.088235294117647,
+                "further": 465,
+                "tie": 34
+              },
+              "R": {
+                "mae": 223.66844919786095,
+                "gain": -0.4344919786096257,
+                "harm": 0.4344919786096257,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 3,
+                "major": 0,
+                "small": 1,
+                "smallHarm": 0.03342245989304813,
+                "further": 4,
+                "tie": 0
+              },
+              "original": {
+                "mae": 223.66844919786095,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 223.66844919786095,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 44.90359168241966,
+              "B": {
+                "mae": 341.5009451795841,
+                "gain": 10.53875236294896,
+                "harm": 18.052930056710775,
+                "help": 28.591682419659737,
+                "changed": 719,
+                "cuts": 299,
+                "worse": 299,
+                "better": 420,
+                "severe": 76,
+                "major": 145,
+                "small": 223,
+                "smallHarm": 10.53875236294896,
+                "further": 299,
+                "tie": 0
+              },
+              "R": {
+                "mae": 341.5009451795841,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 341.5009451795841,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 341.5009451795841,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 177.5884,
+                "gain": 7.6092,
+                "harm": 23.4078,
+                "help": 31.017,
+                "changed": 7426,
+                "cuts": 4050,
+                "worse": 3278,
+                "better": 4138,
+                "severe": 966,
+                "major": 1485,
+                "small": 2312,
+                "smallHarm": 11.0676,
+                "further": 1810,
+                "tie": 380
+              },
+              "R": {
+                "mae": 177.5884,
+                "gain": -0.6268,
+                "harm": 4.7526,
+                "help": 4.1258,
+                "changed": 667,
+                "cuts": 667,
+                "worse": 329,
+                "better": 337,
+                "severe": 240,
+                "major": 221,
+                "small": 89,
+                "smallHarm": 0.4322,
+                "further": 218,
+                "tie": 62
+              },
+              "original": {
+                "mae": 177.5884,
+                "gain": 0,
+                "harm": 0.5236,
+                "help": 0.5236,
+                "changed": 75,
+                "cuts": 36,
+                "worse": 35,
+                "better": 40,
+                "severe": 25,
+                "major": 26,
+                "small": 10,
+                "smallHarm": 0.0448,
+                "further": 13,
+                "tie": 3
+              },
+              "exposure": {
+                "mae": 177.5884,
+                "gain": 0.0082,
+                "harm": 0.2892,
+                "help": 0.2974,
+                "changed": 38,
+                "cuts": 13,
+                "worse": 19,
+                "better": 19,
+                "severe": 13,
+                "major": 15,
+                "small": 6,
+                "smallHarm": 0.0264,
+                "further": 5,
+                "tie": 1
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 158.19458734063969,
+                "gain": 7.2625810780585995,
+                "harm": 24.041377767837172,
+                "help": 31.303958845895774,
+                "changed": 6707,
+                "cuts": 3751,
+                "worse": 2979,
+                "better": 3718,
+                "severe": 890,
+                "major": 1340,
+                "small": 2089,
+                "smallHarm": 11.130172220979647,
+                "further": 1511,
+                "tie": 380
+              },
+              "R": {
+                "mae": 158.19458734063969,
+                "gain": -0.7009617535227018,
+                "harm": 5.314918362782375,
+                "help": 4.613956609259674,
+                "changed": 667,
+                "cuts": 667,
+                "worse": 329,
+                "better": 337,
+                "severe": 240,
+                "major": 221,
+                "small": 89,
+                "smallHarm": 0.4833370610601655,
+                "further": 218,
+                "tie": 62
+              },
+              "original": {
+                "mae": 158.19458734063969,
+                "gain": 0,
+                "harm": 0.5855513307984791,
+                "help": 0.5855513307984791,
+                "changed": 75,
+                "cuts": 36,
+                "worse": 35,
+                "better": 40,
+                "severe": 25,
+                "major": 26,
+                "small": 10,
+                "smallHarm": 0.0501006486244688,
+                "further": 13,
+                "tie": 3
+              },
+              "exposure": {
+                "mae": 158.19458734063969,
+                "gain": 0.009170208007157236,
+                "harm": 0.3234175799597406,
+                "help": 0.3325877879668978,
+                "changed": 38,
+                "cuts": 13,
+                "worse": 19,
+                "better": 19,
+                "severe": 13,
+                "major": 15,
+                "small": 6,
+                "smallHarm": 0.029523596510847686,
+                "further": 5,
+                "tie": 1
+              }
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.0532427836151,
+              "B": {
+                "mae": 239.97928322117303,
+                "gain": 159.07756316573398,
+                "harm": 3.3573011579047085,
+                "help": 162.43486432363866,
+                "changed": 63,
+                "cuts": 61,
+                "worse": 2,
+                "better": 61,
+                "severe": 1,
+                "major": 47,
+                "small": 1,
+                "smallHarm": 0.2618492476637029,
+                "further": 0,
+                "tie": null
+              },
+              "R": {
+                "mae": 239.97928322117303,
+                "gain": 138.6029601749065,
+                "harm": 0,
+                "help": 138.6029601749065,
+                "changed": 52,
+                "cuts": 52,
+                "worse": 0,
+                "better": 52,
+                "severe": 0,
+                "major": 45,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 239.97928322117303,
+                "gain": -2.54922868088289,
+                "harm": 6.209061415276408,
+                "help": 3.6598327343935186,
+                "changed": 2,
+                "cuts": 1,
+                "worse": 1,
+                "better": 1,
+                "severe": 1,
+                "major": 1,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 239.97928322117303,
+                "gain": -6.209061415276408,
+                "harm": 6.209061415276408,
+                "help": 0,
+                "changed": 1,
+                "cuts": 0,
+                "worse": 1,
+                "better": 0,
+                "severe": 1,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854364,
+              "B": {
+                "mae": 215.23841060826686,
+                "gain": 64.02904161926935,
+                "harm": 16.48785618954971,
+                "help": 80.51689780881914,
+                "changed": 363,
+                "cuts": 272,
+                "worse": 110,
+                "better": 253,
+                "severe": 17,
+                "major": 129,
+                "small": 93,
+                "smallHarm": 9.677718317195177,
+                "further": 5,
+                "tie": null
+              },
+              "R": {
+                "mae": 215.23841060826686,
+                "gain": 52.57302607559207,
+                "harm": 4.187944872068979,
+                "help": 56.76097094766106,
+                "changed": 172,
+                "cuts": 172,
+                "worse": 20,
+                "better": 152,
+                "severe": 6,
+                "major": 101,
+                "small": 14,
+                "smallHarm": 1.5534616250388469,
+                "further": 2,
+                "tie": null
+              },
+              "original": {
+                "mae": 215.23841060826686,
+                "gain": -2.4300637992773573,
+                "harm": 3.9528431385088156,
+                "help": 1.522779339231458,
+                "changed": 14,
+                "cuts": 7,
+                "worse": 8,
+                "better": 6,
+                "severe": 8,
+                "major": 2,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 215.23841060826686,
+                "gain": -1.6417303408997246,
+                "harm": 2.3847842161093884,
+                "help": 0.7430538752096636,
+                "changed": 7,
+                "cuts": 3,
+                "worse": 5,
+                "better": 2,
+                "severe": 4,
+                "major": 2,
+                "small": 1,
+                "smallHarm": 0.15490022723600758,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 163.29191954656108,
+                "gain": 0.6936010752890656,
+                "harm": 30.430357198343657,
+                "help": 31.123958273632716,
+                "changed": 2902,
+                "cuts": 1710,
+                "worse": 1348,
+                "better": 1554,
+                "severe": 266,
+                "major": 236,
+                "small": 1082,
+                "smallHarm": 15.367429414779044,
+                "further": 238,
+                "tie": null
+              },
+              "R": {
+                "mae": 163.29191954656108,
+                "gain": -7.806331364476587,
+                "harm": 11.976153542624115,
+                "help": 4.169822178147536,
+                "changed": 372,
+                "cuts": 372,
+                "worse": 240,
+                "better": 132,
+                "severe": 169,
+                "major": 54,
+                "small": 71,
+                "smallHarm": 1.3134400009596503,
+                "further": 145,
+                "tie": null
+              },
+              "original": {
+                "mae": 163.29191954656108,
+                "gain": 0.16913715446724303,
+                "harm": 0.795799255939417,
+                "help": 0.9649364104066601,
+                "changed": 41,
+                "cuts": 22,
+                "worse": 20,
+                "better": 21,
+                "severe": 10,
+                "major": 16,
+                "small": 10,
+                "smallHarm": 0.200631771357788,
+                "further": 6,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 163.29191954656108,
+                "gain": 0.31951252937829483,
+                "harm": 0.4184267108259938,
+                "help": 0.7379392402042888,
+                "changed": 23,
+                "cuts": 7,
+                "worse": 10,
+                "better": 13,
+                "severe": 5,
+                "major": 11,
+                "small": 5,
+                "smallHarm": 0.11726311062963346,
+                "further": 2,
+                "tie": null
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 123.85044837018957,
+                "gain": 4.591704284383673,
+                "harm": 22.04584874095444,
+                "help": 26.63755302533809,
+                "changed": 4118,
+                "cuts": 2140,
+                "worse": 1924,
+                "better": 2194,
+                "severe": 166,
+                "major": 223,
+                "small": 1758,
+                "smallHarm": 15.980837329401307,
+                "further": 1244,
+                "tie": null
+              },
+              "R": {
+                "mae": 123.85044837018957,
+                "gain": -2.783183552638148,
+                "harm": 2.783183552638148,
+                "help": 0,
+                "changed": 67,
+                "cuts": 67,
+                "worse": 67,
+                "better": 0,
+                "severe": 51,
+                "major": 0,
+                "small": 16,
+                "smallHarm": 0.29073289029461524,
+                "further": 66,
+                "tie": null
+              },
+              "original": {
+                "mae": 123.85044837018957,
+                "gain": 0.2017358447015173,
+                "harm": 0.2442361403176414,
+                "help": 0.4459719850191587,
+                "changed": 18,
+                "cuts": 6,
+                "worse": 6,
+                "better": 12,
+                "severe": 4,
+                "major": 9,
+                "small": 2,
+                "smallHarm": 0.034350797561168225,
+                "further": 6,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 123.85044837018957,
+                "gain": -0.014206414736468996,
+                "harm": 0.1296597937042152,
+                "help": 0.11545337896774623,
+                "changed": 7,
+                "cuts": 3,
+                "worse": 3,
+                "better": 4,
+                "severe": 2,
+                "major": 3,
+                "small": 1,
+                "smallHarm": 0.01898098074490268,
+                "further": 3,
+                "tie": null
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.76903525934081,
+              "B": {
+                "mae": 223.39739097870873,
+                "gain": 6.532660862723147,
+                "harm": 21.23665531789007,
+                "help": 27.769316180613213,
+                "changed": 1496,
+                "cuts": 715,
+                "worse": 715,
+                "better": 781,
+                "severe": 45,
+                "major": 96,
+                "small": 670,
+                "smallHarm": 17.50710727529409,
+                "further": 679,
+                "tie": null
+              },
+              "R": {
+                "mae": 223.39739097870873,
+                "gain": -0.4049092407714733,
+                "harm": 0.4049092407714733,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 3,
+                "major": 0,
+                "small": 1,
+                "smallHarm": 0.017503289332427556,
+                "further": 4,
+                "tie": null
+              },
+              "original": {
+                "mae": 223.39739097870873,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 223.39739097870873,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 45.23409377351044,
+              "B": {
+                "mae": 341.5713436130212,
+                "gain": 10.624350078409998,
+                "harm": 17.066403743394226,
+                "help": 27.69075382180422,
+                "changed": 1058,
+                "cuts": 470,
+                "worse": 470,
+                "better": 588,
+                "severe": 21,
+                "major": 74,
+                "small": 449,
+                "smallHarm": 14.753402214303676,
+                "further": 469,
+                "tie": null
+              },
+              "R": {
+                "mae": 341.5713436130212,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 341.5713436130212,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 341.5713436130212,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 177.27245132530183,
+                "gain": 7.519932018440867,
+                "harm": 23.511659499067296,
+                "help": 31.031591517508176,
+                "changed": 10000,
+                "cuts": 5368,
+                "worse": 4569,
+                "better": 5431,
+                "severe": 516,
+                "major": 805,
+                "small": 4053,
+                "smallHarm": 15.57346085624815,
+                "further": 2635,
+                "tie": null
+              },
+              "R": {
+                "mae": 177.27245132530183,
+                "gain": -0.6904872757210049,
+                "harm": 4.834191566321425,
+                "help": 4.143704290600422,
+                "changed": 667,
+                "cuts": 667,
+                "worse": 331,
+                "better": 336,
+                "severe": 229,
+                "major": 200,
+                "small": 102,
+                "smallHarm": 0.5598932415748544,
+                "further": 217,
+                "tie": null
+              },
+              "original": {
+                "mae": 177.27245132530183,
+                "gain": 0.02788696647114848,
+                "harm": 0.5141226795005349,
+                "help": 0.5420096459716833,
+                "changed": 75,
+                "cuts": 36,
+                "worse": 35,
+                "better": 40,
+                "severe": 23,
+                "major": 28,
+                "small": 12,
+                "smallHarm": 0.07236899848371915,
+                "further": 12,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 177.27245132530183,
+                "gain": -0.011839563853798132,
+                "harm": 0.30050608849011134,
+                "help": 0.28866652463631337,
+                "changed": 38,
+                "cuts": 13,
+                "worse": 19,
+                "better": 19,
+                "severe": 12,
+                "major": 16,
+                "small": 7,
+                "smallHarm": 0.04746900082413763,
+                "further": 5,
+                "tie": null
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 157.83292682961738,
+                "gain": 7.152623328276745,
+                "harm": 24.27424958959536,
+                "help": 31.42687291787212,
+                "changed": 8942,
+                "cuts": 4898,
+                "worse": 4099,
+                "better": 4843,
+                "severe": 495,
+                "major": 731,
+                "small": 3604,
+                "smallHarm": 15.670488595364366,
+                "further": 2166,
+                "tie": null
+              },
+              "R": {
+                "mae": 157.83292682961738,
+                "gain": -0.7721843834947494,
+                "harm": 5.406163684099111,
+                "help": 4.633979300604363,
+                "changed": 667,
+                "cuts": 667,
+                "worse": 331,
+                "better": 336,
+                "severe": 229,
+                "major": 200,
+                "small": 102,
+                "smallHarm": 0.6261387179320671,
+                "further": 217,
+                "tie": null
+              },
+              "original": {
+                "mae": 157.83292682961738,
+                "gain": 0.031186497954762336,
+                "harm": 0.5749526722215779,
+                "help": 0.6061391701763401,
+                "changed": 75,
+                "cuts": 36,
+                "worse": 35,
+                "better": 40,
+                "severe": 23,
+                "major": 28,
+                "small": 12,
+                "smallHarm": 0.08093155723967697,
+                "further": 12,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 157.83292682961738,
+                "gain": -0.013240397957725488,
+                "harm": 0.3360613827892098,
+                "help": 0.3228209848314844,
+                "changed": 38,
+                "cuts": 13,
+                "worse": 19,
+                "better": 19,
+                "severe": 12,
+                "major": 16,
+                "small": 7,
+                "smallHarm": 0.0530854404206415,
+                "further": 5,
+                "tie": null
+              }
+            }
+          }
+        },
+        "moves": {
+          "below": {
+            "n": 63,
+            "was": 52,
+            "now": 52,
+            "added": 1,
+            "withdrawn": 1,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "lower": {
+            "n": 363,
+            "was": 172,
+            "now": 172,
+            "added": 7,
+            "withdrawn": 7,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "midLow": {
+            "n": 2902,
+            "was": 369,
+            "now": 372,
+            "added": 22,
+            "withdrawn": 19,
+            "newLow": 7,
+            "savedLow": 7
+          },
+          "midHigh": {
+            "n": 4118,
+            "was": 73,
+            "now": 67,
+            "added": 6,
+            "withdrawn": 12,
+            "newLow": 6,
+            "savedLow": 12
+          },
+          "upper": {
+            "n": 1496,
+            "was": 4,
+            "now": 4,
+            "added": 0,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "high": {
+            "n": 1058,
+            "was": 0,
+            "now": 0,
+            "added": 0,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "general": {
+            "n": 10000,
+            "was": 670,
+            "now": 667,
+            "added": 36,
+            "withdrawn": 39,
+            "newLow": 13,
+            "savedLow": 19
+          },
+          "under2000": {
+            "n": 8942,
+            "was": 670,
+            "now": 667,
+            "added": 36,
+            "withdrawn": 39,
+            "newLow": 13,
+            "savedLow": 19
+          }
+        },
+        "ci": {
+          "below": {
+            "mean": -3.1746031746031744,
+            "lower": -19.047619047619047,
+            "upper": 9.523809523809524
+          },
+          "lower": {
+            "mean": -2.512396694214876,
+            "lower": -5.9559228650137745,
+            "upper": 0.5674931129476584
+          },
+          "midLow": {
+            "mean": 0.12474155754651964,
+            "lower": -0.4941419710544452,
+            "upper": 0.777394900068918
+          },
+          "midHigh": {
+            "mean": 0.1821272462360369,
+            "lower": -0.15784361340456532,
+            "upper": 0.5220981058766392
+          },
+          "upper": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "high": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "general": {
+            "mean": 0,
+            "lower": -0.2792,
+            "upper": 0.272
+          },
+          "under2000": {
+            "mean": 0,
+            "lower": -0.31223439946320736,
+            "upper": 0.3041825095057034
+          }
+        },
+        "control": {
+          "below": {
+            "mean": -6.349206349206349,
+            "lower": -19.047619047619047,
+            "upper": 0
+          },
+          "lower": {
+            "mean": -1.7134986225895317,
+            "lower": -4.457300275482094,
+            "upper": 0.5509641873278237
+          },
+          "midLow": {
+            "mean": 0.3804272915230875,
+            "lower": -0.1357684355616816,
+            "upper": 0.9331495520330806
+          },
+          "midHigh": {
+            "mean": 0,
+            "lower": -0.2064108790675085,
+            "upper": 0.1942690626517727
+          },
+          "upper": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "high": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "general": {
+            "mean": 0.0082,
+            "lower": -0.2084,
+            "upper": 0.2218
+          },
+          "under2000": {
+            "mean": 0.009170208007157236,
+            "lower": -0.2330574815477522,
+            "upper": 0.24804294341310668
+          }
+        },
+        "checks": {
+          "retained": false,
+          "averages": false,
+          "rank": false,
+          "safe": {
+            "B": false,
+            "R": false
+          },
+          "feasible": false
+        },
+        "sparse": [
+          "below"
+        ],
+        "pass": false,
+        "useful": false
+      },
+      "pace": {
+        "tables": {
+          "grid": {
+            "below": {
+              "n": 63,
+              "required": 87.63492063492063,
+              "B": {
+                "mae": 247.31746031746033,
+                "gain": 150.66666666666666,
+                "harm": 7.936507936507937,
+                "help": 158.6031746031746,
+                "changed": 60,
+                "cuts": 55,
+                "worse": 5,
+                "better": 55,
+                "severe": 3,
+                "major": 51,
+                "small": 2,
+                "smallHarm": 1.5873015873015872,
+                "further": 0,
+                "tie": 0
+              },
+              "R": {
+                "mae": 247.31746031746033,
+                "gain": 124.47619047619048,
+                "harm": 0,
+                "help": 124.47619047619048,
+                "changed": 49,
+                "cuts": 49,
+                "worse": 0,
+                "better": 49,
+                "severe": 0,
+                "major": 43,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 247.31746031746033,
+                "gain": 3.9682539682539684,
+                "harm": 6.349206349206349,
+                "help": 10.317460317460318,
+                "changed": 4,
+                "cuts": 3,
+                "worse": 1,
+                "better": 3,
+                "severe": 1,
+                "major": 3,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 247.31746031746033,
+                "gain": 0,
+                "harm": 6.349206349206349,
+                "help": 6.349206349206349,
+                "changed": 3,
+                "cuts": 2,
+                "worse": 1,
+                "better": 2,
+                "severe": 1,
+                "major": 2,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 67.47107438016528,
+              "B": {
+                "mae": 207.94214876033058,
+                "gain": 69.64738292011019,
+                "harm": 15.327823691460056,
+                "help": 84.97520661157024,
+                "changed": 313,
+                "cuts": 255,
+                "worse": 79,
+                "better": 233,
+                "severe": 27,
+                "major": 157,
+                "small": 52,
+                "smallHarm": 6.181818181818182,
+                "further": 4,
+                "tie": 2
+              },
+              "R": {
+                "mae": 207.94214876033058,
+                "gain": 51.019283746556475,
+                "harm": 4.363636363636363,
+                "help": 55.382920110192835,
+                "changed": 173,
+                "cuts": 173,
+                "worse": 20,
+                "better": 153,
+                "severe": 6,
+                "major": 112,
+                "small": 14,
+                "smallHarm": 1.7630853994490359,
+                "further": 2,
+                "tie": 5
+              },
+              "original": {
+                "mae": 207.94214876033058,
+                "gain": -1.5867768595041323,
+                "harm": 2.798898071625344,
+                "help": 1.2121212121212122,
+                "changed": 11,
+                "cuts": 3,
+                "worse": 8,
+                "better": 3,
+                "severe": 4,
+                "major": 2,
+                "small": 4,
+                "smallHarm": 0.7327823691460055,
+                "further": 0,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 207.94214876033058,
+                "gain": -0.38016528925619836,
+                "harm": 1.3168044077134986,
+                "help": 0.9366391184573003,
+                "changed": 6,
+                "cuts": 3,
+                "worse": 3,
+                "better": 3,
+                "severe": 2,
+                "major": 2,
+                "small": 1,
+                "smallHarm": 0.21487603305785125,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 158.5275671950379,
+                "gain": 5.5782219159200555,
+                "harm": 29.317022742935908,
+                "help": 34.89524465885596,
+                "changed": 2290,
+                "cuts": 1425,
+                "worse": 989,
+                "better": 1295,
+                "severe": 414,
+                "major": 507,
+                "small": 575,
+                "smallHarm": 9.51895244658856,
+                "further": 164,
+                "tie": 114
+              },
+              "R": {
+                "mae": 158.5275671950379,
+                "gain": -6.22605099931082,
+                "harm": 10.32736044107512,
+                "help": 4.1013094417643,
+                "changed": 355,
+                "cuts": 355,
+                "worse": 218,
+                "better": 136,
+                "severe": 158,
+                "major": 56,
+                "small": 60,
+                "smallHarm": 0.9910406616126809,
+                "further": 135,
+                "tie": 54
+              },
+              "original": {
+                "mae": 158.5275671950379,
+                "gain": 0.1268090971743625,
+                "harm": 0.8642315644383184,
+                "help": 0.9910406616126809,
+                "changed": 51,
+                "cuts": 27,
+                "worse": 22,
+                "better": 29,
+                "severe": 14,
+                "major": 15,
+                "small": 8,
+                "smallHarm": 0.08407994486560992,
+                "further": 4,
+                "tie": 1
+              },
+              "exposure": {
+                "mae": 158.5275671950379,
+                "gain": -0.13990351481736732,
+                "harm": 0.7112336319779462,
+                "help": 0.5713301171605789,
+                "changed": 33,
+                "cuts": 14,
+                "worse": 16,
+                "better": 17,
+                "severe": 11,
+                "major": 8,
+                "small": 5,
+                "smallHarm": 0.0771881461061337,
+                "further": 3,
+                "tie": 1
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 120.95070422535211,
+                "gain": 8.452646915978631,
+                "harm": 21.525497814473045,
+                "help": 29.978144730451675,
+                "changed": 3102,
+                "cuts": 1570,
+                "worse": 1353,
+                "better": 1738,
+                "severe": 349,
+                "major": 598,
+                "small": 1004,
+                "smallHarm": 11.451189898008742,
+                "further": 832,
+                "tie": 237
+              },
+              "R": {
+                "mae": 120.95070422535211,
+                "gain": -1.942690626517727,
+                "harm": 1.942690626517727,
+                "help": 0,
+                "changed": 56,
+                "cuts": 56,
+                "worse": 56,
+                "better": 0,
+                "severe": 42,
+                "major": 0,
+                "small": 14,
+                "smallHarm": 0.16998542982030113,
+                "further": 56,
+                "tie": 2
+              },
+              "original": {
+                "mae": 120.95070422535211,
+                "gain": 0.06945118989800875,
+                "harm": 0.13355998057309373,
+                "help": 0.20301117047110248,
+                "changed": 13,
+                "cuts": 6,
+                "worse": 6,
+                "better": 7,
+                "severe": 4,
+                "major": 4,
+                "small": 2,
+                "smallHarm": 0.02428363283147159,
+                "further": 6,
+                "tie": 1
+              },
+              "exposure": {
+                "mae": 120.95070422535211,
+                "gain": 0.02428363283147159,
+                "harm": 0.08499271491015056,
+                "help": 0.10927634774162215,
+                "changed": 9,
+                "cuts": 4,
+                "worse": 5,
+                "better": 4,
+                "severe": 2,
+                "major": 3,
+                "small": 3,
+                "smallHarm": 0.036425449247207385,
+                "further": 4,
+                "tie": 1
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.86497326203208,
+              "B": {
+                "mae": 222.63235294117646,
+                "gain": 7.689839572192513,
+                "harm": 22.442513368983956,
+                "help": 30.13235294117647,
+                "changed": 1093,
+                "cuts": 506,
+                "worse": 494,
+                "better": 599,
+                "severe": 144,
+                "major": 224,
+                "small": 350,
+                "smallHarm": 11.552139037433156,
+                "further": 466,
+                "tie": 35
+              },
+              "R": {
+                "mae": 222.63235294117646,
+                "gain": -0.26737967914438504,
+                "harm": 0.26737967914438504,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 2,
+                "major": 0,
+                "small": 2,
+                "smallHarm": 0.06684491978609626,
+                "further": 4,
+                "tie": 0
+              },
+              "original": {
+                "mae": 222.63235294117646,
+                "gain": -0.06684491978609626,
+                "harm": 0.06684491978609626,
+                "help": 0,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 1,
+                "better": 0,
+                "severe": 1,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 1,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 222.63235294117646,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 44.90359168241966,
+              "B": {
+                "mae": 340.0359168241966,
+                "gain": 12.003780718336484,
+                "harm": 18.47826086956522,
+                "help": 30.4820415879017,
+                "changed": 723,
+                "cuts": 298,
+                "worse": 298,
+                "better": 425,
+                "severe": 80,
+                "major": 160,
+                "small": 218,
+                "smallHarm": 10.302457466918714,
+                "further": 298,
+                "tie": 1
+              },
+              "R": {
+                "mae": 340.0359168241966,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "original": {
+                "mae": 340.0359168241966,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              },
+              "exposure": {
+                "mae": 340.0359168241966,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": 0
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 174.2002,
+                "gain": 10.9974,
+                "harm": 23.2908,
+                "help": 34.2882,
+                "changed": 7581,
+                "cuts": 4109,
+                "worse": 3218,
+                "better": 4345,
+                "severe": 1017,
+                "major": 1697,
+                "small": 2201,
+                "smallHarm": 10.5306,
+                "further": 1764,
+                "tie": 389
+              },
+              "R": {
+                "mae": 174.2002,
+                "gain": -0.0106,
+                "harm": 3.9954,
+                "help": 3.9848,
+                "changed": 637,
+                "cuts": 637,
+                "worse": 298,
+                "better": 338,
+                "severe": 208,
+                "major": 211,
+                "small": 90,
+                "smallHarm": 0.4316,
+                "further": 197,
+                "tie": 61
+              },
+              "original": {
+                "mae": 174.2002,
+                "gain": 0.0228,
+                "harm": 0.4574,
+                "help": 0.4802,
+                "changed": 80,
+                "cuts": 40,
+                "worse": 38,
+                "better": 42,
+                "severe": 24,
+                "major": 24,
+                "small": 14,
+                "smallHarm": 0.061,
+                "further": 11,
+                "tie": 2
+              },
+              "exposure": {
+                "mae": 174.2002,
+                "gain": -0.0444,
+                "harm": 0.3292,
+                "help": 0.2848,
+                "changed": 51,
+                "cuts": 23,
+                "worse": 25,
+                "better": 26,
+                "severe": 16,
+                "major": 15,
+                "small": 9,
+                "smallHarm": 0.0452,
+                "further": 7,
+                "tie": 2
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 154.57884142250055,
+                "gain": 10.87832699619772,
+                "harm": 23.860210243793336,
+                "help": 34.738537239991054,
+                "changed": 6858,
+                "cuts": 3811,
+                "worse": 2920,
+                "better": 3920,
+                "severe": 937,
+                "major": 1537,
+                "small": 1983,
+                "smallHarm": 10.557593379557145,
+                "further": 1466,
+                "tie": 388
+              },
+              "R": {
+                "mae": 154.57884142250055,
+                "gain": -0.011854171326325207,
+                "harm": 4.468127935584881,
+                "help": 4.4562737642585555,
+                "changed": 637,
+                "cuts": 637,
+                "worse": 298,
+                "better": 338,
+                "severe": 208,
+                "major": 211,
+                "small": 90,
+                "smallHarm": 0.4826660702303735,
+                "further": 197,
+                "tie": 61
+              },
+              "original": {
+                "mae": 154.57884142250055,
+                "gain": 0.025497651532095728,
+                "harm": 0.5115186759114292,
+                "help": 0.5370163274435249,
+                "changed": 80,
+                "cuts": 40,
+                "worse": 38,
+                "better": 42,
+                "severe": 24,
+                "major": 24,
+                "small": 14,
+                "smallHarm": 0.06821740102885261,
+                "further": 11,
+                "tie": 2
+              },
+              "exposure": {
+                "mae": 154.57884142250055,
+                "gain": -0.04965332140460747,
+                "harm": 0.3681503019458734,
+                "help": 0.31849698054126596,
+                "changed": 51,
+                "cuts": 23,
+                "worse": 25,
+                "better": 26,
+                "severe": 16,
+                "major": 15,
+                "small": 9,
+                "smallHarm": 0.05054797584433013,
+                "further": 7,
+                "tie": 2
+              }
+            }
+          },
+          "raw": {
+            "below": {
+              "n": 63,
+              "required": 90.0532427836151,
+              "B": {
+                "mae": 244.26057904418772,
+                "gain": 154.79626734271923,
+                "harm": 7.083734006576996,
+                "help": 161.88000134929624,
+                "changed": 63,
+                "cuts": 56,
+                "worse": 7,
+                "better": 56,
+                "severe": 1,
+                "major": 46,
+                "small": 6,
+                "smallHarm": 3.9882820963359897,
+                "further": 0,
+                "tie": null
+              },
+              "R": {
+                "mae": 244.26057904418772,
+                "gain": 128.93061744982262,
+                "harm": 0,
+                "help": 128.93061744982262,
+                "changed": 49,
+                "cuts": 49,
+                "worse": 0,
+                "better": 49,
+                "severe": 0,
+                "major": 42,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 244.26057904418772,
+                "gain": 4.5258540553614015,
+                "harm": 6.209061415276408,
+                "help": 10.73491547063781,
+                "changed": 4,
+                "cuts": 3,
+                "worse": 1,
+                "better": 3,
+                "severe": 1,
+                "major": 3,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 244.26057904418772,
+                "gain": 0.6157316186900025,
+                "harm": 6.209061415276408,
+                "help": 6.824793033966411,
+                "changed": 3,
+                "cuts": 2,
+                "worse": 1,
+                "better": 2,
+                "severe": 1,
+                "major": 2,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "lower": {
+              "n": 363,
+              "required": 68.73427146854364,
+              "B": {
+                "mae": 208.24072566852897,
+                "gain": 71.02672655900714,
+                "harm": 15.684042013451851,
+                "help": 86.71076857245905,
+                "changed": 363,
+                "cuts": 278,
+                "worse": 105,
+                "better": 258,
+                "severe": 17,
+                "major": 145,
+                "small": 88,
+                "smallHarm": 9.296307690634066,
+                "further": 5,
+                "tie": null
+              },
+              "R": {
+                "mae": 208.24072566852897,
+                "gain": 50.895192512104146,
+                "harm": 4.133005367630234,
+                "help": 55.02819787973437,
+                "changed": 173,
+                "cuts": 173,
+                "worse": 18,
+                "better": 155,
+                "severe": 6,
+                "major": 100,
+                "small": 12,
+                "smallHarm": 1.5656937860570135,
+                "further": 3,
+                "tie": null
+              },
+              "original": {
+                "mae": 208.24072566852897,
+                "gain": -1.5254934539893747,
+                "harm": 2.8055949491212075,
+                "help": 1.2801014951318328,
+                "changed": 11,
+                "cuts": 3,
+                "worse": 8,
+                "better": 3,
+                "severe": 4,
+                "major": 3,
+                "small": 4,
+                "smallHarm": 0.6138887226000409,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 208.24072566852897,
+                "gain": -0.3589190280564772,
+                "harm": 1.3361126629693874,
+                "help": 0.9771936349129101,
+                "changed": 6,
+                "cuts": 3,
+                "worse": 3,
+                "better": 3,
+                "severe": 2,
+                "major": 3,
+                "small": 1,
+                "smallHarm": 0.20627587159795838,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "midLow": {
+              "n": 2902,
+              "required": 0,
+              "B": {
+                "mae": 158.5287771213067,
+                "gain": 5.456743500543048,
+                "harm": 29.776481092414738,
+                "help": 35.23322459295783,
+                "changed": 2902,
+                "cuts": 1728,
+                "worse": 1288,
+                "better": 1614,
+                "severe": 278,
+                "major": 315,
+                "small": 1010,
+                "smallHarm": 14.46634180144326,
+                "further": 206,
+                "tie": null
+              },
+              "R": {
+                "mae": 158.5287771213067,
+                "gain": -6.355419861596974,
+                "harm": 10.423715483057915,
+                "help": 4.068295621460943,
+                "changed": 355,
+                "cuts": 355,
+                "worse": 220,
+                "better": 135,
+                "severe": 148,
+                "major": 49,
+                "small": 72,
+                "smallHarm": 1.3502348971040061,
+                "further": 135,
+                "tie": null
+              },
+              "original": {
+                "mae": 158.5287771213067,
+                "gain": 0.1806144273140451,
+                "harm": 0.8460363942699188,
+                "help": 1.026650821583964,
+                "changed": 51,
+                "cuts": 27,
+                "worse": 21,
+                "better": 30,
+                "severe": 12,
+                "major": 12,
+                "small": 9,
+                "smallHarm": 0.15670103833513369,
+                "further": 4,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 158.5287771213067,
+                "gain": -0.09138128465568568,
+                "harm": 0.6873178085704362,
+                "help": 0.5959365239147505,
+                "changed": 33,
+                "cuts": 14,
+                "worse": 16,
+                "better": 17,
+                "severe": 8,
+                "major": 6,
+                "small": 8,
+                "smallHarm": 0.1957194432476782,
+                "further": 3,
+                "tie": null
+              }
+            },
+            "midHigh": {
+              "n": 4118,
+              "required": 0,
+              "B": {
+                "mae": 120.31120349887308,
+                "gain": 8.130949155700103,
+                "harm": 21.706644337102595,
+                "help": 29.83759349280275,
+                "changed": 4118,
+                "cuts": 2082,
+                "worse": 1840,
+                "better": 2278,
+                "severe": 174,
+                "major": 297,
+                "small": 1666,
+                "smallHarm": 15.749091178050344,
+                "further": 1171,
+                "tie": null
+              },
+              "R": {
+                "mae": 120.31120349887308,
+                "gain": -2.0263419121872808,
+                "harm": 2.0263419121872808,
+                "help": 0,
+                "changed": 56,
+                "cuts": 56,
+                "worse": 56,
+                "better": 0,
+                "severe": 40,
+                "major": 0,
+                "small": 16,
+                "smallHarm": 0.22577788256721154,
+                "further": 55,
+                "tie": null
+              },
+              "original": {
+                "mae": 120.31120349887308,
+                "gain": 0.05196684013102878,
+                "harm": 0.1481622891365735,
+                "help": 0.2001291292676023,
+                "changed": 13,
+                "cuts": 6,
+                "worse": 6,
+                "better": 7,
+                "severe": 3,
+                "major": 4,
+                "small": 3,
+                "smallHarm": 0.04880158740472743,
+                "further": 6,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 120.31120349887308,
+                "gain": -0.007676584591575921,
+                "harm": 0.09812224768524237,
+                "help": 0.09044566309366645,
+                "changed": 9,
+                "cuts": 4,
+                "worse": 5,
+                "better": 4,
+                "severe": 2,
+                "major": 3,
+                "small": 3,
+                "smallHarm": 0.039583603570984977,
+                "further": 4,
+                "tie": null
+              }
+            },
+            "upper": {
+              "n": 1496,
+              "required": 20.76903525934081,
+              "B": {
+                "mae": 222.32237529955611,
+                "gain": 7.6076765418761045,
+                "harm": 22.2167122135316,
+                "help": 29.82438875540767,
+                "changed": 1496,
+                "cuts": 713,
+                "worse": 703,
+                "better": 793,
+                "severe": 54,
+                "major": 113,
+                "small": 649,
+                "smallHarm": 17.42144302092211,
+                "further": 673,
+                "tie": null
+              },
+              "R": {
+                "mae": 222.32237529955611,
+                "gain": -0.24780565940601512,
+                "harm": 0.24780565940601512,
+                "help": 0,
+                "changed": 4,
+                "cuts": 4,
+                "worse": 4,
+                "better": 0,
+                "severe": 1,
+                "major": 0,
+                "small": 3,
+                "smallHarm": 0.1004930260687813,
+                "further": 4,
+                "tie": null
+              },
+              "original": {
+                "mae": 222.32237529955611,
+                "gain": -0.04881796529718454,
+                "harm": 0.04881796529718454,
+                "help": 0,
+                "changed": 1,
+                "cuts": 1,
+                "worse": 1,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 1,
+                "smallHarm": 0.04881796529718454,
+                "further": 1,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 222.32237529955611,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "high": {
+              "n": 1058,
+              "required": 45.23409377351044,
+              "B": {
+                "mae": 341.2802145014949,
+                "gain": 10.915479189936352,
+                "harm": 18.720519225261043,
+                "help": 29.635998415197417,
+                "changed": 1058,
+                "cuts": 468,
+                "worse": 468,
+                "better": 590,
+                "severe": 25,
+                "major": 81,
+                "small": 443,
+                "smallHarm": 15.800917243713032,
+                "further": 467,
+                "tie": null
+              },
+              "R": {
+                "mae": 341.2802145014949,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "original": {
+                "mae": 341.2802145014949,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 341.2802145014949,
+                "gain": 0,
+                "harm": 0,
+                "help": 0,
+                "changed": 0,
+                "cuts": 0,
+                "worse": 0,
+                "better": 0,
+                "severe": 0,
+                "major": 0,
+                "small": 0,
+                "smallHarm": 0,
+                "further": 0,
+                "tie": null
+              }
+            },
+            "general": {
+              "n": 10000,
+              "required": 0,
+              "B": {
+                "mae": 174.01405875025713,
+                "gain": 10.778324593485955,
+                "harm": 23.49814028154434,
+                "help": 34.276464875030236,
+                "changed": 10000,
+                "cuts": 5325,
+                "worse": 4411,
+                "better": 5589,
+                "severe": 549,
+                "major": 997,
+                "small": 3862,
+                "smallHarm": 15.324175204591718,
+                "further": 2522,
+                "tie": null
+              },
+              "R": {
+                "mae": 174.01405875025713,
+                "gain": -0.05610379179804023,
+                "harm": 4.046509654114247,
+                "help": 3.9904058623162046,
+                "changed": 637,
+                "cuts": 637,
+                "worse": 298,
+                "better": 339,
+                "severe": 195,
+                "major": 191,
+                "small": 103,
+                "smallHarm": 0.5566819403145196,
+                "further": 197,
+                "tie": null
+              },
+              "original": {
+                "mae": 174.01405875025713,
+                "gain": 0.039648552132997235,
+                "harm": 0.45479634346137165,
+                "help": 0.49444489559436877,
+                "changed": 80,
+                "cuts": 40,
+                "worse": 37,
+                "better": 43,
+                "severe": 20,
+                "major": 22,
+                "small": 17,
+                "smallHarm": 0.09515846325696284,
+                "further": 11,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 174.01405875025713,
+                "gain": -0.03882971786259405,
+                "harm": 0.3274843462259535,
+                "help": 0.2886546283633595,
+                "changed": 51,
+                "cuts": 23,
+                "worse": 25,
+                "better": 26,
+                "severe": 13,
+                "major": 14,
+                "small": 12,
+                "smallHarm": 0.08058612452001372,
+                "further": 7,
+                "tie": null
+              }
+            },
+            "under2000": {
+              "n": 8942,
+              "required": 0,
+              "B": {
+                "mae": 154.22345342876136,
+                "gain": 10.762096729132958,
+                "harm": 24.063419086906432,
+                "help": 34.82551581603931,
+                "changed": 8942,
+                "cuts": 4857,
+                "worse": 3943,
+                "better": 4999,
+                "severe": 524,
+                "major": 916,
+                "small": 3419,
+                "smallHarm": 15.26776801633511,
+                "further": 2055,
+                "tie": null
+              },
+              "R": {
+                "mae": 154.22345342876136,
+                "gain": -0.06274188302174036,
+                "harm": 4.5252847842923805,
+                "help": 4.462542901270639,
+                "changed": 637,
+                "cuts": 637,
+                "worse": 298,
+                "better": 339,
+                "severe": 195,
+                "major": 191,
+                "small": 103,
+                "smallHarm": 0.6225474617697602,
+                "further": 197,
+                "tie": null
+              },
+              "original": {
+                "mae": 154.22345342876136,
+                "gain": 0.044339691492951507,
+                "harm": 0.5086069598091832,
+                "help": 0.5529466513021346,
+                "changed": 80,
+                "cuts": 40,
+                "worse": 37,
+                "better": 43,
+                "severe": 20,
+                "major": 22,
+                "small": 17,
+                "smallHarm": 0.10641742703753393,
+                "further": 11,
+                "tie": null
+              },
+              "exposure": {
+                "mae": 154.22345342876136,
+                "gain": -0.04342397434868492,
+                "harm": 0.36623165536340135,
+                "help": 0.32280768101471646,
+                "changed": 51,
+                "cuts": 23,
+                "worse": 25,
+                "better": 26,
+                "severe": 13,
+                "major": 14,
+                "small": 12,
+                "smallHarm": 0.09012091760234145,
+                "further": 7,
+                "tie": null
+              }
+            }
+          }
+        },
+        "moves": {
+          "below": {
+            "n": 63,
+            "was": 47,
+            "now": 49,
+            "added": 3,
+            "withdrawn": 1,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "lower": {
+            "n": 363,
+            "was": 178,
+            "now": 173,
+            "added": 3,
+            "withdrawn": 8,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "midLow": {
+            "n": 2902,
+            "was": 352,
+            "now": 355,
+            "added": 27,
+            "withdrawn": 24,
+            "newLow": 4,
+            "savedLow": 8
+          },
+          "midHigh": {
+            "n": 4118,
+            "was": 57,
+            "now": 56,
+            "added": 6,
+            "withdrawn": 7,
+            "newLow": 6,
+            "savedLow": 6
+          },
+          "upper": {
+            "n": 1496,
+            "was": 3,
+            "now": 4,
+            "added": 1,
+            "withdrawn": 0,
+            "newLow": 1,
+            "savedLow": 0
+          },
+          "high": {
+            "n": 1058,
+            "was": 0,
+            "now": 0,
+            "added": 0,
+            "withdrawn": 0,
+            "newLow": 0,
+            "savedLow": 0
+          },
+          "general": {
+            "n": 10000,
+            "was": 637,
+            "now": 637,
+            "added": 40,
+            "withdrawn": 40,
+            "newLow": 11,
+            "savedLow": 14
+          },
+          "under2000": {
+            "n": 8942,
+            "was": 637,
+            "now": 637,
+            "added": 40,
+            "withdrawn": 40,
+            "newLow": 11,
+            "savedLow": 14
+          }
+        },
+        "ci": {
+          "below": {
+            "mean": 3.9682539682539684,
+            "lower": -15.079365079365079,
+            "upper": 19.841269841269842
+          },
+          "lower": {
+            "mean": -1.5867768595041323,
+            "lower": -4.424242424242424,
+            "upper": 0.9696969696969697
+          },
+          "midLow": {
+            "mean": 0.1268090971743625,
+            "lower": -0.5389386629910407,
+            "upper": 0.7477601654031703
+          },
+          "midHigh": {
+            "mean": 0.06945118989800875,
+            "lower": -0.12481787275376396,
+            "upper": 0.28800388538125304
+          },
+          "upper": {
+            "mean": -0.06684491978609626,
+            "lower": -0.20053475935828877,
+            "upper": 0
+          },
+          "high": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "general": {
+            "mean": 0.0228,
+            "lower": -0.2324,
+            "upper": 0.2688
+          },
+          "under2000": {
+            "mean": 0.025497651532095728,
+            "lower": -0.2598971147394319,
+            "upper": 0.3006038917468128
+          }
+        },
+        "control": {
+          "below": {
+            "mean": 0,
+            "lower": -16.666666666666668,
+            "upper": 12.698412698412698
+          },
+          "lower": {
+            "mean": -0.38016528925619836,
+            "lower": -2.479338842975207,
+            "upper": 1.3774104683195592
+          },
+          "midLow": {
+            "mean": -0.13990351481736732,
+            "lower": -0.698828394210889,
+            "upper": 0.38111647139903515
+          },
+          "midHigh": {
+            "mean": 0.02428363283147159,
+            "lower": -0.10927634774162215,
+            "upper": 0.1821272462360369
+          },
+          "upper": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "high": {
+            "mean": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "general": {
+            "mean": -0.0444,
+            "lower": -0.2586,
+            "upper": 0.1594
+          },
+          "under2000": {
+            "mean": -0.04965332140460747,
+            "lower": -0.2891970476403489,
+            "upper": 0.17825989711473944
+          }
+        },
+        "checks": {
+          "retained": true,
+          "averages": true,
+          "rank": false,
+          "safe": {
+            "B": false,
+            "R": false
+          },
+          "feasible": false
+        },
+        "sparse": [
+          "below"
+        ],
+        "pass": false,
+        "useful": false
+      }
+    }
+  }
+}
