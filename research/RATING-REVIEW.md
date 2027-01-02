@@ -218,6 +218,11 @@ of matched pairs. Even perfect protected decisions shared within
 the finest grouping missed the 800–999 target and cost at least
 7.20 points versus rank at 1000–1399.
 
+[E426 found limited information in raw rank](experiments/E426-raw-evidence/RESULT.md).
+On 1,233 disjoint timed pairs it saved 4.75 points per pair above
+random assignment. Broader matching was inconclusive. The individual
+rule fell to gains of 55 and 27 for beginners and cost 6 at 1000–1399.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
