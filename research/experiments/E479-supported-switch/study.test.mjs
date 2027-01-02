@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cut,divided,assignBlock,route,difference} from './switch.mjs';
+import {cut,divided,assignBlock,route,difference,breakdown} from './switch.mjs';
 
 const part=(n,b=.5,q=80)=>Array.from({length:n},()=>[b,q]);
 const game=(a,b,p=.91)=>({type:'split',ranks:a==null?null:{moves:{minimum:a}},
@@ -39,6 +39,18 @@ test('controls retain fallback, common support and outcome-blind tie credit',()=
   const f=k=>list.map(g=>g.switches.moves.combined[k]);
   assert.deepEqual(f('chronoCommon'),[.5,.5,0,0]);assert.deepEqual(f('balancedCommon'),[1,0,0,0]);
   assert.deepEqual(f('chronoControl'),[1,1,1,1]);assert.deepEqual(f('balancedControl'),[1,0,1,1]);
+});
+test('coverage partitions add up independently for cleaner, worse and outside games',()=>{
+  const a=game(.89,.95,.93),b=game(null,.97,.8),c=game(null,null,.99),d=game(null,null,.8);
+  d.type='mate';
+  const list=[a,b,c,d],pairs=[{pair:[a,b]},{pair:[d,c]}];
+  assignBlock(list,'moves','combined');
+  const get=g=>g.switches.moves.combined;
+  const parts=breakdown(list,pairs,get,k=>g=>get(g)[k]??0);
+  assert.deepEqual(parts.both.baseline,{flags:1,cleaner:1,worse:0});
+  assert.deepEqual(parts.new.balanced,{flags:1,cleaner:0,worse:1});
+  assert.equal(parts.neither.chrono.worse,1);assert.equal(parts.both.chrono.cleaner,0);
+  assert.equal(parts.lost.n,0);
 });
 test('zero net can hide lost and gained pair evidence',()=>{
   const pairs=[[[1,0],[0,1]],[[0,1],[1,0]]].map(pair=>({pair,weight:1,stratum:'a'}));

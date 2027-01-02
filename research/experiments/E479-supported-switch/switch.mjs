@@ -96,6 +96,24 @@ function assign(rows){
     for(const scope of scopes)assignBlock(list,m,scope);
 }
 
+export function breakdown(pool,pairs,get,pick){
+  const parts=each(['both','new','neither','lost'],key=>{
+    const group=pool.filter(g=>get(g).group===key);
+    const info=each(['baseline',...rules],k=>{
+      const f=g=>Number(get(g).group===key)*pick(k)(g);
+      return {flags:count(group,pick(k)),cleaner:count(pairs,t=>f(t.pair[0])),worse:count(pairs,t=>f(t.pair[1]))};
+    });
+    return {n:group.length,shifted:count(group,g=>g.shifted),...info};
+  });
+  for(const k of ['baseline',...rules]){
+    const total=field=>Object.values(parts).reduce((s,t)=>s+t[k][field],0);
+    assert.equal(total('flags'),count(pool,pick(k)));
+    assert.equal(total('cleaner'),count(pairs,t=>pick(k)(t.pair[0])));
+    assert.equal(total('worse'),count(pairs,t=>pick(k)(t.pair[1])));
+  }
+  return parts;
+}
+
 export function difference(pairs,after,before,seed){
   const diff=g=>after(g)-before(g);
   const {n,delta,ci}=contrast(pairs,diff,seed);
@@ -120,14 +138,7 @@ export function evaluate(rows,games,proofs,baseline,inputs,folds,reference){
       const pick=k=>g=>get(g)[k]??0;
       const before=pick('baseline'),old=ref.methods[m][scope].stats.baseline;
       assert.deepEqual(audit(pool,before),old.games);
-      const parts=each(['both','new','neither','lost'],key=>{
-        const group=pool.filter(g=>get(g).group===key);
-        const info=each(['baseline',...rules],k=>{
-          const f=g=>Number(get(g).group===key)*pick(k);
-          return {flags:count(group,pick(k)),cleaner:count(pairs,t=>f(t.pair[0])),worse:count(pairs,t=>f(t.pair[1]))};
-        });
-        return {n:group.length,shifted:count(group,g=>g.shifted),...info};
-      });
+      const parts=breakdown(pool,pairs,get,pick);
       const outcomes=each(rules,k=>{
         const f=pick(k),control=pick(k+'Control'),same=pick(k+'Common');
         const gained=g=>Number(f(g)>before(g)),lost=g=>Number(f(g)<before(g));

@@ -45,7 +45,7 @@ async function run(){
   for(const src of sources.slice(0,6))assert.equal(src.membership,parent.membership);
   const records=await fingerprints(paths.flatMap(d=>['','-replay','-results'].map(s=>d+'/train'+s+'.json')));
   const code={...priorSplit.code,...await fingerprints(
-    ['study.mjs','plan.md','replay.ps1','switch.mjs','study.test.mjs'].map(k=>self+'/'+k))};
+    ['study.mjs','plan.md','replay.ps1','switch.mjs','study.test.mjs','AMENDMENT.md'].map(k=>self+'/'+k))};
   await locked(records,revision);await locked(code,revision);
   async function get(name,entry){
     const base=root+'/held/'+name+'-';
@@ -83,6 +83,14 @@ async function run(){
   assert.equal(hash(json(results)),priorSplit.result);
   phase='evaluate supported switches';
   const output=evaluate(rows,games,proofs,results,referenceInputs,folds,ref);
+  // Reconstruct the rejected report by masking only the affected counts.
+  const rejected=structuredClone(output);
+  for(const cell of Object.values(rejected.cells))for(const method of Object.values(cell.methods))
+    for(const scope of Object.values(method))for(const part of Object.values(scope.parts))
+      for(const rule of ['baseline','chrono','balanced']){
+        part[rule].cleaner=0;part[rule].worse=0;
+      }
+  assert.equal(hash(json(rejected)),'552dde28ae4dd786bcf0a7763c7c8c3976e22d4cd5e1c89d0cdf514c5d939657');
   await locked(code,revision);await locked(records,revision);
   const durationMs=Date.now()-start;
   assert(durationMs<1800000);
