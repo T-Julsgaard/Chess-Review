@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E452](../../../research/experiments/E452-rating-contrasts/RESULT.md) reproduced all four SF19 formulas. RMS gained 15.73 and 17.50 points of agreement at 800–999 on incomplete comparisons. Rounding explains the visible ties. No blanket change to either method is justified.
+
 * [E451](../../../research/experiments/E451-wdl-switch/RESULT.md) rejects both WDL-only selection and its use as a fallback. Of 1,170 additions only 758 cleared .30 on deeper WDL in both builds, and two became a best move. Keep testing with the original two checks.
 
 * [Joint severity checks](../../../research/experiments/E450-severity-crossings/RESULT.md) split into 32 disagreements on engine WDL and 282 on the common centipawn curve. The selected sample is biased toward SF19. Do not equate conversion differences with weaker play or adjust scores by a constant.

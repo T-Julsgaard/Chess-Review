@@ -333,6 +333,8 @@ another scoring-rule switch.
 
 [Keep both checks for early feedback](experiments/E451-wdl-switch/RESULT.md). Using WDL alone added 1,170 candidate moves, only five with immediate legal corroboration. Both deeper builds retained a joint .20 loss on 152. Earlier choices also lost 68 corroborated moves. No rating adjustment follows.
 
+[Ratings when the marker abstains](experiments/E452-rating-contrasts/RESULT.md). For 800–999 players the RMS candidate put the tactically cleaner game first more often on incomplete pairs in both general samples. Both intermediate averages rose, but some players lost correct rankings. Direct Moves only came closer to recorded ratings while losing some performance distinctions.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)
