@@ -235,6 +235,13 @@ improved and 220 worsened. Further cuts from the original rank
 estimate rose from 200 to 308. Keep the original rank control.
 The separate decision to lower an estimate remains unresolved.
 
+[E429 added beginner examples to the decision to lower a rating](experiments/E429-switch-examples/RESULT.md).
+Holding rank fixed saved 5.52 points at 800–999 and cost 1.51 at
+1000–1399 compared with E418. The change prevented 40 further cuts
+but introduced 38. Both models made the same 160 other harmful cuts.
+Hold the change and check how much of this conflict survives agreement
+across training designs before fitting more models.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

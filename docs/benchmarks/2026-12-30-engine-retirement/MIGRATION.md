@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E429](../../../research/experiments/E429-switch-examples/RESULT.md) isolated the switch training effect. At fixed mix
+  the timed model helped 98 players and hurt 116 vs E418. It saved
+  5.52 points at 800–999 but cost 1.51 at 1000–1399. No switch variant
+  qualified for advancement. Only existing June predictions were needed.
+
 * [E428](../../../research/experiments/E428-beginner-augmentation/RESULT.md) more than doubled the beginner pool available to train
   the rank model. Timed error at 800–999 rose 1.86 points at fixed
   mix. None of the designs protected intermediate players against
