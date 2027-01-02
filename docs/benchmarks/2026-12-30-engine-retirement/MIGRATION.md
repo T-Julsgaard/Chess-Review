@@ -6,6 +6,8 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E476](../../../research/experiments/E476-single-game-consensus/RESULT.md) added a second formula without new searches. The extra flags favored cleaner games mainly among intermediates. Neither combination passed the beginner and mistake checks.
+
 * [E475](../../../research/experiments/E475-king-safety/RESULT.md) held the four displays fixed. Symmetric king-safety checks retained a +5.58-point overall Peers gain. Direct did not pass. Smaller calibration cells still limit the beginner claim.
 
 * [E474](../../../research/experiments/E474-alternative-mates/RESULT.md) verified 1298 short alternative mating strategies across 2977 missed opportunities. No verified alternative also met the large-drop screen. Independent of engine evaluations, with a shared rules library.

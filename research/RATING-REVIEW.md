@@ -510,6 +510,8 @@ excluded avoidable offers and unproved missed finishes. The 800–999
 incomplete calibration interval crossed zero. Below 800 remained
 mixed. Direct failed both samples.
 
+[E476](experiments/E476-single-game-consensus/RESULT.md) reused one analysis for two more votes. Only 74 of 2,364 games below 1000 qualified for any addition. Neither version showed a reliable benefit at 800–999, and both added a high to a game ending in avoidable mate. Check the exclusions first.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

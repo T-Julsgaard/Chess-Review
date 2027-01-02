@@ -1,0 +1,4638 @@
+{
+  "gates": {
+    "moves": {
+      "add": {
+        "lower": false,
+        "protect": false,
+        "direction": false,
+        "safety": false,
+        "pass": false
+      },
+      "solo": {
+        "lower": false,
+        "protect": true,
+        "direction": false,
+        "safety": false,
+        "pass": false
+      }
+    },
+    "peers": {
+      "add": {
+        "lower": false,
+        "protect": false,
+        "direction": false,
+        "safety": false,
+        "pass": false
+      },
+      "solo": {
+        "lower": false,
+        "protect": false,
+        "direction": false,
+        "safety": false,
+        "pass": false
+      }
+    }
+  },
+  "cells": {
+    "cal-below": {
+      "sample": "cal",
+      "band": "below",
+      "players": 45,
+      "original": {
+        "games": {
+          "n": 2,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 0,
+          "proved": 0,
+          "realized": 0,
+          "adverse": 0,
+          "clean": 0
+        },
+        "all": {
+          "n": 38,
+          "cleaner": 2,
+          "worse": 0,
+          "both": 0,
+          "delta": 0.05263157894736842,
+          "halfCreditChange": 0.02631578947368421,
+          "effective": 38
+        },
+        "incomplete": {
+          "n": 24,
+          "cleaner": 1,
+          "worse": 0,
+          "both": 0,
+          "delta": 0.041666666666666664,
+          "halfCreditChange": 0.020833333333333332,
+          "effective": 24
+        },
+        "exceptional": {
+          "n": 7,
+          "cleaner": 0,
+          "worse": 0,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 7
+        },
+        "symmetric": {
+          "n": 15,
+          "cleaner": 1,
+          "worse": 0,
+          "both": 0,
+          "delta": 0.06666666666666667,
+          "halfCreditChange": 0.03333333333333333,
+          "effective": 15
+        }
+      },
+      "eligible": 4,
+      "unsupported": 54,
+      "low": 21,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.02631578947368421,
+            "halfCreditChange": 0.013157894736842105,
+            "effective": 38,
+            "ci": [
+              0,
+              0.07894736842105263
+            ]
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.06666666666666667,
+            "halfCreditChange": 0.03333333333333333,
+            "effective": 15
+          }
+        },
+        "union": {
+          "games": {
+            "n": 3,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.07894736842105263,
+            "halfCreditChange": 0.039473684210526314,
+            "effective": 38
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.041666666666666664,
+            "halfCreditChange": 0.020833333333333332,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.13333333333333333,
+            "halfCreditChange": 0.06666666666666667,
+            "effective": 15
+          }
+        },
+        "same": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.02631578947368421,
+            "halfCreditChange": 0.013157894736842105,
+            "effective": 38
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.06666666666666667,
+            "halfCreditChange": 0.03333333333333333,
+            "effective": 15
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.02631578947368421,
+            "halfCreditChange": 0.013157894736842105,
+            "effective": 38,
+            "ci": [
+              0,
+              0.07894736842105263
+            ]
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.06666666666666667,
+            "halfCreditChange": 0.03333333333333333,
+            "effective": 15
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.02631578947368421,
+            "halfCreditChange": 0.013157894736842105,
+            "effective": 38,
+            "ci": [
+              0,
+              0.07894736842105263
+            ]
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.06666666666666667,
+            "halfCreditChange": 0.03333333333333333,
+            "effective": 15
+          }
+        },
+        "union": {
+          "games": {
+            "n": 3,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.07894736842105263,
+            "halfCreditChange": 0.039473684210526314,
+            "effective": 38
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.041666666666666664,
+            "halfCreditChange": 0.020833333333333332,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.13333333333333333,
+            "halfCreditChange": 0.06666666666666667,
+            "effective": 15
+          }
+        },
+        "same": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.02631578947368421,
+            "halfCreditChange": 0.013157894736842105,
+            "effective": 38
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.06666666666666667,
+            "halfCreditChange": 0.03333333333333333,
+            "effective": 15
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 2,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 38,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.05263157894736842,
+            "halfCreditChange": 0.02631578947368421,
+            "effective": 38,
+            "ci": [
+              0,
+              0.13157894736842105
+            ]
+          },
+          "incomplete": {
+            "n": 24,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 24
+          },
+          "exceptional": {
+            "n": 7,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.14285714285714285,
+            "halfCreditChange": 0.07142857142857142,
+            "effective": 7
+          },
+          "symmetric": {
+            "n": 15,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.06666666666666667,
+            "halfCreditChange": 0.03333333333333333,
+            "effective": 15
+          }
+        }
+      }
+    },
+    "cal-lower": {
+      "sample": "cal",
+      "band": "lower",
+      "players": 322,
+      "original": {
+        "games": {
+          "n": 25,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 1,
+          "proved": 0,
+          "realized": 3,
+          "adverse": 15,
+          "clean": 2
+        },
+        "all": {
+          "n": 231,
+          "cleaner": 4,
+          "worse": 6,
+          "both": 2,
+          "delta": -0.008658008658008658,
+          "halfCreditChange": -0.004329004329004329,
+          "effective": 231
+        },
+        "incomplete": {
+          "n": 88,
+          "cleaner": 0,
+          "worse": 1,
+          "both": 0,
+          "delta": -0.011363636363636364,
+          "halfCreditChange": -0.005681818181818182,
+          "effective": 88
+        },
+        "exceptional": {
+          "n": 38,
+          "cleaner": 0,
+          "worse": 0,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 38
+        },
+        "symmetric": {
+          "n": 122,
+          "cleaner": 3,
+          "worse": 5,
+          "both": 2,
+          "delta": -0.01639344262295082,
+          "halfCreditChange": -0.00819672131147541,
+          "effective": 122
+        }
+      },
+      "eligible": 36,
+      "unsupported": 198,
+      "low": 140,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 4,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.008658008658008658,
+            "halfCreditChange": 0.004329004329004329,
+            "effective": 231,
+            "ci": [
+              0,
+              0.021645021645021644
+            ]
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.00819672131147541,
+            "halfCreditChange": 0.004098360655737705,
+            "effective": 122
+          }
+        },
+        "union": {
+          "games": {
+            "n": 29,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 3,
+            "adverse": 15,
+            "clean": 2
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 6,
+            "worse": 6,
+            "both": 3,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 231
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.011363636363636364,
+            "halfCreditChange": -0.005681818181818182,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 4,
+            "worse": 5,
+            "both": 3,
+            "delta": -0.00819672131147541,
+            "halfCreditChange": -0.004098360655737705,
+            "effective": 122
+          }
+        },
+        "same": {
+          "games": {
+            "n": 4,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 231
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 122
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 7,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 2
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.008658008658008658,
+            "halfCreditChange": 0.004329004329004329,
+            "effective": 231,
+            "ci": [
+              0,
+              0.021645021645021644
+            ]
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.00819672131147541,
+            "halfCreditChange": 0.004098360655737705,
+            "effective": 122
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 6,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 1,
+            "clean": 1
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 2,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.004329004329004329,
+            "halfCreditChange": 0.0021645021645021645,
+            "effective": 231,
+            "ci": [
+              -0.008658008658008658,
+              0.021645021645021644
+            ]
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.02631578947368421,
+            "halfCreditChange": -0.013157894736842105,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 122
+          }
+        },
+        "union": {
+          "games": {
+            "n": 31,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 4,
+            "adverse": 16,
+            "clean": 3
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 6,
+            "worse": 7,
+            "both": 3,
+            "delta": -0.004329004329004329,
+            "halfCreditChange": -0.0021645021645021645,
+            "effective": 231
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.011363636363636364,
+            "halfCreditChange": -0.005681818181818182,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.02631578947368421,
+            "halfCreditChange": -0.013157894736842105,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 4,
+            "worse": 6,
+            "both": 3,
+            "delta": -0.01639344262295082,
+            "halfCreditChange": -0.00819672131147541,
+            "effective": 122
+          }
+        },
+        "same": {
+          "games": {
+            "n": 6,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.008658008658008658,
+            "halfCreditChange": 0.004329004329004329,
+            "effective": 231
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.00819672131147541,
+            "halfCreditChange": 0.004098360655737705,
+            "effective": 122
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 12,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 2,
+            "adverse": 2,
+            "clean": 4
+          },
+          "all": {
+            "n": 231,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.017316017316017316,
+            "halfCreditChange": 0.008658008658008658,
+            "effective": 231,
+            "ci": [
+              0,
+              0.03896103896103896
+            ]
+          },
+          "incomplete": {
+            "n": 88,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 88
+          },
+          "exceptional": {
+            "n": 38,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.02631578947368421,
+            "halfCreditChange": -0.013157894736842105,
+            "effective": 38
+          },
+          "symmetric": {
+            "n": 122,
+            "cleaner": 2,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.00819672131147541,
+            "halfCreditChange": 0.004098360655737705,
+            "effective": 122
+          }
+        }
+      }
+    },
+    "cal-midHigh": {
+      "sample": "cal",
+      "band": "midHigh",
+      "players": 750,
+      "original": {
+        "games": {
+          "n": 111,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 0,
+          "proved": 7,
+          "realized": 9,
+          "adverse": 38,
+          "clean": 40
+        },
+        "all": {
+          "n": 349,
+          "cleaner": 20,
+          "worse": 10,
+          "both": 1,
+          "delta": 0.02865329512893969,
+          "halfCreditChange": 0.014326647564469846,
+          "effective": 349.0000000000019
+        },
+        "incomplete": {
+          "n": 63,
+          "cleaner": 0,
+          "worse": 1,
+          "both": 0,
+          "delta": -0.015873015873015858,
+          "halfCreditChange": -0.007936507936507929,
+          "effective": 63.00000000000011
+        },
+        "exceptional": {
+          "n": 53,
+          "cleaner": 3,
+          "worse": 1,
+          "both": 0,
+          "delta": 0.03773584905660373,
+          "halfCreditChange": 0.018867924528301865,
+          "effective": 53.000000000000085
+        },
+        "symmetric": {
+          "n": 251,
+          "cleaner": 16,
+          "worse": 7,
+          "both": 1,
+          "delta": 0.03585657370517916,
+          "halfCreditChange": 0.01792828685258958,
+          "effective": 251.0000000000021
+        }
+      },
+      "eligible": 122,
+      "unsupported": 182,
+      "low": 132,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 23,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 2,
+            "clean": 11
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.011461318051575875,
+            "halfCreditChange": 0.005730659025787938,
+            "effective": 349.0000000000019,
+            "ci": [
+              0,
+              0.02578796561604572
+            ]
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03773584905660373,
+            "halfCreditChange": 0.018867924528301865,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.015936254980079625,
+            "halfCreditChange": 0.007968127490039813,
+            "effective": 251.0000000000021
+          }
+        },
+        "union": {
+          "games": {
+            "n": 134,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 7,
+            "realized": 9,
+            "adverse": 40,
+            "clean": 51
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 25,
+            "worse": 11,
+            "both": 1,
+            "delta": 0.04011461318051557,
+            "halfCreditChange": 0.020057306590257784,
+            "effective": 349.0000000000019
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.015873015873015858,
+            "halfCreditChange": -0.007936507936507929,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.07547169811320746,
+            "halfCreditChange": 0.03773584905660373,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 21,
+            "worse": 8,
+            "both": 1,
+            "delta": 0.051792828685258786,
+            "halfCreditChange": 0.025896414342629393,
+            "effective": 251.0000000000021
+          }
+        },
+        "same": {
+          "games": {
+            "n": 23,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 3,
+            "clean": 11
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 5,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.008595988538681907,
+            "halfCreditChange": 0.0042979942693409535,
+            "effective": 349.0000000000019
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03773584905660373,
+            "halfCreditChange": 0.018867924528301865,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 5,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.011952191235059719,
+            "halfCreditChange": 0.0059760956175298596,
+            "effective": 251.0000000000021
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 41,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 5,
+            "clean": 17
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 9,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.020057306590257784,
+            "halfCreditChange": 0.010028653295128892,
+            "effective": 349.0000000000019,
+            "ci": [
+              0.002865329512893969,
+              0.04011461318051557
+            ]
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.015873015873015858,
+            "halfCreditChange": 0.007936507936507929,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03773584905660373,
+            "halfCreditChange": 0.018867924528301865,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 9,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.027888446215139345,
+            "halfCreditChange": 0.013944223107569672,
+            "effective": 251.0000000000021
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 26,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 3,
+            "clean": 12
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 6,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.011461318051575875,
+            "halfCreditChange": 0.005730659025787938,
+            "effective": 349.0000000000019,
+            "ci": [
+              -0.002865329512893969,
+              0.02865329512893969
+            ]
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03773584905660373,
+            "halfCreditChange": 0.018867924528301865,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 6,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.015936254980079625,
+            "halfCreditChange": 0.007968127490039813,
+            "effective": 251.0000000000021
+          }
+        },
+        "union": {
+          "games": {
+            "n": 137,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 7,
+            "realized": 9,
+            "adverse": 41,
+            "clean": 52
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 26,
+            "worse": 12,
+            "both": 1,
+            "delta": 0.04011461318051557,
+            "halfCreditChange": 0.020057306590257784,
+            "effective": 349.0000000000019
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.015873015873015858,
+            "halfCreditChange": -0.007936507936507929,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.07547169811320746,
+            "halfCreditChange": 0.03773584905660373,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 22,
+            "worse": 9,
+            "both": 1,
+            "delta": 0.051792828685258786,
+            "halfCreditChange": 0.025896414342629393,
+            "effective": 251.0000000000021
+          }
+        },
+        "same": {
+          "games": {
+            "n": 26,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 3,
+            "clean": 13
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 5,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.008595988538681907,
+            "halfCreditChange": 0.0042979942693409535,
+            "effective": 349.0000000000019
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03773584905660373,
+            "halfCreditChange": 0.018867924528301865,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 5,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.011952191235059719,
+            "halfCreditChange": 0.0059760956175298596,
+            "effective": 251.0000000000021
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 48,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 6,
+            "clean": 20
+          },
+          "all": {
+            "n": 349,
+            "cleaner": 10,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.020057306590257784,
+            "halfCreditChange": 0.010028653295128892,
+            "effective": 349.0000000000019,
+            "ci": [
+              0,
+              0.04011461318051557
+            ]
+          },
+          "incomplete": {
+            "n": 63,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.015873015873015858,
+            "halfCreditChange": 0.007936507936507929,
+            "effective": 63.00000000000011
+          },
+          "exceptional": {
+            "n": 53,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03773584905660373,
+            "halfCreditChange": 0.018867924528301865,
+            "effective": 53.000000000000085
+          },
+          "symmetric": {
+            "n": 251,
+            "cleaner": 10,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.027888446215139345,
+            "halfCreditChange": 0.013944223107569672,
+            "effective": 251.0000000000021
+          }
+        }
+      }
+    },
+    "cal-midLow": {
+      "sample": "cal",
+      "band": "midLow",
+      "players": 750,
+      "original": {
+        "games": {
+          "n": 80,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 0,
+          "proved": 2,
+          "realized": 3,
+          "adverse": 21,
+          "clean": 36
+        },
+        "all": {
+          "n": 457,
+          "cleaner": 23,
+          "worse": 7,
+          "both": 2,
+          "delta": 0.035010940919037205,
+          "halfCreditChange": 0.017505470459518602,
+          "effective": 456.99999999999653
+        },
+        "incomplete": {
+          "n": 134,
+          "cleaner": 1,
+          "worse": 0,
+          "both": 0,
+          "delta": 0.007462686567164174,
+          "halfCreditChange": 0.003731343283582087,
+          "effective": 134.00000000000063
+        },
+        "exceptional": {
+          "n": 100,
+          "cleaner": 7,
+          "worse": 2,
+          "both": 0,
+          "delta": 0.04999999999999997,
+          "halfCreditChange": 0.024999999999999984,
+          "effective": 100.0000000000004
+        },
+        "symmetric": {
+          "n": 301,
+          "cleaner": 22,
+          "worse": 7,
+          "both": 2,
+          "delta": 0.04983388704318976,
+          "halfCreditChange": 0.02491694352159488,
+          "effective": 300.9999999999945
+        }
+      },
+      "eligible": 103,
+      "unsupported": 298,
+      "low": 227,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 15,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 2,
+            "clean": 2
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 6,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.013129102844638947,
+            "halfCreditChange": 0.006564551422319474,
+            "effective": 456.99999999999653,
+            "ci": [
+              0.00437636761487965,
+              0.024070021881838072
+            ]
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.007462686567164174,
+            "halfCreditChange": 0.003731343283582087,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 4,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.013289036544850598,
+            "halfCreditChange": 0.006644518272425299,
+            "effective": 300.9999999999945
+          }
+        },
+        "union": {
+          "games": {
+            "n": 95,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 2,
+            "realized": 4,
+            "adverse": 23,
+            "clean": 38
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 29,
+            "worse": 7,
+            "both": 2,
+            "delta": 0.048140043763676164,
+            "halfCreditChange": 0.024070021881838082,
+            "effective": 456.99999999999653
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.014925373134328348,
+            "halfCreditChange": 0.007462686567164174,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 7,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.04999999999999997,
+            "halfCreditChange": 0.024999999999999984,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 26,
+            "worse": 7,
+            "both": 2,
+            "delta": 0.06312292358804036,
+            "halfCreditChange": 0.03156146179402018,
+            "effective": 300.9999999999945
+          }
+        },
+        "same": {
+          "games": {
+            "n": 15,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 2,
+            "clean": 2
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 5,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.010940919037199123,
+            "halfCreditChange": 0.005470459518599561,
+            "effective": 456.99999999999653
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.007462686567164174,
+            "halfCreditChange": 0.003731343283582087,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.006644518272425299,
+            "halfCreditChange": 0.0033222591362126494,
+            "effective": 300.9999999999945
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 23,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 4,
+            "clean": 4
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 9,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.017505470459518595,
+            "halfCreditChange": 0.008752735229759298,
+            "effective": 456.99999999999653,
+            "ci": [
+              0.00437636761487965,
+              0.03282275711159738
+            ]
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.007462686567164174,
+            "halfCreditChange": 0.003731343283582087,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.009999999999999993,
+            "halfCreditChange": 0.004999999999999997,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.013289036544850598,
+            "halfCreditChange": 0.006644518272425299,
+            "effective": 300.9999999999945
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 18,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 2,
+            "clean": 4
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 8,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.017505470459518595,
+            "halfCreditChange": 0.008752735229759298,
+            "effective": 456.99999999999653,
+            "ci": [
+              0.006564551422319475,
+              0.03063457330415755
+            ]
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.022388059701492522,
+            "halfCreditChange": 0.011194029850746261,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 5,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016611295681063246,
+            "halfCreditChange": 0.008305647840531623,
+            "effective": 300.9999999999945
+          }
+        },
+        "union": {
+          "games": {
+            "n": 98,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 2,
+            "realized": 4,
+            "adverse": 23,
+            "clean": 40
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 31,
+            "worse": 7,
+            "both": 2,
+            "delta": 0.05251641137855582,
+            "halfCreditChange": 0.02625820568927791,
+            "effective": 456.99999999999653
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 4,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.029850746268656695,
+            "halfCreditChange": 0.014925373134328348,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 7,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.04999999999999997,
+            "halfCreditChange": 0.024999999999999984,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 27,
+            "worse": 7,
+            "both": 2,
+            "delta": 0.06644518272425302,
+            "halfCreditChange": 0.03322259136212651,
+            "effective": 300.9999999999945
+          }
+        },
+        "same": {
+          "games": {
+            "n": 18,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 2,
+            "clean": 2
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 7,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.01531728665207877,
+            "halfCreditChange": 0.007658643326039385,
+            "effective": 456.99999999999653
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.007462686567164174,
+            "halfCreditChange": 0.003731343283582087,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.00996677740863795,
+            "halfCreditChange": 0.004983388704318975,
+            "effective": 300.9999999999945
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 31,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 2,
+            "adverse": 5,
+            "clean": 6
+          },
+          "all": {
+            "n": 457,
+            "cleaner": 13,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.0262582056892779,
+            "halfCreditChange": 0.01312910284463895,
+            "effective": 456.99999999999653,
+            "ci": [
+              0.010940919037199123,
+              0.04376367614879651
+            ]
+          },
+          "incomplete": {
+            "n": 134,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.022388059701492522,
+            "halfCreditChange": 0.011194029850746261,
+            "effective": 134.00000000000063
+          },
+          "exceptional": {
+            "n": 100,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.009999999999999993,
+            "halfCreditChange": 0.004999999999999997,
+            "effective": 100.0000000000004
+          },
+          "symmetric": {
+            "n": 301,
+            "cleaner": 8,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.023255813953488545,
+            "halfCreditChange": 0.011627906976744273,
+            "effective": 300.9999999999945
+          }
+        }
+      }
+    },
+    "general-below": {
+      "sample": "general",
+      "band": "below",
+      "players": 63,
+      "original": {
+        "games": {
+          "n": 4,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 0,
+          "proved": 0,
+          "realized": 0,
+          "adverse": 2,
+          "clean": 1
+        },
+        "all": {
+          "n": 48,
+          "cleaner": 1,
+          "worse": 1,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 48
+        },
+        "incomplete": {
+          "n": 27,
+          "cleaner": 0,
+          "worse": 1,
+          "both": 0,
+          "delta": -0.037037037037037035,
+          "halfCreditChange": -0.018518518518518517,
+          "effective": 27
+        },
+        "exceptional": {
+          "n": 4,
+          "cleaner": 0,
+          "worse": 0,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 4
+        },
+        "symmetric": {
+          "n": 26,
+          "cleaner": 1,
+          "worse": 0,
+          "both": 0,
+          "delta": 0.038461538461538464,
+          "halfCreditChange": 0.019230769230769232,
+          "effective": 26
+        }
+      },
+      "eligible": 6,
+      "unsupported": 51,
+      "low": 36,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 2,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 26
+          }
+        },
+        "union": {
+          "games": {
+            "n": 6,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 3,
+            "clean": 1
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.037037037037037035,
+            "halfCreditChange": -0.018518518518518517,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.038461538461538464,
+            "halfCreditChange": 0.019230769230769232,
+            "effective": 26
+          }
+        },
+        "same": {
+          "games": {
+            "n": 2,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 26
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 2,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 26
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 2,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 26
+          }
+        },
+        "union": {
+          "games": {
+            "n": 6,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 3,
+            "clean": 1
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.037037037037037035,
+            "halfCreditChange": -0.018518518518518517,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.038461538461538464,
+            "halfCreditChange": 0.019230769230769232,
+            "effective": 26
+          }
+        },
+        "same": {
+          "games": {
+            "n": 2,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 26
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 3,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 1,
+            "adverse": 2,
+            "clean": 0
+          },
+          "all": {
+            "n": 48,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 48,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 27,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 27
+          },
+          "exceptional": {
+            "n": 4,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 4
+          },
+          "symmetric": {
+            "n": 26,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 26
+          }
+        }
+      }
+    },
+    "general-lower": {
+      "sample": "general",
+      "band": "lower",
+      "players": 358,
+      "original": {
+        "games": {
+          "n": 29,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 1,
+          "proved": 4,
+          "realized": 5,
+          "adverse": 9,
+          "clean": 5
+        },
+        "all": {
+          "n": 251,
+          "cleaner": 13,
+          "worse": 3,
+          "both": 0,
+          "delta": 0.0398406374501992,
+          "halfCreditChange": 0.0199203187250996,
+          "effective": 251
+        },
+        "incomplete": {
+          "n": 99,
+          "cleaner": 5,
+          "worse": 1,
+          "both": 0,
+          "delta": 0.04040404040404041,
+          "halfCreditChange": 0.020202020202020204,
+          "effective": 99
+        },
+        "exceptional": {
+          "n": 45,
+          "cleaner": 1,
+          "worse": 0,
+          "both": 0,
+          "delta": 0.022222222222222223,
+          "halfCreditChange": 0.011111111111111112,
+          "effective": 45
+        },
+        "symmetric": {
+          "n": 140,
+          "cleaner": 7,
+          "worse": 3,
+          "both": 0,
+          "delta": 0.02857142857142857,
+          "halfCreditChange": 0.014285714285714285,
+          "effective": 140
+        }
+      },
+      "eligible": 28,
+      "unsupported": 200,
+      "low": 161,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 4,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 251,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 140
+          }
+        },
+        "union": {
+          "games": {
+            "n": 33,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 4,
+            "realized": 5,
+            "adverse": 10,
+            "clean": 5
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 13,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.0398406374501992,
+            "halfCreditChange": 0.0199203187250996,
+            "effective": 251
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.04040404040404041,
+            "halfCreditChange": 0.020202020202020204,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.022222222222222223,
+            "halfCreditChange": 0.011111111111111112,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 7,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.02857142857142857,
+            "halfCreditChange": 0.014285714285714285,
+            "effective": 140
+          }
+        },
+        "same": {
+          "games": {
+            "n": 4,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 251
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 140
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 7,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 0
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 251,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 140
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 5,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 1
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 251,
+            "ci": [
+              0,
+              0
+            ]
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 140
+          }
+        },
+        "union": {
+          "games": {
+            "n": 34,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 4,
+            "realized": 5,
+            "adverse": 10,
+            "clean": 6
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 13,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.0398406374501992,
+            "halfCreditChange": 0.0199203187250996,
+            "effective": 251
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 5,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.04040404040404041,
+            "halfCreditChange": 0.020202020202020204,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.022222222222222223,
+            "halfCreditChange": 0.011111111111111112,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 7,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.02857142857142857,
+            "halfCreditChange": 0.014285714285714285,
+            "effective": 140
+          }
+        },
+        "same": {
+          "games": {
+            "n": 5,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 0
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 251
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 140
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 11,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 2
+          },
+          "all": {
+            "n": 251,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.01195219123505976,
+            "halfCreditChange": 0.00597609561752988,
+            "effective": 251,
+            "ci": [
+              0,
+              0.027888446215139442
+            ]
+          },
+          "incomplete": {
+            "n": 99,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.010101010101010102,
+            "halfCreditChange": 0.005050505050505051,
+            "effective": 99
+          },
+          "exceptional": {
+            "n": 45,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 45
+          },
+          "symmetric": {
+            "n": 140,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.007142857142857143,
+            "halfCreditChange": 0.0035714285714285713,
+            "effective": 140
+          }
+        }
+      }
+    },
+    "general-midHigh": {
+      "sample": "general",
+      "band": "midHigh",
+      "players": 4159,
+      "original": {
+        "games": {
+          "n": 583,
+          "offer": 1,
+          "taken": 1,
+          "unknown": 6,
+          "proved": 7,
+          "realized": 39,
+          "adverse": 190,
+          "clean": 217
+        },
+        "all": {
+          "n": 2007,
+          "cleaner": 120,
+          "worse": 66,
+          "both": 7,
+          "delta": 0.026905829596412557,
+          "halfCreditChange": 0.013452914798206279,
+          "effective": 2007
+        },
+        "incomplete": {
+          "n": 387,
+          "cleaner": 7,
+          "worse": 7,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 387
+        },
+        "exceptional": {
+          "n": 355,
+          "cleaner": 18,
+          "worse": 6,
+          "both": 0,
+          "delta": 0.03380281690140845,
+          "halfCreditChange": 0.016901408450704224,
+          "effective": 355
+        },
+        "symmetric": {
+          "n": 1469,
+          "cleaner": 101,
+          "worse": 59,
+          "both": 7,
+          "delta": 0.02859087814840027,
+          "halfCreditChange": 0.014295439074200136,
+          "effective": 1469
+        }
+      },
+      "eligible": 666,
+      "unsupported": 949,
+      "low": 609,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 121,
+            "offer": 1,
+            "taken": 1,
+            "unknown": 0,
+            "proved": 1,
+            "realized": 5,
+            "adverse": 20,
+            "clean": 46
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 31,
+            "worse": 8,
+            "both": 0,
+            "delta": 0.0114598903836572,
+            "halfCreditChange": 0.0057299451918286,
+            "effective": 2007,
+            "ci": [
+              0.005480817140009965,
+              0.017937219730941704
+            ]
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 2,
+            "worse": 2,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 27,
+            "worse": 5,
+            "both": 0,
+            "delta": 0.014976174268209666,
+            "halfCreditChange": 0.007488087134104833,
+            "effective": 1469
+          }
+        },
+        "union": {
+          "games": {
+            "n": 704,
+            "offer": 2,
+            "taken": 2,
+            "unknown": 6,
+            "proved": 8,
+            "realized": 44,
+            "adverse": 210,
+            "clean": 263
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 151,
+            "worse": 74,
+            "both": 8,
+            "delta": 0.038365719980069754,
+            "halfCreditChange": 0.019182859990034877,
+            "effective": 2007
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 8,
+            "worse": 8,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 20,
+            "worse": 8,
+            "both": 0,
+            "delta": 0.03380281690140845,
+            "halfCreditChange": 0.016901408450704224,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 128,
+            "worse": 64,
+            "both": 8,
+            "delta": 0.043567052416609936,
+            "halfCreditChange": 0.021783526208304968,
+            "effective": 1469
+          }
+        },
+        "same": {
+          "games": {
+            "n": 121,
+            "offer": 2,
+            "taken": 2,
+            "unknown": 0,
+            "proved": 1,
+            "realized": 7,
+            "adverse": 20,
+            "clean": 44
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 26,
+            "worse": 9,
+            "both": 0,
+            "delta": 0.008470353761833582,
+            "halfCreditChange": 0.004235176880916791,
+            "effective": 2007
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 2,
+            "worse": 2,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 22,
+            "worse": 7,
+            "both": 0,
+            "delta": 0.010211027910142955,
+            "halfCreditChange": 0.0051055139550714775,
+            "effective": 1469
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 202,
+            "offer": 5,
+            "taken": 5,
+            "unknown": 0,
+            "proved": 1,
+            "realized": 11,
+            "adverse": 33,
+            "clean": 76
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 44,
+            "worse": 14,
+            "both": 0,
+            "delta": 0.014947683109118086,
+            "halfCreditChange": 0.007473841554559043,
+            "effective": 2007,
+            "ci": [
+              0.007972097658196313,
+              0.02242152466367713
+            ]
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 3,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.0028169014084507044,
+            "halfCreditChange": 0.0014084507042253522,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 38,
+            "worse": 9,
+            "both": 0,
+            "delta": 0.019741320626276378,
+            "halfCreditChange": 0.009870660313138189,
+            "effective": 1469
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 125,
+            "offer": 1,
+            "taken": 1,
+            "unknown": 0,
+            "proved": 1,
+            "realized": 5,
+            "adverse": 20,
+            "clean": 49
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 31,
+            "worse": 8,
+            "both": 0,
+            "delta": 0.0114598903836572,
+            "halfCreditChange": 0.0057299451918286,
+            "effective": 2007,
+            "ci": [
+              0.005480817140009965,
+              0.017438963627304436
+            ]
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 2,
+            "worse": 2,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 27,
+            "worse": 5,
+            "both": 0,
+            "delta": 0.014976174268209666,
+            "halfCreditChange": 0.007488087134104833,
+            "effective": 1469
+          }
+        },
+        "union": {
+          "games": {
+            "n": 708,
+            "offer": 2,
+            "taken": 2,
+            "unknown": 6,
+            "proved": 8,
+            "realized": 44,
+            "adverse": 210,
+            "clean": 266
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 151,
+            "worse": 74,
+            "both": 8,
+            "delta": 0.038365719980069754,
+            "halfCreditChange": 0.019182859990034877,
+            "effective": 2007
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 8,
+            "worse": 8,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 20,
+            "worse": 8,
+            "both": 0,
+            "delta": 0.03380281690140845,
+            "halfCreditChange": 0.016901408450704224,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 128,
+            "worse": 64,
+            "both": 8,
+            "delta": 0.043567052416609936,
+            "halfCreditChange": 0.021783526208304968,
+            "effective": 1469
+          }
+        },
+        "same": {
+          "games": {
+            "n": 125,
+            "offer": 2,
+            "taken": 2,
+            "unknown": 0,
+            "proved": 1,
+            "realized": 6,
+            "adverse": 21,
+            "clean": 45
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 28,
+            "worse": 11,
+            "both": 0,
+            "delta": 0.008470353761833582,
+            "halfCreditChange": 0.004235176880916791,
+            "effective": 2007
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 2,
+            "worse": 2,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 23,
+            "worse": 8,
+            "both": 0,
+            "delta": 0.010211027910142955,
+            "halfCreditChange": 0.0051055139550714775,
+            "effective": 1469
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 214,
+            "offer": 5,
+            "taken": 5,
+            "unknown": 0,
+            "proved": 1,
+            "realized": 11,
+            "adverse": 34,
+            "clean": 79
+          },
+          "all": {
+            "n": 2007,
+            "cleaner": 46,
+            "worse": 15,
+            "both": 0,
+            "delta": 0.015445939212755356,
+            "halfCreditChange": 0.007722969606377678,
+            "effective": 2007,
+            "ci": [
+              0.007972097658196313,
+              0.023418036870951668
+            ]
+          },
+          "incomplete": {
+            "n": 387,
+            "cleaner": 2,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.002583979328165375,
+            "halfCreditChange": 0.0012919896640826874,
+            "effective": 387
+          },
+          "exceptional": {
+            "n": 355,
+            "cleaner": 4,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.005633802816901409,
+            "halfCreditChange": 0.0028169014084507044,
+            "effective": 355
+          },
+          "symmetric": {
+            "n": 1469,
+            "cleaner": 40,
+            "worse": 10,
+            "both": 0,
+            "delta": 0.02042205582028591,
+            "halfCreditChange": 0.010211027910142955,
+            "effective": 1469
+          }
+        }
+      }
+    },
+    "general-midLow": {
+      "sample": "general",
+      "band": "midLow",
+      "players": 2903,
+      "original": {
+        "games": {
+          "n": 356,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 4,
+          "proved": 12,
+          "realized": 31,
+          "adverse": 134,
+          "clean": 121
+        },
+        "all": {
+          "n": 1737,
+          "cleaner": 88,
+          "worse": 43,
+          "both": 3,
+          "delta": 0.025906735751295335,
+          "halfCreditChange": 0.012953367875647668,
+          "effective": 1737
+        },
+        "incomplete": {
+          "n": 471,
+          "cleaner": 16,
+          "worse": 1,
+          "both": 0,
+          "delta": 0.03184713375796178,
+          "halfCreditChange": 0.01592356687898089,
+          "effective": 471
+        },
+        "exceptional": {
+          "n": 353,
+          "cleaner": 18,
+          "worse": 4,
+          "both": 0,
+          "delta": 0.039660056657223795,
+          "halfCreditChange": 0.019830028328611898,
+          "effective": 353
+        },
+        "symmetric": {
+          "n": 1164,
+          "cleaner": 74,
+          "worse": 38,
+          "both": 3,
+          "delta": 0.030927835051546393,
+          "halfCreditChange": 0.015463917525773196,
+          "effective": 1164
+        }
+      },
+      "eligible": 391,
+      "unsupported": 1073,
+      "low": 828,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 69,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 3,
+            "adverse": 18,
+            "clean": 14
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 18,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.008635578583765112,
+            "halfCreditChange": 0.004317789291882556,
+            "effective": 1737,
+            "ci": [
+              0.004029936672423719,
+              0.013816925734024179
+            ]
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 4,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.008492569002123142,
+            "halfCreditChange": 0.004246284501061571,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.0084985835694051,
+            "halfCreditChange": 0.00424929178470255,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 14,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.009450171821305841,
+            "halfCreditChange": 0.004725085910652921,
+            "effective": 1164
+          }
+        },
+        "union": {
+          "games": {
+            "n": 425,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 5,
+            "proved": 13,
+            "realized": 34,
+            "adverse": 152,
+            "clean": 135
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 106,
+            "worse": 46,
+            "both": 7,
+            "delta": 0.03454231433506045,
+            "halfCreditChange": 0.017271157167530225,
+            "effective": 1737
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 20,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.040339702760084924,
+            "halfCreditChange": 0.020169851380042462,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 21,
+            "worse": 4,
+            "both": 0,
+            "delta": 0.04815864022662889,
+            "halfCreditChange": 0.024079320113314446,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 88,
+            "worse": 41,
+            "both": 7,
+            "delta": 0.040378006872852236,
+            "halfCreditChange": 0.020189003436426118,
+            "effective": 1164
+          }
+        },
+        "same": {
+          "games": {
+            "n": 69,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 3,
+            "adverse": 14,
+            "clean": 14
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 18,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.009211283822682787,
+            "halfCreditChange": 0.004605641911341394,
+            "effective": 1737
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.006369426751592357,
+            "halfCreditChange": 0.0031847133757961785,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.0056657223796034,
+            "halfCreditChange": 0.0028328611898017,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 14,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.010309278350515464,
+            "halfCreditChange": 0.005154639175257732,
+            "effective": 1164
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 109,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 2,
+            "proved": 2,
+            "realized": 5,
+            "adverse": 27,
+            "clean": 23
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 30,
+            "worse": 6,
+            "both": 0,
+            "delta": 0.013816925734024179,
+            "halfCreditChange": 0.0069084628670120895,
+            "effective": 1737,
+            "ci": [
+              0.007484168105929764,
+              0.02072538860103627
+            ]
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 7,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.014861995753715499,
+            "halfCreditChange": 0.0074309978768577496,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 4,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.0113314447592068,
+            "halfCreditChange": 0.0056657223796034,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 23,
+            "worse": 5,
+            "both": 0,
+            "delta": 0.015463917525773196,
+            "halfCreditChange": 0.007731958762886598,
+            "effective": 1164
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 79,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 3,
+            "adverse": 21,
+            "clean": 19
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 20,
+            "worse": 5,
+            "both": 0,
+            "delta": 0.008635578583765112,
+            "halfCreditChange": 0.004317789291882556,
+            "effective": 1737,
+            "ci": [
+              0.0034542314335060447,
+              0.014392630972941854
+            ]
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 4,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.008492569002123142,
+            "halfCreditChange": 0.004246284501061571,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 3,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.0084985835694051,
+            "halfCreditChange": 0.00424929178470255,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 16,
+            "worse": 4,
+            "both": 0,
+            "delta": 0.010309278350515464,
+            "halfCreditChange": 0.005154639175257732,
+            "effective": 1164
+          }
+        },
+        "union": {
+          "games": {
+            "n": 435,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 5,
+            "proved": 13,
+            "realized": 34,
+            "adverse": 155,
+            "clean": 140
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 108,
+            "worse": 48,
+            "both": 8,
+            "delta": 0.03454231433506045,
+            "halfCreditChange": 0.017271157167530225,
+            "effective": 1737
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 20,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.040339702760084924,
+            "halfCreditChange": 0.020169851380042462,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 21,
+            "worse": 4,
+            "both": 0,
+            "delta": 0.04815864022662889,
+            "halfCreditChange": 0.024079320113314446,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 90,
+            "worse": 42,
+            "both": 8,
+            "delta": 0.041237113402061855,
+            "halfCreditChange": 0.020618556701030927,
+            "effective": 1164
+          }
+        },
+        "same": {
+          "games": {
+            "n": 79,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 4,
+            "adverse": 19,
+            "clean": 16
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 21,
+            "worse": 3,
+            "both": 0,
+            "delta": 0.010362694300518135,
+            "halfCreditChange": 0.0051813471502590676,
+            "effective": 1737
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 4,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.008492569002123142,
+            "halfCreditChange": 0.004246284501061571,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.0056657223796034,
+            "halfCreditChange": 0.0028328611898017,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 16,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.012027491408934709,
+            "halfCreditChange": 0.006013745704467354,
+            "effective": 1164
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 143,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 2,
+            "proved": 2,
+            "realized": 9,
+            "adverse": 36,
+            "clean": 37
+          },
+          "all": {
+            "n": 1737,
+            "cleaner": 40,
+            "worse": 8,
+            "both": 0,
+            "delta": 0.018422567645365574,
+            "halfCreditChange": 0.009211283822682787,
+            "effective": 1737,
+            "ci": [
+              0.010938399539435808,
+              0.02648244099021301
+            ]
+          },
+          "incomplete": {
+            "n": 471,
+            "cleaner": 10,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.021231422505307854,
+            "halfCreditChange": 0.010615711252653927,
+            "effective": 471
+          },
+          "exceptional": {
+            "n": 353,
+            "cleaner": 5,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.014164305949008499,
+            "halfCreditChange": 0.007082152974504249,
+            "effective": 353
+          },
+          "symmetric": {
+            "n": 1164,
+            "cleaner": 32,
+            "worse": 6,
+            "both": 0,
+            "delta": 0.022336769759450172,
+            "halfCreditChange": 0.011168384879725086,
+            "effective": 1164
+          }
+        }
+      }
+    },
+    "supplement-below": {
+      "sample": "supplement",
+      "band": "below",
+      "players": 76,
+      "original": {
+        "games": {
+          "n": 7,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 0,
+          "proved": 0,
+          "realized": 2,
+          "adverse": 4,
+          "clean": 3
+        },
+        "all": {
+          "n": 62,
+          "cleaner": 1,
+          "worse": 3,
+          "both": 1,
+          "delta": -0.03225806451612903,
+          "halfCreditChange": -0.016129032258064516,
+          "effective": 62
+        },
+        "incomplete": {
+          "n": 32,
+          "cleaner": 0,
+          "worse": 0,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 32
+        },
+        "exceptional": {
+          "n": 8,
+          "cleaner": 0,
+          "worse": 0,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 8
+        },
+        "symmetric": {
+          "n": 36,
+          "cleaner": 1,
+          "worse": 3,
+          "both": 1,
+          "delta": -0.05555555555555555,
+          "halfCreditChange": -0.027777777777777776,
+          "effective": 36
+        }
+      },
+      "eligible": 8,
+      "unsupported": 71,
+      "low": 47,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016129032258064516,
+            "halfCreditChange": 0.008064516129032258,
+            "effective": 62,
+            "ci": [
+              0,
+              0.04838709677419355
+            ]
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.027777777777777776,
+            "halfCreditChange": 0.013888888888888888,
+            "effective": 36
+          }
+        },
+        "union": {
+          "games": {
+            "n": 8,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 2,
+            "adverse": 4,
+            "clean": 4
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 2,
+            "worse": 3,
+            "both": 1,
+            "delta": -0.016129032258064516,
+            "halfCreditChange": -0.008064516129032258,
+            "effective": 62
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 2,
+            "worse": 3,
+            "both": 1,
+            "delta": -0.027777777777777776,
+            "halfCreditChange": -0.013888888888888888,
+            "effective": 36
+          }
+        },
+        "same": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016129032258064516,
+            "halfCreditChange": 0.008064516129032258,
+            "effective": 62
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.027777777777777776,
+            "halfCreditChange": 0.013888888888888888,
+            "effective": 36
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016129032258064516,
+            "halfCreditChange": 0.008064516129032258,
+            "effective": 62,
+            "ci": [
+              0,
+              0.04838709677419355
+            ]
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.027777777777777776,
+            "halfCreditChange": 0.013888888888888888,
+            "effective": 36
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016129032258064516,
+            "halfCreditChange": 0.008064516129032258,
+            "effective": 62,
+            "ci": [
+              0,
+              0.04838709677419355
+            ]
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.027777777777777776,
+            "halfCreditChange": 0.013888888888888888,
+            "effective": 36
+          }
+        },
+        "union": {
+          "games": {
+            "n": 8,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 2,
+            "adverse": 4,
+            "clean": 4
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 2,
+            "worse": 3,
+            "both": 1,
+            "delta": -0.016129032258064516,
+            "halfCreditChange": -0.008064516129032258,
+            "effective": 62
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 2,
+            "worse": 3,
+            "both": 1,
+            "delta": -0.027777777777777776,
+            "halfCreditChange": -0.013888888888888888,
+            "effective": 36
+          }
+        },
+        "same": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016129032258064516,
+            "halfCreditChange": 0.008064516129032258,
+            "effective": 62
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.027777777777777776,
+            "halfCreditChange": 0.013888888888888888,
+            "effective": 36
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 1,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 0,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 62,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.016129032258064516,
+            "halfCreditChange": 0.008064516129032258,
+            "effective": 62,
+            "ci": [
+              0,
+              0.04838709677419355
+            ]
+          },
+          "incomplete": {
+            "n": 32,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.03125,
+            "halfCreditChange": 0.015625,
+            "effective": 32
+          },
+          "exceptional": {
+            "n": 8,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 8
+          },
+          "symmetric": {
+            "n": 36,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.027777777777777776,
+            "halfCreditChange": 0.013888888888888888,
+            "effective": 36
+          }
+        }
+      }
+    },
+    "supplement-lower": {
+      "sample": "supplement",
+      "band": "lower",
+      "players": 369,
+      "original": {
+        "games": {
+          "n": 39,
+          "offer": 0,
+          "taken": 0,
+          "unknown": 0,
+          "proved": 2,
+          "realized": 5,
+          "adverse": 15,
+          "clean": 12
+        },
+        "all": {
+          "n": 254,
+          "cleaner": 11,
+          "worse": 6,
+          "both": 0,
+          "delta": 0.01968503937007874,
+          "halfCreditChange": 0.00984251968503937,
+          "effective": 254
+        },
+        "incomplete": {
+          "n": 102,
+          "cleaner": 4,
+          "worse": 1,
+          "both": 0,
+          "delta": 0.029411764705882353,
+          "halfCreditChange": 0.014705882352941176,
+          "effective": 102
+        },
+        "exceptional": {
+          "n": 56,
+          "cleaner": 1,
+          "worse": 1,
+          "both": 0,
+          "delta": 0,
+          "halfCreditChange": 0,
+          "effective": 56
+        },
+        "symmetric": {
+          "n": 148,
+          "cleaner": 9,
+          "worse": 4,
+          "both": 0,
+          "delta": 0.033783783783783786,
+          "halfCreditChange": 0.016891891891891893,
+          "effective": 148
+        }
+      },
+      "eligible": 36,
+      "unsupported": 219,
+      "low": 155,
+      "moves": {
+        "add": {
+          "games": {
+            "n": 5,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 1
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 2,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.003937007874015748,
+            "halfCreditChange": 0.001968503937007874,
+            "effective": 254,
+            "ci": [
+              -0.007874015748031496,
+              0.015748031496062992
+            ]
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 0,
+            "worse": 1,
+            "both": 0,
+            "delta": -0.006756756756756757,
+            "halfCreditChange": -0.0033783783783783786,
+            "effective": 148
+          }
+        },
+        "union": {
+          "games": {
+            "n": 44,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 2,
+            "realized": 5,
+            "adverse": 16,
+            "clean": 13
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 13,
+            "worse": 7,
+            "both": 0,
+            "delta": 0.023622047244094488,
+            "halfCreditChange": 0.011811023622047244,
+            "effective": 254
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 4,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.029411764705882353,
+            "halfCreditChange": 0.014705882352941176,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 2,
+            "worse": 2,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 9,
+            "worse": 5,
+            "both": 0,
+            "delta": 0.02702702702702703,
+            "halfCreditChange": 0.013513513513513514,
+            "effective": 148
+          }
+        },
+        "same": {
+          "games": {
+            "n": 5,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 0,
+            "clean": 1
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 2,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.007874015748031496,
+            "halfCreditChange": 0.003937007874015748,
+            "effective": 254
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 1,
+            "worse": 0,
+            "both": 0,
+            "delta": 0.017857142857142856,
+            "halfCreditChange": 0.008928571428571428,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 148
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 9,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 1
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 3,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.007874015748031496,
+            "halfCreditChange": 0.003937007874015748,
+            "effective": 254,
+            "ci": [
+              -0.007874015748031496,
+              0.023622047244094488
+            ]
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 148
+          }
+        }
+      },
+      "peers": {
+        "add": {
+          "games": {
+            "n": 8,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 0,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 4
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 4,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.011811023622047244,
+            "halfCreditChange": 0.005905511811023622,
+            "effective": 254,
+            "ci": [
+              -0.003937007874015748,
+              0.027559055118110236
+            ]
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 3,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.03571428571428571,
+            "halfCreditChange": 0.017857142857142856,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 2,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.006756756756756757,
+            "halfCreditChange": 0.0033783783783783786,
+            "effective": 148
+          }
+        },
+        "union": {
+          "games": {
+            "n": 47,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 2,
+            "realized": 5,
+            "adverse": 16,
+            "clean": 16
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 15,
+            "worse": 7,
+            "both": 0,
+            "delta": 0.031496062992125984,
+            "halfCreditChange": 0.015748031496062992,
+            "effective": 254
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 4,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.029411764705882353,
+            "halfCreditChange": 0.014705882352941176,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 4,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.03571428571428571,
+            "halfCreditChange": 0.017857142857142856,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 11,
+            "worse": 5,
+            "both": 0,
+            "delta": 0.04054054054054054,
+            "halfCreditChange": 0.02027027027027027,
+            "effective": 148
+          }
+        },
+        "same": {
+          "games": {
+            "n": 8,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 0,
+            "adverse": 1,
+            "clean": 1
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 3,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.007874015748031496,
+            "halfCreditChange": 0.003937007874015748,
+            "effective": 254
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 1,
+            "worse": 1,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 148
+          }
+        },
+        "solo": {
+          "games": {
+            "n": 18,
+            "offer": 0,
+            "taken": 0,
+            "unknown": 1,
+            "proved": 1,
+            "realized": 1,
+            "adverse": 3,
+            "clean": 5
+          },
+          "all": {
+            "n": 254,
+            "cleaner": 6,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.015748031496062992,
+            "halfCreditChange": 0.007874015748031496,
+            "effective": 254,
+            "ci": [
+              -0.003937007874015748,
+              0.03937007874015748
+            ]
+          },
+          "incomplete": {
+            "n": 102,
+            "cleaner": 0,
+            "worse": 0,
+            "both": 0,
+            "delta": 0,
+            "halfCreditChange": 0,
+            "effective": 102
+          },
+          "exceptional": {
+            "n": 56,
+            "cleaner": 3,
+            "worse": 1,
+            "both": 0,
+            "delta": 0.03571428571428571,
+            "halfCreditChange": 0.017857142857142856,
+            "effective": 56
+          },
+          "symmetric": {
+            "n": 148,
+            "cleaner": 4,
+            "worse": 2,
+            "both": 0,
+            "delta": 0.013513513513513514,
+            "halfCreditChange": 0.006756756756756757,
+            "effective": 148
+          }
+        }
+      }
+    }
+  }
+}
