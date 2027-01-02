@@ -353,6 +353,13 @@ in June. Centering helped beginner calibration but fell back on
 41/324 general games below 800. Learned ordering at 1000–1399 lost
 0.68 points in general fit. Keep the original weights for testing.
 
+[E460](experiments/E460-combined-scores/RESULT.md) reused one analysis for two performance formulas.
+Giving each equal weight helped Peers at 800–999 in both samples.
+It lost one net comparison among 64 incomplete 1400–1799 calibration
+pairs and increased rounded account matches from 7.40% to 9.81%
+despite fewer identical three-game histories. No tested fixed
+percentage passed both samples for either performance display.
+
 **What the next decision depends on.**
 
 [An isolated Peers calculation](experiments/E385-live-peers/RESULT.md)

@@ -6,6 +6,11 @@
 
 ## Thirty-first round · 2027-01-02
 
+* [E460](../../../research/experiments/E460-combined-scores/RESULT.md) combined two scoring profiles on saved SF19 evidence.
+  Half Peers improved 800–999 ordering by roughly three points but
+  missed intermediate protection and increased account matches.
+  Browser latency remains unmeasured.
+
 * [E459](../../../research/experiments/E459-peer-centering/RESULT.md) found zero local references within 200 at 3200.
   Centering improved mean beginner percentiles, missed coverage below
   800 and worsened intermediate comparisons. Reject both changes.
