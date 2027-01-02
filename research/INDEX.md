@@ -448,6 +448,7 @@ them separate from the coach lineage, even when their E-number is higher.
 | E491 | [Matched forecast reassignment](experiments/E491-matched-forecasts/RESULT.md) | diagnostic | D025 June general fit | Timed E490 saves 1.36 points vs 0.36 expected after shuffling changes within comparable groups. Both beginner bands and 1000–1399 still lose. |
 | E492 | [Raw ordering of matched adjustments](experiments/E492-raw-order/RESULT.md) | inconclusive | D025 June general fit | Raw endpoint order recovers 0.52 of 1.00 points. Across 649 close pairs E490 saves 3.33 [−0.24, 6.72] per player. Inconclusive. |
 | E493 | [Individual 50-point decisions](experiments/E493-step-benefit/RESULT.md) | rejected | D025 June general fit | Timed steps save 79.94 at 800–999 but lose 4.82 and 2.17 vs rank in the intermediate bands. Further cuts vs rank rise from 200 to 434. |
+| E494 | [Size and reach of step decisions](experiments/E494-step-reach/plan.md) | registered | D025 June general fit | Limit E493 to previous switch recipients and audit partial cuts, full cuts, shortened switches and cancellations. |
 | D025 | [Population histories](datasets/D025-population-histories/README.md) | reproduced | 34,479 separate histories, 50,556 games scored | E325, E330, E332–334, E336, E343–350 |
 | D026 | [Fresh confirmation](datasets/D026-fresh-confirmation/README.md) | search verified | 8,000 general and 15 extra histories, 24,045 games scored | E335, E336, E341, E344 and E351 |
 | F053 | [Warning scope](findings/F053-depth-context.md) | recorded | No extension to SF18 | Owner review |
